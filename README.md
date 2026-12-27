@@ -415,7 +415,7 @@ I dati stanno in `data/`, in file TOML che si leggono e si cambiano. Ogni valore
 - **Mod**: cambiano gli aerei che ci sono, non ne aggiungono di nuovi. Valgono dopo un riavvio del gioco.
 - **Joystick**: nessun profilo è stato provato sull'apparecchio vero; l'ordine degli assi è confermato da fonti solo per il TCA Sidestick.
 - **Officina**: tempi e soglie sono stime; i piloti che non volano con chi gioca consumano le macchine, ma non restano a terra se mancano.
-- **In programma**: altri aerei del fronte e il rilievo. Il piano è in [docs/00_VISIONE.md](docs/00_VISIONE.md).
+- **In programma**: l'inventario di quello che c'è da provare, studiare e fare è in [docs/PROSSIME_REVISIONI.md](docs/PROSSIME_REVISIONI.md); la visione d'insieme in [docs/00_VISIONE.md](docs/00_VISIONE.md).
 
 ## Licenza
 
