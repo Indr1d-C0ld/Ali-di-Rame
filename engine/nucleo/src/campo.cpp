@@ -35,6 +35,14 @@ bool si_toccano(const Scatola& a, const Scatola& b, Contatto& c) {
     return true;
 }
 
+V3 Cosa::fante(int i) const {
+    const auto dado = [&](int k) { return static_cast<double>((seme * 2654435761u + static_cast<std::uint32_t>(i * 97 + k) * 2246822519u) >> 8 & 1023) / 1023.0 - 0.5; };
+    if (sparsi) return {(i % 2 ? -4.5 : 4.0) + 3.4 * dado(1), (i - 7.5) * 3.9 + 2.2 * dado(2), 0};
+    const double fuga = di_colpo >> i & 1 ? 0.0 : 5.0 * std::clamp(scarto, 0.0, 1.0);      // giù dalla strada, nei due fossi, ognuno dalla sua parte
+    const int fila = i % 4, riga = i / 4;
+    return {1.95 - 1.30 * riga + 0.22 * dado(1) + fuga * 0.5 * dado(3), (fila - 1.5) * 0.66 + 0.10 * dado(2) + fuga * ((fila < 2 ? -0.55 : 0.55) + 0.7 * dado(4)), 0};
+}
+
 double tenuta(Arredo a) {   // [S] abete, tela e corde: cedono prima di un longherone di fusoliera, dopo una centina
     switch (a) {
         case Arredo::hangar: return 2.2e4;
@@ -49,7 +57,8 @@ double tenuta(Arredo a) {   // [S] abete, tela e corde: cedono prima di un longh
         case Arredo::telo: return 0;
         case Arredo::conica: case Arredo::tendina: return 2.5e3;
         case Arredo::rete: return 1.2e3;
-        case Arredo::carro: case Arredo::autolettiga: case Arredo::traino: case Arredo::autocarro: return 1.1e4;
+        case Arredo::carro: case Arredo::autolettiga: case Arredo::traino: case Arredo::autocarro: case Arredo::cucina: return 1.1e4;
+        case Arredo::filare: case Arredo::soma: case Arredo::plotone: return 2.5e3;
         case Arredo::corsia: return 7e3;
         case Arredo::villa: case Arredo::barchessa: return 6e5;
         case Arredo::pennone: return 4e3;
@@ -59,6 +68,17 @@ double tenuta(Arredo a) {   // [S] abete, tela e corde: cedono prima di un longh
         case Arredo::locomotiva: return 6e5;
     }
     return 0;
+}
+
+const PezzoDiLinea& bocca_di(Pezzo p) {      // alzi: metà circa di quello che le tavole danno come massimo; gli orecchioni e la sporgenza sono misurati a occhio sulle fotografie [S]
+    static constexpr PezzoDiLinea B[]{{"75/27 mod. 906", 0.24, 0.98, 1.55, true, false}, {"75/27 mod. 911", 0.36, 1.02, 1.45, true, false}, {"149/35", 0.45, 1.95, 3.55, false, true},
+                               {"8 cm M.5", 0.26, 0.98, 1.60, true, false}, {"10 cm M.14", 0.58, 1.08, 1.20, true, false}, {"15 cm M.14", 0.70, 1.28, 1.30, true, true}};
+    return B[static_cast<std::size_t>(p)];
+}
+Pezzo pezzo_di(bool nostra, int quanti, std::uint32_t seme) {
+    const auto dado = [&](std::uint64_t k) { return Casuale(seme * 6364136223846793005ull + 5 * 1442695040888963407ull + k * 12345678901ull + 77).uniforme(); };
+    if (quanti == 4 && dado(1) < 0.36) return nostra ? Pezzo::c149_35 : Pezzo::h15_m14;                  // un pezzo su quattro, o poco più [S]
+    return nostra ? (dado(2) < 0.55 ? Pezzo::c75_06 : Pezzo::c75_11) : dado(2) < 0.60 ? Pezzo::h10_m14 : Pezzo::m5;       // una divisione austro-ungarica, sulla carta: 36 obici da dieci [F]; le quote sono [S]
 }
 
 std::vector<Scatola> pareti(const Cosa& c) {
@@ -92,7 +112,7 @@ std::vector<Scatola> pareti(const Cosa& c) {
             for (double k : {1.0, -1.0}) box({0, k * (s.y - 0.2), s.z * 0.6}, {s.x, 0.2, s.z * 0.6}), box({k * (s.x - 0.2), 0, s.z * 0.6}, {0.2, s.y, s.z * 0.6});
             break;
         case Arredo::manica: case Arredo::pennone: box({0, 0, s.z}, {0.07, 0.07, s.z}); break;
-        case Arredo::telo: break;
+        case Arredo::telo: case Arredo::plotone: break;
         case Arredo::rete: box({0, 0, 2 * s.z - 0.1}, {s.x, s.y, 0.12}); break;
         case Arredo::piazzola: case Arredo::fossa:        // un anello di sacchi, aperto dietro
             for (double k : {1.0, -1.0}) box({0, k * (s.y - 0.4), 0.45}, {s.x * 0.8, 0.4, 0.45});

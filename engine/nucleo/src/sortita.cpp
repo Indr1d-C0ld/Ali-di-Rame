@@ -1,6 +1,7 @@
 // La sortita: mette in scena l'ordine, fa volare tutti gli altri, e tiene il conto di quello che è successo davvero.
 
 #include "nucleo/sortita.hpp"
+#include "nucleo/clima.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -17,6 +18,8 @@ int caccia_di(bool nostro, const Ordine& o, int quale) {      // chi viene incon
     return nostro ? (noi == 0 && o.giorno >= arrivo_di(12) && o.seme % 3 == 0 ? 12 : noi < 2 ? 8 : noi == 2 && o.giorno >= arrivo_di(10) ? 10 : 0) : o.giorno >= arrivo_di(6) && dado < 2 ? 6 : o.giorno >= arrivo_di(9) && dado == 2 ? (o.giorno >= arrivo_di(13) && o.seme % 2 == 0 ? 13 : 9) : 1;
 }
 int biposto_di(bool nostro, const Ordine& o) {               // il ricognitore da scortare, o da cacciare: dall'estate 1918, due volte su cinque, l'UFAG [settantasei al fronte il primo agosto, F; la quota è S]; dal 20 maggio, una su cinque, il Phönix C.I [sedici, F]
+    if (nostro && o.giorno >= arrivo_di(16) && (o.seme * 3 + 1) % 5 == 4) return 16;      // l'R.E.8: due Squadron in inverno, uno fino all'autunno [F; la quota è S]
+    if (nostro && o.giorno >= arrivo_di(15) && (o.seme * 3 + 1) % 5 < (o.giorno >= giorno_di(1918, 6, 24) ? 3u : 1u)) return 15;      // il Pomilio: un reparto solo in inverno, sette dall'estate [F; le quote sono S]
     if (!nostro && o.giorno >= arrivo_di(11) && (o.seme * 3 + 2) % 5 == 2) return 11;
     return !nostro && o.giorno >= arrivo_di(7) + 30 && (o.seme * 3 + 2) % 5 < 2 ? 7 : kots::biposto_di(nostro);
 }
@@ -193,6 +196,18 @@ std::unique_ptr<Scena> Sortita::apri(const Orme* orme) {
         z.popola(fronte->retrovie(ordine.giorno), occupati);
         z.guerra(fronte->tiri(), guerra::convogli(fronte->terra(), ordine.giorno, fronte->seme()));
     } else z.popola(ordine.giorno, occupati);
+    if (fronte && !ordine.scenario && !ordine.duello && fronte->giorno() == ordine.giorno)          // gli altri ponti gettati quel giorno; quelli già spezzati, com'erano rimasti
+        for (std::size_t i = 0; i < passaggi().size(); ++i) {
+            const Passerella& p = passaggi()[i];
+            const double ora = z.ora();
+            if (!guerra::aperta(fronte->terra(), static_cast<int>(i), ordine.giorno) || !p.gettata(ordine.giorno, ora) || norma(p.b - p.a) < 20) continue;
+            if (ordine.compito == Compito::ponte && piano(p.p, (m + mb) * 0.5) < 600) continue;
+            Ponte k = Ponte::getta(p.a, p.b, p.nostro);
+            if (!guerra::su(fronte->terra(), static_cast<int>(i), ordine.giorno, ora))
+                for (std::size_t j = 0; j < k.c.size(); ++j)
+                    if (const double q = static_cast<double>(j) / static_cast<double>(k.c.size()); q > 0.30 && q < 0.72) k.c[j].sano = 0, k.c[j].via = -100, k.c[j].scarto = V3{-k.asse().y, k.asse().x, 0} * (1.0 + 0.7 * static_cast<double>(j % 3));
+            z.metti_ponte(std::move(k));
+        }
     if (ordine.compito == Compito::bombardamento)
         for (std::size_t i = 0; i < z.retrovie.size(); ++i) if (z.retrovie[i].nostra != noi && !z.retrovie[i].finta && z.retrovie[i].tipo != Retro::convoglio && piano(z.retrovie[i].p, (m + mb) * 0.5) < 3) retro_ = static_cast<int>(i);
     if (ordine.compito == Compito::bombardamento && retro_ < 0)      // un ordine scritto senza guardare il fronte: quello che la carta mette lì, lo si trova
@@ -201,8 +216,10 @@ std::unique_ptr<Scena> Sortita::apri(const Orme* orme) {
         orme->stendi(z);
         for (auto& r : z.retrovie) if (r.montata) r.gia = r.fuori();      // quello che era già rotto non è opera di oggi
         for (const auto& c : z.basi) if (piano(c.linea(5), (m + mb) * 0.5) < 60) gia_tele_ = tele_a_terra(c);
-        if (!z.ponti.empty()) gia_campate_ = z.ponti[0].rotte();
     }
+    gia_rotti_.clear();
+    for (const auto& k : z.ponti) gia_rotti_.push_back(k.rotte());
+    if (ordine.compito == Compito::ponte && !z.ponti.empty()) gia_campate_ = z.ponti[0].rotte();
     prepara_spie(z);
     // --- chi volerà
     const int lv = ordine.avversari;
@@ -269,6 +286,7 @@ void Sortita::metti_nemici(Scena& z, Ondata& o) {
 // Chi si attacca: solo chi si è visto, coi propri occhi o perché il capo batte le ali. Perso di vista, ci si ricorda dov'era per venti secondi
 int Sortita::cerca_preda(Scena& z, Volante& k) const {
     const auto& io = z.corpi[S(k.corpo)];
+    if ((k.che == Impiego::bombardamento || k.che == Impiego::assalto) && k.ruolo == Ruolo_::pattuglia && io.scheda().biposto()) return -1;      // un biposto con le bombe non va a caccia: tira dritto, e spara chi siede dietro
     int m = -1;
     double d = 6500;
     if (k.indicata >= 0 && z.t < k.fino_a)             // gliel'hanno indicato: quello, finché vola
@@ -315,7 +333,24 @@ Comandi Sortita::segue(const Scena& z, Volante& k, const Velivolo& io, const Vel
     return k.p.comanda(io);
 }
 
+// Il grado di difficoltà tocca chi sta di là, una volta sola, appena entra in scena. Il suo aereo e la nostra aria restano quelli
+void Sortita::fa_gli_sconti(Scena& z) {
+    const double n = ordine.regole.nemici, c = ordine.regole.cannoni;
+    for (auto& k : chi_) {
+        if (k.scontato) continue;
+        k.scontato = true;
+        if (k.nostro || n == 1) continue;
+        auto meno = [&](double& b) { if (b >= 0) b = std::clamp(b * n, 0.05, 1.0); };
+        meno(k.a.bravura), meno(k.a.tempra.mira), meno(k.a.tempra.guida), meno(k.a.tempra.occhi), meno(k.m.bravura), meno(k.m2.bravura), meno(k.occhi);
+    }
+    for (; sconti_fuoco_ < z.batterie.size() && sconti_fuoco_ < batterie_.size(); ++sconti_fuoco_)
+        if (auto& b = z.batterie[sconti_fuoco_]; !batterie_[sconti_fuoco_] && c != 1) b.err_mira /= c, b.err_quota /= c, b.err_velocita /= c, b.err_rotta /= c, b.err_spoletta /= std::sqrt(c), b.ritardo /= std::sqrt(c);
+    for (; sconti_nidi_ < z.nidi.size(); ++sconti_nidi_)
+        if (auto& q = z.nidi[sconti_nidi_]; q.nostro != aereo_nostro(ordine.aereo)) q.imprecisa = 1 / c;
+}
+
 void Sortita::comanda(Scena& z) {
+    fa_gli_sconti(z);
     auto& io = z.corpi[0];
     if (io.scheda().biposto() && agente == Agente::nessuno) dietro_.passo(io, z);      // un informatore non tocca l'arma
     if (io.scheda().grande()) poppa_.posto = 2, poppa_.passo(io, z);
@@ -394,7 +429,8 @@ bool Sortita::amico_davanti(const Scena& z, const Velivolo& io) const {
 
 bool Sortita::ci_vede(const Scena& z) const {
     const auto& v = z.corpi[0];
-    return v.osservatore.presente && v.osservatore.vivo && v.osservatore.coscienza > 0.5 && z.meteo.velo(v.pos, {v.pos.x, v.pos.y, 0}) < 0.7;
+    const Pilota& u = aereo_solitario(ordine.aereo) ? v.pilota : v.osservatore;      // chi vola da solo guarda da sé
+    return u.presente && u.vivo && u.coscienza > 0.5 && z.meteo.velo(v.pos, {v.pos.x, v.pos.y, 0}) < 0.7;
 }
 
 void Sortita::compi(std::string titolo, std::string testo, Azione a) {
@@ -442,7 +478,7 @@ void Sortita::sviluppa(Lastra& l, Scena& z) {   // la lastra è in cassetta
 // Chi gioca ha la macchina in mano: scatta quando vuole, e la lastra è quella che è
 bool Sortita::scatta(Scena& z) {
     const auto& v = z.corpi[0];
-    if (!fotografico() || !v.osservatore.vivo || v.osservatore.coscienza < 0.3) return false;
+    if (!fotografico() || !v.scheda().biposto() || !v.osservatore.vivo || v.osservatore.coscienza < 0.3) return false;
     Lastra l;
     if (!macchina.scatta(l, v, z.meteo, z.t, z.suolo.in(v.pos.x, v.pos.y).quota)) return false;
     mani_mie_ = true, sviluppa(l, z);
@@ -482,11 +518,11 @@ void Sortita::fotografa(Scena& z) {
     const Assetto q = assetto_di(v.q);
     const bool basso = v.pos.z < std::min(550.0, 0.85 * ordine.tappe[S(ordine.lavoro)].p.z), mosso = std::abs(q.rollio) > 0.16 || std::abs(q.beccheggio) > 0.19 || norma(v.w) > 0.16;
     if (!ci_vede(z)) {
-        if (z.t - avviso_ > 20) avviso_ = z.t, dillo(v.osservatore.vivo ? "dentro le nubi la macchina non vede niente" : "l'osservatore non risponde");
+        if (z.t - avviso_ > 20) avviso_ = z.t, dillo(v.osservatore.vivo || aereo_solitario(ordine.aereo) ? "dentro le nubi la macchina non vede niente" : "l'osservatore non risponde");
         return;
     }
     if (basso || mosso) {
-        if (z.t - avviso_ > 9) avviso_ = z.t, osservatore(basso ? "siamo troppo bassi, sali!" : "tienila in piano, viene mossa!");
+        if (z.t - avviso_ > 9) avviso_ = z.t, aereo_solitario(ordine.aereo) ? dillo(basso ? "troppo basso per le lastre: su" : "ali in piano, o le lastre vengono mosse") : osservatore(basso ? "siamo troppo bassi, sali!" : "tienila in piano, viene mossa!");
         return;
     }
     prese_[S(i)] = true, sveglia_ = z.t + 2.2;
@@ -992,7 +1028,7 @@ void Sortita::annota(Registro& r, const Scena& z) {
             case Azione::servizio: m = agente_uomo_ >= 0 ? z.uomini[S(agente_uomo_)].pos : !z.lanci.empty() ? z.lanci.back().p : ordine.meta; break;
             case Azione::bomba:
                 m = (ordine.meta + ordine.meta_b) * 0.5;
-                if (!z.ponti.empty())
+                if (ordine.compito == Compito::ponte && !z.ponti.empty())
                     for (int i = 0; i < static_cast<int>(z.ponti[0].c.size()); ++i)
                         if (z.ponti[0].c[S(i)].via >= 0) m = z.ponti[0].centro(i);
                 break;
@@ -1020,6 +1056,7 @@ Missione Sortita::scheda(const Scena& z) const {
     for (const auto& t : ordine.tappe) m.tappe.push_back({t.nome, t.p});
     m.lastre = lastre, m.meta = ordine.meta, m.meta_b = ordine.meta_b, m.nostra = aereo_nostro(ordine.aereo), m.occupati = occupati_, m.linea = ordine.linea;
     if (fronte) for (auto& s : nomi(racconta(z))) m.righe.push_back(std::move(s));
+    if (const Regole& g = ordine.regole; !(g == Regole{})) m.righe.push_back(std::string("Grado di difficoltà: ") + Regole::nome(g.quale()) + ".");
     return m;
 }
 
@@ -1068,7 +1105,7 @@ Comandi Sortita::attacca(Scena& z, Velivolo& v) {
         case Compito::ponte: case Compito::bombardamento: return bombarda(v, z, bersaglio_a_terra(z), d);
         case Compito::colonna: case Compito::campo: {
             const V3 b = bersaglio_a_terra(z);
-            if (v.scheda().biposto() && v.bombe > 0) return bombarda(v, z, b, d);
+            if ((v.scheda().biposto() || aereo_solitario(ordine.aereo)) && v.bombe > 0) return bombarda(v, z, b, d);
             const double l = piano(b, v.pos);
             pilota_.quota = 330 + std::max(0.0, l - 1400) * 0.11;
             if (l > 1100) return pilota_.prua = std::atan2(b.y - v.pos.y, b.x - v.pos.x), pilota_.velocita = 0.95 * v.scheda().storia.vmax_kmh / 3.6, pilota_.comanda(v);
@@ -1101,6 +1138,7 @@ Comandi Sortita::da_solo(Scena& z) {
     if (ordine.compito == Compito::agente && (sul_prato_ || (agente >= Agente::scende && !pilota_.in_volo(v, 0) && !tornati_ && ordine.linea.nostra(v.pos.x, v.pos.y) != aereo_nostro(ordine.aereo)))) return spia_da_solo(z, {});
     const double vmax = v.scheda().storia.vmax_kmh / 3.6;
     auto vai = [&](V3 p, double q, double vel) {
+        if (aereo_solitario(ordine.aereo) && preda_ >= 0 && norma(z.corpi[S(preda_)].pos - v.pos) < 2200) vel = 1.1 * vmax, q = std::min(q, std::max(v.pos.z - 25, 300.0));      // se lo inseguono non gira: tutta manetta, un filo in discesa, e tira diritto
         pilota_.prua = std::atan2(p.y - v.pos.y, p.x - v.pos.x), pilota_.quota = std::max(q, 260.0), pilota_.velocita = vel;
         Comandi c = pilota_.comanda(v);
         return c.fuoco = false, c;
@@ -1131,7 +1169,7 @@ Comandi Sortita::da_solo(Scena& z) {
             spia_.tappe = {{p.x, p.y, std::max(p.z, 500.0)}}, spia_.ripete = true;
             return spia_.comanda(v, z, m);
         }
-    } else if ((!a_casa && (ordine.compito == Compito::caccia || ordine.compito == Compito::scorta) && (ordine.scenario || piano(v.pos, ordine.meta) < 9500)) ? dp < (ordine.compito == Compito::scorta ? 1900 : 5000) : dp < 900) {
+    } else if (!aereo_solitario(ordine.aereo) && ((!a_casa && (ordine.compito == Compito::caccia || ordine.compito == Compito::scorta) && (ordine.scenario || piano(v.pos, ordine.meta) < 9500)) ? dp < (ordine.compito == Compito::scorta ? 1900 : 5000) : dp < 900)) {
         if (duello_.fa == Avversario::Fa::rientra) {   // ne ha abbastanza lui, o ne ho abbastanza io
             if (preda_ >= 0 && preda_ != ultima_) {
                 const Avversario prima = duello_;
@@ -1150,6 +1188,7 @@ Comandi Sortita::da_solo(Scena& z) {
     }
     pilota_.scesa = 5;
     if (!a_casa && (v.pilota.sangue < 4.4 || v.pilota.coscienza < 0.7 || (v.scheda().grande() ? v.motori_buoni() < v.quanti_motori() : v.motore.resa() < 0.65) || v.fumo_benzina > 0.05)) a_casa = true;   // chi è ferito non insiste
+    if (aereo_solitario(ordine.aereo) && !a_casa && dp < 480 && v.pos.z < 700 && (ordine.compito == Compito::colonna || ordine.compito == Compito::campo)) a_casa = true, dillo("troppa caccia, così in basso: via, a tutta manetta");      // non è un aereo da giostra: vive di velocità
     if (passate_ >= 6 && giro_ == 0) a_casa = true;     // sei passate sotto il tiro sono già troppe
     if (a_casa) {                  // di là dalla linea non si scende
         if (ordine.linea.nostra(v.pos.x, v.pos.y) != aereo_nostro(ordine.aereo)) return alleggerisce(vai({b.campo->x, b.campo->y, 0}, std::max(v.pos.z, std::min(1200.0, ordine.tappe[0].p.z)), 0.95 * vmax));

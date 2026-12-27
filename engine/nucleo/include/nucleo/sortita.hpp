@@ -15,6 +15,7 @@
 #include "nucleo/duello.hpp"
 #include "nucleo/scenario.hpp"
 #include "nucleo/fronte.hpp"
+#include "nucleo/grado.hpp"
 #include "nucleo/registro.hpp"
 #include "nucleo/lanci.hpp"
 #include "nucleo/pattuglia.hpp"
@@ -23,30 +24,32 @@
 namespace kots {
 
 enum class Compito : std::uint8_t { caccia, scorta, pallone, colonna, campo, fotografie, artiglieria, ponte, agente, paracadute, segnali, piccioni, volantini, bombardamento };
-inline constexpr int COMPITI = 14, AEREI_IN_VOLO = 15;
+inline constexpr int COMPITI = 14, AEREI_IN_VOLO = 18;
 inline bool per_le_spie(Compito c) { return c >= Compito::agente && c <= Compito::piccioni; }        // il servizio informazioni
 inline bool al_bersaglio(Compito c) { return c == Compito::ponte || c == Compito::colonna || c == Compito::campo || c == Compito::bombardamento; }      // qualcosa da colpire a terra
 inline bool di_notte(Compito c) { return c == Compito::agente || c == Compito::paracadute || c == Compito::piccioni; }
 const char* nome_di(Compito c);
-const char* file_di(int aereo);                // 0 Hanriot, 1 Albatros, 2 SAML, 3 Brandenburg, 4 Caproni, 5 Brandenburg da bombardamento notturno, 6 Aviatik, 7 UFAG, 8 SPAD, 9 Phönix D.I, 10 Camel, 11 Phönix C.I, 12 SPAD XIII, 13 Phönix D.II, 14 Nieuport 11
+const char* file_di(int aereo);                // 0 Hanriot, 1 Albatros, 2 SAML, 3 Brandenburg, 4 Caproni, 5 Brandenburg da bombardamento notturno, 6 Aviatik, 7 UFAG, 8 SPAD, 9 Phönix D.I, 10 Camel, 11 Phönix C.I, 12 SPAD XIII, 13 Phönix D.II, 14 Nieuport 11, 15 Pomilio PE, 16 R.E.8, 17 SVA 5
 const char* reparto_di(int aereo);             // chi lo vola, se non si dice altro
 const char* casa_di(int aereo);                // il campo del suo reparto
 int arrivo_di(int aereo);                      // da che giorno quel reparto ce l'ha
-inline bool aereo_nostro(int a) { return a == 0 || a == 2 || a == 4 || a == 8 || a == 10 || a == 12 || a == 14; }
-inline bool aereo_biposto(int a) { return (a >= 2 && a <= 5) || a == 7 || a == 11; }      // ha qualcuno oltre al pilota
+inline bool aereo_nostro(int a) { return a == 0 || a == 2 || a == 4 || a == 8 || a == 10 || a == 12 || a == 14 || a == 15 || a == 16 || a == 17; }
+inline bool aereo_biposto(int a) { return (a >= 2 && a <= 5) || a == 7 || a == 11 || a == 15 || a == 16; }      // ha qualcuno oltre al pilota
 inline bool aereo_grande(int a) { return a == 4; }       // tre motori e quattro uomini
 inline bool aereo_notturno(int a) { return a == 5; }     // il comando lo manda solo di notte
 const std::vector<SchedaCarico>& carichi_di(int aereo);  // che bombe può portare; vuoto per i caccia
 inline constexpr int SENZA_BOMBE = -1, CARICO_DEL_COMANDO = -2;
-inline bool aereo_britannico(int a) { return a == 10; }
-inline bool sceglie_le_bombe(Compito c, int a) { return a == 10 ? c == Compito::colonna || c == Compito::campo : aereo_biposto(a) && !(c >= Compito::agente && c <= Compito::volantini); }      // per il servizio informazioni e coi manifestini il carico è un altro
+inline bool aereo_britannico(int a) { return a == 10 || a == 16; }
+inline bool aereo_solitario(int a) { return a == 17; }   // un ricognitore lontano a un posto solo: fa le fotografie da sé, e se lo attaccano scappa
+inline bool sceglie_le_bombe(Compito c, int a) { return a == 10 ? c == Compito::colonna || c == Compito::campo : (aereo_biposto(a) || aereo_solitario(a)) && !(c >= Compito::agente && c <= Compito::volantini); }      // per il servizio informazioni e coi manifestini il carico è un altro
 bool adatto(Compito c, int aereo);
 inline int biposto_di(bool nostro) { return nostro ? 2 : 3; }     // il ricognitore da scortare, o da cacciare
-inline int gregario_di(int a) { return aereo_biposto(a) ? (aereo_nostro(a) ? 0 : 1) : a; }       // la scorta di un biposto, o un compagno del proprio reparto
+inline int gregario_di(int a) { return aereo_biposto(a) ? (aereo_britannico(a) ? 10 : aereo_nostro(a) ? 0 : 1) : a; }       // la scorta di un biposto, o un compagno del proprio reparto
 inline constexpr int DEL_GIORNO = 5;           // il tempo che faceva davvero quel giorno (nucleo/clima.hpp)
 Meteo tempo_numero(int k);                     // 0 sereno, 1 gelo, 2 tramontana, 3 pioggia, 4 afa: sempre quello, per chi vuole scegliere
 int primo_giorno();                            // da quando il fronte è sul Piave, e fino a quando ci resta
 int ultimo_giorno();
+int armistizio();               // il 4 novembre 1918: fin lì arriva una missione scritta
 int ultimo_volo();
 
 struct Tappa {
@@ -85,6 +88,7 @@ struct Ordine {
     double usura = 0;                          // il motore: 0 appena revisionato, 1 quando la revisione è scaduta, 2 molto dopo
     std::string pittura;                       // il segno sul nostro aereo; vuoto: la livrea del tipo
     bool sul_serio = false;                    // carriera: quello che succede al corpo di chi gioca resta scritto
+    Regole regole;                             // il grado di difficoltà: chi c'è di là è più o meno bravo
     double teli_da = 0, teli_a = 0;            // ora solare: da quando a quando i segnali restano stesi
     static Ordine scrivi(Compito c, int aereo, int tempo, int avversari, bool da_terra, std::uint64_t seme, int giorno = -1, double ora = -1, int carico = CARICO_DEL_COMANDO, const Provenienza* sede = nullptr, const std::vector<Retrovia>* retro = nullptr, const Disegno* vuole = nullptr, const Linea* linea = nullptr);  // giorno e ora: −1, li sceglie il comando
 };
@@ -214,6 +218,7 @@ private:
         Impiego che = Impiego::pattuglia;
         V3 meta, cerca;                        // cerca: dove gli hanno detto di guardare
         bool ha_cerca = false, combattuto = false, lavorato = false;
+        bool scontato = false;                 // il grado di difficoltà gli è già stato tolto o aggiunto
         double nato = 0, finito_a = -1, visto = -1e9, occhi = 0.5, disciplina = 0.55, lasciato = -1e9, giri = 0;
         int rifiutata = -1;                    // una preda che non vale il rischio
         int posto = 0;                         // nella nostra pattuglia, da 1; 0: non ne fa parte
@@ -225,6 +230,8 @@ private:
     };
     struct Ondata { double raggio = 5000; V3 dove; int quanti = 1; double bravura = 0.6; bool fatta = false; };
     std::vector<Volante> chi_;
+    void fa_gli_sconti(Scena& z);
+    std::size_t sconti_fuoco_ = 0, sconti_nidi_ = 0;
     bool radunata_ = false;
     Schiera schiera_ = Schiera::cuneo;
     Condotta condotta_;
@@ -246,6 +253,7 @@ private:
     std::vector<int> mezzi_, parcheggiati_, crivelli_;    // crivelli_: i colpi presi da ciascun aereo in fila
     std::size_t centri_ = 0;
     int fuori_ = 0, mezzi_fuori_ = 0, aerei_fuori_ = 0, tele_fuori_ = 0, campate_ = 0, gia_tele_ = 0, gia_campate_ = 0, caduti_ = 0, persi_ = 0, interi_ = 0;
+    std::vector<int> gia_rotti_;       // per ogni ponte: le campate che mancavano già
     std::array<bool, 12> prese_{};
     bool mani_mie_ = false;                    // almeno una lastra l'ha fatta chi gioca
     int passaggio_ = 0;                        // 0 fuori dalla striscia, 1 dentro
@@ -341,7 +349,7 @@ private:
     bool croce_ = false, croce_mezzo_ = false, croce_casa_ = false;
     void guarda_croci(const Scena& z);
     void dillo(std::string s) { dice = std::move(s); }
-    void osservatore(std::string s) { dice = "l'osservatore: «" + std::move(s) + "»"; }
+    void osservatore(std::string s) { dice = (aereo_solitario(ordine.aereo) ? "fra voi: «" : "l'osservatore: «") + std::move(s) + "»"; }
     bool ci_vede(const Scena& z) const;        // l'osservatore è in sé e non si è dentro una nube
     void fotografa(Scena& z);
     void tira(Scena& z);

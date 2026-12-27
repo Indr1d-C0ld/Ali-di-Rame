@@ -148,6 +148,14 @@ void Velivolo::lubrifica(double dt, Ambiente& a, double) {
     if (secco > 0.6 && prima < 0.05 && m.usura >= 0.05) scrivi("la pressione dell'olio è a zero" + suo(), Evento::Peso::grave);
     if (prima < 0.35 && m.usura >= 0.35) scrivi(il_motore() + " batte: le bronzine se ne vanno", Evento::Peso::grave);
     const bool c_motore = id.motore >= 0 && parti[S(id.motore)].attiva;
+    // una valvola che si brucia: il cilindro perde colpi, e dopo un po' tace. Col gas tolto dura di più [i guasti F, i tempi S]
+    if (c_motore && scheda_->motore.valvole_h > 0 && !rottame && m.giri > 20 && !m.cilindri.empty()) {
+        const double sforzo = std::clamp(m.coppia_motore / m.coppia0, 0.0, 1.2) * gira;
+        if (a.caso->uniforme() < dt * scheda_->motore.valvole_h / 3600 * (0.1 + 0.9 * sforzo * sforzo)) {
+            const std::size_t j = static_cast<std::size_t>(a.caso->uniforme() * static_cast<double>(m.cilindri.size())) % m.cilindri.size();
+            if (m.cilindri[j] && m.salute[j] > 0.92) m.salute[j] = 0.82, scrivi("una valvola non chiude più: il cilindro " + std::to_string(j + 1) + " perde colpi" + suo(), Evento::Peso::grave);
+        }
+    }
     // il riduttore: denti cementati male, e un olio che non ci arriva. Comincia con un urlo; col gas tolto regge fino a casa, a tutto gas dura un paio di minuti [i guasti F, i tempi S]
     if (c_motore && m.riduzione != 1 && !m.scollegato && !rottame && m.giri > 20) {
         const double sforzo = std::clamp(m.coppia_motore / m.coppia0, 0.0, 1.2) * gira;

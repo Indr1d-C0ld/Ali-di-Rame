@@ -81,7 +81,7 @@ struct Sfida {
 };
 
 // Com'è finita ogni volta. Il fronte vivo non ne sa niente: chi muore in un duello, all'albo è ancora al suo posto
-struct Partita { std::string id; int lato = 0, esito = 0, secondi = 0, vittorie = 0; bool lento = false; };      // lento: volato sotto la velocità vera, il suo tempo non è un primato
+struct Partita { std::string id; int lato = 0, esito = 0, secondi = 0, vittorie = 0; bool lento = false; };      // lento: volato sotto la velocità vera, o con gli aiuti di un grado più facile: il suo tempo non è un primato
                                                                                                                    // esito: 0 interrotto, 1 vinto, 2 perso, 3 niente di fatto
 struct LibroDuelli {
     std::string dove;

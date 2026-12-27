@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstdio>
 
+#include "nucleo/guerra.hpp"
 #include "nucleo/retrovie.hpp"
 #include "nucleo/sortita.hpp"
 
@@ -35,6 +36,7 @@ Retro retro_di(Che c) {
         case Che::parco: return Retro::parco;
         case Che::treno: return Retro::treno;
         case Che::ospedale: return Retro::ospedale;
+        case Che::colonna: case Che::fanteria: return Retro::convoglio;
         default: return Retro::deposito;
     }
 }
@@ -81,6 +83,12 @@ void Sortita::prepara_a_terra(Scena& z) {
                 x.tipo = retro_di(r.che), x.p = r.p, x.prua = r.prua, x.nostra = r.nostra, x.quanti = quanti, x.seme = static_cast<std::uint32_t>(seme + 7 * i + 11);
                 x.raggio = x.tipo == Retro::accampamento ? 85 : x.tipo == Retro::deposito ? 80 : x.tipo == Retro::parco ? 60 : x.tipo == Retro::treno ? 5.2 * quanti : 62;
                 if (x.tipo == Retro::treno) sui_binari(Teatro::piave(), x.p, x.prua, 80);
+                if (x.tipo == Retro::convoglio) {      // sulla strada, già in fila quando si arriva
+                    const bool fanti = r.che == Che::fanteria;
+                    const double coda = (fanti ? 9.5 : 13.5) * quanti;
+                    x.marcia.via = guerra::strada(r.p, r.b), x.marcia.vel = fanti ? 1.15 : 1.25, x.marcia.fanti = x.marcia.ponte = fanti;
+                    x.raggio = coda / 2 + 8, x.p = x.marcia.via.front(), x.marcia.parte = z.t - coda / x.marcia.vel;
+                }
                 roba_[i] = static_cast<int>(z.retrovie.size()), z.retrovie.push_back(std::move(x));
             }
         }
@@ -93,6 +101,7 @@ void Sortita::prepara_missione(Scena& z) {
     spia_messa_ = true;                        // qui non si manda in aria nessuno che non sia scritto
     ordine.lavoro = static_cast<int>(ordine.tappe.size()) - 1;
     parte_ = z.t;
+    if (std::any_of(s.scopi.begin(), s.scopi.end(), [](const auto& q) { return q.che == Meta::rifornisci; })) carichi_ = ceste_di(ordine.aereo);
     for (int giro = 0; giro < 2; ++giro)       // prima chi sa dove va, poi chi lo accompagna
         for (int i = 0; i < static_cast<int>(s.voli.size()); ++i)
             if (s.voli[S(i)].entra == 0 && (s.voli[S(i)].fa == Scenario::Volo::Fa::scorta) == (giro == 1)) entra_volo(z, i);
@@ -116,6 +125,7 @@ void Sortita::entra_volo(Scena& z, int i) {
         const double fila = (n + 1) / 2, lato = n % 2 ? 1 : -1;
         Ruolo_ r = capo >= 0 ? Ruolo_::gregario : Ruolo_::pattuglia;
         if (biposto && v.fa == Fa::rotta) r = Ruolo_::ricognitore;
+        else if (biposto && v.fa == Fa::assalto) r = Ruolo_::pattuglia;      // ognuno porta le sue bombe sul bersaglio
         else if (v.fa == Fa::scorta && c_e) r = Ruolo_::gregario;
         else if (v.fa == Fa::caccia && v.rotta.empty() && capo < 0) r = Ruolo_::caccia;
         auto& k = metti_volante(z, v.aereo, v.p - av * (55 * fila) + si * (lato * 60 * fila) + V3{0, 0, 30 * fila}, v.prua, r, std::max(0.05, v.bravura - 0.05 * n));
@@ -126,8 +136,15 @@ void Sortita::entra_volo(Scena& z, int i) {
             k.r.nervi = 0.35 + 0.55 * v.bravura;
         } else if (v.fa == Fa::assalto && v.di >= 0) {
             const auto& b = s.robe[S(v.di)];
-            k.che = b.che == Che::pallone ? Impiego::pallone : biposto ? Impiego::bombardamento : Impiego::assalto, k.meta = b.p;
-            k.via = v.rotta, k.via.push_back({b.p.x, b.p.y, b.che == Che::pallone ? b.quota + 330 : biposto ? 650.0 : 420.0});
+            k.che = b.che == Che::pallone ? Impiego::pallone : biposto ? Impiego::bombardamento : Impiego::assalto, k.meta = b.che == Che::ponte ? (b.p + b.b) * 0.5 : b.p;
+            k.via = v.rotta, k.via.push_back({k.meta.x, k.meta.y, b.che == Che::pallone ? b.quota + 330 : biposto ? 650.0 + 40 * n : 420.0});
+            if (biposto) k.meta = k.meta + V3{z.caso.uniforme(-1, 1) + z.caso.uniforme(-1, 1), z.caso.uniforme(-1, 1) + z.caso.uniforme(-1, 1), 0} * (10 * (1.2 - v.bravura));      // chi mira, mira a occhio [S]
+            if (b.che == Che::ponte && biposto) {      // un ponte si prende per il lungo: ci si mette in asse da lontano, dalla parte da cui si viene
+                V3 asse = unita(V3{b.b.x - b.p.x, b.b.y - b.p.y, 0});
+                if (punto(k.meta - v.p, asse) < 0) asse = asse * -1.0;
+                const V3 q = k.via.back();
+                k.via.pop_back(), k.via.push_back(q - asse * 2600.0), k.via.push_back(q), k.via.push_back(q + asse * 2200.0);
+            }
             if (b.che == Che::pallone) for (auto& a : z.corpi[S(k.corpo)].armi) if (!a.mobile) a.cartucce = {Munizione::incendiaria, Munizione::ordinaria, Munizione::tracciante};
         } else if (r == Ruolo_::caccia) k.cerca = v.fa == Fa::caccia ? z.corpi[0].pos : v.p, k.ha_cerca = true, k.visto = z.t;
         else if (r == Ruolo_::pattuglia) {
@@ -150,6 +167,8 @@ int Sortita::guasta(const Scena& z, int roba) const {
         default: break;
     }
     const auto& r = z.retrovie[S(i)];
+    if (r.marcia.fanti) return static_cast<int>(std::count_if(r.cose.begin(), r.cose.end(), [](const Cosa& c) { return c.paura > 0 || c.caduti; }));      // plotoni nei fossi
+    if (r.tipo == Retro::convoglio) return r.fuori();
     return static_cast<int>(std::count_if(r.cose.begin(), r.cose.end(), [&](const Cosa& c) { return vale(r.tipo, c.tipo) && rotta(c); }));
 }
 
@@ -162,6 +181,12 @@ V3 Sortita::pezzo_vicino(const Scena& z, int roba) const {
     V3 m = s.p;
     if (s.che == Che::contraerea || s.che == Che::nido) return m;
     double d = 1e18;
+    if (const auto& r = z.retrovie[S(i)]; r.tipo == Retro::convoglio) {      // cammina: si mira al mezzo di quelli ancora in fila
+        V3 somma{};
+        int n = 0;
+        for (const auto& c : r.cose) if (r.marcia.fanti ? c.paura <= 0 && !c.caduti : !rotta(c)) somma = somma + c.pos, ++n;
+        return n ? somma * (1.0 / n) : r.p;
+    }
     for (const auto& c : z.retrovie[S(i)].cose)
         if (vale(z.retrovie[S(i)].tipo, c.tipo) && !rotta(c)) if (const double q = piano(c.pos, s.p); q < d) d = q, m = c.pos;
     return m;
@@ -179,7 +204,7 @@ int Sortita::corpo_cercato(const Scena& z, const Scenario::Scopo& q) const {
     for (const auto& k : chi_) {
         const auto& v = z.corpi[S(k.corpo)];
         if (v.lontano || k.contato || k.in_salvo) continue;
-        if (q.chi >= 0 ? std::find(voli_[S(q.chi)].begin(), voli_[S(q.chi)].end(), k.corpo) == voli_[S(q.chi)].end() : k.nostro) continue;
+        if (q.chi >= 0 && !q.cosa ? std::find(voli_[S(q.chi)].begin(), voli_[S(q.chi)].end(), k.corpo) == voli_[S(q.chi)].end() : k.nostro) continue;
         if (const double l = norma(v.pos - z.corpi[0].pos); l < d) d = l, m = k.corpo;
     }
     return m;
@@ -197,15 +222,20 @@ V3 Sortita::dove_adesso(const Scena& z, bool* a_terra, std::string* nome) const 
         if (nome) *nome = ordine.scenario->robe[S(q.chi)].nome;
         return pezzo_vicino(z, q.chi);
     }
-    if (q.che == Meta::raggiungi) {
-        if (nome) *nome = q.testo.empty() ? "il punto da raggiungere" : q.testo;
+    if (q.che == Meta::raggiungi || q.che == Meta::rifornisci) {
+        if (nome) *nome = q.testo.empty() ? q.che == Meta::rifornisci ? "chi aspetta i viveri" : "il punto da raggiungere" : q.testo;
         return {q.p.x, q.p.y, ultima.p.z};
     }
     if (q.che == Meta::abbatti || q.che == Meta::proteggi)
         if (const int c = corpo_cercato(z, q); c >= 0) {
-            if (nome) *nome = q.chi >= 0 ? ordine.scenario->voli[S(q.chi)].nome : "il nemico";
+            if (nome) *nome = q.chi >= 0 && !q.cosa ? ordine.scenario->voli[S(q.chi)].nome : "il nemico";
             return z.corpi[S(c)].pos;
         }
+    if (q.che == Meta::proteggi && q.cosa) {      // nessuno in vista: si resta sopra
+        if (nome) *nome = ordine.scenario->robe[S(q.chi)].nome;
+        const auto& b = ordine.scenario->robe[S(q.chi)];
+        return {b.p.x, b.p.y, ultima.p.z};
+    }
     return ultima.p;
 }
 
@@ -254,6 +284,20 @@ void Sortita::conta_missione(Scena& z) {
     const auto arriva = [&](int volo) {        // può ancora entrare?
         return voli_[S(volo)].empty() && (s.voli[S(volo)].entra >= 0 || std::any_of(s.eventi.begin(), s.eventi.end(), [&](const auto& e) { return e.entra == volo && !successi_[static_cast<std::size_t>(&e - s.eventi.data())]; }));
     };
+    for (auto& l : z.lanci) {                  // le ceste arrivate a terra
+        if (!l.a_terra() || l.contato || l.che != Lancio::Che::cesta) continue;
+        l.contato = true;
+        const bool acqua = Teatro::piave().terreno(l.p.x, l.p.y) == Terreno::acqua;
+        for (std::size_t i = 0; i < s.scopi.size(); ++i) {
+            const auto& q = s.scopi[i];
+            if (q.che != Meta::rifornisci) continue;
+            const double d = piano(l.p, q.p);
+            if (acqua) voci_.push_back("una cesta è finita nel fiume");
+            else if (!l.intero()) voci_.push_back("una cesta si è sfasciata a terra");
+            else if (d > q.raggio) voci_.push_back(f("una cesta è caduta %.0f metri fuori: non andranno a prenderla", d - q.raggio));
+            else if (scopi_[i].tempo += 1; scopi_[i].stato == 0) voci_.push_back(f("una cesta è fra i nostri: %.0f su %.0f", scopi_[i].tempo, q.quanti));
+        }
+    }
     double somma = 0;
     int necessari = 0, fatti_ = 0, falliti = 0, da_fare = 0;
     for (std::size_t i = 0; i < s.scopi.size(); ++i) {
@@ -275,6 +319,17 @@ void Sortita::conta_missione(Scena& z) {
                 const int n = guasta(z, q.chi);
                 a.quanto = std::min(1.0, static_cast<double>(n) / q.quanti);
                 if (n >= q.quanti) a.stato = 1;
+            } else if (q.che == Meta::rifornisci) {
+                a.quanto = std::min(1.0, a.tempo / q.quanti);
+                if (a.tempo >= q.quanti) a.stato = 1;
+                else no |= carichi_ + a.tempo + static_cast<double>(std::count_if(z.lanci.begin(), z.lanci.end(), [](const Lancio& l) { return !l.contato; })) < q.quanti;
+            } else if (q.che == Meta::proteggi && q.cosa) {      // resta in piedi finché non c'è più nessuno che possa colpirla
+                const bool nemici_ = std::any_of(chi_.begin(), chi_.end(), [&](const Volante& c) { return !c.nostro && !c.contato && !c.in_salvo && (c.che == Impiego::bombardamento || c.che == Impiego::assalto) && !c.lavorato && c.passo < c.via.size() && c.a.fa != Avversario::Fa::rientra; });
+                bool altri = false;
+                for (std::size_t v = 0; v < s.voli.size(); ++v) altri |= s.voli[v].fa == Scenario::Volo::Fa::assalto && s.voli[v].di == q.chi && arriva(static_cast<int>(v));
+                no = guasta(z, q.chi) >= q.quanti;
+                if (!no && ((!nemici_ && !altri) || tornati_ || scaduto)) a.stato = 1;
+                a.quanto = a.stato ? 1 : 0;
             } else if (q.che == Meta::proteggi) {
                 int giu = 0, salvi = 0, su = 0;
                 stato_di(q.chi, giu, salvi, su);
@@ -333,11 +388,20 @@ Comandi Sortita::lavora_missione(Scena& z, Velivolo& v, const std::function<Coma
     if (i < 0) return gira();
     const auto& q = ordine.scenario->scopi[S(i)];
     if (q.che == Meta::raggiungi) return vai(q.p, ultima.z, 0.90 * vmax);
+    if (q.che == Meta::rifornisci) {               // bassi, contro la meta; chi la manca torna indietro
+        const double l = piano(q.p, v.pos), e = piano(cadrebbe(z), q.p);
+        pilota_.scesa = 6;
+        if (e < 0.55 * q.raggio && v.pos.z < 420) tira_la_leva(z);
+        if (l < 500 && giro_ == 0) giro_ = 1;
+        if (l > 1500) giro_ = 0;
+        const V3 meta = giro_ ? v.pos + unita(V3{v.vel.x, v.vel.y, 0}) * 1500 : q.p;
+        return vai(meta, l < 3500 ? 260.0 : ultima.z, 0.75 * vmax);
+    }
     if (q.che == Meta::abbatti || q.che == Meta::proteggi) {
         const int c = corpo_cercato(z, q);
         if (c < 0) return gira();
         const auto& b = z.corpi[S(c)];
-        if (q.che == Meta::abbatti) return vai(b.pos + b.vel * 10, b.pos.z + 150, 60);
+        if (q.che == Meta::abbatti || q.cosa) return vai(b.pos + b.vel * 10, b.pos.z + 150, 60);
         Volante finto;
         finto.p = pilota_;
         const Comandi k = segue(z, finto, v, b, {-60, 70, 90});

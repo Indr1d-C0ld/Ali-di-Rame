@@ -1,0 +1,257 @@
+# R.E.8 della Royal Aircraft Factory, ricognitore britannico. Fonti e misure: docs/ricerca/41_re8.md
+# L'origine è all'11% dietro il quarto di corda medio; le misure [M] vengono dal disegno in tre viste, in scala sull'apertura
+nome = "R.E.8"
+sigla = "R.E.8"
+nazione = "gran_bretagna"
+
+[storia]                                  # prova ufficiale del settembre 1917, senza bombe [F]
+vmax_kmh = 170.0                          # 166 a 1524 m, 164 a 1981, 155 a 3048 [F]; al suolo [S]
+salita = [[1524.0, 685.0], [1981.0, 950.0], [3048.0, 1745.0]]   # [F]
+tangenza = 4115.0                         # 13.500 piedi [F]
+
+[masse]                                   # vuoto 818, carico 1215 kg senza bombe [F]; la divisione fra i pezzi è [S]
+motore = 290.0
+elica = 26.0
+cofano = 24.0
+castello = 42.0
+fusoliera = 108.0
+ala_superiore = 82.0
+ala_inferiore = 58.0
+montanti = 15.0
+cavi = 13.0
+cabane = 8.0
+impennaggi = 30.0
+carrello = 48.0
+pattino = 5.0
+serbatoi = 30.0
+comandi = 20.0
+pilota = 81.5                             # equipaggio 163 kg [F]
+osservatore = 81.5
+arma = 12.5 
+munizioni = 13.0
+equipaggiamento = 32.0                    # radio, macchina fotografica, razzi da segnale: carico militare 84 kg in tutto [F]
+benzina_l = 204.0                         # benzina e olio 161 kg [F], di cui l'olio 16 litri [C]
+olio_l = 16.0
+acqua_l = 0.0                             # raffreddato ad aria
+
+[limiti]
+rottura_g = 5.6                           # [S]
+rottura_g_negativi = 2.6
+picchiata_rottura_kmh = 285.0             # [S]
+
+[leve]                                    # stabile e pesante: non è fatto per girare [F]
+sforzo = [1.25, 1.10, 1.10]
+prontezza = 0.10
+
+[profilo]                                 # RAF 14
+pendenza = 5.6
+alfa0 = -3.6
+cl_max = 1.25
+cl_min = -0.80
+cd0 = 0.013
+cm0 = -0.065
+cd_porta = 0.006
+
+[ala_superiore]
+semiapertura = 6.49                       # 42 piedi e 7 [F]
+corda = 1.676                             # 5 piedi e mezzo [F]
+semicentro = 0.70                         # [M]
+montante_y = 3.24                         # [M]: una campata sola, e più di tre metri di sbalzo
+x_attacco = 0.91                          # scalamento 61 cm [F]
+z = 0.91                                  # [M]
+diedro = 3.5                              # [F]
+incidenza = 4.0                           # [F]
+longheroni = [0.177, 0.637]               # [M]
+alettoni = true
+inizio_alettone = 3.26
+corda_alettone = 0.36                     # [M]
+presa_alettone = 0.62                     # [S]
+rastremata = true
+svaso = 0.56                              # sopra il pilota il bordo d'uscita è tagliato [M]
+fondo_svaso = 0.28
+piena = 0.985                             # con questo tornano i 35,07 m² [F]
+
+[ala_inferiore]
+semiapertura = 4.97                       # 32 piedi e 7 e mezzo [F]
+corda = 1.676
+semicentro = 0.36
+montante_y = 3.24
+x_attacco = 0.24
+z = -0.62                                 # [M]; dalle fotografie l'ala si attacca ai correnti bassi
+diedro = 3.5
+incidenza = 4.0
+longheroni = [0.177, 0.637]
+alettoni = true
+inizio_alettone = 3.26
+corda_alettone = 0.36
+presa_alettone = 0.48
+rastremata = true
+svaso = 1.16                              # l'incavo per guardare giù [M]
+fondo_svaso = 0.36
+
+[coda]
+x_stabilizzatore = -4.935
+z_stabilizzatore = 0.40
+semiapertura = 2.13                       # 14 piedi [F]
+corda_stabilizzatore = 0.64               # 24 piedi quadrati [F]
+corda_equilibratore = 0.52
+incidenza = 1.0                           # il pilota la regola con una ruota [F]
+x_deriva = -4.86
+altezza = 1.40
+corda_deriva = 0.74
+corda_timone = 0.66
+z_deriva = 0.21
+piena_deriva = 0.62                       # dopo i primi incidenti la deriva fu allargata [F]; quanto è [M]
+
+[fusoliera]
+stile = "re8"
+x_muso = 2.32
+x_abitacolo = -0.05
+x_osservatore = -1.50                     # il centro del cerchio [M]
+z_osservatore = -0.06
+z_pilota = -0.10
+x_posteriore = -1.98
+x_coda = -3.30
+x_fine = -5.20
+semilarghezza = 0.35
+semialtezza = 0.50
+resistenza_perforata = 0.80               # traliccio di abete e filo, coperto di tela
+sezioni = [                               # x, mezza larghezza, dorso, ventre, squadratura [M]
+  [2.32, 0.200, -0.02, -0.34, 3.0],
+  [2.10, 0.300, 0.02, -0.42, 4.0],
+  [1.60, 0.322, 0.03, -0.50, 5.0],
+  [1.10, 0.325, 0.04, -0.545, 5.5],
+  [1.08, 0.325, 0.47, -0.545, 5.5],
+  [0.00, 0.350, 0.48, -0.575, 5.5],
+  [-1.07, 0.355, 0.47, -0.575, 5.5],
+  [-1.98, 0.352, 0.41, -0.45, 5.5],
+  [-3.30, 0.250, 0.45, -0.17, 5.5],
+  [-4.40, 0.140, 0.49, 0.08, 5.0],
+  [-5.20, 0.022, 0.50, 0.22, 3.0],
+]
+
+[cabane]
+x_davanti = 0.63
+z_davanti = -0.50                         # scendono fuori dalla fusoliera fino al corrente basso [M]
+x_dietro = -0.17
+z_dietro = 0.10
+y = 0.38
+
+[carrello]
+x = 0.56                                  # [M]
+z_asse = -1.45
+semicarreggiata = 0.88
+raggio_ruota = 0.38
+corsa = 0.13
+discesa_rottura = 3.6
+z_pattino = -0.14
+x_pattino = -5.48
+gamba_davanti = 0.04
+gamba_dietro = -0.60
+
+[motore]
+tipo = "a_v"
+nome = "R.A.F. 4a"
+cilindri = 12
+cavalli = 150.0                           # [F]
+giri = 1800.0                             # [F]
+riduzione = 0.5                           # l'elica sta sul prolungamento dell'asse a camme, e gira la metà [F]
+sinistrorsa = true                        # vista dal posto di pilotaggio, dalla freccia del disegno [M]
+pale = 4                                  # [F]
+z_elica = 0.08                            # [M]
+z_albero = -0.24                          # [S]
+mezzo_angolo = 30.0                       # due file a sessanta gradi [F]
+inerzia = 5.5                             # [S]
+x = 1.66
+raggio = 0.38
+lungo = 0.50
+diametro_elica = 2.85                     # [M]
+rende = 0.59                              # [S], perché la salita sia quella della prova
+stallo = 0.05
+consumo_kg_h = 36.0                       # quattro ore e un quarto con 147 kg [C]
+olio_kg_h = 3.4
+
+[olio]
+x = 0.92
+y = 0.0
+z = -0.28
+
+[[serbatoi]]                              # subito dietro il motore: negli urti si rompeva, e prendeva fuoco [F]
+nome = "serbatoio principale"
+x = 0.60
+y = 0.0
+z = -0.12
+sx = 0.30
+sy = 0.28
+sz = 0.30
+parte = 0.84
+pressione = true
+
+[[serbatoi]]
+nome = "serbatoio a caduta"
+x = 0.60
+y = 0.0
+z = 0.30
+sx = 0.30
+sy = 0.18
+sz = 0.10
+parte = 0.16
+
+[bombe]
+nome = "due da 112 libbre"
+quante = 2                                # 2×112, 4×65 o 8×20 libbre [F]
+kg = 50.8
+x = -0.20
+y = 0.0
+z = -0.72
+tipo = "mina"
+esplosivo = 0.25
+resistenza = 0.05
+nelle_prestazioni = false
+a_richiesta = true
+
+[[carichi]]
+nome = "quattro da 65 libbre"
+bombe = [[4, 29.5, "mina", 0.40]]         # [F]; il riempimento [S]
+
+[[carichi]]
+nome = "otto Cooper da 20 libbre"
+bombe = [[8, 10.9, "schegge", 0.18]]      # [F]
+
+[[armi]]
+nome = "Vickers sul fianco"               # fuori dalla fusoliera, a sinistra, bassa: col comando idraulico Constantinesco [F]
+colpi = 250
+cadenza = 500.0
+v0 = 744.0
+massa_g = 11.3
+calibro_mm = 7.9
+frena_km = 0.9
+si_rovescia = 1.0
+giri_colpo = 1.5                          # [S]
+fascia_giri = [350, 1900]
+gelo = [-16, -42]
+x = 0.20
+y = 0.42                                  # [M]
+z = -0.09
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante", "ordinaria"]   # [S]
+
+[[armi]]
+nome = "Lewis dell'osservatore"
+colpi = 485                               # cinque tamburi da 97 [S]
+cadenza = 550.0
+v0 = 744.0
+massa_g = 11.3
+calibro_mm = 7.9
+frena_km = 0.9
+si_rovescia = 1.0
+gelo = [-22, -48]
+x = -1.50
+y = 0.0
+z = 0.66
+cerchio = 0.40                            # anello Scarff [F]; raggio [M]
+mobile = true
+caricatore = 97
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante", "ordinaria"]
+
+[aspetto]
+livrea = "re8_34"

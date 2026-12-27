@@ -81,6 +81,7 @@ void Volo::ricomincia(int aereo, bool campo) {
         const Quat giro = Quat::asse({0, 0, 1}, g + 2.5 - 0.9);
         b.q = giro * b.q, b.vel = giro.ruota(b.vel);
         lui_.bravura = duello_ == 1 ? 0.22 : duello_ == 2 ? 0.6 : 0.95, lui_.prudenza = duello_ == 3 ? 0.35 : 0.5;
+        lui_.bravura = std::clamp(lui_.bravura * pref_.regole.nemici, 0.05, 1.0);
         lui_.casa = aereo_nostro(aereo) ? 0.9 : 0.9 - PI, io_.casa = lui_.casa + PI, io_.bravura = 0.7;   // il nostro di là è il loro di qua
         ++partita_;
     }
@@ -90,7 +91,8 @@ void Volo::ricomincia(int aereo, bool campo) {
 void Volo::comincia() {
     const V3 f = z_->corpi[0].q.ruota({1, 0, 0});
     camera_ = V3{f.x, f.y, 0} * -11.5 + V3{0, 0, 2.8};
-    lento_ = false;
+    lento_ = aiutato_ = false, stallo_t_ = 0, istruttore_ = {};
+    regola_il_mio();
     bx_ = by_ = bz_ = 0, corsa_ = 1, annuncio_t_ = 0, gin_ = {}, lavagna_ = false, dito_ = 1;
     posto_ = 0, tocco_fino_ = -1, colpi_dietro_ = -1, dietro_visto_.clear(), giu_visto_.clear(), giu_ = false, sgancio_ = 0;
     botte_.clear(), cabine_.clear();
@@ -101,11 +103,27 @@ void Volo::comincia() {
     ascolto_.azzera(), testa_x_ = testa_y_ = posa_giro_ = posa_alzo_ = 0;
 }
 
+void Volo::lezione(Lezione::Tema t, int aereo) {
+    const Ordine o = Lezione::ordine(t, aereo);
+    sortita(o);
+    lez_ = std::make_unique<Lezione>(t, o), aiuto_era_ = aiuto_, aiuto_ = false;      // al posto dell'elenco dei tasti c'è il quaderno
+    if (o.da_terra) manetta_ = 0;
+}
+bool Volo::meta(V3& dove, std::string& nome) const {
+    if (lez_) return lez_->meta(dove, nome);
+    if (!sor_) return false;
+    return dove = sor_->prossima(*z_), nome = sor_->prossima_nome(), true;
+}
+// Una mano che impedisce lo stallo non può insegnarlo
+Regole::Mano Volo::mano() const { return lez_ && (lez_->tema == Lezione::Tema::stallo || lez_->tema == Lezione::Tema::acrobazia) ? Regole::Mano::nessuna : pref_.regole.mano; }
+
 void Volo::sortita(const Ordine& o) {
+    if (lez_) aiuto_ = aiuto_era_, lez_.reset();
     aereo_ = o.aereo, campo_ = dal_campo_ = false, duello_ = 0, vista_ = std::min(vista_, 3), botti_ = impatti_ = spari_letti_ = 0, spari_ = {}, raffica_ = 0;
     parco_ = {}, siti_[0] = siti_[1] = {}, avieri_ = {}, arredi_ = {}, base_ = -1, rientra_ = tagliato_ = auto_ = false;
     fumi_ = std::make_unique<Fumi>(5), visti_.clear();
     sor_ = std::make_unique<Sortita>(o), scritte_ = false;
+    sor_->ordine.regole = pref_.regole;
     if (o.duello || o.scenario) z_ = sor_->apri(nullptr);      // un duello sta fuori dalla guerra: niente fronte attorno, niente buche, e all'albo non succede nulla
     else if (fronte_) {            // il mondo si porta a quell'ora: chi è già caduto oggi non lo si incontra, e le sue buche ci sono
         fronte_->porta(o.giorno, o.solare()), sor_->fronte = fronte_;
@@ -128,7 +146,8 @@ void Volo::chiudi_i_conti() {
 }
 
 void Volo::da_capo() {
-    if (sor_) sortita(Ordine(sor_->ordine));
+    if (lez_) lezione(Lezione::Tema(lez_->tema), aereo_);
+    else if (sor_) sortita(Ordine(sor_->ordine));
     else ricomincia(aereo_, campo_);
 }
 
@@ -154,6 +173,7 @@ void Volo::motore() {
     else if (a.fase == Avieri::Fase::nessuno) cartello(sor_ ? "si è già in volo" : "gli avieri sono a terra: {dal_campo} per partire dal campo");
 }
 void Volo::rientro() {
+    if (lez_) return cartello("a scuola si rientra quando lo dice l'istruttore");
     if (sor_) {                    // si rinuncia, o si è finito: da qui in poi la rotta è quella di casa
         if (sor_->a_casa) auto_ = !auto_, cartello(auto_ ? "automatico" : "ai comandi");
         else sor_->a_casa = true, cartello("si torna a " + sor_->ordine.casa + (auto_ ? "    ci pensa l'automatico" : "    L ancora: l'automatico vi riporta"));
@@ -594,7 +614,7 @@ void Volo::tocca(const Tasti& t) {
 
 Comandi Volo::guida(Scena& z) {
     auto& v = z.corpi[0];
-    const Comandi c = sor_ ? sor_->da_solo(z) : da_solo(v);
+    const Comandi c = lez_ && !lez_->finita() ? lez_->mostra(z, sor_->avieri) : sor_ ? sor_->da_solo(z) : da_solo(v);
     if (!posto_ || z.t > tocco_fino_ || v.a_terra || !v.comandabile() || !v.gira_qualcosa(30)) return c;
     agli_ordini_.prua = tocco_prua_, agli_ordini_.quota = tocco_quota_, agli_ordini_.velocita = 0.90 * v.scheda().storia.vmax_kmh / 3.6;
     Comandi k = agli_ordini_.comanda(v);
@@ -624,11 +644,46 @@ void Volo::bossoli() {
     if (const Moschetto* q = v.imbracciato(posto_); alla_mitragliatrice() && (q ? q->coperta : m->coperta) && cartello_t_ <= 0) cartello("non si spara: in mezzo c'è il vostro aereo");
 }
 
+void Volo::regola_il_mio() { mio_().mai_inceppa = !pref_.regole.inceppa, mio_().nastri_senza_fine = pref_.regole.nastri_senza_fine; }
+
+// Un nome e una distanza sopra chi è vicino; e, per chi impara, la crocetta dove mandare i colpi: il punto dove lui sarà quando arrivano
+void Volo::segni(Pittore& p) {
+    if (pref_.regole.segni == Regole::Segni::nessuno || a_terra() || chinato()) return;
+    const auto& v = z_->corpi[0];
+    Tela& t = p.tela();
+    const Velivolo* bersaglio = nullptr;
+    double d_ = 450;
+    for (const auto& c : z_->corpi) {
+        if (&c == &v || c.lontano || c.rottame || c.a_terra || !c.pilota.presente) continue;
+        const double d = norma(c.pos - p.occhio().pos);
+        const bool suo = e_italiana(c.scheda().nazione) != e_italiana(v.scheda().nazione);
+        double x = 0, y = 0, z = 0;
+        if (d > 3000 || (z_->amb.meteo && z_->meteo.velo(v.pos, c.pos) > 0.7) || !p.occhio().proietta(c.pos + V3{0, 0, 2.6 + d * 0.012}, x, y, z)) continue;
+        if (x < 40 || x > LARGHEZZA_TELA - 40 || y < 20 || y > ALTEZZA_TELA - 60) continue;
+        piccolo_.disegna(t, static_cast<int>(x), static_cast<int>(y) - 8, c.scheda().nome + (d > 950 ? "  " + std::to_string(static_cast<int>(std::lround(d / 100))) + "00 m" : "  " + std::to_string(static_cast<int>(std::lround(d / 10))) + "0 m"), suo ? 5 : 1, Allinea::centro, 0);
+        if (suo && d < d_ && punto(unita(c.pos - v.pos), v.q.ruota({1, 0, 0})) > 0.75) d_ = d, bersaglio = &c;
+    }
+    if (pref_.regole.segni != Regole::Segni::anticipo || !bersaglio || vista_ != 2 || posto_) return;
+    const Arma* a = nullptr;
+    for (const auto& q : v.armi) if (!q.mobile && !a) a = &q;
+    if (!a) return;
+    double tempo = 0;
+    V3 la = bersaglio->pos;
+    for (int i = 0; i < 4; ++i) tempo = norma(la - v.pos) / std::max(200.0, a->v0 + v.velocita) * (1 + 0.5 * a->k * norma(la - v.pos)), la = bersaglio->pos + (bersaglio->vel - v.vel) * tempo + V3{0, 0, 0.5 * G0 * tempo * tempo};
+    double x = 0, y = 0, z = 0;
+    if (!p.occhio().proietta(la, x, y, z)) return;
+    const int cx = static_cast<int>(x), cy = static_cast<int>(y);
+    for (int k = 3; k <= 7; ++k)
+        for (const auto& [dx, dy] : {std::pair{k, 0}, std::pair{-k, 0}, std::pair{0, k}, std::pair{0, -k}}) t.pixel(cx + dx + 1, cy + dy + 1, 0), t.pixel(cx + dx, cy + dy, 5);
+}
+
 void Volo::avanza(double dt, const Tasti& t) {
     // La mano non è istantanea: la barra arriva in un quarto di secondo e torna da sola
     // con una leva vera segue la mano di chi gioca: quattro centesimi di secondo da un fondo corsa al centro, lo stretto necessario perché i cavi non scattino
     const double svelta = t.diretta ? 25.0 : 0.0, mano = pref_.barra;
     if (pref_.ritmo < 0.995) lento_ = true;
+    if (pref_.regole.agevolate()) aiutato_ = true;
+    regola_il_mio();
     bx_ = verso(bx_, t.rollio, dt * std::max(svelta, 4.5 * mano)), by_ = verso(by_, t.beccheggio, dt * std::max(svelta, (t.beccheggio == 0 ? 4.5 : 2.8) * mano)), bz_ = verso(bz_, t.imbardata, dt * std::max(svelta, 3.5 * mano));
     const double gas_prima = manetta_;
     const bool uno_solo = scelto_ >= 0 && !posto_ && !auto_;      // la mano è su una manetta sola: le altre restano dove sono
@@ -661,6 +716,8 @@ void Volo::avanza(double dt, const Tasti& t) {
             else if (t.taglia && v.comandi.contatto) v.comandi.contatto = false, tagliato_ = true;
             else if (!t.taglia && tagliato_) v.comandi.contatto = true, tagliato_ = false;
             v.comandi.rollio = bx_, v.comandi.beccheggio = by_, v.comandi.imbardata = bz_, v.comandi.manetta = manetta_;
+            istruttore_.aiuta(v.comandi, v, this->mano(), 8 * PASSO);
+            stallo_t_ = istruttore_.avviso > 0 ? 0.6 : std::max(0.0, stallo_t_ - 8 * PASSO);
         }
         if (sor_) {                // gli altri li muove la missione, e anche il nostro osservatore
             if (!auto_ && !posto_) v.comandi.fuoco = t.fuoco, v.comandi.bombe = t.bomba;
@@ -685,6 +742,11 @@ void Volo::avanza(double dt, const Tasti& t) {
     }
     if (sor_) {
         sor_->passo(*z_, dt);
+        if (lez_) {
+            lez_->tocca_all_istruttore(auto_);
+            lez_->passo(*z_, sor_->avieri, dt), sor_->dice.clear();
+            if (!lez_->dice.empty()) annuncio_ = Tastiera::scrivi(lez_->dice), annuncio_t_ = 4.5 * pref_.cartelli, lez_->dice.clear();
+        }
         if (!sor_->dice.empty()) annuncio_ = posto_ ? dal_pilota(sor_->dice, posto_) : sor_->dice, annuncio_t_ = 5.5 * pref_.cartelli, sor_->dice.clear();
         if (corsa_ > 1 && pref_.torna_vero && sor_->pericolo(*z_)) corsa_ = 1, cartello("tempo vero");
     }
@@ -750,7 +812,7 @@ void Volo::avanza(double dt, const Tasti& t) {
     if (lavagna_ && (lavagna_t_ -= dt / corsa_) <= 0) lavagna_ = false;
     cartello_t_ = std::max(0.0, cartello_t_ - dt / corsa_), annuncio_t_ = std::max(0.0, annuncio_t_ - dt / corsa_);
     ascolto_.segui(*z_, orecchio(), dt);
-    if (sor_ && obiettivi_ && !scritte_) obiettivi_->segui(*sor_, *z_);
+    if (sor_ && !lez_ && obiettivi_ && !scritte_) obiettivi_->segui(*sor_, *z_);
 }
 
 // Col topo la testa resta dove la si lascia; coi tasti è un'occhiata, e poi torna lì. Il collo non scatta, e sotto carico la testa pesa
@@ -865,10 +927,17 @@ void Volo::disegna(Pittore& p) {
     }
     metti_tempo(p, z_->meteo);
     prepara_terra(p, *z_), prepara_campi(p, *z_), prepara_retrovie(p, z_->retrovie), prepara_bersagli(p, *z_);
+    if (lez_ && lez_->ha_sagoma()) {                     // teli bianchi cuciti a forma d'aereo, fermati coi picchetti
+        const V3 s = lez_->sagoma();
+        p.chiazze.push_back({Chiazza::Tipo::telo, s - V3{4.6, 0, 0}, s + V3{3.6, 0, 0}, 0.8});
+        p.chiazze.push_back({Chiazza::Tipo::telo, s + V3{1.4, -5.5, 0}, s + V3{1.4, 5.5, 0}, 1.0});
+        p.chiazze.push_back({Chiazza::Tipo::telo, s + V3{-4.4, -1.9, 0}, s + V3{-4.4, 1.9, 0}, 0.6});
+    }
     paesaggio(p, z_->t), firmamento(p, z_->meteo, z_->t), p.campagna(&z_->campagna, p.diretta > 0.3);
     disegna_campi(p, *z_, arredi_), disegna_retrovie(p, z_->retrovie, z_->t, retrovie_), disegna_avieri(p, avieri(), *z_);
     if (!z_->mezzi.empty() || !z_->uomini.empty()) disegna_terra(p, *z_, parco_);
     disegna_bersagli(p, *z_);
+    if (lez_) bandierine(p);
     const int altro = altro_in_vista();
     for (int giro = 0; giro < 2; ++giro)
         for (const auto& c : z_->corpi) {
@@ -939,6 +1008,7 @@ void Volo::disegna(Pittore& p) {
         }
         c.occhiali(p, v, dietro || giu);
     }
+    segni(p);
     strumenti(p.tela());
     if (lavagna_ && sor_ && !a_terra()) disegna_lavagna(p.tela(), p);
 }
@@ -1020,6 +1090,7 @@ void Volo::strumenti(Tela& t) {
     else std::snprintf(r, sizeof r, "pilota: sangue %.1f l, coscienza %.0f %%, ustioni %.0f %%", q.sangue, q.coscienza * 100, q.ustioni * 100);
     if (!q.vivo || q.sangue < 4.9 || q.ustioni > 0.01 || q.coscienza < 0.97) grande_.disegna(t, 14, ALTEZZA_TELA - 44, r, 5, Allinea::sinistra, 0);
     }
+    if (stallo_t_ > 0 && !auto_ && !posto_ && !v.a_terra && !v.rottame) grande_.disegna(t, LARGHEZZA_TELA / 2, ALTEZZA_TELA - 84, "poca velocità: giù il muso", 5, Allinea::centro, 0);
     if (alla_mitragliatrice() && numeri_) {
         const Arma* m = PostoDietro::sua(v, posto_);
         if (const Moschetto* q = v.imbracciato(posto_)) std::snprintf(r, sizeof r, "%s   %d nel serbatoio, %d di scorta%s", q->nostro ? "Moschetto 91" : "Mannlicher 95", q->dentro, q->colpi - q->dentro, q->mani > 0 ? "   si ricarica" : q->attesa > 0 ? "   l'otturatore" : "");
@@ -1032,25 +1103,28 @@ void Volo::strumenti(Tela& t) {
         grande_.disegna(t, LARGHEZZA_TELA / 2, 84, r, 1, Allinea::centro, 0);
     }
     if (sor_ && !a_terra() && (vista_ != 2 || numeri_) && !sor_->il_nostro_salto(*z_)) {    // dove si va: nome, distanza, da che parte
-        const V3 m = sor_->prossima(*z_) - v.pos, av = v.q.ruota({1, 0, 0});
+        V3 dove = v.pos;
+        std::string nome;
+        const bool si = meta(dove, nome) && !lez_;       // a scuola lo dice il quaderno
+        const V3 m = dove - v.pos, av = v.q.ruota({1, 0, 0});
         const double di_lato = std::remainder(std::atan2(m.y, m.x) - std::atan2(av.y, av.x), 2 * PI) * 180 / PI;
-        std::snprintf(r, sizeof r, "%s   %.1f km   %s%s", sor_->prossima_nome().c_str(), std::hypot(m.x, m.y) / 1000, std::abs(di_lato) < 8 ? "davanti" : (std::to_string(static_cast<int>(std::lround(std::abs(di_lato) / 5) * 5)) + "° a " + (di_lato > 0 ? "sinistra" : "destra")).c_str(), corsa_ > 1 ? (std::string("   tempo ×") + std::to_string(corsa_)).c_str() : "");
-        grande_.disegna(t, LARGHEZZA_TELA - 14, ALTEZZA_TELA - 24, r, 1, Allinea::destra, 0);
+        std::snprintf(r, sizeof r, "%s   %.1f km   %s%s", nome.c_str(), std::hypot(m.x, m.y) / 1000, std::abs(di_lato) < 8 ? "davanti" : (std::to_string(static_cast<int>(std::lround(std::abs(di_lato) / 5) * 5)) + "° a " + (di_lato > 0 ? "sinistra" : "destra")).c_str(), corsa_ > 1 ? (std::string("   tempo ×") + std::to_string(corsa_)).c_str() : "");
+        if (si) grande_.disegna(t, LARGHEZZA_TELA - 14, ALTEZZA_TELA - 24, r, 1, Allinea::destra, 0);
     } else if (corsa_ > 1) grande_.disegna(t, LARGHEZZA_TELA - 14, ALTEZZA_TELA - 24, "tempo ×" + std::to_string(corsa_), 1, Allinea::destra, 0);
     if (mappa_ && !a_terra()) carta_sul_ginocchio(t);
     if (annuncio_t_ > 0) {
-        int ya = z_->corpi[0].scheda().persiane.ci_sono || z_->corpi[0].scheda().miscela.c_e ? 74 : 60;      // sotto l'aiuto, che lì ha una riga in più
+        int ya = lez_ ? ALTEZZA_TELA - 128 : z_->corpi[0].scheda().persiane.ci_sono || z_->corpi[0].scheda().miscela.c_e ? 74 : 60;      // sotto l'aiuto, che lì ha una riga in più
         for (const auto& q : a_capo(grande_, annuncio_, 620)) grande_.disegna(t, LARGHEZZA_TELA / 2, ya, q, 1, Allinea::centro, 0), ya += 17;
     }
-    if (finita()) grande_.disegna(t, LARGHEZZA_TELA / 2, ALTEZZA_TELA - 66, "Invio: il rapporto della missione", 1, Allinea::centro, 0);
+    if (finita()) grande_.disegna(t, LARGHEZZA_TELA / 2, ALTEZZA_TELA - 66, lez_ ? "Invio: la pagella" : "Invio: il rapporto della missione", 1, Allinea::centro, 0);
     else if (const auto& s = reg_.somma; !sor_ && (!s.esito.empty() || !s.esito_suo.empty()) && !reg_.momenti.empty() && z_->t - reg_.momenti.back().t < 14)
         grande_.disegna(t, LARGHEZZA_TELA / 2, ALTEZZA_TELA - 66, "Invio: il rapporto di volo", 1, Allinea::centro, 0);
     if (std::abs(pref_.ritmo - 1) > 0.005) piccolo_.disegna(t, LARGHEZZA_TELA - 14, ALTEZZA_TELA - 36, "gioco al " + std::to_string(static_cast<int>(std::lround(pref_.ritmo * 100))) + " %", 1, Allinea::destra, 0);
-    int y = 14;
+    int y = lez_ ? quaderno(t) + 6 : 14;
     std::vector<const Evento*> miei;
     for (const auto& e : z_->cronaca.eventi)
         if (z_->t - e.t < 9 && (!sor_ || e.soggetto == 0 || e.soggetto == v.numero || (v.origine && e.soggetto == v.origine) || e.soggetto > 3000)) miei.push_back(&e);   // in missione si sa solo di sé
-    if (!pref_.cronaca) miei.clear();
+    if (!pref_.cronaca || (lez_ && miei.size() > 40)) miei.clear();
     for (std::size_t i = miei.size() > 11 ? miei.size() - 11 : 0; i < miei.size(); ++i, y += 11) {
         int chi = miei[i]->soggetto;       // un rottame risponde al nome dell'aereo da cui viene
         for (const auto& c : z_->corpi)
@@ -1165,6 +1239,58 @@ void Volo::disegna_lavagna(Tela& t, const Pittore& p) {
 }
 
 // Un foglio della carta piegato sul ginocchio: scorre a scatti, come quando si gira la piega
+// Il quaderno dell'istruttore: che cosa si fa adesso, quanto se n'è fatto, dove si va
+int Volo::quaderno(Tela& t) {
+    using namespace rampa;
+    const int X = 10, W = 286;
+    const auto& v = z_->corpi[0];
+    const auto testo = a_capo(piccolo_, Tastiera::scrivi(lez_->prova().testo), W - 24);
+    V3 dove;
+    std::string nome, verso;
+    if (meta(dove, nome)) {
+        const V3 m = dove - v.pos, av = v.q.ruota({1, 0, 0});
+        const double d = std::hypot(m.x, m.y), g = std::remainder(std::atan2(m.y, m.x) - std::atan2(av.y, av.x), 2 * PI) * 180 / PI;
+        char r[120];
+        std::snprintf(r, sizeof r, d < 950 ? "%s: %.0f m, " : "%s: %.0f00 m, ", nome.c_str(), d < 950 ? std::round(d / 10) * 10 : std::round(d / 100));
+        verso = r + (std::abs(g) < 8 ? std::string("davanti") : std::to_string(static_cast<int>(std::lround(std::abs(g) / 5) * 5)) + "° a " + (g > 0 ? "sinistra" : "destra"));
+    }
+    const int H = 40 + 11 * static_cast<int>(testo.size()) + (verso.empty() ? 0 : 12) + 34;
+    foglio_bianco(t, {X, X, W, H}, 0.92, 512);
+    medio_.disegna(t, X + 12, X + 8, lez_->pagina(lez_->tema).nome, NERO.in(1));
+    piccolo_.disegna(t, X + W - 12, X + 10, lez_->finita() ? "finita" : std::to_string(lez_->quale() + 1) + " di " + std::to_string(lez_->prove()), CUOIO.in(2), Allinea::destra);
+    t.linea_orizzontale(X + 12, X + W - 13, X + 24, CUOIO.in(3));
+    int y = X + 31;
+    for (const auto& r : testo) piccolo_.disegna(t, X + 12, y, r, NERO.in(1)), y += 11;
+    if (!verso.empty()) piccolo_.disegna(t, X + 12, y + 1, verso, ROSSO.in(2)), y += 12;
+    y += 3;
+    const int lungo = W - 24, pieno = static_cast<int>(std::lround(std::clamp(lez_->quanto(), 0.0, 1.0) * (lungo - 2)));
+    t.cornice(X + 12, y, lungo, 6, CUOIO.in(2));
+    for (int j = 1; j < 5; ++j) for (int i = 1; i <= pieno; ++i) if (retino(X + i, y + j) < 0.8) t.pixel(X + 12 + i, y + j, ROSSO.in(3));      // a matita rossa
+    piccolo_.disegna(t, X + 12, y + 10, lez_->misura(), CUOIO.in(1));
+    if (auto_ || lez_->mostrata()) piccolo_.disegna(t, X + W - 12, y + 10, auto_ ? "vola l'istruttore" : "senza voto", ROSSO.in(3), Allinea::destra);
+    piccolo_.disegna(t, X + 12, y + 22, Tastiera::scrivi("{automatico}: lo fa vedere l'istruttore    {aiuto}: tutti i tasti"), CUOIO.in(3));
+    return X + H + 6;
+}
+// Un'asta e un cencio rosso che sventola: da passare accanto, rullando
+void Volo::bandierine(Pittore& p) const {
+    using namespace rampa;
+    const V3 w = z_->meteo.vento_a(3);
+    const V3 via = norma(w) > 0.3 ? unita(V3{w.x, w.y, 0}) : V3{1, 0, 0};
+    for (const V3& b : lez_->bandiere()) {
+        const double d = norma(b - p.occhio().pos);
+        if (d > 1500) continue;
+        const V3 lato{-via.y, via.x, 0};
+        const double grosso = 0.02 + d * 0.0008;
+        for (double k = -grosso; k <= grosso; k += std::max(0.012, d * 0.0012)) p.filo(b + lato * k, b + lato * k + V3{0, 0, 2.7}, false, LEGNO.in(6));
+        const double passo = std::max(0.02, d * 0.0011);
+        for (double h = 0; h < 0.75; h += passo)
+            for (int i = 0; i < 5; ++i) {
+                auto q = [&](double u) { return b + via * (u * 1.05) + lato * (0.12 * u * std::sin(z_->t * 7 - u * 5)) + V3{0, 0, 2.65 - h - 0.12 * u * u}; };
+                p.filo(q(i / 5.0), q((i + 1) / 5.0), false, ROSSO.in(3 + (std::sin(z_->t * 7 - i) > 0.2) + (h < 0.4)));
+            }
+    }
+}
+
 void Volo::carta_sul_ginocchio(Tela& t) {
     const auto& v = z_->corpi[0];
     const int W = ginocchio_.larghezza(), H = ginocchio_.altezza(), X = LARGHEZZA_TELA - W - 22, Y = ALTEZZA_TELA - H - 46;
@@ -1172,7 +1298,10 @@ void Volo::carta_sul_ginocchio(Tela& t) {
         gin_.r = {0, 0, W, H}, gin_.mpp = 62;
         V3 c = v.pos;
         if (sor_) {                // un po' avanti, verso dove si va
-            const V3 m = sor_->prossima(*z_) - v.pos, m2{m.x, m.y, 0};
+            V3 dove = v.pos;
+            std::string nome;
+            meta(dove, nome);
+            const V3 m = dove - v.pos, m2{m.x, m.y, 0};
             c += m2 * std::min(0.5, 70 * gin_.mpp / std::max(1.0, norma(m2)));
         }
         const auto& te = Teatro::piave();
@@ -1192,8 +1321,8 @@ void Volo::carta_sul_ginocchio(Tela& t) {
                     }
                 };
                 for (const auto& q : s->scopi) {
-                    if (q.che == Scenario::Scopo::Che::raggiungi) cerchia(q.p, std::max(5.0, q.raggio / gin_.mpp));
-                    if (q.che == Scenario::Scopo::Che::distruggi && q.chi >= 0) cerchia(s->robe[S(q.chi)].p, 8);
+                    if (q.che == Scenario::Scopo::Che::raggiungi || q.che == Scenario::Scopo::Che::rifornisci) cerchia(q.p, std::max(5.0, q.raggio / gin_.mpp));
+                    if ((q.che == Scenario::Scopo::Che::distruggi || q.cosa) && q.chi >= 0) cerchia(s->robe[S(q.chi)].p, 8);
                 }
             }
         }
@@ -1215,7 +1344,7 @@ void Volo::carta_sul_ginocchio(Tela& t) {
         const int l = giro ? 2 : 4;
         linea_spessa(t, ax, ay, bx, by, col, l, &in), linea_spessa(t, ax, ay, cx, cy, col, l, &in), linea_spessa(t, bx, by, cx, cy, col, l, &in);
     }
-    if (!sor_ || !sor_->ordine.scenario) return;
+    if (!sor_ || !sor_->ordine.scenario || lez_) return;
     // in una missione scritta, sopra la carta, il foglietto di che cosa si deve fare
     struct Nota { std::vector<std::string> testo; int stato; };
     std::vector<Nota> note;

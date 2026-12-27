@@ -123,7 +123,7 @@ void MotoreVivo::mono(float* x, int n) {
             const float d = static_cast<float>(fase_denti_), guasto = std::max(0.0f, ora_.denti - 0.55f);
             denti = ora_.denti * (std::sin(d) + 0.5f * std::sin(2 * d + 0.6f) + 0.25f * std::sin(3 * d)) * (0.55f + 0.15f * c1 + guasto * std::max(0.0f, e1)) * 0.30f + guasto * 0.6f * r * std::max(0.0f, c1);
         }
-        const float batte2 = 0.5f + 0.5f * std::cos(2 * be), pala = batte2 * batte2 * batte2;
+        const float batte2 = 0.5f + 0.5f * std::cos(static_cast<float>(ora_.pale) * be), pala = batte2 * batte2 * batte2;
         x[i] = sc * (scarica * tara_ + mec + ferro + grida + denti) + 1.4142f * elica + ora_.scia * scia_(caso_(), k_scia) * pari_scia * (0.35f + 1.35f * pala);
     }
 }

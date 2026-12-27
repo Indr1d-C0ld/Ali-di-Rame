@@ -140,7 +140,7 @@ void Velivolo::percorri(Palla& b, double corsa, Ambiente& a, Esito& es, int grad
                 double s = 0;
                 if (distanza_segmenti(b.p, du, f.punti[j], f.punti[j + 1] - f.punti[j], &s) >= f.diametro / 2 + largo) continue;
                 if (f.asta && caso.uniforme() < 0.65) {      // un tubo di diciotto millimetri: il più delle volte resta un foro
-                    if (a.cronaca) a.cronaca->scrivi(numero, "forata: " + f.nome);
+                    if (a.cronaca) a.cronaca->scrivi(numero, (f.tipo == Fune::volo ? "forato: " : "forata: ") + f.nome);
                     continue;
                 }
                 f.integro = false, ++es.parti;
@@ -169,15 +169,18 @@ void Velivolo::percorri(Palla& b, double corsa, Ambiente& a, Esito& es, int grad
                     static constexpr double PHONIX_C[7][2]{{-0.253, 0.376}, {0.162, 0.397}, {-0.162, 0.397}, {-0.074, 0.376}, {0.311, 0.363}, {0.253, 0.376}, {0.0, 0.433}};
                     static constexpr double PHONIX_DUE[7][2]{{0.0, 0.337}, {-0.236, 0.376}, {0.285, 0.371}, {0.0, 0.402}, {0.208, 0.389}, {-0.074, 0.389}, {0.074, 0.389}};
                     static constexpr double NIEUPORT[7][2]{{0.238, 0.372}, {0.0, 0.438}, {-0.134, 0.319}, {-0.247, 0.372}, {9, 9}, {0.155, 0.366}, {9, 9}};
+                    static constexpr double POMILIO[7][2]{{-0.183, 0.36}, {0.087, 0.36}, {-0.087, 0.36}, {0.0, 0.404}, {9, 9}, {0.243, 0.354}, {0.183, 0.36}};
+                    static constexpr double RE8[7][2]{{0.300, 0.301}, {0.151, 0.302}, {-0.323, 0.301}, {-0.266, 0.377}, {0.283, 0.394}, {0.060, 0.304}, {0.151, 0.399}};
+                    static constexpr double SVA[7][2]{{-0.157, 0.372}, {0.096, 0.388}, {0.000, 0.415}, {-0.081, 0.301}, {0.089, 0.294}, {0.166, 0.344}, {-0.088, 0.394}};
                     const bool gr = scheda_->grande(), camel = scheda_->fusoliera.stile == "camel";
-                    const double(*const quadro)[2] = gr ? CAPRONI : scheda_->fusoliera.stile == "ufag" ? UFAG : scheda_->fusoliera.stile == "aviatik" ? AVIATIK : scheda_->phonix_due() ? PHONIX_DUE : scheda_->fusoliera.stile == "phonix" ? PHONIX : scheda_->fusoliera.stile == "phonix_c" ? PHONIX_C : camel ? CAMEL : scheda_->spad13() ? SPAD13 : scheda_->motore.a_v ? SPAD : scheda_->biposto() ? (e_italiana(scheda_->nazione) ? SAML : BRANDENBURG) : scheda_->fusoliera.stile == "nieuport" ? NIEUPORT : scheda_->motore.rotativo ? HANRIOT : OEFFAG;
+                    const double(*const quadro)[2] = gr ? CAPRONI : scheda_->fusoliera.stile == "sva" ? SVA : scheda_->fusoliera.stile == "pomilio" ? POMILIO : scheda_->fusoliera.stile == "re8" ? RE8 : scheda_->fusoliera.stile == "ufag" ? UFAG : scheda_->fusoliera.stile == "aviatik" ? AVIATIK : scheda_->phonix_due() ? PHONIX_DUE : scheda_->fusoliera.stile == "phonix" ? PHONIX : scheda_->fusoliera.stile == "phonix_c" ? PHONIX_C : camel ? CAMEL : scheda_->spad13() ? SPAD13 : scheda_->motore.a_v ? SPAD : scheda_->biposto() ? (e_italiana(scheda_->nazione) ? SAML : BRANDENBURG) : scheda_->fusoliera.stile == "nieuport" ? NIEUPORT : scheda_->motore.rotativo ? HANRIOT : OEFFAG;
                     fori_quadro.emplace_back(y, z);
                     for (std::size_t k = 0; k < (gr ? 13u : 7u); ++k) {
                         const auto& dove = quadro[k];
                         if (!quadro_rotto[k] && std::hypot(y - dove[0], 0.8 * (z - dove[1])) < (gr ? (k < 3 || k == 7 || k == 8 ? 0.036 : 0.022) : k == 1 || k == 2 ? 0.052 : 0.032)) {
                             static constexpr const char* NOMI[13]{"l'indicatore della benzina", "il contagiri", "l'altimetro", "l'orologio", "il manometro dell'aria", "il manometro dell'olio", "il termometro dell'acqua", "il contagiri del motore sinistro", "il contagiri del motore destro", "il manometro dell'olio del sinistro", "il manometro dell'olio del destro", "il termometro del sinistro", "il termometro del destro"};
                             quadro_rotto[k] = true;
-                            if (a.cronaca) a.cronaca->scrivi(numero, std::string("in frantumi ") + (camel && k == 6 ? "l'anemometro" : camel && k == 5 ? "il pulsometro dell'olio" : NOMI[k]));
+                            if (a.cronaca) a.cronaca->scrivi(numero, std::string("in frantumi ") + ((camel || scheda_->fusoliera.stile == "re8") && k == 6 ? "l'anemometro" : camel && k == 5 ? "il pulsometro dell'olio" : NOMI[k]));
                         }
                     }
                 }
@@ -496,7 +499,7 @@ void Velivolo::nel_motore(int i, Palla& b, V3 e0, V3 e1, V3 n, Ambiente& a) {
             scrivi(r.sorte == Sorte::rimbalza ? "un colpo rimbalza sul cilindro " + chi : "ammaccato il cilindro " + chi + ", perde colpi", r.sorte == Sorte::rimbalza ? Evento::Peso::nota : Evento::Peso::danno);
             if (prima > 0.15 && s <= 0.15) m.cilindri[S(j)] = false, s = 0, scrivi("il cilindro " + chi + " tace", Evento::Peso::grave);
         }
-        if (!m.rotativo && r.sorte != Sorte::rimbalza) m.perdita_acqua += 0.09, batti(Botta::Che::acqua, i, p.cg + e0, -dir0, 1.2, a), scrivi("perde acqua dalla camicia");
+        if (!m.rotativo && m.acqua0 > 0 && r.sorte != Sorte::rimbalza) m.perdita_acqua += 0.09, batti(Botta::Che::acqua, i, p.cg + e0, -dir0, 1.2, a), scrivi("perde acqua dalla camicia");
         return b.energia() > 30 && r.sorte != Sorte::rimbalza;
     };
     auto basamento = [&] {
@@ -545,8 +548,8 @@ void Velivolo::nel_motore(int i, Palla& b, V3 e0, V3 e1, V3 n, Ambiente& a) {
                 const double g = (std::atan2(y, z) + fase_) / (2 * PI) * nc, j = std::round(g), scarto = std::abs(g - j) * 2 * PI / nc * d;
                 if (scarto < 0.068) va = cilindro(((static_cast<int>(j) % nc) + nc) % nc);
             }
-        } else if (scheda_->motore.a_v) {      // due file di quattro, a novanta gradi: in mezzo il carburatore, dietro magneti e pompe
-            const double x = r.x / p.semi.x, z = r.z + 0.09;       // dall'asse dell'albero
+        } else if (scheda_->motore.a_v) {      // due file: in mezzo il carburatore, dietro magneti e pompe
+            const double x = r.x / p.semi.x, z = r.z + p.cg.z - scheda_->motore.z_albero;       // dall'asse dell'albero
             if (x < -0.80) va = caso.uniforme() < 0.55 ? accessorio() : true;
             else if (m.riduzione != 1 && x > 0.80 && std::hypot(r.y, z - 0.07) < 0.17) {      // la scatola del riduttore: alluminio, e dietro i denti
                 niente = false;
@@ -557,14 +560,16 @@ void Velivolo::nel_motore(int i, Palla& b, V3 e0, V3 e1, V3 n, Ambiente& a) {
                 }
             } else if (std::hypot(r.y, z) < 0.15) va = basamento() && (std::hypot(r.y, z) < 0.06 && caso.uniforme() < 0.5 ? manovelle() : true);
             else for (int fila : {1, -1}) {
-                const double lungo_ = (fila * r.y + z) * 0.70711, fianco = (fila * r.y - z) * 0.70711, g = (0.86 - x) / 1.66 * 4 - 0.5, j = std::round(g);
-                if (lungo_ < 0.14 || lungo_ > 0.44 || std::abs(fianco) > 0.082) continue;
-                if (j < 0 || j > 3 || std::abs(g - j) >= 0.42) continue;
-                const std::uint32_t altra = fila > 0 ? 0xF0u : 0x0Fu;
-                if ((presi & altra) && !(presi & (0xFFu ^ altra))) {        // per arrivare all'altra fila deve uscire dalla prima: canna, camicia, blocco
+                const double sa = std::sin(scheda_->motore.mezzo_angolo * GRADI), ca = std::cos(scheda_->motore.mezzo_angolo * GRADI), lungo_ = fila * r.y * sa + z * ca, fianco = fila * r.y * ca - z * sa;
+                const int meta = nc / 2;
+                const double g = (0.86 - x) / 1.66 * meta - 0.5, j = std::round(g), da = m.acqua0 > 0 ? 0.14 : 0.28, a_ = m.acqua0 > 0 ? 0.44 : 0.68;      // quelli ad aria hanno canne lunghe e staccate
+                if (lungo_ < da || lungo_ > a_ || std::abs(fianco) > 0.082) continue;
+                if (j < 0 || j >= meta || std::abs(g - j) >= 0.42) continue;
+                const std::uint32_t prima_ = (1u << meta) - 1, altra = fila > 0 ? prima_ << meta : prima_;
+                if ((presi & altra) && !(presi & (((prima_ << meta) | prima_) ^ altra))) {        // per arrivare all'altra fila deve uscire dalla prima: canna, camicia, blocco
                     if (attraversa(b, Materia::acciaio, 0.0060, n, caso).sorte != Sorte::passa || attraversa(b, Materia::alluminio, 0.012, n, caso).sorte != Sorte::passa) { va = false; break; }
                 }
-                va = cilindro(static_cast<int>(j) + (fila > 0 ? 0 : 4));
+                va = cilindro(static_cast<int>(j) + (fila > 0 ? 0 : meta));
             }
             if (va && std::abs(r.y) < 0.09 && z > 0.17 && z < 0.34 && std::abs(x) < 0.35 && caso.uniforme() < 0.35) va = accessorio();
         } else {
@@ -658,7 +663,7 @@ bool Velivolo::sgancia(Bomba& b, Ambiente& a) {
     const int r = bombe > 0 ? trova("rastrelliera delle bombe") : -1;
     if (!leva || r < 0 || !parti[S(r)].attiva || !(comandabile() || c_e_osservatore())) return false;
     const auto& s = scheda_->bomba(--bombe);         // parte l'ultima appesa
-    const V3 da = parti[S(r)].cg + (scheda_->bombe_sotto_ali ? V3{0, (bombe % 2 ? 1 : -1) * (1.05 + 0.24 * (bombe / 2)), 0} : V3{0, 0, -0.15});      // sotto le ali: una di qua e una di là, da quelle di fuori
+    const V3 da = parti[S(r)].cg + (scheda_->bombe_sotto_ali ? V3{0, (bombe % 2 ? 1 : -1) * (1.05 + 0.24 * (bombe / 2)), 0} : scheda_->bombe_ai_fianchi ? V3{0, (bombe % 2 ? -1 : 1) * (scheda_->fusoliera.semilarghezza + 0.12), -0.10 * (bombe / 2)} : V3{0, 0, -0.15});      // sotto le ali: una di qua e una di là, da quelle di fuori
     b.p = in_mondo(da), b.v = velocita_punto(da), b.kg = s.kg, b.che = s.che, b.esplosivo = s.esplosivo;
     pesa_bombe();
     if (a.cronaca) a.cronaca->scrivi(numero, s.che == Ordigno::incendiaria ? (bombe > 0 ? "via un'incendiaria" : "via l'ultima incendiaria") : bombe > 0 ? "via una bomba" : "via l'ultima bomba", Evento::Peso::nota);
@@ -723,6 +728,7 @@ std::vector<Colpo> Velivolo::spara(double dt, Ambiente& a) {
         const double cadenza = (m.fuori_disco || m.giri_colpo <= 0 ? m.cadenza : std::min(m.cadenza, std::max(60.0, giri / m.giri_colpo))) * (1 - 0.45 * gelo);
         m.ritmo = cadenza, m.attesa = std::max(0.0, m.attesa + 60.0 / cadenza);
         --m.colpi, --m.dentro, m.calore += 0.006;
+        if (nastri_senza_fine && m.colpi <= 0) m.colpi = std::max(100, m.pieni);
         Casuale& c = *a.caso;
         const double dis = (m.mobile ? 0.0060 : 0.0022) + 0.002 * m.calore + 0.016 * m.storta;   // tenuta a mano balla di più
         V3 d = unita(V3{1, (c.uniforme() + c.uniforme() - 1) * dis * 2, (c.uniforme() + c.uniforme() - 1) * dis * 2 + 0.002});
@@ -749,7 +755,7 @@ std::vector<Colpo> Velivolo::spara(double dt, Ambiente& a) {
             if (a.cronaca) a.cronaca->scrivi(numero, "un'incendiaria scoppia in canna: " + m.nome, Evento::Peso::grave);
             continue;
         }
-        if (c.uniforme() < (0.0022 + 0.004 * m.calore) * (1 + 40 * gelo * gelo * gelo)) {
+        if (c.uniforme() < (0.0022 + 0.004 * m.calore) * (1 + 40 * gelo * gelo * gelo) && !mai_inceppa) {
             m.inceppata = true;
             if (a.cronaca) a.cronaca->scrivi(numero, "inceppata: " + m.nome + (m.sepolta ? " (in fusoliera: non si raggiunge)" : ""), Evento::Peso::nota);
         }

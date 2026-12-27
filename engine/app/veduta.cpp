@@ -167,7 +167,8 @@ Veduta::~Veduta() = default;
 Veduta::Veduta(const Figurina& fig, const std::vector<std::string>& cartelle)
     : f_(fig), cartelle_(cartelle), grande_c_(Carattere::carica(KOTS_DATI "/stile/caratteri/gost_a14.fnt")), medio_c_(Carattere::carica(KOTS_DATI "/stile/caratteri/gost_b10.fnt")), piccolo_c_(Carattere::carica(KOTS_DATI "/stile/caratteri/gost_b7.fnt")) {
     const std::string& q = f_.tipo;
-    if (q == "aereo") aereo();
+    if (q == "titolo") titolo();
+    else if (q == "aereo") aereo();
     else if (q == "mezzo") mezzo();
     else if (q == "uomo") uomo();
     else if (q == "pallone") pallone();
@@ -252,6 +253,49 @@ void Veduta::da_capo() {
 }
 
 // ---------------------------------------------------------------- le scene
+
+// Tre dello stesso tipo in giro sul Piave, coi monti dietro. Il capo vira largo e non finisce mai; gli altri due tengono il posto
+void Veduta::titolo() {
+    const Scheda sc = leggi(f_.che);
+    const double v0 = 0.80 * sc.storia.vmax_kmh / 3.6;
+    suona_ = true;
+    const Meteo m = Clima::piave().alle(giorno_di(1918, 5, 20), 16.5);
+    sole_ = luce_di(m);
+    prepara_ = [=, this](Set& s) {
+        s.z.orologio = {m.giorno, m.ora, true}, s.z.tempo_che_fa(m);
+        const V3 c = Teatro::piave().da_geo(45.79, 12.24);
+        const double pr = 2.5;
+        const V3 av{std::cos(pr), std::sin(pr), 0}, si{-av.y, av.x, 0};
+        for (int i = 0; i < 3; ++i) {
+            const V3 p = V3{c.x, c.y, 1150} + (i == 1 ? si * 24 - av * 20 + V3{0, 0, 5} : i == 2 ? si * -26 - av * 24 + V3{0, 0, -3} : V3{});
+            s.z.metti(Velivolo::costruisci(sc, static_cast<std::uint64_t>(3 + i)), p, pr, v0);
+        }
+        auto pil = std::make_shared<std::array<Automatico, 3>>();
+        ogni_ = [pil, v0](Scena& z) {
+            auto& capo = z.corpi[0];
+            auto& a = (*pil)[0];
+            a.quota = 1150, a.velocita = v0, a.tieni_rollio = true, a.rollio = 0.30 + 0.06 * std::sin(z.t * 0.23);
+            capo.comandi = a.comanda(capo);
+            const V3 av_ = unita(V3{capo.vel.x, capo.vel.y, 0}), si_{-av_.y, av_.x, 0};
+            for (int i = 1; i < 3 && i < static_cast<int>(z.corpi.size()); ++i) {
+                auto& x = z.corpi[S(i)];
+                auto& b = (*pil)[S(i)];
+                const V3 posto = capo.pos + si_ * (i == 1 ? 24.0 : -26.0) - av_ * (i == 1 ? 20.0 : 24.0) + V3{0, 0, i == 1 ? 5.0 : -3.0}, r = posto - x.pos, d = posto + capo.vel * 2.2 - x.pos;
+                const double dove = std::atan2(d.y, d.x), ora = std::atan2(x.vel.y, x.vel.x);
+                b.quota = posto.z, b.velocita = v0, b.tieni_rollio = true, b.rollio = std::clamp(a.rollio - 1.6 * std::remainder(dove - ora, 2 * PI), -0.7, 0.9);
+                x.comandi = b.comanda(x);
+                x.comandi.manetta = std::clamp(0.62 + punto(r, av_) * 0.02 + (norma(capo.vel) - norma(x.vel)) * 0.10, 0.1, 1.0);
+            }
+        };
+        s.gira(4, ogni_);
+    };
+    camera_ = [=, this](Set& s, V3& da, V3& a) {        // si guarda sempre verso i monti: a girare sono loro, e la luce gli passa addosso
+        const double g = 1.75 + 0.22 * std::sin(t_ * 0.045), su = 0.13 + 0.05 * std::sin(t_ * 0.06), r = 1.5 * sc.superiore.semiapertura + 11.5;
+        const V3 via{std::cos(su) * std::cos(g), std::cos(su) * std::sin(g), -std::sin(su)}, lato = unita(vett(V3{0, 0, 1}, via));
+        const V3 c = s.z.corpi[0].pos;
+        da = c - via * r, a = c + lato * (r * 0.30) + V3{0, 0, 0.9};      // il capo a destra: a sinistra c'è il menu
+    };
+}
 
 void Veduta::aereo() {
     const std::size_t segno = f_.che.find('#');        // «albatros_d3_oef153#civetta»: coi segni di qualcuno
@@ -400,14 +444,18 @@ void Veduta::pallone() {
 }
 
 void Veduta::ponte() {
-    const bool nostro = f_.che == "nostro", colpito = f_.come == "colpito";
+    const bool nostro = f_.che == "nostro", colpito = f_.come == "colpito", fanti = f_.come == "fanti";
     girevole_ = true, raggio_ = 27, alza_ = 0.30, az_ = -0.8, ruota_ = 0.05, dura_ = colpito ? 22 : 60;
     prepara_ = [=, this](Set& s) {
         const Ordine o = Ordine::scrivi(Compito::ponte, nostro ? 3 : 2, 0, 0, false, 1);     // dov'è il Piave, e largo quanto basta
         s.z.ambienta(Teatro::piave()), s.z.tempo_che_fa(Meteo::sereno());
         const V3 A = o.meta, B = o.meta_b, d = unita(V3{B.x - A.x, B.y - A.y, 0});
         s.z.metti_ponte(Ponte::getta(A, B, nostro));
-        s.z.schiera(nostro ? Divisa::fante_it : Divisa::fante_au, 14, A + d * 24, B, 5);
+        if (fanti) {
+            Convoglio c;
+            c.via = {A - d * 160, A, B, B + d * 160}, c.nostra = nostro, c.fanti = true, c.a_chi = 1, c.carri = 10, c.parte = s.z.ora() - 210 / 1.25 / 3600;
+            s.z.guerra({}, {c});
+        } else s.z.schiera(nostro ? Divisa::fante_it : Divisa::fante_au, 14, A + d * 24, B, 5);
         giro_ = std::atan2(d.y, d.x);
         s.gira(2.0), centro_ = s.z.ponti[0].centro(4) + V3{0, 0, 0.8};
         auto fatto = std::make_shared<bool>(false);
@@ -425,14 +473,20 @@ void Veduta::nido() {
 }
 
 namespace {
+// Un pezzo chiamato per nome, da solo in come: 906, 911, 149, m5, dieci, quindici
+int pezzo_detto(const std::string& come) {
+    static constexpr const char* N[]{"906", "911", "149", "m5", "dieci", "quindici"};
+    for (int i = 0; i < 6; ++i) if (come.find(N[i]) != std::string::npos) return i;
+    return -1;
+}
 // Il gruppo più in ordine di quel tipo, il giorno del Solstizio. come: reti, finta (fra le batterie), arde
 Retrovia& scegli_retrovia(Scena& z, const std::string& che, const std::string& come) {
-    static const char* const TIPI[]{"batteria", "accampamento", "deposito", "parco", "treno", "ospedale", "colonna", "autocarri", "tradotta"};
+    static const char* const TIPI[]{"batteria", "accampamento", "deposito", "parco", "treno", "ospedale", "colonna", "autocarri", "tradotta", "fanteria", "assalto"};
     const auto parole = che.find(' ');
     const std::string tipo = che.substr(0, parole), chi = parole == std::string::npos ? "loro" : che.substr(parole + 1);
     int t = 0;
-    while (t < 9 && tipo != TIPI[t]) ++t;
-    if (t == 9) throw std::runtime_error("retro: non conosco «" + tipo + "»");
+    while (t < 11 && tipo != TIPI[t]) ++t;
+    if (t == 11) throw std::runtime_error("retro: non conosco «" + tipo + "»");
     const int g = giorno_di(1918, 6, 21);
     z.ambienta(Teatro::piave()), z.tempo_che_fa(Meteo::sereno()), z.popola(g);
     const bool reti = come.find("reti") != std::string::npos, finta = come.find("finta") != std::string::npos;
@@ -445,10 +499,13 @@ Retrovia& scegli_retrovia(Scena& z, const std::string& che, const std::string& c
                 const double d = te.dal_fronte(a.x, a.y);
                 if (norma(b - a) < 420 || (d > 0) != (chi == "nostra") || std::abs(d) < 4000 || te.qui((a.x + b.x) / 2, (a.y + b.y) / 2).paese_d < 1.6) continue;
                 Convoglio c;
-                c.via = {a, b}, c.nostra = chi == "nostra", c.treno = t == 8, c.motori = t == 7, c.vel = c.treno ? 7.5 : c.motori ? 3.2 : 1.25, c.carri = c.treno ? 9 : 6;
+                c.via = {a, b}, c.nostra = chi == "nostra", c.treno = t == 8, c.motori = t == 7, c.vel = c.treno ? 7.5 : c.motori ? 3.2 : 1.25, c.carri = c.treno ? 9 : t == 10 ? 8 : 6;
+                c.fanti = t > 8, c.sparsi = t == 10;
+                if (c.sparsi) c.vel = 1;
                 c.parte = z.ora() - norma(b - a) * 0.6 / c.vel / 3600;
                 z.retrovie.clear(), z.guerra({}, {c});
                 Retrovia& r = z.retrovie.back();
+                if (c.sparsi) { r.p = (a + b) * 0.5, r.monta(te, z.campagna); return r; }
                 r.p = a + unita(b - a) * (0.6 * norma(b - a) - r.raggio), r.prua = std::atan2(b.y - a.y, b.x - a.x);
                 r.monta(te, z.campagna);
                 return r;
@@ -459,6 +516,7 @@ Retrovia& scegli_retrovia(Scena& z, const std::string& che, const std::string& c
     int visti = 0;
     for (auto& r : z.retrovie) {
         if (static_cast<int>(r.tipo) != t || r.nostra != (chi == "nostra") || r.finta != finta || (t == 0 && r.coperta != reti)) continue;
+        if (const int p = pezzo_detto(come); t == 0 && p >= 0 && static_cast<int>(pezzo_di(r.nostra, r.quanti, r.seme)) != p) continue;
         bool asciutto = true;          // lontano da mare e fiumi: mezza lastra d'acqua non insegna niente
         for (int k = 0; k < 16; ++k) {
             const Terreno q = Teatro::piave().terreno(r.p.x + 1000 * std::cos(k * PI / 8), r.p.y + 1000 * std::sin(k * PI / 8));
@@ -479,7 +537,47 @@ void Veduta::retro() {                 // che: batteria, accampamento, deposito,
     girevole_ = true, ruota_ = alto ? 0.02 : 0.05, alza_ = alto ? 1.15 : 0.34, az_ = -0.7, dura_ = arde ? 40 : 0;
     prepara_ = [=, this](Set& s) {
         const Retrovia& r = scegli_retrovia(s.z, f_.che, f_.come);
-        centro_ = r.p + V3{0, 0, 1.0}, raggio_ = alto ? 190 : r.tipo == Retro::convoglio ? (f_.come.find("vicino") != std::string::npos ? 7.0 : 22.0) : std::clamp(r.raggio * 0.85, 26.0, 60.0), giro_ = r.prua;
+        centro_ = r.p + V3{0, 0, 1.0}, raggio_ = alto ? 190 : r.marcia.sparsi ? 60 : r.tipo == Retro::convoglio ? (f_.come.find("vicino") != std::string::npos ? 7.0 : 22.0) : std::clamp(r.raggio * 0.85, 26.0, 60.0), giro_ = r.prua;
+        const auto ha = [&](const char* q) { return f_.come.find(q) != std::string::npos; };
+        if (r.marcia.fanti) {
+            const bool vicino = ha("vicino");
+            if (vicino) raggio_ = r.marcia.sparsi ? 14 : 4.2;
+            if (ha("paura") && !vicino) raggio_ = 26, alza_ = 1.15;      // da sopra i pioppi del viale: di fianco si finisce dentro una chioma
+            auto fatto = std::make_shared<bool>(!ha("paura"));
+            ogni_ = [this, fatto, vicino](Scena& z) {
+                const Retrovia& q = z.retrovie.back();
+                const Cosa& k = q.cose[q.marcia.sparsi ? 1 : std::min<std::size_t>(q.cose.size() - 1, vicino ? 0 : 2)];
+                centro_ = k.pos + V3{0, 0, 0.8}, giro_ = k.prua;
+                if (!*fatto && z.t > 2) *fatto = true, z.granata(k.pos + k.fianco() * 16.0 - k.asse() * 6.0, 4.2);
+            };
+        }
+        if (const Arredo di = ha("cavalli") ? Arredo::filare : ha("cucina") ? Arredo::cucina : ha("muli") ? Arredo::soma : Arredo::telo; di != Arredo::telo) {      // un particolare, da vicino
+            const auto c = std::find_if(r.cose.begin(), r.cose.end(), [&](const Cosa& k) { return k.tipo == di; });
+            if (c == r.cose.end()) throw std::runtime_error("retro: «" + f_.che + "» non ha niente che si chiami «" + f_.come + "»");
+            centro_ = c->pos + V3{0, 0, 0.8}, raggio_ = di == Arredo::filare ? 6.5 : di == Arredo::soma ? 5.0 : 3.6, giro_ = c->prua;
+            if (di == Arredo::soma)            // sono in marcia: le si segue
+                ogni_ = [this](Scena& z) { for (const auto& k : z.retrovie.back().cose) if (k.tipo == Arredo::soma) { centro_ = k.pos - k.asse() * 2.0 + V3{0, 0, 0.8}, giro_ = k.prua; return; } };
+            if (ha("paura")) {
+                auto fatto = std::make_shared<bool>(false);
+                const V3 q = c->pos + c->fianco() * 24.0;
+                raggio_ = 9, ogni_ = [fatto, q](Scena& z) { if (!*fatto && z.t > 2) *fatto = true, z.granata(q, 0.6, 1.0); };
+            }
+        }
+        if (pezzo_detto(f_.come) >= 0) {
+            const auto c = std::find_if(r.cose.begin(), r.cose.end(), [](const Cosa& k) { return k.tipo == Arredo::piazzola; });
+            centro_ = c->pos + V3{0, 0, 0.9}, raggio_ = c->pezzo == Pezzo::c149_35 ? 8.2 : 4.6, giro_ = c->prua, alza_ = 0.30;
+            if (ha("spara")) {
+                const std::size_t i = static_cast<std::size_t>(c - r.cose.begin());
+                Retrovia* const g = &s.z.retrovie[static_cast<std::size_t>(&r - s.z.retrovie.data())];
+                auto prossimo = std::make_shared<double>(1.5);
+                ogni_ = [g, i, prossimo](Scena& z) {
+                    if (z.t < *prossimo) return;
+                    Cosa& k = g->cose[i];
+                    *prossimo = z.t + 9, k.rinculo = 1;
+                    z.botti.push_back({z.t, k.volata(), bocca_di(k.pezzo).pesante ? 2.2 : 0.6, static_cast<std::uint64_t>(z.t * 60), true, k.dove_spara()});
+                };
+            }
+        }
         if (arde) {                    // la catasta più vicina al centro
             const Cosa* c = nullptr;
             for (const auto& k : r.cose) if (k.tipo == Arredo::mucchio && (!c || norma(k.pos - r.p) < norma(c->pos - r.p))) c = &k;
@@ -557,6 +655,7 @@ void Veduta::campo() {                 // che: il nome del campo; come: linea, t
         if (colpito || dopo) da = b->mondo(-62, 96) + V3{0, 0, 17}, a = b->mondo(20, 178) + V3{0, 0, 2};
         if (c == "tende") da = b->mondo(-40, 128) + V3{0, 0, 2.2}, a = b->mondo(30, 182) + V3{0, 0, 3.0};
         if (c == "hangar") da = b->mondo(b->u(b->cose[0].pos) - 24, b->v(b->cose[0].pos) - 34) + V3{0, 0, 2.4}, a = b->cose[0].pos + V3{0, 0, 3};
+        if (c == "T") da = b->t() + V3{-17, -13, 9}, a = b->t();
         if (c == "manica") da = b->mondo(255, 128) + V3{0, 0, 2.6}, a = b->mondo(270, 150) + V3{0, 0, 4.0};
         if (c == "alto") da = b->mondo(-420, -260) + V3{0, 0, 220}, a = b->mondo(0, 60);
         const V3 r = da - a;
@@ -818,7 +917,8 @@ void Veduta::avanza(double dt) {
     if (suona_) {
         Orecchio o;
         V3 da, a;
-        o.pos = centro_ + V3{std::cos(alza_) * std::cos(az_ + giro_), std::cos(alza_) * std::sin(az_ + giro_), std::sin(alza_)} * raggio_;
+        if (camera_ && f_.tipo == "titolo") camera_(*s_, da, a), centro_ = a;
+        o.pos = f_.tipo == "titolo" ? da : centro_ + V3{std::cos(alza_) * std::cos(az_ + giro_), std::cos(alza_) * std::sin(az_ + giro_), std::sin(alza_)} * raggio_;
         o.vel = s_->z.corpi.empty() ? V3{} : s_->z.corpi[0].vel, o.q = Occhio::guarda(o.pos, centro_).q;
         ascolto_.segui(s_->z, o, dt);
     }
@@ -864,7 +964,7 @@ void Veduta::disegna(Tela& t, const Tavolozza& pal) {
         // l'occhio del Set è fatto per lo schermo intero: qui il centro è quello della figura
         Occhio o = Occhio::guarda(da, a, focale_ * w * (f_.tipo == "scoppio" ? 1.25 : 1.0) * lente_);
         o.cx = w / 2.0, o.cy = h / 2.0, ultimo_ = o;
-        const double g = f_.tipo == "scoppio" || f_.tipo == "luogo" || f_.tipo == "campo" ? 0 : giro_;    // la luce gira con ciò che si guarda: sempre dalla parte buona
+        const double g = f_.tipo == "titolo" || f_.tipo == "scoppio" || f_.tipo == "luogo" || f_.tipo == "campo" ? 0 : giro_;    // la luce gira con ciò che si guarda: sempre dalla parte buona
         s_->foto(*p_, o, {sole_.x * std::cos(g) - sole_.y * std::sin(g), sole_.x * std::sin(g) + sole_.y * std::cos(g), sole_.z});
         if (pezzi_) colora_pezzo(t);
         if (notturna_) {

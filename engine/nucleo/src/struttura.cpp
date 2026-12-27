@@ -85,7 +85,7 @@ void Velivolo::richieste() {
                 const Fune serve = tot >= 0 ? Fune::volo : Fune::atterraggio;
                 int sani = 0;
                 double molle = 0;
-                for (const auto& c : cavi) if (c.tipo == serve && c.lato == lato && c.trave == t && c.campata == static_cast<int>(c_) && c.integro) ++sani, molle += c.lento;
+                for (const auto& c : cavi) if ((c.tipo == serve || (c.asta && c.tipo == Fune::volo)) && c.lato == lato && c.trave == t && c.campata == static_cast<int>(c_) && c.integro) ++sani, molle += c.lento;
                 const bool regge = sani > 0 && mont && cs && ci;
                 // la campata esterna si aggrappa al piede del montante interno: senza quello tira a vuoto per metà
                 const double quanta = c_ == 0 || (id.montante[k][c_ - 1][S(t)] >= 0 && parti[S(id.montante[k][c_ - 1][S(t)])].attiva) ? 1.0 : 0.5;
@@ -93,7 +93,7 @@ void Velivolo::richieste() {
                 if (!regge) continue;
                 const double R = presa[t] * std::abs(tot) / largo;
                 for (auto& c : cavi)
-                    if (c.tipo == serve && c.lato == lato && c.trave == t && c.campata == static_cast<int>(c_) && c.integro) {
+                    if ((c.tipo == serve || (c.asta && c.tipo == Fune::volo)) && c.lato == lato && c.trave == t && c.campata == static_cast<int>(c_) && c.integro) {
                         const V3 d = c.punti.back() - c.punti.front();
                         c.tiro = R * norma(d) / std::max(0.2, std::abs(d.z)) / sani;
                     }
@@ -154,8 +154,8 @@ void Velivolo::carichi(double dt, Ambiente* a, std::vector<Velivolo>* nuovi) {
             if (i >= 0 && !parti[S(i)].attiva) c.integro = false;
         if (c.integro && c.tiro > c.limite) {   // quattro volte su cinque non è il filo a rompersi: si sfila dal suo attacco [R46]
             c.integro = false;
-            scrivi("salta il " + c.nome + (static_cast<int>(c.punti.front().x * 1000 + c.punti.back().y * 7000) % 5 ? ": si sfila dall'attacco" : ": si spezza il filo"), Evento::Peso::danno);
-        } else if (c.integro && c.tiro > 0.82 * c.limite) {
+            scrivi(c.asta ? "si piega e cede il " + c.nome : "salta il " + c.nome + (static_cast<int>(c.punti.front().x * 1000 + c.punti.back().y * 7000) % 5 ? ": si sfila dall'attacco" : ": si spezza il filo"), Evento::Peso::danno);
+        } else if (c.integro && !c.asta && c.tiro > 0.82 * c.limite) {
             const double prima = c.lento;
             c.lento = std::min(1.0, c.lento + dt * 0.9 * (c.tiro / c.limite - 0.82) / 0.18);
             if (prima < 0.35 && c.lento >= 0.35) scrivi("pende il " + c.nome + ": si è allungato", Evento::Peso::danno);

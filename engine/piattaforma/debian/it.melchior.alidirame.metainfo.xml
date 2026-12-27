@@ -7,8 +7,8 @@
   <summary>WWI flight simulator over the Italian front</summary>
   <summary xml:lang="it">Simulatore di volo della Grande Guerra sul fronte italiano</summary>
   <description>
-    <p>Fifteen aircraft of the Italian front, 1917-1918, each built as a tree of parts that weigh, lift, burn and break off. A career inside a war that carries on by itself, historical duels, a mission editor, an encyclopedia and joystick profiles. Offline. The interface is in Italian.</p>
-    <p xml:lang="it">Quindici aerei del fronte italiano, 1917-1918, ognuno fatto di pezzi che pesano, portano, bruciano e si staccano. Una carriera dentro una guerra che va avanti da sola, duelli storici, editor di missioni, enciclopedia e profili per joystick. Senza rete.</p>
+    <p>Eighteen aircraft of the Italian front, 1917-1918, each built as a tree of parts that weigh, lift, burn and break off. A career inside a war that carries on by itself, historical duels, a mission editor, an encyclopedia and joystick profiles. Offline. The interface is in Italian.</p>
+    <p xml:lang="it">Diciotto aerei del fronte italiano, 1917-1918, ognuno fatto di pezzi che pesano, portano, bruciano e si staccano. Una carriera dentro una guerra che va avanti da sola, duelli storici, editor di missioni, enciclopedia e profili per joystick. Senza rete.</p>
   </description>
   <launchable type="desktop-id">it.melchior.alidirame.desktop</launchable>
   <url type="homepage">https://github.com/Indr1d-C0ld/Ali-di-Rame</url>

@@ -9,37 +9,38 @@ Simulatore di volo della Grande Guerra sul **fronte italiano**, 1917–1918. C++
 
 ## Scaricare e installare
 
-Versione **1.0.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
+Versione **1.4.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
 
 | Sistema | File | Che cosa fare |
 |---|---|---|
-| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-1.0.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
-| Debian 13 e derivate, amd64 | `ali-di-rame_1.0.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
-| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-1.0.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
+| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-1.4.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
+| Debian 13 e derivate, amd64 | `ali-di-rame_1.4.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
+| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-1.4.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
 
 ```bash
-sudo apt install ./ali-di-rame_1.0.0_amd64.deb
+sudo apt install ./ali-di-rame_1.4.0_amd64.deb
 ```
 
 - Bastano tastiera e mouse; joystick e gamepad si configurano con F2. La rete non serve mai.
 - Serve un processore x86-64 dal 2009 in poi.
 - Il programma per Windows non ha una firma digitale: SmartScreen può avvisare la prima volta. È compilato da Linux e provato con Wine, non ancora su un Windows vero.
-- Per il primo volo c'è il primo capitolo del [manuale](docs/manuale/Ali%20di%20Rame%20-%20Manuale%20%28italiano%29.pdf): si parte dalla scrivania, e in cinque minuti si è in aria.
+- Per il primo volo c'è il primo capitolo del [manuale](docs/manuale/Ali%20di%20Rame%20-%20Manuale%20%28italiano%29.pdf): si parte dalla pagina del titolo, e in cinque minuti si è in aria.
 
 ## In English
 
-**Ali di Rame** ("Copper Wings") is a free, open-source flight simulator of the Italian front, 1917–1918, written in C++20 and SDL3: 960 × 540, 256 colours, every pixel computed by the program. Fifteen aircraft are built from parts that carry weight, produce lift, get hit, burn and break off. Around them runs a war with 66 squadrons, artillery, supply columns and a moving front line. There's a career, fourteen historical duels, a mission editor, 35 joystick profiles, an encyclopedia and mod support. The game itself is in Italian only for now; the [quick guide](docs/manuale/Ali%20di%20Rame%20-%20Quick%20guide%20%28English%29.pdf) covers the keys and the first flight.
+**Ali di Rame** ("Copper Wings") is a free, open-source flight simulator of the Italian front, 1917–1918, written in C++20 and SDL3: 960 × 540, 256 colours, every pixel computed by the program. Eighteen aircraft are built from parts that carry weight, produce lift, get hit, burn and break off. Around them runs a war with 66 squadrons, artillery, supply columns and a moving front line. A title page, a ten-lesson flight school and four difficulty levels ease you in. There's a career, fourteen historical duels, a mission editor, 35 joystick profiles, an encyclopedia and mod support. The game itself is in Italian only for now; the [quick guide](docs/manuale/Ali%20di%20Rame%20-%20Quick%20guide%20%28English%29.pdf) covers the keys and the first flight.
 
 ## Che cosa c'è
 
 **Si vola**
-- **Quindici aerei**: i caccia Nieuport 11, Hanriot HD.1, SPAD VII, SPAD XIII, Sopwith Camel, Albatros D.III (Oef.) serie 153, Aviatik (Berg) D.I serie 138, Phönix D.I serie 128 e D.II serie 222, i biposto SAML S.2, Hansa-Brandenburg C.I serie 169, UFAG C.I serie 161 e Phönix C.I serie 121, il trimotore da bombardamento Caproni Ca.3, e il Brandenburg delle compagnie G, bombardiere notturno.
+- **Diciotto aerei**: i caccia Nieuport 11, Hanriot HD.1, SPAD VII, SPAD XIII, Sopwith Camel, Albatros D.III (Oef.) serie 153, Aviatik (Berg) D.I serie 138, Phönix D.I serie 128 e D.II serie 222, i biposto SAML S.2, Hansa-Brandenburg C.I serie 169, UFAG C.I serie 161, Phönix C.I serie 121, Pomilio PE e R.E.8, il ricognitore veloce Ansaldo SVA 5, il trimotore da bombardamento Caproni Ca.3, e il Brandenburg delle compagnie G, bombardiere notturno.
 - **Il Brandenburg notturno**: vernice scura, tagliafiamma, due fari d'atterraggio sotto l'ala (F5), fino a 240 kg di bombe. Vola solo al buio.
 - **L'Aviatik cambia col calendario**: fino a metà luglio 1918 una richiamata troppo forte in velocità gli strappa le centine; poi arrivano le ali rinforzate. Dal primo luglio le armi sono a portata di mano, e il pilota le libera se si inceppano.
 - **L'UFAG è veloce e ha i suoi difetti**: in salita il muso si impenna da solo, la fusoliera soffre le posate dure, il cerchio di legno dell'osservatore si allenta e può strapparsi. In cambio ha i paracadute: Backspace due volte, e ci si lancia in due. Lo fanno anche gli equipaggi nemici.
 - **Il Phönix C.I è il suo contrario**: lento e fermo. I montanti a V reggono lo sbalzo dell'ala alta: persa la gamba di fuori, si torna a casa in volo piano, ma non si richiama più. Dietro non ha deriva, e l'osservatore spara quasi dappertutto.
 - **Lo SPAD VII non gira, picchia**: è veloce e robusto, ma plana come un sasso. Il radiatore ha le persiane, da tenere d'occhio (F6, F7); se brucia il serbatoio del ventre lo si butta (F8 due volte) e si torna con quello dell'ala. Dalla metà di aprile del 1918 ha il motore da 180 cavalli.
 - **Lo SPAD XIII corre, e può tradire**: due Vickers e il più veloce di tutti, ma fra motore ed elica ci sono due ingranaggi. L'elica gira al contrario di quella del VII, e il decollo vuole l'altro piede. Se un dente si rompe si sente urlare: a mezzo gas di solito si torna a casa, a tutto gas no. Ce l'hanno in pochi, nella 91ª accanto agli SPAD VII.
+- **Lo SVA 5 non duella, se ne va**: un uomo solo fa da pilota, fotografo e bombardiere, e quasi nessuno lo raggiunge. Fra le ali non ha tiranti ma quattro puntoni d'acciaio: se ne salta uno, non ce n'è un altro a fare il suo lavoro. Vola con l'87ª, da San Pelagio.
 - **Il Phönix D.I non si rompe**: è stabile e lento a rispondere, e chi lo pilota deve togliere barra in anticipo. Esce intero dalle richiamate che all'Aviatik strappano le centine. Le due armi stanno sotto il cofano: una che si inceppa resta inceppata.
 - **Il Phönix D.II è più svelto e più fragile**: cinquanta chili in meno, alettoni e coda nuovi. Fino a luglio 1918 il castello del motore geme quando si tira; fino a metà agosto le estremità dell'ala si ripiegano. Poi arrivano i rinforzi, e il motore da 230 cavalli.
 - **Il Nieuport 11 è già vecchio**: ottanta cavalli, un'ala e mezza, una Lewis sopra la testa. Finito il tamburo, il pilota ribalta l'arma e lo cambia a mano, in volo diritto. In picchiata l'ala piccola vibra, e chi insiste la perde.
@@ -78,7 +79,7 @@ sudo apt install ./ali-di-rame_1.0.0_amd64.deb
 - **La carriera** (F5, dalla scrivania): ci si presenta a un reparto vero, in un giorno vero, da gregario. Gradi, medaglie, incarichi, licenze e trasferimenti arrivano con la posta; libretto di volo e statistiche si riempiono da soli. In officina ogni aereo del reparto ha le sue ore, le sue toppe e i suoi giorni di riparazione; chi comanda decide se il reparto spinge, risparmia, resta a terra o addestra i nuovi. Sei carriere, destino clemente o com'era davvero.
 - **La pattuglia**: da gregario si sta al proprio posto dietro al capo; col grado si scelgono compagni e formazione e si comanda in volo con la lavagna dei segnali (G). Un ordine vale se chi vola accanto lo vede.
 - **L'aereo personale**: emblema, colore, fascia e muso, per chi ha cinque vittorie o una pattuglia. Il segno compare anche in volo.
-- **115 obiettivi**, ognuno con la sua icona in pixel art e l'avviso in gioco.
+- **122 obiettivi**, ognuno con la sua icona in pixel art e l'avviso in gioco.
 - **I duelli** (F3): quattordici scontri veri del 1917 e 1918, dai tre palloni di Ancillotto all'ultimo volo di Baracca, da rivolare dal posto di quasi tutti quelli che c'erano, da una parte e dall'altra. Ogni pagina dice che cosa viene dalle fonti e che cosa è stimato; com'era andata si legge dopo.
 - **La sfida libera**: si sceglie un pilota vero, il giorno, la quota, i gregari e chi comincia in vantaggio. Lo si incontra solo quando era al fronte, con l'aereo che volava.
 - **Ognuno combatte a modo suo**: Scaroni spara solo da vicino, Baracca aspetta in quota e scende, Barker viene dal sole. Baracca, Ruffo, Brumowski, Linke-Crawford e altri hanno i loro segni dipinti sull'aereo, anche nel fronte vivo.
@@ -94,6 +95,10 @@ sudo apt install ./ali-di-rame_1.0.0_amd64.deb
 - **La linea si muove**: in giugno gli austro-ungarici passano il Piave, in ottobre lo passano gli alleati. Paesi, batterie, palloni, campi e ordini seguono la linea di quel giorno, e la terra presa si vede a tratteggio su ogni carta. A destino aperto la testa di ponte di giugno dura finché reggono passerelle e granate: chi le spezza la accorcia, chi fa tacere i cannoni che ha davanti la allarga. Si vola fino al 1º novembre 1918.
 
   ![Un ordine di volo del 31 ottobre 1918: la terra presa a tratteggio, i campi abbandonati sbarrati, una colonna in ritirata da fermare](docs/immagini/linea_ottobre.png)
+- **I pezzi sono quelli veri**: 75/27 dei due modelli e 149/35 dalla nostra parte, 8, 10 e 15 cm dall'altra. Ognuno ha il suo alzo, il suo rinculo e i suoi serventi, che scendono nei ricoveri se una bomba cade vicino.
+- **Cavalli e muli** tirano i carri e aspettano alla corda nei parchi. Un aereo basso li spaventa: la colonna si ferma, e qualche carro finisce nel fosso.
+- **La fanteria cammina**: plotoni in marcia sulle strade, che si buttano nei fossi se passate bassi; uomini che escono dalle trincee davanti alla linea; in ottobre, file rade sui ponti appena gettati. Chi resta nel fosso arriva tardi.
+- **I tredici ponti d'ottobre**: da Pederobba a Revedoli, ognuno con le sue ore. Alcuni li vedrete a metà, altri il cannone li spezza prima di sera.
 - **Le retrovie**: batterie, accampamenti, depositi di munizioni, parchi di carri, treni. Alcune sono sotto le reti, altre sono finte. Un deposito colpito salta una catasta dopo l'altra, e il giorno dopo c'è ancora il buco.
 - **Gli ospedali da campo**: ville, tende con la croce sul tetto, ambulanze. Tre stanno dov'erano davvero. Non sono bersagli: chi li colpisce ne risponde.
 - **Il fuoco cammina**: fusti di benzina, autocarri cisterna, tende, hangar, case ed erba secca si accendono l'uno dall'altro, e il vento decide da che parte. Un tetto brucia, si buca e crolla; il giorno dopo c'è il rudere nero.
@@ -101,11 +106,16 @@ sudo apt install ./ali-di-rame_1.0.0_amd64.deb
 - **La notte**: il cielo di quella data, con luna, pianeti e stelle vere, e la Nova dell'Aquila del giugno 1918. Proiettori che ascoltano prima di accendersi, fuochi sul campo per chi torna.
 - **A terra**: quattro mezzi (Fiat 18 BL, ambulanza Fiat 15 ter, autocannone da 75/27 C.K., pezzo da 8 cm M 5/8 M.P.), palloni, ponti, nidi di mitragliatrici, uomini dei due eserciti con corpo articolato.
 
+**Per cominciare**
+- **La pagina del titolo**: l'insegna in rame battuto e, dietro, una pattuglia vera che gira sul Piave, ogni giorno con un aereo diverso. Da qui si riprende la carriera e si va dappertutto.
+- **La scuola di volo**: dieci lezioni, dal rullaggio al brevetto, con l'aereo che si vuole. La manovra è col gesso sulla lavagna; in volo un foglietto dice che cosa fare e dov'è la bandierina, e l'istruttore, se glielo si chiede, prende i comandi e fa vedere. Alla fine c'è la pagella, in trentesimi, con scritto che cosa è costato dei punti.
+- **Quattro gradi di difficoltà**: allievo, pilota, guerra vera, senza sconti. Cambiano la bravura di chi sta di là, la contraerea, gli aiuti ai comandi e i segni in aria. Aria, motore, legno e pallottole sono gli stessi per tutti. Le sei voci si scelgono anche una per una.
+
 **Sul tavolo**
 - **Le lastre sul tavolo**: tornati a casa si guardano a una a una con la lente, si contano le piazzole e si monta il mosaico. Il comando sa solo quello che si legge lì sopra.
 - **Rapporto di volo**: replay sulla carta del Piave, telemetrie, riquadri sui fatti notevoli e una cartolina per ciascuno.
-- **Enciclopedia** (F1): 124 voci con figure girate dal motore del gioco, dati e fonti. Ci sono anche 24 immagini d'archivio, quasi tutte degli anni di guerra, stampate in seppia nella tavolozza del gioco: si ingrandiscono, si avvicinano e portano il credito sul margine.
-- **Editor di missioni** (F7, dalla scrivania): sulla carta del Piave si posano voli, batterie, ponti, palloni e depositi, si scrivono scopi ed eventi, si prova in volo e si torna alla carta. Ogni missione è un file che si salva, si esporta e si importa anche trascinandolo. Più missioni si legano in una campagna, con strade diverse se si riesce o si fallisce. Otto vengono col gioco, quattro formano la campagna «Solstizio». La guida è in [data/missioni/GUIDA.md](data/missioni/GUIDA.md).
+- **Enciclopedia** (F1): 133 voci con figure girate dal motore del gioco, dati e fonti. Ci sono anche 24 immagini d'archivio, quasi tutte degli anni di guerra, stampate in seppia nella tavolozza del gioco: si ingrandiscono, si avvicinano e portano il credito sul margine.
+- **Editor di missioni** (F7, dalla scrivania): sulla carta del Piave si posano voli, batterie, ponti, palloni e depositi, si scrivono scopi ed eventi, si prova in volo e si torna alla carta. Ogni missione è un file che si salva, si esporta e si importa anche trascinandolo. Più missioni si legano in una campagna, con strade diverse se si riesce o si fallisce. Quattordici vengono col gioco: quattro formano la campagna «Solstizio», sei la campagna «Vittorio Veneto». La guida è in [data/missioni/GUIDA.md](data/missioni/GUIDA.md).
 - **Joystick e gamepad** (F2): 35 profili per joystick, manette, pedaliere e gamepad, fra cui il Thrustmaster TCA Sidestick Airbus Edition col suo quadrante; e poi Logitech, Saitek, VKB, VIRPIL, WinWing, Turtle Beach, CH. Se ne fanno di propri, con un nome: si copiano, si importano, si esportano, e una guida assegna i comandi uno alla volta. Ogni asse si calibra e si ritocca.
 - **Impostazioni** (F10, da ogni pagina e in volo): schermo, suono, comandi, tastiera, gioco, interfaccia. Ogni voce ha la sua spiegazione e una figura che mostra che cosa cambia. Vale subito, si salva da sé e con R torna di serie.
   - L'immagine riempie la finestra, in proporzione, stirata o a multipli interi. Si regolano luminosità, contrasto e colore.
@@ -117,13 +127,15 @@ sudo apt install ./ali-di-rame_1.0.0_amd64.deb
 
 | | |
 |---|---|
+| ![](docs/immagini/titolo.png) La pagina del titolo | ![](docs/immagini/scuola.png) La scuola: la lavagna e il registro dei voti |
+| ![](docs/immagini/scuola_rullaggio.png) In lezione: il foglietto dell'istruttore, e la bandierina | ![](docs/immagini/scuola_pagella.png) La pagella |
 | ![](docs/immagini/ordini.png) L'ordine di volo, col tempo del giorno e le notizie di ieri | ![](docs/immagini/rapporto_missione.png) Il rapporto della missione |
 | ![](docs/immagini/bombardamento_traguardo.png) Il deposito sotto il filo: «adesso! sgancia!» | ![](docs/immagini/rapporto_bombardamento.png) Il rapporto, con la cartolina della catasta che salta |
 | ![](docs/immagini/impostazioni_schermo.png) Le impostazioni: lo schermo | ![](docs/immagini/impostazioni_tastiera.png) La tastiera, tutta da riassegnare |
 | ![](docs/immagini/impostazioni_mod.png) Le mod, e una scheda di serie da copiare | ![](docs/immagini/pausa.png) La pausa |
 | ![](docs/immagini/albo.png) L'albo: il foglio di un asso | ![](docs/immagini/albo_cronaca.png) La cronaca di un giorno |
 | ![](docs/immagini/albo_reparti.png) I reparti | ![](docs/immagini/albo_bilancio.png) Il bilancio, settimana per settimana |
-| ![](docs/immagini/editor_carta.png) L'editor di missioni | ![](docs/immagini/editor_elenco.png) L'elenco, con la campagna «Solstizio» |
+| ![](docs/immagini/editor_carta.png) L'editor di missioni | ![](docs/immagini/editor_elenco.png) L'elenco, con le campagne «Solstizio» e «Vittorio Veneto» |
 | ![](docs/immagini/carriera_comandante.png) Chi comanda il reparto ne decide la giornata | |
 | ![](docs/immagini/joystick_profili.png) L'archivio dei profili di joystick | ![](docs/immagini/carriera_officina.png) L'officina del reparto |
 | ![](docs/immagini/carriera_oggi.png) La carriera: gli ordini del giorno e il proprio foglio | ![](docs/immagini/carriera_aereo.png) L'aereo personale |
@@ -150,6 +162,12 @@ sudo apt install ./ali-di-rame_1.0.0_amd64.deb
 | ![](docs/immagini/ufag_esagoni.png) La 161.37 a esagoni, giugno 1918 | ![](docs/immagini/ufag_tubus.png) Giù col Tubus |
 | ![](docs/immagini/phonix_c1.png) Phönix C.I 121.17 della Flik 28/D | ![](docs/immagini/cabina_phonix_c.png) Il suo posto di pilotaggio |
 | ![](docs/immagini/phonix_c_coda.png) Il piano a cuore, il timone a virgola, nessuna deriva | ![](docs/immagini/phonix_c_osservatore.png) Dal cerchio dell'osservatore |
+| ![](docs/immagini/pomilio_pe.png) Pomilio PE | ![](docs/immagini/cabina_pomilio.png) Il suo abitacolo: gli scarichi a destra, il radiatore sull'ala |
+| ![](docs/immagini/sva5.png) Ansaldo SVA 5 dell'87ª | ![](docs/immagini/cabina_sva5.png) Il suo abitacolo, da un cruscotto conservato |
+| ![](docs/immagini/ponte_fanti.png) Ottobre 1918: la fanteria passa il Piave | ![](docs/immagini/fanteria_marcia.png) Un plotone in marcia |
+| ![](docs/immagini/re8.png) R.E.8 del 34 Squadron | ![](docs/immagini/cabina_re8.png) L'abitacolo dell'R.E.8, fra i due camini di scarico |
+| ![](docs/immagini/cannone_149.png) Il 149/35: niente freno, rincula sulle rampe | ![](docs/immagini/obice_10.png) L'obice austro-ungarico da 10 cm |
+| ![](docs/immagini/cavalli.png) I cavalli di un parco, alla corda | ![](docs/immagini/muli.png) I muli in coda alla colonna |
 | ![](docs/immagini/duello_montello.png) 19 giugno 1918: il Montello, da tre posti | ![](docs/immagini/ospedale.png) Un ospedale da campo: la villa, le tende, le ambulanze |
 | ![](docs/immagini/guerra_autocarri.png) 17 giugno 1918: autocarri verso le batterie | ![](docs/immagini/guerra_controbatteria.png) 15 giugno, controbatteria: le granate cadono fra le piazzole |
 | ![](docs/immagini/guerra_treno.png) Un treno di munizioni | ![](docs/immagini/guerra_carri.png) Carri austro-ungarici |
@@ -224,7 +242,7 @@ I pacchetti si fanno con `tools/pacchetto.sh` (`linux`, `debian`, `windows`), le
 
 ## Volare
 
-Alla partenza si apre la scrivania degli ordini: le frecce scelgono aereo, compito, giorno, ora, tempo e avversari; Invio parte.
+Alla partenza si apre la pagina del titolo: chi non ha mai volato trova già scelta **la scuola**. *Un ordine di volo* apre la scrivania: le frecce scelgono aereo, compito, giorno, ora, tempo e avversari; Invio parte.
 
 Questi sono i tasti di serie. Si cambiano con F10, foglio Tastiera; fissi restano Esc, Invio, le cifre, F1, F2, F4, F10, F11, + e −.
 
@@ -256,7 +274,7 @@ Questi sono i tasti di serie. Si cambiano con F10, foglio Tastiera; fissi restan
 | N, H | numeri sì o no, aiuto sì o no |
 | F1, F2, F4, F10, F11 | enciclopedia, joystick e gamepad, albo, impostazioni, schermo intero |
 | F2, ultime tre righe | il mouse: sguardo acceso o spento, sensibilità, alto e basso rovesciati; si salva da sé |
-| F3, F5, F6, F7 | dalla scrivania: duelli, carriera, foglio di carico, missioni |
+| F3, F5, F6, F7, F8 | dalla scrivania: duelli, carriera, foglio di carico, missioni, scuola; Esc torna al titolo |
 
 G, dalla scrivania, apre il **volo libero**, che serve a provare: 1–9 rompono un pezzo (tiranti, incendio, estremità d'ala, ruota, carrello, pala, raffreddamento, pilota, equilibratore), B sceglie l'avversario, C accende la contraerea, G mette le truppe a terra, M cambia ora e tempo, Tab cambia aereo.
 
@@ -375,7 +393,7 @@ engine/build/ali-di-rame --rapporto volo.volo
 | `engine/strumenti/enciclopedia/genera.py` | dai testi `.voci` alle pagine dell'enciclopedia |
 | `engine/strumenti/enciclopedia/foto.py <originali> <cartella>` | dalle foto d'archivio alle stampe del libro, coi crediti (vuole Pillow) |
 | `engine/strumenti/enciclopedia/riprendi.py` | il contrario: dalle pagine corrette ai testi `.voci` |
-| `build/prove` | 411 prove automatiche (`engine/prove.sh`) |
+| `build/prove` | 465 prove automatiche (`engine/prove.sh`) |
 
 ## Quanto è vero
 
@@ -391,7 +409,7 @@ I dati stanno in `data/`, in file TOML che si leggono e si cambiano. Ogni valore
 
 ## Che cosa manca
 
-- **Aerei**: molti voli del giorno sono di aerei che non hanno ancora un modello (Pomilio, SP.3, SIA 7B, R.E.8). Nell'albo ci sono, nel cielo no.
+- **Aerei**: molti voli del giorno sono di aerei che non hanno ancora un modello (SP.3, SIA 7B, Bristol F.2b). Nell'albo ci sono, nel cielo no.
 - **Reparti** tedeschi, francesi e della marina.
 - **Rilievo**: colli e monti si vedono, ma per la fisica la pianura è piatta.
 - **Aviatik**: strumenti e scarico sono ricostruiti per analogia; mancano le serie 238 e 338.

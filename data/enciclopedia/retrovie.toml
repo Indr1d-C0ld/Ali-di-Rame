@@ -18,7 +18,7 @@ viste = [
   { tipo = "retro", che = "treno loro", testo = "Un treno fermo." },
   { tipo = "retro", che = "ospedale nostra", testo = "Un ospedale da campo: con la croce sul tetto, e non è un bersaglio." },
 ]
-vedi = ["duello_cannoni", "rifornimenti", "ospedale_da_campo", "bombardamento", "fotografia", "macchina_aerea", "traguardo", "tiro_artiglieria", "nido", "fronte_vivo"]
+vedi = ["duello_cannoni", "pezzi_nostri", "pezzi_loro", "bestie", "rifornimenti", "ospedale_da_campo", "bombardamento", "fotografia", "macchina_aerea", "traguardo", "tiro_artiglieria", "nido", "fronte_vivo"]
 fonti = [
   "Il Fronte del Cielo, solstizio, ultima estate, ricognizione: ilfrontedelcielo.it",
   "Musei della Difesa, The Secret War on the Italian Front, p. 174 e 257: musei.difesa.it",

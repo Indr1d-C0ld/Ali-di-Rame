@@ -1,0 +1,75 @@
+titolo = "Ansaldo SVA 5"
+occhiello = "RICOGNITORE VELOCE MONOPOSTO"
+capitolo = "Aerei"
+ordine = 33
+scheda = "aerei/sva5"
+dati = [
+  ["Aperture, sopra e sotto", "9,10 e 7,60 m", "F"],
+  ["Superficie delle ali", "24,2 m²", "F"],
+  ["Peso a vuoto e massimo", "circa 680 e 1.050 kg", "F"],
+  ["Motore", "SPA 6A, 205-220 CV, ad acqua", "F"],
+  ["Velocità al suolo", "230 km/h", "F"],
+  ["A 3.000 metri", "in 18 min 15 s", "F"],
+  ["Tangenza", "circa 6.000 m", "F"],
+  ["Autonomia", "3 ore", "F"],
+  ["Al nostro reparto", "dal 20 maggio 1918", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "sva5", come = "campo", testo = "Lo SVA 5 dell'87ª Squadriglia a San Pelagio, col leone di San Marco sul fianco." },
+  { tipo = "aereo", che = "sva5", come = "volo", testo = "In volo. Fra le ali non c'è un solo tirante: soltanto puntoni di tubo, a W." },
+  { tipo = "aereo", che = "sva5", come = "motore", testo = "Sei cilindri in fila. I tubetti di scarico escono a destra, uno per cilindro." },
+  { tipo = "aereo", che = "sva5", come = "coda", testo = "Il dorso della fusoliera si stringe fino a uno spigolo, e lascia vedere dietro." },
+  { tipo = "aereo", che = "sva5", come = "nudo", testo = "Senza pelle: il motore, il serbatoio, le due macchine fotografiche." },
+  { tipo = "danno", che = "sva5", come = "fori", testo = "Dopo un attacco da dietro." },
+  { tipo = "cabina", che = "sva5", testo = "L'abitacolo, preso dalla fotografia di un cruscotto conservato. Il grande quadrante in mezzo è l'altimetro." },
+  { tipo = "grafico", che = "salita:sva5", testo = "I tempi di salita degli aerei." },
+]
+vedi = ["spa_6a", "vienna", "spad13", "pomilio_pe", "fotografia", "reparti", "confronto_aerei"]
+fonti = [
+  "Their Flying Machines, Ansaldo S.V.A.5 (Flight 1918; Jane's; Green; Davilla; Kondratiev): flyingmachines.ru/Site2/Crafts/Craft32953.htm",
+  "Wikipedia, Ansaldo SVA: en.wikipedia.org/wiki/Ansaldo_SVA e it.wikipedia.org",
+  "Wikipedia, Volo su Vienna: it.wikipedia.org/wiki/Volo_su_Vienna",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Nacque per fare il caccia, e fu il più veloce che avessimo. Nell'agosto 1917 i piloti della 91ª Squadriglia non lo vollero: virava poco e ci si vedeva male. Ne uscì un ricognitore che quasi nessuno poteva raggiungere.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+È stabile e corre. Non è fatto per il cerchio stretto: se un caccia vi viene addosso non girate, abbassate appena il muso, date tutta manetta e andatevene diritto. Porta anche piano: in finale scendete sotto i cento all'ora.
+"""
+
+[[sezioni]]
+titolo = "I puntoni"
+testo = """
+Al posto dei tiranti ci sono quattro tubi d'acciaio in diagonale, che tirano e spingono. Non si allentano e non cantano nel vento. Se una pallottola ne taglia uno, però, non ce n'è un altro a fare il suo lavoro.
+"""
+
+[[sezioni]]
+titolo = "Solo a bordo"
+testo = """
+Pilota, fotografo e bombardiere sono la stessa persona. Le due macchine stanno dietro il serbatoio e scattano da sole quando l'aereo è in piano. Le bombe si mirano a occhio, dalla mezzaluna alla radice dell'ala. Dietro non c'è nessuno a guardarvi la coda.
+"""
+
+[[sezioni]]
+titolo = "Le armi"
+testo = """
+Due Vickers sul cofano. I piloti del 1917 si lamentavano che erano lontane dalle mani, e che sparavano adagio.
+"""
+
+[[sezioni]]
+titolo = "La Serenissima"
+testo = """
+L'87ª fu la sola squadriglia tutta di SVA. Dal suo campo di San Pelagio si partì per Vienna, il 9 agosto 1918. Il 21 maggio due SVA erano andati fino al lago di Costanza e tornati: settecento chilometri, quattro ore.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+Peso, salita e velocità tornano con le fonti. La forza dei puntoni e il comportamento in picchiata sono stime. Il teatro di questo gioco arriva alla pianura veneta: Vienna resta di là dai monti.
+"""

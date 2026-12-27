@@ -512,6 +512,8 @@ void Fumi::emetti(const Pallone& b, double dt) {
 void Fumi::emetti(const Cosa& c, double dt) {
     if (c.tipo == Arredo::locomotiva && c.rotta < 0.5 && caso_.uniforme() < dt * 3.2)       // ferma ma accesa: un filo di fumo dal camino, che il vento porta via
         s.push_back({c.mondo({4.75, 0, 3.9}), V3{caso_.uniforme(-0.2, 0.2), caso_.uniforme(-0.2, 0.2), 1.9}, 0, caso_.uniforme(5, 9), 0.30, 2.6, 0.55, c.seme % 3 ? Fumo::grigio : Fumo::bianco, static_cast<std::uint32_t>(caso_.prossimo() >> 33)});
+    if (c.tipo == Arredo::cucina && c.rotta < 0.5 && caso_.uniforme() < dt * 1.6)           // la legna del rancio
+        s.push_back({c.mondo({-0.42, 0, 2.3}), V3{caso_.uniforme(-0.15, 0.15), caso_.uniforme(-0.15, 0.15), 1.1}, 0, caso_.uniforme(4, 7), 0.12, 1.3, 0.40, c.seme % 2 ? Fumo::grigio : Fumo::bianco, static_cast<std::uint32_t>(caso_.prossimo() >> 33)});
     if (c.fuoco < 0.03) return;
     auto id = [&] { return static_cast<std::uint32_t>(caso_.prossimo() >> 33); };
     auto quante = [&](double al_secondo) { const double n = al_secondo * dt; return static_cast<int>(n) + (caso_.uniforme() < n - std::floor(n) ? 1 : 0); };

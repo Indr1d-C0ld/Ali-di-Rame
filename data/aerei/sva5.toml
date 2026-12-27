@@ -1,0 +1,255 @@
+# Ansaldo SVA 5, ricognitore veloce italiano. Fonti e misure: docs/ricerca/44_sva5.md
+# L'origine è al 34% della corda, sull'asse dell'elica; le misure [M] vengono dai disegni in tre viste di Digmayer, in scala sull'elica e sull'apertura
+nome = "Ansaldo SVA 5"
+sigla = "SVA"
+nazione = "italia"
+
+[storia]
+vmax_kmh = 230.0                          # [F]: fra 215 e 232, secondo la fonte
+salita = [[1000.0, 165.0], [2000.0, 365.0], [3000.0, 600.0], [4000.0, 860.0]]   # 3.000 in dieci minuti e 4.000 in quattordici [F]; con tutto il carico, 3.000 in diciotto [F]
+tangenza = 6000.0                         # [F]
+
+[masse]                                   # vuoto 665-700, carico 900-1.050 kg [F]; la divisione fra i pezzi è [S]
+motore = 255.0
+elica = 24.0
+cofano = 18.0
+castello = 22.0
+fusoliera = 100.0                         # compensato su quattro correnti, che dietro diventano tre [F]
+ala_superiore = 58.0
+ala_inferiore = 46.0
+montanti = 20.0                           # tubi d'acciaio [F]
+cavi = 3.0
+cabane = 7.0
+impennaggi = 20.0
+carrello = 40.0
+pattino = 3.0
+serbatoi = 20.0
+comandi = 13.0
+pilota = 80.0
+arma = 15.0
+munizioni = 12.0
+equipaggiamento = 10.0
+benzina_l = 146.0                         # 105 kg [F]
+olio_l = 16.0                             # 15 kg [F]
+acqua_l = 28.0                            # [S]
+
+[limiti]
+rottura_g = 7.0                           # [S]: la travatura di tubi era celebre per quanto teneva
+rottura_g_negativi = 3.8                  # [S]
+picchiata_rottura_kmh = 420.0             # [S]
+
+[leve]                                    # veloce e stabile, poco maneggevole [F]: per questo la caccia non lo volle
+sforzo = [0.72, 0.84, 0.90]
+prontezza = 0.105
+
+[profilo]                                 # sottile: si regge a 82 km/h, si posa a 72 [F]
+pendenza = 5.5
+alfa0 = -3.4
+cl_max = 1.36
+cl_min = -0.80
+cd0 = 0.011
+cm0 = -0.055
+cd_porta = 0.012
+
+[ala_superiore]
+semiapertura = 4.55                       # 9,10 m [F]
+corda = 1.65                              # [F]
+semicentro = 0.45
+montante_y = 1.50                         # la testa di dentro della W [M]
+esterno_y = 3.57                          # quella di fuori [M]
+x_attacco = 0.56
+z = 1.00                                  # [M]
+diedro = 0.0                              # diritta quella alta, a V quella bassa [F]
+incidenza = 2.0                           # [S]
+longheroni = [0.13, 0.755]                # [M]
+alettoni = true                           # solo qui, senza compenso [F]
+inizio_alettone = 2.30                    # [M]
+corda_alettone = 0.27
+sva = true                                # estremità di sbieco, e gli alettoni che si allargano oltre il bordo d'uscita [M]
+passo_centine = 0.30
+svaso = 0.62                              # l'incavo davanti al pilota [M]
+fondo_svaso = 0.17
+rigida = true                             # la travatura Warren: puntoni di tubo, e nessun tirante [F]
+piena = 0.965
+
+[ala_inferiore]
+semiapertura = 3.80                       # 7,60 m [F]
+corda = 1.65
+semicentro = 0.45
+montante_y = 2.54                         # il piede della W [M]
+x_attacco = 0.57
+z = -0.61
+diedro = 2.2                              # [M]
+incidenza = 2.0
+longheroni = [0.13, 0.755]
+alettoni = false
+sva = true
+passo_centine = 0.30
+svaso = 0.98                              # la mezzaluna alla radice, per guardare giù [F, M]
+fondo_svaso = 0.24
+
+[coda]
+x_stabilizzatore = -4.98
+z_stabilizzatore = 0.06
+semiapertura = 1.36                       # [M]
+corda_stabilizzatore = 1.10               # piccolo, a cuore [M]
+corda_equilibratore = 0.62
+incidenza = -1.0                          # negativa [F]; quanto è [S]
+x_deriva = -4.98
+altezza = 0.98
+corda_deriva = 1.40
+corda_timone = 0.64                       # [M]
+z_deriva = 0.06
+
+[fusoliera]
+stile = "sva"
+x_muso = 1.58
+x_abitacolo = -1.04
+x_posteriore = -1.95
+x_coda = -3.90
+x_fine = -5.72
+semilarghezza = 0.43
+semialtezza = 0.66
+resistenza_perforata = 0.74
+z_pilota = 0.00
+sezioni = [                               # x, mezza larghezza, dorso, ventre, squadratura [M]: davanti è un rettangolo, dietro un triangolo con la punta in giù
+  [1.58, 0.335, 0.645, -0.42, 4.6],
+  [1.20, 0.385, 0.660, -0.55, 4.6],
+  [0.60, 0.425, 0.665, -0.67, 4.6],
+  [0.00, 0.430, 0.665, -0.70, 4.8],
+  [-1.04, 0.425, 0.650, -0.70, 5.0],
+  [-1.40, 0.415, 0.640, -0.68, 5.0],
+  [-1.95, 0.390, 0.600, -0.63, 5.0],
+  [-2.80, 0.325, 0.360, -0.54, 5.0],
+  [-3.90, 0.225, 0.135, -0.43, 5.0],
+  [-4.80, 0.130, 0.090, -0.34, 5.0],
+  [-5.72, 0.022, 0.060, -0.23, 3.0],
+]
+
+[cabane]                                  # una V rovescia per longherone, col vertice sulla mezzeria [M]
+x_davanti = 0.38
+z_davanti = 0.40
+x_dietro = -0.66
+z_dietro = 0.42
+y = 0.40
+
+[carrello]
+x = 0.49                                  # [M]
+z_asse = -1.33
+semicarreggiata = 0.83                    # [M]
+raggio_ruota = 0.34
+corsa = 0.12
+discesa_rottura = 3.7
+z_pattino = -0.56
+x_pattino = -5.32
+gamba_davanti = 0.54
+gamba_dietro = -1.10
+
+[motore]
+tipo = "in_linea"
+nome = "SPA 6A"
+cilindri = 6
+cavalli = 205.0                           # 205-220 [F]
+giri = 1600.0
+inerzia = 6.0                             # [S]
+x = 0.72
+raggio = 0.36
+lungo = 0.70
+diametro_elica = 2.75                     # [F], passo 2,10
+rende = 0.72
+stallo = 0.25
+consumo_kg_h = 40.0                       # tre ore, tre ore e mezza coi suoi 105 kg [F]
+olio_kg_h = 3.5
+valvole_h = 0.03                          # più fidato del Fiat; quanto è [S]
+
+[radiatore]                               # alto e stretto, tutto il muso [M]
+x = 1.58
+y = 0.0
+z = 0.11
+sx = 0.06
+sy = 0.30
+sz = 0.50
+
+[[serbatoi]]                              # dietro il motore [F]
+nome = "serbatoio principale"
+x = -0.42
+y = 0.0
+z = -0.20
+sx = 0.30
+sy = 0.34
+sz = 0.38
+parte = 0.90
+pressione = true
+
+[[serbatoi]]                              # piatto, nel piano centrale, spostato a sinistra [M]
+nome = "serbatoio a caduta"
+x = 0.05
+y = 0.20
+z = 1.00
+sx = 0.30
+sy = 0.20
+sz = 0.045
+parte = 0.10
+nell_ala = true
+
+[olio]
+x = 0.05
+y = 0.10
+z = 0.10
+
+[bombe]
+nome = "due da 25 kg ai fianchi"          # [F], dal disegno e dalla voce italiana
+quante = 2
+kg = 25.0
+x = -1.30
+y = 0.0
+z = -0.20
+tipo = "schegge"
+esplosivo = 0.18
+resistenza = 0.03
+nelle_prestazioni = false
+a_richiesta = true
+ai_fianchi = true
+
+[[carichi]]
+nome = "quattro incendiarie da 13 kg"
+bombe = [[4, 13.5, "incendiaria", 0.0]]   # [S]
+
+[[armi]]
+nome = "Vickers 7,7 sinistra"
+colpi = 400                               # [S]: il numero non l'abbiamo trovato
+cadenza = 420.0                           # più lenta che sui caccia: fu una delle critiche della 91ª [F]; quanto è [S]
+v0 = 744.0
+massa_g = 11.3
+calibro_mm = 7.9
+frena_km = 0.9
+si_rovescia = 1.0
+giri_colpo = 4.0
+fascia_giri = [400, 2000]
+gelo = [-16, -42]
+x = -0.42
+y = 0.225                                 # sulle spalle del cofano, lontane dal pilota [M]
+z = 0.585
+sepolta = false
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante", "ordinaria"]   # [S]
+
+[[armi]]
+nome = "Vickers 7,7 destra"
+colpi = 400
+cadenza = 420.0
+v0 = 744.0
+massa_g = 11.3
+calibro_mm = 7.9
+frena_km = 0.9
+si_rovescia = 1.0
+giri_colpo = 4.0
+fascia_giri = [400, 2000]
+gelo = [-16, -42]
+x = -0.42
+y = -0.225
+z = 0.585
+sepolta = false
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante", "ordinaria"]
+
+[aspetto]
+livrea = "sva_87"

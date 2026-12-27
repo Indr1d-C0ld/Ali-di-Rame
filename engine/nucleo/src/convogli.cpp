@@ -90,6 +90,26 @@ V3 Convoglio::a(double s, double* prua) const {
 double Convoglio::arriva() const { return parte + lungo() / vel / 3600; }
 
 namespace guerra {
+std::vector<V3> strada(V3 da, V3 a) {
+    const Rete& rete = Rete::strade();
+    const int s = rete.vicino(da, 900), m = rete.vicino(a, 900);
+    if (s < 0 || m < 0 || s == m) return {da, a};
+    std::vector<double> d(rete.n.size(), 1e18);
+    std::vector<int> dopo(rete.n.size(), -1);
+    std::priority_queue<std::pair<double, int>, std::vector<std::pair<double, int>>, std::greater<>> q;
+    d[S(m)] = 0, q.push({0, m});                       // dalla fine all'inizio: poi si legge in avanti
+    while (!q.empty()) {
+        const auto [l, i] = q.top();
+        q.pop();
+        if (i == s) break;
+        if (l > d[S(i)]) continue;
+        for (const auto& r : rete.r[S(i)]) if (l + r.l < d[S(r.a)]) d[S(r.a)] = l + r.l, dopo[S(r.a)] = i, q.push({l + r.l, r.a});
+    }
+    if (d[S(s)] > 3 * piano_(da, a) + 2000) return {da, a};
+    std::vector<V3> v;
+    for (int i = s; i >= 0; i = dopo[S(i)]) v.push_back(rete.n[S(i)]);
+    return v.size() < 2 ? std::vector<V3>{da, a} : v;
+}
 
 std::vector<Convoglio> convogli(const Linee& t, int g, std::uint64_t seme) {
     std::vector<Convoglio> r;
@@ -132,6 +152,85 @@ std::vector<Convoglio> convogli(const Linee& t, int g, std::uint64_t seme) {
             if (q.parte < 23.8) r.push_back(std::move(q));
         }
     }
+    // --- la fanteria. Nei giorni delle due battaglie marcia anche col sole: verso i ponti, e di là dal fiume. Quando, quanti e per quali strade è una stima [S]
+    const int giu = giorno_di(1918, 6, 15), ott = giorno_di(1918, 10, 24), fine = giorno_di(1918, 11, 3);
+    const bool solstizio = g >= giu && g <= giu + 8, veneto = g >= ott && g <= fine;
+    if (solstizio || veneto) {
+        Casuale k(seme * 2860486313ull + static_cast<std::uint64_t>(g) * 15485863ull);
+        auto colonna = [&](bool nostra, const V3& meta, const Passerella* ponte, int quante) {
+            int s = -1;
+            double meglio = 3800;
+            for (std::size_t i = 0; i < rete.n.size(); ++i) {
+                const double f = te.dal_fronte(rete.n[i].x, rete.n[i].y);
+                if ((f > 0) != nostra || std::abs(f) < 1100) continue;
+                if (const double l = piano_(rete.n[i], meta); l < meglio) meglio = l, s = static_cast<int>(i);
+            }
+            if (s < 0) return;
+            const auto prima = rete.da(s, nostra, d);
+            std::vector<int> da;
+            for (std::size_t i = 0; i < rete.n.size(); ++i) if (d[i] > 4000 && d[i] < 9000) da.push_back(static_cast<int>(i));
+            if (da.empty()) return;
+            for (int q = 0; q < quante; ++q) {
+                Convoglio c;
+                c.nostra = nostra, c.fanti = true, c.da = 7000 + s, c.a_chi = ponte ? 1 : 0;
+                for (int i = da[S(static_cast<int>(k.uniforme() * static_cast<double>(da.size())))]; i >= 0; i = prima[S(i)]) c.via.push_back(rete.n[S(i)]);
+                if (ponte) {
+                    const V3 u = unita(ponte->b - ponte->a);
+                    c.via.push_back(ponte->a - u * 40), c.via.push_back(ponte->a), c.via.push_back(ponte->b), c.via.push_back(ponte->b + u * 420);
+                }
+                c.vel = 1.25, c.carri = 8 + static_cast<int>(k.uniforme(0, 13)), c.parte = misto(alba - 1.5, notte - 1.5, (q + k.uniforme()) / quante);
+                r.push_back(std::move(c));
+            }
+        };
+        for (std::size_t i = 0; i < passaggi().size(); ++i) {
+            const Passerella& p = passaggi()[i];
+            if (aperta(t, static_cast<int>(i), g) && (p.gettata(g, 20) || p.retta.empty())) colonna(p.nostro, p.a, &p, 7);
+        }
+        for (int i = 0; i < 5; ++i) {                     // rincalzi, senza passare il fiume; dopo il 30 ottobre, di là, chi si ritira
+            const V3 q = t.linea.punto(8000 + 11000.0 * i + 4000 * k.uniforme());
+            colonna(true, q, nullptr, 1);
+            if (solstizio || g < ott + 6) colonna(false, q, nullptr, 1);
+        }
+        if (veneto && g >= ott + 6) {                     // sulle strade di là dal Piave: davanti chi si ritira, dietro chi lo insegue
+            std::vector<double> suo(rete.n.size());       // quanto dista dalla linea di oggi: positivo di qua, negativo di là
+            for (std::size_t i = 0; i < suo.size(); ++i) suo[i] = te.dal_fronte(rete.n[i].x, rete.n[i].y) < -1100 ? t.linea.dal(rete.n[i].x, rete.n[i].y) : 0;
+            for (const bool insegue : {false, true}) {
+                const double lato = insegue ? 1 : -1;
+                std::vector<int> capi;
+                for (std::size_t i = 0; i < suo.size(); ++i) if (suo[i] * lato > 900 && suo[i] * lato < 5000) capi.push_back(static_cast<int>(i));
+                for (int prova = 0, fatte = 0; prova < 40 && fatte < (insegue ? 7 : 11) && !capi.empty(); ++prova) {
+                    const int s = capi[S(static_cast<int>(k.uniforme() * static_cast<double>(capi.size())))];
+                    const auto prima = rete.da(s, false, d);
+                    int lontano = -1;                     // l'altro capo, più indietro; e la strada non deve passare la linea
+                    for (std::size_t j = 0; j < rete.n.size(); ++j) {
+                        if (d[j] < 3500 || d[j] > 13000 || suo[j] * lato < suo[S(s)] * lato + 2000 || (lontano >= 0 && d[j] < d[S(lontano)])) continue;
+                        bool passa = true;
+                        for (int q = static_cast<int>(j); q >= 0 && passa; q = prima[S(q)]) passa = suo[S(q)] * lato > 600;
+                        if (passa) lontano = static_cast<int>(j);
+                    }
+                    if (lontano < 0) continue;
+                    Convoglio c;
+                    c.nostra = insegue, c.fanti = true, c.da = 7500 + s;
+                    for (int j = lontano; j >= 0; j = prima[S(j)]) c.via.push_back(rete.n[S(j)]);
+                    if (!insegue) std::reverse(c.via.begin(), c.via.end());
+                    c.vel = 1.15, c.carri = 10 + static_cast<int>(k.uniforme(0, 11)), c.parte = misto(alba - 1, notte - 1, k.uniforme());
+                    r.push_back(std::move(c)), ++fatte;
+                }
+            }
+        }
+        // le ondate: dove la linea si è mossa, chi avanza le va davanti a balzi
+        for (int i = 2; i < Linea::NODI && g <= ott + 6; i += 3) {      // poi non c'è più una linea da attaccare: si insegue
+            const double m = i * Linea::PASSO, a = t.linea.avanti_a(m);
+            const bool nostra = veneto || (solstizio && g >= giu + 3 && k.uniforme() < 0.7);
+            if (std::abs(a) < 250 || (veneto && a < 0) || (solstizio && a > 0)) continue;
+            const V3 da = t.linea.punto(m, nostra ? -260 : 260), al = t.linea.punto(m, nostra ? 330 : -330);
+            for (int q = 0; q < 3; ++q) {
+                Convoglio c;
+                c.nostra = nostra, c.fanti = c.sparsi = true, c.via = {da, al}, c.vel = 1.0, c.carri = 8, c.da = 9000 + i, c.parte = misto(alba, notte - 0.5, (q + k.uniforme()) / 3);
+                r.push_back(std::move(c));
+            }
+        }
+    }
     // --- i treni: ogni linea, da ciascuna delle due parti, fino a sette chilometri dalla linea
     for (std::size_t f = 0; f < te.ferrovie.size(); ++f) {
         std::vector<V3> n;
@@ -164,7 +263,7 @@ std::vector<Convoglio> convogli(const Linee& t, int g, std::uint64_t seme) {
         }
     }
     // chi si troverebbe la linea di traverso non parte
-    if (t.linea.mossa()) std::erase_if(r, [&](const Convoglio& c) { return std::any_of(c.via.begin(), c.via.end(), [&](V3 p) { return t.linea.dal(p.x, p.y) * (c.nostra ? 1 : -1) < 600; }); });
+    if (t.linea.mossa()) std::erase_if(r, [&](const Convoglio& c) { return !c.sparsi && !(c.fanti && c.a_chi) && std::any_of(c.via.begin(), c.via.end(), [&](V3 p) { return t.linea.dal(p.x, p.y) * (c.nostra ? 1 : -1) < 600; }); });
     std::sort(r.begin(), r.end(), [](const Convoglio& a, const Convoglio& b) { return a.parte < b.parte; });
     return r;
 }

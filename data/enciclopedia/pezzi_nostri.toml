@@ -1,0 +1,57 @@
+titolo = "75/27 e 149/35"
+occhiello = "I CANNONI DELLE NOSTRE BATTERIE"
+capitolo = "Bersagli"
+ordine = 63
+dati = [
+  ["75/27 mod. 906", "1.080 kg, granata da 6,3 kg", "F"],
+  ["75/27 mod. 911", "1.015 kg, granata da 6,35 kg", "F"],
+  ["149/35", "8.220 kg, granata da 46 kg", "F"],
+  ["Gittata", "6,8 km; 10,2 km; 16,5 km", "F"],
+  ["Novembre 1917", "1.931 pezzi da 75/27", "F"],
+]
+viste = [
+  { tipo = "retro", che = "batteria nostra", come = "906 spara", testo = "Il 75/27 modello 906: scudo, due seggiolini, coda in un pezzo solo." },
+  { tipo = "retro", che = "batteria nostra", come = "911 spara", testo = "Il modello 911: la coda si apre in due, e la canna va più in alto." },
+  { tipo = "retro", che = "batteria nostra", come = "149 spara", testo = "Il 149/35 non ha freno. Dopo il colpo risale le rampe con tutto l'affusto." },
+]
+vedi = ["pezzi_loro", "duello_cannoni", "retrovie", "rifornimenti", "autocannone_75_27_ck"]
+fonti = [
+  "Wikipedia, Cannone da 75/27 modello 06: en.wikipedia.org/wiki/Cannone_da_75/27_modello_06",
+  "Wikipedia, Cannone da 75/27 modello 11: en.wikipedia.org/wiki/Cannone_da_75/27_modello_11",
+  "Wikipedia, Cannone da 149/35 A: en.wikipedia.org/wiki/Cannone_da_149/35_A",
+  "Ministero della Difesa, l'esercito italiano nella Grande Guerra: difesa.it/assets/allegati/66326/italiano.pdf",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Dietro le nostre trincee il pezzo più comune è il 75/27. Più indietro, e più grosso, sta il 149/35.
+"""
+
+[[sezioni]]
+titolo = "Due settantacinque"
+testo = """
+Il modello 906 viene da un progetto Krupp. La canna scorre su una culla e il freno la riporta avanti, così l'affusto resta fermo e si spara in fretta. Alza la canna solo fino a 16 gradi.
+
+Il modello 911, di origine francese, ha le due code che si aprono a forbice. La canna sale fino a 65 gradi e gira di lato per più di 50. Per questo fu usato molto anche contro gli aerei.
+"""
+
+[[sezioni]]
+titolo = "Un pezzo di un'altra epoca"
+testo = """
+Il 149/35 tira una granata sette volte più pesante, ma non ha nessun freno. A ogni colpo tutto il cannone rincula su due rampe di legno dietro le ruote, torna giù da solo e va puntato di nuovo. Un colpo al minuto è già buono. Le piastre attorno alle ruote gli impediscono di affondare.
+"""
+
+[[sezioni]]
+titolo = "Dall'alto"
+testo = """
+Il 149 si riconosce: canna lunga, niente scudo, piazzola più larga. I due settantacinque a quota di ricognizione sono uguali.
+"""
+
+[[sezioni]]
+titolo = "Quanto è vero"
+testo = """
+Pesi, granate e gittate vengono dalle tavole. Le forme sono ricostruite dalle fotografie, le proporzioni fra un modello e l'altro sono una stima. Nella guerra simulata le gittate sono più corte del massimo: 6,8 km per i pezzi da campagna, 10,5 per i pesanti.
+"""

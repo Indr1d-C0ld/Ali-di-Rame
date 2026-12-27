@@ -1,0 +1,60 @@
+titolo = "8, 10 e 15 cm"
+occhiello = "I CANNONI AUSTRO-UNGARICI"
+capitolo = "Bersagli"
+ordine = 64
+dati = [
+  ["10 cm M.14", "circa 1.400 kg, granata da 14 kg", "F"],
+  ["15 cm M.14", "2.765 kg, granata da 41 kg", "F"],
+  ["Gittata, 10 e 15 cm", "8,4 km; 8,8 km", "F"],
+  ["Una divisione, sulla carta", "36 obici da 10 cm", "F"],
+]
+viste = [
+  { tipo = "retro", che = "batteria loro", come = "dieci spara", testo = "L'obice da 10 cm M.14: canna corta, puntata in alto." },
+  { tipo = "retro", che = "batteria loro", come = "quindici spara", testo = "Il 15 cm M.14, l'obice pesante da campagna." },
+  { tipo = "retro", che = "batteria loro", come = "m5 spara", testo = "L'8 cm M.5, il cannone da campagna." },
+]
+vedi = ["pezzi_nostri", "duello_cannoni", "retrovie", "cannone_8cm_m5_8"]
+fonti = [
+  "Wikipedia, 10 cm M. 14 Feldhaubitze: en.wikipedia.org/wiki/10_cm_M._14_Feldhaubitze",
+  "Wikipedia, 15 cm schwere Feldhaubitze M 14: en.wikipedia.org/wiki/15_cm_schwere_Feldhaubitze_M_14",
+  "Wikipedia, 8 cm FK M. 5: en.wikipedia.org/wiki/8_cm_FK_M._5",
+  "Austro-Hungarian Army, ordinamento dell'artiglieria: austro-hungarian-army.co.uk/artyorg.html",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Di là dal Piave le batterie hanno soprattutto obici. Hanno la canna corta e tirano alto: la granata scavalca argini e case e cade quasi in verticale.
+"""
+
+[[sezioni]]
+titolo = "Il dieci centimetri"
+testo = """
+L'M.14 della Škoda è l'obice delle divisioni austro-ungariche. L'Italia ne prese 1.222 e li tenne in servizio per molti anni con il nome di 100/17.
+"""
+
+[[sezioni]]
+titolo = "Il quindici"
+testo = """
+È lo stesso disegno, più grande. Per spostarlo si divide in due carichi. Spara uno o due colpi al minuto.
+"""
+
+[[sezioni]]
+titolo = "L'otto centimetri"
+testo = """
+L'M.5 è il cannone da campagna, più vecchio. Lo stesso pezzo su un affusto diverso è l'8 cm M.5/8 della contraerea.
+"""
+
+[[sezioni]]
+titolo = "Quando arriva una bomba"
+testo = """
+Se una bomba cade vicino, i serventi lasciano il pezzo e scendono nei ricoveri. Per mezzo minuto o un minuto quel cannone tace, anche se non è stato colpito. Vale per le due parti.
+"""
+
+[[sezioni]]
+titolo = "Quanto è vero"
+testo = """
+Le fonti danno per il 10 cm pesi e gittate diversi. Quante batterie avessero l'uno o l'altro pezzo, su questo fronte, è una stima. Il tempo passato nei ricoveri pure.
+"""

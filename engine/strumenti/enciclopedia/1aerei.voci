@@ -412,7 +412,8 @@ Quello che si vede qui porta le stelle azzurre della 7ª squadriglia. I reparti 
 I cavalli per motore sono 150 o 190; i mille metri si raggiungono in otto minuti o in tredici. Il simulatore usa 150 cavalli, e in salita è un poco più lento della prova migliore. Della tavola degli strumenti si conoscono la bussola, i contagiri e il manometro della benzina: la disposizione che si vede qui è una ricostruzione nostra. Sono veri i due volantini con la catena in vista, i sedili di lamiera, la pompa a mano sul pavimento.
 
 @@ confronto_aerei | Gli aerei a confronto | CHI VINCE, E QUANDO | Aerei | 50
-D: Il più veloce | SPAD S.XIII, 218 km/h a 2.000 m col motore da 220 CV | F
+D: Il più veloce | Ansaldo SVA 5, 230 km/h al suolo | F
+D: Il caccia più veloce | SPAD S.XIII, 218 km/h a 2.000 m col motore da 220 CV | F
 D: Il più leggero | Nieuport 11, 515 kg | F
 D: Il più potente | Caproni Ca.3, tre motori da 150 CV | F
 D: Il più alto | Aviatik D.I, 6.150 m | F
@@ -427,6 +428,9 @@ D: CV per tonnellata, Aviatik | 235 | C
 D: CV per tonnellata, Phönix | 210 | C
 D: CV per tonnellata, Phönix D.II | 222 | C
 D: CV per tonnellata, SAML | 215 | C
+D: CV per tonnellata, Pomilio PE | 169 | C
+D: CV per tonnellata, R.E.8 | 123 | C
+D: CV per tonnellata, SVA 5 | 195 | C
 D: CV per tonnellata, C.I | 167 | C
 D: CV per tonnellata, UFAG | 200 | C
 D: CV per tonnellata, Phönix C.I | 185 | C
@@ -434,7 +438,7 @@ D: CV per tonnellata, Caproni | 136 | C
 V: grafico | velocita |  | Velocità massima, dai fogli dei dati.
 V: grafico | salita |  | Tempi di salita. Più la curva è ripida, più l'aereo sale.
 V: grafico | quote |  | Fin dove arrivano gli aerei, i palloni e i cannoni.
-R: nieuport11 phonix_d2 hanriot_hd1 spad7 spad13 sopwith_camel albatros_d3_oef153 aviatik_d1 phonix_d1 saml_s2 brandenburg_c1 ufag_c1 phonix_c1 caproni_ca3 duello
+R: nieuport11 pomilio_pe re8 sva5 phonix_d2 hanriot_hd1 spad7 spad13 sopwith_camel albatros_d3_oef153 aviatik_d1 phonix_d1 saml_s2 brandenburg_c1 ufag_c1 phonix_c1 caproni_ca3 duello
 F: hd1 spad sp13ai cam18 herris avi phx saml brc capr mod
 # 
 Nessuno è il migliore in tutto. Il mestiere sta nel portare l'altro a combattere dove si è più forti.
@@ -494,6 +498,41 @@ L'ala di sotto ha un solo longherone. Oltre una certa velocità comincia a torce
 # Che cosa è stimato
 La 77ª nel novembre 1917 volava con lo SPAD VII; nessuna fonte dice quanti Nieuport 11 avesse, e fino a quando. Matricola e insegna dell'aereo dei palloni non si conoscono: il numero 1650 sul fianco è inventato. Nella fotografia fatta dopo il 5 dicembre si vedono i tubi dei razzi e l'arco della mitragliatrice, ma la mitragliatrice no. Noi l'abbiamo lasciata.
 
+@@ pomilio_pe | Pomilio PE | RICOGNITORE ITALIANO | Aerei | 31 | aerei/pomilio_pe
+D: Superficie delle ali | 44 m², misurati sul disegno | C
+D: Peso a vuoto e carico | 1.137 e 1.540 kg | F
+D: Motore | Fiat A.12, 260 CV | F
+D: Velocità | 194 km/h | F
+D: A 2.000 metri | in 9 min 18 s | F
+D: Bombe, a richiesta | 72 o 90 kg | F
+D: Al fronte | dal novembre 1917 | F
+V: aereo | pomilio_pe | campo | Il Pomilio PE della 23ª Squadriglia a Marcon. Bruno, ocra e verde: la disposizione viene da un profilo e da una fotografia, le tinte sono una stima.
+V: aereo | pomilio_pe | volo | In volo. I bordi delle ali e della coda sono a festoni: la tela tira il filo d'acciaio fra una centina e l'altra.
+V: aereo | pomilio_pe | motore | Tutto il muso è radiatore, come su un'automobile. A destra sporgono i tronchetti di scarico, dodici.
+V: aereo | pomilio_pe | coda | Una pinna sopra e una sotto. Quella di sotto porta anche il pattino.
+V: aereo | pomilio_pe | nudo | Senza pelle: il serbatoio grande dietro il motore, le due cassette sull'ala, i due sedili.
+V: danno | pomilio_pe | acqua | Forato il radiatore, l'acqua se ne va dal muso.
+V: danno | pomilio_pe | fori | Dopo un attacco da dietro.
+V: cabina | pomilio_pe |  | L'abitacolo. Fotografie dell'interno non ne abbiamo trovate: la disposizione è una stima, gli strumenti sono quelli italiani del tempo.
+V: cabina | pomilio_pe | dietro | Il posto dell'osservatore, col suo cerchio.
+V: grafico | salita:pomilio_pe |  | I tempi di salita degli aerei.
+R: saml_s2 fiat_a12 fiat_revelli osservatore fotografia reparti struttura confronto_aerei
+F: pom fronte doss mod
+# 
+Quando il fronte si fermò sul Piave, i ricognitori italiani dovevano essere rifatti quasi da capo. Il Pomilio PE arrivò in quei giorni, e nel 1918 finì a molte squadriglie. Era grande, ma svelto quasi come un caccia: spesso andava di là dalle linee senza scorta.
+# Come vola
+Corre e sale. A tremila metri arriva in un quarto d'ora, sette minuti prima del SAML. È stabile quanto basta e poco più: in finale va accompagnato, e in fondo a una planata sembra non voler scendere.
+# Gli attacchi delle ali
+Il 27 novembre 1917 il 6900 della 139ª perse le ali in volo. Non fu l'unico: gli attacchi erano il punto debole. In volo normale e in virata stretta tengono. In fondo a una picchiata, chi strappa le perde.
+# Il motore che pianta
+La 136ª Squadriglia contò ventitré atterraggi forzati. Nel simulatore, a tutto gas, può bruciarsi una valvola: il cilindro perde colpi, poi tace. Con uno in meno si torna; col gas ridotto il motore dura di più.
+# I due serbatoi
+Quello grande sta fra il motore e il pilota, e vuole pressione. L'altro è fatto di due cassette piatte posate sull'ala: la benzina scende da sola. Se la pompa si ferma, è lui che riporta a casa. Se brucia, brucia sopra la testa.
+# Dove lo si incontra
+La 139ª lo ebbe nel novembre 1917, la 23ª dal 15 febbraio 1918, prima a Marcon e poi a Istrana. Il 24 luglio 1918 la 28ª perse in un colpo solo un hangar e sette aerei.
+# Che cosa è stimato
+Le fonti danno alle ali superfici diverse. Noi le abbiamo misurate sul disegno in tre viste: tornano quarantaquattro metri quadri, non i trentaquattro e mezzo di qualche tabella. Tavola degli strumenti, tinte e frequenza dei guasti sono stime.
+
 @@ phonix_d2 | Phönix D.II | CACCIA AUSTRO-UNGARICO, SERIE 122, 222 E 322 | Aerei | 28 | aerei/phonix_d2
 D: Costruiti | 48, più 48 D.IIa col motore da 230 CV | F
 D: Al fronte | da maggio 1918 | F
@@ -523,3 +562,70 @@ Le Flik 9/J, 14/J, 30/J, 55/J, 60/J e 68/J. József Kiss, diciannove vittorie, c
 # I colori
 La X bianca della 68/J viene dalla fotografia di un relitto; le ruote mezze verdi e mezze bianche da un profilo moderno, che si dichiara ipotetico. Il resto della livrea è una stima.
 
+@@ sva5 | Ansaldo SVA 5 | RICOGNITORE VELOCE MONOPOSTO | Aerei | 33 | aerei/sva5
+D: Aperture, sopra e sotto | 9,10 e 7,60 m | F
+D: Superficie delle ali | 24,2 m² | F
+D: Peso a vuoto e massimo | circa 680 e 1.050 kg | F
+D: Motore | SPA 6A, 205-220 CV, ad acqua | F
+D: Velocità al suolo | 230 km/h | F
+D: A 3.000 metri | in 18 min 15 s | F
+D: Tangenza | circa 6.000 m | F
+D: Autonomia | 3 ore | F
+D: Al nostro reparto | dal 20 maggio 1918 | F
+V: aereo | sva5 | campo | Lo SVA 5 dell'87ª Squadriglia a San Pelagio, col leone di San Marco sul fianco.
+V: aereo | sva5 | volo | In volo. Fra le ali non c'è un solo tirante: soltanto puntoni di tubo, a W.
+V: aereo | sva5 | motore | Sei cilindri in fila. I tubetti di scarico escono a destra, uno per cilindro.
+V: aereo | sva5 | coda | Il dorso della fusoliera si stringe fino a uno spigolo, e lascia vedere dietro.
+V: aereo | sva5 | nudo | Senza pelle: il motore, il serbatoio, le due macchine fotografiche.
+V: danno | sva5 | fori | Dopo un attacco da dietro.
+V: cabina | sva5 |  | L'abitacolo, preso dalla fotografia di un cruscotto conservato. Il grande quadrante in mezzo è l'altimetro.
+V: grafico | salita:sva5 |  | I tempi di salita degli aerei.
+R: spa_6a vienna spad13 pomilio_pe fotografia reparti confronto_aerei
+F: sva svaw vien mod
+# 
+Nacque per fare il caccia, e fu il più veloce che avessimo. Nell'agosto 1917 i piloti della 91ª Squadriglia non lo vollero: virava poco e ci si vedeva male. Ne uscì un ricognitore che quasi nessuno poteva raggiungere.
+# Come vola
+È stabile e corre. Non è fatto per il cerchio stretto: se un caccia vi viene addosso non girate, abbassate appena il muso, date tutta manetta e andatevene diritto. Porta anche piano: in finale scendete sotto i cento all'ora.
+# I puntoni
+Al posto dei tiranti ci sono quattro tubi d'acciaio in diagonale, che tirano e spingono. Non si allentano e non cantano nel vento. Se una pallottola ne taglia uno, però, non ce n'è un altro a fare il suo lavoro.
+# Solo a bordo
+Pilota, fotografo e bombardiere sono la stessa persona. Le due macchine stanno dietro il serbatoio e scattano da sole quando l'aereo è in piano. Le bombe si mirano a occhio, dalla mezzaluna alla radice dell'ala. Dietro non c'è nessuno a guardarvi la coda.
+# Le armi
+Due Vickers sul cofano. I piloti del 1917 si lamentavano che erano lontane dalle mani, e che sparavano adagio.
+# La Serenissima
+L'87ª fu la sola squadriglia tutta di SVA. Dal suo campo di San Pelagio si partì per Vienna, il 9 agosto 1918. Il 21 maggio due SVA erano andati fino al lago di Costanza e tornati: settecento chilometri, quattro ore.
+# Nel simulatore
+Peso, salita e velocità tornano con le fonti. La forza dei puntoni e il comportamento in picchiata sono stime. Il teatro di questo gioco arriva alla pianura veneta: Vienna resta di là dai monti.
+
+@@ re8 | R.E.8 | RICOGNITORE BRITANNICO | Aerei | 32 | aerei/re8
+D: Aperture, sopra e sotto | 12,98 e 9,95 m | F
+D: Superficie delle ali | 35,07 m² | F
+D: Peso a vuoto e carico | 818 e 1.215 kg | F
+D: Motore | R.A.F. 4a, 150 CV, ad aria | F
+D: A 1.524 metri | 166 km/h | F
+D: A 3.048 metri | in 29 min 5 s | F
+D: Autonomia | 4 ore e un quarto | F
+D: Al fronte italiano | dal novembre 1917 | F
+V: aereo | re8 | campo | L'R.E.8 del 34 Squadron a Istrana. La matricola A3794 è inventata.
+V: aereo | re8 | volo | In volo. L'ala alta sporge un metro e mezzo per parte oltre quella bassa.
+V: aereo | re8 | motore | Dodici cilindri alettati nel vento. La grande presa d'aria in cima li raffredda, i due camini portano il fumo sopra l'ala.
+V: aereo | re8 | coda | La coda. Lo stabilizzatore si regola in volo con un volantino.
+V: aereo | re8 | nudo | Senza pelle: i serbatoi stanno contro il motore, davanti al pilota.
+V: danno | re8 | fori | Dopo un attacco da dietro.
+V: cabina | re8 |  | L'abitacolo, preso da una fotografia. Il posto dell'altimetro è una stima.
+V: cabina | re8 | dietro | Il posto dell'osservatore, con la Lewis sull'anello Scarff.
+V: grafico | salita:re8 |  | I tempi di salita degli aerei.
+R: raf_4a pomilio_pe saml_s2 sopwith_camel osservatore fotografia tiro_artiglieria reparti confronto_aerei
+F: re8 fronte doss mod
+# 
+Il biposto degli inglesi: fotografava, dirigeva il tiro, portava bombe. I soldati lo chiamavano «Harry Tate», come un comico di varietà, per la rima. In Italia arrivò nel novembre 1917 col 34 Squadron; il 42 rimase da dicembre a marzo.
+# Come vola
+È lento e stabile. A tremila metri arriva in mezz'ora, il doppio del Pomilio. Con due bombe da 112 libbre ce ne mette quaranta minuti, e più in là sale poco.
+# La vite
+I primi reparti ne persero parecchi in vite, e la deriva fu ingrandita. Sotto i 105 all'ora le istruzioni raccomandavano prudenza. In finale tenete velocità, e virate largo.
+# Il fuoco
+I serbatoi stanno dietro il motore. In un atterraggio finito male il motore arretrava, e la benzina prendeva fuoco. Se dovete scendere fuori campo, chiudete prima il contatto.
+# Le armi
+La Vickers del pilota sta sul fianco sinistro e spara attraverso l'elica. L'osservatore ha una Lewis che gira tutto intorno. È lui la vera difesa: tenete il nemico dove la Lewis arriva.
+# In Italia
+Il 34 Squadron fu a Istrana dal 28 novembre 1917, a Villaverla dal marzo 1918, a San Luca dall'ottobre. Il 12 gennaio 1918 un aereo del 42, l'A.4445, fu catturato. Il 31 ottobre 1918 in Italia ce n'erano quarantanove.

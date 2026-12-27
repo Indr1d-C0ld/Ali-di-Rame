@@ -100,7 +100,8 @@ V: aereo | saml_s2 | muso | Sul SAML è quasi tutto fuori: cilindri, collettori,
 V: foto | fiat_a12bis.bmp 0.35 | «L'Année Aéronautique», 1921, Gallica · pubblico dominio | Il motore nudo, da un annuario francese: sei cilindri in fila e il carburatore nel mezzo.
 V: aereo | saml_s2 | moto | Il Fiat a terra, prima al minimo e poi su di giri.
 V: danno | saml_s2 | acqua | Il radiatore a cassetta sta di fronte all'aria e ai colpi.
-R: saml_s2 liquidi
+V: aereo | pomilio_pe | motore | Sul Pomilio PE c'è il fratello minore, l'A.12 da 260 cavalli, chiuso nel cofano.
+R: saml_s2 pomilio_pe liquidi
 F: a12 a12b saml
 # 
 Più di tre litri e mezzo per cilindro. La Fiat ne costruì oltre tredicimila, e finì su aerei italiani, francesi e britannici.
@@ -108,6 +109,24 @@ Più di tre litri e mezzo per cilindro. La Fiat ne costruì oltre tredicimila, e
 Dà trecento cavalli quando gli altri ne danno duecento. Chiede benzina, più di sessanta chili l'ora a tutto gas, e acqua: trentotto litri sul SAML. Col serbatoio forato la missione si accorcia in fretta.
 # Nel simulatore
 La potenza è quella dichiarata; l'elica rende poco, perché così la salita del SAML torna con quella storica. È una stima, scritta come tale nel foglio dei dati.
+
+@@ spa_6a | SPA 6A | SEI CILINDRI IN LINEA, AD ACQUA | Motori | 31
+D: Cilindri | 6, in fila | F
+D: Potenza | da 205 a 220 CV | F
+D: Giri | 1.600 al minuto | F
+D: Elica | due pale, 2,75 m | F
+D: Raffreddamento | ad acqua, radiatore nel muso | F
+V: aereo | sva5 | motore | Sullo SVA 5. Il cofano è stretto quanto i cilindri.
+V: aereo | sva5 | muso | Il radiatore a nido d'ape chiude il muso.
+V: aereo | sva5 | moto | Al minimo e poi su di giri. Invio per ingrandire e sentirlo.
+R: sva5 fiat_a12 liquidi elica
+F: sva svaw
+# 
+Il motore dello SVA. Sei cilindri uno dietro l'altro danno un muso sottile, e l'aereo ne ricava la sua velocità.
+# Che cosa vuol dire
+Il radiatore sta proprio davanti: chi vi tira di fronte lo trova prima di voi. Con l'acqua a terra restano pochi minuti di motore.
+# Nel simulatore
+Da freddo vuole il suo tempo. Se togliete i tacchi prima che l'acqua sia tiepida, può tossire in corsa.
 
 @@ benz_bz4 | Benz Bz.IVa | SEI CILINDRI IN LINEA, QUATTRO VALVOLE | Motori | 40
 D: Cilindri | 6 in linea | F
@@ -246,3 +265,20 @@ Pesa poco e trascina poco. La trottola si sente meno che sull'Hanriot o sul Came
 # Quando si guasta
 Come tutti i rotativi: un cilindro perduto lo si sente subito, senza olio dura mezzo minuto. Con così pochi cavalli non c'è riserva, e quello che manca si paga in quota.
 
+@@ raf_4a | R.A.F. 4a | DODICI CILINDRI A V, AD ARIA | Motori | 16
+D: Cilindri | 12, in due file | F
+D: Potenza | da 140 a 150 CV | F
+D: Giri del motore | 1.800 al minuto | S
+D: Giri dell'elica | la metà | S
+D: Raffreddamento | ad aria, senza acqua | F
+V: aereo | re8 | motore | Sull'R.E.8. Le alette dei cilindri stanno tutte nel vento.
+V: aereo | re8 | muso | L'elica ha quattro pale.
+V: aereo | re8 | moto | Al minimo e poi su di giri. Invio per ingrandire e sentirlo.
+R: re8 liquidi elica hispano_8a
+F: re8 doss
+# 
+Dodici cilindri fermi, raffreddati dall'aria come quelli di un rotativo. Niente radiatore, niente tubi, niente acqua da perdere.
+# Che cosa vuol dire
+Un colpo che su un altro motore vuoterebbe il radiatore, qui rovina un cilindro solo. Il motore zoppica e porta a casa. L'olio però si può perdere come su tutti.
+# Nel simulatore
+Le fonti danno la potenza. I giri e il riduttore sono una stima, e l'elica rende quanto basta perché la salita torni con la prova del 1917.

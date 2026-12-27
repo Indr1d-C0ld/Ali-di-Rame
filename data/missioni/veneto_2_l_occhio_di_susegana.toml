@@ -1,0 +1,79 @@
+# Una missione di Ali di Rame. I punti sono [latitudine, longitudine, quota in metri]; la prua è in gradi, 0 a nord e 90 a est; l'ora è quella del sole.
+# Vittorio Veneto, ottobre 1918. Giorni, luoghi e andamento della battaglia sono documentati; voli, ore, aerei e nomi delle pattuglie sono nostri. docs/ricerca/43_vittorio_veneto.md
+missione = 1
+titolo = "Vittorio Veneto 2. L'occhio di Susegana"
+autore = "Ali di Rame"
+racconto = "28 ottobre 1918. I ponti che la notte ha gettato, la mattina il cannone li rompe, uno dopo l'altro e senza sprecare colpi. Qualcuno glieli segna: un pallone, dietro le colline di Susegana. Se va giù, il prossimo ponte arriva a sera."
+bene = "Il cannone di là adesso tira a memoria. Questa notte si ricomincia, e questa volta si passa tutti."
+male = "Il pallone è rimasto su fino al buio. A Nervesa e alla Priula di ponti non ce n'è più."
+poi_bene = "veneto_3_la_strada_di_sacile"
+poi_male = "veneto_2_il_pane_di_sernaglia"
+data = "1918-10-28"
+ora = 8.50
+tempo = 0
+retrovie = true
+
+[voi]
+aereo = "hanriot_hd1"
+campo = "S. Luca"
+da_terra = false
+punto = [45.7900, 12.2100, 1500]
+prua = 20
+carico = -1
+compagni = 1
+[[voi.rotta]]
+punto = [45.8300, 12.2400, 1400]
+nome = "la Priula"
+[[voi.rotta]]
+punto = [45.8720, 12.2640, 1200]
+nome = "le colline di Susegana"
+
+[[volo]]
+nome = "La guardia del pallone"
+aereo = "phonix_d1"
+quanti = 2
+bravura = 0.40
+punto = [45.9300, 12.3200, 2100]
+prua = 215
+fa = "caccia"
+entra = -1.0
+
+[[terra]]
+che = "pallone"
+nome = "L'occhio di Susegana"
+nostra = false
+punto = [45.8750, 12.2680]
+prua = 0
+cavo = 750
+
+[[terra]]
+che = "contraerea"
+nome = "Contraerea del pallone"
+nostra = false
+punto = [45.8780, 12.2750]
+prua = 200
+quanti = 2
+
+[[terra]]
+che = "nido"
+nome = "La mitragliatrice del verricello"
+nostra = false
+punto = [45.8738, 12.2660]
+prua = 200
+
+[[scopo]]
+che = "distruggi"
+chi = "L'occhio di Susegana"
+quanti = 1
+
+[[evento]]
+quando = "vicino"
+punto = [45.8750, 12.2680]
+raggio = 3500
+entra = "La guardia del pallone"
+testo = "Eccolo, sopra le vigne. E due caccia scendono da nord-est"
+
+[[evento]]
+quando = "scopo"
+scopo = 1
+testo = "Brucia! Lo vedono tutti, da Nervesa al Montello"

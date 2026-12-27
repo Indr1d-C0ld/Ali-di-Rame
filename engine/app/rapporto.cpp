@@ -581,7 +581,7 @@ const Tela& Rapporto::cartolina(int k) {
     c.cornice(8, 8, QW + 4, QH + 4, NERO.in(2));
     for (int y = 0; y < QH; ++y) std::memcpy(c.riga(10 + y) + 10, q.riga(y), static_cast<std::size_t>(QW));
     // il francobollo dice che azione è; l'annullo, quando e dove
-    const bool italia = r_.aereo.find("Hanriot") != std::string::npos || r_.aereo.find("SAML") != std::string::npos || r_.aereo.find("Caproni") != std::string::npos || r_.aereo.find("SPAD") != std::string::npos;
+    const bool italia = r_.aereo.find("Hanriot") != std::string::npos || r_.aereo.find("SAML") != std::string::npos || r_.aereo.find("Caproni") != std::string::npos || r_.aereo.find("SPAD") != std::string::npos || r_.aereo.find("Nieuport") != std::string::npos || r_.aereo.find("Pomilio") != std::string::npos || r_.aereo.find("Camel") != std::string::npos || r_.aereo.find("R.E.8") != std::string::npos || r_.aereo.find("SVA") != std::string::npos;
     constexpr int FW = 38, FH = 46;
     const int fx = CW - 12 - FW, fy = 13;
     for (int y = 0; y < FH; ++y)

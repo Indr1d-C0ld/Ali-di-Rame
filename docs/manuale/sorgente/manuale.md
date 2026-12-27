@@ -1,6 +1,6 @@
 # Per cominciare
 
-**Ali di Rame** è un simulatore di volo sul fronte italiano, dal novembre 1917 al novembre 1918. Si volano quindici aerei, da soli o in pattuglia, dentro una guerra che va avanti anche quando non ci siete.
+**Ali di Rame** è un simulatore di volo sul fronte italiano, dal novembre 1917 al novembre 1918. Si volano diciotto aerei, da soli o in pattuglia, dentro una guerra che va avanti anche quando non ci siete.
 
 Ogni aereo è fatto di pezzi. Lo stesso pezzo pesa, porta, si colpisce, brucia e si stacca. Per questo un danno non toglie punti: cambia il modo in cui l'aereo vola.
 
@@ -16,9 +16,11 @@ Bastano tastiera e mouse; un joystick aiuta. La rete non serve mai. Il programma
 
 ## Il primo volo, in cinque minuti
 
-Il gioco si apre sulla scrivania, con un ordine di volo già compilato.
+Il gioco si apre sulla pagina del titolo. In fondo al foglio c'è il **grado**: con le frecce di lato scegliete *allievo* o *pilota*, se è la prima volta. Poi avete due strade: **La scuola di volo**, che è la più comoda, o subito **Un ordine di volo**. Qui sotto la seconda.
 
-1. Con le frecce scegliete **Hanriot HD.1**, compito **Caccia al ricognitore**, *si incontrano*: **novellini**. Le frecce di lato cambiano la voce.
+![La pagina del titolo](titolo.png)
+
+1. Aprite **Un ordine di volo**. Con le frecce scegliete **Hanriot HD.1**, compito **Caccia al ricognitore**, *si incontrano*: **novellini**. Le frecce di lato cambiano la voce.
 2. Premete `Invio`. Siete seduti nell'aereo, sul prato, a motore spento.
 3. Premete `I`: gli avieri lanciano l'elica. Aspettate che il motore si scaldi, poi di nuovo `I` per far togliere i tacchi.
 4. Tenete `W` finché la manetta è tutta avanti. L'aereo corre: correggete con `A` e `D`, piccoli colpi di piede.
@@ -31,6 +33,39 @@ Il gioco si apre sulla scrivania, con un ordine di volo già compilato.
 
 ![La scrivania: la carta, l'aereo scelto, l'ordine da compilare](ordini.png)
 
+# La scuola e i gradi
+
+Dieci lezioni, dal rullaggio al brevetto, con l'aereo che volete. Sulla lavagna c'è la manovra; in volo un foglietto in alto a sinistra dice che cosa fare, quanto manca e dov'è la prossima bandierina.
+
+![Il registro della scuola, e una lezione](scuola.png,scuola_rullaggio.png)
+
+| | Lezioni |
+|---|---|
+| Allievo | rullare, staccarsi da terra, virare, posarsi accanto alla T, posarsi a motore spento |
+| Perfezionamento | stallo e vite, capriole, dietro al capo, tiro alla sagoma |
+| Esame | il brevetto: su a 1.200 metri, una spirale, un otto, e giù alla T. Si apre passate le prime cinque |
+
+- Il voto è in trentesimi e si passa con diciotto. La pagella dice che cosa è costato dei punti.
+- `P` in volo: l'istruttore prende i comandi e fa vedere. Quel volo non prende voto; `R` lo ricomincia.
+- Le capriole sono solo per i caccia. Il Caproni non fa nemmeno stallo e tiro.
+
+![La pagella](scuola_pagella.png)
+
+## I gradi di difficoltà
+
+Il grado si cambia dal titolo o da `F10`, foglio *Gioco*, e vale dal volo dopo. Cambia chi avete di fronte e quanto siete aiutati. **Aria, motore, legno e pallottole sono gli stessi per tutti.**
+
+| | Allievo | Pilota | Guerra vera | Senza sconti |
+|---|---|---|---|---|
+| Bravura dei nemici | 45 % | 75 % | 100 % | 125 % |
+| Mira della contraerea | 35 % | 70 % | 100 % | 125 % |
+| Chi vi tiene la mano | l'istruttore: ali in piano, niente stallo | il piede da solo | nessuno | nessuno |
+| Segni in aria | nomi, distanze e dove sparare | nomi e distanze | nessuno | nessuno |
+| Le armi si inceppano | no | sì | sì | sì |
+| I nastri finiscono | no | sì | sì | sì |
+
+Le sei voci si cambiano anche una per una: il grado diventa *a modo vostro*. Di serie è *guerra vera*.
+
 # La scrivania
 
 L'ordine di volo è un modulo. Su e giù scelgono la riga, sinistra e destra la cambiano, `Invio` parte. `Pag↑` e `Pag↓` spostano di un mese.
@@ -38,7 +73,7 @@ L'ordine di volo è un modulo. Su e giù scelgono la riga, sinistra e destra la 
 | Voce | Che cosa decide |
 |---|---|
 | Aereo | con lui cambiano il campo, il reparto e i compiti possibili |
-| Compito | quattordici in tutto; vedi il capitolo 8 |
+| Compito | quattordici in tutto; vedi il capitolo 9 |
 | Giorno, ora | che aerei ci sono al fronte, dove passa la linea, luce, luna, stelle |
 | Tempo | un tempo a scelta, o quello che fece davvero quel giorno |
 | Si incontrano | nessuno, novellini, piloti esperti, assi |
@@ -46,19 +81,21 @@ L'ordine di volo è un modulo. Su e giù scelgono la riga, sinistra e destra la 
 | Bombe | quali e quante, per chi ne porta |
 | Dove | il posto, fra quelli buoni per quel compito |
 
-Le note sotto il modulo spiegano il compito. Se una frase in rosso dice che lo chiede il comando, il bersaglio cerchiato conta anche per altri: vedi il capitolo 12.
+Le note sotto il modulo spiegano il compito. Se una frase in rosso dice che lo chiede il comando, il bersaglio cerchiato conta anche per altri: vedi il capitolo 13.
 
 ## Dove portano gli altri tasti
 
 | Tasto | Pagina |
 |---|---|
-| `F1` | l'enciclopedia: 124 voci, con figure girate dal motore del gioco e fotografie d'archivio |
+| `F1` | l'enciclopedia: 133 voci, con figure girate dal motore del gioco e fotografie d'archivio |
 | `F2` | joystick e gamepad |
 | `F3` | i duelli storici e la sfida libera |
 | `F4` | l'albo: piloti, reparti, classifica, cronaca, bollettini, comandi |
 | `F5` | la carriera |
 | `F6` | il foglio di carico |
 | `F7` | le missioni scritte e l'editor |
+| `F8` | la scuola di volo |
+| `Esc` | la pagina del titolo |
 | `F10` | impostazioni e mod |
 | `F11` | schermo intero |
 | `G` | il volo libero, per provare e per rompere le cose |
@@ -86,7 +123,7 @@ Le note sotto il modulo spiegano il compito. Se una frase in rosso dice che lo c
 | `J` | la carta sul ginocchio |
 | `L`, `P` | si torna a casa; pilota automatico |
 
-L'elenco completo è nel capitolo 17. Tutti i tasti si riassegnano con `F10`.
+L'elenco completo è nel capitolo 18. Tutti i tasti si riassegnano con `F10`.
 
 ## Guardarsi attorno
 
@@ -195,7 +232,7 @@ Senza una ruota, tenete su quell'ala finché c'è velocità. Senza carrello la p
 
 ![Tubo dell'olio reciso, e il fuoco che sale](cabina_olio.png,fuoco_in_volo.png)
 
-# I quindici aerei
+# I diciotto aerei
 
 I numeri delle schede sono quelli da cui parte il gioco, e vengono dai suoi file di dati. Velocità e salita storiche hanno una fonte; molti limiti di rottura sono stime. I commenti in `data/aerei/` dicono quali.
 
@@ -245,6 +282,21 @@ Cinquanta chili meno del D.I, alettoni e coda nuovi: più svelto e più fragile.
 @aereo saml_s2
 Un biposto pesante e solido, lento a salire. Fotografa, dirige il tiro, bombarda, posa informatori.
 L'osservatore ha una Revelli sull'anello, il pilota la sua sopra l'ala.
+
+@aereo pomilio_pe
+Grande e svelto: corre quasi come un caccia, sale bene, e spesso va senza scorta. Lo volano la 23ª e altre squadriglie dal febbraio 1918.
+**Non strappate** in fondo a una picchiata: gli attacchi delle ali cedono.
+A tutto gas può bruciarsi una valvola. Togliete gas e tornate. In finale plana a lungo: arrivate bassi.
+
+@aereo re8
+Il biposto degli inglesi. Lento, stabile, ostinato; il motore è ad aria e non ha acqua da perdere.
+**Tenete velocità in finale**: sotto i cento all'ora cade. I serbatoi stanno contro il motore: prima di un atterraggio di fortuna chiudete il contatto.
+La Lewis dell'osservatore gira tutto intorno: è la difesa vera. Può portare due bombe da 112 libbre.
+
+@aereo sva5
+Un ricognitore con un uomo solo, più veloce di quasi tutti. Lo vola l'87ª da San Pelagio, dal 20 maggio 1918.
+**Non duellate**: gira largo. Se un caccia vi viene addosso abbassate appena il muso, tutta manetta, e via diritto.
+Pilota, fotografo e bombardiere siete voi. Le macchine scattano da sole quando le ali sono in piano. In finale plana a lungo: scendete sotto i cento all'ora.
 
 @aereo brandenburg_c1
 Gli occhi dell'esercito austro-ungarico. Stabile, sale bene anche carico, si guida col volante.
@@ -386,7 +438,9 @@ I duelli non toccano la carriera né la guerra.
 Sessantasei reparti hanno ordini propri ogni giorno, dal 10 novembre 1917 al 4 novembre 1918. Quello che fate resta.
 
 - **I comandi** scelgono ogni mattina che cosa conta: guardare, far tacere le batterie, tagliare le granate, liberare il cielo. Sanno solo quello che i loro hanno visto. Un deposito fotografato da voi può diventare il bersaglio di un altro.
-- **I cannoni** sparano con le granate che hanno. Carri, autocarri e treni le portano, quasi sempre di notte. Un deposito bruciato lascia le sue batterie senza carri per tre notti.
+- **I cannoni** sono quelli veri: 75/27 e 149/35 dalla nostra parte, 8, 10 e 15 cm dall'altra. Una bomba vicina, anche se non colpisce, manda i serventi al ricovero e per un po' il pezzo tace. Sparano con le granate che hanno. Carri, autocarri e treni le portano, quasi sempre di notte. Un deposito bruciato lascia le sue batterie senza carri per tre notti. Un aereo che passa basso sopra una colonna spaventa i cavalli: i carri si fermano, e qualcuno finisce nel fosso.
+- **La fanteria** marcia sulle strade e, davanti alla linea, esce dalle trincee. Se passate bassi si butta nei fossi, e arriva tardi.
+- **I ponti d'ottobre** sono tredici, da Pederobba a Revedoli, ognuno con le sue ore: alcuni il cannone li spezza prima di sera.
 - **La linea** si muove in giugno e in ottobre. A destino aperto, la testa di ponte del Solstizio dura finché reggono passerelle e granate.
 - **Il terreno ricorda**: buche, relitti e campi bruciati restano finché qualcuno li ripara.
 - **Gli ospedali** hanno la croce sul tetto. Non sono bersagli: chi li colpisce ne risponde.
@@ -394,6 +448,8 @@ Sessantasei reparti hanno ordini propri ogni giorno, dal 10 novembre 1917 al 4 n
 ## L'albo
 
 `F4` è il registro di tutti, alleati e nemici. Le lettere cercano un nome, `Tab` cambia foglio: piloti, classifica, reparti, cronaca, bollettini, comandi, bilancio. `Invio` passa dal pilota al suo reparto, o dalla notizia a chi c'era. I bollettini raccontano la stessa giornata come la scrivevano Roma e Vienna, coi conti veri accanto. `F5` sceglie se la guerra finisce come finì o può andare diversamente.
+
+![La fanteria su un ponte d'ottobre, e una colonna in marcia](ponte_fanti.png,fanteria_marcia.png)
 
 ![La classifica di tutto il fronte, e i comandi](albo_classifica.png,albo_comandi.png)
 
@@ -409,7 +465,7 @@ Finito il volo, `Invio` lo ripercorre sulla carta. `Spazio` ferma e riprende, le
 
 # Le missioni scritte e l'editor
 
-`F7` apre l'elenco. Otto missioni vengono col gioco; quattro formano la campagna **Solstizio**, sul giugno 1918, con strade diverse se si riesce o si fallisce. `Invio` vola quella scelta.
+`F7` apre l'elenco. Quattordici missioni vengono col gioco. Quattro formano la campagna **Solstizio**, sul giugno 1918; sei la campagna **Vittorio Veneto**, dal 27 ottobre alle tre del pomeriggio del 4 novembre. In tutte e due la strada cambia se si riesce o si fallisce. `Invio` vola quella scelta.
 
 ## Scriverne una
 
@@ -418,13 +474,17 @@ Finito il volo, `Invio` lo ripercorre sulla carta. `Spazio` ferma e riprende, le
 1. **Missione**: titolo, racconto, giorno, ora, tempo, che cosa segue.
 2. **Voi**: aereo, partenza, rotta, compagni, bombe.
 3. **Voli**: chi altro è in aria, e che cosa fa: caccia, rotta, scorta, assalto.
-4. **A terra**: batterie, contraerea, palloni, nidi, depositi, accampamenti, treni, ponti.
-5. **Scopi**: abbattere, distruggere, proteggere, raggiungere, resistere, tornare.
+4. **A terra**: batterie, contraerea, palloni, nidi, depositi, accampamenti, treni, ponti, colonne di carri e fanteria in marcia.
+5. **Scopi**: abbattere, distruggere, proteggere un volo o una cosa a terra, raggiungere, rifornire, resistere, tornare.
 6. **Eventi**: dopo un certo tempo, vicino a un punto o raggiunto uno scopo compare un volo, o si legge una frase.
 
 Le cose si trascinano sulla carta, la rotella avvicina. In basso a destra il gioco dice subito che cosa non va. `F5` prova la missione in volo e poi riporta alla carta. `Ctrl+Z` torna indietro, `Ctrl+S` salva.
 
-> Con le sole mitragliatrici si mettono fuori uso i nidi e si incendiano i palloni. Per cataste, ponti, batterie e treni servono le bombe.
+> Con le sole mitragliatrici si mettono fuori uso i nidi, si incendiano i palloni, si fermano i carri e si disperde la fanteria. Per cataste, ponti, batterie e treni servono le bombe.
+
+## I viveri
+
+Quando lo scopo è rifornire qualcuno, la leva delle bombe lascia una cesta alla volta, ma solo entro due chilometri e mezzo dal posto. Scendete sotto i trecento metri e tirate un momento prima di esserci sopra: la cesta va avanti, e il vento la porta. Quelle che cadono in acqua o lontano sono perse.
 
 ![L'editor sulla carta, e l'elenco](editor_carta.png,editor_elenco.png)
 
@@ -456,7 +516,7 @@ Se sul TCA avete spostato la levetta sotto la base, i pulsanti di destra e di si
 - **Schermo**: in proporzione, stirato o a multipli interi; intero o in finestra; luminosità, contrasto, colore.
 - **Suono**: un volume generale e sette famiglie.
 - **Tastiera**: 42 comandi, tutti da riassegnare.
-- **Gioco**: la velocità va dal 25 al 200 %. Cambia il ritmo, non la fisica. Un duello vinto al rallentatore ha un tempo a parte.
+- **Gioco**: il grado di difficoltà e le sue sei voci; la velocità va dal 25 al 200 %. Cambia il ritmo, non la fisica. Un duello vinto al rallentatore ha un tempo a parte.
 - **Interfaccia**: aiuti, numeri, avvisi.
 
 ![Lo schermo, e la tastiera](impostazioni_schermo.png,impostazioni_tastiera.png)
@@ -519,7 +579,7 @@ Nel **volo libero** (`G` dalla scrivania) le cifre rompono un pezzo, `B` sceglie
 
 # Gli obiettivi
 
-Sono 115, in sette gruppi. Il cerchio di bronzo, argento o oro dice quanto è difficile. Contano i voli finiti, in carriera e fuori; un volo lasciato a metà non conta.
+Sono 122, in sette gruppi. Il cerchio di bronzo, argento o oro dice quanto è difficile. Contano i voli finiti, in carriera e fuori; un volo lasciato a metà non conta.
 
 @obiettivi
 
@@ -530,10 +590,10 @@ Ogni numero dei file di dati porta un segno: **F** se ha una fonte, **C** se è 
 Alcune cose che conviene sapere:
 
 - **La pianura è piatta.** Colli e monti si vedono, ma la fisica non li conosce ancora. Per questo i reparti dell'Altopiano sono chiusi.
-- **Non ci sono tutti gli aerei.** Pomilio, SP.3, SIA 7B e R.E.8 volano nell'albo, non nel cielo.
+- **Non ci sono tutti gli aerei.** SP.3 e SIA 7B volano nell'albo, non nel cielo.
 - **La carriera** usa gradi e medaglie documentati; quanto merito serva per averli è una stima. Lo stesso vale per i tempi dell'officina.
 - **Le tavole degli strumenti** di alcuni aerei austro-ungarici sono ricostruite per analogia, dove non abbiamo trovato fotografie.
-- **Missioni e piccoli episodi** della campagna Solstizio sono inventati; date e fatti generali no.
+- **Missioni e piccoli episodi** delle due campagne sono inventati; date e fatti generali no.
 
 ## Licenze
 

@@ -18,6 +18,7 @@ struct VoceMotore {
     int chi = 0;
     enum class Specie : std::uint8_t { rotativo, linea, camion } specie = Specie::rotativo;
     int cilindri = 9;
+    int pale = 2;
     float giri = 0, nominali = 126;          // rad/s; giri già spostati dall'effetto Doppler
     float forza = 0;                         // quanto spinge la combustione, 0–1
     float scarico = 0;                       // Pa efficaci dello scarico, a piena forza e giri nominali

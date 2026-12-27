@@ -38,6 +38,7 @@ TEST_CASE("impostazioni: ogni voce ha una spiegazione, si salva e si rilegge, e 
         CHECK(std::string(tutte[i].spiega).size() > 20);
         CHECK(a.di_serie(k));
         CHECK((tutte[i].serie >= tutte[i].minimo && tutte[i].serie <= tutte[i].massimo));
+        if (std::string(tutte[i].chiave) == "gioco.grado") continue;       // non è una scelta sua: muove le sei che seguono
         a.cambia(k, tutte[i].serie >= tutte[i].massimo ? -1 : 1);
         CHECK(!a.di_serie(k));
     }

@@ -178,3 +178,97 @@ TEST_CASE("missione scritta: due con lo stesso nome non si volano, perché gli s
     REQUIRE_FALSE(g.empty());
     CHECK(g.front().grave);
 }
+
+// ---------------------------------------------------------------- Vittorio Veneto: chi cammina, chi aspetta il pane, che cosa si difende
+
+namespace {
+Scenario ottobre() {
+    Scenario s = Scenario::nuovo();
+    s.giorno = giorno_di(1918, 10, 28), s.ora = 11, s.voli.clear(), s.scopi.clear(), s.robe.clear(), s.rotta.clear();
+    s.aereo = 17, s.campo = "S. Pelagio", s.compagni = 0, s.carico = -1, s.da_terra = false, s.retrovie = false;
+    s.p = geo(45.840, 12.128, 500), s.prua = PI / 2;
+    Scenario::Roba r;
+    r.che = Scenario::Roba::Che::ponte, r.nome = "Il ponte", r.nostra = true, r.p = geo(45.86040, 12.11373), r.b = geo(45.86139, 12.11367);
+    s.robe.push_back(r);
+    r.che = Scenario::Roba::Che::fanteria, r.nome = "Il battaglione", r.p = geo(45.8690, 12.1200), r.b = geo(45.8760, 12.1290), r.quanti = 8;
+    s.robe.push_back(r);
+    r.che = Scenario::Roba::Che::colonna, r.nome = "I carri", r.nostra = false, r.p = geo(45.9130, 12.3800), r.b = geo(45.9500, 12.4950), r.quanti = 6;
+    s.robe.push_back(r);
+    Scenario::Scopo q;
+    q.che = Scenario::Scopo::Che::rifornisci, q.p = geo(45.8735, 12.1245), q.raggio = 450, q.quanti = 3;
+    s.scopi.push_back(q);
+    return s;
+}
+bool grave(const Scenario& s) {
+    const auto g = s.guasti();
+    return std::any_of(g.begin(), g.end(), [](const auto& x) { return x.grave; });
+}
+}  // namespace
+
+TEST_CASE("missione scritta: colonne, ceste e ponti da difendere restano nel file") {
+    Scenario a = ottobre();
+    Scenario::Scopo q;
+    q.che = Scenario::Scopo::Che::proteggi, q.cosa = true, q.chi = 0;
+    a.scopi.push_back(q);
+    const Scenario b = Scenario::da_testo(a.a_testo());
+    CHECK(b.a_testo() == a.a_testo());
+    REQUIRE(b.robe.size() == 3);
+    CHECK(std::hypot(b.robe[1].b.x - a.robe[1].b.x, b.robe[1].b.y - a.robe[1].b.y) < 2);
+    REQUIRE(b.scopi.size() == 2);
+    CHECK(b.scopi[1].cosa);
+    CHECK(b.scopi[1].chi == 0);
+    CHECK_FALSE(grave(b));
+    a.togli_roba(0);                               // se ne va il ponte: e con lui chi lo doveva difendere
+    CHECK(a.scopi.size() == 1);
+}
+
+TEST_CASE("missione scritta: chi non arriva da nessuna parte, e chi chiede troppe ceste") {
+    Scenario s = ottobre();
+    s.robe[2].b = s.robe[2].p;
+    CHECK(grave(s));
+    s = ottobre(), s.scopi[0].quanti = 7;          // lo SVA ne porta sei
+    CHECK(grave(s));
+    s = ottobre(), s.giorno = armistizio();
+    CHECK_FALSE(grave(s));
+    s.giorno = armistizio() + 1;
+    CHECK(grave(s));
+}
+
+TEST_CASE("missione scritta: chi è in marcia sta sulla strada e va dove deve") {
+    const Scenario m = ottobre();
+    Sortita s(m.ordine(3));
+    auto z = s.apri(nullptr);
+    const Retrovia* carri = nullptr;
+    for (const auto& r : z->retrovie) if (r.tipo == Retro::convoglio && !r.marcia.fanti) carri = &r;
+    REQUIRE(carri);
+    const V3 meta = m.robe[2].b, prima = carri->p;
+    CHECK(carri->marcia.via.size() > 2);           // la strada c'è, e non è una riga dritta
+    for (int i = 0; i < 60 * 60; ++i) {
+        z->corpi[0].comandi = s.da_solo(*z);
+        s.comanda(*z), z->avanza(1 / 60.0), s.passo(*z, 1 / 60.0);
+    }
+    for (const auto& r : z->retrovie) if (r.tipo == Retro::convoglio && !r.marcia.fanti) carri = &r;
+    CHECK(std::hypot(carri->p.x - prima.x, carri->p.y - prima.y) > 30);
+    CHECK(std::hypot(carri->p.x - meta.x, carri->p.y - meta.y) < std::hypot(prima.x - meta.x, prima.y - meta.y) + 100);
+}
+
+TEST_CASE("missione scritta: le ceste arrivano a chi aspetta") {
+    const auto v = vola(ottobre(), 500);
+    CHECK(v.s->esito(*v.z).compiuto);
+}
+
+TEST_CASE("missione scritta: la campagna di Vittorio Veneto si tiene, dal ponte alle tre del pomeriggio") {
+    const auto posto = std::filesystem::path(KOTS_DATI) / "missioni";
+    std::vector<std::string> strada{"veneto_1_un_ponte_solo"};
+    int giorno = 0;
+    for (std::size_t i = 0; i < strada.size(); ++i) {
+        CAPTURE(strada[i]);
+        REQUIRE(std::filesystem::exists(posto / (strada[i] + ".toml")));
+        const Scenario s = Scenario::leggi((posto / (strada[i] + ".toml")).string());
+        CHECK(s.giorno >= giorno);
+        giorno = std::max(giorno, s.giorno);
+        for (const auto& poi : {s.poi_bene, s.poi_male}) if (!poi.empty() && std::find(strada.begin(), strada.end(), poi) == strada.end()) strada.push_back(poi);
+    }
+    CHECK(strada.size() == 6);
+    CHECK(giorno == armistizio());
+}

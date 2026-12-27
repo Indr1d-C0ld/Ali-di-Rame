@@ -161,8 +161,8 @@ bool ArmiDelPilota::si_vede(const Scheda& s, const Arma& a) {
 
 ArmiDelPilota::ArmiDelPilota(const Scheda& s) {
     const auto& stile = s.fusoliera.stile;
-    const bool camel = stile == "camel", spad = stile == "spad", hanriot = e_italiana(s.nazione) && !s.biposto() && !camel && !spad && stile != "nieuport";      // la Lewis sull'ala è quella del modello intero: dall'abitacolo se ne vede il sotto
-    dentro_ = albatros(s), anello_ = hanriot || spad;
+    const bool camel = stile == "camel", spad = stile == "spad", hanriot = e_italiana(s.nazione) && !s.biposto() && !camel && !spad && stile != "nieuport" && stile != "sva", sva = stile == "sva";      // la Lewis sull'ala è quella del modello intero: dall'abitacolo se ne vede il sotto
+    dentro_ = albatros(s), anello_ = hanriot || spad || sva;
     const Velivolo v = Velivolo::costruisci(s);
     const V3 o = occhio(v);
     for (std::size_t k = 0; k < v.armi.size(); ++k) {
@@ -171,14 +171,14 @@ ArmiDelPilota::ArmiDelPilota(const Scheda& s) {
         Posto q;
         Modello m;
         if (a.mobile || s.grande() || (!si_vede(s, a) && !dentro_)) { q_.push_back(q), m_.push_back({}); continue; }
-        q.tipo = hanriot || spad || camel ? Tipo::vickers : e_italiana(s.nazione) ? Tipo::revelli : Tipo::schwarzlose;
-        q.nastro = (camel && cg.y > 0) || (s.spad13() && cg.y < 0) ? 1 : -1;       // sullo SPAD XIII la cassetta sta in mezzo, fra le due armi [B4]; sul Camel i nastri entrano da fuori, uno per parte [S]
+        q.tipo = hanriot || spad || camel || sva ? Tipo::vickers : e_italiana(s.nazione) ? Tipo::revelli : Tipo::schwarzlose;
+        q.nastro = ((camel || sva) && cg.y > 0) || (s.spad13() && cg.y < 0) ? 1 : -1;       // sullo SPAD XIII la cassetta sta in mezzo, fra le due armi [B4]; sul Camel i nastri entrano da fuori, uno per parte [S]
         q.lunga = camel;
         q.da = q.tipo == Tipo::vickers ? V3{hanriot ? 0.37 : camel ? 0.46 : 0.0, 0, 0} : V3{0.02, 0, -0.06};
         const V3 e = o - cg - q.da;                        // l'occhio, negli assi dell'arma
         if (q.tipo == Tipo::vickers) {
             vickers(m, q.nastro, q.lunga, camel);
-            if (anello_ && (!s.spad13() || cg.y > 0)) anello_e_perla(m, e, -0.105, 0.478, a.v0, 0.073, 0.0425);
+            if (anello_ && ((!s.spad13() && !sva) || cg.y > 0)) anello_e_perla(m, e, -0.105, 0.478, a.v0, 0.073, 0.0425);
             Officina f{m};
             f.pezzo = 140, f.da_ = m.t.size();
             if (camel && cg.y < 0) {                       // l'anello grande sulla destra, per quando il cannocchiale si sporca [fotografie]

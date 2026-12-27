@@ -1,4 +1,4 @@
-// Ali di Rame: il gioco con la finestra. Si comincia dal tavolo degli ordini.
+// Ali di Rame: il gioco con la finestra. Si comincia dalla pagina del titolo.
 // ali-di-rame --prova <uscita.bmp> <secondi> [tasti…] gira senza schermo e fotografa. Una missione: «S» e cinque cifre, compito aereo tempo avversari da_terra, poi il seme; con «U» si fotografa il suo ordine.
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
@@ -28,6 +28,8 @@
 #include "carico.hpp"
 #include "carriera.hpp"
 #include "duelli.hpp"
+#include "scuola.hpp"
+#include "titolo.hpp"
 #include "editor.hpp"
 #include "icone.hpp"
 #include "banco_leve.hpp"
@@ -209,7 +211,7 @@ static std::vector<std::string> accanto(int n, char** a) {
 }
 static int aiuto() {
     std::printf("%s %s\n\n"
-                "  ali-di-rame                       si parte dal tavolo degli ordini\n"
+                "  ali-di-rame                       si parte dalla pagina del titolo\n"
                 "  ali-di-rame --rapporto FILE.volo  si riapre un volo salvato\n"
                 "  ali-di-rame --senza-mod           si parte coi dati di serie\n"
                 "  ali-di-rame --versione            che versione è\n"
@@ -223,6 +225,11 @@ static void allarme(const char* che) {
 #endif
 }
 
+static auto volumi_di(const Impostazioni& imp, bool piano) {
+    auto v = imp.volumi();
+    if (piano) v[static_cast<std::size_t>(Famiglia::motori)] *= 0.3f;
+    return v;
+}
 static int gioca(int n, char** a, bool& riavvia) try {
     if (n > 1 && std::string(a[1]) == "--versione") return std::printf("%s %s\n", TITOLO, KOTS_VERSIONE), 0;
     if (n > 1 && (std::string(a[1]) == "--aiuto" || std::string(a[1]) == "--help")) return aiuto();
@@ -493,14 +500,16 @@ static int gioca(int n, char** a, bool& riavvia) try {
     std::unique_ptr<FoglioImpostazioni> fogli;         // F10
     std::unique_ptr<FoglioPausa> pausa;                // il volo aspetta
     const Carattere contaquadri = Carattere::carica(KOTS_DATI "/stile/caratteri/gost_b7.fnt");
+    bool piano = false;                                // sul titolo i motori girano lontano: è una pagina, non un volo
     auto applica = [&] {                               // le impostazioni valgono subito
         Aspetto s;
         s.modo = static_cast<Aspetto::Modo>(static_cast<int>(imp["schermo.modo"])), s.netti = imp.si("schermo.punti"), s.sincrono = imp.si("schermo.sincrono"), s.intero = imp.si("schermo.intero");
         s.luce = imp["schermo.luce"] / 100, s.contrasto = imp["schermo.contrasto"] / 100, s.colore = imp["schermo.colore"] / 100;
-        f.aspetto(s), cassa.volume(imp["suono.tutto"] / 100), cassa.famiglie(imp.volumi());
+        f.aspetto(s), cassa.volume(imp["suono.tutto"] / 100), cassa.famiglie(volumi_di(imp, piano));
         Preferenze q;
         q.torna_vero = imp.si("gioco.torna_vero"), q.corsa_max = 1 << static_cast<int>(imp["gioco.corsa"]), q.avversario = static_cast<int>(imp["gioco.avversario"]), q.ritmo = imp["gioco.velocita"] / 100;
         q.aiuto = imp.si("vista.aiuto"), q.numeri = imp.si("vista.numeri"), q.cronaca = imp.si("vista.cronaca"), q.cartelli = imp["vista.cartelli"] / 100, q.barra = imp["barra.sveltezza"] / 100;
+        q.regole = imp.regole();
         v.preferisce(q), Tastiera::in_uso() = imp.tastiera;
     };
     applica();
@@ -513,11 +522,14 @@ static int gioca(int n, char** a, bool& riavvia) try {
     std::unique_ptr<TavoloMissioni> missioni;          // quelle scritte, e la carta su cui si scrivono
     std::unique_ptr<Scrivania> scrivania;              // la carriera: un'altra guerra, con un altro diario
     std::vector<Lettera> arrivata;                     // la posta del volo appena finito, da leggere al ritorno
-    bool legge = false, sfoglia = false, duella = false, era_duello = false, in_carriera = false, carriera_vola = false, contato = false, scrive_missioni = false, era_missione = false;
+    bool legge = false, sfoglia = false, duella = false, era_duello = false, in_carriera = false, carriera_vola = false, contato = false, scrive_missioni = false, era_missione = false, a_scuola = false, era_lezione = false;
+    std::unique_ptr<LibroDiScuola> scuola;             // il registro delle lezioni
+    std::unique_ptr<PaginaTitolo> titolo;
+    bool al_titolo = al_tavolo && !std::getenv("KOTS_TAVOLO");       // si comincia da qui; le prove guidate possono saltarlo
     auto guerra_di_tutti = [&] { v.ricorda(cartella("segni.txt")), v.ricorda(&fronte, cartella("fronte.txt")); };
     auto apri_carriera = [&] {
         if (!scrivania) std::filesystem::create_directories(cartella("carriera")), scrivania = std::make_unique<Scrivania>(obiettivi, cartella());
-        in_carriera = true, sfoglia = duella = scrive_missioni = false;
+        in_carriera = true, sfoglia = duella = scrive_missioni = a_scuola = false;
     };
     auto fa = [&](Scrivania::Fa x) {                   // quello che ha deciso chi sta alla scrivania; vero: è cambiata la schermata
         if (x == Scrivania::Fa::chiudi) return in_carriera = false, true;
@@ -530,6 +542,7 @@ static int gioca(int n, char** a, bool& riavvia) try {
     auto conta = [&] {                                 // appena la sortita è finita vale: chiudere la finestra non la cancella
         if (contato || al_tavolo || !v.missione() || !v.finita()) return;
         contato = true;
+        if (v.lezione()) return;                       // la scuola ha i suoi voti
         const Sortita& s = *v.missione();
         if (s.ordine.scenario) return obiettivi.missione(v.partita().esito, v.partita().id);
         if (s.ordine.duello) return obiettivi.duello(v.partita().esito, v.partita().id);
@@ -564,7 +577,22 @@ static int gioca(int n, char** a, bool& riavvia) try {
             if (!d.empty()) std::filesystem::create_directories(d, e);
             missioni = std::make_unique<TavoloMissioni>(d, cartella().empty() ? "" : cartella("missioni.txt"));
         }
-        scrive_missioni = true, sfoglia = duella = false;
+        scrive_missioni = true, sfoglia = duella = a_scuola = false;
+    };
+    auto apri_duelli = [&] {
+        if (!duelli) duelli = std::make_unique<LibroDeiDuelli>(cartella("duelli.txt"));
+        if (sfoglia && albo) if (const Persona* chi = fronte.persona(albo->persona())) duelli->mostra(chi->nome);
+        duella = true, sfoglia = false;
+    };
+    auto apri_scuola = [&] {
+        if (!scuola) scuola = std::make_unique<LibroDiScuola>(cartella().empty() ? "" : cartella("scuola.txt"));
+        a_scuola = true, sfoglia = duella = scrive_missioni = false;
+    };
+    auto fa_scuola = [&](LibroDiScuola::Fa x) {        // vero: è cambiata la schermata
+        using F = LibroDiScuola::Fa;
+        if (x == F::chiudi) return a_scuola = false, true;
+        if (x == F::vola) return contato = false, v.lezione(scuola->tema(), scuola->aereo()), al_tavolo = a_scuola = false, era_lezione = true;
+        return false;
     };
     auto fa_missioni = [&](TavoloMissioni::Fa x) {     // vero: è cambiata la schermata
         using F = TavoloMissioni::Fa;
@@ -579,6 +607,10 @@ static int gioca(int n, char** a, bool& riavvia) try {
         if (x == F::importa) SDL_ShowOpenFileDialog(risponde, nullptr, f.finestra(), FILTRO, 1, nullptr, false);
         if (x == F::esporta) SDL_ShowSaveFileDialog(risponde, &risposta, f.finestra(), FILTRO, 1, missioni->nome_proposto().c_str());
         return false;
+    };
+    auto dice_il_grado = [&] {
+        const int g = static_cast<int>(imp["gioco.grado"]);
+        if (titolo) titolo->grado(g, Regole::nome(g));
     };
     const Fronte* albo_di = nullptr;
     auto apri_albo = [&] {
@@ -624,13 +656,19 @@ static int gioca(int n, char** a, bool& riavvia) try {
             era_missione = false, scrive_missioni = true;
             return;
         }
+        if (era_lezione) {
+            scuola->tornati(*v.lezione());
+            obiettivi.scuola(scuola->pagelle());
+            era_lezione = false, a_scuola = true;
+            return;
+        }
         if (v.missione() && v.finita()) v.chiudi_i_conti(), ufficio.passa_il_tempo(v.scena().t / 3600);
     };
     auto chiudi = [&] {            // letto il rapporto: se la missione è finita se ne sceglie un'altra, se no il volo aspettava
         rap.reset();
-        if (v.finita()) if (const bool guerra = !era_duello && !era_missione && !carriera_vola; finisci(), guerra) ufficio.scegli(Ordini::luogo, 1);
+        if (v.finita()) if (const bool guerra = !era_duello && !era_missione && !era_lezione && !carriera_vola; finisci(), guerra) ufficio.scegli(Ordini::luogo, 1);
     };
-    auto in_volo = [&] { return !rap && !al_tavolo && !in_carriera && !duella && !scrive_missioni && !foglio_carico; };
+    auto in_volo = [&] { return !rap && !al_tavolo && !in_carriera && !duella && !scrive_missioni && !a_scuola && !foglio_carico; };
     auto colori = [&]() -> Tavolozza { return legge ? libro->tavolozza() : sfoglia || banco || rap || pausa || !in_volo() ? pal : v.tavolozza(); };
     auto ferma = [&] {             // la pausa: si vede ancora dov'eravamo
         if (pausa || !in_volo()) return;
@@ -641,11 +679,11 @@ static int gioca(int n, char** a, bool& riavvia) try {
     auto apri_impostazioni = [&] {
         if (fogli) return;
         fogli = std::make_unique<FoglioImpostazioni>(imp, cartella("mod"), pausa || !in_volo() ? tela : sotto_i_fogli(tela, colori(), pal));
-        fogli->volo_in_corso(!rap && !al_tavolo && !in_carriera && !duella && !scrive_missioni);
+        fogli->volo_in_corso(!rap && !al_tavolo && !in_carriera && !duella && !scrive_missioni && !a_scuola);
     };
     auto ha_deciso = [&](FoglioImpostazioni::Fa x) {
         using F = FoglioImpostazioni::Fa;
-        applica();
+        applica(), dice_il_grado();
         if (x == F::niente) return;
         if (x == F::cartella_mod) {
             if (!SDL_OpenURL((indirizzo(cartella("mod"))).c_str())) std::fprintf(stderr, "ali-di-rame: %s\n", SDL_GetError());
@@ -678,6 +716,31 @@ static int gioca(int n, char** a, bool& riavvia) try {
         if (che == F::ordini) finisci();
         if (che == F::esci) vivo = false;
     };
+    auto sul_titolo = [&] { return al_titolo && al_tavolo && !rap && !banco && !legge && !sfoglia && !in_carriera && !duella && !scrive_missioni && !a_scuola && !foglio_carico; };
+    auto dal_titolo = [&](PaginaTitolo::Fa x) {
+        using F = PaginaTitolo::Fa;
+        switch (x) {
+            case F::niente: break;
+            case F::continua: apri_carriera(), scrivania->apri(titolo->posto()); break;
+            case F::ordini: al_titolo = false; break;
+            case F::volo: v.avversario(v.preferenze().avversario), al_tavolo = false; break;
+            case F::carriera: apri_carriera(); break;
+            case F::scuola: apri_scuola(); break;
+            case F::duelli: apri_duelli(); break;
+            case F::missioni: apri_missioni(); break;
+            case F::albo: apri_albo(); break;
+            case F::enciclopedia: apri_libro(); break;
+            case F::impostazioni: apri_impostazioni(); break;
+            case F::grado_meno: case F::grado_piu: {
+                const int g = static_cast<int>(imp["gioco.grado"]), quanti = Regole::GRADI;
+                imp.metti("gioco.grado", g >= quanti ? 2 : (g + (x == F::grado_piu ? 1 : quanti - 1)) % quanti), imp.salva(), applica(), dice_il_grado();
+                break;
+            }
+            case F::esci: vivo = false; break;
+        }
+    };
+    if (al_titolo) titolo = std::make_unique<PaginaTitolo>(cartella(), static_cast<int>(std::time(nullptr) / 86400 % 1000)), dice_il_grado();
+    bool era_sul_titolo = false;
     double prima = Finestra::secondi(), resto = 0, quadri_t = 0;
     int quadri_n = 0, quadri = 0;
     std::size_t spari_visti = 0, botte_viste = 0;
@@ -826,6 +889,47 @@ static int gioca(int n, char** a, bool& riavvia) try {
                 }
                 continue;
             }
+            if (sul_titolo() && e.type != SDL_EVENT_DROP_FILE && !(e.type == SDL_EVENT_KEY_DOWN && (e.key.key == SDLK_F1 || e.key.key == SDLK_F2 || e.key.key == SDLK_F3 || e.key.key == SDLK_F4 || e.key.key == SDLK_F5 || e.key.key == SDLK_F7))) {
+                float x = 0, y = 0;
+                if (e.type == SDL_EVENT_MOUSE_MOTION && f.sulla_tela(e.motion.x, e.motion.y, x, y)) titolo->passa(static_cast<int>(x), static_cast<int>(y));
+                if (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN && f.sulla_tela(e.button.x, e.button.y, x, y)) dal_titolo(titolo->clicca(static_cast<int>(x), static_cast<int>(y)));
+                if (e.type != SDL_EVENT_KEY_DOWN) continue;
+                using T = PaginaTitolo::Tasto;
+                const SDL_Keycode k = e.key.key;
+                if (k == SDLK_UP) titolo->premi(T::su);
+                else if (k == SDLK_DOWN || k == SDLK_TAB) titolo->premi(T::giu);
+                else if (e.key.repeat) continue;
+                else if (k == SDLK_LEFT) dal_titolo(titolo->premi(T::prima));
+                else if (k == SDLK_RIGHT) dal_titolo(titolo->premi(T::dopo));
+                else if (k == SDLK_RETURN || k == SDLK_KP_ENTER || k == SDLK_SPACE) dal_titolo(titolo->premi(T::apri));
+                else if (k == SDLK_ESCAPE) { if (!titolo->alla_porta()) vivo = false; }
+                else if (k == SDLK_F11) intera();
+                else if (k == SDLK_0 || k == SDLK_KP_0) volume(0);
+                else if (k == SDLK_PLUS || k == SDLK_KP_PLUS || k == SDLK_EQUALS) volume(0.1);
+                else if (k == SDLK_MINUS || k == SDLK_KP_MINUS) volume(-0.1);
+                continue;
+            }
+            if (a_scuola && !banco && !(e.type == SDL_EVENT_KEY_DOWN && (e.key.key == SDLK_F1 || e.key.key == SDLK_F2 || e.key.key == SDLK_F4))) {
+                float x = 0, y = 0;
+                if (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN && f.sulla_tela(e.button.x, e.button.y, x, y)) fa_scuola(scuola->clicca(static_cast<int>(x), static_cast<int>(y)));
+                if (e.type != SDL_EVENT_KEY_DOWN) continue;
+                using T = LibroDiScuola::Tasto;
+                const SDL_Keycode k = e.key.key;
+                if (k == SDLK_UP) scuola->premi(T::su);
+                else if (k == SDLK_DOWN) scuola->premi(T::giu);
+                else if (k == SDLK_LEFT) scuola->premi(T::prima);
+                else if (k == SDLK_RIGHT || k == SDLK_TAB) scuola->premi(T::dopo);
+                else if (e.key.repeat) continue;
+                else if (k == SDLK_RETURN || k == SDLK_KP_ENTER || k == SDLK_SPACE) fa_scuola(scuola->premi(T::apri));
+                else if (k == SDLK_ESCAPE || k == SDLK_F8) fa_scuola(scuola->premi(T::esci));
+                else if (k == SDLK_F11) intera();
+                else if (k == SDLK_0) volume(0);
+                continue;
+            }
+            if (al_tavolo && !rap && !banco && !in_carriera && !duella && !scrive_missioni && !legge && !sfoglia && e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat && e.key.key == SDLK_F8) {
+                apri_scuola();
+                continue;
+            }
             if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat && e.key.key == SDLK_F6 && !rap && !banco && !duella && !scrive_missioni && !legge && !sfoglia && (in_carriera ? scrivania->sugli_ordini() : al_tavolo)) {
                 foglio_carico = std::make_unique<FoglioDiCarico>(in_carriera ? scrivania->ordine() : ufficio.ordine(), !in_carriera || scrivania->comanda());
                 continue;
@@ -945,9 +1049,7 @@ static int gioca(int n, char** a, bool& riavvia) try {
                 continue;
             }
             if (al_tavolo && !rap && !banco && !in_carriera && e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat && e.key.key == SDLK_F3) {      // dall'albo: a quello che si sta guardando
-                if (!duelli) duelli = std::make_unique<LibroDeiDuelli>(cartella("duelli.txt"));
-                if (sfoglia && albo) if (const Persona* chi = fronte.persona(albo->persona())) duelli->mostra(chi->nome);
-                duella = true, sfoglia = false;
+                apri_duelli();
                 continue;
             }
             if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat && e.key.key == SDLK_F4 && !banco) {   // da dovunque: il volo aspetta
@@ -1024,7 +1126,7 @@ static int gioca(int n, char** a, bool& riavvia) try {
             const SDL_Keycode k = e.key.key;
             if (al_tavolo && k != SDLK_F11 && k != SDLK_0 && k != SDLK_KP_0) {   // l'ordine di volo
                 using T = Ordini::Tasto;
-                if (k == SDLK_ESCAPE) vivo = false;
+                if (k == SDLK_ESCAPE) al_titolo = true;
                 else if (k == SDLK_UP) ufficio.premi(T::su);
                 else if (k == SDLK_DOWN || k == SDLK_TAB) ufficio.premi(T::giu);
                 else if (k == SDLK_LEFT) ufficio.premi(T::prima);
@@ -1039,6 +1141,7 @@ static int gioca(int n, char** a, bool& riavvia) try {
             }
             if (k == SDLK_RETURN || k == SDLK_KP_ENTER) {   // il volo aspetta: si torna dov'era
                 if (rap) chiudi();
+                else if (era_lezione && v.finita()) finisci();       // la pagella dice già tutto
                 else rap = v.rapporto();
                 continue;
             }
@@ -1078,6 +1181,14 @@ static int gioca(int n, char** a, bool& riavvia) try {
                 else if (const char g = Tastiera::riga(c).sigla) premi(v, g);
             } else if (k == SDLK_PLUS || k == SDLK_KP_PLUS || k == SDLK_EQUALS) volume(0.1);
             else if (k == SDLK_MINUS || k == SDLK_KP_MINUS) volume(-0.1);
+        }
+        if (const bool li = al_titolo && sul_titolo(); li != era_sul_titolo) {
+            piano = li, applica();
+            if ((era_sul_titolo = li)) {
+                if (titolo) titolo->rileggi();
+                else titolo = std::make_unique<PaginaTitolo>(cartella(), static_cast<int>(std::time(nullptr) / 86400 % 1000));
+                dice_il_grado();
+            }
         }
         const bool* q = SDL_GetKeyboardState(nullptr);
         using C = Comando;
@@ -1135,6 +1246,21 @@ static int gioca(int n, char** a, bool& riavvia) try {
                         foglio_carico.reset();
                         break;
                     }
+                } else if (sul_titolo()) {
+                    using T = PaginaTitolo::Tasto;
+                    if (fz == Funzione::sopra || fz == Funzione::piu_gas) titolo->premi(T::su);
+                    else if (fz == Funzione::strumenti || fz == Funzione::meno_gas) titolo->premi(T::giu);
+                    else if (fz == Funzione::sinistra || fz == Funzione::lento) dal_titolo(titolo->premi(T::prima));
+                    else if (fz == Funzione::destra || fz == Funzione::svelto) dal_titolo(titolo->premi(T::dopo));
+                    else if (fz == Funzione::fuoco) { dal_titolo(titolo->premi(T::apri)); break; }
+                } else if (a_scuola) {
+                    using T = LibroDiScuola::Tasto;
+                    if (fz == Funzione::sopra || fz == Funzione::piu_gas) scuola->premi(T::su);
+                    else if (fz == Funzione::strumenti || fz == Funzione::meno_gas) scuola->premi(T::giu);
+                    else if (fz == Funzione::sinistra || fz == Funzione::lento) scuola->premi(T::prima);
+                    else if (fz == Funzione::destra || fz == Funzione::svelto) scuola->premi(T::dopo);
+                    else if (fz == Funzione::fuoco) { fa_scuola(scuola->premi(T::apri)); break; }
+                    else if (fz == Funzione::ordini) { fa_scuola(scuola->premi(T::esci)); break; }
                 } else if (in_carriera) {
                     using T = Scrivania::Tasto;
                     if (fz == Funzione::sopra || fz == Funzione::piu_gas) scrivania->premi(T::su);
@@ -1162,6 +1288,7 @@ static int gioca(int n, char** a, bool& riavvia) try {
                     else if (fz == Funzione::destra || fz == Funzione::svelto) duelli->premi(T::dopo);
                     else if (fz == Funzione::vista) duelli->premi(T::foglio);
                     else if (fz == Funzione::fuoco) { al_duello(v, al_tavolo); break; }
+                    else if (fz == Funzione::ordini) { duella = false; break; }
                 } else if (al_tavolo) {                 // col cappello si sceglie, col grilletto si firma
                     using T = Ordini::Tasto;
                     if (fz == Funzione::sopra || fz == Funzione::piu_gas) ufficio.premi(T::su);
@@ -1169,7 +1296,8 @@ static int gioca(int n, char** a, bool& riavvia) try {
                     else if (fz == Funzione::sinistra || fz == Funzione::lento) ufficio.premi(T::prima);
                     else if (fz == Funzione::destra || fz == Funzione::svelto) ufficio.premi(T::dopo);
                     else if (fz == Funzione::fuoco) { contato = false, v.sortita(ufficio.ordine()), al_tavolo = false; break; }
-                } else if (fz == Funzione::rapporto) { rap = v.rapporto(); break; }
+                    else if (fz == Funzione::ordini) { al_titolo = true; break; }
+                } else if (fz == Funzione::rapporto) { if (era_lezione && v.finita()) finisci(); else rap = v.rapporto(); break; }
                 else if (fz == Funzione::ordini) { v.finita() ? finisci() : ferma(); break; }
                 else if (v.alla_lavagna() && (fz == Funzione::sopra || fz == Funzione::strumenti)) v.dito(fz == Funzione::sopra ? -1 : 1);
                 else if (v.alla_lavagna() && fz == Funzione::destra) v.gesto(0);
@@ -1202,6 +1330,8 @@ static int gioca(int n, char** a, bool& riavvia) try {
             else if (in_carriera) scrivania->avanza(1 / 60.0), cassa.ricevi(scrivania->suono());
             else if (duella) duelli->avanza(1 / 60.0), cassa.ricevi(duelli->suono());
             else if (scrive_missioni) missioni->avanza(1 / 60.0), cassa.ricevi(missioni->suono());
+            else if (a_scuola) scuola->avanza(1 / 60.0), cassa.ricevi(scuola->suono());
+            else if (al_titolo && al_tavolo) titolo->avanza(1 / 60.0), cassa.ricevi(titolo->suono());
             else if (al_tavolo) notizie(1 / 60.0), ufficio.avanza(1 / 60.0), cassa.ricevi(ufficio.suono());
             else {                 // il tempo del viaggio può correre, finché il computer sta al passo
                 const double t0 = Finestra::secondi();
@@ -1238,6 +1368,8 @@ static int gioca(int n, char** a, bool& riavvia) try {
         else if (in_carriera) scrivania->disegna(tela);
         else if (duella) duelli->disegna(tela);
         else if (scrive_missioni) missioni->disegna(tela);
+        else if (a_scuola) scuola->disegna(tela);
+        else if (al_titolo && al_tavolo) titolo->disegna(tela);
         else if (al_tavolo) ufficio.disegna(tela);
         else if (static const int salta = std::getenv("KOTS_SALTA") ? std::max(1, std::atoi(std::getenv("KOTS_SALTA"))) : 1; ++dipinti % salta == 0) v.disegna(p);      // nelle prove lunghe se ne disegna uno ogni tanti
         if (imp.si("vista.obiettivi")) avvisi.disegna(tela);

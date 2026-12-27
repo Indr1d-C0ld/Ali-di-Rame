@@ -122,7 +122,7 @@ Come nei simulatori MicroProse a cavallo del 1990, da F-19 a F-117: finito il vo
 |---|---|---|
 | 1 | Hanriot HD.1 (Macchi) | Albatros D.III (Oef.) serie 153 |
 | 2 | SPAD VII, SAML S.2 | Hansa-Brandenburg C.I, Aviatik (Berg) D.I |
-| 3 | Nieuport 11 (fatto), Sopwith Camel, Pomilio PE | Phönix D.I, Phönix D.II (fatto), Brandenburg D.I, Albatros D.V |
+| 3 | Nieuport 11 (fatto), Sopwith Camel, Pomilio PE (fatto), R.E.8 (fatto) | Phönix D.I, Phönix D.II (fatto), Brandenburg D.I, Albatros D.V |
 | 4 | Caproni Ca.3, SPAD XIII (fatto), Ansaldo SVA 5, Macchi M.5 | UFAG C.I, Phönix C.I, Lohner L, Gotha G.IV |
 
 L'elenco delle tappe 2–4 è di lavoro: presenze, date e reparti vanno confermati in un dossier prima di costruire.

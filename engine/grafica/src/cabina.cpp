@@ -63,7 +63,7 @@ double Cabina::bordo(double x) const {   // il profilo dell'apertura davanti al 
 }
 
 Cabina::Cabina(const Scheda& s)
-    : austriaca_(!e_italiana(s.nazione)), avi_(s.fusoliera.stile == "aviatik"), ufag_(s.fusoliera.stile == "ufag"), spad_(s.fusoliera.stile == "spad"), spad13_(s.spad13()), phx_(s.fusoliera.stile == "phonix"), phd_(s.phonix_due()), phc_(s.fusoliera.stile == "phonix_c"), camel_(s.fusoliera.stile == "camel"), nieuport_(s.fusoliera.stile == "nieuport"), biposto_(s.biposto() || avi_), grande_(s.grande()), mx_(grande_ ? 300 : 560), md_(grande_ ? 1500 : 560), cw_(W + mx_ + md_), yp_(s.fusoliera.y_pilota), fianco_(grande_ ? 0.8 : fianco_di(s)), cima_(grande_ ? 382 : biposto_ ? (austriaca_ ? 362 : 376) : austriaca_ ? 350 : 384), curva_(biposto_ ? (austriaca_ ? 0.00058 : 0.00034) : austriaca_ ? 0.00075 : 0.00042), armi_(s), corpo_(austriaca_, biposto_, s.fusoliera.y_pilota, avi_, camel_, phd_), v0_(s.armi.empty() ? 740 : s.armi[0].v0), fondo_(S(cw_ * CH), 0), pieno_(S(cw_ * CH), 0), targhetta_(Carattere::carica(KOTS_DATI "/stile/caratteri/gost_b7.fnt")) { if (grande_) dipingi_trimotore(); else dipingi_fondo(); }
+    : austriaca_(!e_italiana(s.nazione)), avi_(s.fusoliera.stile == "aviatik"), ufag_(s.fusoliera.stile == "ufag"), spad_(s.fusoliera.stile == "spad"), spad13_(s.spad13()), phx_(s.fusoliera.stile == "phonix"), phd_(s.phonix_due()), phc_(s.fusoliera.stile == "phonix_c"), camel_(s.fusoliera.stile == "camel"), nieuport_(s.fusoliera.stile == "nieuport"), pomilio_(s.fusoliera.stile == "pomilio"), re8_(s.fusoliera.stile == "re8"), sva_(s.fusoliera.stile == "sva"), biposto_(s.biposto() || avi_), grande_(s.grande()), mx_(grande_ ? 300 : 560), md_(grande_ ? 1500 : 560), cw_(W + mx_ + md_), yp_(s.fusoliera.y_pilota), fianco_(grande_ ? 0.8 : fianco_di(s)), cima_(grande_ ? 382 : biposto_ ? (austriaca_ ? 362 : 376) : austriaca_ ? 350 : sva_ ? 372 : 384), curva_(biposto_ ? (austriaca_ ? 0.00058 : 0.00034) : austriaca_ ? 0.00075 : sva_ ? 0.00098 : 0.00042), armi_(s), corpo_(austriaca_, biposto_, s.fusoliera.y_pilota, avi_, camel_, phd_), v0_(s.armi.empty() ? 740 : s.armi[0].v0), fondo_(S(cw_ * CH), 0), pieno_(S(cw_ * CH), 0), targhetta_(Carattere::carica(KOTS_DATI "/stile/caratteri/gost_b7.fnt")) { if (grande_) dipingi_trimotore(); else dipingi_fondo(); }
 
 // L'interno si calcola per davvero: da ogni pixel parte un raggio dall'occhio del pilota e trova fianco, pavimento o paratia, in metri.
 // Quello che si vede poi e materia: tela che lascia passare la luce, compensato, correnti, crociere, chiodi.
@@ -93,10 +93,10 @@ void Cabina::dipingi_fondo() {
             const double sa = std::min(std::abs(std::abs(P.y) - largo), std::abs(P.z + basso)) , sb = avanti - P.x;
             if (t == tf || t == tw) luce -= 0.20 * std::exp(-sa / 0.05) * (t == tf ? 1 : 0.6) + 0.22 * std::exp(-sb / 0.10);
             luce -= 0.34 * std::exp(-(q - rotolo) / 13.0);                                  // l'ombra del bordo
-            if (t == tw && (biposto_ || camel_)) {                                                      // fianchi dritti di compensato su un'ossatura quadra [F45]; quella italiana ha le crociere di filo, l'altra saette di legno [S]
+            if (t == tw && (biposto_ || camel_ || sva_)) {                                                      // fianchi dritti di compensato su un'ossatura quadra [F45]; quella italiana ha le crociere di filo, l'altra saette di legno [S]
                 r = COMPENSATO, l = (austriaca_ ? 0.50 : 0.62) + 0.18 * (trama(P.x * 8, P.z * 100 + (u > 0 ? 40 : 0), 131, 3) - 0.5);
                 const double passo = austriaca_ ? 0.46 : 0.40, m = std::abs(std::remainder(P.x - 0.10, passo)), cx_ = std::remainder(P.x - 0.10 - passo / 2, passo) / (passo / 2), cz = (P.z + 0.45) / 0.25;
-                if (std::abs(cz) < 0.96)
+                if (std::abs(cz) < 0.96 && !sva_)      // la cassa dello SVA sta su da sé: niente crociere
                     for (double s_ : {-1.0, 1.0}) {
                         const double c = std::abs(cx_ * s_ - cz) * 0.16;
                         if (austriaca_ && s_ > 0 && c < 0.011) r = LEGNO, l = 0.70 - 14 * c + 0.12 * (trama(P.x * 60 - P.z * 60, P.x * 14, 132, 2) - 0.5);
@@ -197,6 +197,8 @@ void Cabina::dipingi_fondo() {
     };
     std::vector<Capsula> f;
     if (phc_) dipingi_phonix_c();
+    else if (pomilio_) dipingi_pomilio();
+    else if (re8_) dipingi_re8();
     else if (biposto_) {
         // una tavola larga, da fianco a fianco: quercia scura sull'italiano, betulla verniciata sull'austro-ungarico, che lascia vedere sotto il serbatoio [S]
         const int mezza = avi_ ? 300 : austriaca_ ? 338 : 424, fondo_y = avi_ ? 530 : austriaca_ ? 522 : 548;
@@ -292,6 +294,7 @@ void Cabina::dipingi_fondo() {
         f = {{CX + 384.0, 640, 26, CX + 384.0, 640, 26, 0, METALLO, -0.20, 0.3}, {CX + 384.0, 640, 14, CX + 384.0, 640, 14, 18, METALLO, -0.05, 0.6}};   // il settore del gas
         forme(f, 0.8);
     } else if (spad_) dipingi_spad();
+    else if (sva_) dipingi_sva();
     else if (camel_) dipingi_camel();
     else if (nieuport_) dipingi_nieuport();
     else if (!biposto_) {
@@ -508,6 +511,7 @@ void Cabina::tavola(Pittore& p, const Velivolo& v, const Mani& mani, int dx, int
     static const char* const GRADI_[]{"0", "", "50", "", "100"};
     if (grande_) quadro_trimotore(p, v, f, luce, dx, dy);
     else if (spad_) quadro_spad(p, v, f, luce, dx, dy);
+    else if (sva_) quadro_sva(p, v, f, luce, dx, dy);
     else if (camel_) quadro_camel(p, v, f, luce, dx, dy);
     else if (nieuport_) quadro_nieuport(p, v, f, luce, dx, dy);
     else if (!austriaca_) {
@@ -517,7 +521,9 @@ void Cabina::tavola(Pittore& p, const Velivolo& v, const Mani& mani, int dx, int
         static const char* const ARIA[]{"0", "1", "2", "3"};
         static const char* const GIRI6[]{"4", "6", "8", "10", "12", "14", "16"};
         // da sinistra: benzina, rubinetto, contagiri, altimetro, orologio [F17]
-        if (biposto_) {                // da fianco a fianco: benzina, aria, giri, olio, quota, ora, acqua [S], coi quadranti di fabbrica italiana dell'Hanriot [F17, F20]
+        if (pomilio_) quadro_pomilio(p, v, f, luce, dx, dy);
+        else if (re8_) quadro_re8(p, v, f, luce, dx, dy);
+        else if (biposto_) {           // da fianco a fianco: benzina, aria, giri, olio, quota, ora, acqua [S], coi quadranti di fabbrica italiana dell'Hanriot [F17, F20]
             Q(0, 262, 474, 25, {false, -120, 120, 4, 2, BENZ, nullptr, OCRA}, livello * 0.94, 0.012);
             Q(1, 362, 476, 42, {true, -130, 130, 6, 2, GIRI6, "GIRI", OCRA}, (giri - 400) / 1200, scossa);
             Q(5, 480, 430, 21, {false, -120, 120, 3, 2, ARIA, nullptr, OCRA}, m.olio_p / 3.0, 0.02 + 0.05 * m.batte);
@@ -556,15 +562,15 @@ void Cabina::tavola(Pittore& p, const Velivolo& v, const Mani& mani, int dx, int
             targhetta(552, 434, "OLIO");
         }
         }
-        bussola(t, v, 858 + dx, 520 + dy, 25);
+        if (!re8_) bussola(t, v, 858 + dx, 520 + dy, 25);
         // il manometro dell'aria e la pompa a mano, in basso a sinistra: la pompa c'era [F22]; il posto è una stima [S], a portata della mano che non tiene la barra
-        Q(4, 252, 604, 19, {false, -110, 110, 3, 2, ARIA, nullptr, OCRA}, aria / 0.30, 0.01), targhetta(252, 630, "ARIA");
+        if (!re8_) Q(4, 252, 604, 19, {false, -110, 110, 3, 2, ARIA, nullptr, OCRA}, aria / 0.30, 0.01), targhetta(252, 630, "ARIA");
         const double px = 180 + dx, py = 650 + dy;
         f.push_back({px, py + 22, 12, px, py - 14, 12, 0, OCRA, -0.06, 0.7}), f.push_back({px, py - 14, 3, px, py - 34 - corsa, 3, 2, METALLO, 0.1, 0.9}), f.push_back({px - 12, py - 36 - corsa, 4.8, px + 12, py - 36 - corsa, 4.8, 6, LEGNO, 0.05, 0.4});
         // le due manette, gas e aria, sul fianco sinistro [F22]
         const int x = 96 + dx, y = 520 + dy;
         f.push_back({x + 13.0, y + 12.0, 22, x + 13.0, y + 12.0, 22, -18, OCRA, -0.10, 0.5});
-        targhetta(110, 548, "GAS  ARIA", BIANCO.in(6));
+        targhetta(110, 548, re8_ ? "GAS  AIR" : "GAS  ARIA", BIANCO.in(6));
     } else {
         static const char* const GIRI[]{"0", "2", "4", "6", "8", "10", "12", "14", "16"};
         static const char* const QUOTA[]{"0", "1", "2", "3", "4", "5", "6", "7", "8"};

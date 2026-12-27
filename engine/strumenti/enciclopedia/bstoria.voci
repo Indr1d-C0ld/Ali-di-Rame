@@ -53,22 +53,37 @@ D: Arrivati su Vienna | 7 (la stessa fonte altrove dice 8) | F
 D: Percorso | circa 1.000 km | F
 D: Durata | dalle 5.30 alle 12.40 | F
 V: tempo |  | ore 5.30: undici SVA decollano da San Pelagio ¦ per strada: tre devono rinunciare e atterrano ¦ un quarto: si ferma per un guasto oltre le linee ¦ ore 9.20 circa: sette SVA e volantini su Vienna ¦ ore 12.40: ritorno a San Pelagio | Sette ore.
-R: san_luca assi_italiani
+R: sva5 san_luca assi_italiani
 F: vien
 # 
 L'87ª squadriglia, con Gabriele D'Annunzio a bordo dell'unico biposto, volò fino alla capitale nemica e tornò. Non lanciò bombe: lanciò volantini.
 Mille chilometri con un motore solo, sopra le Alpi, con le carte sulle ginocchia. Il significato era chiaro: avremmo potuto portare altro.
 # Nel simulatore
-Gli SVA non ci sono ancora.
+Lo SVA 5 c'è, con l'87ª e il suo campo di San Pelagio. Vienna no: il teatro finisce ai monti. I manifestini si lanciano sui paesi dietro il Piave.
 
 @@ vittorio_veneto | Vittorio Veneto e l'armistizio | 24 OTTOBRE - 4 NOVEMBRE 1918 | Storia | 50
+D: Ponti previsti dall'8ª Armata | 8, e 11 passerelle | F
+D: Di là la sera del 27 | circa 29 battaglioni | F
+D: Ripreso Vittorio | 30 ottobre, ore 15 | F
+D: Fine | 4 novembre, ore 15 | F
 V: tempo |  | 24 ott. 1918: comincia l'offensiva ¦ 27 ott.: i ponti sul Piave ¦ 30 ott.: presa di Vittorio ¦ 3 nov.: firma dell'armistizio ¦ 4 nov., ore 15: cessa il fuoco | Dodici giorni.
 V: foto | ponte_piave.bmp 0.9 | Esercito italiano, 27 ottobre 1918 · CC BY 2.5 | Uno dei ponti gettati sul Piave alla fine di ottobre.
+V: ponte | nostro | fanti | La fanteria passa in fila rada, un plotone alla volta.
+V: retro | assalto nostra |  | Davanti alla linea.
+V: retro | fanteria loro | paura | Un aereo basso su una colonna in ritirata: tutti nei fossi.
 V: carta | 45.90 12.30 | 60 | Dal Piave a Vittorio.
-R: linea_mobile solstizio piave caporetto
+R: linea_mobile solstizio piave caporetto sva5
 F: vv
 # 
 A un anno esatto da Caporetto gli italiani, con divisioni britanniche e francesi, ripassarono il Piave. Il fiume era ancora alto e i ponti furono di nuovo la cosa più difficile, stavolta dall'altra parte.
+# I ponti
+La notte sul 27 ottobre se ne gettarono da Pederobba a Salettuol. Il cannone li cercò dall'alba: quello di Pederobba fu colpito alle sei, quello di Nervesa andò distrutto mentre lo si costruiva. La mattina del 28, davanti a Sernaglia, non ne restava uno buono.
+# Il pane dal cielo
+Chi era già passato rimase solo per un giorno, con quello che portavano i nuotatori e gli aerei. Il 29 la corrente calò, i ponti ressero, e l'armata passò tutta.
+# La ritirata
+Da allora le strade verso la Livenza e il Tagliamento si riempirono di carri e di uomini a piedi. Furono l'ultimo bersaglio degli aviatori, e quasi nessuno ne parlò volentieri.
+# Nel simulatore
+I ponti nascono e muoiono nelle ore che si conoscono. La campagna «Vittorio Veneto» (F7) ha sei missioni, dal 27 ottobre alle tre del pomeriggio del 4 novembre. Giorni e luoghi sono veri; voli, ore e bersagli sono nostri.
 L'armistizio fu firmato il 3 novembre a Villa Giusti e valse dalle tre del pomeriggio del giorno dopo.
 
 @@ assi_italiani | Assi italiani | BARACCA, SCARONI, BARACCHINI, REALI | Storia | 60

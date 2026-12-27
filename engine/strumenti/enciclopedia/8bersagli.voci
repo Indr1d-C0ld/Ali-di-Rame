@@ -149,7 +149,7 @@ V: retro | deposito loro | arde | Un deposito di munizioni, e una bomba leggera.
 V: retro | parco nostra |  | Un parco di carri.
 V: retro | treno loro |  | Un treno fermo.
 V: retro | ospedale nostra |  | Un ospedale da campo: con la croce sul tetto, e non è un bersaglio.
-R: duello_cannoni rifornimenti ospedale_da_campo bombardamento fotografia macchina_aerea traguardo tiro_artiglieria nido fronte_vivo
+R: duello_cannoni pezzi_nostri pezzi_loro bestie rifornimenti ospedale_da_campo bombardamento fotografia macchina_aerea traguardo tiro_artiglieria nido fronte_vivo
 F: fronte secret doss mod
 # 
 Dietro ogni trincea c'è una città che si sposta. Cannoni, tende, casse, cavalli, vagoni. È ciò che un ricognitore va a cercare e un bombardiere va a colpire.
@@ -213,7 +213,7 @@ D: Fuoco nei giorni quieti, qui | 4-7 colpi per pezzo | S
 V: retro | batteria loro |  | Una batteria austro-ungarica nelle sue piazzole.
 V: retro | batteria nostra | reti | Una batteria italiana sotto le reti: dall'alto si vede male.
 V: retro | batteria loro | finta | Una batteria finta: serve a far sprecare granate all'altro.
-R: rifornimenti tiro_artiglieria retrovie macchina_aerea passerella fronte_vivo
+R: pezzi_nostri pezzi_loro rifornimenti tiro_artiglieria retrovie macchina_aerea passerella fronte_vivo
 F: sol solb awm fono doss
 # 
 Un cannone spara dove qualcuno ha guardato. Lo cercano le lastre dei ricognitori, i palloni, chi misura le vampe e chi misura il suono. Trovato, riceve le granate dell'altra parte.
@@ -256,7 +256,7 @@ V: retro | colonna loro | vicino | Carri austro-ungarici verso la linea.
 V: retro | colonna nostra |  | Una colonna italiana su una strada alberata.
 V: retro | autocarri nostra | vicino | I Fiat 18 BL portano più granate, e più in fretta.
 V: retro | tradotta loro |  | Un treno di rifornimenti.
-R: duello_cannoni retrovie passerella colonna fiat_18bl fronte_vivo
+R: duello_cannoni bestie retrovie passerella colonna fiat_18bl fronte_vivo
 F: sol sole afw doss
 # 
 Una batteria senza granate è solo ferro. I treni le portano fino ai depositi, i carri dai depositi ai pezzi. Le strade dietro la linea si vedono dai palloni, così le colonne partono col buio; quando si combatte viaggiano anche di giorno.
@@ -287,3 +287,69 @@ Si dovevano rispettare, e risparmiare per quanto possibile. Non sempre andò cos
 # Nel simulatore
 Colpirne uno costa, comunque sia andata la missione, e il comando scrive. Anche se non l'avete fatto apposta.
 
+@@ pezzi_nostri | 75/27 e 149/35 | I CANNONI DELLE NOSTRE BATTERIE | Bersagli | 63
+D: 75/27 mod. 906 | 1.080 kg, granata da 6,3 kg | F
+D: 75/27 mod. 911 | 1.015 kg, granata da 6,35 kg | F
+D: 149/35 | 8.220 kg, granata da 46 kg | F
+D: Gittata | 6,8 km; 10,2 km; 16,5 km | F
+D: Novembre 1917 | 1.931 pezzi da 75/27 | F
+V: retro | batteria nostra | 906 spara | Il 75/27 modello 906: scudo, due seggiolini, coda in un pezzo solo.
+V: retro | batteria nostra | 911 spara | Il modello 911: la coda si apre in due, e la canna va più in alto.
+V: retro | batteria nostra | 149 spara | Il 149/35 non ha freno. Dopo il colpo risale le rampe con tutto l'affusto.
+R: pezzi_loro duello_cannoni retrovie rifornimenti autocannone_75_27_ck
+F: p06 p11 p149 art17 doss mod
+# 
+Dietro le nostre trincee il pezzo più comune è il 75/27. Più indietro, e più grosso, sta il 149/35.
+# Due settantacinque
+Il modello 906 viene da un progetto Krupp. La canna scorre su una culla e il freno la riporta avanti, così l'affusto resta fermo e si spara in fretta. Alza la canna solo fino a 16 gradi.
+Il modello 911, di origine francese, ha le due code che si aprono a forbice. La canna sale fino a 65 gradi e gira di lato per più di 50. Per questo fu usato molto anche contro gli aerei.
+# Un pezzo di un'altra epoca
+Il 149/35 tira una granata sette volte più pesante, ma non ha nessun freno. A ogni colpo tutto il cannone rincula su due rampe di legno dietro le ruote, torna giù da solo e va puntato di nuovo. Un colpo al minuto è già buono. Le piastre attorno alle ruote gli impediscono di affondare.
+# Dall'alto
+Il 149 si riconosce: canna lunga, niente scudo, piazzola più larga. I due settantacinque a quota di ricognizione sono uguali.
+# Quanto è vero
+Pesi, granate e gittate vengono dalle tavole. Le forme sono ricostruite dalle fotografie, le proporzioni fra un modello e l'altro sono una stima. Nella guerra simulata le gittate sono più corte del massimo: 6,8 km per i pezzi da campagna, 10,5 per i pesanti.
+
+@@ pezzi_loro | 8, 10 e 15 cm | I CANNONI AUSTRO-UNGARICI | Bersagli | 64
+D: 10 cm M.14 | circa 1.400 kg, granata da 14 kg | F
+D: 15 cm M.14 | 2.765 kg, granata da 41 kg | F
+D: Gittata, 10 e 15 cm | 8,4 km; 8,8 km | F
+D: Una divisione, sulla carta | 36 obici da 10 cm | F
+V: retro | batteria loro | dieci spara | L'obice da 10 cm M.14: canna corta, puntata in alto.
+V: retro | batteria loro | quindici spara | Il 15 cm M.14, l'obice pesante da campagna.
+V: retro | batteria loro | m5 spara | L'8 cm M.5, il cannone da campagna.
+R: pezzi_nostri duello_cannoni retrovie cannone_8cm_m5_8
+F: p10 p15 m5 ahart doss mod
+# 
+Di là dal Piave le batterie hanno soprattutto obici. Hanno la canna corta e tirano alto: la granata scavalca argini e case e cade quasi in verticale.
+# Il dieci centimetri
+L'M.14 della Škoda è l'obice delle divisioni austro-ungariche. L'Italia ne prese 1.222 e li tenne in servizio per molti anni con il nome di 100/17.
+# Il quindici
+È lo stesso disegno, più grande. Per spostarlo si divide in due carichi. Spara uno o due colpi al minuto.
+# L'otto centimetri
+L'M.5 è il cannone da campagna, più vecchio. Lo stesso pezzo su un affusto diverso è l'8 cm M.5/8 della contraerea.
+# Quando arriva una bomba
+Se una bomba cade vicino, i serventi lasciano il pezzo e scendono nei ricoveri. Per mezzo minuto o un minuto quel cannone tace, anche se non è stato colpito. Vale per le due parti.
+# Quanto è vero
+Le fonti danno per il 10 cm pesi e gittate diversi. Quante batterie avessero l'uno o l'altro pezzo, su questo fronte, è una stima. Il tempo passato nei ricoveri pure.
+
+@@ bestie | Cavalli e muli | CHI TIRA DAVVERO I CARRI | Bersagli | 65
+D: Esercito italiano, maggio 1915 | 160.728 quadrupedi | F
+D: File alla corda, qui | sei animali per fila | S
+D: Hanno paura di | bombe vicine, aerei sotto i 70 metri | S
+D: Carri che si rovesciano, qui | uno su dodici fra gli spaventati | S
+V: retro | parco nostra | cavalli | La corda tesa fra i pali, e i cavalli legati in fila.
+V: retro | parco nostra | cavalli paura | Una bomba leggera a venti metri.
+V: retro | colonna nostra | muli | I muli da soma in coda alla colonna.
+V: retro | accampamento loro | cucina | Una cucina da campo: il fumo si vede da lontano.
+R: rifornimenti retrovie bombardamento colonna
+F: vetm doss mod
+# 
+Gli autocarri ci sono, ma quasi tutto quello che arriva ai pezzi lo portano gli animali. Dietro la linea ogni parco e ogni accampamento ha le sue file alla corda.
+# Che cosa fanno
+Fermi, abbassano il muso e brucano. In colonna tirano a coppie. I muli vengono in coda, con il basto, e vanno dove il carro non passa.
+Un aereo che passa basso, o uno scoppio vicino, li spaventa. La colonna si ferma e si scompone, qualche carro finisce nel fosso. Dopo un po' ci si rimette in marcia. Una strada bloccata per mezz'ora vuol dire granate che arrivano tardi.
+# Le cucine
+Accanto alle tende c'è la cucina da campo, con il camino. Chi cerca un accampamento dall'alto cerca anche quel filo di fumo.
+# Quanto è vero
+Il numero degli animali viene da una fonte ed è dell'inizio della guerra. Quanti ce ne fossero dietro il Piave nel 1918 non l'ho trovato. Quanti stanno in una fila e come si spaventano sono stime; la cucina è un modello generico.

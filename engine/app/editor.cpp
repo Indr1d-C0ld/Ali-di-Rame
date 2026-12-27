@@ -27,7 +27,7 @@ std::size_t S(int i) { return static_cast<std::size_t>(i); }
 template <class T> int N(const std::vector<T>& v) { return static_cast<int>(v.size()); }
 constexpr Rettangolo CARTA{12, 40, 604, 432}, SOTTO{12, 480, 604, 48}, PANNO{628, 12, 320, 516}, LISTA{12, 40, 452, 488}, SCHEDA{476, 12, 472, 516}, PICCOLA{492, 64, 440, 208};
 constexpr int X0 = PANNO.x + 12, X1 = PANNO.x + PANNO.w - 12, RIGHE_Y = 78, PASSO_R = 16, IN_VISTA = 17, SPIEGA_Y = 358, GUASTI_Y = 412, GUASTI_IN_VISTA = 6, VOCI_IN_VISTA = 16, PASSO_V = 28;
-const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik D.I", "UFAG C.I", "SPAD VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD XIII", "Phönix D.II", "Nieuport 11"};
+const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik D.I", "UFAG C.I", "SPAD VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5"};
 static_assert(std::size(AEREO) == AEREI_IN_VOLO);
 const char* const TEMPO[]{"sempre sereno", "gelo, foschia", "tramontana", "pioggia, nubi basse", "afa", "quello del giorno"};
 const char* const LINGUE[]{"Missione", "Voi", "Voli", "A terra", "Scopi", "Eventi"};
@@ -54,6 +54,7 @@ void sagoma(Tela& t, const Rettangolo& r, double x, double y, double prua, std::
     auto riga = [&](double a0, double b0, double a1, double b1) { linea_spessa(t, x + a0 * u - b0 * v, y + a0 * v + b0 * u, x + a1 * u - b1 * v, y + a1 * v + b1 * u, c, grosso ? 2 : 1, &r); };
     riga(6, 0, -6, 0), riga(2, -7, 2, 7), riga(3, -7, 3, 7), riga(-6, -3, -6, 3);
 }
+bool ha_un_posto(const Scopo& q) { return q.che == Scopo::Che::raggiungi || q.che == Scopo::Che::rifornisci; }
 // Le cose a terra come sulle carte dello stato maggiore: un segno per ciascuna, 11 × 11
 void segno(Tela& t, const Rettangolo& r, int x, int y, Roba::Che c, std::uint8_t col, std::uint8_t carta) {
     static constexpr const char* D[][11]{
@@ -66,7 +67,9 @@ void segno(Tela& t, const Rettangolo& r, int x, int y, Roba::Che c, std::uint8_t
         {"...........", ".#########.", ".#########.", ".#########.", "...........", "..##...##..", ".#..#.#..#.", ".#..#.#..#.", "..##...##..", "...........", "..........."},
         {"...........", "..#........", ".###.......", ".###.#####.", ".###.#####.", "##########.", "##########.", ".#.#..#.#..", "...........", "###########", "..........."},
         {"...........", "....###....", "....###....", "....###....", ".#########.", ".#########.", ".#########.", "....###....", "....###....", "....###....", "..........."},
-        {"...........", "..........#", "#........##", "##......##.", ".########..", "..#.##.#...", "..########.", ".##......##", "##........#", "#..........", "..........."}};
+        {"...........", "..........#", "#........##", "##......##.", ".########..", "..#.##.#...", "..########.", ".##......##", "##........#", "#..........", "..........."},
+        {"...........", "..........#", ".........##", "........#.#", "...........", "####.####..", "####.####..", ".##...##...", "...........", "...........", "..........."},
+        {"...........", "..#..#..#..", "..#..#..#..", ".###.###.##", "..#..#..#..", ".#.##.##.#.", "...........", "......#....", "#######....", "......#....", "..........."}};
     const auto& d = D[static_cast<std::size_t>(c)];
     for (int giro = 0; giro < 2; ++giro)       // prima un orlo del colore della carta: si stacca da strade e curve
         for (int j = 0; j < 11; ++j) for (int i = 0; i < 11; ++i) if (d[j][i] == '#')
@@ -220,7 +223,7 @@ void TavoloMissioni::inquadra(Inquadratura& v, const Scenario& s) const {
     for (const auto& q : s.rotta) con(q.p);
     for (const auto& w : s.voli) { con(w.p); for (V3 p : w.rotta) con(p); }
     for (const auto& r : s.robe) con(r.p);
-    for (const auto& q : s.scopi) if (q.che == Scopo::Che::raggiungi) con(q.p);
+    for (const auto& q : s.scopi) if (ha_un_posto(q)) con(q.p);
     if (x0 > x1) con(te.da_geo(45.77, 12.38));
     v.mpp = std::clamp(std::max((x1 - x0) / (v.r.w - 70), (y1 - y0) / (v.r.h - 60)), 14.0, 160.0), v.cx = (x0 + x1) / 2, v.cy = (y0 + y1) / 2;
     const double mx = v.mpp * v.r.w / 2, my = v.mpp * v.r.h / 2;
@@ -291,9 +294,9 @@ std::vector<std::pair<TavoloMissioni::Preso, V3>> TavoloMissioni::punti() const 
     }
     for (int i = 0; i < N(m_.robe); ++i) {
         r.push_back({{Cosa::roba, i}, m_.robe[S(i)].p});
-        if (m_.robe[S(i)].che == Roba::Che::ponte) r.push_back({{Cosa::riva, i}, m_.robe[S(i)].b});
+        if (m_.robe[S(i)].che == Roba::Che::ponte || Scenario::in_marcia(m_.robe[S(i)].che)) r.push_back({{Cosa::riva, i}, m_.robe[S(i)].b});
     }
-    for (int i = 0; i < N(m_.scopi); ++i) if (m_.scopi[S(i)].che == Scopo::Che::raggiungi) r.push_back({{Cosa::scopo, i}, m_.scopi[S(i)].p});
+    for (int i = 0; i < N(m_.scopi); ++i) if (ha_un_posto(m_.scopi[S(i)])) r.push_back({{Cosa::scopo, i}, m_.scopi[S(i)].p});
     for (int i = 0; i < N(m_.eventi); ++i) if (m_.eventi[S(i)].quando == Innesco::Quando::vicino) r.push_back({{Cosa::evento, i}, m_.eventi[S(i)].p});
     return r;
 }
@@ -337,6 +340,10 @@ void TavoloMissioni::sistema(Roba& r, bool nuova_) {
     if (nuova_) r.nostra = te.nostra(r.p.x, r.p.y);
     if (r.che == Roba::Che::treno) { if (!sui_binari(te, r.p, r.prua, 2500)) avvisa("qui vicino non passa nessun binario"); return; }
     if (r.che == Roba::Che::ponte) { if (!attraversa(te, r.p, r.nostra, r.p, r.b)) r.b = r.p + V3{80, 0, 0}, avvisa("qui non c'è un braccio d'acqua da passare"); return; }
+    if (Scenario::in_marcia(r.che)) {          // cammina: gli serve un posto dove andare
+        if (const double d = std::hypot(r.b.x - r.p.x, r.b.y - r.p.y); d < 400 || d > 30000) r.b = r.p + V3{0, r.nostra ? 2500.0 : -2500.0, 0}, avvisa("trascinate l'altro capo: è dove arriva");
+        return;
+    }
     if (nuova_) {                              // guarda la linea, dalla parte sua
         const double e = 400;
         const V3 g{te.dal_fronte(r.p.x + e, r.p.y) - te.dal_fronte(r.p.x - e, r.p.y), te.dal_fronte(r.p.x, r.p.y + e) - te.dal_fronte(r.p.x, r.p.y - e), 0};
@@ -376,7 +383,7 @@ std::vector<TavoloMissioni::Riga> TavoloMissioni::righe() {
     if (foglio_ == missione) {
         scritta("titolo", m_.titolo, Scenario::TITOLO, "Come si chiama. Il file prende il nome da qui."), scritta("autore", m_.autore, Scenario::NOME, "Chi l'ha scritta: viaggia col file.");
         scritta("racconto", m_.racconto, Scenario::RACCONTO, "Quello che si legge prima di partire."), scritta("se riesce", m_.bene, Scenario::TESTO * 2, "Una frase per il rapporto, quando va bene."), scritta("se fallisce", m_.male, Scenario::TESTO * 2, "E una per quando va male.");
-        scelta("giorno", data_scritta(m_.giorno), "Da che giorno dipendono gli aerei che ci sono, il cielo e la lunghezza del giorno. PagSu e PagGiù: di dieci in dieci.", [this](int d) { m_.giorno = std::clamp(m_.giorno + d, primo_giorno(), ultimo_giorno()); });
+        scelta("giorno", data_scritta(m_.giorno), "Da che giorno dipendono gli aerei che ci sono, il cielo e la lunghezza del giorno. PagSu e PagGiù: di dieci in dieci.", [this](int d) { m_.giorno = std::clamp(m_.giorno + d, primo_giorno(), armistizio()); });
         scelta("ora", ora_scritta(m_.ora) + " del sole", "L'ora del sole; d'estate l'orologio di chi vola ne segna una di più.", [this](int d) { m_.ora = std::fmod(std::round(m_.ora * 4 + d) / 4 + 24, 24.0); });
         scelta("tempo", TEMPO[S(m_.tempo)], "Un tempo scelto, o quello che fece davvero quel giorno.", [this](int d) { m_.tempo = gira(m_.tempo, d > 0 ? 1 : -1, DEL_GIORNO + 1); });
         scelta("tempo limite", m_.limite > 0 ? f("%.0f minuti", m_.limite) : "nessuno", "Passato questo, gli scopi non raggiunti sono perduti. Tornare a casa non scade mai.", [this](int d) { m_.limite = std::clamp(std::round(m_.limite + d), 0.0, 180.0); });
@@ -460,25 +467,30 @@ std::vector<TavoloMissioni::Riga> TavoloMissioni::righe() {
             x.quanti = std::clamp(x.quanti, 1, Scenario::massimo(x.che)), sistema(x, false);
         });
         scelta("di chi", q.nostra ? "italiana" : "austro-ungarica", "Chi la tiene, e a chi spara.", [&q](int) { q.nostra = !q.nostra; });
-        if (Scenario::massimo(q.che) > 1) scelta("quanti", std::to_string(q.quanti), "Pezzi, tende, cataste, carri o vagoni.", [&q](int d) { q.quanti = std::clamp(q.quanti + d, 1, Scenario::massimo(q.che)); });
+        if (Scenario::massimo(q.che) > 1) scelta("quanti", std::to_string(q.quanti), "Pezzi, tende, cataste, carri, vagoni o plotoni.", [&q](int d) { q.quanti = std::clamp(q.quanti + d, 1, Scenario::massimo(q.che)); });
         if (q.che == Roba::Che::pallone) scelta("cavo", f("%.0f m", q.quota), "Quanto è alto sopra il verricello.", [&q](int d) { q.quota = std::clamp(q.quota + 50 * d, 100.0, 1500.0); });
-        else if (q.che != Roba::Che::ponte && q.che != Roba::Che::treno) scelta("prua", bussola(q.prua), "Verso dove è rivolta.", [&q](int d) { q.prua = gira_prua(q.prua, d); });
+        else if (q.che != Roba::Che::ponte && q.che != Roba::Che::treno && !Scenario::in_marcia(q.che)) scelta("prua", bussola(q.prua), "Verso dove è rivolta.", [&q](int d) { q.prua = gira_prua(q.prua, d); });
     }
     if (foglio_ == scopi && !m_.scopi.empty()) {
         Scopo& q = m_.scopi[S(scelto(scopi))];
         quale(scopi, "scopo");
         scelta("che cosa", nome_di(q.che), "Che cosa vuol dire riuscire. Fatti tutti quelli necessari, si può tornare.", [this, &q, noi, prossimo](int d) {
-            q.che = static_cast<Scopo::Che>(gira(static_cast<int>(q.che), d > 0 ? 1 : -1, static_cast<int>(Scopo::Che::CHE))), q.chi = -1, q.quanti = 1;
+            q.che = static_cast<Scopo::Che>(gira(static_cast<int>(q.che), d > 0 ? 1 : -1, static_cast<int>(Scopo::Che::CHE))), q.chi = -1, q.quanti = 1, q.cosa = false;
             if (q.che == Scopo::Che::proteggi) q.chi = prossimo(-1, 1, N(m_.voli), true, [&](int i) { return aereo_nostro(m_.voli[S(i)].aereo) == noi; });
             if (q.che == Scopo::Che::distruggi) q.chi = prossimo(-1, 1, N(m_.robe), true, [&](int i) { return m_.robe[S(i)].nostra != noi; });
-            if (q.che == Scopo::Che::raggiungi && q.p.x == 0 && q.p.y == 0) q.p = {vista_.cx, vista_.cy, 0};
+            if (ha_un_posto(q) && q.p.x == 0 && q.p.y == 0) q.p = {vista_.cx, vista_.cy, 0};
         });
         if (q.che == Scopo::Che::abbatti) scelta("  chi", q.chi < 0 ? "chiunque dei nemici" : volo_detto(q.chi), "Un volo preciso, o il primo che capita.", [this, &q, noi, prossimo](int d) { q.chi = prossimo(q.chi, d, N(m_.voli), true, [&](int i) { return aereo_nostro(m_.voli[S(i)].aereo) != noi; }); });
-        if (q.che == Scopo::Che::proteggi) scelta("  chi", volo_detto(q.chi), "Il volo da riportare a casa.", [this, &q, noi, prossimo](int d) { q.chi = prossimo(q.chi, d, N(m_.voli), false, [&](int i) { return aereo_nostro(m_.voli[S(i)].aereo) == noi; }); });
+        if (q.che == Scopo::Che::proteggi) scelta("  che cosa", q.cosa ? "una cosa a terra" : "un volo", "Un volo da riportare a casa, o una cosa vostra a terra che deve restare intera.", [this, &q, noi, prossimo](int) {
+            q.cosa = !q.cosa, q.quanti = 1;
+            q.chi = q.cosa ? prossimo(-1, 1, N(m_.robe), true, [&](int i) { return m_.robe[S(i)].nostra == noi; }) : prossimo(-1, 1, N(m_.voli), true, [&](int i) { return aereo_nostro(m_.voli[S(i)].aereo) == noi; });
+        });
+        if (q.che == Scopo::Che::proteggi && q.cosa) scelta("  quale", roba_detta(q.chi), "Una cosa posata a terra dalla vostra parte.", [this, &q, noi, prossimo](int d) { q.chi = prossimo(q.chi, d, N(m_.robe), false, [&](int i) { return m_.robe[S(i)].nostra == noi; }); });
+        if (q.che == Scopo::Che::proteggi && !q.cosa) scelta("  chi", volo_detto(q.chi), "Il volo da riportare a casa.", [this, &q, noi, prossimo](int d) { q.chi = prossimo(q.chi, d, N(m_.voli), false, [&](int i) { return aereo_nostro(m_.voli[S(i)].aereo) == noi; }); });
         if (q.che == Scopo::Che::distruggi) scelta("  che cosa", roba_detta(q.chi), "Una cosa posata a terra dall'altra parte.", [this, &q, noi, prossimo](int d) { q.chi = prossimo(q.chi, d, N(m_.robe), false, [&](int i) { return m_.robe[S(i)].nostra != noi; }), q.quanti = 1; });
-        if (q.che <= Scopo::Che::proteggi) scelta("  quanti", std::to_string(q.quanti), "Quanti bastano: aerei da abbattere o da salvare, pezzi da mettere fuori uso.", [&q](int d) { q.quanti = std::clamp(q.quanti + d, 1, 60); });
+        if (q.che == Scopo::Che::rifornisci || (q.che <= Scopo::Che::proteggi && !q.cosa)) scelta("  quanti", std::to_string(q.quanti), "Quanti bastano: aerei da abbattere o da salvare, pezzi da mettere fuori uso, ceste da far arrivare.", [&q](int d) { q.quanti = std::clamp(q.quanti + d, 1, 60); });
         if (q.che == Scopo::Che::resisti) scelta("  quanto", f("%.1f minuti", q.minuti), "Per quanto restare in volo.", [&q](int d) { q.minuti = std::clamp(q.minuti + 0.5 * d, 0.5, 120.0); });
-        if (q.che == Scopo::Che::raggiungi) scelta("  raggio", f("%.0f m", q.raggio), "Quanto vicino bisogna passare. Il punto si trascina sulla carta.", [&q](int d) { q.raggio = std::clamp(q.raggio + 100 * d, 100.0, 10000.0); });
+        if (ha_un_posto(q)) scelta("  raggio", f("%.0f m", q.raggio), "Quanto vicino bisogna passare, o far cadere. Il punto si trascina sulla carta.", [&q](int d) { q.raggio = std::clamp(q.raggio + 100 * d, 100.0, 10000.0); });
         scelta("necessario", si(!q.facoltativo), "Uno facoltativo si segna sul rapporto, ma non decide.", [&q](int) { q.facoltativo = !q.facoltativo; }), scritta("scritto", q.testo, Scenario::TESTO, "Come lo si legge sull'ordine. Vuoto: lo scrive il gioco.");
     }
     if (foglio_ == eventi && !m_.eventi.empty()) {
@@ -575,7 +587,7 @@ void TavoloMissioni::posa(V3 p) {
     } else if (posa_ == Posa::roba) {
         tocca(), posa_ = Posa::no;
         Roba r;
-        r.che = ultima_roba_, r.p = {p.x, p.y, 0}, r.quanti = std::min(r.che == Roba::Che::deposito ? 12 : r.che == Roba::Che::accampamento ? 24 : r.che == Roba::Che::parco ? 14 : r.che == Roba::Che::treno ? 9 : 4, Scenario::massimo(r.che));
+        r.che = ultima_roba_, r.p = {p.x, p.y, 0}, r.quanti = std::min(r.che == Roba::Che::deposito ? 12 : r.che == Roba::Che::accampamento ? 24 : r.che == Roba::Che::parco ? 14 : r.che == Roba::Che::treno ? 9 : Scenario::in_marcia(r.che) ? 10 : 4, Scenario::massimo(r.che));
         r.nome = libero(std::string(nome_di(r.che)) + " ", m_.robe), sistema(r, true);
         m_.robe.push_back(std::move(r)), scelto(terra) = N(m_.robe) - 1, riga_ = 2;
     }
@@ -819,7 +831,7 @@ void TavoloMissioni::disegna_missione(Tela& t, const Inquadratura& v, const Scen
         const std::uint8_t c = scelta(eventi, i) ? mio : CUOIO.in(2);
         cerchio(t, r, X(e.p), Y(e.p), e.raggio / v.mpp, c, true), cerchio(t, r, X(e.p), Y(e.p), 3, c, false), nome(e.p, f("evento %.0f", i + 1), c, 7);
     }
-    for (int i = 0; i < N(s.scopi); ++i) if (const auto& q = s.scopi[S(i)]; q.che == Scopo::Che::raggiungi) {
+    for (int i = 0; i < N(s.scopi); ++i) if (const auto& q = s.scopi[S(i)]; ha_un_posto(q)) {
         cerchio(t, r, X(q.p), Y(q.p), q.raggio / v.mpp, mio, !scelta(scopi, i)), cerchio(t, r, X(q.p), Y(q.p), 2, mio, false), nome(q.p, f("scopo %.0f", i + 1), mio, 7);
     }
     for (int i = 0; i < N(s.robe); ++i) {
@@ -827,9 +839,10 @@ void TavoloMissioni::disegna_missione(Tela& t, const Inquadratura& v, const Scen
         const std::uint8_t c = q.nostra ? noi_ : loro;
         const bool su = scelta(terra, i);
         if (q.che == Roba::Che::ponte) linea_spessa(t, X(q.p), Y(q.p), X(q.b), Y(q.b), su ? mio : c, 3, &r);
+        if (Scenario::in_marcia(q.che)) tratteggio(t, r, X(q.p), Y(q.p), X(q.b), Y(q.b), su ? mio : c, 0);
         const V3 m = q.che == Roba::Che::ponte ? (q.p + q.b) * 0.5 : q.p;
         if (v.dentro(X(m), Y(m), -8)) segno(t, r, static_cast<int>(X(m)), static_cast<int>(Y(m)), q.che, su ? mio : c, carta);
-        if (std::any_of(s.scopi.begin(), s.scopi.end(), [&](const Scopo& z) { return z.che == Scopo::Che::distruggi && z.chi == i; })) cerchio(t, r, X(m), Y(m), 10, mio, false);
+        if (std::any_of(s.scopi.begin(), s.scopi.end(), [&](const Scopo& z) { return (z.che == Scopo::Che::distruggi || (z.che == Scopo::Che::proteggi && z.cosa)) && z.chi == i; })) cerchio(t, r, X(m), Y(m), 10, mio, false);
         if (su || v.mpp < 45) nome(m, q.nome, su ? mio : c, 12);
     }
     std::vector<V3> mia;
@@ -855,7 +868,7 @@ void TavoloMissioni::disegna_missione(Tela& t, const Inquadratura& v, const Scen
             const double fila = (k + 1) / 2 * 9.0, lato = (k % 2 ? 1 : -1) * ((k + 1) / 2) * 9.0;
             sagoma(t, r, X(w.p) - fila * std::cos(w.prua) - lato * std::sin(w.prua), Y(w.p) + fila * std::sin(w.prua) - lato * std::cos(w.prua), w.prua, su ? mio : c, k == 0);
         }
-        if (std::any_of(s.scopi.begin(), s.scopi.end(), [&](const Scopo& z) { return (z.che == Scopo::Che::abbatti || z.che == Scopo::Che::proteggi) && z.chi == i; })) cerchio(t, r, X(w.p), Y(w.p), 12, mio, false);
+        if (std::any_of(s.scopi.begin(), s.scopi.end(), [&](const Scopo& z) { return (z.che == Scopo::Che::abbatti || (z.che == Scopo::Che::proteggi && !z.cosa)) && z.chi == i; })) cerchio(t, r, X(w.p), Y(w.p), 12, mio, false);
         if (viva) nome(w.p, w.nome + (w.entra > 0 ? f(" (%.1f min)", w.entra) : w.entra < 0 ? " (evento)" : ""), su ? mio : c, 13);
     }
     if (s.da_terra) cerchio(t, r, X(da), Y(da), 6, mio, false), nome(da, s.campo, mio, 9);

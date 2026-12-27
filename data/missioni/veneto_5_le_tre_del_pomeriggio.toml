@@ -1,0 +1,85 @@
+# Una missione di Ali di Rame. I punti sono [latitudine, longitudine, quota in metri]; la prua è in gradi, 0 a nord e 90 a est; l'ora è quella del sole.
+# Vittorio Veneto, ottobre 1918. Giorni, luoghi e andamento della battaglia sono documentati; voli, ore, aerei e nomi delle pattuglie sono nostri. docs/ricerca/43_vittorio_veneto.md
+missione = 1
+titolo = "Vittorio Veneto 5. Le tre del pomeriggio"
+autore = "Ali di Rame"
+racconto = "4 novembre 1918. L'armistizio è firmato: alle quindici si smette. Il comando vuole sapere dove sono arrivati i nostri, quando il cannone tacerà. Andate a vedere sul Tagliamento, e restate in aria fino alle tre. Se incontrate qualcuno, pensate a quanto manca."
+bene = "Alle tre in punto non è successo niente. Era quello che aspettavano tutti da quarantuno mesi."
+male = "Alle tre il cannone ha taciuto lo stesso. Qualcuno, fra quelli che dovevano tornare, non è tornato."
+data = "1918-11-04"
+ora = 14.60
+tempo = 0
+retrovie = false
+
+[voi]
+aereo = "spad13"
+campo = "Quinto di Treviso"
+da_terra = false
+punto = [45.9300, 12.5600, 1500]
+prua = 90
+carico = -1
+compagni = 1
+[[voi.rotta]]
+punto = [45.9150, 12.8500, 1200]
+nome = "il Tagliamento"
+[[voi.rotta]]
+punto = [45.8820, 12.7140, 1000]
+nome = "Azzano"
+
+[[volo]]
+nome = "Uno che torna a casa"
+aereo = "brandenburg_c1"
+quanti = 1
+bravura = 0.40
+punto = [45.9700, 12.7200, 1300]
+prua = 90
+fa = "rotta"
+rotta = [[45.9750, 12.8300, 1300], [45.9800, 12.9400, 1300]]
+entra = 3.0
+
+[[terra]]
+che = "fanteria"
+nome = "I nostri, sulla strada di S. Vito"
+nostra = true
+punto = [45.9050, 12.7900]
+arriva = [45.9150, 12.8500]
+quanti = 16
+
+[[terra]]
+che = "colonna"
+nome = "I carri che vengono dietro"
+nostra = true
+punto = [45.8900, 12.7300]
+arriva = [45.9100, 12.8300]
+quanti = 10
+
+[[scopo]]
+che = "raggiungi"
+punto = [45.9150, 12.8500]
+raggio = 1500
+testo = "Vedere chi c'è sul Tagliamento"
+
+[[scopo]]
+che = "resisti"
+minuti = 24.0
+testo = "Essere ancora in aria alle tre"
+
+[[scopo]]
+che = "torna"
+facoltativo = true
+
+[[evento]]
+quando = "tempo"
+minuti = 3.4
+testo = "Un biposto, a nord: va verso casa. Non vi guarda nemmeno"
+
+[[evento]]
+quando = "vicino"
+punto = [45.9150, 12.8500]
+raggio = 1800
+testo = "Sono i nostri. Qualcuno alza le braccia"
+
+[[evento]]
+quando = "tempo"
+minuti = 24.0
+testo = "Le tre. Di sotto si sono fermati tutti. Non spara più nessuno"

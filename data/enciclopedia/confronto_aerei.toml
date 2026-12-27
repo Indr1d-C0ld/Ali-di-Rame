@@ -3,7 +3,8 @@ occhiello = "CHI VINCE, E QUANDO"
 capitolo = "Aerei"
 ordine = 50
 dati = [
-  ["Il più veloce", "SPAD S.XIII, 218 km/h a 2.000 m col motore da 220 CV", "F"],
+  ["Il più veloce", "Ansaldo SVA 5, 230 km/h al suolo", "F"],
+  ["Il caccia più veloce", "SPAD S.XIII, 218 km/h a 2.000 m col motore da 220 CV", "F"],
   ["Il più leggero", "Nieuport 11, 515 kg", "F"],
   ["Il più potente", "Caproni Ca.3, tre motori da 150 CV", "F"],
   ["Il più alto", "Aviatik D.I, 6.150 m", "F"],
@@ -18,6 +19,9 @@ dati = [
   ["CV per tonnellata, Phönix", "210", "C"],
   ["CV per tonnellata, Phönix D.II", "222", "C"],
   ["CV per tonnellata, SAML", "215", "C"],
+  ["CV per tonnellata, Pomilio PE", "169", "C"],
+  ["CV per tonnellata, R.E.8", "123", "C"],
+  ["CV per tonnellata, SVA 5", "195", "C"],
   ["CV per tonnellata, C.I", "167", "C"],
   ["CV per tonnellata, UFAG", "200", "C"],
   ["CV per tonnellata, Phönix C.I", "185", "C"],
@@ -28,7 +32,7 @@ viste = [
   { tipo = "grafico", che = "salita", testo = "Tempi di salita. Più la curva è ripida, più l'aereo sale." },
   { tipo = "grafico", che = "quote", testo = "Fin dove arrivano gli aerei, i palloni e i cannoni." },
 ]
-vedi = ["nieuport11", "phonix_d2", "hanriot_hd1", "spad7", "spad13", "sopwith_camel", "albatros_d3_oef153", "aviatik_d1", "phonix_d1", "saml_s2", "brandenburg_c1", "ufag_c1", "phonix_c1", "caproni_ca3", "duello"]
+vedi = ["nieuport11", "pomilio_pe", "re8", "sva5", "phonix_d2", "hanriot_hd1", "spad7", "spad13", "sopwith_camel", "albatros_d3_oef153", "aviatik_d1", "phonix_d1", "saml_s2", "brandenburg_c1", "ufag_c1", "phonix_c1", "caproni_ca3", "duello"]
 fonti = [
   "Wikipedia, Hanriot HD.1: en.wikipedia.org/wiki/Hanriot_HD.1",
   "Their Flying Machines, SPAD S.VII (Davilla; Flight; Sheps; Shavrov): flyingmachines.ru, Craft25466",

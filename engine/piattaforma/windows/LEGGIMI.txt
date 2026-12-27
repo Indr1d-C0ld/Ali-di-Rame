@@ -17,7 +17,8 @@ Dove stanno carriere, missioni, mod e profili di joystick
   %APPDATA%\melchior\ali-di-rame
 
 Tasti per cominciare
-  Dalla scrivania: Invio si vola   F1 enciclopedia   F2 joystick   F5 carriera   F7 missioni
+  Dal titolo: frecce e Invio
+  Dalla scrivania: Invio si vola   F1 enciclopedia   F2 joystick   F5 carriera   F7 missioni   F8 scuola di volo
   In volo: frecce barra   A D pedaliera   W S manetta   Spazio fuoco   V vista   Esc pausa
   F11 schermo intero
 

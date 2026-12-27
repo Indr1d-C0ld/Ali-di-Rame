@@ -29,6 +29,7 @@ struct Linea {
 
 namespace linea {
 double vera(int giorno, double metro);                 // m: dov'era davvero la linea quel giorno, per quanto se ne sa
+Linea del(int giorno);                                  // tutta, quel giorno: per chi vola fuori dalla guerra
 // Una mattina di più. Quanto si avanza dipende da passerelle, granate e cannoni delle due parti; storico: non ci si allontana da com'è andata
 void alba(Linee& t, int g, std::uint64_t seme, bool storico, std::vector<Caso>& f);
 double chilometri(const Linea& l, bool alleati);       // km² tenuti di là dal fiume

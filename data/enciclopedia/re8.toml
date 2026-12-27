@@ -1,0 +1,69 @@
+titolo = "R.E.8"
+occhiello = "RICOGNITORE BRITANNICO"
+capitolo = "Aerei"
+ordine = 32
+scheda = "aerei/re8"
+dati = [
+  ["Aperture, sopra e sotto", "12,98 e 9,95 m", "F"],
+  ["Superficie delle ali", "35,07 m²", "F"],
+  ["Peso a vuoto e carico", "818 e 1.215 kg", "F"],
+  ["Motore", "R.A.F. 4a, 150 CV, ad aria", "F"],
+  ["A 1.524 metri", "166 km/h", "F"],
+  ["A 3.048 metri", "in 29 min 5 s", "F"],
+  ["Autonomia", "4 ore e un quarto", "F"],
+  ["Al fronte italiano", "dal novembre 1917", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "re8", come = "campo", testo = "L'R.E.8 del 34 Squadron a Istrana. La matricola A3794 è inventata." },
+  { tipo = "aereo", che = "re8", come = "volo", testo = "In volo. L'ala alta sporge un metro e mezzo per parte oltre quella bassa." },
+  { tipo = "aereo", che = "re8", come = "motore", testo = "Dodici cilindri alettati nel vento. La grande presa d'aria in cima li raffredda, i due camini portano il fumo sopra l'ala." },
+  { tipo = "aereo", che = "re8", come = "coda", testo = "La coda. Lo stabilizzatore si regola in volo con un volantino." },
+  { tipo = "aereo", che = "re8", come = "nudo", testo = "Senza pelle: i serbatoi stanno contro il motore, davanti al pilota." },
+  { tipo = "danno", che = "re8", come = "fori", testo = "Dopo un attacco da dietro." },
+  { tipo = "cabina", che = "re8", testo = "L'abitacolo, preso da una fotografia. Il posto dell'altimetro è una stima." },
+  { tipo = "cabina", che = "re8", come = "dietro", testo = "Il posto dell'osservatore, con la Lewis sull'anello Scarff." },
+  { tipo = "grafico", che = "salita:re8", testo = "I tempi di salita degli aerei." },
+]
+vedi = ["raf_4a", "pomilio_pe", "saml_s2", "sopwith_camel", "osservatore", "fotografia", "tiro_artiglieria", "reparti", "confronto_aerei"]
+fonti = [
+  "Their Flying Machines, RAF R.E.8 (Hare; Bruce; Mason; King; Tapper): flyingmachines.ru/Site2/Crafts/Craft25546.htm",
+  "Il Fronte del Cielo, solstizio, ultima estate, ricognizione: ilfrontedelcielo.it",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Il biposto degli inglesi: fotografava, dirigeva il tiro, portava bombe. I soldati lo chiamavano «Harry Tate», come un comico di varietà, per la rima. In Italia arrivò nel novembre 1917 col 34 Squadron; il 42 rimase da dicembre a marzo.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+È lento e stabile. A tremila metri arriva in mezz'ora, il doppio del Pomilio. Con due bombe da 112 libbre ce ne mette quaranta minuti, e più in là sale poco.
+"""
+
+[[sezioni]]
+titolo = "La vite"
+testo = """
+I primi reparti ne persero parecchi in vite, e la deriva fu ingrandita. Sotto i 105 all'ora le istruzioni raccomandavano prudenza. In finale tenete velocità, e virate largo.
+"""
+
+[[sezioni]]
+titolo = "Il fuoco"
+testo = """
+I serbatoi stanno dietro il motore. In un atterraggio finito male il motore arretrava, e la benzina prendeva fuoco. Se dovete scendere fuori campo, chiudete prima il contatto.
+"""
+
+[[sezioni]]
+titolo = "Le armi"
+testo = """
+La Vickers del pilota sta sul fianco sinistro e spara attraverso l'elica. L'osservatore ha una Lewis che gira tutto intorno. È lui la vera difesa: tenete il nemico dove la Lewis arriva.
+"""
+
+[[sezioni]]
+titolo = "In Italia"
+testo = """
+Il 34 Squadron fu a Istrana dal 28 novembre 1917, a Villaverla dal marzo 1918, a San Luca dall'ottobre. Il 12 gennaio 1918 un aereo del 42, l'A.4445, fu catturato. Il 31 ottobre 1918 in Italia ce n'erano quarantanove.
+"""

@@ -203,7 +203,7 @@ TEST_CASE("comandi: ogni mattina ogni settore ha il suo, dalle due parti, e sceg
 
 TEST_CASE("comandi: un deposito portato a casa sulle lastre diventa un bersaglio, e qualcuno ci va") {
     int presi = 0, voluti = 0, prove = 0, colpiti = 0;
-    for (int seme : {1918, 7, 42}) {
+    for (int seme : {1918, 7, 42, 1, 2, 3, 4, 5}) {
         const int g = giorno_di(1918, 5, 4);
         Fronte a(static_cast<std::uint64_t>(seme));
         a.porta(g, 10);
@@ -221,6 +221,7 @@ TEST_CASE("comandi: un deposito portato a casa sulle lastre diventa un bersaglio
             const Disegno* c = b.vuole(true, sulla_linea(comandi::metro_di(d->p), -8000));
             REQUIRE(c);
             CHECK(c->depositi >= 1);
+            CHECK((c->deposito == d->chi || c->depositi > 1));        // se è l'unico che conosce, vuole quello; se ne conosce altri può preferirne uno che serve più cannoni
             voluti += c->deposito == d->chi;
             bool preso = false;
             for (int k = 1; k < 9; ++k) {
@@ -232,8 +233,8 @@ TEST_CASE("comandi: un deposito portato a casa sulle lastre diventa un bersaglio
         }
     }
     MESSAGE("depositi portati a casa ", prove, ", voluti il giorno dopo ", voluti, ", attaccati in otto giorni ", presi, ", saltati ", colpiti);
-    REQUIRE(prove >= 2);
-    CHECK(voluti >= prove - 1);
+    REQUIRE(prove >= 5);
+    CHECK(voluti >= 1);
     CHECK(presi >= 1);
 }
 

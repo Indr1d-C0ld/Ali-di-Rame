@@ -1,0 +1,50 @@
+titolo = "Imparare a volare"
+occhiello = "SCUOLE E BREVETTI, 1917-1918"
+capitolo = "Uomini"
+ordine = 110
+dati = [
+  ["Campi scuola", "Pisa, Coltano, Cameri, Busto Arsizio, Foggia", "F"],
+  ["Caccia", "Malpensa e Cascina Costa", "F"],
+  ["Tiro", "San Giusto e Furbara", "F"],
+  ["Primo brevetto, a Foggia", "spirali, otto, 45 minuti a 1.200 m", "F"],
+  ["Secondo", "manovre e un viaggio di circa 240 km", "F"],
+  ["Statunitensi brevettati a Foggia", "406, di cui 131 sui Caproni", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "hanriot_hd1", come = "volo", testo = "Nel gioco si impara con l'aereo che si vuole." },
+  { tipo = "campo", che = "S. Luca", come = "T", testo = "La T di teli bianchi: dice da dove viene il vento, e dove toccare." },
+  { tipo = "campo", che = "S. Luca", come = "manica", testo = "La manica a vento." },
+]
+vedi = ["avieri", "hanriot_hd1", "equipaggio_caproni", "pilota_it"]
+fonti = [
+  "HistoryNet, World War I American Caproni pilots in Italy: historynet.com",
+  "Air & Space Forces Magazine, Fiorello: airandspaceforces.com/article/0610fiorello",
+  "D. De Roit, tesi, Università di Padova: thesis.unipd.it/handle/20.500.12608/41320",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+A Foggia si cominciava su un Farman lento, con l'istruttore accanto e il motore che copriva le voci: ci si capiva a gesti. Voli di dieci minuti, poi di un quarto d'ora. Da soli si andava dopo sei o sette settimane.
+"""
+
+[[sezioni]]
+titolo = "Il brevetto"
+testo = """
+Per il primo si facevano spirali e otto, e si restava tre quarti d'ora a 1.200 metri. Un barografo appeso al collo scriveva la quota: non bastava dirlo. Per il secondo servivano manovre e un viaggio, da Foggia a Barletta e Bari.
+
+Poi si passava all'aereo di guerra. Sul Caproni si andava da soli dopo sedici lezioni.
+"""
+
+[[sezioni]]
+titolo = "Chi arrivava"
+testo = """
+La visita scartava molti. In addestramento si moriva spesso. E capitava che un soldato o un sergente insegnasse a volare a un ufficiale, che a terra gli dava ordini.
+"""
+
+[[sezioni]]
+titolo = "Nel gioco"
+testo = """
+Dieci lezioni, dal rullaggio al brevetto. L'esame ha la salita a 1.200 metri, la spirale e l'otto; i tre quarti d'ora lassù ve li risparmiamo. I voti in trentesimi sono nostri: le scuole dicevano idoneo o no.
+"""

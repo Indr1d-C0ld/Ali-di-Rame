@@ -14,6 +14,7 @@
 #include <stdexcept>
 
 #include "nucleo/clima.hpp"
+#include "nucleo/linea.hpp"
 #include "nucleo/retrovie.hpp"
 #include "nucleo/sortita.hpp"
 #include "nucleo/teatro.hpp"
@@ -28,8 +29,8 @@ using Innesco = Scenario::Evento;
 std::size_t S(int i) { return static_cast<std::size_t>(i); }
 constexpr int FORMATO = 1;
 constexpr const char* FA[]{"caccia", "rotta", "scorta", "assalto"};
-constexpr const char* CHE[]{"batteria", "contraerea", "pallone", "nido", "deposito", "accampamento", "parco", "treno", "ospedale", "ponte"};
-constexpr const char* SCOPO[]{"abbatti", "distruggi", "proteggi", "raggiungi", "resisti", "torna"};
+constexpr const char* CHE[]{"batteria", "contraerea", "pallone", "nido", "deposito", "accampamento", "parco", "treno", "ospedale", "ponte", "colonna", "fanteria"};
+constexpr const char* SCOPO[]{"abbatti", "distruggi", "proteggi", "raggiungi", "resisti", "torna", "rifornisci"};
 constexpr const char* QUANDO[]{"tempo", "vicino", "scopo", "perduto"};
 static_assert(std::size(FA) == static_cast<std::size_t>(Volo::Fa::FA) && std::size(CHE) == static_cast<std::size_t>(Roba::Che::CHE) && std::size(SCOPO) == static_cast<std::size_t>(Scopo::Che::CHE) && std::size(QUANDO) == static_cast<std::size_t>(Innesco::Quando::QUANDO));
 
@@ -172,11 +173,11 @@ const char* nome_di(Volo::Fa f_) {
     return N[static_cast<std::size_t>(f_)];
 }
 const char* nome_di(Roba::Che c) {
-    static constexpr const char* N[]{"batteria", "contraerea", "pallone frenato", "nido di mitragliatrice", "deposito di munizioni", "accampamento", "parco di carri", "treno", "ospedale da campo", "passerella"};
+    static constexpr const char* N[]{"batteria", "contraerea", "pallone frenato", "nido di mitragliatrice", "deposito di munizioni", "accampamento", "parco di carri", "treno", "ospedale da campo", "passerella", "colonna di carri", "fanteria in marcia"};
     return N[static_cast<std::size_t>(c)];
 }
 const char* nome_di(Scopo::Che c) {
-    static constexpr const char* N[]{"abbattere", "distruggere", "proteggere", "raggiungere", "resistere", "tornare a casa"};
+    static constexpr const char* N[]{"abbattere", "distruggere", "proteggere", "raggiungere", "resistere", "tornare a casa", "rifornire"};
     return N[static_cast<std::size_t>(c)];
 }
 const char* nome_di(Innesco::Quando q) {
@@ -185,7 +186,7 @@ const char* nome_di(Innesco::Quando q) {
 }
 
 int Scenario::massimo(Roba::Che c) {
-    static constexpr int N[]{8, 8, 1, 1, 30, 60, 40, 20, 12, 1};
+    static constexpr int N[]{8, 8, 1, 1, 30, 60, 40, 20, 12, 1, 24, 24};
     return N[static_cast<std::size_t>(c)];
 }
 
@@ -209,6 +210,8 @@ std::string nome_file(const std::string& titolo) {
     while (!r.empty() && r.back() == '_') r.pop_back();
     return r.empty() ? "missione" : r;
 }
+
+int ceste_di(int aereo) { return aereo_grande(aereo) ? 18 : aereo_biposto(aereo) ? 8 : aereo_solitario(aereo) ? 6 : 2; }       // [S]
 
 Scenario Scenario::nuovo() {
     const Teatro& te = Teatro::piave();
@@ -245,7 +248,7 @@ Scenario Scenario::da_testo(const std::string& testo) {
     int a = 1918, m = 5, g = 12;
     if (const std::string d = l.testo("data", 12); !d.empty() && (std::sscanf(d.c_str(), "%4d-%2d-%2d", &a, &m, &g) != 3 || a < 1917 || a > 1918 || m < 1 || m > 12 || g < 1 || g > 31)) no("la data si scrive così: \"1918-06-15\"");
     s.giorno = giorno_di(a, m, g);
-    if (s.giorno < primo_giorno() || s.giorno > ultimo_giorno()) no("la data va dal " + data_scritta(primo_giorno()) + " al " + data_scritta(ultimo_giorno()));
+    if (s.giorno < primo_giorno() || s.giorno > armistizio()) no("la data va dal " + data_scritta(primo_giorno()) + " al " + data_scritta(armistizio()));
     s.ora = l.numero("ora", 0, 23.99, 10), s.tempo = l.intero("tempo", 0, DEL_GIORNO, DEL_GIORNO), s.limite = l.numero("limite", 0, 180, 0), s.retrovie = l.si("retrovie", true);
 
     const auto* io = tab["voi"].as_table();
@@ -280,6 +283,7 @@ Scenario Scenario::da_testo(const std::string& testo) {
         x.che = static_cast<Roba::Che>(r.una("che", CHE, static_cast<int>(Roba::Che::deposito))), x.nome = r.testo("nome", NOME, std::string(nome_di(x.che)) + " " + std::to_string(s.robe.size() + 1));
         x.nostra = r.si("nostra", false), x.p = r.punto("punto"), x.prua = r.prua(), x.quota = r.numero("cavo", 100, 1500, 800), x.quanti = r.intero("quanti", 1, 60, 4), x.p.z = 0;
         if (x.che == Roba::Che::ponte) x.b = r.punto("altra_riva"), x.b.z = 0;
+        if (in_marcia(x.che)) x.b = r.punto("arriva"), x.b.z = 0;
         s.robe.push_back(std::move(x));
     });
     for (const auto& r : scorte) if ((s.voli[r.chi].di = chi_si_chiama(s.voli, r.nome)) < 0) no(r.dove + ": non c'è nessun volo che si chiami «" + r.nome + "»");
@@ -287,8 +291,11 @@ Scenario Scenario::da_testo(const std::string& testo) {
     l.ognuna("scopo", SCOPI, [&](const Lettore& r) {
         Scopo x;
         x.che = static_cast<Scopo::Che>(r.una("che", SCOPO, 0)), x.quanti = r.intero("quanti", 1, 60, 1), x.minuti = r.numero("minuti", 0.5, 120, 5), x.raggio = r.numero("raggio", 100, 10000, 600), x.facoltativo = r.si("facoltativo", false), x.testo = r.testo("testo", TESTO);
-        if (x.che == Scopo::Che::raggiungi) x.p = r.punto("punto");
-        const std::string chi = r.testo("chi", NOME);
+        if (x.che == Scopo::Che::raggiungi || x.che == Scopo::Che::rifornisci) x.p = r.punto("punto");
+        const std::string chi = r.testo("chi", NOME), cosa = x.che == Scopo::Che::proteggi ? r.testo("cosa", NOME) : "";
+        if (!cosa.empty()) {
+            if (x.cosa = true, (x.chi = chi_si_chiama(s.robe, cosa)) < 0) no(r.dove + ": a terra non c'è niente che si chiami «" + cosa + "»");
+        } else
         if (x.che == Scopo::Che::abbatti || x.che == Scopo::Che::proteggi) {
             if (!chi.empty() && (x.chi = chi_si_chiama(s.voli, chi)) < 0) no(r.dove + ": non c'è nessun volo che si chiami «" + chi + "»");
         } else if (x.che == Scopo::Che::distruggi && !chi.empty() && (x.chi = chi_si_chiama(s.robe, chi)) < 0) no(r.dove + ": a terra non c'è niente che si chiami «" + chi + "»");
@@ -363,17 +370,19 @@ std::string Scenario::a_testo() const {
         const Roba& r = robe[i];
         o << "\n[[terra]]\nche = \"" << CHE[static_cast<std::size_t>(r.che)] << "\"\nnome = " << virgolette(nr[i]) << "\nnostra = " << (r.nostra ? "true" : "false") << "\npunto = " << luogo_scritto(r.p, false) << '\n';
         if (r.che == Roba::Che::ponte) o << "altra_riva = " << luogo_scritto(r.b, false) << '\n';
+        else if (in_marcia(r.che)) o << "arriva = " << luogo_scritto(r.b, false) << '\n';
         else prua_(r.prua);
         if (r.che == Roba::Che::pallone) o << "cavo = " << f("%.0f", r.quota) << '\n';
         if (a_gruppi(r.che)) o << "quanti = " << r.quanti << '\n';
     }
     for (const auto& s : scopi) {
         o << "\n[[scopo]]\nche = \"" << SCOPO[static_cast<std::size_t>(s.che)] << "\"\n";
-        if ((s.che == Scopo::Che::abbatti || s.che == Scopo::Che::proteggi) && s.chi >= 0) o << "chi = " << virgolette(nv.at(S(s.chi))) << '\n';
+        if ((s.che == Scopo::Che::abbatti || s.che == Scopo::Che::proteggi) && s.chi >= 0 && !s.cosa) o << "chi = " << virgolette(nv.at(S(s.chi))) << '\n';
+        if (s.che == Scopo::Che::proteggi && s.chi >= 0 && s.cosa) o << "cosa = " << virgolette(nr.at(S(s.chi))) << '\n';
         if (s.che == Scopo::Che::distruggi && s.chi >= 0) o << "chi = " << virgolette(nr.at(S(s.chi))) << '\n';
-        if (s.che == Scopo::Che::abbatti || s.che == Scopo::Che::distruggi || s.che == Scopo::Che::proteggi) o << "quanti = " << s.quanti << '\n';
+        if (s.che == Scopo::Che::abbatti || s.che == Scopo::Che::distruggi || s.che == Scopo::Che::rifornisci || (s.che == Scopo::Che::proteggi && !s.cosa)) o << "quanti = " << s.quanti << '\n';
         if (s.che == Scopo::Che::resisti) o << "minuti = " << f("%.1f", s.minuti) << '\n';
-        if (s.che == Scopo::Che::raggiungi) o << "punto = " << luogo_scritto(s.p, false) << "\nraggio = " << f("%.0f", s.raggio) << '\n';
+        if (s.che == Scopo::Che::raggiungi || s.che == Scopo::Che::rifornisci) o << "punto = " << luogo_scritto(s.p, false) << "\nraggio = " << f("%.0f", s.raggio) << '\n';
         if (s.facoltativo) o << "facoltativo = true\n";
         testo("testo", s.testo);
     }
@@ -410,8 +419,9 @@ std::string Scenario::detto(const Scopo& s) const {
     auto roba = [&](int i) { return i >= 0 && i < static_cast<int>(robe.size()) ? "«" + robe[S(i)].nome + "»" : std::string("«?»"); };
     switch (s.che) {
         case Scopo::Che::abbatti: return s.chi < 0 ? (s.quanti == 1 ? "Abbattere un aereo nemico" : f("Abbattere %.0f aerei nemici", s.quanti)) : (s.quanti == 1 ? "Abbattere un aereo di " : f("Abbattere %.0f aerei di ", s.quanti)) + volo(s.chi);
-        case Scopo::Che::distruggi: return "Distruggere " + roba(s.chi) + (s.chi >= 0 && s.chi < static_cast<int>(robe.size()) && a_gruppi(robe[S(s.chi)].che) ? f(": almeno %.0f", s.quanti) + f(" su %.0f", robe[S(s.chi)].quanti) : std::string());
-        case Scopo::Che::proteggi: return "Riportare a casa " + volo(s.chi);
+        case Scopo::Che::distruggi: return (s.chi >= 0 && s.chi < static_cast<int>(robe.size()) && robe[S(s.chi)].che == Roba::Che::fanteria ? "Disperdere " : "Distruggere ") + roba(s.chi) + (s.chi >= 0 && s.chi < static_cast<int>(robe.size()) && a_gruppi(robe[S(s.chi)].che) ? f(": almeno %.0f", s.quanti) + f(" su %.0f", robe[S(s.chi)].quanti) : std::string());
+        case Scopo::Che::proteggi: return s.cosa ? "Difendere " + roba(s.chi) : "Riportare a casa " + volo(s.chi);
+        case Scopo::Che::rifornisci: return f(s.quanti == 1 ? "Far arrivare una cesta di viveri " : "Far arrivare %.0f ceste di viveri ", s.quanti) + Teatro::piave().dove(s.p.x, s.p.y);
         case Scopo::Che::raggiungi: return "Raggiungere un punto " + Teatro::piave().dove(s.p.x, s.p.y);
         case Scopo::Che::resisti: return f("Restare in volo %.0f minuti", s.minuti);
         default: return "Tornare a terra dalla propria parte";
@@ -425,7 +435,7 @@ void Scenario::togli_volo(int i) {
     for (auto& v : voli) if (v.fa == Volo::Fa::scorta) { if (v.di == i) v.fa = Volo::Fa::caccia, v.di = -1; else giu(v.di); }
     for (int k = static_cast<int>(scopi.size()) - 1; k >= 0; --k) {
         Scopo& s = scopi[S(k)];
-        if (s.che != Scopo::Che::abbatti && s.che != Scopo::Che::proteggi) continue;
+        if ((s.che != Scopo::Che::abbatti && s.che != Scopo::Che::proteggi) || s.cosa) continue;
         if (s.chi == i) togli_scopo(k); else giu(s.chi);
     }
     std::erase_if(eventi, [i](const Innesco& e) { return (e.quando == Innesco::Quando::perduto && e.chi == i) || (e.entra == i && e.testo.empty()); });
@@ -440,7 +450,7 @@ void Scenario::togli_roba(int i) {
     for (auto& v : voli) if (v.fa == Volo::Fa::assalto) { if (v.di == i) v.fa = Volo::Fa::caccia, v.di = -1; else if (v.di > i) --v.di; }
     for (int k = static_cast<int>(scopi.size()) - 1; k >= 0; --k) {
         Scopo& s = scopi[S(k)];
-        if (s.che != Scopo::Che::distruggi) continue;
+        if (s.che != Scopo::Che::distruggi && !(s.che == Scopo::Che::proteggi && s.cosa)) continue;
         if (s.chi == i) togli_scopo(k); else if (s.chi > i) --s.chi;
     }
 }
@@ -456,6 +466,7 @@ std::vector<Scenario::Guasto> Scenario::guasti() const {
     const Teatro& te = Teatro::piave();
     const int nv = static_cast<int>(voli.size()), nr = static_cast<int>(robe.size());
     const bool noi = aereo_nostro(aereo);
+    const Linea di_oggi = linea::del(giorno);
     enum { MISSIONE, VOLO, ROBA, SCOPO_, EVENTO };
     auto dice = [&](bool grave, const std::string& t, int di = MISSIONE, int i = -1) {
         Guasto g;
@@ -465,7 +476,7 @@ std::vector<Scenario::Guasto> Scenario::guasti() const {
     };
     auto fuori = [&](V3 q) { return q.x < te.ovest || q.x > te.est || q.y < te.sud || q.y > te.nord; };
     auto c_era = [&](int a) { return arrivo_di(a) <= giorno; };
-    if (giorno < primo_giorno() || giorno > ultimo_giorno()) dice(true, "la data è fuori dalla guerra sul Piave");
+    if (giorno < primo_giorno() || giorno > armistizio()) dice(true, "la data è fuori dalla guerra sul Piave");
     if (!c_era(aereo)) dice(false, "il vostro aereo quel giorno non era ancora al fronte: ci arriva il " + data_scritta(arrivo_di(aereo)));
     const auto c = std::find_if(te.campi.begin(), te.campi.end(), [&](const auto& k) { return k.nome == campo; });
     if (c == te.campi.end()) dice(true, "il campo di chi gioca non è sulla carta");
@@ -507,19 +518,21 @@ std::vector<Scenario::Guasto> Scenario::guasti() const {
         const std::string n = "«" + x.nome + "»";
         for (int k = 0; k < i; ++k) if (robe[S(k)].nome == x.nome) dice(true, "due cose a terra si chiamano tutte e due " + n, ROBA, i);
         if (x.nome.empty()) dice(true, "una cosa a terra non ha nome", ROBA, i);
-        if (fuori(x.p) || (x.che == Roba::Che::ponte && fuori(x.b))) { dice(true, n + " è fuori dalla carta", ROBA, i); continue; }
+        if (fuori(x.p) || ((x.che == Roba::Che::ponte || in_marcia(x.che)) && fuori(x.b))) { dice(true, n + " è fuori dalla carta", ROBA, i); continue; }
         if (x.che == Roba::Che::ponte) {
             const double l = piano(x.p, x.b);
             if (l < 25 || l > 260) dice(true, n + f(": da una riva all'altra ci sono %.0f metri, e ne vuole da 25 a 260", l), ROBA, i);
             const V3 m = (x.p + x.b) * 0.5;
             if (te.terreno(m.x, m.y) != Terreno::acqua) dice(false, n + " non passa sopra l'acqua", ROBA, i);
+        } else if (in_marcia(x.che)) {
+            if (piano(x.p, x.b) < 400) dice(true, n + " arriva dove è già: dategli almeno quattrocento metri di strada", ROBA, i);
         } else if (x.che == Roba::Che::treno) {
             if (te.qui(x.p.x, x.p.y).ferro > 6) dice(false, n + " è fuori dai binari", ROBA, i);
         } else if (te.terreno(x.p.x, x.p.y) == Terreno::acqua) dice(true, n + " è nell'acqua", ROBA, i);
         else if (a_gruppi(x.che) && x.che != Roba::Che::contraerea && !campo_libero(te, x.p, 60)) dice(false, n + " sta stretto: strade, case o un fiume lì vicino", ROBA, i);
         if (x.quanti > massimo(x.che) && a_gruppi(x.che)) dice(true, n + f(": al massimo %.0f", massimo(x.che)), ROBA, i);
-        if (x.che != Roba::Che::ponte && te.nostra(x.p.x, x.p.y) != x.nostra && std::abs(te.dal_fronte(x.p.x, x.p.y)) > 2500) dice(false, n + " è dalla parte sbagliata del fronte", ROBA, i);
-        for (int k = 0; k < i; ++k) if (a_gruppi(x.che) && a_gruppi(robe[S(k)].che) && piano(x.p, robe[S(k)].p) < 90) dice(false, n + " sta sopra «" + robe[S(k)].nome + "»", ROBA, i);
+        if (x.che != Roba::Che::ponte && (di_oggi.dal(x.p.x, x.p.y) > 0) != x.nostra && std::abs(di_oggi.dal(x.p.x, x.p.y)) > 2500) dice(false, n + " è dalla parte sbagliata del fronte", ROBA, i);
+        for (int k = 0; k < i; ++k) if (a_gruppi(x.che) && a_gruppi(robe[S(k)].che) && !in_marcia(x.che) && !in_marcia(robe[S(k)].che) && piano(x.p, robe[S(k)].p) < 90) dice(false, n + " sta sopra «" + robe[S(k)].nome + "»", ROBA, i);
     }
     for (int i = 0; i < static_cast<int>(scopi.size()); ++i) {
         const Scopo& s = scopi[S(i)];
@@ -529,7 +542,9 @@ std::vector<Scenario::Guasto> Scenario::guasti() const {
             else if (s.chi >= 0 && aereo_nostro(voli[S(s.chi)].aereo) == noi) dice(true, n + " chiede di abbattere un amico", SCOPO_, i);
             else if (s.quanti > (s.chi < 0 ? nemici : voli[S(s.chi)].quanti)) dice(true, n + " chiede più aerei di quanti ce ne sono", SCOPO_, i);
         }
-        if (s.che == Scopo::Che::proteggi && (s.chi < 0 || s.chi >= nv || aereo_nostro(voli[S(s.chi)].aereo) != noi)) dice(true, n + " deve nominare un volo della vostra parte", SCOPO_, i);
+        if (s.che == Scopo::Che::proteggi && s.cosa) {
+            if (s.chi < 0 || s.chi >= nr || robe[S(s.chi)].nostra != noi) dice(true, n + " deve nominare una cosa vostra", SCOPO_, i);
+        } else if (s.che == Scopo::Che::proteggi && (s.chi < 0 || s.chi >= nv || aereo_nostro(voli[S(s.chi)].aereo) != noi)) dice(true, n + " deve nominare un volo della vostra parte", SCOPO_, i);
         else if (s.che == Scopo::Che::proteggi && s.quanti > voli[S(s.chi)].quanti) dice(true, n + " vuole salvi più aerei di quanti ce ne sono", SCOPO_, i);
         if (s.che == Scopo::Che::distruggi) {
             if (s.chi < 0 || s.chi >= nr) dice(true, n + " non dice che cosa distruggere", SCOPO_, i);
@@ -537,9 +552,10 @@ std::vector<Scenario::Guasto> Scenario::guasti() const {
             else if (robe[S(s.chi)].che == Roba::Che::contraerea) dice(true, n + ": la contraerea si può solo evitare", SCOPO_, i);
             else if (robe[S(s.chi)].che == Roba::Che::ospedale) dice(true, n + ": un ospedale non è un bersaglio", SCOPO_, i);
             else if (s.quanti > (a_gruppi(robe[S(s.chi)].che) ? robe[S(s.chi)].quanti : 1)) dice(true, n + " chiede più pezzi di quanti ce ne sono", SCOPO_, i);
-            else if (const auto genere = robe[S(s.chi)].che; carico == SENZA_BOMBE && !razzi && genere != Roba::Che::nido && genere != Roba::Che::pallone) dice(false, n + ": con le sole mitragliatrici «" + robe[S(s.chi)].nome + "» non si distrugge. Servono le bombe", SCOPO_, i);
+            else if (const auto genere = robe[S(s.chi)].che; carico == SENZA_BOMBE && !razzi && genere != Roba::Che::nido && genere != Roba::Che::pallone && !in_marcia(genere)) dice(false, n + ": con le sole mitragliatrici «" + robe[S(s.chi)].nome + "» non si distrugge. Servono le bombe", SCOPO_, i);
         }
-        if (s.che == Scopo::Che::raggiungi && fuori(s.p)) dice(true, n + " è fuori dalla carta", SCOPO_, i);
+        if (s.che == Scopo::Che::rifornisci && s.quanti > ceste_di(aereo)) dice(true, n + f(": il vostro aereo porta %.0f ceste", ceste_di(aereo)), SCOPO_, i);
+        if ((s.che == Scopo::Che::raggiungi || s.che == Scopo::Che::rifornisci) && fuori(s.p)) dice(true, n + " è fuori dalla carta", SCOPO_, i);
         if (s.che == Scopo::Che::resisti && limite > 0 && s.minuti > limite) dice(true, n + " dura più della missione", SCOPO_, i);
     }
     for (int i = 0; i < static_cast<int>(eventi.size()); ++i) {
@@ -558,7 +574,7 @@ Ordine Scenario::ordine(std::uint64_t seme) const {
     const bool noi = aereo_nostro(aereo);
     o.compito = Compito::caccia, o.aereo = aereo, o.avversari = 0, o.da_terra = da_terra, o.seme = seme, o.giorno = giorno, o.tempo = tempo;
     o.ora = std::fmod(ora + (noi ? legale(giorno) : legale_austriaca(giorno)) + 24, 24.0);
-    o.casa = campo, o.reparto = kots::reparto_di(aereo), o.data = data_scritta(giorno), o.carico = carico;
+    o.casa = campo, o.reparto = kots::reparto_di(aereo), o.data = data_scritta(giorno), o.carico = carico, o.linea = linea::del(giorno);
     const V3 dove = !rotta.empty() ? rotta.front().p : da_terra ? voli.empty() ? p : voli.front().p : p;
     o.luogo = Teatro::piave().dove(dove.x, dove.y);
     if (!racconto.empty()) o.testo.push_back(racconto);

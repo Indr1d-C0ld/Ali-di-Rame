@@ -167,7 +167,7 @@ void Ascolto::motore(const Velivolo& v, Memoria& m, int n) {
     VoceMotore w;
     w.chi = v.numero + 100000 * n, w.specie = e.rotativo ? VoceMotore::Specie::rotativo : VoceMotore::Specie::linea, w.cilindri = static_cast<int>(std::min<std::size_t>(12, e.cilindri.size()));
     w.giri = F(p.giri * doppler), w.nominali = F(e.giri0), w.forza = p.forza, w.mancanza = p.mancanza;
-    w.scarico = F(libero(v.scheda().motore.cavalli) / r * (casa ? RIPARO : 1.0) * (v.scheda().motore.a_v ? 0.62 : 1.0));      // due tubi lunghi fin dietro il pilota: chi lo vola oggi lo trova silenzioso [T1; il numero è S]
+    w.scarico = F(libero(v.scheda().motore.cavalli) / r * (casa ? RIPARO : 1.0) * (v.scheda().motore.a_v && e.acqua0 > 0 ? 0.62 : 1.0));      // lo SPAD ha due tubi lunghi fin dietro il pilota (l'R.E.8 due camini corti): chi lo vola oggi lo trova silenzioso [T1; il numero è S]
     if (w.scarico < SENTE) return;
     for (std::size_t i = 0; i < S(w.cilindri); ++i) w.canna[i] = e.cilindri[i] ? F(e.salute[i]) : 0.0f;
     w.batte = F(std::clamp(1.3 * (e.usura - 0.15), 0.0, 1.0) * std::min(1.0, p.giri / e.giri0 * 1.5)), w.biella = e.biella && p.giri > 3;
@@ -180,11 +180,12 @@ void Ascolto::motore(const Velivolo& v, Memoria& m, int n) {
     const double tutto = pala[0] + pala[1], R = e.raggio_elica;
     if (tutto > 0 && p.giri > 4 && v.mozzo_n(n) >= 0 && v.parti[S(v.mozzo_n(n))].attiva)
         for (int k = 1; k <= 16; ++k) {
-            const double insieme = std::abs(pala[0] + (k % 2 ? -pala[1] : pala[1])) / tutto;
+            const double insieme = std::abs(pala[0] + (k % 2 ? -pala[1] : pala[1])) / tutto * (v.scheda().motore.pale != 4 || k % 4 == 0 ? 1.0 : k % 2 ? 0.707 : 0.0);      // quattro pale: resta una armonica su quattro
             if (insieme < 1e-3) continue;
             const double lontano = gutin(k, p.spinta, p.potenza, R, p.giri * e.riduzione, c_, r, punto(raggio, p.asse)), addosso = r < 6 * R ? 0.5 * std::abs(p.spinta) / (PI * R * R) * std::exp(-k * r / R) : 0.0;
             w.elica[S(k - 1)] = F(insieme * (lontano + addosso));
         }
+    w.pale = v.scheda().motore.pale;
     if (casa) {
         const double flusso = v.velocita + 1.4 * e.velocita_indotta;
         w.scia = F(0.0013 * flusso * flusso * liscio(0.05, 0.4, p.giri / e.giri0));
@@ -201,7 +202,7 @@ void Ascolto::fili(const Velivolo& v) {
     int k = -1;
     for (const auto& c : v.cavi) {
         ++k;
-        if (!c.integro || (c.tipo != Fune::volo && c.tipo != Fune::atterraggio)) continue;
+        if (!c.integro || c.asta || (c.tipo != Fune::volo && c.tipo != Fune::atterraggio)) continue;
         for (std::size_t j = 0; j + 1 < c.punti.size(); ++j) {
             const V3 a = c.punti[j], b = c.punti[j + 1], mezzo = (a + b) * 0.5, l = b - a;
             const double lungo = norma(l);

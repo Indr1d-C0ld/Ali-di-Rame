@@ -13,7 +13,7 @@ viste = [
   { tipo = "retro", che = "batteria nostra", come = "reti", testo = "Una batteria italiana sotto le reti: dall'alto si vede male." },
   { tipo = "retro", che = "batteria loro", come = "finta", testo = "Una batteria finta: serve a far sprecare granate all'altro." },
 ]
-vedi = ["rifornimenti", "tiro_artiglieria", "retrovie", "macchina_aerea", "passerella", "fronte_vivo"]
+vedi = ["pezzi_nostri", "pezzi_loro", "rifornimenti", "tiro_artiglieria", "retrovie", "macchina_aerea", "passerella", "fronte_vivo"]
 fonti = [
   "Wikipedia, Battaglia del solstizio: it.wikipedia.org/wiki/Battaglia_del_solstizio",
   "L'artiglieria e la battaglia del Solstizio: battagliadelsolstizio.it",

@@ -122,6 +122,7 @@ void Avieri::passo(Scena& s, double dt) {
             break;
         case Fase::all_elica:
             if (!in_gamba(0)) break;   // senza chi la lancia non si parte: si aspetta che torni
+            if (std::abs(mo.giri) > 3 && !lanciato_) { da = std::min(da, 0.05); break; }      // finché l'elica gira nessuno le si avvicina
             if (da < 0.1) angolo_ = gr ? 1.25 : 0.50, lanciato_ = false;      // un'elica a due metri da terra si prende quasi in piano
             if (gr && !per_strada()) { da = std::min(da, 0.2); break; }       // si va da un motore all'altro girando al largo delle eliche che girano
             if (da < 1.6) cammina(0, terra({mz.cg.x + av_ * 0.62, y0 - 0.30, 0}), 1.6, di_fronte);
@@ -137,7 +138,8 @@ void Avieri::passo(Scena& s, double dt) {
             else if (da < 0.95) posa(0, alla_pala(g, 0.05 + 0.5 * liscio(0.62, 0.95, da), 0.9));
             else cammina(0, terra({mz.cg.x + av_ * 2.1, y0 + (gr ? 0.0 : 1.7), 0}), 2.6, di_fronte);
             if (da > 0.62 && !lanciato_) lanciato_ = true, v.lancia_elica(s.amb, quale_);
-            if (da > 3.0) {
+            if (da > 3.0 && (da > 7.0 || mo.giri > 0.20 * mo.giri0 || mo.giri < 0.09 * mo.giri0)) {      // finché tossisce si aspetta: o prende, o si ferma
+                lanciato_ = false;
                 if (mo.giri > 0.20 * mo.giri0) {
                     if (quale_ + 1 < v.quanti_motori()) {
                         dice = "gira il " + v.sede_n(quale_).nome + ": avanti con il " + v.sede_n(quale_ + 1).nome, ++quale_, vai(Fase::all_elica);

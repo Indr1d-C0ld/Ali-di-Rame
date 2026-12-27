@@ -44,6 +44,7 @@ SchedaAla ala(const Lettore& l) {
     if (a.longheroni.empty() || a.longheroni.size() > 2) throw std::runtime_error(l.dove + ": servono uno o due longheroni");
     a.alettoni = l.t["alettoni"].value_or(false);
     a.inizio_alettone = l.num("inizio_alettone", a.montante_y), a.corda_alettone = l.num("corda_alettone", 0.25), a.presa_alettone = l.num("presa_alettone", 1.0), a.trapezia = l.t["trapezia"].value_or(false), a.diritta = l.t["diritta"].value_or(false), a.raccordata = l.t["raccordata"].value_or(false), a.svaso = l.num("svaso", 0.0), a.fondo_svaso = l.num("fondo_svaso", 0.36), a.ausiliario_y = l.num("ausiliario_y", 0.0), a.esterno_y = l.num("esterno_y", 0.0), a.aste = l.t["aste"].value_or(false), a.freccia = l.num("freccia", 0.0), a.squadrata = l.t["squadrata"].value_or(false), a.ellittica = l.t["ellittica"].value_or(false), a.sbieca = l.t["sbieca"].value_or(false), a.interno_y = l.num("interno_y", 0.0), a.medio_y = l.num("medio_y", 0.0);
+    a.rastremata = l.t["rastremata"].value_or(false), a.festonata = l.t["festonata"].value_or(false), a.sva = l.t["sva"].value_or(false), a.rigida = l.t["rigida"].value_or(false), a.passo_centine = l.num("passo_centine", 0.0);
     if (a.interno_y > 0 && (a.interno_y <= a.semicentro || a.interno_y >= a.montante_y)) throw std::runtime_error(l.dove + ": i montanti interni stanno fra il piano centrale e quelli esterni");
     if (a.esterno_y > 0 && (a.esterno_y <= a.montante_y || a.esterno_y >= a.semiapertura)) throw std::runtime_error(l.dove + ": la gamba esterna della V sta fra il montante e l'estremità");
     if (a.medio_y > 0 && (a.medio_y <= a.interno_y || a.medio_y >= a.montante_y)) throw std::runtime_error(l.dove + ": i montanti di mezzo stanno fra gli interni e gli esterni");
@@ -137,7 +138,8 @@ Scheda Scheda::carica(const std::string& percorso) {
         if (tipo != "rotativo" && tipo != "in_linea" && tipo != "a_v") throw std::runtime_error(l.dove + ": tipo «" + tipo + "» sconosciuto (rotativo, in_linea, a_v)");
         s.motore = {tipo == "rotativo", l.testo("nome"), static_cast<int>(l.num("cilindri")), l.num("cavalli"), l.num("giri"), l.num("inerzia"),
                     l.num("x"), l.num("raggio"), l.num("diametro_elica"), l.num("consumo_kg_h"), l.num("olio_kg_h"), tipo == "a_v", l.num("lungo", 0.72), l.num("rende", 0.68), l.num("stallo", 0.0),
-                    l.num("riduzione", 1.0), l.t["sinistrorsa"].value_or(false), l.num("guasti_h", 0.0), l.num("z_elica", 0.02)};
+                    l.num("riduzione", 1.0), l.t["sinistrorsa"].value_or(false), l.num("guasti_h", 0.0), static_cast<int>(l.num("pale", 2)), l.num("z_albero", 0.02), l.num("mezzo_angolo", 45.0), l.num("z_elica", 0.02), l.num("valvole_h", 0.0)};
+        if (s.motore.pale != 2 && s.motore.pale != 4) throw std::runtime_error(l.dove + ": l'elica ha due pale o quattro");
         s.tagliafiamma = l.t["tagliafiamma"].value_or(false);
     }
     if (radice["travi"].is_table()) {
@@ -229,7 +231,7 @@ Scheda Scheda::carica(const std::string& percorso) {
     }
     s.piena = radice["ala_superiore"]["piena"].value_or(1.0);
     s.gambe = {radice["carrello"]["gamba_davanti"].value_or(0.42), radice["carrello"]["gamba_dietro"].value_or(-0.34)};
-    s.cerchio_tiene = radice["fusoliera"]["cerchio_tiene"].value_or(0.0), s.paracadute = radice["fusoliera"]["paracadute"].value_or(0), s.bombe_sotto_ali = radice["bombe"]["sotto_ali"].value_or(false);
+    s.cerchio_tiene = radice["fusoliera"]["cerchio_tiene"].value_or(0.0), s.paracadute = radice["fusoliera"]["paracadute"].value_or(0), s.bombe_sotto_ali = radice["bombe"]["sotto_ali"].value_or(false), s.bombe_ai_fianchi = radice["bombe"]["ai_fianchi"].value_or(false);
     if (radice["centine"].is_table()) {
         const auto l = r.dentro("centine");
         s.centine = {l.num("tenuta"), l.num("scarico", 1.0), l.num("rinforzo", 1.0), giorno(l.t["rinforzate_dal"], l.dove)};

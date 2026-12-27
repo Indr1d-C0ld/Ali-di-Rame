@@ -76,6 +76,7 @@ struct Nido {                      // una mitragliatrice in una piazzola di sacc
     int colpi = 250, sparati = 0;
     double attesa = 1, raffica = 0, tregua = 0, ricarica = 0, sbaglia = 0;
     V3 err;
+    double imprecisa = 1;          // quanto sbaglia più del solito (nucleo/grado.hpp)
     V3 bocca() const { return pos + V3{std::cos(prua) * std::cos(alzo), std::sin(prua) * std::cos(alzo), std::sin(alzo)} * 0.72 + V3{0, 0, 0.78}; }
     V3 canna() const { return {std::cos(prua) * std::cos(alzo), std::sin(prua) * std::cos(alzo), std::sin(alzo)}; }
 };

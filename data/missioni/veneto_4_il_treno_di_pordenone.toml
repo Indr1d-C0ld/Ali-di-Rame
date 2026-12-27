@@ -1,0 +1,66 @@
+# Una missione di Ali di Rame. I punti sono [latitudine, longitudine, quota in metri]; la prua è in gradi, 0 a nord e 90 a est; l'ora è quella del sole.
+# Vittorio Veneto, ottobre 1918. Giorni, luoghi e andamento della battaglia sono documentati; voli, ore, aerei e nomi delle pattuglie sono nostri. docs/ricerca/43_vittorio_veneto.md
+missione = 1
+titolo = "Vittorio Veneto 4. Il treno di Pordenone"
+autore = "Ali di Rame"
+racconto = "1 novembre 1918. I nostri sono oltre la Livenza. A Pordenone caricano l'ultimo treno: cannoni, farina, quello che si può portare via. Dal vostro campo ormai è lontano. Soli, veloci, e una passata sola."
+bene = "Il treno resta dov'è, e con lui tutto quello che ci avevano messo sopra."
+male = "Il treno è partito. Fin dove, con i ponti che saltano, è un'altra storia."
+poi_bene = "veneto_5_le_tre_del_pomeriggio"
+poi_male = "veneto_5_le_tre_del_pomeriggio"
+data = "1918-11-01"
+ora = 9.50
+tempo = 0
+retrovie = false
+
+[voi]
+aereo = "sva5"
+campo = "S. Pelagio"
+da_terra = false
+punto = [45.9150, 12.4700, 1000]
+prua = 65
+carico = 0
+compagni = 0
+[[voi.rotta]]
+punto = [45.9500, 12.6300, 600]
+nome = "la ferrovia di Pordenone"
+
+[[volo]]
+nome = "L'ultima pattuglia della Comina"
+aereo = "albatros_d3_oef153"
+quanti = 2
+bravura = 0.50
+punto = [46.0300, 12.7600, 2000]
+prua = 225
+fa = "caccia"
+entra = 3.0
+
+[[terra]]
+che = "treno"
+nome = "Il treno di Pordenone"
+nostra = false
+punto = [45.95297, 12.64775]
+prua = 90
+quanti = 12
+
+[[terra]]
+che = "contraerea"
+nome = "Contraerea della stazione"
+nostra = false
+punto = [45.9480, 12.6560]
+prua = 240
+quanti = 2
+
+[[scopo]]
+che = "distruggi"
+chi = "Il treno di Pordenone"
+quanti = 2
+
+[[scopo]]
+che = "torna"
+
+[[evento]]
+quando = "vicino"
+punto = [45.9530, 12.6480]
+raggio = 3500
+testo = "Il fumo della locomotiva, a destra della città. Lungo il binario, e basso"

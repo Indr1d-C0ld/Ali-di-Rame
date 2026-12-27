@@ -1,0 +1,85 @@
+# Una missione di Ali di Rame. I punti sono [latitudine, longitudine, quota in metri]; la prua è in gradi, 0 a nord e 90 a est; l'ora è quella del sole.
+# Vittorio Veneto, ottobre 1918. Giorni, luoghi e andamento della battaglia sono documentati; voli, ore, aerei e nomi delle pattuglie sono nostri. docs/ricerca/43_vittorio_veneto.md
+missione = 1
+titolo = "Vittorio Veneto 3. La strada di Sacile"
+autore = "Ali di Rame"
+racconto = "30 ottobre 1918. Il fronte non c'è più. Da Conegliano a Sacile la strada è una fila sola di carri, cannoni e uomini che tornano verso la Livenza. Fermarli qui vuol dire non ritrovarli domani dietro un altro fiume. Non è una bella caccia: è la guerra che finisce."
+bene = "La strada è chiusa per ore. Dietro, la cavalleria è già a Vittorio."
+male = "La colonna è passata. La riprenderanno sulla Livenza."
+poi_bene = "veneto_4_il_treno_di_pordenone"
+poi_male = "veneto_4_il_treno_di_pordenone"
+data = "1918-10-30"
+ora = 10.00
+tempo = 0
+retrovie = false
+
+[voi]
+aereo = "sopwith_camel"
+campo = "S. Luca"
+da_terra = false
+punto = [45.8800, 12.3300, 900]
+prua = 60
+carico = 0
+compagni = 1
+[[voi.rotta]]
+punto = [45.9230, 12.4120, 600]
+nome = "la strada di Sacile"
+
+[[volo]]
+nome = "Chi copre la ritirata"
+aereo = "phonix_d1"
+quanti = 2
+bravura = 0.50
+punto = [45.9900, 12.5900, 1900]
+prua = 235
+fa = "caccia"
+entra = 3.0
+
+[[terra]]
+che = "colonna"
+nome = "I carri"
+nostra = false
+punto = [45.9130, 12.3800]
+arriva = [45.9500, 12.4950]
+quanti = 14
+
+[[terra]]
+che = "fanteria"
+nome = "La fanteria in ritirata"
+nostra = false
+punto = [45.9270, 12.4200]
+arriva = [45.9530, 12.5000]
+quanti = 12
+
+[[terra]]
+che = "contraerea"
+nome = "Un pezzo rimasto indietro"
+nostra = false
+punto = [45.9480, 12.4700]
+prua = 230
+quanti = 2
+
+[[scopo]]
+che = "distruggi"
+chi = "I carri"
+quanti = 2
+
+[[scopo]]
+che = "distruggi"
+chi = "La fanteria in ritirata"
+quanti = 5
+facoltativo = true
+
+[[scopo]]
+che = "torna"
+
+[[evento]]
+quando = "vicino"
+punto = [45.9230, 12.4120]
+raggio = 2500
+testo = "La strada è piena. Prendetela per il lungo"
+
+[[evento]]
+quando = "scopo"
+scopo = 1
+testo = "La strada è chiusa: dietro si fermano tutti"

@@ -43,6 +43,13 @@ const std::vector<Regola>& Impostazioni::tutte() {
         {"barra.sveltezza", G::comandi, "sveltezza della barra", "Quanto in fretta la barra segue i tasti. Bassa: movimenti lunghi e dolci. Con una leva vera non conta: segue la mano.", 100, 40, 200, 10, " %", {}},
         {"leva.vibra", G::comandi, "vibrazione del gamepad", "Le mitragliatrici, i colpi presi, il prato sotto le ruote. A zero non vibra mai.", 70, 0, 100, 10, " %", {}},
 
+        {"gioco.grado", G::gioco, "grado di difficoltà", "Sceglie in un colpo le sei voci qui sotto. L'aria, il motore, il legno e le pallottole sono gli stessi in ogni grado. Vale dal prossimo volo per chi vi sta di fronte, subito per il resto.", 2, 0, 4, 1, "", {"allievo", "pilota", "guerra vera", "senza sconti", "a modo vostro"}},
+        {"gioco.nemici", G::gioco, "bravura dei nemici", "Mira, occhi, mano e nervi di chi vola dall'altra parte, rispetto a quelli che aveva. I vostri compagni non cambiano.", 100, 30, 125, 5, " %", {}},
+        {"gioco.cannoni", G::gioco, "mira della contraerea", "Quanto bene stima quota, rotta e velocità, e quanto è svelta a correggersi; vale anche per le mitragliatrici a terra.", 100, 25, 150, 5, " %", {}},
+        {"gioco.mano", G::gioco, "una mano sui comandi", "Il piede: a pedaliera ferma tiene l'aereo nel vento. L'istruttore: raddrizza anche le ali a barra ferma, tiene il muso, e non lascia arrivare allo stallo né strappare le ali.", 0, 0, 2, 1, "", {"nessuna", "il piede", "l'istruttore"}},
+        {"gioco.segni", G::gioco, "segni nel cielo", "Sopra gli aerei vicini il tipo e la distanza; con l'anticipo, una crocetta dove mandare i colpi. Allora c'erano solo gli occhi.", 0, 0, 2, 1, "", {"nessuno", "i nomi", "i nomi e l'anticipo"}},
+        {"gioco.inceppa", G::gioco, "le armi s'inceppano", "Com'era: una cartuccia storta e la mano sulla maniglia. Se no sparano sempre, finché sono intere.", 1, 0, 1, 1, "", NO_SI},
+        {"gioco.nastri", G::gioco, "nastri senza fine", "Finita la cassetta ce n'è un'altra. Il peso a bordo resta quello di una.", 0, 0, 1, 1, "", NO_SI},
         {"gioco.velocita", G::gioco, "velocità di gioco", "Cambia il ritmo, e basta: la fisica, le regole e gli avversari sono gli stessi. Un duello vinto sotto il 100 % vale, ma il suo tempo si segna a parte.", 100, 25, 200, 5, " %", {}},
         {"gioco.corsa", G::gioco, "tempo del viaggio, al più", "Fin dove arriva il tempo svelto nei tratti di viaggio.", 3, 0, 3, 1, "", {"mai", "×2", "×4", "×8"}},
         {"gioco.torna_vero", G::gioco, "col pericolo, tempo vero", "Quando c'è un nemico vicino il tempo svelto si ferma da sé. Spento, non si ferma e non lo impedisce: ci pensate voi.", 1, 0, 1, 1, "", NO_SI},
@@ -72,6 +79,7 @@ double Impostazioni::valore(int i) const {
     if (k == "topo.guarda") return topo.guarda;
     if (k == "topo.sensibilita") return topo.svelto;
     if (k == "topo.rovescio") return topo.rovescio;
+    if (k == "gioco.grado") return regole().quale();
     return v_[S(i)];
 }
 void Impostazioni::metti(int i, double v) {
@@ -82,13 +90,22 @@ void Impostazioni::metti(int i, double v) {
     if (k == "topo.guarda") topo.guarda = v > 0.5;
     else if (k == "topo.sensibilita") topo.svelto = std::round(v * 10) / 10;
     else if (k == "topo.rovescio") topo.rovescio = v > 0.5;
+    else if (k == "gioco.grado") {
+        if (v > Regole::GRADI - 0.5) return;               // «a modo vostro» è quello che c'è già
+        const Regole g = Regole::grado(static_cast<int>(v));
+        metti("gioco.nemici", std::round(100 * g.nemici)), metti("gioco.cannoni", std::round(100 * g.cannoni)), metti("gioco.mano", static_cast<int>(g.mano)), metti("gioco.segni", static_cast<int>(g.segni)), metti("gioco.inceppa", g.inceppa), metti("gioco.nastri", g.nastri_senza_fine);
+    }
     else v_[S(i)] = v;
 }
 void Impostazioni::cambia(int i, int d) {
     if (i < 0 || S(i) >= v_.size()) return;
     const Regola& r = tutte()[S(i)];
     if (r.scelte.empty()) return metti(i, valore(i) + d * r.passo);
-    const int n = static_cast<int>(r.scelte.size());
+    int n = static_cast<int>(r.scelte.size());
+    if (std::string(r.chiave) == "gioco.grado") {      // si gira fra i quattro già pronti; da un grado a modo proprio si va al più vicino capo
+        --n;
+        if (valore(i) >= n) return metti(i, d > 0 ? 0 : n - 1);
+    }
     metti(i, ((static_cast<int>(valore(i)) + d) % n + n) % n);
 }
 void Impostazioni::ripristina(Capitolo_ g) { for (std::size_t i = 0; i < v_.size(); ++i) if (tutte()[i].gruppo == g) ripristina(static_cast<int>(i)); }
@@ -102,6 +119,13 @@ std::string Impostazioni::scritto(int i) const {
     std::string s = b;
     if (const auto p = s.find('.'); p != std::string::npos) s[p] = ',';
     return std::string(r.unita) == "×" ? "×" + s : s + r.unita;
+}
+
+Regole Impostazioni::regole() const {
+    Regole r;
+    r.nemici = (*this)["gioco.nemici"] / 100, r.cannoni = (*this)["gioco.cannoni"] / 100, r.mano = static_cast<Regole::Mano>(static_cast<int>((*this)["gioco.mano"])), r.segni = static_cast<Regole::Segni>(static_cast<int>((*this)["gioco.segni"]));
+    r.inceppa = si("gioco.inceppa"), r.nastri_senza_fine = si("gioco.nastri");
+    return r;
 }
 
 std::array<float, FAMIGLIE> Impostazioni::volumi() const {
@@ -151,7 +175,7 @@ bool Impostazioni::salva() const {
         f << "# Le impostazioni di Ali di Rame. Si cambiano dal gioco con F10, o qui. Una riga che manca vuol dire: come di serie.\n";
         for (std::size_t i = 0; i < v_.size(); ++i) {
             const Regola& r = tutte()[i];
-            if (std::string(r.chiave).rfind("topo.", 0) == 0 || di_serie(static_cast<int>(i))) continue;
+            if (std::string(r.chiave).rfind("topo.", 0) == 0 || std::string(r.chiave) == "gioco.grado" || di_serie(static_cast<int>(i))) continue;
             f << r.chiave << " = " << v_[i] << "      # " << r.nome << ": " << scritto(static_cast<int>(i)) << "\n";
         }
         // prima quelli senza tasto, poi gli altri: così chi rilegge non se li toglie a vicenda

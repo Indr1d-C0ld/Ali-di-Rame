@@ -13,7 +13,7 @@ using namespace kots;
 namespace {
 std::size_t S(int i) { return static_cast<std::size_t>(i); }
 Scheda leggi(const std::string& n) { return Scheda::carica(KOTS_DATI "/aerei/" + n + ".toml"); }
-const char* const BIPOSTO[]{"saml_s2", "brandenburg_c1", "brandenburg_c1_notte", "ufag_c1", "phonix_c1"};
+const char* const BIPOSTO[]{"saml_s2", "brandenburg_c1", "brandenburg_c1_notte", "ufag_c1", "phonix_c1", "pomilio_pe", "re8"};
 void dritto(Scena& s, double secondi, double quota) {
     Automatico p;
     p.quota = quota, p.velocita = 0.85 * s.corpi[0].scheda().storia.vmax_kmh / 3.6;
@@ -22,7 +22,7 @@ void dritto(Scena& s, double secondi, double quota) {
 }  // namespace
 
 TEST_CASE("biposto: superficie, velocita massima e salita come nelle fonti") {
-    struct { const char* n; double m2; } attesi[]{{"saml_s2", 39.0}, {"brandenburg_c1", 38.4}, {"brandenburg_c1_notte", 38.4}, {"ufag_c1", 26.3}, {"phonix_c1", 29.0}};
+    struct { const char* n; double m2; } attesi[]{{"saml_s2", 39.0}, {"brandenburg_c1", 38.4}, {"brandenburg_c1_notte", 38.4}, {"ufag_c1", 26.3}, {"phonix_c1", 29.0}, {"pomilio_pe", 44.0}, {"re8", 35.07}};
     for (const auto& a : attesi) {
         CAPTURE(a.n);
         Scheda sc = leggi(a.n);
@@ -60,7 +60,7 @@ TEST_CASE("biposto: due campate per lato, e senza i tiranti dell'esterna l'ala n
             int fuori = 0;
             for (auto& c : s.corpi[0].cavi)
                 if (c.tipo == Fune::volo && c.lato > 0) fuori += c.campata == 1, c.integro = !taglio;
-            if (std::string(n) == "ufag_c1" || std::string(n) == "phonix_c1") {      // una campata sola: tagliati, sono quelli di tutta l'ala
+            if (std::string(n) == "ufag_c1" || std::string(n) == "phonix_c1" || std::string(n) == "re8") {      // una campata sola: tagliati, sono quelli di tutta l'ala
                 CHECK(fuori == 0);
             } else CHECK(fuori >= 2);
             for (int i = 0; i < 300 && s.corpi.size() == 1; ++i) s.corpi[0].comandi.beccheggio = std::min(1.0, i * 0.01), s.avanza(0.005);
@@ -151,6 +151,7 @@ TEST_CASE("biposto: la bomba alleggerisce, cade dove l'osservatore dice, e se ne
         dritto(s, 4, 400);
         const int appese = s.corpi[0].bombe;
         CHECK(appese == leggi(n).bombe.quante);
+        if (!appese) continue;                           // il Pomilio le porta solo a richiesta: prova apposta
         const double m0 = s.corpi[0].massa();
         const V3 qui = Sortita::caduta(s.corpi[0], *s.amb.suolo);
         Automatico p;

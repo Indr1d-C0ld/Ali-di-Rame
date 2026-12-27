@@ -1,5 +1,6 @@
 // Il campo di volo: messa in moto a mano, tacchi, decollo e rientro in automatico, urti contro hangar e in volo
 
+#include <filesystem>
 #include <doctest.h>
 
 #include "nucleo/avieri.hpp"
@@ -79,6 +80,32 @@ TEST_CASE("campo: lo SPAD XIII mette in moto, decolla da Quinto e ci torna inter
 TEST_CASE("campo: il Phönix C.I mette in moto, decolla da Godega e ci torna intero") { va_e_torna("phonix_c1", "Godega", Meteo::sereno(), 420); }
 TEST_CASE("campo: il Phönix mette in moto, decolla da S. Pietro in Campo e ci torna intero") { va_e_torna("phonix_d1", "S. Pietro in Campo", Meteo::sereno(), 360); }
 TEST_CASE("campo: il Camel mette in moto, decolla da Grossa e ci torna intero") { va_e_torna("sopwith_camel", "Grossa", Meteo::sereno()); }
+TEST_CASE("campo: il Pomilio mette in moto, decolla da Marcon e ci torna intero") { va_e_torna("pomilio_pe", "Marcon", Meteo::sereno(), 420); }
+TEST_CASE("campo: l'R.E.8 mette in moto, decolla da Istrana e ci torna intero") { va_e_torna("re8", "Istrana", Meteo::sereno(), 420); }
+TEST_CASE("campo: lo SVA 5 mette in moto, decolla da S. Pelagio e ci torna intero") { va_e_torna("sva5", "S. Pelagio", Meteo::sereno(), 420); }
+TEST_CASE("campo: ogni aereo, da freddo, prende al primo lancio o ai successivi, e nessun motorista finisce nell'elica") {
+    int quanti = 0;
+    for (const auto& f : std::filesystem::directory_iterator(KOTS_DATI "/aerei")) {
+        const std::string id = f.path().stem().string();
+        CAPTURE(id);
+        Scena z(9);
+        z.ambienta(Teatro::piave()), z.tempo_che_fa(Meteo::sereno());
+        const int k = campo_di(z, "Istrana");
+        z.metti(Velivolo::costruisci(leggi(id.c_str()), 3), {}, 0, 0);
+        auto& v = z.corpi[0];
+        posa_a_terra(v, z.basi[S(k)].partenza(), z.basi[S(k)].prua()), v.spegni_e_raffredda();
+        Avieri av;
+        av.schiera(z, 0, k, 77);
+        while (z.t < 90 && av.fase != Avieri::Fase::gira) {
+            av.passo(z, 1 / 60.0);
+            z.avanza(1 / 60.0, [&](Scena&) { if (av.fase == Avieri::Fase::pronti && av.da > 0.5) av.contatto(); });
+        }
+        CHECK(av.fase == Avieri::Fase::gira);
+        for (int i : av.chi) CHECK(z.uomini[S(i)].abile());
+        ++quanti;
+    }
+    CHECK(quanti >= 17);
+}
 TEST_CASE("campo: con la tramontana di traverso l'Hanriot torna a Istrana") { va_e_torna("hanriot_hd1", "Istrana", Meteo::tramontana()); }
 
 TEST_CASE("campo: ogni campo ha hangar, tende, manica a vento e una striscia libera") {

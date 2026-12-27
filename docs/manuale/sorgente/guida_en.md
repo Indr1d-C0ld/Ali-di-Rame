@@ -1,6 +1,6 @@
 # Getting started
 
-**Ali di Rame** (Copper Wings) is a flight simulator of the Italian front, from November 1917 to November 1918: fifteen aircraft, a career, and a war that carries on without you.
+**Ali di Rame** (Copper Wings) is a flight simulator of the Italian front, from November 1917 to November 1918: eighteen aircraft, a career, and a war that carries on without you.
 
 The game is in Italian only for now. This guide covers what you need to fly, fight and find your way around.
 
@@ -14,7 +14,13 @@ The Windows program isn't code-signed, so SmartScreen may warn you the first tim
 
 ## Your first flight
 
-The game opens on a desk with a flight order (*ordine di volo*) already filled in.
+The game opens on the title page. At the bottom of the menu, left and right change the difficulty (*grado*): *allievo* (student) keeps you out of stalls and shows where to aim, *pilota* is in between, *guerra vera* (real war) is the default, *senza sconti* is harder. The physics never change.
+
+**La scuola di volo** is the flight school: ten graded lessons with any aircraft, from taxiing to the pilot's licence. During a lesson `P` lets the instructor show you. The notes are in Italian, but flags and progress bar help.
+
+For a mission, open **Un ordine di volo**: a desk with a flight order already filled in.
+
+![The title page](titolo.png)
 
 1. Up and down choose a line, left and right change it. Set **Aereo** to *Hanriot HD.1*, **Compito** to *Caccia al ricognitore* (hunt the spotter) and **Si incontrano** to *novellini* (novices).
 2. Press `Enter`. You're in the cockpit, engine off.
@@ -60,6 +66,8 @@ These are the defaults. You can change them under `F10`, page *Tastiera*.
 | `F5` | career |
 | `F6` | loadout |
 | `F7` | missions and mission editor |
+| `F8` | flight school |
+| `Esc` | title page |
 | `F10`, `F11` | settings; full screen |
 | `G` | free flight |
 
@@ -86,6 +94,8 @@ These are the defaults. You can change them under `F10`, page *Tastiera*.
 | Aviatik D.I | climbs superbly; until mid-July 1918 hard pull-outs rip the ribs |
 | Phönix D.I, D.II | the I is unbreakable but sluggish; the II is quicker and more fragile |
 | SAML S.2, Brandenburg C.I | steady two-seaters for photography, spotting and bombs |
+| Pomilio PE | fast, climbs well; never yank it out of a dive, and spare the engine |
+| R.E.8 | slow and steady, no water to lose; keep your speed up on approach |
 | UFAG C.I, Phönix C.I | one fast and delicate, one slow and rock-steady; both carry parachutes |
 | Caproni Ca.3 | three engines, four men; gets home on two |
 | Brandenburg, night version | flies only in the dark; `F5` for landing lights |
@@ -94,7 +104,7 @@ These are the defaults. You can change them under `F10`, page *Tastiera*.
 
 **Career** (`F5`). You join a real squadron on a real day as a wingman and work your way up to flight leader and commander. `Tab` turns the pages, `Enter` flies, `D` skips a day, `W` a week. In the workshop (*Officina*) every aircraft has its own hours and patches. As commander you decide whether the squadron pushes, saves its strength, stays on the ground or trains.
 
-**Missions** (`F7`). Eight come with the game; four make up the *Solstizio* campaign of June 1918. `N` starts a new mission, `M` edits or copies one, `F5` test-flies it, `E` exports it. Drop a mission file on the window to import it.
+**Missions** (`F7`). Fourteen come with the game: four make up the *Solstizio* campaign of June 1918, six the *Vittorio Veneto* campaign, from 27 October to three in the afternoon of 4 November. `N` starts a new mission, `M` edits or copies one, `F5` test-flies it, `E` exports it. Drop a mission file on the window to import it.
 
 **Joystick** (`F2`). There are 35 ready-made profiles, including the Thrustmaster TCA Sidestick Airbus Edition. They were written from documentation and haven't been tried on real hardware yet. `G` starts a guided setup, one control at a time. `P` opens the profile archive.
 

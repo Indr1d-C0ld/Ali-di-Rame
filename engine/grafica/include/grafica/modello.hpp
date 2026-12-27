@@ -15,7 +15,9 @@ struct Vertice {
     V3 p, n;                       // assi di progetto
 };
 inline constexpr std::int16_t RAZZO_NEL_TUBO = -20, TUBO_DEL_RAZZO = -40;      // chi: meno il numero d'ordine. Si vedono se si sono montati, e il razzo finché non parte
+inline constexpr std::int16_t PUNTONE = -100;      // chi: meno il numero del cavo rigido. Finché regge si vede
 inline bool appeso(std::int16_t chi, const Velivolo& v) {                       // bombe e razzi: c'è ancora?
+    if (chi <= PUNTONE) { const auto k = static_cast<std::size_t>(PUNTONE - chi); return k < v.cavi.size() && v.cavi[k].integro && (v.cavi[k].passa.empty() || v.parti[static_cast<std::size_t>(v.cavi[k].passa.back())].attiva); }
     if (chi > RAZZO_NEL_TUBO) return chi <= v.bombe;
     const int k = (chi > TUBO_DEL_RAZZO ? RAZZO_NEL_TUBO : TUBO_DEL_RAZZO) - chi;
     return k < v.razzi && (chi <= TUBO_DEL_RAZZO || v.miccia[static_cast<std::size_t>(k)] != Velivolo::VIA);

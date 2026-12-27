@@ -15,9 +15,9 @@ namespace {
 struct Luogo { double lat, lon; const char* nome; };
 constexpr const char* COMPITO[COMPITI]{"Caccia al ricognitore", "Scorta a un ricognitore", "Attacco a un pallone", "Mitragliamento di una colonna", "Incursione su un campo", "Ricognizione fotografica", "Direzione del tiro", "Bombardamento di una passerella",
                                            "Un informatore da posare di là", "Un informatore col paracadute", "Lettura dei teli", "Piccioni per un informatore", "Lancio di manifestini", "Bombardamento delle retrovie"};
-constexpr const char* FILE_[AEREI_IN_VOLO]{"hanriot_hd1", "albatros_d3_oef153", "saml_s2", "brandenburg_c1", "caproni_ca3", "brandenburg_c1_notte", "aviatik_d1", "ufag_c1", "spad7", "phonix_d1", "sopwith_camel", "phonix_c1", "spad13", "phonix_d2", "nieuport11"};
-constexpr const char* CASA[AEREI_IN_VOLO]{"S. Luca", "Ghirano", "S. Luca", "Motta di Livenza", "Padova", "La Comina", "S. Fior", "Gajarine", "Marcon", "S. Pietro in Campo", "Grossa", "Godega", "Quinto di Treviso", "Colle Umberto", "Marcon"};
-constexpr const char* REPARTO[AEREI_IN_VOLO]{"78a Squadriglia", "Flik 51/J", "115a Squadriglia", "Flik 19", "7a Squadriglia Caproni", "Flik 105/G", "Flik 74/J", "Flik 4/D", "77a Squadriglia", "Flik 30/J", "28 Squadron", "Flik 28/D", "91a Squadriglia", "Flik 68/J", "77a Squadriglia"};      // la 105/G, che era la 33, stava fra La Comina e Aviano [F, dossier 16]; la 7a stava a Padova dal 4 gennaio al 22 luglio 1918 [F, dossier 9]
+constexpr const char* FILE_[AEREI_IN_VOLO]{"hanriot_hd1", "albatros_d3_oef153", "saml_s2", "brandenburg_c1", "caproni_ca3", "brandenburg_c1_notte", "aviatik_d1", "ufag_c1", "spad7", "phonix_d1", "sopwith_camel", "phonix_c1", "spad13", "phonix_d2", "nieuport11", "pomilio_pe", "re8", "sva5"};
+constexpr const char* CASA[AEREI_IN_VOLO]{"S. Luca", "Ghirano", "S. Luca", "Motta di Livenza", "Padova", "La Comina", "S. Fior", "Gajarine", "Marcon", "S. Pietro in Campo", "Grossa", "Godega", "Quinto di Treviso", "Colle Umberto", "Marcon", "Marcon", "Istrana", "S. Pelagio"};
+constexpr const char* REPARTO[AEREI_IN_VOLO]{"78a Squadriglia", "Flik 51/J", "115a Squadriglia", "Flik 19", "7a Squadriglia Caproni", "Flik 105/G", "Flik 74/J", "Flik 4/D", "77a Squadriglia", "Flik 30/J", "28 Squadron", "Flik 28/D", "91a Squadriglia", "Flik 68/J", "77a Squadriglia", "23a Squadriglia", "34 Squadron", "87a Squadriglia"};      // la 105/G, che era la 33, stava fra La Comina e Aviano [F, dossier 16]; la 7a stava a Padova dal 4 gennaio al 22 luglio 1918 [F, dossier 9]
 constexpr int MESE[5]{5, 1, 3, 6, 7};            // del 1918: quando un tempo scelto a piacere è di casa
 // dove, di là e di qua: il punto sta quattro o cinque chilometri dietro la linea
 constexpr Luogo DI_LA[]{{45.742, 12.503, "le batterie a oriente di Ponte di Piave"}, {45.668, 12.592, "i depositi presso S. Donà"}, {45.868, 12.262, "le riserve fra Susegana e Conegliano"}, {45.802, 12.402, "gli accantonamenti a nord di Cimadolmo"}};
@@ -75,7 +75,7 @@ const char* nome_di(Compito c) { return COMPITO[static_cast<std::size_t>(c)]; }
 const char* file_di(int a) { return FILE_[static_cast<std::size_t>(a)]; }
 const char* reparto_di(int a) { return REPARTO[static_cast<std::size_t>(a)]; }
 const char* casa_di(int a) { return CASA[static_cast<std::size_t>(a)]; }
-int arrivo_di(int a) { return a == 6 ? giorno_di(1918, 1, 23) : a == 7 ? giorno_di(1918, 6, 1) : a == 9 ? giorno_di(1918, 6, 10) : a == 10 ? giorno_di(1917, 11, 28) : a == 11 ? giorno_di(1918, 5, 20) : a == 12 ? giorno_di(1918, 3, 11) : a == 13 ? giorno_di(1918, 6, 5) : primo_giorno(); }      // la 74/J nasce a S. Fior con gli Aviatik [F, dossier 9]
+int arrivo_di(int a) { return a == 6 ? giorno_di(1918, 1, 23) : a == 7 ? giorno_di(1918, 6, 1) : a == 9 ? giorno_di(1918, 6, 10) : a == 10 ? giorno_di(1917, 11, 28) : a == 11 ? giorno_di(1918, 5, 20) : a == 12 ? giorno_di(1918, 3, 11) : a == 13 ? giorno_di(1918, 6, 5) : a == 15 ? giorno_di(1918, 2, 15) : a == 16 ? giorno_di(1917, 11, 28) : a == 17 ? giorno_di(1918, 5, 20) : primo_giorno(); }      // la 74/J nasce a S. Fior con gli Aviatik [F, dossier 9]
 const std::vector<SchedaCarico>& carichi_di(int a) {
     static const auto tutti = [] {
         std::vector<std::vector<SchedaCarico>> v;
@@ -102,6 +102,7 @@ int adatto_a(int aereo, Compito c, Retro che) {
 }  // namespace
 bool adatto(Compito c, int a) {
     if (aereo_grande(a) || aereo_notturno(a)) return c == Compito::bombardamento || c == Compito::ponte || c == Compito::campo || c == Compito::volantini;      // quello che i Caproni facevano davvero, di notte e di giorno
+    if (aereo_solitario(a)) return c == Compito::fotografie || c == Compito::volantini || c == Compito::bombardamento || c == Compito::colonna || c == Compito::campo;      // fotografie lontane, manifestini, bombe leggere [F]: la caccia non lo volle
     switch (c) {
         case Compito::caccia: case Compito::scorta: case Compito::pallone: return !aereo_biposto(a);
         case Compito::fotografie: case Compito::artiglieria: case Compito::ponte: case Compito::bombardamento: return aereo_biposto(a);
@@ -111,6 +112,7 @@ bool adatto(Compito c, int a) {
 }
 Meteo tempo_numero(int k) { return k == 1 ? Meteo::inverno() : k == 2 ? Meteo::tramontana() : k == 3 ? Meteo::pioggia_di_giugno() : k == 4 ? Meteo::afa() : Meteo::sereno(); }
 int primo_giorno() { return giorno_di(1917, 11, 10); }
+int armistizio() { return giorno_di(1918, 11, 4); }
 int ultimo_giorno() { return giorno_di(1918, 10, 29); }              // a tirare a sorte
 int ultimo_volo() { return giorno_di(1918, 11, 1); }                 // a scegliere: dal due novembre la linea è fuori dalla nostra carta
 double Ordine::solare() const { return ora - (aereo_nostro(aereo) ? legale(giorno) : legale_austriaca(giorno)); }
@@ -278,7 +280,7 @@ Ordine Ordine::scrivi(Compito c, int aereo, int tempo, int avversari, bool da_te
             const V3 t = verso_la_linea(b), l{-t.y, t.x, 0};
             const double s = k.uniforme() < 0.5 ? 1 : -1;
             o.meta = b - l * (2100 * s), o.meta_b = b + l * (2100 * s), o.luogo = o.voluto ? te.dove(b.x, b.y) : di_la.nome, q = alta(2200);
-            o.testo = {frase(o.voluto ? "Una striscia di dodici lastre: %s." : "Una striscia di dodici lastre sopra %s.", o.luogo), "Quota costante, ali in piano, prua ferma: l'osservatore scatta da sé quando l'aereo", "sta fermo sotto di lui. Le lastre valgono solo se tornano a casa."};
+            o.testo = {frase(o.voluto ? "Una striscia di dodici lastre: %s." : "Una striscia di dodici lastre sopra %s.", o.luogo), aereo_solitario(o.aereo) ? "Quota costante, ali in piano, prua ferma: le due macchine dietro il serbatoio scattano" : "Quota costante, ali in piano, prua ferma: l'osservatore scatta da sé quando l'aereo", aereo_solitario(o.aereo) ? "quando l'aereo sta fermo. Chi vi insegue resta indietro. Le lastre valgono solo se tornano a casa." : "sta fermo sotto di lui. Le lastre valgono solo se tornano a casa."};
             break;
         }
         case Compito::artiglieria:
@@ -362,7 +364,7 @@ Ordine Ordine::scrivi(Compito c, int aereo, int tempo, int avversari, bool da_te
             const char* const come_[]{"Un pezzo in piazzola si mette fuori uso solo con una bomba dentro la piazzola: mirare al centro.", "Le tende stanno in fila: percorrerle per il lungo, e lasciar cadere le bombe a intervalli.",
                                       "Le cataste stanno su due file: una che salta può portarsi dietro le vicine. Non restarci sopra.", "I carri stanno a file serrate: percorrerle per il lungo.", "Seguire il binario: è lungo e stretto, e l'errore di lato conta più di quello in avanti."};
             o.testo = {frase(o.al_buio() ? "Stanotte bombe su %s, %s." : "Bombe su %s, %s.", che_[static_cast<std::size_t>(b.tipo)], o.luogo), come_[static_cast<std::size_t>(b.tipo)],
-                       o.al_buio() ? "Ascoltano, prima di accendere i proiettori: gli ultimi chilometri col motore al minimo." : "Mira l'osservatore, dal foro nel pavimento: tenere quota, velocità e ali in piano finché non ha finito."};
+                       o.al_buio() ? "Ascoltano, prima di accendere i proiettori: gli ultimi chilometri col motore al minimo." : aereo_solitario(o.aereo) ? "Si mira a occhio, dalla mezzaluna alla radice dell'ala: sotto i seicento metri, veloci e in piano, e via." : "Mira l'osservatore, dal foro nel pavimento: tenere quota, velocità e ali in piano finché non ha finito."};
             break;
         }
         case Compito::volantini: {

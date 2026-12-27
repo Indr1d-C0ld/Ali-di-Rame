@@ -43,7 +43,7 @@ struct Costruttore {
         fus = tronco("fusoliera anteriore", -1, f.x_muso, f.x_abitacolo, w, h, 0.0, 0.34 * m + s.masse.castello + 0.3 * s.masse.cavi, 0.07);
         abit = tronco("abitacolo", fus, f.x_abitacolo, f.x_posteriore, w, h, 0.0, 0.26 * m + s.masse.comandi + s.masse.equipaggiamento, 0.05);
         struct { double w, h, z; } dietro{w * 0.78, h * 0.80, 0.02}, fondo{w * 0.42, h * 0.50, 0.05};
-        if (f.stile == "ufag" || f.stile == "spad" || f.stile == "phonix" || f.stile == "phonix_c" || f.stile == "camel" || f.stile == "nieuport")         // il dorso è dritto e il ventre sale: la coda sta tutta sopra l'asse, e a terra non deve toccare
+        if (f.stile == "ufag" || f.stile == "spad" || f.stile == "phonix" || f.stile == "phonix_c" || f.stile == "camel" || f.stile == "nieuport" || f.stile == "pomilio" || f.stile == "re8" || f.stile == "sva")         // il dorso è dritto e il ventre sale: la coda sta tutta sopra l'asse, e a terra non deve toccare
             for (auto* q : {&dietro, &fondo}) {
                 const double x = q == &dietro ? 0.5 * (f.x_posteriore + f.x_coda) : 0.5 * (f.x_coda + f.x_fine);
                 for (std::size_t i = 1; i < f.sezioni.size(); ++i)
@@ -120,7 +120,7 @@ struct Costruttore {
         const auto& m = s.motore;
         const double lung = m.rotativo ? 0.20 : m.lungo;
         {
-            auto& p = agg("motore", Tipo::motore, fus, {m.x - lung, 0, 0}, s.masse.motore, {m.x, 0, m.a_v ? 0.11 : 0.02}, m.a_v ? V3{lung, 0.36, 0.30} : V3{lung, m.rotativo ? m.raggio : 0.20, m.rotativo ? m.raggio : 0.36});
+            auto& p = agg("motore", Tipo::motore, fus, {m.x - lung, 0, 0}, s.masse.motore, {m.x, 0, m.a_v ? m.z_albero + (s.masse.acqua_l > 0 ? 0.09 : 0.24) : 0.02}, m.a_v ? V3{lung, 0.36, s.masse.acqua_l > 0 ? 0.30 : 0.34} : V3{lung, m.rotativo ? m.raggio : 0.20, m.rotativo ? m.raggio : 0.36});
             p.interna = !m.rotativo, p.schiaccia = 1.1e5;
             p.cda = m.rotativo ? V3{0.16, 0.2, 0.2} : V3{0.0, 0, 0};
             mot = ultimo();
@@ -342,8 +342,17 @@ struct Costruttore {
                         asta(std::string("montante della navicella") + quale[t] + lato_m(l), Tipo::cabana, fus, {x, l * 0.95 * s.fusoliera.semilarghezza, s.fusoliera.semialtezza * 0.9}, {x, l * 1.05 * s.fusoliera.semilarghezza, a.z}, s.masse.cabane / 12, l, 0.008);
                     } else if (n == 0)
                         asta(std::string("montante di cabana") + quale[t] + lato_m(l), Tipo::cabana, fus, s.piedi_cabane.y > 0 ? V3{t ? s.piedi_cabane.x_dietro : s.piedi_cabane.x_davanti, l * s.piedi_cabane.y, t ? s.piedi_cabane.z_dietro : s.piedi_cabane.z_davanti} : V3{a.x_attacco - xa[t] * a.corda, l * (s.motore.rotativo ? 0.32 : 0.37), s.fusoliera.semialtezza * (s.motore.rotativo ? 0.9 : 0.54)},
-                             {a.x_attacco - xa[t] * a.corda, s.fusoliera.stile == "nieuport" && t ? l * 0.02 : l * a.semicentro * (s.motore.rotativo ? 0.9 : 0.98), a.z}, s.masse.cabane / 4, l, 0.009);   // l'Albatros le ha divaricate [F25]
+                             {a.x_attacco - xa[t] * a.corda, (s.fusoliera.stile == "nieuport" && t) || s.fusoliera.stile == "pomilio" || s.fusoliera.stile == "sva" ? l * 0.02 : l * a.semicentro * (s.motore.rotativo ? 0.9 : 0.98), a.z}, s.masse.cabane / 4, l, 0.009);   // l'Albatros le ha divaricate [F25]
                     const V3 basso = n == 0 ? V3{b.x_attacco - xb[t] * b.corda, l * b.semicentro, b.z} : punto_ala(b, yb[N], l, xb[t]), alto = punto_ala(a, ya[N + 1], l, xa[t]);
+                    if (a.rigida) {                 // dal fianco della fusoliera un puntone di tubo sale alla prima testa della W: tira in volo e spinge a terra, da solo
+                        Cavo c;
+                        c.nome = "puntone" + dove + quale[t] + lato_m(l);
+                        c.tipo = Fune::volo, c.lato = l, c.trave = t, c.campata = n, c.diametro = 0.034, c.asta = true;
+                        c.punti = {V3{b.x_attacco - xb[t] * b.corda, l * s.fusoliera.semilarghezza, 0.08}, alto};
+                        c.passa = {fus, sup_[static_cast<std::size_t>(k)][N]};
+                        v.cavi.push_back(std::move(c));
+                        continue;
+                    }
                     for (int f = 0; f < 2; ++f) {   // i tiranti di volo sono doppi
                         Cavo c;
                         c.nome = "tirante di volo" + dove + quale[t] + lato_m(l) + (f ? " (secondo)" : " (primo)");
@@ -553,6 +562,8 @@ struct Costruttore {
         cavo("cavo a picchiare", Fune::equilibratore, -1, {{xa, 0, -0.3}, {s.fusoliera.x_posteriore, -w, -0.15}, {s.coda.x_stabilizzatore - s.coda.corda_stabilizzatore / 2 - 0.03, -0.15, zc - 0.12}}, {abit, post, coda});
         cavo("cavo del timone destro", Fune::timone, 1, {{xa + 0.5, -0.2, -0.3}, {s.fusoliera.x_posteriore, -w, 0.0}, {s.coda.x_deriva - s.coda.corda_deriva / 2 - 0.04, -0.1, 0.3}}, {abit, post, coda});
         cavo("cavo del timone sinistro", Fune::timone, -1, {{xa + 0.5, 0.2, -0.3}, {s.fusoliera.x_posteriore, w, 0.0}, {s.coda.x_deriva - s.coda.corda_deriva / 2 - 0.04, 0.1, 0.3}}, {abit, post, coda});
+        if (s.fusoliera.stile == "sva")            // corrono dentro la cassa quasi fino alla coda: fuori se ne vede un palmo
+            for (auto& c : v.cavi) if (c.tipo == Fune::equilibratore || c.tipo == Fune::timone) c.punti.insert(c.punti.end() - 1, V3{-4.35, 0.08 * c.verso, c.tipo == Fune::timone ? 0.0 : 0.04 * c.verso});
         const V3 t = v.parti[static_cast<std::size_t>(v.serbatoi[0].parte)].cg;
         const int so = v.trova("serbatoio dell'olio");
         const V3 o = v.parti[static_cast<std::size_t>(so)].cg;

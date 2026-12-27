@@ -1,0 +1,75 @@
+titolo = "Pomilio PE"
+occhiello = "RICOGNITORE ITALIANO"
+capitolo = "Aerei"
+ordine = 31
+scheda = "aerei/pomilio_pe"
+dati = [
+  ["Superficie delle ali", "44 m², misurati sul disegno", "C"],
+  ["Peso a vuoto e carico", "1.137 e 1.540 kg", "F"],
+  ["Motore", "Fiat A.12, 260 CV", "F"],
+  ["Velocità", "194 km/h", "F"],
+  ["A 2.000 metri", "in 9 min 18 s", "F"],
+  ["Bombe, a richiesta", "72 o 90 kg", "F"],
+  ["Al fronte", "dal novembre 1917", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "pomilio_pe", come = "campo", testo = "Il Pomilio PE della 23ª Squadriglia a Marcon. Bruno, ocra e verde: la disposizione viene da un profilo e da una fotografia, le tinte sono una stima." },
+  { tipo = "aereo", che = "pomilio_pe", come = "volo", testo = "In volo. I bordi delle ali e della coda sono a festoni: la tela tira il filo d'acciaio fra una centina e l'altra." },
+  { tipo = "aereo", che = "pomilio_pe", come = "motore", testo = "Tutto il muso è radiatore, come su un'automobile. A destra sporgono i tronchetti di scarico, dodici." },
+  { tipo = "aereo", che = "pomilio_pe", come = "coda", testo = "Una pinna sopra e una sotto. Quella di sotto porta anche il pattino." },
+  { tipo = "aereo", che = "pomilio_pe", come = "nudo", testo = "Senza pelle: il serbatoio grande dietro il motore, le due cassette sull'ala, i due sedili." },
+  { tipo = "danno", che = "pomilio_pe", come = "acqua", testo = "Forato il radiatore, l'acqua se ne va dal muso." },
+  { tipo = "danno", che = "pomilio_pe", come = "fori", testo = "Dopo un attacco da dietro." },
+  { tipo = "cabina", che = "pomilio_pe", testo = "L'abitacolo. Fotografie dell'interno non ne abbiamo trovate: la disposizione è una stima, gli strumenti sono quelli italiani del tempo." },
+  { tipo = "cabina", che = "pomilio_pe", come = "dietro", testo = "Il posto dell'osservatore, col suo cerchio." },
+  { tipo = "grafico", che = "salita:pomilio_pe", testo = "I tempi di salita degli aerei." },
+]
+vedi = ["saml_s2", "fiat_a12", "fiat_revelli", "osservatore", "fotografia", "reparti", "struttura", "confronto_aerei"]
+fonti = [
+  "Their Flying Machines, Pomilio PC/PD/PE (Davilla; Kondratiev; Digmayer): flyingmachines.ru/Site2/Crafts/Craft25548.htm",
+  "Il Fronte del Cielo, solstizio, ultima estate, ricognizione: ilfrontedelcielo.it",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Quando il fronte si fermò sul Piave, i ricognitori italiani dovevano essere rifatti quasi da capo. Il Pomilio PE arrivò in quei giorni, e nel 1918 finì a molte squadriglie. Era grande, ma svelto quasi come un caccia: spesso andava di là dalle linee senza scorta.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+Corre e sale. A tremila metri arriva in un quarto d'ora, sette minuti prima del SAML. È stabile quanto basta e poco più: in finale va accompagnato, e in fondo a una planata sembra non voler scendere.
+"""
+
+[[sezioni]]
+titolo = "Gli attacchi delle ali"
+testo = """
+Il 27 novembre 1917 il 6900 della 139ª perse le ali in volo. Non fu l'unico: gli attacchi erano il punto debole. In volo normale e in virata stretta tengono. In fondo a una picchiata, chi strappa le perde.
+"""
+
+[[sezioni]]
+titolo = "Il motore che pianta"
+testo = """
+La 136ª Squadriglia contò ventitré atterraggi forzati. Nel simulatore, a tutto gas, può bruciarsi una valvola: il cilindro perde colpi, poi tace. Con uno in meno si torna; col gas ridotto il motore dura di più.
+"""
+
+[[sezioni]]
+titolo = "I due serbatoi"
+testo = """
+Quello grande sta fra il motore e il pilota, e vuole pressione. L'altro è fatto di due cassette piatte posate sull'ala: la benzina scende da sola. Se la pompa si ferma, è lui che riporta a casa. Se brucia, brucia sopra la testa.
+"""
+
+[[sezioni]]
+titolo = "Dove lo si incontra"
+testo = """
+La 139ª lo ebbe nel novembre 1917, la 23ª dal 15 febbraio 1918, prima a Marcon e poi a Istrana. Il 24 luglio 1918 la 28ª perse in un colpo solo un hangar e sette aerei.
+"""
+
+[[sezioni]]
+titolo = "Che cosa è stimato"
+testo = """
+Le fonti danno alle ali superfici diverse. Noi le abbiamo misurate sul disegno in tre viste: tornano quarantaquattro metri quadri, non i trentaquattro e mezzo di qualche tabella. Tavola degli strumenti, tinte e frequenza dei guasti sono stime.
+"""

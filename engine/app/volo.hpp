@@ -18,6 +18,7 @@
 #include "nucleo/registro.hpp"
 #include "nucleo/scena.hpp"
 #include "nucleo/duello.hpp"
+#include "nucleo/scuola.hpp"
 #include "nucleo/sortita.hpp"
 #include "rapporto.hpp"
 #include "suono/ascolto.hpp"
@@ -41,6 +42,7 @@ struct Tasti {                     // ciò che il giocatore tiene premuto
 struct Preferenze {                // quello che chi gioca ha scelto nelle impostazioni
     bool torna_vero = true, aiuto = true, numeri = false, cronaca = true;
     int corsa_max = 8, avversario = 1;
+    Regole regole;             // il grado di difficoltà (nucleo/grado.hpp)
     double cartelli = 1, barra = 1, ritmo = 1;     // quanto durano le frasi; quanto è svelta la barra coi tasti; la velocità di gioco
 };
 enum class Danno { tiranti, fuoco, ala, ruota, carrello, elica, acqua, pilota, coda };
@@ -51,6 +53,8 @@ public:
     explicit Volo(int aereo = 0);
     void ricomincia(int aereo, bool campo = false);
     void sortita(const Ordine& o);     // una missione, dal campo o già in volo
+    void lezione(Lezione::Tema t, int aereo);     // a scuola
+    const Lezione* lezione() const { return lez_.get(); }
     void da_capo();                    // la stessa cosa, dall'inizio
     void ricorda(const std::string& percorso) { libro_orme_ = percorso, orme_ = Orme::leggi(percorso); }
     void ricorda(Fronte* f, const std::string& percorso, bool racconta = true) { fronte_ = f, libro_fronte_ = percorso, racconta_ = racconta; }     // il fronte attorno, e il suo diario; in carriera il diario lo tiene lei
@@ -61,8 +65,8 @@ public:
     void chiudi_i_conti();             // la sortita è finita davvero: quel che ha lasciato per terra si scrive
     const Sortita* missione() const { return sor_.get(); }   // nullptr: si vola e basta
     void si_lancia();
-    bool finita() const { return sor_ && sor_->finita(*z_); }
-    Partita partita() const { Partita p = sor_->partita(*z_); p.lento = lento_; return p; }   // solo se è una missione
+    bool finita() const { return lez_ ? lez_->finita() : sor_ && sor_->finita(*z_); }
+    Partita partita() const { Partita p = sor_->partita(*z_); p.lento = lento_ || aiutato_; return p; }   // solo se è una missione
     void ginocchio() { mappa_ = !mappa_; }                   // la carta sul ginocchio
     void corri(int d);                 // il tempo del viaggio: ×1 ×2 ×4 ×8; davanti a un pericolo torna da sé a ×1
     int corsa() const { return corsa_; }
@@ -126,7 +130,11 @@ public:
 
 private:
     Preferenze pref_;
-    bool lento_ = false;
+    bool lento_ = false, aiutato_ = false;      // almeno un pezzo di questo volo: al rallentatore; con gli aiuti di un grado più facile
+    Mano istruttore_;
+    double stallo_t_ = 0;
+    void regola_il_mio();
+    void segni(Pittore& p);            // chi c'è attorno, e dove sparargli: solo nei gradi che lo concedono
     std::unique_ptr<Scena> z_;
     std::unique_ptr<Fumi> fumi_;
     std::map<std::string, Modello> modelli_;   // uno per tipo d'aereo
@@ -199,6 +207,12 @@ private:
     Arredi arredi_;
     Arredi retrovie_;
     std::unique_ptr<Sortita> sor_;
+    std::unique_ptr<Lezione> lez_;    // si vola con l'istruttore
+    bool aiuto_era_ = true;
+    bool meta(V3& dove, std::string& nome) const;     // dove si va adesso
+    Regole::Mano mano() const;
+    int quaderno(Tela& t);             // la prova in corso; torna la prima riga libera sotto
+    void bandierine(Pittore& p) const;
     Orme orme_;                       // quel che le sortite di prima hanno lasciato sul terreno
     Fronte* fronte_ = nullptr;
     std::string libro_fronte_;

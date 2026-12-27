@@ -835,19 +835,25 @@ Tinta tinta_cosa(const Punto& q, const Cosa& c) {
             break;
         }
         case Stoffa::mantello: {       // baio, morello, sauro, grigio pomellato: ogni pariglia i suoi, e i due non sempre uguali
-            const int quale = static_cast<int>((c.seme / 7 + (q.contorno >= 50 ? c.seme / 3 : 0)) % 7);
+            const bool mulo = q.contorno >= 250;
+            const auto chi = static_cast<std::uint32_t>(std::max(0, (q.contorno - (mulo ? 260 : 60)) / 10));      // quale bestia del gruppo
+            const int quale = mulo ? 3 + static_cast<int>((c.seme / 7 + chi * 5) % 4) : static_cast<int>((c.seme / 7 + chi * (c.seme / 3 + 2)) % 7);
             const double lato = P.y > 0 ? 3.1 : 0, pelo = trama(P.x * 11 + lato, P.z * 34 + P.y * 9, 641), macchia = trama(P.x * 3.1 + lato + se, P.z * 3.4, 643);
             t.r = quale == 0 ? BIANCO : quale < 3 ? NERO : quale < 5 ? CUOIO : LEGNO, t.alb = (quale == 0 ? -0.16 : quale < 3 ? 0.01 : quale < 5 ? -0.16 : -0.14) + 0.13 * (macchia - 0.5) + 0.10 * (pelo - 0.5), t.lucido = 0.24, t.punta = 9;
             if (quale == 0 && P.z > 0.75) { const double p0 = trama(P.x * 10 + lato, P.z * 10 + P.y * 4, 645); if (p0 < 0.46) t.r = GRIGIOAZZURRO, t.alb = 0.06 + 0.10 * (pelo - 0.5); }                    // i pomelli
             const double ventre = liscio(1.02, 0.86, P.z);
             if (P.z > 0.70 && N.z < -0.2) t.alb -= 0.08 * ventre;
             if (P.z < 0.50 + 0.08 * (macchia - 0.5)) { t.r = quale ? NERO : GRIGIOAZZURRO, t.alb = (quale ? 0.06 : -0.02) + 0.08 * (pelo - 0.5); if (quale && (c.seme >> (q.contorno % 5)) % 3 == 0 && P.z < 0.30) t.r = BIANCO, t.alb = -0.14 + 0.06 * pelo; }      // arti scuri, qualche balzana
+            if (mulo && (q.contorno - 260) % 10 == 2 && P.z > 0.2 && trama(P.x * 6, P.z * 6, 647) > 0.62) t.r = CAMPO, t.alb = 0.02;      // il muso chiaro
             if (P.z < 0.34 && g2 > 0.58) t.r = TERRA, t.alb = -0.02;                                 // fango
             break;
         }
         case Stoffa::criniera: t.r = NERO, t.alb = -0.03 + 0.10 * (g2 - 0.5); break;
         case Stoffa::finimento: t.r = CUOIO, t.alb = -0.26 + 0.08 * (g2 - 0.5), t.lucido = 0.35, t.punta = 12; break;
-        case Stoffa::panno: t.r = (c.seme >> 20 & 1) ? CAMPO : GRIGIOVERDE, t.alb = ((c.seme >> 20 & 1) ? -0.04 : -0.04) + 0.12 * (g1 - 0.5) + 0.08 * (g2 - 0.5); break;
+        case Stoffa::elmetto: t.r = (c.seme >> 20 & 1) ? LEGNO : GRIGIOVERDE, t.alb = ((c.seme >> 20 & 1) ? -0.10 : 0.10) + 0.07 * (g1 - 0.5) + 0.10 * (g2 - 0.5), t.lucido = 0.10; break;
+        case Stoffa::panno:
+            if (c.tipo == Arredo::plotone) { t.r = (c.seme >> 20 & 1) && q.contorno / 10 % 3 == 1 ? GRIGIOAZZURRO : GRIGIOVERDE, t.alb = -0.05 + 0.12 * (g1 - 0.5) + 0.08 * (g2 - 0.5); break; }
+            t.r = (c.seme >> 20 & 1) ? CAMPO : GRIGIOVERDE, t.alb = ((c.seme >> 20 & 1) ? -0.04 : -0.04) + 0.12 * (g1 - 0.5) + 0.08 * (g2 - 0.5); break;
         case Stoffa::volto: t.r = PELLE, t.alb = 0.20 + 0.06 * (g2 - 0.5); break;
         case Stoffa::bandiera: {
             const bool penna = c.tipo == Arredo::pennone, rossa = q.contorno == 28;

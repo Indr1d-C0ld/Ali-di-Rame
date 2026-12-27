@@ -1,0 +1,248 @@
+# Pomilio PE, ricognitore italiano. Fonti e misure: docs/ricerca/40_pomilio_pe.md, e docs/ricerca/10_aerei_equipaggi.md §3.2
+# L'origine è al 35% della corda; le misure [M] vengono dal disegno in tre viste di Digmayer, in scala sull'apertura e sull'elica
+nome = "Pomilio PE"
+sigla = "Pomilio"
+nazione = "italia"
+
+[storia]
+vmax_kmh = 194.0                          # 194-195 [F]
+salita = [[1000.0, 250.0], [2000.0, 558.0], [3000.0, 900.0]]   # 2000 in 9'18", 3000 in 15' [F]; i mille [S]
+tangenza = 5000.0                         # [F]
+
+[masse]                                   # vuoto 1135, carico 1535 kg [F]; la divisione fra i pezzi è [S]
+motore = 434.0
+elica = 34.0
+cofano = 50.0                             # col radiatore
+castello = 70.0
+fusoliera = 134.0                         # compensato su quattro correnti
+ala_superiore = 104.0
+ala_inferiore = 88.0
+montanti = 22.0
+cavi = 13.0
+cabane = 9.0
+impennaggi = 28.0
+carrello = 50.0
+pattino = 5.0
+serbatoi = 32.0
+comandi = 22.0
+pilota = 80.0
+osservatore = 80.0
+arma = 17.0
+munizioni = 12.0
+equipaggiamento = 16.0
+benzina_l = 190.0                         # [F]
+olio_l = 18.0
+acqua_l = 42.0
+
+[limiti]
+rottura_g = 5.4                           # [S]: gli attacchi delle ali cedettero più di una volta [F]
+rottura_g_negativi = 2.6
+picchiata_rottura_kmh = 290.0             # [S]
+
+[profilo]
+pendenza = 5.6
+alfa0 = -4.4
+cl_max = 1.30
+cl_min = -0.80
+cd0 = 0.012
+cm0 = -0.080
+
+[ala_superiore]
+semiapertura = 5.94                       # [M]
+corda = 1.88                              # [M]: la superficie è di 44 m², non di 34 come in qualche tabella
+semicentro = 0.48
+interno_y = 2.22                          # [M]
+montante_y = 4.68                         # [M]
+x_attacco = 0.66
+z = 1.43
+diedro = 0.0                              # [M]: diritta quella alta, a V quella bassa
+incidenza = 2.4
+longheroni = [0.155, 0.72]                # [M]
+alettoni = true                           # solo qui [F]
+inizio_alettone = 3.07                    # [M]
+corda_alettone = 0.264                    # [M], e si allarga verso l'estremità
+festonata = true
+passo_centine = 0.38                      # [M]
+piena = 1.083                             # gli alettoni e i festoni allargano l'ala oltre la corda: con questo tornano i 44 m² misurati [C]
+
+[ala_inferiore]
+semiapertura = 5.89                       # [M]
+corda = 1.88
+semicentro = 0.49
+interno_y = 2.22
+montante_y = 4.68
+x_attacco = 0.66                          # nessuno scalamento [M]
+z = -0.57
+diedro = 2.2                              # [M]
+incidenza = 2.4
+longheroni = [0.155, 0.72]
+alettoni = false
+festonata = true
+passo_centine = 0.38
+svaso = 1.24                              # vicino alla fusoliera il bordo d'uscita è scavato, per guardare giù [M]
+fondo_svaso = 0.21
+
+[coda]
+x_stabilizzatore = -5.585
+z_stabilizzatore = 0.37
+semiapertura = 1.80                       # [M], alle punte dell'equilibratore
+corda_stabilizzatore = 0.81
+corda_equilibratore = 0.52
+incidenza = 0.0
+x_deriva = -5.57
+altezza = 0.89
+corda_deriva = 0.80
+corda_timone = 0.66
+z_deriva = 0.38
+
+[fusoliera]
+stile = "pomilio"
+x_muso = 1.80
+x_abitacolo = -0.70
+x_osservatore = -1.84                     # il centro del cerchio [M]
+z_osservatore = 0.10
+z_pilota = 0.14                           # deve vedere sopra un cofano alto 73 centimetri [M]
+x_posteriore = -2.40
+x_coda = -4.20
+x_fine = -6.02
+semilarghezza = 0.49
+semialtezza = 0.62
+resistenza_perforata = 0.70
+sezioni = [                               # x, mezza larghezza, dorso, ventre, squadratura [M]
+  [1.80, 0.33, 0.72, -0.41, 4.2],
+  [1.45, 0.40, 0.73, -0.47, 4.2],
+  [0.75, 0.48, 0.73, -0.62, 4.2],
+  [0.00, 0.49, 0.73, -0.65, 4.4],
+  [-0.84, 0.49, 0.72, -0.64, 4.6],
+  [-1.10, 0.485, 0.60, -0.62, 5.0],
+  [-1.42, 0.465, 0.47, -0.585, 5.0],
+  [-2.40, 0.375, 0.46, -0.455, 5.0],
+  [-4.20, 0.195, 0.40, -0.235, 5.0],
+  [-6.02, 0.022, 0.36, -0.02, 3.0],
+]
+
+[cabane]                                  # una V rovescia per longherone: le teste si toccano sulla mezzeria [M]
+x_davanti = 0.76
+z_davanti = 0.20
+x_dietro = -0.78
+z_dietro = 0.36
+y = 0.46
+
+[carrello]
+x = 0.29                                  # [M]
+z_asse = -1.35
+semicarreggiata = 0.90
+raggio_ruota = 0.40
+corsa = 0.13
+discesa_rottura = 3.6
+z_pattino = -0.51
+x_pattino = -5.43
+gamba_davanti = 0.46
+gamba_dietro = -1.02
+
+[motore]
+tipo = "in_linea"
+nome = "Fiat A.12 260 CV"
+cilindri = 6
+cavalli = 260.0                           # [F]
+giri = 1700.0
+inerzia = 8.5                             # [S]
+x = 1.02
+raggio = 0.38
+lungo = 0.76
+diametro_elica = 2.86                     # [F, M]
+rende = 0.65                              # [S], perché la salita sia quella storica
+stallo = 0.25
+consumo_kg_h = 49.0                       # 68,5 litri l'ora [F]
+olio_kg_h = 3.0
+valvole_h = 0.10                          # il Fiat A.12 piantava spesso: ventitré atterraggi forzati alla sola 136ª [F]; quanto spesso è [S]
+
+[radiatore]                               # da automobile, tutto il muso [M]
+x = 1.80
+y = 0.0
+z = 0.15
+sx = 0.06
+sy = 0.33
+sz = 0.56
+
+[[serbatoi]]
+nome = "serbatoio principale"
+x = -0.05
+y = 0.0
+z = -0.10
+sx = 0.25
+sy = 0.38
+sz = 0.36
+parte = 0.80
+pressione = true
+
+[[serbatoi]]                              # due cassette piatte sopra il piano centrale, una per parte [M]
+nome = "serbatoio a caduta"
+x = -0.04
+y = 0.0
+z = 1.585
+sx = 0.47
+sy = 0.47
+sz = 0.055
+parte = 0.20
+fuori = true
+
+[bombe]
+nome = "tre da 24 kg"
+quante = 3                                # 72 kg, o 90 [F]; tre da ventiquattro e sei da quindici tornano, ma sono [C]
+kg = 24.0
+x = -0.20
+y = 0.0
+z = -0.72
+tipo = "schegge"
+esplosivo = 0.18
+resistenza = 0.03
+nelle_prestazioni = false
+a_richiesta = true
+
+[[carichi]]
+nome = "sei torpedini da 15 kg"
+bombe = [[6, 15.0, "mina", 0.57]]         # torpedine da 162 mm [F A28]
+
+[[carichi]]
+nome = "quattro incendiarie da 13 kg"
+bombe = [[4, 13.5, "incendiaria", 0.0]]   # [S]
+
+[[armi]]
+nome = "Fiat-Revelli sull'ala"            # sulla mezzeria, sopra il pilota [M]
+colpi = 300
+cadenza = 450.0
+v0 = 645.0
+massa_g = 10.45
+calibro_mm = 6.8
+frena_km = 1.4                            # palla tonda [C]
+si_rovescia = 0.3
+gelo = [-10, -30]
+x = -0.98
+y = 0.0
+z = 1.56
+sopra_ala = true
+alzo = 3.0                                # [S]
+caricatore = 50
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante"]   # [S]
+
+[[armi]]
+nome = "Fiat-Revelli dell'osservatore"
+colpi = 500
+cadenza = 450.0
+v0 = 645.0
+massa_g = 10.45
+calibro_mm = 6.8
+frena_km = 1.4
+si_rovescia = 0.3
+gelo = [-10, -30]
+x = -1.84
+y = 0.0
+z = 0.72
+cerchio = 0.40                            # [M]
+mobile = true
+caricatore = 50
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante"]
+
+[aspetto]
+livrea = "pomilio_23"

@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "suono/quadro.hpp"
+#include "nucleo/grado.hpp"
 #include "tastiera.hpp"
 #include "topo.hpp"
 
@@ -39,6 +40,7 @@ public:
     bool di_serie(int i) const;
     std::string scritto(int i) const;                          // «80 %», «in proporzione»
 
+    Regole regole() const;                                     // il grado di difficoltà, voce per voce
     std::array<float, FAMIGLIE> volumi() const;                // per la sintesi
     Topo topo;
     Tastiera tastiera;

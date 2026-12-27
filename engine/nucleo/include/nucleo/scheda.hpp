@@ -40,7 +40,12 @@ struct SchedaAla {
     double indietro(double y) const { return freccia == 0 ? 0.0 : std::abs(y) * std::tan(freccia * 0.017453292519943295); }      // m, a quella distanza dalla mezzeria
     bool aste = false;                 // gli alettoni li muovono aste rigide e squadre, non cavi
     double svaso = 0;                  // m dall'asse: fin qui il bordo d'uscita è scavato, perché chi pilota veda
-    double centina() const { return trapezia ? 0.27 : 0.32; }     // m, da una centina all'altra
+    double passo_centine = 0;          // m; zero: il solito
+    bool festonata = false;            // il Pomilio: l'estremità scappa in fuori verso dietro, e il bordo d'uscita si allarga dove comincia l'alettone
+    bool rastremata = false;           // l'R.E.8: angolo davanti tondo, poi l'estremità scappa in fuori quasi diritta; gli incavi dietro hanno i fianchi di sbieco
+    bool sva = false;                  // lo SVA: estremità tagliate di sbieco in fuori e all'indietro, e gli alettoni che si allargano oltre il bordo d'uscita
+    bool rigida = false;               // travatura Warren: i montanti fanno una W, e al posto dei tiranti ci sono puntoni di tubo
+    double centina() const { return passo_centine > 0 ? passo_centine : trapezia ? 0.27 : 0.32; }     // m, da una centina all'altra
     double interno_y = 0;              // i montanti interni, se le campate sono due
     double medio_y = 0;                // e quelli di mezzo, se sono tre
     int campate() const { return medio_y > 0 ? 3 : interno_y > 0 ? 2 : 1; }
@@ -120,7 +125,7 @@ struct Scheda {
     struct { double cabra = 0, quota = 1e9; } indole{};      // cabra: momento (come cm) delle impennate improvvise in salita; quota: m, da dove balla anche in piano
     double cerchio_tiene = 0;          // kPa di vento di traverso che il cerchio dell'osservatore regge a lungo; zero: più del resto
     int paracadute = 0;                // quanti a bordo ce l'hanno: due, o nessuno
-    bool bombe_sotto_ali = false;
+    bool bombe_sotto_ali = false, bombe_ai_fianchi = false;      // ai fianchi: una fila per parte della fusoliera
     double piena = 1;                  // quanto della pianta rettangolare delle ali è tela davvero, oltre alle estremità
     struct { double davanti = 0.42, dietro = -0.34; } gambe{};               // m dall'asse: dove le V del carrello salgono alla fusoliera
     struct { double x_davanti = 0, z_davanti = 0, x_dietro = 0, z_dietro = 0, y = 0; } piedi_cabane{};      // y zero: sotto i longheroni
@@ -143,13 +148,15 @@ struct Scheda {
         std::string nome;
         int cilindri;
         double cavalli, giri, inerzia, x, raggio, diametro_elica, consumo_kg_h, olio_kg_h;
-        bool a_v = false;              // otto cilindri in due file, a novanta gradi
+        bool a_v = false;              // due file di cilindri
         double lungo = 0.72;           // mezza lunghezza di un motore in linea
         double rende = 0.68, stallo = 0.0;   // elica: rendimento alla velocità massima; quanta spinta perde a pale stallate, da fermo
         double riduzione = 1;          // giri dell'elica per ogni giro dell'albero: meno di uno, c'è il riduttore
         bool sinistrorsa = false;      // vista dal pilota gira in senso antiorario
         double guasti_h = 0;           // ogni quante ore, a pieno gas, gli ingranaggi si rovinano da soli: volte per ora
-        double z_elica = 0.02;         // m: l'asse dell'elica; col riduttore sta più in alto dell'albero
+        int pale = 2;
+        double z_albero = 0.02, mezzo_angolo = 45;      // dei motori a V: a che quota gira l'albero, m; gradi di ogni fila dalla verticale
+        double z_elica = 0.02, valvole_h = 0;     // valvole_h: ogni quante ore, a pieno gas, una valvola si brucia da sola: volte per ora. z_elica, m: l'asse dell'elica; col riduttore sta più in alto dell'albero
     } motore{};
     struct { int dal = -1; std::string nome; double cavalli = 0, giri = 0, consumo_kg_h = 0, rende = 0, vmax_kmh = 0, tangenza = 0; std::vector<std::array<double, 2>> salita; double riduzione = 0, guasti_h = 0; } motore_dopo{};      // lo stesso aereo con un motore più forte, da quel giorno
     struct { bool ci_sono = false; double caldo = 0.0045, fermo = 0, fredda = 0; } persiane{};      // davanti al radiatore, e le apre chi pilota. caldo: per grado sopra i quindici; fermo: andando piano; fredda: potenza che manca finché l'acqua non è calda
@@ -173,9 +180,9 @@ struct Scheda {
     double tirabile() const { return std::min({limiti.rottura_g, difetti.castello_g > 0 ? difetti.castello_g : 1e9, difetti.punte_g > 0 ? difetti.punte_g : 1e9}); }      // g oltre i quali qualcosa se ne va: chi ci vola lo sa
     bool phonix_due() const { return fusoliera.stile == "phonix" && corno > 0; }      // il Phönix D.II
     Scheda al(int giorno) const;       // com'era quel giorno: lo stesso aereo, prima e dopo le modifiche dei parchi
-    double z_vetro() const { return (biposto() ? 0.61 : fusoliera.stile == "aviatik" ? 0.66 : fusoliera.stile == "spad" || fusoliera.stile == "phonix" ? 0.62 : fusoliera.stile == "camel" ? 0.64 : 0.58) + fusoliera.z_pilota; }      // il piede del parabrezza
+    double z_vetro() const { return (biposto() ? 0.61 : fusoliera.stile == "aviatik" ? 0.66 : fusoliera.stile == "spad" || fusoliera.stile == "phonix" ? 0.62 : fusoliera.stile == "camel" ? 0.64 : fusoliera.stile == "sva" ? 0.65 : 0.58) + fusoliera.z_pilota; }      // il piede del parabrezza
     bool spad13() const { return fusoliera.stile == "spad" && motore.riduzione != 1; }      // lo SPAD col motore a riduttore
-    bool compensato() const { return fusoliera.stile == "compensato" || fusoliera.stile == "aviatik" || fusoliera.stile == "ufag" || fusoliera.stile == "phonix" || fusoliera.stile == "phonix_c"; }      // la fusoliera è rivestita di legno, non di tela
+    bool compensato() const { return fusoliera.stile == "compensato" || fusoliera.stile == "aviatik" || fusoliera.stile == "ufag" || fusoliera.stile == "phonix" || fusoliera.stile == "phonix_c" || fusoliera.stile == "pomilio" || fusoliera.stile == "sva"; }      // la fusoliera è rivestita di legno, non di tela
     bool biposto() const { return fusoliera.x_osservatore != 0; }      // c'è chi osserva e spara: biposto o più
     double presa_alettoni() const { return superiore.presa_alettone + (inferiore.alettoni && !grande() ? inferiore.presa_alettone : 0.0); }      // tutti insieme: dice quanta ala storta c'è dietro una certa barra
     bool grande() const { return travi.ci_sono; }

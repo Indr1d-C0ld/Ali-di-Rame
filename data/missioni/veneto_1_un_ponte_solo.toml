@@ -1,0 +1,99 @@
+# Una missione di Ali di Rame. I punti sono [latitudine, longitudine, quota in metri]; la prua è in gradi, 0 a nord e 90 a est; l'ora è quella del sole.
+# Vittorio Veneto, ottobre 1918. Giorni, luoghi e andamento della battaglia sono documentati; voli, ore, aerei e nomi delle pattuglie sono nostri. docs/ricerca/43_vittorio_veneto.md
+missione = 1
+titolo = "Vittorio Veneto 1. Un ponte solo"
+autore = "Ali di Rame"
+racconto = "27 ottobre 1918. Nella notte sono passati di là, a Pederobba e davanti a Sernaglia. Il Piave è mezzo in piena, e il cannone cerca i ponti da quando c'è luce. A Fontana del Buoro ce n'è ancora uno intero. Da nord arrivano dei biposto carichi di bombe: finché il ponte sta su, di là si mangia e si spara."
+bene = "Il ponte ha visto passare un altro battaglione. Agli aerei ha retto; al cannone e al fiume, si vedrà."
+male = "Due barche se ne vanno con la corrente, e le tavole dietro. Di là adesso sono soli."
+poi_bene = "veneto_2_l_occhio_di_susegana"
+poi_male = "veneto_2_il_pane_di_sernaglia"
+data = "1918-10-27"
+ora = 7.60
+tempo = 0
+retrovie = true
+
+[voi]
+aereo = "spad13"
+campo = "Quinto di Treviso"
+da_terra = false
+punto = [45.8100, 12.1000, 1700]
+prua = 10
+carico = -1
+compagni = 1
+[[voi.rotta]]
+punto = [45.8640, 12.1130, 1500]
+nome = "il ponte di Fontana del Buoro"
+
+[[volo]]
+nome = "I primi bombardieri"
+aereo = "phonix_c1"
+quanti = 2
+bravura = 0.45
+punto = [45.9500, 12.1700, 1100]
+prua = 205
+fa = "assalto"
+di = "Il ponte di Fontana del Buoro"
+
+[[volo]]
+nome = "La scorta dei bombardieri"
+aereo = "albatros_d3_oef153"
+quanti = 2
+bravura = 0.45
+punto = [45.9540, 12.1730, 1700]
+prua = 205
+fa = "scorta"
+di = "I primi bombardieri"
+
+[[volo]]
+nome = "La seconda ondata"
+aereo = "ufag_c1"
+quanti = 3
+bravura = 0.55
+punto = [45.9600, 12.0400, 1200]
+prua = 150
+fa = "assalto"
+di = "Il ponte di Fontana del Buoro"
+entra = 4.5
+
+[[terra]]
+che = "ponte"
+nome = "Il ponte di Fontana del Buoro"
+nostra = true
+punto = [45.86040, 12.11373]
+altra_riva = [45.86139, 12.11367]
+
+[[terra]]
+che = "fanteria"
+nome = "Il battaglione che passa"
+nostra = true
+punto = [45.8480, 12.1130]
+arriva = [45.8590, 12.1138]
+quanti = 12
+
+[[terra]]
+che = "contraerea"
+nome = "I nostri autocannoni"
+nostra = true
+punto = [45.8500, 12.1200]
+prua = 0
+quanti = 2
+
+[[scopo]]
+che = "proteggi"
+cosa = "Il ponte di Fontana del Buoro"
+
+[[scopo]]
+che = "abbatti"
+quanti = 2
+facoltativo = true
+
+[[evento]]
+quando = "tempo"
+minuti = 0.3
+testo = "Biposto da nord, bassi, con due caccia sopra. Vanno al ponte"
+
+[[evento]]
+quando = "tempo"
+minuti = 4.6
+testo = "Altri tre, da nord-ovest! Puntano al ponte anche loro"

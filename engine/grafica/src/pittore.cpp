@@ -13,7 +13,7 @@ namespace kots {
 bool scritta(const char* testo, double u, double v) {
     static constexpr struct { char c; std::uint8_t r[7]; } F[]{
         {'0', {14, 17, 17, 17, 17, 17, 14}}, {'1', {4, 12, 4, 4, 4, 4, 14}}, {'2', {14, 17, 1, 2, 4, 8, 31}}, {'3', {31, 2, 4, 2, 1, 17, 14}}, {'4', {2, 6, 10, 18, 31, 2, 2}}, {'C', {14, 17, 16, 16, 16, 17, 14}}, {'a', {0, 0, 14, 1, 15, 17, 15}}, {'5', {31, 16, 30, 1, 1, 17, 14}}, {'6', {6, 8, 16, 30, 17, 17, 14}},
-        {'7', {31, 1, 2, 4, 4, 8, 8}}, {'8', {14, 17, 17, 14, 17, 17, 14}}, {'9', {14, 17, 17, 15, 1, 2, 12}}, {'B', {30, 17, 17, 30, 17, 17, 30}}, {'D', {30, 17, 17, 17, 17, 17, 30}}, {'N', {17, 25, 21, 21, 19, 17, 17}}, {'S', {15, 16, 16, 14, 1, 1, 30}}, {'i', {4, 0, 12, 4, 4, 4, 14}}, {'M', {17, 27, 21, 21, 17, 17, 17}}, {'I', {14, 4, 4, 4, 4, 4, 14}}, {'Z', {31, 1, 2, 4, 8, 16, 31}}, {'.', {0, 0, 0, 0, 0, 12, 12}}};
+        {'7', {31, 1, 2, 4, 4, 8, 8}}, {'8', {14, 17, 17, 14, 17, 17, 14}}, {'9', {14, 17, 17, 15, 1, 2, 12}}, {'B', {30, 17, 17, 30, 17, 17, 30}}, {'A', {4, 10, 17, 17, 31, 17, 17}}, {'V', {17, 17, 17, 17, 17, 10, 4}}, {'D', {30, 17, 17, 17, 17, 17, 30}}, {'N', {17, 25, 21, 21, 19, 17, 17}}, {'S', {15, 16, 16, 14, 1, 1, 30}}, {'i', {4, 0, 12, 4, 4, 4, 14}}, {'M', {17, 27, 21, 21, 17, 17, 17}}, {'I', {14, 4, 4, 4, 4, 4, 14}}, {'Z', {31, 1, 2, 4, 8, 16, 31}}, {'.', {0, 0, 0, 0, 0, 12, 12}}};
     if (v < 0 || v >= 1 || u < 0) return false;
     const int riga = 6 - static_cast<int>(v * 7), col = static_cast<int>(u * 7), n = col / 6, k = col % 6;
     for (int i = 0; testo[i]; ++i)
@@ -78,7 +78,7 @@ Tinta mimetica_oeffag(double x, double y) {   // pennellate a ricciolo, una sull
 
 bool bocca(const Scheda& s, V3 P) { return P.z > (s.grande() && P.x < -0.9 ? 0.08 : 0.30) && std::abs(P.y) < 1.2 && apertura(s, P.x, P.y) < 1; }
 
-enum class Livrea : std::uint8_t { hanriot, oeffag, saml, brandenburg, brandenburg_notte, caproni, caproni_notte, aviatik, ufag, spad, phonix, camel, phonix_c, spad_91, phonix_due, nieuport };
+enum class Livrea : std::uint8_t { hanriot, oeffag, saml, brandenburg, brandenburg_notte, caproni, caproni_notte, aviatik, ufag, spad, phonix, camel, phonix_c, spad_91, phonix_due, nieuport, pomilio, re8, sva };
 Livrea livrea_di(const Scheda& s) {
     if (s.livrea == "oeffag_153") return Livrea::oeffag;
     if (s.livrea == "aviatik_138") return Livrea::aviatik;
@@ -87,6 +87,9 @@ Livrea livrea_di(const Scheda& s) {
     if (s.livrea == "phonix_222") return Livrea::phonix_due;
     if (s.livrea == "phonix_121") return Livrea::phonix_c;
     if (s.livrea == "spad_77") return Livrea::spad;
+    if (s.livrea == "pomilio_23") return Livrea::pomilio;
+    if (s.livrea == "sva_87") return Livrea::sva;
+    if (s.livrea == "re8_34") return Livrea::re8;
     if (s.livrea == "nieuport_77") return Livrea::nieuport;
     if (s.livrea == "spad_91") return Livrea::spad_91;
     if (s.livrea == "camel_28") return Livrea::camel;
@@ -1343,6 +1346,120 @@ bool tinta_camel(const Pezza& q, const Scheda& s, Tinta& t) {
     }
 }
 
+// Un R.E.8 del 34 Squadron: PC10 sui dorsi e sui fianchi, rovesci di lino chiaro, vasca del motore di alluminio verniciato in grigio, coccarde piccole col filo bianco sulla fusoliera [fotografie: dossier 41].
+// La matricola è inventata, dentro un lotto che di R.E.8 era davvero [S]
+bool tinta_re8(const Pezza& q, const Scheda& s, Tinta& t) {
+    const V3& P = q.P;
+    const double fine = 0.4 * q.mpp;
+    auto pc10 = [&](double u, double v) { t.r = OCRA, t.lucido = 0.14, t.alb = -0.39 + 0.045 * (trama(u * 0.8, v * 0.7, 981, 3) - 0.5) + 0.035 * (trama(u * 8, v * 8, 982, 2) - 0.5); };
+    auto lino = [&](double u, double v) { t.r = TELA, t.lucido = 0.05, t.passa = 0.28, t.alb = 0.02 + 0.07 * (trama(u * 0.9, v * 0.8, 983, 3) - 0.5); };
+    auto centine = [&](double y, double passo, bool sotto) {
+        if (q.mpp > 0.055) return;
+        const double e = std::remainder(y, passo);
+        t.alb += (sotto ? 0.030 : 0.040) * std::sin(2 * PI * e / passo) * (1 - 0.4 * liscio(0.02, 0.05, q.mpp));
+        if (std::abs(e) < std::max(0.010, 0.45 * q.mpp)) t.alb += sotto ? -0.09 : 0.07;
+    };
+    auto grigio = [&] { t.r = GRIGIOVERDE, t.lucido = 0.28, t.alb = 0.02 + 0.08 * (trama(P.x * 5, P.z * 6 + P.y * 5, 984, 3) - 0.5); };
+    auto riga = [&](double d, double largo = 0.004) { if (std::abs(d) < std::max(largo, 0.5 * q.mpp)) t.alb -= 0.18; };
+    switch (q.m) {
+        case Mat::ala_sopra: case Mat::ala_sotto: {
+            const bool alta = q.p->piano > 0, sotto = q.m == Mat::ala_sotto;
+            const auto& a = alta ? s.superiore : s.inferiore;
+            const double y = std::abs(P.y), c = (a.x_attacco - P.x) / a.corda;
+            if (sotto) lino(P.x + (alta ? 0 : 5), P.y); else pc10(P.x + (alta ? 0 : 5), P.y);
+            centine(P.y, a.centina(), sotto);
+            for (double g : a.longheroni) if (std::abs(c - g) * a.corda < std::max(0.012, fine) && q.mpp < 0.05) t.alb += sotto ? -0.07 : 0.03;
+            const double xm = a.x_attacco - 0.50 * a.corda;
+            if (alta && !sotto) coccarda_raf(std::hypot(P.x - xm, y - 5.50) / 0.76, true, t);
+            if (!alta && sotto) coccarda_raf(std::hypot(P.x - xm, y - 4.02) / 0.66, false, t);
+            if (alta) t.alb -= 0.16 * liscio(0.40, 0.05, std::abs(y - 0.36)) * trama(P.x * 1.4, P.y * 9, 985, 2) * (c > 0.02);      // la fuliggine dei due camini
+            if (!sotto && !alta && y < 0.75 && c > 0.10) t.alb -= 0.10 * trama(P.x * 1.8, P.y * 9, 986, 2);
+            return true;
+        }
+        case Mat::fusoliera: {
+            if (P.z > 0.20) {
+                const double e = apertura(s, P.x, P.y);
+                if (e < 1) return t.buco = true;
+                if (e < 1.13) return t.r = CUOIO, t.lucido = 0, t.alb = 0.0 + 0.05 * std::sin(P.x * 60 + P.y * 40), true;
+            }
+            const bool fianco = std::abs(q.N.y) > 0.5, ventre = q.N.z < -0.62, sinistro = P.y > 0;
+            if (ventre) lino(P.x, P.y), t.passa = 0.10, t.alb -= 0.05; else pc10(P.x + 3, P.z * 1.2 + P.y);
+            const double cor = P.x > -1.1 ? 0.16 : misto(0.16, 0.38, std::clamp((-1.1 - P.x) / 3.2, 0.0, 1.0));
+            if (P.x > -1.96) {                         // fin dietro l'osservatore compensato e lamiera, a pannelli avvitati
+                t.lucido = 0.24, t.passa = 0;
+                for (double x : {0.62, -0.18, -1.02, -1.955}) if (fianco) riga(P.x - x);
+                if (fianco) {
+                    riga(P.z - cor, 0.005);
+                    if (q.mpp < 0.010 && std::abs(P.z - cor + 0.022) < 0.005 && std::abs(std::remainder(P.x, 0.075)) < 0.006) t.alb += 0.14;
+                }
+                if (P.x > 0.30) t.alb -= 0.22 * liscio(0.45, 0.75, trama(P.x * 1.6, P.z * 7, 987, 3)) * liscio(0.30, 1.05, P.x);
+                if (fianco && std::abs(P.x + 0.92) < 0.062 && std::abs(P.z + 0.27) < 0.040) return t.r = NERO, t.alb = 0, t.lucido = 0, true;      // il foro del predellino
+            } else {
+                t.lucido = 0.12;
+                if (fianco && std::abs(P.z - cor) < std::max(0.010, fine) && q.mpp < 0.04) t.alb += 0.07;
+                const double g = std::remainder(P.x + 1.96, 0.66);
+                if (fianco && std::abs(g) < std::max(0.009, fine) && q.mpp < 0.03) t.alb += 0.05;
+                else if (fianco && std::abs(g) < 0.030 && q.mpp < 0.02) t.alb -= 0.05;
+                if (!fianco && !ventre) for (double y : {-0.15, 0.0, 0.15}) if (std::abs(P.y - y * std::clamp((P.x + 5.4) / 3.4, 0.2, 1.0)) < std::max(0.006, fine) && q.mpp < 0.03) t.alb += 0.06;      // i listelli del dorso
+            }
+            if (fianco) {
+                if (coccarda_raf(std::hypot(P.x + 1.68, P.z + 0.12) / 0.32, true, t)) return true;
+                if (!q.altrui && P.x < -3.0) {
+                    const double u = sinistro ? -P.x : P.x, h = 0.17;
+                    if (scritta("A3794", (u - (sinistro ? 3.62 : -4.50)) / h, (P.z - 0.24) / h)) t.r = BIANCO, t.alb = -0.06, t.lucido = 0.1;
+                }
+            }
+            return true;
+        }
+        case Mat::cofano: {
+            if (q.p->tipo == Tipo::arma) return pc10(P.x, P.z), t.lucido = 0.3, true;
+            if (q.p->tipo == Tipo::fusoliera) return pc10(P.x, P.z), true;
+            grigio();
+            if (P.z > 0.30) { riga(P.z - 0.36, 0.004); if (std::abs(P.x - 2.055) < 0.012) t.alb += 0.12; return true; }      // la presa d'aria, col bordo voltato
+            riga(P.x - 1.115, 0.006), riga(P.x - 2.10);
+            if (std::abs(q.N.y) > 0.5) {
+                riga(P.z + 0.10);
+                if (q.mpp < 0.010 && std::abs(P.z + 0.075) < 0.005 && std::abs(std::remainder(P.x, 0.09)) < 0.006) t.alb += 0.16;
+                const double e = std::pow(std::pow(std::abs(P.x - 1.62) / 0.13, 3) + std::pow(std::abs(P.z + 0.29) / 0.075, 3), 1 / 3.0);      // lo sportello
+                riga((e - 1) * 0.10);
+            }
+            t.alb -= 0.24 * liscio(0.46, 0.76, trama(P.x * 2.2, P.z * 7 + P.y * 3, 988, 3)) * (P.z < 0 ? 1.0 : 0.4);
+            return true;
+        }
+        case Mat::legno:
+            if (q.p->tipo == Tipo::montante || q.p->tipo == Tipo::cabana) {       // abete, verniciato in grigio chiaro
+                t.r = LEGNO, t.lucido = 0.38, t.alb = 0.06 + 0.12 * (trama(P.x * 34 + P.y * 6, P.z * 3, 989, 2) - 0.5);
+                if (std::abs(std::abs(punto(P - q.p->cg, q.p->az)) - q.p->semi.z + 0.10) < 0.018) t.r = METALLO, t.alb = -0.10;
+                return true;
+            }
+            return false;
+        case Mat::metallo:
+            if (q.p->tipo == Tipo::gamba) return t.r = GRIGIOVERDE, t.alb = -0.02, t.lucido = 0.3, true;
+            return false;
+        case Mat::disco: {
+            const double r = std::hypot(P.x - s.carrello.x, P.z - s.carrello.z_asse);
+            t.r = OCRA, t.alb = -0.37;
+            if (r < 0.05) t.r = METALLO, t.alb = -0.1;
+            else if (std::abs(r - s.carrello.raggio_ruota * 0.72) < 0.008) t.alb -= 0.12;
+            t.alb -= 0.08 * liscio(0.20, 0.36, r) * trama(P.x * 7, P.z * 7, 990, 2);
+            return true;
+        }
+        case Mat::coda: {
+            const bool vert = q.p->tipo == Tipo::deriva || q.p->tipo == Tipo::fusoliera, sopra = q.N.z > 0;
+            if (vert || sopra) pc10(P.x + 9, vert ? P.z : P.y); else lino(P.x + 9, P.y);
+            if (!vert) centine(P.y, 0.30, !sopra);
+            return true;
+        }
+        case Mat::timone: {
+            const double xt = s.coda.x_deriva - s.coda.corda_deriva / 2, u = (xt - P.x) / 0.695;
+            t.r = u < 0.335 ? BLU : u < 0.665 ? BIANCO : ROSSO, t.alb = (t.r.base == BLU.base ? -0.10 : t.r.base == BIANCO.base ? -0.05 : -0.02) + 0.06 * (trama(P.x * 4, P.z * 4, 991, 2) - 0.5);
+            if (std::abs(std::remainder(P.z - 0.10, 0.27)) < std::max(0.007, fine) && q.mpp < 0.04) t.alb -= 0.08;
+            return true;
+        }
+        default: return false;
+    }
+}
+
 // Il Nieuport 11 della 77ª. La mimetica a riccioli e il numero sul fianco sono quelli del Ni.1625 fotografato ad Aiello; il cofano tricolore si legge, in bianco e nero, sull'aereo di Ancillotto.
 // Le tinte vere non le dice nessuno: verde e bruno sulla tela ingiallita sono una stima, come la matricola [dossier 33]
 Tinta ricciolo_nieuport(double x, double y) {
@@ -1475,6 +1592,158 @@ bool tinta_nieuport(const Pezza& q, const Scheda& s, Tinta& t) {
     }
 }
 
+// Il Pomilio PE della 23ª Squadriglia, estate 1918: grandi chiazze brune, ocra e verdi su tutti i dorsi, muso bruno, il 23 bianco e stretto davanti alla coccarda orlata di bianco, timone tricolore,
+// rovesci color tela. La disposizione viene dal profilo e dalla fotografia; che le tinte fossero queste lo suppone chi l'ha disegnato, e noi con lui [S; dossier 40]
+bool cifre_23(double u, double z) {              // metri: u da sinistra, z dal piede; alte 78 centimetri, larghe 25, il tratto di otto [M]
+    static const auto PEZZI = [] {
+        std::vector<std::array<double, 4>> r;
+        auto arco = [&](double cx, double cz, double rx, double rz, double g0, double g1) {
+            for (int i = 0; i < 14; ++i) { const double a = (g0 + (g1 - g0) * i / 14) * GRADI, b = (g0 + (g1 - g0) * (i + 1) / 14) * GRADI; r.push_back({cx + rx * std::cos(a), cz + rz * std::sin(a), cx + rx * std::cos(b), cz + rz * std::sin(b)}); }
+        };
+        arco(0.125, 0.605, 0.085, 0.135, 185, -22), r.push_back({0.204, 0.555, 0.045, 0.060}), r.push_back({0.045, 0.040, 0.215, 0.040});
+        arco(0.425, 0.605, 0.085, 0.135, 180, -90), arco(0.425, 0.255, 0.085, 0.215, 90, -180);
+        return r;
+    }();
+    for (const auto& s : PEZZI) {
+        const double dx = s[2] - s[0], dz = s[3] - s[1], k = std::clamp(((u - s[0]) * dx + (z - s[1]) * dz) / (dx * dx + dz * dz), 0.0, 1.0);
+        if (std::hypot(u - s[0] - k * dx, z - s[1] - k * dz) < 0.040) return true;
+    }
+    return false;
+}
+bool tinta_pomilio(const Pezza& q, const Scheda& s, Tinta& t) {
+    const V3& P = q.P;
+    const double fine = 0.4 * q.mpp;
+    auto vernice = [&](int quale, double u, double v) {      // 0 bruno, 1 ocra, 2 verde
+        t.r = quale == 0 ? CUOIO : quale == 1 ? OCRA : OLIVA, t.lucido = 0.20;
+        t.alb = (quale == 0 ? -0.10 : quale == 1 ? -0.10 : -0.07) + 0.09 * (trama(u * 1.1, v * 1.1, 951, 3) - 0.5) + 0.05 * (trama(u * 9, v * 9, 952, 2) - 0.5);
+    };
+    auto tela = [&](double u, double v) { t.r = TELA, t.lucido = 0.10, t.alb = -0.02 + 0.08 * (trama(u * 0.9, v * 0.8, 953, 3) - 0.5); };
+    auto centine = [&](double y, double passo, bool sotto) {
+        if (q.mpp > 0.055) return;
+        const double e = std::remainder(y, passo);
+        t.alb += (sotto ? 0.035 : 0.050) * std::sin(2 * PI * e / passo) * (1 - 0.4 * liscio(0.02, 0.05, q.mpp));
+        if (std::abs(e) < std::max(0.010, 0.45 * q.mpp)) t.alb += sotto ? -0.09 : 0.09;
+    };
+    auto riga = [&](double d, double largo = 0.004) { if (std::abs(d) < std::max(largo, 0.5 * q.mpp)) t.alb -= 0.18; };
+    auto coccarda = [&](double r) { t.r = r > 0.92 ? BIANCO : r > 0.64 ? VERDE : r > 0.33 ? BIANCO : ROSSO, t.alb = t.alb * 0.4 - (t.r.base == BIANCO.base ? 0.03 : 0.0), t.passa *= 0.4; };
+    auto chiazze = [&](double x, double y, int seme) {       // sulle ali non c'è un disegno da copiare: chiazze grandi come quelle dei fianchi
+        const double a = trama(x * 0.75, y * 0.80, 960 + seme, 2), b = trama(x * 0.70 + 9, y * 0.75, 964 + seme, 2);
+        vernice(a > 0.56 ? 0 : b > 0.50 ? 1 : 2, x, y);
+    };
+    auto fianco_ = [&](double x, double z) {                 // i confini misurati sul profilo, uno per uno
+        const double onda = 0.05 * std::sin(z * 9 + 1), k = std::clamp((z + 0.6) / 1.3, 0.0, 1.0);
+        if (x > 0.02 + 0.22 * std::sin(PI * k * 1.2 + 0.5) - 0.30 * liscio(0.10, 0.36, z) * liscio(0.62, 0.36, z)) return 0;
+        if (x > misto(-0.55, -1.02, k) + onda) return 1;
+        if (x > misto(-1.45, -2.25, k) + onda) return 2;
+        if (x > -2.98 + onda) return 1;
+        if (x > -3.72 + onda) return 2;
+        return x < -4.66 && z > 0.02 + 0.10 * std::sin(x * 3) ? 1 : 0;
+    };
+    switch (q.m) {
+        case Mat::ala_sopra: case Mat::ala_sotto: {
+            const bool alta = q.p->piano > 0, sotto = q.m == Mat::ala_sotto;
+            const auto& a = alta ? s.superiore : s.inferiore;
+            const double y = std::abs(P.y), c = (a.x_attacco - P.x) / a.corda;
+            if (sotto) tela(P.x + 5, P.y), t.passa = 0.28, t.lucido = 0.05; else chiazze(P.x + (alta ? 0 : 13), P.y, alta ? 0 : 1);
+            if (sotto && !alta && y > 3.1) t.r = P.y > 0 ? ROSSO : VERDE, t.alb = 0.04;      // rosso a sinistra, verde a destra
+            else if (sotto && !alta && y > 1.6) t.r = BIANCO, t.alb = -0.03;
+            centine(P.y, a.centina(), sotto);
+            for (double g : a.longheroni) if (std::abs(c - g) * a.corda < std::max(0.012, fine) && q.mpp < 0.05) t.alb += sotto ? -0.07 : 0.03;
+            if (const double r = std::hypot(P.x - (a.x_attacco - 0.48 * a.corda), y - 4.55) / 0.64; alta && !sotto && r < 1) coccarda(r);
+            if (alta && !sotto && y > 3.3 && y < 3.37 && c > 0.70) t.alb -= 0.06;
+            if (P.y < -0.35 && P.y > -1.5 && (alta == sotto)) t.alb -= 0.16 * liscio(1.5, 0.6, y) * trama(P.x * 1.5, P.y * 8, 955, 2);      // il fumo dei tronchetti, a destra
+            if (!sotto && !alta && y < 0.8 && c > 0.1) t.alb -= 0.09 * trama(P.x * 2, P.y * 9, 5, 2);
+            return true;
+        }
+        case Mat::fusoliera: {
+            if (P.z > 0.40 && q.N.z > -0.2) {
+                const double e = apertura(s, P.x, P.y);
+                if (e < 1) return t.buco = true;
+                if (e < 1.10) return t.r = CUOIO, t.alb = -0.16 + 0.05 * std::sin(P.x * 60 + P.y * 40), true;
+            }
+            const bool fianco = std::abs(q.N.y) > 0.5, sinistro = P.y > 0;
+            if (q.N.z < -0.6 && P.x > -4.1) tela(P.x + 3, P.y), t.alb -= 0.05; else vernice(fianco_(P.x, P.z), P.x, P.z + P.y);
+            if (P.x < 0.24) {          // compensato: i fogli si accostano, coi chiodini
+                for (double x : {-1.37, -2.76, -4.16}) {
+                    riga(P.x - x, 0.005);
+                    if (q.mpp < 0.012 && std::abs(std::abs(P.x - x) - 0.020) < 0.005 && std::abs(std::remainder(P.z + P.y, 0.055)) < 0.006) t.alb -= 0.13;
+                }
+                const double lungo_ = std::clamp((-1.4 - P.x) / 4.6, 0.0, 1.0);
+                if (fianco && std::abs(P.z - misto(0.385, 0.345, lungo_)) < std::max(0.008, fine)) t.alb += 0.07;
+            }
+            if (P.z < 0 && std::abs(P.x - 0.24) < std::max(0.006, fine)) t.alb -= 0.16;
+            if (fianco && !q.altrui) {
+                const double u = sinistro ? -P.x : P.x, u0 = sinistro ? 1.36 : -1.91;
+                if (cifre_23(u - u0, P.z + 0.45)) t.r = BIANCO, t.alb = -0.03;
+            }
+            if (const double r = std::hypot(P.x + 2.53, P.z - 0.00) / 0.375; fianco && r < 1) coccarda(r);
+            if (fianco) {              // le staffe per salire: due mezze lune
+                for (const auto& [x, z] : {std::pair{-1.21, 0.02}, std::pair{-2.13, -0.37}}) if (const double e = std::hypot(P.x - x, P.z - z); P.z > z - 0.012 && e < 0.10) { t.alb -= e > 0.085 || P.z < z ? 0.0 : 0.22; riga(e - 0.095, 0.005); }
+            }
+            if (q.N.z < -0.6) {        // sotto: due finestre tonde per guardare giù e la botola della macchina fotografica [M]
+                const double e = std::hypot(P.x + 1.29, std::abs(P.y) - 0.28);
+                if (e < 0.085) t.r = GRIGIOAZZURRO, t.alb = -0.12, t.lucido = 0.6;
+                riga(e - 0.095, 0.006), riga(std::max(std::abs(P.x + 1.88) / 0.17, std::abs(P.y) / 0.24) * 0.17 - 0.17, 0.005);
+            }
+            if (P.y < 0 && P.x > -1.6 && P.z > 0.1) t.alb -= 0.14 * liscio(-1.6, 0.3, P.x) * trama(P.x * 1.5, P.z * 8, 956, 3);
+            return true;
+        }
+        case Mat::cofano: {
+            const Tipo k = q.p->tipo;
+            if (k == Tipo::arma) return t.r = METALLO, t.alb = -0.20, t.lucido = 0.4, true;
+            if (k == Tipo::serbatoio) return t.r = METALLO, t.alb = -0.02 + 0.10 * (trama(P.x * 8, P.y * 8, 957, 2) - 0.5), t.lucido = 0.42, true;
+            if (k == Tipo::radiatore) return t.r = OCRA, t.alb = -0.16 + 0.08 * (trama(P.x * 8, P.z * 8 + P.y * 5, 958, 2) - 0.5), t.lucido = 0.45, true;
+            const bool fianco = std::abs(q.N.y) > 0.5;
+            vernice(0, P.x, P.z + P.y), t.lucido = 0.34;
+            if (trama(P.x * 7 + 5, P.z * 7 + P.y * 5, 959, 3) > 0.80) t.r = METALLO, t.alb = -0.14;
+            riga(P.x - 1.70, 0.005);
+            if (fianco && std::abs(P.z - 0.37) < std::max(0.006, fine)) t.alb -= 0.16;
+            if (fianco && std::abs(P.z - misto(0.13, 0.30, std::clamp((1.8 - P.x) / 1.6, 0.0, 1.0))) < std::max(0.006, fine)) t.alb -= 0.18;      // la cerniera, che sale verso dietro
+            if (fianco && P.z < -0.02 && P.z > -0.39 && P.x < 1.66 && P.x > 0.40) {       // sette feritoie a persiana, piegate in fuori [M]
+                const double e = std::remainder(P.x - 1.61 - 0.06 * (P.z + 0.2), 0.195);
+                if (std::abs(e) < 0.030) t.alb += e > 0 ? 0.08 : -0.30;
+            }
+            if (P.z > 0.18 && P.z < 0.36 && fianco && P.x > 1.30 && P.x < 1.68 && std::abs(std::remainder(P.z - 0.27, 0.085)) < 0.028 && std::remainder(P.x, 0.048) > 0.004) t.alb -= 0.24;      // due file di fessure
+            if (P.z > 0.42 && P.z < 0.54 && P.y > 0 && P.x < 1.66 && std::abs(std::remainder(P.x - 1.60, 0.217)) < 0.045) t.r = NERO, t.alb = -0.05;       // e i fori a sinistra, uno per cilindro
+            if (P.z > 0.70 && std::abs(P.y) < std::max(0.006, fine)) t.alb -= 0.2;
+            t.alb -= 0.22 * liscio(0.45, 0.75, trama(P.x * 1.6, P.z * 7, 961, 3)) * (P.y < 0 ? 1.3 : 0.7);
+            return true;
+        }
+        case Mat::cilindro: return t.r = METALLO, t.lucido = 0.5, t.alb = -0.04 + 0.12 * (trama(P.x * 9, P.z * 12, 91, 2) - 0.5), true;
+        case Mat::legno: case Mat::metallo: {
+            const Tipo k = q.p->tipo;
+            if (k != Tipo::montante && k != Tipo::cabana && k != Tipo::gamba && k != Tipo::stabilizzatore) return false;
+            t.r = GRIGIOAZZURRO, t.lucido = 0.30, t.alb = -0.05 + 0.07 * (trama(P.x * 20, P.z * 5, 962, 2) - 0.5);      // tutti i montanti grigi
+            if (std::abs(std::remainder(P.z - 0.05, 0.42)) < std::max(0.010, fine) && q.mpp < 0.02) t.alb -= 0.14;
+            return true;
+        }
+        case Mat::disco: {
+            const double r = std::hypot(P.x - s.carrello.x, P.z - s.carrello.z_asse);
+            tela(P.x, P.z), t.alb += 0.02;
+            if (r < 0.05) t.r = METALLO, t.alb = -0.1;
+            else if (std::abs(r - s.carrello.raggio_ruota * 0.72) < 0.008) t.alb -= 0.12;
+            t.alb -= 0.13 * liscio(0.18, 0.28, r) * trama(P.x * 7, P.z * 7, 963, 2);
+            return true;
+        }
+        case Mat::coda: {
+            if (q.p->tipo == Tipo::deriva) { vernice(2, P.x, P.z); if (std::abs(P.x + 5.44) < std::max(0.006, fine)) t.alb += 0.07; return true; }
+            const bool sopra = q.N.z > 0;
+            if (sopra) chiazze(P.x + 31, P.y, 2); else tela(P.x + 9, P.y), t.passa = 0.28;
+            centine(P.y, 0.225, !sopra);
+            return true;
+        }
+        case Mat::timone: {
+            const double xt = s.coda.x_deriva - s.coda.corda_deriva / 2, u = xt - P.x;
+            t.r = u < 0.27 ? VERDE : u < 0.56 ? BIANCO : ROSSO, t.lucido = 0.16, t.alb = (t.r.base == BIANCO.base ? -0.05 : -0.02) + 0.05 * (trama(P.x * 5, P.z * 5, 965, 2) - 0.5);
+            for (int k = 1; k < 6; ++k) if (std::abs(P.z - 0.02 - 0.19 * k * (1 + 0.12 * u)) < std::max(0.007, fine) && q.mpp < 0.04) t.alb -= 0.07;
+            return true;
+        }
+        default: return false;
+    }
+}
+
+#include "tinta_sva.inc"
+
 Tinta tinta(const Pezza& q, const Scheda& s, Livrea come) {
     const V3& P = q.P;
     Tinta t;
@@ -1492,15 +1761,19 @@ Tinta tinta(const Pezza& q, const Scheda& s, Livrea come) {
         if (tinta_spad13(q, s, t)) return t;
     } else if (come == Livrea::nieuport) {
         if (tinta_nieuport(q, s, t)) return t;
-    } else if (come == Livrea::camel) {
-        if (tinta_camel(q, s, t)) {
+    } else if (come == Livrea::pomilio) {
+        if (tinta_pomilio(q, s, t)) return t;
+    } else if (come == Livrea::sva) {
+        if (tinta_sva(q, s, t)) return t;
+    } else if (come == Livrea::camel || come == Livrea::re8) {
+        if (come == Livrea::re8 ? tinta_re8(q, s, t) : tinta_camel(q, s, t)) {
             if (t.r.base == OCRA.base && t.alb < -0.15) t.scala = 0.56, t.alb = -0.04 + (t.alb + 0.38) / 0.56;      // una vernice scura rende meno luce, non ne toglie una quota fissa: così in ombra si leggono ancora centine e cuciture
             return t;
         }
     } else if (come >= Livrea::caproni) {
         if (tinta_caproni(q, s, come == Livrea::caproni_notte, t)) return t;
     } else if (come >= Livrea::saml && tinta_biposto(q, s, come == Livrea::saml, come == Livrea::brandenburg_notte, t)) return t;
-    const bool macchi = come == Livrea::hanriot || come == Livrea::saml || come == Livrea::spad || come == Livrea::spad_91 || come == Livrea::camel || come == Livrea::nieuport;
+    const bool macchi = come == Livrea::hanriot || come == Livrea::saml || come == Livrea::spad || come == Livrea::spad_91 || come == Livrea::camel || come == Livrea::nieuport || come == Livrea::pomilio || come == Livrea::re8 || come == Livrea::sva;
     auto tela_ = [&](double y, bool sotto) {   // centine sotto la tela
         const double f = std::remainder(y, 0.32), passo_ = 0.32;
         if (q.mpp < 0.055) {
@@ -1783,8 +2056,8 @@ void Pittore::aereo(const Velivolo& v, const Modello& m, const std::vector<int>&
     const Personale mio = personale_di(v.pittura);
     Insegna segno = mio.c_e ? mio.sotto : insegna_di(v.pittura);
     if (come == Livrea::spad_91 && segno == Insegna::niente) segno = mio.c_e && mio.emblema >= 0 ? Insegna::niente : Insegna::grifone;      // la livrea del XIII è quella della 91ª, col suo grifone
-    const int tipo = come == Livrea::hanriot ? 0 : come == Livrea::oeffag ? 1 : come == Livrea::aviatik ? 6 : come == Livrea::spad ? 8 : come == Livrea::spad_91 ? 12 : come == Livrea::phonix ? 9 : come == Livrea::phonix_due ? 13 : come == Livrea::camel ? 10 : come == Livrea::nieuport ? 14 : -1;
-    const bool macchi = come == Livrea::hanriot || come == Livrea::saml || come == Livrea::spad || come == Livrea::spad_91 || come == Livrea::camel || come == Livrea::nieuport;
+    const int tipo = come == Livrea::hanriot ? 0 : come == Livrea::oeffag ? 1 : come == Livrea::aviatik ? 6 : come == Livrea::spad ? 8 : come == Livrea::spad_91 ? 12 : come == Livrea::phonix ? 9 : come == Livrea::phonix_due ? 13 : come == Livrea::camel ? 10 : come == Livrea::nieuport ? 14 : come == Livrea::sva ? 17 : -1;
+    const bool macchi = come == Livrea::hanriot || come == Livrea::saml || come == Livrea::spad || come == Livrea::spad_91 || come == Livrea::camel || come == Livrea::nieuport || come == Livrea::pomilio || come == Livrea::re8 || come == Livrea::sva;
     // posizioni mosse: superfici mobili, elica, stella dei cilindri
     static thread_local std::vector<Vertice> w;
     static thread_local std::vector<bool> fatto;
@@ -1940,6 +2213,7 @@ void Pittore::aereo(const Velivolo& v, const Modello& m, const std::vector<int>&
             continue;
         }
         if (c.tipo != Fune::volo && c.tipo != Fune::atterraggio && c.tipo != Fune::alettone) continue;
+        if (c.asta && c.tipo == Fune::volo) continue;          // un tubo d'acciaio: sta nel modello, e quando cede non c'è più
         if (c.integro) {
             for (std::size_t j = c.tipo == Fune::alettone ? 1 : 0; j + 1 < c.punti.size(); ++j) filo(v.in_mondo(teso(c.punti[j])), v.in_mondo(teso(c.punti[j + 1])));
         } else if (!c.passa.empty() && c.tipo != Fune::alettone) {   // spezzato: un capo sventola

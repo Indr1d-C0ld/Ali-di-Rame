@@ -179,7 +179,22 @@ void Retrovia::sgombra(Campagna& camp) const {      // dove si è scavato non re
     for (const auto& c : cose) if (c.tipo == Arredo::piazzola || c.tipo == Arredo::fossa || c.tipo == Arredo::mucchio) camp.sgombra(c.pos, c.pos, std::hypot(c.semi.x, c.semi.y) + 0.6);
 }
 // La fila com'è all'inizio; poi la muove Scena::marcia
+int Retrovia::uomini_a_terra() const {
+    int n = 0;
+    for (const auto& c : cose) if (c.tipo == Arredo::plotone) n += std::popcount(c.caduti);
+    return n;
+}
 void Retrovia::in_fila() {
+    if (marcia.fanti)
+        for (int i = 0; i < quanti; ++i) {
+            Cosa c;
+            c.tipo = Arredo::plotone, c.sparsi = marcia.sparsi, c.semi = marcia.sparsi ? V3{7.0, 32.0, 0.92} : V3{2.6, 1.35, 0.92}, c.pos = p, c.prua = prua, c.fase = 0.41 * i;
+            c.seme = seme * 41 + static_cast<std::uint32_t>(i) * 13, c.seme = (c.seme & ~(1u << 20)) | (nostra ? 0 : 1u << 20);
+            cose.push_back(c);
+            if (marcia.sparsi) dietro.push_back(55.0 * (i / 4) + 9.0 * (i % 2)), di_lato.push_back((i % 4 - 1.5) * 68.0);      // quattro plotoni affiancati, un'ondata dietro l'altra
+            else dietro.push_back(7.2 * i + 9.0 * (i / 4));      // ogni quattro plotoni un distacco: le compagnie [S]
+        }
+    if (marcia.fanti) return;
     const double capo = marcia.treno ? 6.4 : 0, passo_ = marcia.treno ? 9.8 : marcia.motori ? 21.0 : 13.5;
     for (int i = 0; i < quanti + (marcia.treno ? 1 : 0); ++i) {
         Cosa c;
@@ -189,6 +204,22 @@ void Retrovia::in_fila() {
         c.pos = p, c.prua = prua;
         cose.push_back(c), dietro.push_back(capo * (i > 0) + passo_ * i);
     }
+    if (marcia.treno || marcia.motori) return;
+    for (int i = 0, n = static_cast<int>(seme % 4) * 2; i < n; ++i) {        // in coda, i muli col basto: il rancio e le cartucce per chi sta dove i carri non arrivano. Quanti, è una stima [S]
+        Cosa c;
+        c.tipo = Arredo::soma, c.semi = {1.25, 0.75, 0.95}, c.seme = seme * 37 + static_cast<std::uint32_t>(i) * 11, c.seme = (c.seme & ~(1u << 20)) | (nostra ? 0 : 1u << 20), c.fase = 0.53 * i, c.pos = p, c.prua = prua;
+        cose.push_back(c), dietro.push_back(passo_ * (quanti - 1) + 9.0 + 4.2 * i);
+    }
+}
+// Un colpo vicino, un motore addosso: la pariglia si impunta e scarta. Una su dodici finisce nel fosso col carro [S]
+bool Retrovia::spaventa(std::size_t i, double quanto, Casuale& k) {
+    auto& c = cose[i];
+    if (!c.bestie() || c.rotta > 0.6) return false;
+    const bool nuova = c.paura <= 0;
+    c.paura = std::max(c.paura, quanto);
+    if (!nuova || c.tipo != Arredo::traino || k.uniforme() > 1 / 12.0) return false;
+    c.rotta = 0.7;
+    return true;
 }
 void Retrovia::monta(const Teatro& te, Campagna& camp) {
     if (montata) return;
@@ -227,6 +258,19 @@ void Retrovia::monta(const Teatro& te, Campagna& camp) {
         cose.push_back({t, q, prua + giro, semi, static_cast<std::uint32_t>(k.prossimo() >> 40)});
         return true;
     };
+    auto di_chi = [&] { auto& s = cose.back().seme; s = (s & ~(1u << 20)) | (nostra ? 0 : 1u << 20); };
+    // Cavalli e muli legati alla corda, sei per filare, in disparte e lontani dalla strada; la terra attorno è pesta
+    auto alla_corda = [&](double u, double v, int file) {
+        for (int i = 0; i < file; ++i) {
+            const V3 q = qui(u - 7.0 * i, v);
+            if (const auto z = te.qui(q.x, q.y); z.strada < 9 || z.fiume < 12) continue;
+            if (!metti(Arredo::filare, u - 7.0 * i, v, PI / 2, {5.2, 1.9, 0.95})) continue;
+            di_chi();
+            const V3 a = cose.back().pos, l = cose.back().asse() * 5.0, dietro_ = cose.back().fianco() * -1.6;
+            sentieri.push_back({a - l + dietro_, a + l + dietro_, 1.7});
+        }
+    };
+    auto cucina = [&](double u, double v, double giro) { if (metti(Arredo::cucina, u, v, giro, {1.7, 0.95, 1.15})) di_chi(); };
     auto pista = [&](V3 a, V3 b, double r) { sentieri.push_back({a, b, r}); };
     auto alla_strada = [&](V3 da) {                    // la via più corta fino alla strada maestra, se ce n'è una a tiro
         double meglio = te.qui(da.x, da.y).strada;
@@ -244,12 +288,15 @@ void Retrovia::monta(const Teatro& te, Campagna& camp) {
     };
     switch (tipo) {
         case Retro::batteria: {
+            const Pezzo che = pezzo_di(nostra, quanti, seme);
+            const bool pesante = bocca_di(che).pesante;
             const double passo = quanti > 4 ? 16 : 20, da = -passo * (quanti - 1) / 2;
             V3 indietro = qui(-15, da - 8);
             for (int i = 0; i < quanti; ++i) {
                 const double v = da + passo * i + k.uniforme(-2, 2), u = k.uniforme(-3.5, 3.5);
-                metti(finta ? Arredo::fossa : Arredo::piazzola, u, v, k.uniforme(-0.06, 0.06), {3.3, 3.3, 0.95}, true);
-                if (coperta) cose.push_back({Arredo::rete, qui(u, v), prua + k.uniforme(-0.1, 0.1), {5.0, 4.6, 1.55}, static_cast<std::uint32_t>(k.prossimo() >> 40)});
+                metti(finta ? Arredo::fossa : Arredo::piazzola, u, v, k.uniforme(-0.06, 0.06), !finta && pesante ? V3{4.3, 4.1, 0.95} : V3{3.3, 3.3, 0.95}, true);
+                cose.back().pezzo = che, di_chi();
+                if (coperta) cose.push_back({Arredo::rete, qui(u, v), prua + k.uniforme(-0.1, 0.1), pesante ? V3{6.4, 5.4, 2.3} : V3{5.0, 4.6, 1.55}, static_cast<std::uint32_t>(k.prossimo() >> 40)});
                 if (finta) continue;
                 if (!coperta || i % 2) pista(qui(u + 5.0, v), qui(u + 10.5, v + k.uniforme(-0.6, 0.6)), coperta ? 1.1 : 2.1);       // l'erba bruciata davanti alla bocca
                 const V3 q = qui(-14 + k.uniforme(-1.5, 1.5), v);
@@ -276,6 +323,7 @@ void Retrovia::monta(const Teatro& te, Campagna& camp) {
             const double fondo = -(file / 2.0 + 0.9) * du;
             for (int i = 0; i < 2; ++i) metti(Arredo::baracca, fondo - 6, -16 + 28 * i, 0, {2.6, 5.5, 1.75});
             for (int i = 0; i < 4; ++i) metti(Arredo::carro, fondo - 7, 22 + 4.2 * i, k.uniforme(-0.1, 0.1), {2.1, 0.95, 1.15});
+            cucina(fondo - 6, -2.5, 0.2), alla_corda(fondo - 17, 8, quanti > 28 ? 2 : 1);
             pista(qui(fondo, -4.2 * dv), qui(fondo, 4.4 * dv), 1.6), pista(qui(fondo, 0), qui((file / 2.0) * du, 0), 1.2);
             alla_strada(qui(fondo, 4.4 * dv));
             break;
@@ -288,6 +336,7 @@ void Retrovia::monta(const Teatro& te, Campagna& camp) {
             pista(qui(0, -l), qui(0, l), 2.2), pista(qui(-24, -l), qui(24, -l), 1.5), pista(qui(-24, l), qui(24, l), 1.5);
             metti(Arredo::baracca, -26, -l + 10, 0, {2.6, 5.5, 1.75});
             for (int i = 0; i < 3; ++i) metti(Arredo::carro, 1.8 * (i % 2 ? 1 : -1), -l + 8 + 9 * i, PI / 2, {2.1, 0.95, 1.15});
+            alla_corda(-32, 6, 1);
             alla_strada(qui(0, l));
             break;
         }
@@ -298,6 +347,8 @@ void Retrovia::monta(const Teatro& te, Campagna& camp) {
             const double l = per * 1.7 + 6;
             for (int i = 0; i < 12; ++i) metti(Arredo::fusto, 21 + 0.95 * (i % 3), l - 3.0 + 0.95 * (i / 3), 0, {0.30, 0.30, 0.45}, true);      // la benzina per gli autocarri: in disparte, come si doveva
             for (int f = 0; f <= file; ++f) pista(qui((f - file / 2.0) * 9.0, -l), qui((f - file / 2.0) * 9.0, l), 1.7);
+            for (int i = 0; i < std::clamp(quanti / 6, 2, 4); ++i) alla_corda(-34 - 7.0 * (i / 2), i % 2 ? 8.5 : -8.5, 1);       // una pariglia per carro sarebbe di più: le altre sono al lavoro [S]
+            cucina(-24, 0, 0);
             alla_strada(qui(0, l));
             break;
         }
@@ -327,6 +378,7 @@ void Retrovia::monta(const Teatro& te, Campagna& camp) {
             const double fondo = 12.0 + 15.5 * ((quanti - 1) / 4) + 8;
             pista(qui(-22, 0), qui(fondo, 0), 1.9), pista(qui(-13, -24), qui(-13, 22), 1.7), pista(qui(4, -28), qui(4, 28), 1.0);
             if (quanti > 4) pista(qui(19.8, -28), qui(19.8, 28), 0.9);
+            if (!nostra) alla_corda(-20, -40, 1);                                                           // i cavalli dei carri dei feriti
             for (auto& c : cose) c.croce = nostra ? 1 : 2;
             alla_strada(qui(fondo, 0));
             break;
@@ -351,12 +403,12 @@ int Retrovia::fuori() const {
 
 std::string Retrovia::nome() const {
     switch (tipo) {
-        case Retro::batteria: return finta ? "una batteria finta, con le piazzole vuote" : "una batteria di " + in_lettere(quanti) + " pezzi" + (coperta ? " sotto le reti" : "");
+        case Retro::batteria: return finta ? "una batteria finta, con le piazzole vuote" : "una batteria di " + in_lettere(quanti) + (quanti == 1 ? " pezzo da " : " pezzi da ") + bocca_di(pezzo_di(nostra, quanti, seme)).nome + (coperta ? " sotto le reti" : "");
         case Retro::accampamento: return "un accampamento di " + std::to_string(quanti) + " tende";
         case Retro::deposito: return "un deposito di munizioni con " + in_lettere(quanti) + " cataste";
         case Retro::parco: return "un parco di " + std::to_string(quanti) + " carri";
         case Retro::treno: return "un treno di " + in_lettere(quanti) + " vagoni";
-        case Retro::convoglio: return cose.empty() || cose[0].tipo == Arredo::locomotiva ? "un treno in marcia" : "una colonna di " + in_lettere(quanti) + (cose[0].tipo == Arredo::autocarro ? " autocarri" : " carri");
+        case Retro::convoglio: if (marcia.fanti) return (marcia.sparsi ? "un attacco di fanteria in ordine sparso, " : "una colonna di fanteria in marcia, ") + std::to_string(quanti * Cosa::FANTI) + " uomini"; return cose.empty() || cose[0].tipo == Arredo::locomotiva ? "un treno in marcia" : "una colonna di " + in_lettere(quanti) + (cose[0].tipo == Arredo::autocarro ? " autocarri" : " carri");
         case Retro::ospedale: return numero ? "l'ospedale da campo n. " + std::string(numero < 100 ? "0" : "") + std::to_string(numero) + " " + dove : dove.empty() ? "un ospedale da campo, con la croce rossa sui tetti delle tende" : "l'ospedale " + dove;
     }
     return "";

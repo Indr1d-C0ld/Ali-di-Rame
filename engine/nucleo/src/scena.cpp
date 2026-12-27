@@ -260,7 +260,9 @@ Comandi Automatico::mitraglia(const Velivolo& v, V3 b, double tiro) {
     // la linea dell'arma: bocche sopra il baricentro, alzo di due millesimi, caduta della palla, e la velocità dell'aereo che si somma alla sua
     const double scende = std::atan2(v.vel.z, std::hypot(v.vel.x, v.vel.y)), dritta = std::atan2(r.z - 0.65 + 0.5 * 9.81 * std::pow(norma(r) / 700, 2), piano) - 0.002, k = v.velocita / 760, mira = dritta + k * (dritta - scende);
     // il mirino si porta sul bersaglio e ci resta: la correzione lenta toglie l'errore che la barra lascia
-    const double ey = mira - a.beccheggio;
+    double alza = 0;                               // l'arma sull'ala dei biposti italiani è inclinata in su, per sparare fuori dal disco dell'elica: il muso sta più basso di altrettanto
+    for (const auto& w : v.armi) if (!w.mobile && w.colpi > 0) { alza = w.alzo; break; }
+    const double ey = mira - alza - a.beccheggio;
     if (std::abs(ey) < 0.10) integ_ = std::clamp(integ_ + ey * 0.09, -0.6, 0.6);
     c.beccheggio = std::clamp(ey * 5.0 + integ_ + v.w.y * 1.6, -0.8, 0.8);
     c.rollio = std::clamp((std::clamp(-dp * 4.0, -0.6, 0.6) - a.rollio) * 1.8 - v.w.x * 0.5, -1.0, 1.0);      // ci si mette in fila con l'ala: di solo piede si scivola di fianco, e la mira resta indietro
@@ -274,7 +276,7 @@ Comandi Automatico::mitraglia(const Velivolo& v, V3 b, double tiro) {
 // La velocità sotto cui le ali non reggono più il peso: dalla scheda, senza bararci sopra
 double Automatico::stacco(const Velivolo& v) {
     const auto& s = v.scheda();
-    const double area = 2 * (s.superiore.semiapertura * s.superiore.corda + s.inferiore.semiapertura * s.inferiore.corda) * 0.95;
+    const double area = 2 * (s.superiore.semiapertura * s.superiore.corda + s.inferiore.semiapertura * s.inferiore.corda) * 0.95 * std::max(1.0, s.piena);
     return std::sqrt(2 * v.massa() * G0 / (1.225 * area * 0.85 * s.profilo.cl_max));
 }
 
@@ -320,9 +322,9 @@ Comandi Automatico::rientra(const Velivolo& v, const Base& b) {
         const double piano = std::max(5.0, (-lungo - 90) * 0.110);                  // sei gradi
         prua = pr - std::clamp(storto * 0.006, -0.5, 0.5) * (1 - 0.85 * zoppo * (1 - liscio(10, 50, h))) - deriva, quota = piano, velocita = (1.27 + 0.28 * zoppo) * vs + 0.45 * std::max(0.0, contro - 2);   // con le raffiche si tiene un po' di velocità in mano
         Comandi c = comanda(v);
-        const double vz = std::clamp((piano - h) * 0.25, -3.0, 2.0) - 0.110 * avanza * (lungo < -90 ? 1 : 0.3), bec = std::clamp(0.17 * std::min(1.3, vs * vs / std::max(60.0, v.velocita * v.velocita)) - 0.02 + (vz - v.vel.z) * 0.05 - 0.02, -0.25, 0.2);
+        const double vz = std::clamp((piano - h) * 0.25, -3.0, 2.0) - 0.110 * avanza * (lungo < -90 ? 1 : 0.3), bec = std::clamp(0.17 * std::min(1.3, vs * vs / std::max(60.0, v.velocita * v.velocita)) - 0.02 + (vz - v.vel.z) * 0.05 - 0.02 - 0.0025 * std::clamp(h - piano - 5, 0.0, 30.0), -0.25, 0.2);
         c.beccheggio = std::clamp((bec - a.beccheggio) * 2.4 + v.w.y * 1.2, -1.0, 1.0);
-        peso_ += (std::clamp(c.beccheggio, 0.0, 0.22) - peso_) * 0.01;                 // quanto si tiene in mano la barra in discesa: serve a richiamare, e un biposto carico pesa di più
+        peso_ += (std::clamp(c.beccheggio + 0.06, -0.30, 0.0) + std::clamp(c.beccheggio, 0.0, 0.22) - peso_) * 0.01;                 // quanto si tiene in mano la barra in discesa: serve a richiamare, e un biposto carico pesa di più
         // sotto una certa velocità più si alza il muso più si frena: il solo scarto non basta, il gas cresce finché la velocità non è tornata
         spinta_ = std::clamp(spinta_ + (velocita - v.velocita) * 0.0012, -0.15, 0.55);
         c.manetta = std::clamp(0.35 + (velocita - v.velocita) * 0.12 + spinta_, 0.0, 1.0), c.fuoco = false;
@@ -359,12 +361,12 @@ Comandi Automatico::atterra(const Velivolo& v, double terra, double mano) const 
     const double h = v.pos.z - terra - v.sulle_ruote();
     if (v.a_terra) {
         // barra al petto, ma non finché l'ala porta ancora: tirando subito si riparte sulla coda, e si cade d'ala
-        const double porta = liscio(0.50, 0.85, v.velocita / (v.scheda().storia.vmax_kmh / 3.6 * 0.42));
-        c.beccheggio = 0.9 - porta * std::clamp((v.alfa - 0.19) * 14 - v.w.y * 1.6, 0.0, 1.3);
+        const double porta = liscio(0.50, 0.85, v.velocita / std::min(v.scheda().storia.vmax_kmh / 3.6 * 0.42, 1.06 * stacco(v)));
+        c.beccheggio = 0.9 - porta * std::clamp((v.alfa - 0.19) * 14 - v.w.y * 1.6, 0.0, 1.3) - std::min(1.4, 14 * liscio(0.30, 0.55, v.velocita / stacco(v)) * std::max(0.0, std::abs(a.rollio) - 0.03));      // un'ala che cade mentre si corre sulla coda: giù il muso, che le ruote tornino a reggere
         c.imbardata = std::clamp(v.w.z * 1.5 + std::remainder(a.prua - prua, 2 * PI) * 0.8, -1.0, 1.0);
     } else {
         // l'incidenza che regge il peso cresce man mano che la velocità cala: il muso sale piano, senza inseguire la quota
-        const double vs = std::max(v.scheda().storia.vmax_kmh / 3.6 * 0.42, stacco(v)), regge = 0.17 * std::min(1.3, vs * vs / std::max(60.0, v.velocita * v.velocita));
+        const double vs = std::clamp(v.scheda().storia.vmax_kmh / 3.6 * 0.42, stacco(v), 1.06 * stacco(v)), regge = 0.17 * std::min(1.3, vs * vs / std::max(60.0, v.velocita * v.velocita));
         const double vz = -std::clamp(0.35 + 0.35 * h, 0.35, 4.0), bec = std::clamp(regge - 0.02 + (vz - v.vel.z) * 0.035 * mano, -0.12, 0.23);
         c.beccheggio = std::clamp((bec - a.beccheggio) * 2.0 * mano + v.w.y * 1.5 * std::sqrt(mano), -1.0, 1.0);
         c.imbardata = std::clamp(-v.beta * 3.0 - a.rollio * 0.6, -1.0, 1.0);

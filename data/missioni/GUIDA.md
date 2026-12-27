@@ -19,7 +19,7 @@ Le vostre missioni stanno nella cartella `missioni/` accanto ai salvataggi (dall
 | `missione = 1` | ci vuole sempre: è la versione del formato |
 | `titolo`, `autore`, `racconto` | quello che si legge nell'elenco e sull'ordine |
 | `bene`, `male` | la frase del rapporto, se riesce e se no |
-| `data = "1918-06-17"` | da qui vengono gli aerei al fronte, il cielo, le ore di luce |
+| `data = "1918-06-17"` | dal 10 novembre 1917 al 4 novembre 1918; da qui vengono gli aerei al fronte, il cielo, le ore di luce |
 | `ora = 8.50` | le otto e mezza |
 | `tempo` | 0 sereno, 1 gelo e foschia, 2 tramontana, 3 pioggia e nubi basse, 4 afa, 5 quello che fece quel giorno |
 | `limite` | minuti; 0: nessuno |
@@ -46,7 +46,9 @@ L'aereo si indica col nome della sua scheda in `data/aerei/`, senza `.toml`: `ha
 
 ## `[[terra]]`: che cosa c'è sotto (fino a 40)
 
-`che`, `nome`, `nostra` (`true`: italiana), `punto`, `prua`, `quanti`. I tipi: `batteria`, `contraerea`, `pallone` (con `cavo`, metri), `nido`, `deposito`, `accampamento`, `parco`, `treno`, `ospedale`, `ponte` (con `altra_riva`). Con le sole mitragliatrici si distruggono i nidi e i palloni; per il resto ci vogliono le bombe. Entro 2,5 km dal fronte una cosa può stare anche dalla parte dell'altro: le teste di ponte c'erano davvero.
+`che`, `nome`, `nostra` (`true`: italiana), `punto`, `prua`, `quanti`. I tipi: `batteria`, `contraerea`, `pallone` (con `cavo`, metri), `nido`, `deposito`, `accampamento`, `parco`, `treno`, `ospedale`, `ponte` (con `altra_riva`), `colonna` e `fanteria` (con `arriva`). Con le sole mitragliatrici si distruggono i nidi e i palloni, si fermano le colonne di carri e si disperde la fanteria; per il resto ci vogliono le bombe. Entro 2,5 km dal fronte di quel giorno una cosa può stare anche dalla parte dell'altro. Il fronte è quello vero: fermo sul Piave fino al 26 ottobre 1918, poi di giorno in giorno più avanti.
+
+`colonna` (carri) e `fanteria` (plotoni) camminano da `punto` ad `arriva`, per le strade della carta quando ce ne sono; `quanti` arriva a 24. Partono già in fila, e dopo un'ora di volo saranno tre o quattro chilometri più in là. le teste di ponte c'erano davvero.
 
 Un treno va messo su un binario e un ponte da riva a riva: l'editor lo fa da sé.
 
@@ -57,9 +59,13 @@ Un treno va messo su un binario e un ponte da riva a riva: l'editor lo fa da sé
 | `abbatti` | `quanti` aerei; `chi`: di quale volo, o nessuno per chiunque |
 | `distruggi` | `quanti` pezzi di `chi`, una cosa a terra |
 | `proteggi` | `quanti` aerei di `chi` riportati di qua |
+| `proteggi`, con `cosa` al posto di `chi` | una cosa vostra a terra che deve restare intera: riesce quando chi la attacca se n'è andato o è caduto, fallisce se la colpiscono |
+| `rifornisci` | `quanti` ceste di viveri intere entro `raggio` metri da `punto` |
 | `raggiungi` | passare entro `raggio` metri da `punto` |
 | `resisti` | restare in volo per `minuti` |
 | `torna` | posarsi dalla propria parte |
+
+Le ceste si lasciano con la leva delle bombe, ma solo entro 2,6 km dal punto: altrove la leva resta delle bombe. Un caccia ne porta due, lo SVA sei, un biposto otto, un bombardiere diciotto. Quelle che cadono in acqua o troppo lontano sono perse.
 
 Con `facoltativo = true` si segna sul rapporto ma non decide. `testo` sostituisce la frase scritta dal gioco.
 
@@ -86,4 +92,4 @@ Il valore è il nome del file che segue, senza cartella e senza `.toml`: `poi_be
 
 Al ritorno l'elenco porta da solo alla missione che segue; nessuna è chiusa a chiave, e si può entrare nella storia dove si vuole. Nell'editor le due voci stanno nel foglio «Missione»: «riuscita, poi» e «fallita, poi». Esportando, ricordatevi di dare tutti i file della campagna, non solo il primo.
 
-L'esempio è nel gioco: «Solstizio», quattro file sul giugno 1918, con due strade in mezzo.
+Gli esempi sono nel gioco: «Solstizio», quattro file sul giugno 1918, e «Vittorio Veneto», sei file dal 27 ottobre al 4 novembre 1918, tutti e due con due strade in mezzo.

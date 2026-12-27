@@ -23,7 +23,8 @@ std::vector<char32_t> decodifica_utf8(std::string_view s) {
         }
         char32_t c = n == 0 ? b : static_cast<char32_t>(b & (0x3f >> n));
         for (int k = 1; k <= n; ++k) c = (c << 6) | (static_cast<unsigned char>(s[i + k]) & 0x3f);
-        out.push_back(c);
+        if (c == 0x2026) out.insert(out.end(), 3, U'.');              // i puntini: non tutti i caratteri li hanno in un segno solo
+        else out.push_back(c);
         i += static_cast<std::size_t>(n) + 1;
     }
     return out;

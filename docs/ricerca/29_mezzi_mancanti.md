@@ -1,6 +1,6 @@
 # 29. Che cosa manca al fronte: aerei, mezzi, strutture
 
-> **Fatti dopo questa ricognizione (27/12/2026):** Phönix D.II e D.IIa ([dossier 31](31_phonix_d2.md)), ambulanza Fiat 15 ter e ospedale da campo ([32](32_sanita.md)), Nieuport 11 ([33](33_nieuport11.md)). Il resto della graduatoria vale ancora.
+> **Fatti dopo questa ricognizione (27/12/2026):** Phönix D.II e D.IIa ([dossier 31](31_phonix_d2.md)), ambulanza Fiat 15 ter e ospedale da campo ([32](32_sanita.md)), Nieuport 11 ([33](33_nieuport11.md)), Pomilio PE ([40](40_pomilio_pe.md)), R.E.8 ([41](41_re8.md)). Il resto della graduatoria vale ancora.
 
 Ricognizione del 26/12/2026 per *Ali di Rame*. Teatro: Piave, Montello, Grappa, pianura veneta, autunno 1917 – 4 novembre 1918. Nessun file del progetto è stato toccato.
 

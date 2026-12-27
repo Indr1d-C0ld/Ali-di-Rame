@@ -1,0 +1,48 @@
+titolo = "Cavalli e muli"
+occhiello = "CHI TIRA DAVVERO I CARRI"
+capitolo = "Bersagli"
+ordine = 65
+dati = [
+  ["Esercito italiano, maggio 1915", "160.728 quadrupedi", "F"],
+  ["File alla corda, qui", "sei animali per fila", "S"],
+  ["Hanno paura di", "bombe vicine, aerei sotto i 70 metri", "S"],
+  ["Carri che si rovesciano, qui", "uno su dodici fra gli spaventati", "S"],
+]
+viste = [
+  { tipo = "retro", che = "parco nostra", come = "cavalli", testo = "La corda tesa fra i pali, e i cavalli legati in fila." },
+  { tipo = "retro", che = "parco nostra", come = "cavalli paura", testo = "Una bomba leggera a venti metri." },
+  { tipo = "retro", che = "colonna nostra", come = "muli", testo = "I muli da soma in coda alla colonna." },
+  { tipo = "retro", che = "accampamento loro", come = "cucina", testo = "Una cucina da campo: il fumo si vede da lontano." },
+]
+vedi = ["rifornimenti", "retrovie", "bombardamento", "colonna"]
+fonti = [
+  "Storia della medicina veterinaria, poster sugli animali a scopi militari: storiamedicinaveterinaria.com",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Gli autocarri ci sono, ma quasi tutto quello che arriva ai pezzi lo portano gli animali. Dietro la linea ogni parco e ogni accampamento ha le sue file alla corda.
+"""
+
+[[sezioni]]
+titolo = "Che cosa fanno"
+testo = """
+Fermi, abbassano il muso e brucano. In colonna tirano a coppie. I muli vengono in coda, con il basto, e vanno dove il carro non passa.
+
+Un aereo che passa basso, o uno scoppio vicino, li spaventa. La colonna si ferma e si scompone, qualche carro finisce nel fosso. Dopo un po' ci si rimette in marcia. Una strada bloccata per mezz'ora vuol dire granate che arrivano tardi.
+"""
+
+[[sezioni]]
+titolo = "Le cucine"
+testo = """
+Accanto alle tende c'è la cucina da campo, con il camino. Chi cerca un accampamento dall'alto cerca anche quel filo di fumo.
+"""
+
+[[sezioni]]
+titolo = "Quanto è vero"
+testo = """
+Il numero degli animali viene da una fonte ed è dell'inizio della guerra. Quanti ce ne fossero dietro il Piave nel 1918 non l'ho trovato. Quanti stanno in una fila e come si spaventano sono stime; la cucina è un modello generico.
+"""

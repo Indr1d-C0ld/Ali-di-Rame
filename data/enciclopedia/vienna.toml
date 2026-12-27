@@ -11,7 +11,7 @@ dati = [
 viste = [
   { tipo = "tempo", come = "ore 5.30: undici SVA decollano da San Pelagio | per strada: tre devono rinunciare e atterrano | un quarto: si ferma per un guasto oltre le linee | ore 9.20 circa: sette SVA e volantini su Vienna | ore 12.40: ritorno a San Pelagio", testo = "Sette ore." },
 ]
-vedi = ["san_luca", "assi_italiani"]
+vedi = ["sva5", "san_luca", "assi_italiani"]
 fonti = [
   "Wikipedia, Volo su Vienna: it.wikipedia.org/wiki/Volo_su_Vienna",
 ]
@@ -27,5 +27,5 @@ Mille chilometri con un motore solo, sopra le Alpi, con le carte sulle ginocchia
 [[sezioni]]
 titolo = "Nel simulatore"
 testo = """
-Gli SVA non ci sono ancora.
+Lo SVA 5 c'è, con l'87ª e il suo campo di San Pelagio. Vienna no: il teatro finisce ai monti. I manifestini si lanciano sui paesi dietro il Piave.
 """

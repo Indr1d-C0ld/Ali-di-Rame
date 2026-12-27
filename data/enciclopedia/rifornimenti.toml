@@ -14,7 +14,7 @@ viste = [
   { tipo = "retro", che = "autocarri nostra", come = "vicino", testo = "I Fiat 18 BL portano più granate, e più in fretta." },
   { tipo = "retro", che = "tradotta loro", testo = "Un treno di rifornimenti." },
 ]
-vedi = ["duello_cannoni", "retrovie", "passerella", "colonna", "fiat_18bl", "fronte_vivo"]
+vedi = ["duello_cannoni", "bestie", "retrovie", "passerella", "colonna", "fiat_18bl", "fronte_vivo"]
 fonti = [
   "Wikipedia, Battaglia del solstizio: it.wikipedia.org/wiki/Battaglia_del_solstizio",
   "Wikipedia, Second Battle of the Piave River: en.wikipedia.org/wiki/Second_Battle_of_the_Piave_River",

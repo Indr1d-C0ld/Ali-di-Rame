@@ -1,4 +1,6 @@
 #include "nucleo/obiettivi.hpp"
+
+#include "nucleo/scuola.hpp"
 #include "nucleo/classifica.hpp"
 
 #include <algorithm>
@@ -32,6 +34,10 @@ const std::vector<Obiettivo>& Obiettivi::tutti() {
         {"ore_50", "Cinquanta ore sul libretto", "Cinquanta ore di volo di guerra.", 0, "minuti", 3000, I::tempo, 2, 50},
         {"km_1000", "Mille chilometri", "Mille chilometri, tutti sopra lo stesso fiume.", 0, "km", 1000, I::strada, 0, 1000},
         {"km_5000", "Da qui a Pechino", "Cinquemila chilometri, e il Piave è sempre lì sotto.", 0, "km", 5000, I::strada, 1, 5000},
+        {"lezione_1", "Alla lavagna", "Passate una lezione della scuola di volo.", 0, "lezioni", 1, I::lavagna, 0},
+        {"lezioni_10", "Tutto il quaderno", "Passate tutte e dieci le lezioni, brevetto compreso.", 0, "lezioni", 10, I::lavagna, 1, 10},
+        {"brevetto", "L'aquila sul petto", "Prendete il brevetto di pilota.", 0, "brevetto", 1, I::aquila, 1},
+        {"trenta", "Trenta, e il maestro tace", "Prendete trenta in tutte le lezioni.", 0, "trenta", 10, I::aquila, 2, 30},
         {"quota_4000", "Aria sottile", "Salite a 4000 metri.", 0, "quota", 4000, I::quota, 0, 4000},
         {"quota_5500", "Dove gela l'olio", "Salite a 5500 metri, senza ossigeno.", 0, "quota", 5500, I::quota, 2, 5500},
         {"svelto", "Duecentocinquanta all'ora", "Toccate i 250 km/h: in picchiata, e con le ali ancora al loro posto.", 0, "veloce", 250, I::sole, 1},
@@ -60,7 +66,7 @@ const std::vector<Obiettivo>& Obiettivi::tutti() {
         {"duello_10", "La storia rifatta", "Vincete dieci scontri del libro dei duelli.", 1, "duelli", 10, I::spade, 2, 10},
         {"ancillotto", "Perficitur igne", "Incendiate tutti e tre i palloni di Ancillotto: Fossalta, San Polo, Rustignè.", 1, "ancillotto", 3, I::pallone, 3},
         {"missione_1", "Agli ordini", "Portate a termine una missione scritta.", 1, "missioni", 1, I::foglio, 0},
-        {"missione_gioco", "Tutte quante", "Riuscite in tutte le missioni che vengono col gioco.", 1, "missioni_gioco", 8, I::foglio, 2},
+        {"missione_gioco", "Tutte quante", "Riuscite in tutte le missioni che vengono col gioco.", 1, "missioni_gioco", 14, I::foglio, 2},
         {"solstizio", "Solstizio", "Portate fino in fondo la campagna scritta del giugno 1918.", 1, "riuscita_solstizio_3_chi_torna_indietro", 1, I::ponte, 2},
         {"missione_vostra", "Ordine del giorno, firmato voi", "Scrivete una missione, salvatela e portatela a termine.", 1, "missioni_vostre", 1, I::pennello, 1},
         // --- i lavori
@@ -111,6 +117,9 @@ const std::vector<Obiettivo>& Obiettivi::tutti() {
         {"a12", "Contro mano", "Tornate a casa con lo SPAD XIII: l'elica gira al contrario, e il riduttore non perdona.", 3, "casa12", 1, I::aereo, 1, 12},
         {"a13", "Due manopole di legno", "Tornate a casa col Phönix D.II, e con tutte e due le estremità dell'ala.", 3, "casa13", 1, I::aereo, 1, 13},
         {"a14", "Il bebè", "Tornate a casa col Nieuport 11, che nel 1917 era già un pezzo da museo.", 3, "casa14", 1, I::aereo, 1, 14},
+        {"a15", "Senza scorta", "Tornate a casa col Pomilio PE, che andava di là da solo perché era più svelto di chi lo inseguiva.", 3, "casa15", 1, I::aereo, 0, 15},
+        {"a16", "Harry Tate", "Tornate a casa con l'R.E.8, che gli inglesi chiamavano come un comico di varietà, per la rima.", 3, "casa16", 1, I::aereo, 0, 16},
+        {"a17", "Il leone di San Marco", "Tornate a casa con lo SVA 5: chi lo inseguiva lo vedeva rimpicciolire.", 3, "casa17", 1, I::aereo, 1, 17},
         {"tutti_gli_aerei", "Collaudatore", "Tornate a casa con tutti gli aerei del gioco.", 3, "aerei", AEREI_IN_VOLO, I::tenda, 2},
         // --- la pellaccia
         {"senza_motore", "Aliante", "Posatevi interi dopo almeno trenta secondi a motore spento.", 4, "planate", 1, I::elica_ferma, 1},
@@ -150,7 +159,7 @@ const std::vector<Obiettivo>& Obiettivi::tutti() {
 }
 
 bool Obiettivi::massimo(const std::string& k) {
-    static const std::set<std::string> M{"missioni_gioco", "toppe_mie", "vita_mia", "consegna", "ancillotto", "dieci", "primo", "bollettino", "quota", "veloce", "carico_casa", "serie", "vinte_volo", "fusti_volo", "buchi", "pezzi", "medaglie", "promozioni", "capitano", "comando", "trasferito", "licenza", "pittura", "pace", "elenco", "aerei", "lavori", "bandiere"};
+    static const std::set<std::string> M{"lezioni", "brevetto", "trenta", "missioni_gioco", "toppe_mie", "vita_mia", "consegna", "ancillotto", "dieci", "primo", "bollettino", "quota", "veloce", "carico_casa", "serie", "vinte_volo", "fusti_volo", "buchi", "pezzi", "medaglie", "promozioni", "capitano", "comando", "trasferito", "licenza", "pittura", "pace", "elenco", "aerei", "lavori", "bandiere"};
     return M.contains(k);
 }
 void Obiettivi::metti(std::map<std::string, double>& m, const std::string& k, double v) const {
@@ -310,6 +319,18 @@ void Obiettivi::chiudi(const Volata& v, int assi) {
     for (int i = 0; i < AEREI_IN_VOLO; ++i) aerei += conto("casa" + std::to_string(i)) > 0;
     for (int i = 0; i < COMPITI; ++i) lavori += conto("ok" + std::to_string(i)) > 0;
     scrivi("aerei", aerei), scrivi("lavori", lavori), guarda();
+}
+
+void Obiettivi::scuola(const Pagelle& p) {
+    int passate = 0, trenta = 0;
+    for (int i = 0; i < Lezione::QUANTE; ++i) {
+        const int v = p.migliore(static_cast<Lezione::Tema>(i));
+        passate += v >= Lezione::SUFFICIENTE, trenta += v >= 30;
+    }
+    if (passate) scrivi("lezioni", passate);
+    if (trenta) scrivi("trenta", trenta);
+    if (p.migliore(Lezione::Tema::brevetto) >= Lezione::SUFFICIENTE) scrivi("brevetto", 1);
+    guarda();
 }
 
 void Obiettivi::duello(int esito, const std::string& id) {

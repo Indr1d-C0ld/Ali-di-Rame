@@ -1,0 +1,90 @@
+# Una missione di Ali di Rame. I punti sono [latitudine, longitudine, quota in metri]; la prua è in gradi, 0 a nord e 90 a est; l'ora è quella del sole.
+# Vittorio Veneto, ottobre 1918. Giorni, luoghi e andamento della battaglia sono documentati; voli, ore, aerei e nomi delle pattuglie sono nostri. docs/ricerca/43_vittorio_veneto.md
+missione = 1
+titolo = "Vittorio Veneto 2. Il pane di Sernaglia"
+autore = "Ali di Rame"
+racconto = "28 ottobre 1918. Di là, attorno a Sernaglia, ci sono migliaia dei nostri, e dietro di loro il fiume senza un ponte. Pane e cartucce arrivano solo dall'aria. Sei ceste, una leva sola: bassi sulla piana, e contate il vento. Quelle che cadono lontano le raccoglie il nemico."
+bene = "Dai fossi qualcuno agita un elmetto. Stanotte mangiano, e domani si muovono."
+male = "Le ceste sono finite dove non poteva andarle a prendere nessuno. Hanno tenuto lo stesso, con quello che avevano."
+poi_bene = "veneto_3_la_strada_di_sacile"
+poi_male = "veneto_3_la_strada_di_sacile"
+data = "1918-10-28"
+ora = 11.00
+tempo = 0
+retrovie = true
+
+[voi]
+aereo = "sva5"
+campo = "S. Pelagio"
+da_terra = false
+punto = [45.8000, 12.1300, 900]
+prua = 0
+carico = -1
+compagni = 0
+[[voi.rotta]]
+punto = [45.8400, 12.1300, 500]
+nome = "il Montello"
+[[voi.rotta]]
+punto = [45.8740, 12.1250, 300]
+nome = "la piana di Sernaglia"
+
+[[volo]]
+nome = "Hanriot di copertura"
+aereo = "hanriot_hd1"
+quanti = 2
+bravura = 0.60
+punto = [45.7990, 12.1290, 1300]
+prua = 0
+fa = "scorta"
+di = "voi"
+
+[[volo]]
+nome = "Caccia da nord"
+aereo = "albatros_d3_oef153"
+quanti = 2
+bravura = 0.45
+punto = [45.9600, 12.1700, 1900]
+prua = 200
+fa = "caccia"
+entra = 4.0
+
+[[terra]]
+che = "fanteria"
+nome = "I nostri di là"
+nostra = true
+punto = [45.8690, 12.1200]
+arriva = [45.8760, 12.1290]
+quanti = 8
+
+[[terra]]
+che = "nido"
+nome = "La mitragliatrice di Falzè"
+nostra = false
+punto = [45.8640, 12.1620]
+prua = 270
+
+[[terra]]
+che = "contraerea"
+nome = "Contraerea di Pieve di Soligo"
+nostra = false
+punto = [45.8950, 12.1650]
+prua = 200
+quanti = 3
+
+[[scopo]]
+che = "rifornisci"
+punto = [45.8735, 12.1245]
+raggio = 450
+quanti = 3
+testo = "Far arrivare almeno tre ceste ai nostri di Sernaglia"
+
+[[evento]]
+quando = "vicino"
+punto = [45.8735, 12.1245]
+raggio = 3000
+testo = "La piana è davanti. Bassi, e la leva un momento prima di essere sopra"
+
+[[evento]]
+quando = "scopo"
+scopo = 1
+testo = "Tre ceste sono a posto. Quello che resta, se potete, sullo stesso campo"

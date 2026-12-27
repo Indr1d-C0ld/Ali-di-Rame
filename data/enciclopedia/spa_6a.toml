@@ -1,0 +1,39 @@
+titolo = "SPA 6A"
+occhiello = "SEI CILINDRI IN LINEA, AD ACQUA"
+capitolo = "Motori"
+ordine = 31
+dati = [
+  ["Cilindri", "6, in fila", "F"],
+  ["Potenza", "da 205 a 220 CV", "F"],
+  ["Giri", "1.600 al minuto", "F"],
+  ["Elica", "due pale, 2,75 m", "F"],
+  ["Raffreddamento", "ad acqua, radiatore nel muso", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "sva5", come = "motore", testo = "Sullo SVA 5. Il cofano è stretto quanto i cilindri." },
+  { tipo = "aereo", che = "sva5", come = "muso", testo = "Il radiatore a nido d'ape chiude il muso." },
+  { tipo = "aereo", che = "sva5", come = "moto", testo = "Al minimo e poi su di giri. Invio per ingrandire e sentirlo." },
+]
+vedi = ["sva5", "fiat_a12", "liquidi", "elica"]
+fonti = [
+  "Their Flying Machines, Ansaldo S.V.A.5 (Flight 1918; Jane's; Green; Davilla; Kondratiev): flyingmachines.ru/Site2/Crafts/Craft32953.htm",
+  "Wikipedia, Ansaldo SVA: en.wikipedia.org/wiki/Ansaldo_SVA e it.wikipedia.org",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Il motore dello SVA. Sei cilindri uno dietro l'altro danno un muso sottile, e l'aereo ne ricava la sua velocità.
+"""
+
+[[sezioni]]
+titolo = "Che cosa vuol dire"
+testo = """
+Il radiatore sta proprio davanti: chi vi tira di fronte lo trova prima di voi. Con l'acqua a terra restano pochi minuti di motore.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+Da freddo vuole il suo tempo. Se togliete i tacchi prima che l'acqua sia tiepida, può tossire in corsa.
+"""

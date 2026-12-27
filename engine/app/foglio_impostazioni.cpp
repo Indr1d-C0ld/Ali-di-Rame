@@ -663,7 +663,7 @@ const std::array<FoglioPausa::Riga, 9> FoglioPausa::VOCI{{
     {"Albo del fronte", "F4", Fa::albo},
     {"Il rapporto fin qui", "Invio, in volo", Fa::rapporto},
     {"Da capo", "", Fa::da_capo},
-    {"Si torna agli ordini", "il volo si interrompe", Fa::ordini},
+    {"Si lascia il volo", "e non conta", Fa::ordini},
     {"Si chiude il gioco", "", Fa::esci},
 }};
 namespace { constexpr Rettangolo PAUSA{330, 116, 300, 306}; }

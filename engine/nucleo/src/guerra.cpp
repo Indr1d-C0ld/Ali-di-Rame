@@ -27,7 +27,7 @@ const std::vector<Postazione>& anagrafe() {
             if (r.tipo != Retro::batteria && r.tipo != Retro::deposito) continue;
             Postazione b;
             b.chi = r.chi, b.deposito = r.tipo == Retro::deposito, b.nostra = r.nostra, b.finta = r.finta, b.coperta = r.coperta, b.p = r.p, b.prua = r.prua, b.quanti = r.quanti, b.dal = r.dal, b.al = r.al, b.seme = r.seme;
-            b.linea = std::abs(Teatro::piave().dal_fronte(b.p.x, b.p.y)), b.media = !b.deposito && b.quanti == 4 && casuale(b.seme, 5, 1) < 0.36;           // un pezzo su quattro, o poco più [S]
+            b.linea = std::abs(Teatro::piave().dal_fronte(b.p.x, b.p.y)), b.media = !b.deposito && bocca_di(pezzo_di(b.nostra, b.quanti, b.seme)).pesante;           // un pezzo su quattro, o poco più [S]
             v.push_back(b);
         }
         std::sort(v.begin(), v.end(), [](const Postazione& a, const Postazione& b) { return a.dal != b.dal ? a.dal < b.dal : a.chi < b.chi; });
@@ -56,23 +56,59 @@ const Postazione* Linee::trova(std::int64_t chi) const {
 }
 Postazione* Linee::trova(std::int64_t chi) { return const_cast<Postazione*>(static_cast<const Linee*>(this)->trova(chi)); }
 
+bool rive(V3 p, V3 verso, V3& a, V3& b) {
+    const Teatro& te = Teatro::piave();
+    const V3 l{-verso.y, verso.x, 0};
+    double meglio = -1e9;
+    for (int j = 0; j < 9; ++j)
+        for (int g = 0; g < 4; ++g) {
+            const V3 c = p + l * ((j % 2 ? 1 : -1) * ((j + 1) / 2) * 110.0), d = verso * std::cos((g - 1.5) * 0.16) + l * std::sin((g - 1.5) * 0.16);
+            double da = -1e9;
+            bool in = false;
+            for (double s = -640; s <= 640; s += 8) {
+                const V3 q = c + d * s;
+                const bool acqua = te.terreno(q.x, q.y) == Terreno::acqua;
+                if (acqua && !in) da = s;
+                if (!acqua && in && da > -640) if (const double w = s - da, voto = (w < 100 ? w : 30 - (w - 100)) - 2.0 * j; w > 32 && voto > meglio) meglio = voto, a = c + d * (da - 9), b = c + d * (s + 5);
+                in = acqua;
+            }
+        }
+    return meglio > -1e8;
+}
+bool Passerella::gettata(int g, double ora) const {
+    const double h = (g - giorno_di(1918, 10, 24)) * 24.0 + ora;
+    return retta.empty() ? g >= dal : h >= retta.front()[0];
+}
+bool Passerella::in_piedi(int g, double ora) const {
+    const double h = (g - giorno_di(1918, 10, 24)) * 24.0 + ora;
+    return retta.empty() || std::any_of(retta.begin(), retta.end(), [&](const auto& x) { return h >= x[0] && h < x[1]; });
+}
 const std::vector<Passerella>& passaggi() {
     static const std::vector<Passerella> P = [] {
         const int a = giorno_di(1918, 6, 15), b = giorno_di(1918, 6, 23), c = giorno_di(1918, 10, 26), d = giorno_di(1918, 11, 1);
         std::vector<Passerella> v{{"Falzè", 45.858, 12.172, false, a, b, {}}, {"Villa Jacur", 45.848, 12.195, false, a, b, {}}, {"Nervesa", 45.822, 12.225, false, a, b, {}}, {"Tezze", 45.798, 12.290, false, a, b, {}},
             {"Cimadolmo", 45.782, 12.345, false, a, b, {}}, {"Salettuol", 45.774, 12.325, false, a, b, {}}, {"Candelù", 45.752, 12.405, false, a, b, {}}, {"Saletto", 45.735, 12.430, false, a, b, {}},
             {"Fagarè", 45.712, 12.462, false, a, b, {}}, {"Zenson", 45.684, 12.508, false, a, b, {}}, {"S. Donà", 45.632, 12.560, false, a, b, {}},
-            {"Vidor", 45.858, 12.040, true, c, d, {}}, {"Fontana del Buoro", 45.862, 12.120, true, c, d, {}}, {"Falzè", 45.858, 12.172, true, c, d, {}}, {"Nervesa", 45.822, 12.225, true, c, d, {}},
-            {"Ponte della Priula", 45.812, 12.255, true, c, d, {}}, {"le grave di Papadopoli", 45.774, 12.365, true, c - 2, d, {}}};
+            {"Vidor", 45.858, 12.040, true, c, d, {}, 0, {{126, 240}}}, {"Fontana del Buoro", 45.862, 12.120, true, c, d, {}, 0, {{73.5, 80}, {122, 240}}}, {"Falzè", 45.858, 12.172, true, c, d, {}, 0, {{74, 74.6}, {130, 240}}},
+            {"Nervesa", 45.822, 12.225, true, c, d, {}, 0, {{75, 76}, {136, 240}}}, {"Ponte della Priula", 45.812, 12.255, true, c, d, {}, 0, {{77, 78.5}, {129, 240}}},
+            {"le grave di Papadopoli", 45.774, 12.365, true, c - 2, d, {}, 0, {{2, 30}, {69, 240}}},
+            {"Pederobba", 45.875, 11.972, true, c, d, {}, 0, {{75, 81}, {100.5, 105.25}, {124, 240}}}, {"Casa Biadene", 45.857, 12.083, true, c, d, {}, 0, {{71.5, 81.5}, {97, 103.5}, {127, 240}}},
+            {"Salettuol", 45.776, 12.322, true, c, d, {}, 0, {{84, 240}}}, {"Salgareda", 45.703, 12.478, true, c + 4, d, {}, 0, {{150, 240}}}, {"Romanziol", 45.668, 12.535, true, c + 4, d, {}, 0, {{150, 240}}},
+            {"S. Donà", 45.632, 12.560, true, c + 4, d, {}, 0, {{150, 240}}}, {"Revedoli", 45.560, 12.660, true, c + 4, d, {}, 0, {{152, 240}}}};
         const Teatro& te = Teatro::piave();
         for (auto& x : v) {                              // sul filo della linea, che qui è il fiume
             const V3 q = te.da_geo(x.lat, x.lon);
             double meglio = 1e18;
+            V3 corre{1, 0, 0};
             for (std::size_t i = 0; i + 1 < te.fronte.n.size(); ++i) {
                 const V3 m{te.fronte.n[i].x, te.fronte.n[i].y, 0}, n{te.fronte.n[i + 1].x, te.fronte.n[i + 1].y, 0}, l = n - m;
                 const V3 w = m + l * std::clamp(punto(V3{q.x, q.y, 0} - m, l) / std::max(1.0, punto(l, l)), 0.0, 1.0);
-                if (const double e = piano_(w, q); e < meglio) meglio = e, x.p = w, x.metro = te.fronte.n[i].s + piano_(m, w);
+                if (const double e = piano_(w, q); e < meglio) meglio = e, x.p = w, x.metro = te.fronte.n[i].s + piano_(m, w), corre = unita(l);
             }
+            V3 a_, b_;
+            const V3 traverso = V3{-corre.y, corre.x, 0} * ((te.dal_fronte(x.p.x - 400 * corre.y, x.p.y + 400 * corre.x) > 0) == x.nostro ? -1.0 : 1.0);      // da casa verso il nemico
+            if (rive(x.p, traverso, a_, b_)) x.a = a_, x.b = b_, x.p = (a_ + b_) * 0.5;
+            else x.a = x.p - traverso * 30, x.b = x.p + traverso * 30;
         }
         return v;
     }();
@@ -101,7 +137,7 @@ bool aperta(const Linee& t, int i, int g) {
 bool su(const Linee& t, int i, int g, double ora) {
     const auto& p = passaggi();
     if (i < 0 || S(i) >= p.size() || !aperta(t, i, g)) return false;
-    return S(i) >= t.rotto.size() || t.rotto[S(i)] <= g * 24.0 + ora;
+    return p[S(i)].in_piedi(g, ora) && (S(i) >= t.rotto.size() || t.rotto[S(i)] <= g * 24.0 + ora);
 }
 
 const Postazione* vicino(const Linee& t, V3 p, double entro, bool degli_alleati, bool deposito, double nota) {

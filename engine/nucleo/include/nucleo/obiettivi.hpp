@@ -10,9 +10,11 @@
 
 namespace kots {
 
+struct Pagelle;
+
 enum class Icona : std::uint8_t {
     aereo, croce, pallone, macchina, bomba, treno, ponte, campo, foglio, piccione, paracadute, spia, segnali, cannone, luna, neve, pioggia, sole, quota, peso, tempo, strada, elica_ferma, ruota, toppe, cerotto, seta, proiettile,
-    mirino, cuneo, capo, occhio, medaglia, spalline, comando, licenza, valigia, pace, elenco, asso, coppia, terno, tenda, secchio, pennello, spade, rosa, bandiera, fusto, catasta, vapore, razzo, vampa, moschetto, carta
+    mirino, cuneo, capo, occhio, medaglia, spalline, comando, licenza, valigia, pace, elenco, asso, coppia, terno, tenda, secchio, pennello, spade, rosa, bandiera, fusto, catasta, vapore, razzo, vampa, moschetto, carta, lavagna, aquila
 };
 struct Obiettivo {
     const char* chiave;
@@ -45,6 +47,7 @@ public:
     void carriera(const Carriera& c);                          // il grado, l'incarico, le medaglie
     void duello(int esito, const std::string& id = {});                                    // 1 vinto
     void missione(int esito, const std::string& id);           // 1 riuscita; id "missione:" e il nome: con la barra non l'ha scritta chi gioca
+    void scuola(const Pagelle& p);                             // lezioni passate, brevetto, trenta
     std::vector<int> nuovi;                                    // appena presi: da annunciare, e poi da togliere
 
 private:

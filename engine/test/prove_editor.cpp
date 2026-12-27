@@ -30,7 +30,7 @@ TEST_CASE("editor: le missioni del gioco reggono, e chi chiede l'impossibile vie
         for (const auto& g : m.guasti()) FAIL_CHECK(m.titolo << ": " << g.testo);
         ++quante;
     }
-    CHECK(quante == 8);
+    CHECK(quante == 14);
     auto m = Scenario::leggi(std::string(KOTS_DATI) + "/missioni/solstizio_2_i_ponti.toml");
     auto avverte = [&] {
         for (const auto& g : m.guasti()) if (g.testo.find("Servono le bombe") != std::string::npos) return !g.grave;

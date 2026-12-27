@@ -1,0 +1,39 @@
+titolo = "R.A.F. 4a"
+occhiello = "DODICI CILINDRI A V, AD ARIA"
+capitolo = "Motori"
+ordine = 16
+dati = [
+  ["Cilindri", "12, in due file", "F"],
+  ["Potenza", "da 140 a 150 CV", "F"],
+  ["Giri del motore", "1.800 al minuto", "S"],
+  ["Giri dell'elica", "la metà", "S"],
+  ["Raffreddamento", "ad aria, senza acqua", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "re8", come = "motore", testo = "Sull'R.E.8. Le alette dei cilindri stanno tutte nel vento." },
+  { tipo = "aereo", che = "re8", come = "muso", testo = "L'elica ha quattro pale." },
+  { tipo = "aereo", che = "re8", come = "moto", testo = "Al minimo e poi su di giri. Invio per ingrandire e sentirlo." },
+]
+vedi = ["re8", "liquidi", "elica", "hispano_8a"]
+fonti = [
+  "Their Flying Machines, RAF R.E.8 (Hare; Bruce; Mason; King; Tapper): flyingmachines.ru/Site2/Crafts/Craft25546.htm",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Dodici cilindri fermi, raffreddati dall'aria come quelli di un rotativo. Niente radiatore, niente tubi, niente acqua da perdere.
+"""
+
+[[sezioni]]
+titolo = "Che cosa vuol dire"
+testo = """
+Un colpo che su un altro motore vuoterebbe il radiatore, qui rovina un cilindro solo. Il motore zoppica e porta a casa. L'olio però si può perdere come su tutti.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+Le fonti danno la potenza. I giri e il riduttore sono una stima, e l'elica rende quanto basta perché la salita torni con la prova del 1917.
+"""

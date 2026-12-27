@@ -18,7 +18,7 @@ namespace {
 std::size_t S(int i) { return static_cast<std::size_t>(i); }
 constexpr Rettangolo LIBRO{12, 12, 574, 516}, PAGINA{598, 12, 350, 516}, FOTO{612, 58, 322, 136}, SCHIZZO{28, 334, 544, 164};
 constexpr int X0 = 28, X1 = 572, PRIMA = 70, PASSO_RIGA = 23, PX0 = 612, PX1 = 934, PRIMO_ASSO = 84, PASSO_ASSO = 15, ASSI_IN_VISTA = 20, SCONTRI_IN_VISTA = 11, VOCI_Y = 404;
-const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik D.I", "UFAG C.I", "SPAD VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD XIII", "Phönix D.II", "Nieuport 11"};
+const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik D.I", "UFAG C.I", "SPAD VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5"};
 static_assert(std::size(AEREO) == AEREI_IN_VOLO);
 const char* const VOCE[]{"il vostro aereo", "giorno", "comincia", "quota", "gregari per parte"};
 
@@ -435,7 +435,7 @@ void LibroDeiDuelli::scheda_sfida(Tela& t) {
     y += 45, y = scrive(t, piccolo_, y, "In rosso quello che dicono le fonti, in bruno la stima.", grigio, 1) + 6;
     y = scrive(t, piccolo_, y, "Potete incontrarlo dal " + data_scritta(assi_[S(asso_)].quando.front().da) + " al " + data_scritta(assi_[S(asso_)].quando.back().a) + ". Lo scontro è inventato: lui, il giorno e il suo aereo no.", ink, 3) + 4;
     const auto s = conti_.somma("sfida:" + p.nome);
-    if (s.volte) y = scrive(t, piccolo_, y, f(s.volte == 1 ? "Una sfida" : "%.0f sfide", s.volte) + f(", vinte %.0f, perse %.0f", s.vinti, s.persi) + (s.svelto ? f(". La più breve vinta in %.0f secondi.", s.svelto) : ".") + (s.svelto_lento ? f(" Al rallentatore, in %.0f.", s.svelto_lento) : ""), CIELO.in(1), 2) + 4;
+    if (s.volte) y = scrive(t, piccolo_, y, f(s.volte == 1 ? "Una sfida" : "%.0f sfide", s.volte) + f(", vinte %.0f, perse %.0f", s.vinti, s.persi) + (s.svelto ? f(". La più breve vinta in %.0f secondi.", s.svelto) : ".") + (s.svelto_lento ? f(" Al rallentatore o con gli aiuti, in %.0f.", s.svelto_lento) : ""), CIELO.in(1), 2) + 4;
     if (y < 436) confronto(t, y, s_.aereo, o.aereo, s_.giorno);
 }
 

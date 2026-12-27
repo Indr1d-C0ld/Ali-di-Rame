@@ -45,6 +45,7 @@ int Scena::schiera(Divisa d, int quanti, V3 da, V3 a, std::uint64_t seme) {
     r.da = da, r.a = a;
     const double pr = std::atan2(a.y - da.y, a.x - da.x);
     const V3 av{std::cos(pr), std::sin(pr), 0}, si{-av.y, av.x, 0};
+    for (const auto& k : ponti) if (const V3 m = (k.a + k.b) * 0.5 - da; std::abs(punto(m, si)) < 6 && punto(m, av) > 0 && punto(m, av) < norma(a - da) + 80) r.larghezza = 1.5;      // si passa sulle tavole: file strette
     for (int i = 0; i < quanti; ++i) {
         Uomo u(d, seme * 100 + static_cast<std::uint64_t>(i));
         u.drappello = static_cast<int>(drappelli.size()), u.fila = i, u.zaino = u.seme % 4 != 0;

@@ -388,6 +388,7 @@ public:
     int chi_guida() const { return in_se(0) || !in_se(3) ? 0 : 3; }      // se il primo non ce la fa, prende il volante il secondo
     double braccia() const { const double a = in_se(0) || !in_se(3) ? pilota.forza_braccia() : 0.0; return in_se(3) ? std::min(1.6, std::max(a, seguito[1].forza_braccia()) + 0.6 * std::min(a, seguito[1].forza_braccia())) : a; }
     double piede(int lato) const { const double a = in_se(0) || !in_se(3) ? pilota.forza_gamba(lato) : 0.0; return in_se(3) ? std::max(a, seguito[1].forza_gamba(lato)) : a; }
+    bool mai_inceppa = false, nastri_senza_fine = false;      // gli sconti di chi impara (nucleo/grado.hpp): solo sull'aereo di chi gioca
     double carico = 1.0;           // g sull'asse z del corpo
     double alfa = 0, beta = 0, velocita = 0;   // rad, rad, m/s rispetto all'aria
     double tempo = 0.0;

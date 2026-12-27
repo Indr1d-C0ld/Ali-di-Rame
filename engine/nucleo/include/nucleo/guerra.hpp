@@ -54,9 +54,22 @@ struct Postazione {                    // una batteria o un deposito, coi suoi c
     double in_piedi() const { return std::max(0.0, quanti - fuori); }
 };
 
-// Le passerelle delle due battaglie: undici punti in giugno, sei in ottobre
-struct Passerella { const char* dove; double lat, lon; bool nostro; int dal, al; V3 p; double metro = 0; };
+// Le passerelle delle due battaglie: undici punti in giugno, tredici in ottobre
+struct Passerella {
+    const char* dove;
+    double lat, lon;
+    bool nostro;
+    int dal, al;
+    V3 p;
+    double metro = 0;
+    std::vector<std::array<double, 2>> retta{};      // da quando a quando è rimasta in piedi, ore dalla mezzanotte del 24 ottobre 1918; vuoto: sempre, da dal ad al (docs/ricerca/43_vittorio_veneto.md)
+    V3 a{}, b{};                       // le due rive: a è quella di chi l'ha gettata
+    bool gettata(int g, double ora) const;           // qualcuno ci ha già messo delle barche
+    bool in_piedi(int g, double ora) const;          // prima dei danni di questa guerra
+};
 const std::vector<Passerella>& passaggi();
+// Di traverso al fiume, attorno a un punto: il ramo d'acqua più largo sotto i cento metri. a sta dalla parte da cui viene «verso»
+bool rive(V3 p, V3 verso, V3& a, V3& b);
 
 struct GiornoTerra {                   // [0] alleati, [1] austro-ungarici
     double colpi[2]{};
@@ -85,6 +98,7 @@ struct Linee {
 struct Convoglio {                     // una fila di carri, di autocarri, o un treno
     std::int64_t da = 0, a_chi = 0;
     bool nostra = true, motori = false, treno = false, vuoto = false;
+    bool fanti = false, sparsi = false;      // uomini a piedi: in colonna, o in ordine sparso davanti alla linea
     std::vector<V3> via;
     double parte = 21, vel = 1.25;     // ore solari, m/s
     int carri = 6, colpi = 0;          // le granate che porta
@@ -116,6 +130,7 @@ bool aperta(const Linee& t, int passaggio, int g);              // quel giorno s
 bool su(const Linee& t, int passaggio, int g, double ora);      // la passerella c'è, a quell'ora?
 // Il bersaglio nemico più vicino a un punto, fra quelli conosciuti almeno così tanto
 const Postazione* vicino(const Linee& t, V3 p, double entro, bool degli_alleati, bool deposito, double nota = 0);
+std::vector<V3> strada(V3 da, V3 a);                         // per le strade della carta; dove non ce n'è, dritto
 std::vector<Convoglio> convogli(const Linee& t, int g, std::uint64_t seme);
 double razione(int g, bool nostra);                             // colpi per pezzo al giorno che i comandi vorrebbero
 }  // namespace guerra

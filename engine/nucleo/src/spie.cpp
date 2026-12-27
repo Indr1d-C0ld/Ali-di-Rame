@@ -118,7 +118,7 @@ void Sortita::prepara_spie(Scena& z) {
             break;
         case Compito::paracadute: agente = Agente::a_bordo; break;
         case Compito::piccioni: carica(3, 9); break;
-        case Compito::volantini: carica(aereo_biposto(ordine.aereo) ? 14 : 6, 5); break;
+        case Compito::volantini: carica(aereo_biposto(ordine.aereo) || aereo_solitario(ordine.aereo) ? 14 : 6, 5); break;
         case Compito::segnali: carica(0, 0); break;
         default: break;
     }
@@ -127,6 +127,10 @@ void Sortita::prepara_spie(Scena& z) {
 // ---------------------------------------------------------------- la leva
 
 bool Sortita::leva_diversa(const Scena& z) const {
+    if (ordine.scenario) {                         // le ceste di viveri: la leva è loro solo dove servono, altrove restano le bombe
+        const auto& s = ordine.scenario->scopi;
+        return carichi_ > 0 && std::any_of(s.begin(), s.end(), [&](const auto& q) { return q.che == Scenario::Scopo::Che::rifornisci && piano(z.corpi[0].pos, q.p) < 2600; });
+    }
     if (ordine.compito == Compito::piccioni || ordine.compito == Compito::volantini) return carichi_ > 0;
     return ordine.compito == Compito::paracadute && agente == Agente::a_bordo && piano(z.corpi[0].pos, ordine.meta) < 2600;
 }
@@ -159,6 +163,14 @@ bool Sortita::tira_la_leva(Scena& z) {
         z.lanci.push_back(l), v.scende_l_osservatore(), agente = Agente::appeso, agente_da_ = 0;
         fatti.push_back({Azione::servizio, 3, "Via dalla botola", f("a %.0f metri, ", v.pos.z) + Teatro::piave().dove(v.pos.x, v.pos.y)});
         dillo("è fuori. La seta si apre… "), a_casa = true;
+        return true;
+    }
+    if (ordine.scenario) {
+        Lancio l = da_bordo(v, Lancio::Che::cesta);
+        l.seme = ordine.seme * 13 + S(++lanciati_);
+        z.lanci.push_back(l), --carichi_;
+        dillo(carichi_ ? f(carichi_ == 1 ? "via la cesta. Ne resta una" : "via la cesta. Ne restano %.0f", carichi_) : std::string("era l'ultima cesta"));
+        if (lanciati_ == 1) fatti.push_back({Azione::servizio, 2, "La prima cesta di viveri", Teatro::piave().dove(v.pos.x, v.pos.y)});
         return true;
     }
     const V3 giu = cadrebbe(z);

@@ -190,7 +190,7 @@ void Scena::serve_nidi(double dt) {
         if (v) {
             const V3 r = v->pos - n.pos;
             mira = v->pos + v->vel * (d / 640) + V3{0, 0, 0.5 * G0 * (d / 640) * (d / 640)};
-            n.err = n.err * 0.985 + V3{caso.uniforme(-1, 1), caso.uniforme(-1, 1), caso.uniforme(-1, 1)} * (d * 0.0230);   // l'anticipo a occhio su chi passa a cinquanta metri al secondo: otto metri di errore ogni cento [S]
+            n.err = n.err * 0.985 + V3{caso.uniforme(-1, 1), caso.uniforme(-1, 1), caso.uniforme(-1, 1)} * (d * 0.0230 * n.imprecisa);   // l'anticipo a occhio su chi passa a cinquanta metri al secondo: otto metri di errore ogni cento [S]
             const V3 m = mira + n.err - n.bocca();
             pr = std::atan2(m.y, m.x), el = std::clamp(std::atan2(m.z, std::hypot(m.x, m.y)), -0.1, 1.25), mira = v->pos, (void)r;
         }
@@ -252,11 +252,12 @@ void Scena::guerra(const std::vector<Tiro>& o, const std::vector<Convoglio>& con
     ordini = o, letto_ = 0, aperti_.clear();
     const double adesso = ora();
     for (const auto& c : convogli) {
-        const double passo_ = c.treno ? 9.8 : c.motori ? 21.0 : 13.5, coda = passo_ * c.carri;
+        const double passo_ = c.treno ? 9.8 : c.motori ? 21.0 : c.fanti ? 9.5 : 13.5, coda = c.sparsi ? 55.0 * (c.carri / 4) : passo_ * c.carri;
         if (c.via.size() < 2 || c.arriva() + coda / c.vel / 3600 < adesso - 0.4 || c.parte > adesso + 4) continue;
         Retrovia r;
         r.tipo = Retro::convoglio, r.nostra = c.nostra, r.quanti = c.carri, r.raggio = coda / 2 + 8, r.seme = static_cast<std::uint32_t>(c.da * 2654435761u >> 7) + static_cast<std::uint32_t>(c.parte * 1000);
-        r.marcia = {c.via, (c.parte - adesso) * 3600 + t, c.vel, c.treno, c.motori, c.vuoto, -1};
+        r.marcia = {c.via, (c.parte - adesso) * 3600 + t, c.vel, c.treno, c.motori, c.vuoto, -1, c.fanti, c.sparsi, c.fanti && !c.sparsi};
+        if (c.sparsi) r.raggio = std::max(r.raggio, 150.0);
         r.p = c.via.front(), r.prua = 0;
         retrovie.push_back(std::move(r));
     }
@@ -265,6 +266,33 @@ void Scena::guerra(const std::vector<Tiro>& o, const std::vector<Convoglio>& con
 // Chi è in marcia va avanti finché può. Un carro a pezzi in mezzo alla strada ferma chi gli sta dietro; un treno colpito si ferma tutto
 void Scena::marcia(double dt) {
     for (auto& r : retrovie) {
+        if (r.montata)
+            for (std::size_t i = 0; i < r.cose.size(); ++i) {
+                auto& c = r.cose[i];
+                if (c.tipo == Arredo::piazzola) c.rinculo = std::max(0.0, c.rinculo - dt / (c.pezzo == Pezzo::c149_35 ? 3.2 : 0.9)), c.paura = std::max(0.0, c.paura - dt);
+                if (c.tipo == Arredo::plotone) {
+                    c.paura = std::max(0.0, c.paura - dt);
+                    if (!c.a_piedi()) continue;
+                    for (const auto& v : corpi) {            // solo chi viene loro addosso basso, e non è dei loro
+                        if (v.lontano || v.a_terra || v.pos.z > 140 || e_italiana(v.scheda().nazione) == r.nostra) continue;
+                        const V3 l = c.pos - v.pos;
+                        const double d = std::hypot(l.x, l.y);
+                        if (d < 420 && punto(l, v.vel) > 0.75 * d * norma(v.vel) && altrove_.uniforme() < dt * 1.1) c.paura = std::max(c.paura, altrove_.uniforme(10, 24));
+                    }
+                    if (!c.sparsi) c.scarto += std::clamp(((c.paura > 0 || c.caduti) && c.pos.z < 0.3 ? 1.0 : 0.0) - c.scarto, -0.30 * dt, 1.3 * dt);      // sul ponte non c'è dove buttarsi
+                    continue;
+                }
+                if (!c.bestie()) continue;
+                c.paura = std::max(0.0, c.paura - dt);
+                if (c.rotta > 0.6) continue;
+                for (const auto& v : corpi) {                // un motore che arriva basso
+                    if (v.lontano || v.a_terra || v.pos.z > 70) continue;
+                    const double d = std::hypot(v.pos.x - c.pos.x, v.pos.y - c.pos.y);
+                    if (d < 90 && altrove_.uniforme() < dt * 1.2 * (1 - d / 110) && r.spaventa(i, altrove_.uniforme(6, 16), altrove_)) cronaca.scrivi(5001, "i cavalli hanno preso paura: un carro si rovescia nel fosso", Evento::Peso::grave);
+                }
+                c.scarto += std::clamp((c.paura > 0 ? 1.0 : 0.0) - c.scarto, -0.35 * dt, 1.6 * dt);
+                if (c.paura > 0) c.fase += dt * (0.55 + 0.35 * std::sin(t * 2.1 + static_cast<double>(i)));      // pestano sul posto
+            }
         if (r.tipo != Retro::convoglio) continue;
         const V3 qui = corpi.empty() ? r.p : corpi[0].pos;      // senza nessuno in volo (le figure del libro) si marcia lo stesso
         auto& m = r.marcia;
@@ -289,28 +317,61 @@ void Scena::marcia(double dt) {
         const double d = std::hypot(r.p.x - qui.x, r.p.y - qui.y);
         const bool arrivata = m.avanti >= tutta;
         if (!r.montata) {
-            if (d > 7000 || (arrivata && m.avanti > tutta + 900 * m.vel)) continue;
+            if (d > (m.fanti ? 5000 : 7000) || (arrivata && m.avanti > tutta + 900 * m.vel)) continue;
             r.monta(Teatro::piave(), campagna);
-        } else if (d > 9500 && !r.arde && r.fuori() == r.gia) {      // lontana e intera: si smonta, e la si ritrova dove sarà
-            r.montata = false, r.cose.clear(), r.dietro.clear();
+        } else if (d > (m.fanti ? 6500 : 9500) && !r.arde && r.fuori() == r.gia && !r.uomini_a_terra()) {      // lontana e intera: si smonta, e la si ritrova dove sarà
+            r.montata = false, r.cose.clear(), r.dietro.clear(), r.di_lato.clear();
             continue;
         }
         const bool guasto = r.fuori() > 0;
         if (!arrivata && !(m.treno && guasto)) m.avanti += m.vel * dt;
         if (m.treno && guasto) continue;
+        if (m.sparsi) {                                   // a balzi: di corsa per ventisei metri, poi giù, mentre si alza chi sta accanto [S]
+            for (std::size_t i = 0; i < r.cose.size(); ++i) {
+                auto& c = r.cose[i];
+                if (c.caduti && c.scarto >= 1) continue;
+                const double giro = 26, corre = 9, mio = m.avanti + 7.3 * static_cast<double>(i % 4) + 13.0 * static_cast<double>(i / 4), dentro = std::fmod(mio, giro);
+                if ((c.paura > 0 || c.caduti) && !arrivata) r.dietro[i] += m.vel * dt;
+                double prua = 0;
+                const double s = std::min(tutta, mio - dentro + std::min(dentro / corre, 1.0) * giro - (mio - m.avanti)) - r.dietro[i];
+                const V3 prima = c.pos;
+                const V3 q = dove(s, prua);
+                c.prua = prua, c.pos = q + c.fianco() * r.di_lato[i];
+                const double fatti = norma(c.pos - prima);
+                const bool su = c.paura <= 0 && !c.caduti && !arrivata && dentro < corre;
+                c.fase += std::min(1.0, fatti), c.scarto += std::clamp((su ? 0.0 : 1.0) - c.scarto, -2.0 * dt, 2.0 * dt);
+            }
+            continue;
+        }
         double avanti = 1e18, spazio = 0;                 // di chi precede, se è fermo per sempre
         for (std::size_t i = 0; i < r.cose.size(); ++i) {
             auto& c = r.cose[i];
-            const bool rotta = c.rotta > 0.6 || c.bruciato > 0.4 || c.fuoco > 0.35;
-            if (rotta && !arrivata) r.dietro[i] += m.vel * dt;
+            const bool fanti = c.tipo == Arredo::plotone, rotta = fanti ? c.caduti != 0 : c.rotta > 0.6 || c.bruciato > 0.4 || c.fuoco > 0.35;      // chi ha dei caduti si ferma lì
+            const Ponte* sul = nullptr;                   // un ponte sotto i piedi, o la campata che manca due passi più in là
+            bool manca = false;
+            if (m.ponte)
+                for (const auto& k : ponti) {
+                    const V3 q = c.pos - k.a, d_ = k.asse();
+                    const double l = punto(q, d_), lato = std::abs(q.x * d_.y - q.y * d_.x), lungo = norma(k.b - k.a);
+                    if (lato > 4 || l < -9 || l > lungo + 3) continue;
+                    if (l > -2.6 && l < lungo + 2.6) sul = &k;
+                    const V3 poi = k.a + d_ * (l + 5.0);
+                    manca = l + 5.0 > 0 && l + 5.0 < lungo && !k.sopra(poi);
+                }
+            const bool ferma = !rotta && ((c.paura > 0 && (c.bestie() || (fanti && c.pos.z < 0.3))) || (fanti && c.scarto > 0.3) || manca);
+            if ((rotta || ferma) && !arrivata) r.dietro[i] += m.vel * dt;
             double s = std::min(m.avanti, tutta) - r.dietro[i];
             if (s > avanti - spazio) r.dietro[i] += s - (avanti - spazio), s = avanti - spazio;
-            if (rotta || avanti < 1e17) avanti = s, spazio = m.treno ? 9.8 : m.motori ? 10.0 : 8.5;
+            if (rotta || ferma || avanti < 1e17) avanti = s, spazio = m.treno ? 9.8 : m.motori ? 10.0 : c.tipo == Arredo::soma ? 3.8 : fanti ? 6.4 : 8.5;
             if (rotta) continue;
             double p0 = 0, p1 = 0;
             const V3 a = dove(s - 2.5, p0), b = dove(s + 2.5, p1), v = b - a, prima = c.pos;
             c.pos = dove(s, p0), c.prua = norma(v) > 0.5 ? std::atan2(v.y, v.x) : p0;
-            if (!m.treno) c.pos += V3{std::sin(c.prua), -std::cos(c.prua), 0} * 1.3;      // tengono la destra
+            if (fanti) {
+                if (!sul) c.pos += V3{std::sin(c.prua), -std::cos(c.prua), 0} * 1.3;
+                c.pos.z = sul ? sul->piano : m.ponte && Teatro::piave().terreno(c.pos.x, c.pos.y) == Terreno::acqua ? -0.55 : 0;      // sulle tavole; negli altri rami, a guado
+            } else if (!m.treno) c.pos += V3{std::sin(c.prua), -std::cos(c.prua), 0} * (1.3 + 1.5 * c.scarto);      // tengono la destra; chi ha paura scarta verso il fosso
+            c.prua -= 0.32 * c.scarto;
             c.fase += std::min(1.0, norma(c.pos - prima));
             if (!m.vuoto && !m.treno && c.fuoco > 0.6) salta(c);
         }
@@ -346,12 +407,14 @@ void Scena::spara_gli_ordini() {
             auto& r = retrovie[static_cast<std::size_t>(f.retro)];
             ++r.tiri;
             int k = 0, buoni = 0;
-            for (const auto& c : r.cose) buoni += c.tipo == Arredo::piazzola && c.rotta < 0.6;
+            const auto serve = [](const Cosa& c) { return c.tipo == Arredo::piazzola && c.rotta < 0.6 && c.paura <= 0; };      // coi serventi ai ricoveri il pezzo tace
+            for (const auto& c : r.cose) buoni += serve(c);
             if (r.montata) parte = buoni > 0;
-            for (const auto& c : r.cose)
-                if (c.tipo == Arredo::piazzola && c.rotta < 0.6 && k++ == n % std::max(1, buoni)) {
-                    const V3 dir = unita(c.asse() * 0.9 + V3{0, 0, 0.42});
-                    botti.push_back({t, c.pos + V3{0, 0, 1.1} + dir * 2.0, o.kg > 2 ? 2.2 : 0.6, static_cast<std::uint64_t>(r.seme) + static_cast<std::uint64_t>(r.tiri), true, dir});
+            for (auto& c : r.cose)
+                if (serve(c) && k++ == n % std::max(1, buoni)) {
+                    const V3 dir = c.dove_spara();
+                    c.rinculo = 1;
+                    botti.push_back({t, c.volata(), o.kg > 2 ? 2.2 : 0.6, static_cast<std::uint64_t>(r.seme) + static_cast<std::uint64_t>(r.tiri), true, dir});
                     break;
                 }
         }
@@ -389,10 +452,11 @@ void Scena::retro(double dt) {
         const int n = r.tiri++ % r.quanti;             // la salva: un pezzo dopo l'altro
         r.spara_a = t + (n == r.quanti - 1 ? altrove_.uniforme(70, 380) : altrove_.uniforme(0.5, 1.7));
         int k = 0;
-        for (const auto& c : r.cose)
-            if (c.tipo == Arredo::piazzola && k++ == n && c.rotta < 0.6) {
-                const V3 dir = unita(c.asse() * 0.9 + V3{0, 0, 0.42});
-                botti.push_back({t, c.pos + V3{0, 0, 1.1} + dir * 2.0, 0.6, static_cast<std::uint64_t>(r.seme) + static_cast<std::uint64_t>(r.tiri), true, dir});
+        for (auto& c : r.cose)
+            if (c.tipo == Arredo::piazzola && k++ == n && c.rotta < 0.6 && c.paura <= 0) {
+                const V3 dir = c.dove_spara();
+                c.rinculo = 1;
+                botti.push_back({t, c.volata(), bocca_di(c.pezzo).pesante ? 2.2 : 0.6, static_cast<std::uint64_t>(r.seme) + static_cast<std::uint64_t>(r.tiri), true, dir});
                 break;
             }
     }
@@ -463,6 +527,22 @@ void Scena::scoppio_sulle_cose(V3 p, double kg) {
     gruppi(p, 480, [&](std::vector<Cosa>& gruppo, bool& ancora) {
         for (auto& c : gruppo) {
             if (c.tipo == Arredo::telo || c.rotta >= 1) continue;
+            if (c.tipo == Arredo::plotone) {
+                const double lontana = std::hypot(p.x - c.pos.x, p.y - c.pos.y);
+                if (lontana < 45 + 45 * std::cbrt(kg)) c.paura = std::max(c.paura, altrove_.uniforme(12, 35));
+                if (lontana > c.raggio() + 12 * std::cbrt(kg)) continue;
+                for (int i = 0; i < Cosa::FANTI; ++i) {
+                    const double r_ = std::max(0.5, norma(c.mondo(c.fante(i)) - V3{p.x, p.y, 0})) / std::cbrt(kg);      // schegge: chi è steso ne prende un terzo [S]
+                    if (!(c.caduti >> i & 1) && altrove_.uniforme() < std::min(1.0, 5.5 / (r_ * r_)) * (c.steso(i) ? 0.35 : 1.0)) c.cade(i);
+                }
+                continue;
+            }
+            if (c.bestie() && c.rotta <= 0.6 && std::hypot(p.x - c.pos.x, p.y - c.pos.y) < 25 + 35 * std::cbrt(kg)) {
+                const bool nuova = c.paura <= 0;
+                c.paura = std::max(c.paura, altrove_.uniforme(12, 40));
+                if (nuova && c.tipo == Arredo::traino && altrove_.uniforme() < 1 / 12.0) c.rotta = 0.7, cronaca.scrivi(5001, "i cavalli hanno preso paura: un carro si rovescia nel fosso", Evento::Peso::grave);
+            }
+            if (c.tipo == Arredo::piazzola && kg > 0.25 && std::hypot(p.x - c.pos.x, p.y - c.pos.y) < 22 + 26 * std::cbrt(kg)) c.paura = std::max(c.paura, altrove_.uniforme(25, 60));      // giù nei ricoveri
             const double d = std::max(0.8, norma(V3{p.x - c.pos.x, p.y - c.pos.y, 0}) - 0.7 * std::max(c.semi.x, c.semi.y));
             const double danno = 5.5 * std::pow(kg, 2.0 / 3) / (d * d) * (c.tipo == Arredo::hangar ? 0.35 : c.tipo == Arredo::baracca ? 0.6 : c.tipo == Arredo::piazzola || c.tipo == Arredo::fossa || c.tipo == Arredo::ricovero ? 0.30 : c.tipo == Arredo::vagone ? 0.45 : c.tipo == Arredo::locomotiva ? 0.15 : c.tipo == Arredo::villa || c.tipo == Arredo::barchessa ? 0.05 : c.tipo == Arredo::autolettiga ? 0.7 : c.tipo == Arredo::mucchio ? 0.34 : 1.0), prima = c.rotta;
             if (danno < 0.04) continue;
@@ -521,6 +601,23 @@ bool Scena::colpo_sulle_cose(const Colpo& c, double corsa) {   // una pallottola
     gruppi(c.p, 420, [&](std::vector<Cosa>& gruppo, bool& ancora) {
         for (auto& o : gruppo) {
             if (preso) return;
+            if (o.tipo == Arredo::plotone) {
+                const V3 q = c.p + unita(c.v) * (corsa * 0.5) - o.pos;
+                if (std::hypot(q.x, q.y) > o.raggio() + 4) continue;
+                const double x = punto(q, o.asse()), y = punto(q, o.fianco());
+                for (int i = 0; i < Cosa::FANTI; ++i) {
+                    if (o.caduti >> i & 1) continue;
+                    const V3 u = o.fante(i);
+                    const bool giu = o.steso(i);
+                    if (q.z > (giu ? 0.35 : 1.75) || std::abs(y - u.y) > 0.28 || std::abs(x - u.x) > std::max(giu ? 0.85 : 0.28, corsa * 0.5)) continue;
+                    if (!o.caduti) cronaca.scrivi(5001, "la fanteria si butta a terra sotto le raffiche", Evento::Peso::grave);
+                    o.cade(i);
+                    o.paura = std::max(o.paura, caso.uniforme(25, 50)), preso = ferma = true, su_ = Impatto::Su::terra, da_te(o.pos);
+                    return;
+                }
+                if (q.z < 0.6) o.paura = std::max(o.paura, 20.0);      // le pallottole che battono la strada
+                continue;
+            }
             if (o.tipo == Arredo::telo || o.rotta > 0.95) continue;
             const V3 r = c.p + unita(c.v) * (corsa * 0.5) - o.pos;
             const double x = punto(r, o.asse()), y = punto(r, o.fianco());
@@ -544,6 +641,8 @@ bool Scena::colpo_sulle_cose(const Colpo& c, double corsa) {   // una pallottola
                 o.rotta = std::min(0.9, o.rotta + (o.tipo == Arredo::traino ? (x > 0 ? 0.24 : 0.03) : (x > o.semi.x * 0.4 ? 0.16 : 0.05)));
                 if (intero && o.rotta > 0.6) cronaca.scrivi(5001, o.tipo == Arredo::traino ? "un carro resta fermo sulla strada" : "un autocarro si ferma", Evento::Peso::grave);
             }
+            if (o.tipo == Arredo::piazzola) o.paura = std::max(o.paura, 20.0);
+            if (o.tipo == Arredo::filare || o.tipo == Arredo::soma) { o.rotta = std::min(0.95, o.rotta + (o.tipo == Arredo::filare ? 0.05 : 0.45)), o.paura = std::max(o.paura, 30.0); return; }
             if (o.tipo == Arredo::piazzola || o.tipo == Arredo::fossa || o.tipo == Arredo::ricovero || o.tipo == Arredo::locomotiva) { ferma = o.tipo == Arredo::locomotiva || r.z < 0.9; return; }
             if (o.fuoco <= 0 && caso.uniforme() < 0.0035 * arde * (meteo.pioggia > 0 ? 0.3 : 1.0) * (o.tipo == Arredo::vagone ? 0.5 : 1.0))
                 o.fuoco = 0.06, ancora = true, cronaca.scrivi(5001, o.tipo == Arredo::hangar ? "un hangar prende fuoco" : o.tipo == Arredo::mucchio ? "una catasta di munizioni prende fuoco" : o.tipo == Arredo::carro ? "un carro prende fuoco" : o.tipo == Arredo::vagone ? "un vagone prende fuoco" : o.tipo == Arredo::baracca ? "una baracca prende fuoco" : "una tenda prende fuoco", Evento::Peso::grave);

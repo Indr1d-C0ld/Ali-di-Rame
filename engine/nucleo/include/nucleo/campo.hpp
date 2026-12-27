@@ -2,6 +2,7 @@
 // Il campo di volo, dal vero: hangar di tela, tende per aereo, baracche, manica a vento, fusti. Quello che si vede è quello contro cui si sbatte.
 // La pianta di un campo è una sola, ripetibile: la leggono la fisica, le figure e il terreno visto dall'alto.
 
+#include <bit>
 #include <cstdint>
 #include <string>
 #include <vector>
@@ -15,7 +16,14 @@ namespace kots {
 enum class Arredo : std::uint8_t { hangar, tenda, baracca, manica, telo, fusto, cassa, cavalletto, catasta, casa, rudere, campanile,
                                    conica, tendina, piazzola, fossa, rete, ricovero, mucchio, carro, vagone, locomotiva,
                                    corsia, villa, barchessa, autolettiga, pennone,
-                                   traino, autocarro };   // retrovie.hpp; i numeri finiscono nei file: si aggiunge in fondo
+                                   traino, autocarro,
+                                   filare, cucina, soma,
+                                   plotone };   // retrovie.hpp; i numeri finiscono nei file: si aggiunge in fondo
+// Che pezzo c'è in piazzola
+enum class Pezzo : std::uint8_t { c75_06, c75_11, c149_35, m5, h10_m14, h15_m14 };
+struct PezzoDiLinea { const char* nome; double alzo, giunto, lunga; bool scudo, pesante; };   // alzo: rad, quello solito; giunto: m, gli orecchioni dal suolo; lunga: m, dagli orecchioni alla volata
+const PezzoDiLinea& bocca_di(Pezzo p);
+Pezzo pezzo_di(bool nostra, int quanti, std::uint32_t seme);      // lo stesso per tutta la batteria
 inline constexpr double FALDA = 0.42;   // la pendenza dei tetti di coppi
 struct Cosa {
     Arredo tipo = Arredo::cassa;
@@ -27,11 +35,25 @@ struct Cosa {
     enum class Foggia : std::uint8_t { casa, stalla, rustico, chiesa } foggia = Foggia::casa;   // dei fabbricati
     double fuoco = 0, bruciato = 0;
     double fase = 0;               // di chi cammina: a che punto è il passo
+    double paura = 0, scarto = 0;  // delle bestie: per quanti secondi ancora; quanto si sono buttate di lato, da 0 a 1
+    double rinculo = 0;            // di un pezzo: 1 appena sparato, 0 tornato in batteria
+    Pezzo pezzo = Pezzo::c75_06;
     std::uint8_t croce = 0;        // porta la croce rossa: 1 italiana, 2 austro-ungarica
     V3 asse() const { return {std::cos(prua), std::sin(prua), 0}; }
     V3 fianco() const { return {-std::sin(prua), std::cos(prua), 0}; }
     V3 mondo(V3 l) const { return pos + asse() * l.x + fianco() * l.y + V3{0, 0, l.z}; }
+    // --- un plotone: sedici uomini, in quattro file o sparsi. Le stesse posizioni per chi li disegna e per chi ci spara
+    bool sparsi = false;
+    std::uint16_t caduti = 0, di_colpo = 0;      // di_colpo: presi in piedi, restano dov'erano nella fila
+    static constexpr int FANTI = 16;
+    V3 fante(int i) const;         // l'i-esimo, negli assi della cosa
+    bool steso(int i) const { return (caduti >> i & 1) || scarto > 0.5; }
+    void cade(int i) { caduti = static_cast<std::uint16_t>(caduti | 1u << i); if (scarto < 0.5) di_colpo = static_cast<std::uint16_t>(di_colpo | 1u << i); rotta = 1 - a_piedi() / static_cast<double>(FANTI); }
+    int a_piedi() const { return FANTI - std::popcount(caduti); }
     double raggio() const { return norma(semi) + 0.2; }
+    V3 dove_spara() const { const PezzoDiLinea& b = bocca_di(pezzo); return asse() * std::cos(b.alzo) + V3{0, 0, std::sin(b.alzo)}; }
+    V3 volata() const { const PezzoDiLinea& b = bocca_di(pezzo); return pos + V3{0, 0, b.giunto} + dove_spara() * b.lunga; }
+    bool bestie() const { return tipo == Arredo::traino || tipo == Arredo::filare || tipo == Arredo::soma; }
 };
 std::vector<Scatola> pareti(const Cosa& c);      // contro che cosa si urta: un hangar è cavo e aperto davanti
 bool vuoto(const Cosa& c);          // un fusto senza più benzina, ma pieno di vapori (incendi.cpp)

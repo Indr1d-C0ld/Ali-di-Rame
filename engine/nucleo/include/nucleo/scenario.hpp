@@ -33,22 +33,23 @@ struct Scenario {
     };
 
     struct Roba {                                  // una cosa a terra
-        enum class Che : std::uint8_t { batteria, contraerea, pallone, nido, deposito, accampamento, parco, treno, ospedale, ponte, CHE };
+        enum class Che : std::uint8_t { batteria, contraerea, pallone, nido, deposito, accampamento, parco, treno, ospedale, ponte, colonna, fanteria, CHE };
         Che che = Che::deposito;
         std::string nome;
         bool nostra = false;                       // italiana e alleata
-        V3 p, b;                                   // b: l'altra testa del ponte
+        V3 p, b;                                   // b: l'altra testa del ponte, o dove va chi è in marcia
         double prua = 0, quota = 800;              // quota: metri di cavo del pallone
         int quanti = 4;                            // pezzi, tende, cataste, carri, vagoni
     };
 
     struct Scopo {
-        enum class Che : std::uint8_t { abbatti, distruggi, proteggi, raggiungi, resisti, torna, CHE };
+        enum class Che : std::uint8_t { abbatti, distruggi, proteggi, raggiungi, resisti, torna, rifornisci, CHE };
         Che che = Che::abbatti;
-        int chi = -1;                              // abbatti: il volo, −1 uno qualunque dei nemici. distruggi: la cosa. proteggi: il volo
+        int chi = -1;                              // abbatti: il volo, −1 uno qualunque dei nemici. distruggi: la cosa. proteggi: il volo, o la cosa
+        bool cosa = false;                         // proteggi: chi è una cosa a terra, e deve restare intera fino alla fine
         int quanti = 1;                            // quanti aerei abbattere o riportare; di una cosa a terra, quanti pezzi
         double minuti = 5;                         // resisti
-        V3 p;                                      // raggiungi
+        V3 p;                                      // raggiungi, rifornisci
         double raggio = 600;
         bool facoltativo = false;
         std::string testo;                         // vuoto: lo scrive il gioco
@@ -88,6 +89,7 @@ struct Scenario {
     std::vector<Scopo> scopi;
     std::vector<Evento> eventi;
 
+    static bool in_marcia(Roba::Che c) { return c == Roba::Che::colonna || c == Roba::Che::fanteria; }
     static int massimo(Roba::Che c);               // quanti pezzi, tende, vagoni al più
     struct Guasto { bool grave = false; std::string testo; int volo = -1, roba = -1, scopo = -1, evento = -1; };       // grave: così non si vola
     std::vector<Guasto> guasti() const;
@@ -111,6 +113,7 @@ const char* nome_di(Scenario::Roba::Che c);
 const char* nome_di(Scenario::Scopo::Che c);
 const char* nome_di(Scenario::Evento::Quando q);
 bool sui_binari(const Teatro& te, V3& p, double& prua, double entro);      // porta il punto sulla ferrovia più vicina; falso se è più lontana di così
+int ceste_di(int aereo);                           // viveri per chi è tagliato fuori: quante ceste porta
 std::string nome_seguito(const std::string& s);    // solo lettere, cifre, trattini: un seguito sta nella stessa cartella
 std::string nome_file(const std::string& titolo);  // «La passerella di Zenson» → «la_passerella_di_zenson»
 

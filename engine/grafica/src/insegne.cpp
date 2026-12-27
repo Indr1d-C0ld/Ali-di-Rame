@@ -85,6 +85,7 @@ Fianco_ fianco_di(int tipo) {
         case 14: return {-1.62, 0.075, 0.225};
         case 13: return {-1.85, 0.06, 0.27};
         case 8: return {-1.78, 0.085, 0.27};
+        case 17: return {-2.14, -0.02, 0.24};
         default: return {-1.85, 0.06, 0.29};
     }
 }

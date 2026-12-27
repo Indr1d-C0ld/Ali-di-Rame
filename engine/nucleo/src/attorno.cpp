@@ -112,10 +112,24 @@ void Sortita::in_rotta(Scena& z, Volante& k, Velivolo& v) {
         return;
     }
     if ((k.che == Impiego::assalto || k.che == Impiego::bombardamento) && v.scheda().biposto() && v.bombe > 0 && !v.a_terra)
-        if (const V3 c = caduta(v, *z.amb.suolo); piano(c, k.meta) < 90 && z.t > k.fino_a) {
+        if (const V3 c = caduta(v, *z.amb.suolo); piano(c, k.meta) < (ordine.scenario ? 45 : 90) && z.t > k.fino_a) {
             v.comandi = k.p.comanda(v), v.comandi.bombe = true, k.fino_a = z.t + 0.5;
             return;
         }
+    if (ordine.scenario && k.che == Impiego::bombardamento && !k.lavorato) {
+        if (v.bombe <= 0) k.lavorato = true;
+        else if (const V3 c = caduta(v, *z.amb.suolo), r = k.meta - c, via = unita(V3{v.vel.x, v.vel.y, 0}); k.passo > 0 && k.passo < k.via.size() && piano(k.via[k.passo], k.meta) < 5) {      // l'ultimo tratto: si porta sul bersaglio il punto dove cadrebbero, così il vento è già nel conto
+            if (punto(r, via) > -60) {
+                const double l = std::max(250.0, punto(r, via)), storto = punto(r, V3{-via.y, via.x, 0});
+                k.p.prua = std::atan2(via.y, via.x) + std::clamp(1.6 * storto / l, -0.5, 0.5), k.p.quota = k.via[k.passo].z, k.p.velocita = 0.82 * v.scheda().storia.vmax_kmh / 3.6;
+                v.comandi = k.p.comanda(v), v.comandi.fuoco = false, v.comandi.bombe = false;
+                return;
+            }
+            if (++k.passo; (k.giri += 1) < 2 && k.passo > 1) {      // passato senza sganciare: un giro solo, poi a casa
+                k.via.insert(k.via.begin() + static_cast<std::ptrdiff_t>(k.passo), {k.meta + via * 2000 + V3{0, 0, k.via[k.passo - 1].z}, k.via[k.passo - 2], k.via[k.passo - 1]});
+            } else k.lavorato = true;
+        }
+    }
     while (k.passo < k.via.size() && piano(v.pos, k.via[k.passo]) < 650) ++k.passo;
     if (k.passo < k.via.size()) {
         const V3 r = k.via[k.passo] - v.pos;
@@ -267,6 +281,11 @@ void Sortita::danni_a_terra(const Scena& z, const std::function<void(Cenno::Che,
         if (r.tipo == Retro::batteria && r.chi) metti(Cenno::Che::colpita, 100.0 * n / std::max(1, r.quanti), r.p, -1);
         else if (r.tipo == Retro::deposito && r.chi) metti(Cenno::Che::colpita, 100.0 * n / std::max<double>(n, static_cast<double>(std::count_if(r.cose.begin(), r.cose.end(), [](const Cosa& c) { return c.tipo == Arredo::mucchio; }))), r.p, -1);
         else if (r.tipo == Retro::treno || (r.tipo == Retro::convoglio && !r.marcia.vuoto)) metti(Cenno::Che::carri, n, r.p, r.tipo == Retro::treno || r.marcia.treno ? 1 : 0);
+    }
+    for (std::size_t i = ordine.compito == Compito::ponte ? 1 : 0; i < z.ponti.size() && i < gia_rotti_.size(); ++i) {      // un ponte che nessuno aveva ordinato di spezzare
+        const Ponte& k = z.ponti[i];
+        const V3 q = (k.a + k.b) * 0.5;
+        if (const int n = k.rotte() - gia_rotti_[i]; n > 0 && k.nostro != noi && std::any_of(z.colpiti_da_te.begin(), z.colpiti_da_te.end(), [&](V3 w) { return std::hypot(w.x - q.x, w.y - q.y) < 90; })) metti(Cenno::Che::spezzata, n, q, -1);
     }
     if (ordine.compito == Compito::colonna && mezzi_fuori_ > 0) metti(Cenno::Che::carri, mezzi_fuori_, ordine.meta, 0);
     if (ordine.compito == Compito::ponte && campate_ > 0) metti(Cenno::Che::spezzata, campate_, (ordine.meta + ordine.meta_b) * 0.5, -1);

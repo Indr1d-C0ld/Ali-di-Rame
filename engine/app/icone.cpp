@@ -67,6 +67,7 @@ Forma forma_di(int a) {
         case 12: return {0.82, 0.170, 0.00, 0.19, 0.55, -0.60, 0.110, 0.29, 1, false};
         case 11: return {0.94, 0.155, 0.05, 0.19, 0.62, -0.62, 0.095, 0.30, 1, false};
         case 14: return {0.82, 0.165, 0.03, 0.105, 0.56, -0.60, 0.110, 0.29, 1, false};      // l'ala bassa è larga la metà dell'altra
+        case 17: return {0.84, 0.155, 0.00, 0.14, 0.66, -0.62, 0.085, 0.27, 1, false};      // lungo e sottile
         default: return {0.80, 0.160, 0.00, 0.26, 0.50, -0.54, 0.110, 0.25, 1, false};
     }
 }
@@ -347,6 +348,29 @@ void disegna(Pennello& b, const Obiettivo& o) {
             else b.figura(asta(p, 0.36, 0.44, 0.74, 0.86, 0.05), ROSSO, 0.55);      // o la matita che l'ha segnato
             break;
         }
+        case I::lavagna: {                    // la lavagna della scuola: un giro della morte col gesso
+            b.figura(cassa(p, 0, 0.04, 0.84, 0.64, 0.03), LEGNO, 0.55, 0.4), b.figura(cassa(p, 0, 0.04, 0.74, 0.54), NERO, 0.24);
+            const auto dentro = [&](double d) { return std::max(d, cassa(p, 0, 0.04, 0.70, 0.50)); };
+            if (o.metallo == 0) b.segno(dentro(asta(p, -0.60, -0.28, -0.05, -0.28, 0.030)), TELA, 0.9), b.segno(dentro(asta(p, -0.05, -0.28, 0.56, 0.34, 0.030)), TELA, 0.9);
+            else b.segno(dentro(asta(p, -0.66, -0.34, 0.66, -0.34, 0.026)), TELA, 0.9), b.segno(anello(p, 0, 0.03, 0.36, 0.030), TELA, 0.9);
+            const Q q = o.metallo == 0 ? gira(la(p, 0.24, 0.02), -0.8) : la(p, 0, 0.39);
+            b.segno(std::min({asta(q, -0.13, 0, 0.13, 0, 0.032), asta(q, 0.04, -0.15, 0.04, 0.15, 0.032), asta(q, -0.12, -0.06, -0.12, 0.06, 0.026)}), ROSSO, 0.8);
+            b.figura(cassa(p, 0.30, -0.62, 0.40, 0.035), LEGNO, 0.7), b.segno(cassa(p, 0.24, -0.56, 0.10, 0.030), BIANCO, 0.95);
+            break;
+        }
+        case I::aquila:                       // l'aquila da pilota: ali aperte, corona sopra
+            for (int s : {1, -1}) {
+                double d = asta(p, s * 0.10, 0.20, s * 0.80, 0.34, 0.09);
+                for (int k = 0; k < 5; ++k) d = std::min(d, asta(p, s * (0.18 + 0.155 * k), 0.24, s * (0.22 + 0.165 * k), -0.34 + 0.115 * k, 0.085));
+                b.figura(d, OCRA, 0.74, 0.5);
+                for (int k = 0; k < 4; ++k) b.segno(asta(p, s * (0.265 + 0.155 * k), 0.12, s * (0.30 + 0.165 * k), -0.26 + 0.115 * k, 0.018), OCRA, 0.30);
+            }
+            b.figura(std::min({asta(p, 0, -0.30, -0.20, -0.72, 0.09), asta(p, 0, -0.30, 0, -0.78, 0.09), asta(p, 0, -0.30, 0.20, -0.72, 0.09)}), OCRA, 0.58, 0.5);
+            b.figura(ovale(p, 0, -0.04, 0.19, 0.36), OCRA, 0.78, 0.7);
+            b.figura(std::min(cerchio(p, 0.02, 0.36, 0.15), asta(p, 0.10, 0.36, 0.26, 0.31, 0.05)), OCRA, 0.88, 0.5), b.segno(cerchio(p, 0.06, 0.40, 0.03), NERO, 0.1);
+            b.figura(std::min({cassa(p, 0, 0.66, 0.24, 0.06), punta(p, -0.17, 0.68, 0.10, 0.24), punta(p, 0, 0.68, 0.10, 0.28), punta(p, 0.17, 0.68, 0.10, 0.24)}), OCRA, 0.92);
+            b.segno(cerchio(p, 0, -0.06, 0.12), ROSSO, 0.60), b.segno(std::min(cassa(p, 0, -0.06, 0.03, 0.09), cassa(p, 0, -0.06, 0.09, 0.03)), BIANCO, 0.95);
+            break;
         case I::medaglia:
             if (o.metallo == 2) for (int i = 0; i < 4; ++i) medaglia(b, -0.60 + 0.40 * i, i % 2 ? -0.10 : 0.06, 0.52, i == 0 ? CIELO : i == 1 ? ROSSO : i == 2 ? VERDE : NERO, i == 1 ? BIANCO : OCRA);
             else medaglia(b, 0, 0, 1.0, CIELO, CIELO);

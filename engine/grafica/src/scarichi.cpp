@@ -49,6 +49,13 @@ std::vector<Bocca> scarichi_di(const Velivolo& v) {
     } else if (s.fusoliera.stile == "phonix_c") {  // sei tromboncini, in fuori
         const double passo = (x1 - x0) / (d.cilindri - 1);
         for (int i = 0; i < d.cilindri; ++i) b.push_back({{x1 - passo * i - 0.145, 0.515, 0.68 - 0.11 - 0.023}, unita(V3{-0.36, 0.92, -0.16}), 0.050, 0});
+    } else if (s.fusoliera.stile == "pomilio") {   // sei coppie corte, a destra, dalla spalla del cofano
+        const double passo = (x1 - x0) / (d.cilindri - 1);
+        for (int i = 0; i < d.cilindri; ++i) b.push_back({{x1 - passo * i - 0.02, -0.42, 0.575}, unita(V3{-0.30, -0.95, 0}), 0.036, 0});
+    } else if (s.fusoliera.stile == "sva") {       // sei, a destra, a filo del cofano
+        for (int i = 0; i < d.cilindri; ++i) b.push_back({{1.33 - 0.17 * i, -0.40, 0.50}, unita(V3{-0.35, -0.93, 0.05}), 0.036, 0});
+    } else if (s.fusoliera.stile == "re8") {       // due camini, uno per fila, che portano il fumo sopra l'ala
+        for (int l : {1, -1}) b.push_back({{0.955, l * 0.33, 1.36}, unita(V3{-0.25, 0, 1}), 0.056, 0});
     } else if (s.fusoliera.stile == "spad") {      // due tubi lunghi: il fumo esce dietro il pilota, ed è per questo che si sente poco
         for (int l : {1, -1}) b.push_back({{s.spad13() ? -1.41 : -1.38, l * (s.spad13() ? 0.42 : 0.40), s.spad13() ? 0.165 : 0.12}, unita(V3{-0.98, l * 0.17, -0.05}), 0.050, 0});
     } else if (s.fusoliera.stile == "aviatik") b.push_back({{x0 - 0.11, -0.080 - 0.085 - 0.150, 0.68 - 0.11 + 0.13}, unita(V3{-0.70, -0.60, 0.38}), 0.058, 0});

@@ -120,6 +120,12 @@ double vera(int g, double metro) {
     return v;
 }
 
+Linea del(int g) {
+    Linea l;
+    for (std::size_t i = 0; i < l.avanti.size(); ++i) l.avanti[i] = static_cast<float>(vera(g, static_cast<double>(i) * Linea::PASSO));
+    return l;
+}
+
 double chilometri(const Linea& l, bool alleati) {
     double k = 0;
     for (float a : l.avanti) k += std::max(0.0, alleati ? static_cast<double>(a) : -static_cast<double>(a)) * Linea::PASSO / 1e6;

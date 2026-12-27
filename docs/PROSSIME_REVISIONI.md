@@ -1,12 +1,12 @@
 # Inventario per le prossime revisioni
 
-27 dicembre 2026, dopo la versione 1.0.0. Raccoglie i «che cosa manca» dei [dossier](ricerca/) e quello che non abbiamo potuto provare.
+27 dicembre 2026. Scritto dopo la versione 1.0.0, aggiornato con la 1.4. Raccoglie i «che cosa manca» dei [dossier](ricerca/) e quello che non abbiamo potuto provare.
 
 **Tipo**: *provare* (c'è già, va controllato dal vero), *studiare* (servono fonti o una scelta), *fare*, *migliorare*. **Peso** (alto, medio, basso) è quanto cambia per chi gioca. **Fatica** (piccola, media, grande) è un giudizio, senza tempi.
 
 ## 1. Da provare dal vero
 
-Il gioco si controlla da solo con 411 prove, ma senza finestra, senza altoparlanti e senza apparecchi.
+Il gioco si controlla da solo con 465 prove, ma senza finestra, senza altoparlanti e senza apparecchi.
 
 | Che cosa | Peso | Fatica | Che cosa guardare |
 |---|---|---|---|
@@ -14,6 +14,7 @@ Il gioco si controlla da solo con 411 prove, ma senza finestra, senza altoparlan
 | Thrustmaster TCA Sidestick e quadrante | alto | piccola | versi degli assi, i 17 pulsanti, la levetta sotto la base; poi `provato = true` nel profilo |
 | Schermo intero, due monitor, 4K, frequenze alte | alto | piccola | i tre modi dell'immagine, scatti, passaggio fra finestre |
 | Suono ascoltato da una persona | alto | media | equilibrio delle sette famiglie, fatica dopo mezz'ora |
+| La campagna «Vittorio Veneto» giocata a mano | alto | piccola | difficoltà del ponte e del pallone: provate solo col pilota automatico |
 | Una carriera lunga giocata a mano | alto | media | ritmo delle promozioni, noia, difficoltà, chiarezza degli ordini |
 | Vibrazione dei gamepad, finestre per aprire i file | medio | piccola | Linux e Windows |
 | Altri Linux: Fedora, Arch, Ubuntu | medio | piccola | librerie del desktop che il pacchetto generico dà per presenti |
@@ -23,10 +24,10 @@ Il gioco si controlla da solo con 411 prove, ma senza finestra, senza altoparlan
 
 | Che cosa | Tipo | Peso | Fatica |
 |---|---|---|---|
-| **Scuola di volo**: rullaggio, decollo, virata, vite, tiro, atterraggio, con un istruttore che commenta | fare | alto | media |
-| **Pagina del titolo** con logo, continua, nuova carriera, volo rapido; oggi si apre subito la scrivania | fare | alto | piccola |
-| **Difficoltà in gradi** dichiarati: aiuti al pilotaggio, guasti, munizioni, bravura dei nemici | studiare | alto | media |
-| **Inglese in gioco**, poi tedesco: testi fuori dal codice, 124 voci da tradurre | fare | alto | grande |
+| La scuola provata da chi non ha mai volato: si capisce, i voti sono giusti, manca una lezione? | provare | alto | piccola |
+| I gradi «allievo» e «pilota» giocati a mano: gli aiuti si sentono o danno fastidio? | provare | alto | piccola |
+| Lezioni che mancano: bombardamento, fotografia, navigazione, volo di notte | fare | medio | media |
+| **Inglese in gioco**, poi tedesco: testi fuori dal codice, 133 voci da tradurre | fare | alto | grande |
 | Accessibilità: caratteri più grandi, colori per chi distingue male rosso e verde, avvisi scritti per i suoni | migliorare | medio | media |
 | Filmati e animazioni nuovi per README e pagina: quelli di prima mostrano solo i primi due aerei | fare | medio | piccola |
 | Firma digitale del programma per Windows | studiare | medio | piccola |
@@ -36,8 +37,7 @@ Il gioco si controlla da solo con 411 prove, ma senza finestra, senza altoparlan
 | Che cosa | Tipo | Peso | Fatica | Che cosa apre |
 |---|---|---|---|---|
 | **Rilievo del terreno** nella fisica: Montello, Grappa, Altopiano | studiare, fare | alto | grande | i reparti dell'Altopiano, i duelli in valle, venti di pendio, teleferiche |
-| **Fanteria che combatte**: assalti, pattuglie, prigionieri, trincee in rilievo | fare | alto | grande | bollettini più veri, appoggio da vicino |
-| **Ponti militari dell'ottobre 1918** e passerelle sempre visibili in volo | fare | alto | media | la battaglia finale |
+| **Fanteria che combatte**: oggi marcia, passa i ponti e va all'assalto; mancano il fuoco, le pattuglie, i prigionieri, le trincee in rilievo | fare | alto | grande | bollettini più veri, appoggio da vicino |
 | Contraerea della linea anche sui voli degli altri | migliorare | medio | piccola | |
 | Colonne lette sulle lastre; colonne con viveri, acqua, fanteria, feriti | migliorare | medio | media | |
 | Le notizie degli informatori sulla carta dei comandi | fare | medio | piccola | |
@@ -52,10 +52,7 @@ Oggi molti voli del fronte non si vedono, perché il loro aereo non ha un modell
 
 | Che cosa | Peso | Fatica | Perché |
 |---|---|---|---|
-| **Pomilio PE** | alto | media | otto reparti del fronte restano invisibili senza di lui |
-| **R.E.8** | alto | media | due squadroni; la direzione del tiro trova il suo aereo |
 | **DFW C.V e reparti tedeschi** | alto | media | riempiono l'inverno fra il 1917 e il 1918 |
-| **SVA 5** | alto | media | il volo su Vienna; scappare invece di duellare. È il meglio documentato |
 | Bristol F.2b | medio | media | un biposto che attacca |
 | Nieuport 27, SP.3, SIA 7B | medio | media | reparti italiani e francesi |
 | Voisin | medio | media | l'aereo vero degli informatori: oggi lo sostituisce il SAML |
@@ -68,8 +65,8 @@ Oggi molti voli del fronte non si vedono, perché il loro aereo non ha un modell
 
 | Che cosa | Peso | Fatica | Perché |
 |---|---|---|---|
-| **Cavalli, muli, carri attaccati, cucine** | alto | media | correggono ogni colonna e ogni parco |
-| **Batterie vere**: 75/27, 10 cm M.14, poi 149/35 e 15 cm M.14 | alto | media | il pezzo generico è il bersaglio più comune |
+| 105/28, 149/12, 102/35 su autocarro, obice da 30,5 cm; pezzi britannici | medio | media | completano le batterie; quante fossero va trovato |
+| Trattori e pariglie che portano via i cannoni | medio | media | oggi una batteria cambia posto senza farsi vedere |
 | Lancia 1ZM, motociclette, ciclisti | medio | piccola | ritirata e inseguimento |
 | Hangar Bessonneau e campi diversi fra loro; campi abbandonati senza tende | medio | piccola | si vedono a ogni decollo |
 | Carri dei feriti e posti di medicazione | medio | piccola | completano la sanità |
@@ -105,9 +102,9 @@ Oggi molti voli del fronte non si vedono, perché il loro aereo non ha un modell
 ## 8. L'ordine che proponiamo
 
 1. **1.0.x, quello che si trova provando**: Windows vero, TCA Sidestick, schermo, suono, una carriera giocata a mano.
-2. **1.1, l'accoglienza**: pagina del titolo, scuola di volo, difficoltà in gradi.
-3. **1.2, il fronte si riempie**: Pomilio PE, R.E.8, cavalli e carri, batterie vere.
-4. **1.3, la battaglia finale**: ponti d'ottobre, fanteria che si muove, campagna di Vittorio Veneto, SVA 5.
+2. **1.1, l'accoglienza**: pagina del titolo, scuola di volo, difficoltà in gradi. **Fatta**, come 1.4.
+3. **1.2, il fronte si riempie**: Pomilio PE, R.E.8, cavalli e carri, batterie vere. **Fatta.**
+4. **1.3, la battaglia finale**: ponti d'ottobre, fanteria che si muove, campagna di Vittorio Veneto, SVA 5. **Fatta.**
 5. **2.0, le montagne**: il rilievo nella fisica, i reparti dell'Altopiano, i reparti tedeschi.
 
 L'inglese conviene cominciarlo presto: ogni testo nuovo scritto nel codice rende più lunga la traduzione.
