@@ -1,0 +1,691 @@
+# Il tempo del Piave, 1917–1918. Da docs/ricerca/08_meteo.md: [F] una fonte (le sigle sono quelle del dossier), [C] un calcolo, [S] una stima.
+# Si può cambiare: basta aggiungere o togliere giorni. I giorni che qui non ci sono li riempie una catena che parte dall'ultimo conosciuto.
+
+[mesi]                                         # da gennaio a dicembre
+massima = [7.2, 9.8, 13.7, 17.4, 22.7, 26, 28.7, 28.7, 24.5, 18.8, 12.4, 7.9]   # °C, Treviso 1971–2000 [F M1]
+minima = [-0.8, 0.3, 3.7, 7.4, 12.2, 15.6, 17.8, 17.5, 13.7, 8.9, 3.6, 0]    # °C [F M1]
+rugiada = [-0.5, 0.6, 3.7, 7.6, 12.5, 16.1, 18.2, 17.8, 14.4, 9.8, 4.3, 0.6]    # °C [C]
+piove = [9, 11, 10, 8, 9, 12, 10, 11, 15, 13, 11, 11]             # mm in un giorno di pioggia [C]
+pressione = [1017, 1015, 1015, 1013, 1014, 1014, 1015, 1014, 1017, 1018, 1017, 1017]   # hPa al mare, Venezia [F M3]
+freddo = -1.0                                  # °C: quanto erano più freddi quegli anni [C dalle normali 1961–90, e S]
+
+[tipi]                                         # giorni al mese, per i giorni di cui la storia tace [S, su pioggia e nebbia di F M1]
+nebbia     = [13, 9, 5, 2, 1, 0, 0, 0, 3, 9, 11, 12]
+sereno     = [5, 6, 7, 6, 6, 5, 6, 7, 9, 7, 5, 6]
+bora       = [5, 5, 5, 3, 1, 1, 1, 1, 2, 3, 4, 5]
+cumuli     = [1, 2, 7, 9, 11, 9, 7, 6, 7, 4, 2, 1]
+afa        = [0, 0, 0, 0, 2, 5, 9, 9, 2, 0, 0, 0]
+temporale  = [0, 0, 0, 2, 5, 6, 6, 6, 3, 1, 0, 0]
+pioggia    = [3, 3, 4, 6, 4, 3, 1, 1, 3, 5, 6, 4]
+bora_scura = [3, 2, 2, 1, 0, 0, 0, 0, 0, 1, 1, 2]
+fohn       = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+
+[piave]                                        # m all'idrometro di Zenson, letti da un grafico [F M24, C]; ogni riga comincia dal giorno scritto
+"1918-03-14" = [0.68, 0.6, 0.55, 0.52, 0.52, 0.48, 0.46, 0.26, 0.45, 0.5, 0.38, 0.38, 0.42, 0.48, 0.42, 0.44, 0.35, 0.45]
+"1918-04-01" = [0.55, 0.8, 0.6, 0.53, 0.54, 0.42, 0.4, 0.5, 0.4, 0.89, 2.08, 1.02, 0.75, 0.85, 1.4, 1.58, 1.45, 1.2, 2.05, 1.48, 1.8, 1.8, 1.95, 1.8, 1.45, 1.3, 1.35, 1.62, 1.88, 1.93]
+"1918-05-01" = [1.75, 1.65, 1.58, 1.48, 1.45, 1.5, 1.65, 1.85, 1.55, 1.8, 1.7, 1.55, 1.69, 1.62, 1.97, 1.92, 1.83, 1.85, 1.95, 1.82, 1.87, 1.9, 1.65, 1.6, 0.9, 0.9, 0.8, 0.82, 0.65, 0.52, 0.36]
+"1918-06-01" = [0.33, 0.18, 0.11, 0.09, 0.14, 0.15, 0.13, 0.08, 0.07, 0.1, 0.07, 0.15, 0.25, 0.42]
+"1918-07-21" = [0.72, 0.98, 0.98, 0.92, 0.89, 1, 1.03, 1.02, 1.01, 0.98, 0.9]
+"1918-08-01" = [0.93, 0.91, 0.9, 0.97, 0.95, 0.93, 1.25, 1.75, 1.65, 1.05, 0.9, 0.9, 0.89, 0.84, 0.85, 0.84, 0.81, 0.81, 0.79, 0.79, 0.79, 0.77, 0.78, 0.77, 0.76, 0.87, 0.83, 0.82, 0.75, 0.9, 0.87]
+"1918-09-01" = [0.76, 0.78, 0.76, 0.79, 0.8, 0.8, 0.81, 0.8, 0.86, 0.83, 0.83, 0.8, 0.79, 0.77, 0.79, 0.78, 0.77, 0.77, 0.77, 0.77, 0.78, 0.79, 0.77, 0.88, 1.07, 1.28, 1.19, 1.16, 1.2, 1.05]
+"1918-10-01" = [1.16, 1.5, 2.15, 1.6, 1.27, 1.14, 1.14, 1.14, 1.22, 1.3, 1.34, 1.37, 1.32, 1.4, 2.1, 3.65, 3.2, 3.8, 3.54, 3, 2.53, 2.13, 1.9, 1.6, 1.7, 1.65, 1.45, 1.35, 1.25, 1.18, 1.12]
+
+[[giorni]]
+data = "1917-10-24"
+tipo = "pioggia"
+nota = "Pioggia forte tutto il giorno, nebbia fitta sull'alto Isonzo"
+fonte = "M7, M18, M55"
+
+[[giorni]]
+data = "1917-10-25"
+tipo = "sereno"
+nota = "Bello, piuttosto soleggiato; nella notte nebbia lungo il fiume"
+fonte = "M7"
+
+[[giorni]]
+data = "1917-10-27"
+tipo = "sereno"
+dopo = "pioggia"
+cambia = 20
+nota = "Sole; nella notte pioggia a dirotto"
+fonte = "M7"
+
+[[giorni]]
+data = "1917-10-28"
+tipo = "pioggia"
+nota = "Pioggia e vento forte"
+fonte = "M7"
+
+[[giorni]]
+data = "1917-10-30"
+tipo = "pioggia"
+dopo = "sereno"
+cambia = 17
+nota = "Pioggia continua al mattino, poi la prima notte serena"
+fonte = "M7"
+
+[[giorni]]
+data = "1917-10-31"
+tipo = "pioggia"
+nota = "Pomeriggio freddo e bagnato a Treviso"
+fonte = "M7"
+
+[[giorni]]
+data = "1917-11-02"
+tipo = "bora"
+nota = "Sole; dalla pianura si vedono le Alpi"
+fonte = "M7"
+
+[[giorni]]
+data = "1917-11-12"
+tipo = "pioggia"
+nota = "Gli aerei italiani attaccano malgrado le avverse condizioni atmosferiche"
+fonte = "M18"
+
+[[giorni]]
+data = "1917-12-15"
+tipo = "sereno"
+nota = "Bello"
+fonte = "M7"
+
+[[giorni]]
+data = "1917-12-16"
+tipo = "sereno"
+nota = "Limpido e freddo verso Bassano"
+fonte = "M7"
+
+[[giorni]]
+data = "1917-12-21"
+tipo = "bora_scura"
+nota = "Condizioni avverse e nebbia sull'Asolone"
+fonte = "M18"
+
+[[giorni]]
+data = "1917-12-23"
+tipo = "bora_scura"
+nota = "Molta neve sopra Marostica"
+fonte = "M7"
+
+[[giorni]]
+data = "1917-12-24"
+tipo = "bora_scura"
+dopo = "bora"
+cambia = 14
+nota = "Temperatura rigidissima e neve sull'altopiano di Asiago"
+fonte = "M18"
+
+[[giorni]]
+data = "1917-12-26"
+tipo = "nebbia"
+nota = "Foschia sulla pianura: gli aerei nemici arrivano su Istrana verso le 9"
+fonte = "M18, M54"
+
+[[giorni]]
+data = "1917-12-28"
+tipo = "sereno"
+nota = "Notti chiare, incursioni su Padova"
+fonte = "M18"
+
+[[giorni]]
+data = "1917-12-29"
+tipo = "sereno"
+nota = "Notti chiare, incursioni su Padova"
+fonte = "M18"
+
+[[giorni]]
+data = "1917-12-30"
+tipo = "sereno"
+nota = "Notti chiare, incursioni su Padova"
+fonte = "M18"
+
+[[giorni]]
+data = "1918-01-05"
+tipo = "sereno"
+nota = "Attività aerea intensa, di giorno e di notte"
+fonte = "M18"
+
+[[giorni]]
+data = "1918-01-06"
+tipo = "sereno"
+nota = "Attività aerea intensa, di giorno e di notte"
+fonte = "M18"
+
+[[giorni]]
+data = "1918-01-07"
+tipo = "bora_scura"
+nota = "Neve a Marostica, strade gelate"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-01-08"
+tipo = "sereno"
+nota = "Sereno e freddo"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-01-09"
+tipo = "sereno"
+nota = "Sereno e freddo"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-01-10"
+tipo = "sereno"
+nota = "Sereno e freddo"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-01-11"
+tipo = "sereno"
+nota = "Sereno e freddo"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-01-12"
+tipo = "sereno"
+nota = "Sereno e freddo"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-01-13"
+tipo = "sereno"
+nota = "Sereno e freddo"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-01-14"
+tipo = "sereno"
+nota = "Sereno e freddo"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-01-15"
+tipo = "fohn"
+nota = "Disgelo sull'altopiano"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-01-24"
+tipo = "sereno"
+nota = "Il tempo migliora e il volo riprende, anche di notte"
+fonte = "M7, M18"
+
+[[giorni]]
+data = "1918-01-25"
+tipo = "sereno"
+nota = "Il tempo migliora e il volo riprende, anche di notte"
+fonte = "M7, M18"
+
+[[giorni]]
+data = "1918-01-26"
+tipo = "sereno"
+nota = "Il tempo migliora e il volo riprende, anche di notte"
+fonte = "M7, M18"
+
+[[giorni]]
+data = "1918-01-27"
+tipo = "sereno"
+nota = "Il tempo migliora e il volo riprende, anche di notte"
+fonte = "M7, M18"
+
+[[giorni]]
+data = "1918-02-02"
+tipo = "sereno"
+nota = "Bel tempo, otto aerei nemici abbattuti"
+fonte = "M18"
+
+[[giorni]]
+data = "1918-02-03"
+tipo = "sereno"
+nota = "Bel tempo, otto aerei nemici abbattuti"
+fonte = "M18"
+
+[[giorni]]
+data = "1918-02-15"
+tipo = "bora_scura"
+nota = "Maltempo, attività minima in montagna"
+fonte = "M18"
+
+[[giorni]]
+data = "1918-03-01"
+tipo = "pioggia"
+nota = "Maltempo su tutto il fronte"
+fonte = "M18"
+
+[[giorni]]
+data = "1918-03-02"
+tipo = "pioggia"
+nota = "Maltempo su tutto il fronte"
+fonte = "M18"
+
+[[giorni]]
+data = "1918-03-08"
+tipo = "pioggia"
+nota = "Tempo avverso, ma si bombarda a nord-est di Oderzo"
+fonte = "M18"
+
+[[giorni]]
+data = "1918-03-30"
+tipo = "cumuli"
+nota = "Molti combattimenti"
+fonte = "M18"
+
+[[giorni]]
+data = "1918-03-31"
+tipo = "cumuli"
+nota = "Molti combattimenti"
+fonte = "M18"
+
+[[giorni]]
+data = "1918-04-01"
+tipo = "pioggia"
+nota = "Il Piave sale: pioggia, o neve che fonde"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-04-02"
+tipo = "pioggia"
+nota = "Il Piave sale: pioggia, o neve che fonde"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-04-10"
+tipo = "pioggia"
+nota = "Il Piave sale: pioggia, o neve che fonde"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-04-11"
+tipo = "pioggia"
+nota = "Il Piave sale: pioggia, o neve che fonde"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-04-14"
+tipo = "pioggia"
+nota = "Il Piave sale: pioggia, o neve che fonde"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-04-15"
+tipo = "pioggia"
+nota = "Il Piave sale: pioggia, o neve che fonde"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-04-16"
+tipo = "pioggia"
+nota = "Il Piave sale: pioggia, o neve che fonde"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-04-19"
+tipo = "pioggia"
+nota = "Il Piave sale: pioggia, o neve che fonde"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-04-20"
+tipo = "pioggia"
+nota = "Il Piave sale: pioggia, o neve che fonde"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-04-21"
+tipo = "pioggia"
+nota = "Il Piave sale: pioggia, o neve che fonde"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-04-22"
+tipo = "pioggia"
+nota = "Il Piave sale: pioggia, o neve che fonde"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-04-23"
+tipo = "pioggia"
+nota = "Il Piave sale: pioggia, o neve che fonde"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-04-28"
+tipo = "pioggia"
+nota = "Il Piave sale: pioggia, o neve che fonde"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-04-29"
+tipo = "pioggia"
+nota = "Il Piave sale: pioggia, o neve che fonde"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-04-30"
+tipo = "pioggia"
+nota = "Il Piave sale: pioggia, o neve che fonde"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-05-04"
+tipo = "sereno"
+nota = "Attività aerea intensa"
+fonte = "M18"
+
+[[giorni]]
+data = "1918-05-05"
+tipo = "sereno"
+nota = "Attività aerea intensa"
+fonte = "M18"
+
+[[giorni]]
+data = "1918-05-10"
+tipo = "temporale"
+nota = "Fiume alto e onde piccole: rovesci"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-05-15"
+tipo = "temporale"
+nota = "Fiume alto e onde piccole: rovesci"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-05-18"
+tipo = "temporale"
+nota = "Fiume alto e onde piccole: rovesci"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-05-19"
+tipo = "temporale"
+nota = "Fiume alto e onde piccole: rovesci"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-05-20"
+tipo = "temporale"
+nota = "Fiume alto e onde piccole: rovesci"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-05-21"
+tipo = "temporale"
+nota = "Fiume alto e onde piccole: rovesci"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-05-22"
+tipo = "temporale"
+nota = "Fiume alto e onde piccole: rovesci"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-05-23"
+tipo = "temporale"
+nota = "Fiume alto e onde piccole: rovesci"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-05-27"
+tipo = "sereno"
+nota = "Cielo azzurro e sole; il fiume cala"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-05-28"
+tipo = "sereno"
+nota = "Cielo azzurro e sole; il fiume cala"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-05-29"
+tipo = "sereno"
+nota = "Cielo azzurro e sole; il fiume cala"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-05-30"
+tipo = "sereno"
+nota = "Cielo azzurro e sole; il fiume cala"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-05-31"
+tipo = "sereno"
+nota = "Cielo azzurro e sole; il fiume cala"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-06-12"
+tipo = "pioggia"
+nota = "Maltempo; sull'altopiano nebbia fitta, per giorni non si vola"
+fonte = "M7, M18"
+
+[[giorni]]
+data = "1918-06-13"
+tipo = "pioggia"
+nota = "Maltempo; sull'altopiano nebbia fitta, per giorni non si vola"
+fonte = "M7, M18"
+
+[[giorni]]
+data = "1918-06-14"
+tipo = "pioggia"
+nota = "Maltempo; sull'altopiano nebbia fitta, per giorni non si vola"
+fonte = "M7, M18"
+
+[[giorni]]
+data = "1918-06-15"
+tipo = "sereno"
+dopo = "pioggia"
+cambia = 10        # «salvo le prime ore», dice il bollettino; ma Baracca combatte ancora alle 12.30 e alle 12.45 a est del Piave (dossier 09)
+nota = "Tempo cattivo salvo le prime ore; foschia bassa sui monti"
+fonte = "M18, M13"
+
+[[giorni]]
+data = "1918-06-16"
+tipo = "nebbia"
+dopo = "cumuli"
+cambia = 10
+nota = "Nebbia al suolo all'alba, si alza verso le 9"
+fonte = "M13"
+
+[[giorni]]
+data = "1918-06-17"
+tipo = "pioggia"
+nota = "Nubi basse e pioggia dirotta"
+fonte = "M13, M18"
+
+[[giorni]]
+data = "1918-06-18"
+tipo = "pioggia"
+dopo = "cumuli"
+cambia = 14
+nota = "Piena: i ponti sono portati via"
+fonte = "M13, M18"
+
+[[giorni]]
+data = "1918-06-19"
+tipo = "cumuli"
+nota = "Bello"
+fonte = "M18"
+
+[[giorni]]
+data = "1918-06-20"
+tipo = "temporale"
+dopo = "cumuli"
+cambia = 12
+nota = "Pioggia violenta al mattino, poi undici aerei nemici abbattuti"
+fonte = "M18"
+
+[[giorni]]
+data = "1918-06-21"
+tipo = "cumuli"
+nota = "Sole; si attacca col sole alle spalle verso le 9"
+fonte = "M13"
+
+[[giorni]]
+data = "1918-07-16"
+tipo = "sereno"
+nota = "Verso le 9 il sole acceca un pilota italiano, che abbatte un britannico"
+fonte = "M13"
+
+[[giorni]]
+data = "1918-08-02"
+tipo = "nebbia"
+nota = "Nebbia su pianura e Alpi: il primo tentativo su Vienna fallisce"
+fonte = "M21"
+
+[[giorni]]
+data = "1918-08-07"
+tipo = "temporale"
+nota = "Il Piave sale a un metro e venticinque"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-08-08"
+tipo = "bora"
+nota = "Vento contrario: fallisce il secondo tentativo su Vienna"
+fonte = "M21"
+
+[[giorni]]
+data = "1918-08-09"
+tipo = "sereno"
+nota = "Sereno alla partenza per Vienna"
+fonte = "M21, M18"
+
+[[giorni]]
+data = "1918-08-14"
+tipo = "afa"
+nota = "Bellissimo, caldo, velato di foschia"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-08-15"
+tipo = "afa"
+nota = "Bellissimo, caldo, velato di foschia"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-08-16"
+tipo = "afa"
+nota = "Bellissimo, caldo, velato di foschia"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-08-17"
+tipo = "afa"
+nota = "Bellissimo, caldo, velato di foschia"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-08-18"
+tipo = "afa"
+nota = "Bellissimo, caldo, velato di foschia"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-08-19"
+tipo = "afa"
+nota = "Bellissimo, caldo, velato di foschia"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-08-20"
+tipo = "afa"
+nota = "Bellissimo, caldo, velato di foschia"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-08-21"
+tipo = "afa"
+nota = "Bellissimo, caldo, velato di foschia"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-10-15"
+tipo = "pioggia"
+nota = "Il maltempo ostacola l'artiglieria"
+fonte = "M18"
+
+[[giorni]]
+data = "1918-10-16"
+tipo = "pioggia"
+nota = "Pioggia dirotta, piena del Piave"
+fonte = "M18, M24"
+
+[[giorni]]
+data = "1918-10-18"
+tipo = "pioggia"
+nota = "Il massimo della piena, 3,80 metri a Zenson"
+fonte = "M24"
+
+[[giorni]]
+data = "1918-10-22"
+tipo = "cumuli"
+nota = "Aerei attivi"
+fonte = "M18"
+
+[[giorni]]
+data = "1918-10-23"
+tipo = "cumuli"
+nota = "Aerei attivi"
+fonte = "M18"
+
+[[giorni]]
+data = "1918-10-24"
+tipo = "pioggia"
+nota = "Pioggia forte e nebbia; sul Grappa nessun volo possibile"
+fonte = "M22, M18"
+
+[[giorni]]
+data = "1918-10-25"
+tipo = "pioggia"
+nota = "Britannici e francesi volano nonostante nebbia e pioggia"
+fonte = "M18, M23"
+
+[[giorni]]
+data = "1918-10-26"
+tipo = "pioggia"
+nota = "Britannici e francesi volano nonostante nebbia e pioggia"
+fonte = "M18, M23"
+
+[[giorni]]
+data = "1918-10-27"
+tipo = "pioggia"
+dopo = "cumuli"
+cambia = 7.5
+nota = "Piove fino all'attacco delle 6.45, poi smette"
+fonte = "M23, M18"
+
+[[giorni]]
+data = "1918-10-28"
+tipo = "cumuli"
+nota = "Vento umido"
+fonte = "M7"
+
+[[giorni]]
+data = "1918-10-29"
+tipo = "pioggia"
+dopo = "sereno"
+cambia = 9
+nota = "Mezz'ora di pioviggine al mattino, poi più niente"
+fonte = "M23"
+
+[[giorni]]
+data = "1918-10-31"
+tipo = "nebbia"
+nota = "Attività intensa con visibilità sfavorevole"
+fonte = "M18"
+
+[[giorni]]
+data = "1918-11-01"
+tipo = "nebbia"
+nota = "Attività intensa con visibilità sfavorevole"
+fonte = "M18"
+
+[[giorni]]
+data = "1918-11-02"
+tipo = "sereno"
+nota = "Notte stellata, da inverno"
+fonte = "M7"

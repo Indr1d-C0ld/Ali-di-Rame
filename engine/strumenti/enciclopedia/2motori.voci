@@ -1,0 +1,248 @@
+@@ le_rhone_9j | Le Rhône 9J | ROTATIVO, NOVE CILINDRI | Motori | 10
+D: Cilindri | 9, che girano con l'elica | F
+D: Alesaggio e corsa | 112 × 170 mm | F
+D: Cilindrata | 15 litri | C
+D: Potenza | da 110 a 135 CV secondo la fonte | F
+D: Giri | 1.350 al minuto a 135 CV | F
+D: Peso a secco | 146,5 kg | F
+D: Compressione | 5 : 1 | F
+D: Olio | di ricino, a perdere | F
+D: Ordine di scoppio | 1-3-5-7-9-2-4-6-8 | F
+V: aereo | hanriot_hd1 | muso | Il muso dell'Hanriot: dentro il cofano gira tutto il motore.
+V: foto | rotativo_sezionato.bmp | Museo della scienza e della tecnologia, Milano · CC BY-SA 4.0 | Un rotativo Gnome et Rhône aperto per studio: si vedono i pistoni, e tre dei nove tubi di rame che portano la miscela.
+V: danno | hanriot_hd1 | olio | Tranciato il tubo dell'olio: quello che esce va addosso al pilota.
+V: aereo | hanriot_hd1 | moto | Al minimo e poi su di giri. Invio per ingrandire e sentirlo.
+R: hanriot_hd1 liquidi suono
+F: 9j rot rothn
+# 
+In un motore rotativo l'albero sta fermo, imbullonato alla fusoliera, e sono i cilindri a girare insieme all'elica. L'aria li raffredda da sola: niente radiatore, niente acqua, niente volano. Per questo pesa così poco: un in linea ad acqua della stessa epoca pesa più del doppio.
+# Come respira
+La miscela di aria e benzina entra dall'albero cavo nel carter, e di lì sale alle teste per nove tubi di rame che si vedono sul davanti dei cilindri. Il pilota ha due leve: quella dell'aria e quella fine della benzina. A ogni cambio di quota o di giri vanno ritoccate insieme, altrimenti il motore tossisce o si spegne.
+Per rallentare in atterraggio si usa un bottone sulla barra, che toglie l'accensione: il motore tace, l'elica continua a girare per inerzia, si lascia il bottone e riparte.
+# L'olio di ricino
+Nel carter c'è benzina, e la benzina scioglie gli oli minerali. Quello di ricino no. Dopo aver fatto il suo lavoro esce dagli scarichi e se ne va nel vento, tutto: quasi cinque chili l'ora. Il cofano serve anche a buttarlo sotto, lontano dal pilota. Una parte arriva comunque sul parabrezza, sugli occhiali e nei polmoni.
+# La trottola
+Nove cilindri e un carter che girano a milleduecento giri sono un giroscopio. Virando da una parte il muso vuole scendere, dall'altra vuole salire. Il pilota lo impara presto e lo usa: a chi insegue non viene facile imitarlo.
+# Quando si guasta
+Un cilindro perduto lascia un buco ogni due giri, e il motore zoppica. Senza olio le bronzine durano circa mezzo minuto, poi battono; se si insiste una biella esce dal carter. La campanella dell'olio in cabina avvisa prima di tutto il resto.
+
+@@ clerget_9b | Clerget 9B | ROTATIVO, NOVE CILINDRI | Motori | 11
+D: Cilindri | 9, che girano con l'elica | F
+D: Potenza | 130 CV a 1.250 giri; 134 misurati | F
+D: Peso a secco | 173 kg | F
+D: Diametro | 1.020 mm | F
+D: Costruttore | Gwynnes, su licenza francese | F
+D: Olio | di ricino, a perdere | F
+V: aereo | sopwith_camel | muso | Due aste davanti a ogni cilindro: così lo si distingue dal Le Rhône, che ne ha una e i tubi di rame.
+V: aereo | sopwith_camel | moto | Al minimo e poi su di giri. Invio per ingrandire e sentirlo.
+V: danno | sopwith_camel | olio | L'olio che esce.
+R: sopwith_camel le_rhone_9j liquidi vite
+F: clew cam18 rot
+# 
+È un rotativo come il Le Rhône: l'albero sta fermo, i cilindri girano. Ma ogni cilindro ha due valvole in testa, ognuna con la sua asta, e la miscela passa da dietro.
+# Più ricca, più povera
+Il pilota regola l'aria con una leva e la benzina con un'altra, più fine. Se la benzina è troppa il motore borbotta, poi soffoca; se è poca scoppietta e si spegne. Con la quota l'aria cala e la benzina va tolta. Il simulatore ne tiene conto; dove cominci a perdere forza, e quanta, è una stima.
+# Il pulsometro
+Una campanella di vetro sulla tavola: a ogni giro della pompa l'olio batte. Se non batte più, il motore ha pochi minuti.
+# Il giroscopio
+Più di un quintale e mezzo che gira. Quando il muso si sposta di lato, il motore lo spinge in su o in giù. Su un aereo corto come il Camel si sente più che altrove.
+
+@@ hispano_8a | Hispano-Suiza 8Aa | OTTO CILINDRI A V, AD ACQUA | Motori | 15
+D: Cilindri | 8, in due file a 90° | F
+D: Alesaggio e corsa | 120 × 130 mm | F
+D: Cilindrata | 11,8 litri | F
+D: Potenza | 150 CV a circa 1.500 giri; l'8Ab 180 | F
+D: Peso a secco | da 202 a 215 kg | F
+D: Persiane del radiatore | nove, ritte | F
+V: aereo | spad7 | moto | Sullo SPAD, coi tacchi alle ruote. Invio per ingrandire e ascoltare: i tubi lunghi lo rendono più quieto degli altri.
+V: aereo | spad7 | muso | Dietro l'elica c'è solo radiatore. Le bugne ai lati fanno posto alle teste delle due file.
+V: danno | spad7 | acqua | Forato il radiatore, si comincia a contare i minuti.
+R: spad7 spad13 liquidi le_rhone_9j austro_daimler elica
+F: spad spadw spadp doss
+# 
+Lo disegnò Marc Birkigt, un ingegnere svizzero che lavorava a Barcellona. Gli altri motori ad acqua avevano cilindri d'acciaio separati, uno per uno. Lui li mise a quattro a quattro in un blocco solo d'alluminio, con le canne d'acciaio avvitate dentro. Ne uscì un motore corto, rigido e leggero.
+# Due file da quattro
+La V è larga novanta gradi, e in mezzo sta il carburatore. In lunghezza occupa poco più della metà di un sei cilindri, quindi il peso sta tutto vicino al pilota. Un colpo che entra di fianco trova una fila; per rovinare anche l'altra deve attraversare il carter.
+# Dove cedeva
+Le vibrazioni rompevano i supporti: in un rapporto dell'11 novembre 1916 si chiedono piastre d'acciaio sui longheroni del motore, e sullo SPAD si vedono. Il resto dei guai veniva dall'acqua: troppo calda ad agosto, troppo fredda a gennaio.
+# Il sincronizzatore
+Anche il congegno che fa passare i colpi fra le pale era di Birkigt: aste e camme mosse dal motore, niente cavi lunghi. L'arma spara in passo coi giri: sullo SPAD conviene non lasciar correre troppo il motore in picchiata.
+
+@@ austro_daimler | Austro-Daimler 200 CV | SEI CILINDRI IN LINEA, AD ACQUA | Motori | 20
+D: Cilindri | 6 in linea | F
+D: Alesaggio e corsa | 135 × 175 mm | F
+D: Cilindrata | 15 litri | F
+D: Potenza | 200 CV a 1.400 giri, 222 a 1.600 | F
+D: Peso a secco | 330 kg | F
+D: Carburatore | uno, doppio | F
+D: In servizio | dal dicembre 1916 | F
+V: aereo | albatros_d3_oef153 | muso | Il motore dell'Albatros esce a metà dal cofano, coi cilindri al vento.
+V: aereo | albatros_d3_oef153 | moto | Su e giù di giri coi tacchi alle ruote. Invio per sentirlo.
+V: danno | albatros_d3_oef153 | acqua | Un foro nel radiatore: vapore, poi bollore, poi il motore si ferma.
+R: albatros_d3_oef153 liquidi benz_bz4
+F: ad6 herris
+# 
+Il primo della famiglia lo disegnò Ferdinand Porsche nel 1910. Quello da duecento cavalli arrivò alla fine del 1916 e diede all'Albatros della Oeffag il fiato che il modello tedesco non aveva.
+# Perché in linea
+Sei cilindri uno dietro l'altro fanno un motore lungo e stretto, che si nasconde bene in una fusoliera affusolata. Pesa più del doppio di un rotativo, e gli serve acqua, un radiatore, tubi: ma consuma poco olio, si regola con una manetta sola e regge i giri per ore.
+# I punti deboli
+L'acqua. Il radiatore sta nell'ala alta, largo e in vista, e un tubo scende lungo il montante. Un foro piccolo dà il tempo di tornare, uno grande no. Fra gli strumenti che le fonti mostrano non c'è un termometro dell'acqua: l'avviso è il vapore.
+Albero ed elica pesano molto meno dei cilindri di un rotativo: l'effetto di trottola in virata quasi non si sente.
+
+@@ fiat_a12 | Fiat A.12 bis | SEI CILINDRI IN LINEA, IL PIÙ GRANDE DEL FRONTE | Motori | 30
+D: Cilindri | 6 in linea | F
+D: Alesaggio e corsa | 160 × 180 mm | F
+D: Cilindrata | 21,7 litri | F
+D: Potenza | 300 CV a 1.700 giri | F
+D: Peso | 438 kg, o 415 per un'altra fonte | F
+D: Costruiti | 13.260 fra 1916 e 1919 | F
+V: aereo | saml_s2 | muso | Sul SAML è quasi tutto fuori: cilindri, collettori, tubi dell'acqua.
+V: foto | fiat_a12bis.bmp 0.35 | «L'Année Aéronautique», 1921, Gallica · pubblico dominio | Il motore nudo, da un annuario francese: sei cilindri in fila e il carburatore nel mezzo.
+V: aereo | saml_s2 | moto | Il Fiat a terra, prima al minimo e poi su di giri.
+V: danno | saml_s2 | acqua | Il radiatore a cassetta sta di fronte all'aria e ai colpi.
+R: saml_s2 liquidi
+F: a12 a12b saml
+# 
+Più di tre litri e mezzo per cilindro. La Fiat ne costruì oltre tredicimila, e finì su aerei italiani, francesi e britannici.
+# Che cosa dà e che cosa chiede
+Dà trecento cavalli quando gli altri ne danno duecento. Chiede benzina, più di sessanta chili l'ora a tutto gas, e acqua: trentotto litri sul SAML. Col serbatoio forato la missione si accorcia in fretta.
+# Nel simulatore
+La potenza è quella dichiarata; l'elica rende poco, perché così la salita del SAML torna con quella storica. È una stima, scritta come tale nel foglio dei dati.
+
+@@ benz_bz4 | Benz Bz.IVa | SEI CILINDRI IN LINEA, QUATTRO VALVOLE | Motori | 40
+D: Cilindri | 6 in linea | F
+D: Alesaggio e corsa | 145 × 190 mm | F
+D: Cilindrata | 18,8 litri | F
+D: Potenza | 220-228 CV a 1.400 giri | F
+D: Peso | 370 kg | F
+D: Valvole | quattro per cilindro, ad aste e bilancieri | F
+V: aereo | brandenburg_c1 | muso | Il muso del Brandenburg: il radiatore a blocco sta sopra il motore, ritto nel vento.
+V: aereo | brandenburg_c1 | moto | Il Benz si scalda. Invio per sentirlo.
+V: danno | brandenburg_c1 | olio | L'olio che esce sporca fianchi, impennaggi e uomini.
+R: brandenburg_c1 austro_daimler liquidi
+F: bz4 brc
+# 
+Motore tedesco, montato su molti biposto degli Imperi centrali. Quattro valvole per cilindro, due per l'aria e due per lo scarico, servono a riempire e vuotare in fretta più di tre litri di cilindro.
+# Sul Brandenburg
+La fonte principale gli dà 210 cavalli nella serie 169, un'altra 220: il simulatore usa 220. L'acqua passa per un radiatore a blocco montato sopra il motore, in piena aria: raffredda bene, si vede da lontano, e un colpo lì vuota tutto in fretta.
+
+@@ hiero_230 | Hiero da 230 cavalli | SEI CILINDRI IN LINEA, AUSTRO-UNGARICO | Motori | 42
+D: Cilindri | 6 in linea | F
+D: Potenza | 230 CV a 1.650 giri | F
+D: Peso a secco | 329,5 kg | F
+D: Benzina a tutto gas | circa 52 kg l'ora | S
+V: aereo | ufag_c1 | motore | Sull'UFAG: cilindri scoperti, sei scarichi a sinistra, l'aspirazione dall'altra parte.
+V: aereo | phonix_c1 | motore | Sul Phönix C.I: gli stessi cilindri, con sei silenziatori a tromba.
+V: aereo | ufag_c1 | moto | Lo Hiero si scalda a terra.
+V: danno | ufag_c1 | acqua | Forato il radiatore. Sta in alto, in piena aria: è un bersaglio facile.
+R: phonix_d2 ufag_c1 hiero_200 austro_daimler benz_bz4 liquidi
+F: ufag doss
+# 
+Lo Hiero prende il nome da Otto Hieronimus, pilota e costruttore di automobili da corsa prima della guerra. Quello da duecentotrenta cavalli, sull'UFAG, spinge un aereo di poco più di una tonnellata: per un biposto del 1918 è molto.
+# Rispetto agli altri
+Dà quasi la stessa potenza del Benz del Brandenburg pesando quaranta chili in meno. La differenza la si sente in salita, più che in velocità.
+# Sul caccia
+Nell'estate del 1918 finì anche sul Phönix D.IIa, la serie 422. In salita si sente subito; circa un quinto di quegli aerei uscì però col motore da duecento.
+# Il punto debole
+Il solito: l'acqua. La cassetta sull'ala raffredda bene e pende poco, ma un colpo da davanti la trova. Al suo posto si provarono due radiatori ai lati della fusoliera, le «orecchie», e furono scartati.
+
+@@ hiero_200 | Hiero da 200 cavalli | SEI CILINDRI IN LINEA, AUSTRO-UNGARICO | Motori | 41
+D: Cilindri | 6 in linea | F
+D: Potenza | 200 CV | F
+D: Giri a piena potenza | 1.400 | S
+D: Benzina a tutto gas | circa 43 kg l'ora | S
+V: aereo | phonix_d2 | motore | Sul Phönix D.II, su un castello che a maggio 1918 cedeva.
+V: aereo | phonix_d1 | motore | Sul Phönix. Aspira da destra e scarica a sinistra, un tubo per cilindro.
+V: aereo | phonix_d1 | moto | Al minimo, coi tacchi alle ruote. Invio per ingrandire e ascoltare.
+V: danno | phonix_d1 | acqua | Un foro nella cassetta, e l'acqua se ne va sopra la testa del pilota.
+R: phonix_d2 phonix_d1 hiero_230 austro_daimler liquidi
+F: phx doss
+# 
+Il fratello minore dello Hiero dell'UFAG. Mosse il Phönix D.I e altri aerei della Duplice Monarchia.
+# Tre serie, tre fabbriche
+Il primo numero della matricola dice la serie del motore. I Phönix 128 hanno lo Hiero della casa, i 228 quello costruito dalla Fiat, i 328 una terza partita. Sotto il cofano la differenza non si vede.
+# Accanto alle armi
+Sul Phönix le mitragliatrici stanno contro il basamento, al caldo e fuori portata. Nel gelo è un vantaggio: l'olio delle armi gela più tardi. Nelle altre stagioni no.
+
+@@ isotta_v4b | Isotta-Fraschini V.4B | SEI CILINDRI IN LINEA, TRE PER AEREO | Motori | 45
+D: Cilindri | 6 in linea | F
+D: Alesaggio e corsa | 130 × 180 mm | F
+D: Cilindrata | 14,3 litri | F
+D: Potenza | 150 CV; 190 secondo un'altra fonte | F
+D: Peso a secco | 264 kg | F
+D: Acqua, ogni motore | 24 litri | S
+D: Olio, ogni motore | 25 litri | F
+V: aereo | caproni_ca3 | motore | Il motore di sinistra in testa alla sua trave, col radiatore ritto dietro i cilindri.
+V: aereo | caproni_ca3 | moto | Tre motori al minimo, poi su di giri. Non girano mai proprio uguali: Invio per sentirli battere.
+V: danno | caproni_ca3 | acqua | Un radiatore forato: quel motore ha pochi minuti, gli altri due no.
+R: caproni_ca3 liquidi elica avieri
+F: capr doss mod
+# 
+Isotta-Fraschini di Milano faceva automobili di lusso prima della guerra, e motori d'aviazione durante. Il V.4B da sei cilindri è quello che portò in aria i Caproni da 450 cavalli.
+# Tre alla volta
+Si avviano a mano, uno dopo l'altro. L'aviere sta fra la trave e la navicella, gira l'elica, aspetta il contatto; quando quel motore gira tondo passa al successivo. L'ordine che si vede qui, centrale, sinistro e destro, è una nostra scelta.
+# Tre alla volta, ma ognuno per sé
+Ogni motore ha la sua acqua, il suo olio, il suo rubinetto della benzina. Quando uno è colpito si toglie il contatto e si chiude la benzina a quello solo. Un motore in fiamme si spegne così, se si fa in tempo.
+# Come si riconosce
+Tre motori quasi alla stessa andatura fanno un suono che cresce e cala da solo, due o tre volte al secondo o una volta ogni tanto, secondo quanto sono d'accordo. Da terra, di notte, quel battimento diceva che sopra c'era un plurimotore.
+
+@@ liquidi | Olio, acqua, benzina | QUELLO CHE SCORRE, E QUELLO CHE SUCCEDE SE ESCE | Motori | 50
+D: Olio, HD.1, tubo reciso | finito dopo 380 s, biella fuori a 477 s | C
+D: Olio, D.III, tubo reciso | finito dopo 305 s, biella fuori a 408 s | C
+D: Acqua, D.III, un foro | bolle dopo 396 s, grippa a 510 s | C
+D: Benzina, foro in alto | pressione persa: tossisce dopo 11-13 s | C
+D: Benzina, foro in basso | si vuota fino al foro | C
+V: danno | hanriot_hd1 | olio | Il tubo dell'olio reciso, sull'Hanriot.
+V: danno | albatros_d3_oef153 | acqua | Il radiatore forato, sull'Albatros.
+V: danno | saml_s2 | fuoco | La benzina che ha trovato una fiamma.
+R: fuoco le_rhone_9j austro_daimler
+F: rothn rot mod doss
+# 
+Un aereo del 1918 è un motore con attorno dei liquidi. Ognuno, quando esce, dà il suo avviso e lascia il suo tempo.
+# Olio
+Esce nero e lucido, va indietro con l'aria e si ferma dove trova qualcosa: parabrezza, occhiali, viso, guanti. Col dorso della mano il pilota si pulisce le lenti, e un po' toglie e un po' spalma. Il manometro o la campanella dicono quanta pressione resta davvero.
+# Acqua
+Bianca di vapore. Non brucia, ma scotta: chi sta dietro il radiatore se la prende in faccia. Appena la si vede conviene togliere gas, scendere piano e cercare un prato.
+# Benzina
+Non si vede quasi. Un foro sotto il livello la fa scendere fino a quel punto; uno sopra il livello lascia scappare la pressione che la spinge al motore, e il motore tossisce col serbatoio ancora pieno. Allora si pompa a mano, o si passa al serbatoio a caduta, se c'è.
+Il pericolo vero è quello che la benzina incontra fuori: uno scarico, una scintilla, un colpo incendiario.
+# Che cosa fare
+Contatto e rubinetto chiusi prima di toccare terra. Un serbatoio sfondato nell'urto divampa secondo la benzina che c'era ancora dentro.
+
+@@ elica | L'elica | DUE PALE DI LEGNO A STRATI | Motori | 60
+D: HD.1, D.III | 2,50 m, 2,75 m di diametro | S
+D: SAML | 2,85 m di diametro | S
+D: Pale | due, di legno a strati incollati | S
+D: Peso | da 19 kg (HD.1) a 30 kg (C.I) | S
+V: aereo | hanriot_hd1 | muso | L'elica dell'Hanriot.
+V: aereo | saml_s2 | muso | Quella del SAML, trentacinque centimetri più larga.
+R: sincronizzatore suono le_rhone_9j
+F: naca mod
+# 
+Trasforma i cavalli in spinta, e quanto bene ci riesca dipende da quanto l'aereo va già forte. Da ferma le pale lavorano male, quasi stallate: per questo i primi cento metri di decollo sembrano eterni.
+# Se si scheggia
+Due pale uguali si bilanciano. Se una perde un pezzo, il motore comincia a scuotere l'aereo a ogni giro, sempre più forte coi giri. Si sente anche: con le pale uguali certe note si cancellano, con una pala ferita tornano fuori, come un colpo a ogni giro.
+Bisogna togliere gas subito. Insistendo, il castello motore si crepa e il motore se ne va.
+# Chi la rompe
+I colpi nemici, le pietre in decollo, un atterraggio sul muso, e le proprie mitragliatrici quando il sincronizzatore sbaglia.
+
+@@ le_rhone_9c | Le Rhône 9C | ROTATIVO, OTTANTA CAVALLI | Motori | 9
+D: Cilindri | 9, che girano con l'elica | F
+D: Alesaggio e corsa | 105 × 140 mm | F
+D: Cilindrata | 10,9 litri | F
+D: Potenza | 80 CV a 1.200 giri | F
+D: Diametro | 94,5 cm | F
+D: Peso a secco | 121,5 kg; 109 per un'altra fonte | F
+D: Olio | di ricino, a perdere | F
+V: aereo | nieuport11 | muso | Sul Nieuport 11. Il cofano è a ferro di cavallo, aperto sotto: di lì esce l'olio.
+V: aereo | nieuport11 | moto | Al minimo e poi su di giri. Invio per ingrandire e sentirlo.
+V: danno | nieuport11 | olio | Tranciato il tubo dell'olio.
+R: nieuport11 le_rhone_9j clerget_9b liquidi suono
+F: z12 z13 z6
+# 
+Il fratello minore del 9J dell'Hanriot: gli stessi nove cilindri che girano, gli stessi tubi di rame, quattro litri in meno. Nel 1916 ottanta cavalli bastavano per un caccia. Un anno e mezzo dopo erano meno della metà di quelli che aveva davanti.
+# Il vantaggio di essere piccolo
+Pesa poco e trascina poco. La trottola si sente meno che sull'Hanriot o sul Camel, e a mezza forza beve una ventina di chili di benzina l'ora: con un serbatoio piccolo si resta in aria due ore e mezza.
+# Quando si guasta
+Come tutti i rotativi: un cilindro perduto lo si sente subito, senza olio dura mezzo minuto. Con così pochi cavalli non c'è riserva, e quello che manca si paga in quota.
+

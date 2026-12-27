@@ -1,0 +1,30 @@
+# Thrustmaster Hotas Cougar. Assi e tasti si contano da uno, come sull'apparecchio.
+nome = "Thrustmaster Hotas Cougar"
+nota = "La barra dell'F-16 e la sua manetta, su un solo cavo. L'ordine di torsione e manetta cambia da modello a modello e qui non è stato provato: se non torna, G guida comando per comando."
+pad = false
+provato = false
+sagoma = "hotas"
+vibrazione = 0.0
+usb = ["044f:0400"]
+parole = ["hotas cougar"]
+
+[assi]
+rollio = { da = "asse 1 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+beccheggio = { da = "asse 2 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+manetta = { da = "asse 3 -", zona = 0.03, curva = 0.0, corsa = 1.0 }
+
+[tasti]
+fuoco = ["tasto 1"]
+bomba = ["tasto 2"]
+taglia = ["tasto 3"]
+vista = ["tasto 4"]
+ginocchio = ["tasto 5"]
+motore = ["tasto 6"]
+posto = ["tasto 7"]
+sopra = ["cappello 1 su"]
+strumenti = ["cappello 1 giù"]
+sinistra = ["cappello 1 sinistra"]
+destra = ["cappello 1 destra"]
+
+[nomi]
+1 = "grilletto"

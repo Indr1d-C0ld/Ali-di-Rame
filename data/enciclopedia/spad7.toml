@@ -1,0 +1,91 @@
+titolo = "SPAD S.VII"
+occhiello = "CACCIA ITALIANO, COSTRUZIONE FRANCESE"
+capitolo = "Aerei"
+ordine = 12
+scheda = "aerei/spad7"
+dati = [
+  ["Superficie delle ali", "17,85 m²", "F"],
+  ["Apertura alare", "7,82 m", "F"],
+  ["Peso a vuoto e carico", "500 e 705 kg", "F"],
+  ["Arrivati in Italia", "214", "F"],
+  ["Al fronte nel novembre 1917", "da 34 a 36", "F"],
+  ["Al fronte il 18 ottobre 1918", "74", "F"],
+  ["Fattore di carico, prova statica", "7,9; richiesto 6", "F"],
+  ["Stallo", "78 km/h, 76 secondo chi l'ha volato", "C"],
+]
+viste = [
+  { tipo = "aereo", che = "spad7", come = "campo", testo = "Lo SPAD S.1420 della 77ª squadriglia: tela ocra, cofano di lamiera oliva, il cuore rosso sul fianco." },
+  { tipo = "aereo", che = "spad7", come = "volo", testo = "In volo. Sembra a due campate, ma i montanti in mezzo reggono solo gli incroci dei tiranti." },
+  { tipo = "aereo", che = "spad7", come = "muso", testo = "Il muso tondo è il radiatore. Le nove persiane ritte le muove il pilota." },
+  { tipo = "aereo", che = "spad7", come = "coda", testo = "Il tricolore sul timone, col verde davanti." },
+  { tipo = "aereo", che = "spad7", come = "nudo", testo = "Senza tela: due longheroni per ala, il serbatoio nella pancia, il tubo di scarico che passa accanto al pilota." },
+  { tipo = "danno", che = "spad7", come = "acqua", testo = "Un foro nel radiatore. Sta tutto davanti: chi spara di fronte lo trova." },
+  { tipo = "danno", che = "spad7", come = "fori", testo = "Dopo un incontro andato male." },
+  { tipo = "cabina", che = "spad7", testo = "L'abitacolo. L'arma sta a destra: per questo la tavola ha una finestra.", segni = [[0.417, 0.822, "contagiri"], [0.7, 0.815, "altimetro, km"], [0.261, 0.796, "orologio"], [0.329, 0.811, "aria"], [0.194, 0.815, "benzina"], [0.775, 0.811, "acqua"], [0.828, 0.833, "olio"], [0.583, 0.865, "livella"], [0.583, 0.655, "culatta della Vickers"], [0.895, 0.885, "bussola"], [0.5, 0.383, "mirino ad anello"], [0.42, 0.43, "cannocchiale"]] },
+  { tipo = "grafico", che = "salita:spad7", testo = "I tempi di salita degli aerei, dai fogli dei dati." },
+]
+vedi = ["spad13", "hispano_8a", "vickers", "pilota_it", "assi_italiani", "reparti", "picchiata", "hanriot_hd1", "albatros_d3_oef153", "confronto_aerei", "le_prieur"]
+fonti = [
+  "Their Flying Machines, SPAD S.VII (Davilla; Flight; Sheps; Shavrov): flyingmachines.ru, Craft25466",
+  "Wikipedia, SPAD S.VII: en.wikipedia.org/wiki/SPAD_S.VII, e le edizioni italiana e francese",
+  "F. Tallman, prova in volo di uno SPAD VII originale: combatace.com/forums/topic/43914",
+  "IPMS Stockholm, lo SPAD VII di Giorgio Pessi: ipmsstockholm.se",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Nacque in Francia nel 1916, attorno a un motore nuovo. Non gira stretto e non vola leggero: corre, picchia e regge. In Italia cominciò ad arrivare il 15 marzo 1917. Fu l'aereo di Francesco Baracca, e di chi la pensava come lui; a molti altri piloti italiani, abituati ai Nieuport, non piacque mai.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+Ha poca ala per il peso che porta. In giostra perde con quasi tutti, e se si insiste a tirare la barra lo stallo arriva di colpo, col muso che cade. Il suo posto è in alto: si scende, si spara da vicino, e con la velocità che resta si torna su. Picchia oltre i quattrocento chilometri all'ora senza che l'ala si lamenti.
+
+Gli alettoni si muovono con aste rigide, non con cavi, e rispondono subito. Senza motore, invece, plana come un ferro: se il motore tace conviene scegliere il prato in fretta. Si arriva sul campo svelti, con un filo di gas.
+"""
+
+[[sezioni]]
+titolo = "Guardare fuori"
+testo = """
+Si sta seduti bassi, con l'ala alta appena sopra gli occhi e il cofano largo davanti. Si mira nella fessura fra i due. Verso l'alto e in avanti si vede poco: prima di attaccare qualcuno conviene inclinarsi e guardare.
+"""
+
+[[sezioni]]
+titolo = "L'acqua, d'estate e d'inverno"
+testo = """
+Il radiatore fece penare tutti: d'estate bolliva, d'inverno non si scaldava. Davanti ci misero delle persiane. Di solito ci pensa il pilota, guardando il termometro. Con F6 e F7 si chiudono e si aprono a mano: aperte in salita, chiuse nelle discese lunghe, perché l'acqua fredda toglie forza. Arrivati in fondo alla corsa, un altro colpo le restituisce al pilota.
+"""
+
+[[sezioni]]
+titolo = "Il serbatoio che si butta"
+testo = """
+La benzina sta quasi tutta nella pancia, sotto i piedi del pilota, e quel serbatoio si poteva sganciare. Con F8 premuto due volte cade, con tutto quello che c'è dentro. Resta il serbatoio piccolo nell'ala, che scende da solo: una ventina di minuti. Se la pancia brucia, è la differenza fra tornare e no. Il pilota ci arriva anche da solo, ma ci mette qualche secondo.
+"""
+
+[[sezioni]]
+titolo = "I comandi rigidi"
+testo = """
+Una pallottola che trancia un cavo toglie un alettone. Qui ci sono aste di tubo: due colpi su tre le bucano e basta. Però le aste e le squadre passano sull'ala bassa, in vista.
+"""
+
+[[sezioni]]
+titolo = "Il motore da 180 cavalli"
+testo = """
+Volando dopo la metà di aprile del 1918 il motore è quello da 180 cavalli: una ventina di chilometri all'ora in più, e i duemila metri un minuto e mezzo prima. La data ai reparti italiani è una stima.
+"""
+
+[[sezioni]]
+titolo = "I colori"
+testo = """
+L'S.1420 della 77ª squadriglia fu l'aereo di Ernesto Cabruna, che il 29 marzo 1918 attaccò da solo una formazione con una decina di aerei di scorta. Il cuore era il segno del reparto. Le tinte esatte vengono da profili e fotografie in bianco e nero: sono una stima.
+"""
+
+[[sezioni]]
+titolo = "Dove le fonti litigano"
+testo = """
+La corda dell'ala è 1,40 metri per una rivista dell'epoca, ma così la superficie non torna. L'intervallo fra le ali va da 0,96 a 1,27 metri. La benzina è 88 o 136 litri; coi 705 chili dichiarati ce ne stanno circa cento. La leva delle persiane e la maniglia del serbatoio ci dovevano essere, ma il posto in cui si vedono qui è nostro.
+"""

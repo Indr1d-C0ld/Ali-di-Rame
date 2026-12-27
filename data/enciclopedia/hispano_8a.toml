@@ -1,0 +1,48 @@
+titolo = "Hispano-Suiza 8Aa"
+occhiello = "OTTO CILINDRI A V, AD ACQUA"
+capitolo = "Motori"
+ordine = 15
+dati = [
+  ["Cilindri", "8, in due file a 90°", "F"],
+  ["Alesaggio e corsa", "120 × 130 mm", "F"],
+  ["Cilindrata", "11,8 litri", "F"],
+  ["Potenza", "150 CV a circa 1.500 giri; l'8Ab 180", "F"],
+  ["Peso a secco", "da 202 a 215 kg", "F"],
+  ["Persiane del radiatore", "nove, ritte", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "spad7", come = "moto", testo = "Sullo SPAD, coi tacchi alle ruote. Invio per ingrandire e ascoltare: i tubi lunghi lo rendono più quieto degli altri." },
+  { tipo = "aereo", che = "spad7", come = "muso", testo = "Dietro l'elica c'è solo radiatore. Le bugne ai lati fanno posto alle teste delle due file." },
+  { tipo = "danno", che = "spad7", come = "acqua", testo = "Forato il radiatore, si comincia a contare i minuti." },
+]
+vedi = ["spad7", "spad13", "liquidi", "le_rhone_9j", "austro_daimler", "elica"]
+fonti = [
+  "Their Flying Machines, SPAD S.VII (Davilla; Flight; Sheps; Shavrov): flyingmachines.ru, Craft25466",
+  "Wikipedia, SPAD S.VII: en.wikipedia.org/wiki/SPAD_S.VII, e le edizioni italiana e francese",
+  "IPMS Stockholm, lo SPAD VII di Giorgio Pessi: ipmsstockholm.se",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Lo disegnò Marc Birkigt, un ingegnere svizzero che lavorava a Barcellona. Gli altri motori ad acqua avevano cilindri d'acciaio separati, uno per uno. Lui li mise a quattro a quattro in un blocco solo d'alluminio, con le canne d'acciaio avvitate dentro. Ne uscì un motore corto, rigido e leggero.
+"""
+
+[[sezioni]]
+titolo = "Due file da quattro"
+testo = """
+La V è larga novanta gradi, e in mezzo sta il carburatore. In lunghezza occupa poco più della metà di un sei cilindri, quindi il peso sta tutto vicino al pilota. Un colpo che entra di fianco trova una fila; per rovinare anche l'altra deve attraversare il carter.
+"""
+
+[[sezioni]]
+titolo = "Dove cedeva"
+testo = """
+Le vibrazioni rompevano i supporti: in un rapporto dell'11 novembre 1916 si chiedono piastre d'acciaio sui longheroni del motore, e sullo SPAD si vedono. Il resto dei guai veniva dall'acqua: troppo calda ad agosto, troppo fredda a gennaio.
+"""
+
+[[sezioni]]
+titolo = "Il sincronizzatore"
+testo = """
+Anche il congegno che fa passare i colpi fra le pale era di Birkigt: aste e camme mosse dal motore, niente cavi lunghi. L'arma spara in passo coi giri: sullo SPAD conviene non lasciar correre troppo il motore in picchiata.
+"""

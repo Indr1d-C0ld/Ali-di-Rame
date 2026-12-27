@@ -1,0 +1,29 @@
+titolo = "Palla perforante"
+occhiello = "NOCCIOLO D'ACCIAIO TEMPRATO"
+capitolo = "Colpi"
+ordine = 20
+dati = [
+  ["Corazza, dato d'epoca", "10 mm a 90 m, sette volte su dieci", "F"],
+  ["Corazza, a bruciapelo", "23 mm", "C"],
+]
+viste = [
+  { tipo = "cartuccia", che = "303", come = "perforante", testo = "Il nocciolo d'acciaio dentro il piombo." },
+  { tipo = "grafico", che = "penetrazione", testo = "Quanto entrano ordinaria e perforante nei vari materiali." },
+]
+vedi = ["penetrazione", "ordinaria"]
+fonti = [
+  "British Military Ammunition, .303 perforanti: sites.google.com/site/britmilammo",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Dentro la camicia c'è una punta d'acciaio duro. Quando la palla batte su una lamiera il piombo si schiaccia e resta fuori, il nocciolo prosegue.
+"""
+
+[[sezioni]]
+titolo = "A che serve in aria"
+testo = """
+Un aereo del 1918 non ha corazza, ma ha un motore: basamenti, cilindri, il blocco di una mitragliatrice. Lì l'ordinaria si ammacca e la perforante passa. Nel legno e nella tela non c'è differenza.
+"""

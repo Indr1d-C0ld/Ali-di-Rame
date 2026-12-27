@@ -1,0 +1,267 @@
+# UFAG C.I serie 161, ricognitore veloce austro-ungarico. Fonti e misure: docs/ricerca/18_ufag_c1.md
+nome = "UFAG C.I (161)"
+sigla = "UFG"
+nazione = "austria_ungheria"
+
+[storia]
+vmax_kmh = 190.0                          # [F]; un'altra fonte dice 180
+salita = [[1000.0, 245.0], [2000.0, 600.0], [3000.0, 1115.0], [4000.0, 1860.0]]   # [F]
+tangenza = 4900.0                         # [F]; al lavoro, 4000
+
+[masse]                                   # vuoto 750, carico 1150 kg [F]; la divisione fra i pezzi è [S]
+motore = 330.0                            # Hiero a secco: 329,5 [F]
+elica = 28.0
+cofano = 8.0
+castello = 18.0
+fusoliera = 114.0
+ala_superiore = 58.0
+ala_inferiore = 50.0
+montanti = 9.0
+cavi = 8.0
+cabane = 8.0
+impennaggi = 22.0
+carrello = 42.0
+pattino = 3.0
+serbatoi = 22.0
+comandi = 16.0
+pilota = 80.0
+osservatore = 80.0
+arma = 19.0
+munizioni = 14.0
+equipaggiamento = 20.0
+benzina_l = 160.0                         # tre ore [F: da 3 a 4,5], litri [C]
+olio_l = 14.0
+acqua_l = 34.0
+
+[limiti]
+rottura_g = 6.3                           # la prova statica del 20 ottobre 1917 [F]
+rottura_g_negativi = 3.2
+picchiata_rottura_kmh = 340.0             # [S]
+schiena = 0.70                            # fusoliere spezzate sui campi cattivi [F]; quanto è [S]: se cede il carrello, cede anche lei
+
+[indole]                                  # impennate improvvise in salita, che la centratura non toglieva; instabile sopra i 4000 [F]. Quanto, è [S]
+cabra = 0.085
+quota = 3900.0
+
+[profilo]
+pendenza = 5.6
+alfa0 = -4.0
+cl_max = 1.34
+cl_min = -0.80
+cd0 = 0.0125
+cd_porta = 0.054                          # [S]: il profilo sottile resiste quando porta molto; così la salita è quella storica e la corsa resta credibile
+cm0 = -0.075
+
+[ala_superiore]
+semiapertura = 4.75                       # 9,50 m [F]
+corda = 1.60                              # [F]
+semicentro = 0.50
+montante_y = 3.14
+x_attacco = 1.17                          # misurato sul trittico [M]
+z = 0.965
+diedro = 0.0
+incidenza = 2.4
+longheroni = [0.09, 0.50]                 # [M]
+alettoni = true
+inizio_alettone = 2.71
+corda_alettone = 0.19
+presa_alettone = 1.45                     # [S]: le fonti ne lodano la maneggevolezza; rolla come un Albatros, più di ogni altro biposto
+diritta = true
+svaso = 0.80
+piena = 0.945                             # al netto degli scavi al centro, a tornare con 26,3 m² [F]
+
+[ala_inferiore]
+semiapertura = 4.70                       # 9,40 m [F]
+corda = 1.60
+semicentro = 0.43
+montante_y = 3.14
+x_attacco = 0.56                          # scalamento 0,62 [F]
+z = -0.575                                # intervallo 1,54 [F]
+diedro = 1.0
+incidenza = 2.4
+longheroni = [0.09, 0.50]
+alettoni = false
+diritta = true
+svaso = 0.85
+
+[cabane]                                  # a W, viste di fianco [M]
+x_davanti = 1.28
+z_davanti = 0.12
+x_dietro = 0.535
+z_dietro = 0.28
+y = 0.42
+
+[coda]                                    # quella dalla 161.91 in poi: deriva piccola e timone non compensato [F]
+x_stabilizzatore = -3.98
+z_stabilizzatore = 0.82
+semiapertura = 1.32
+corda_stabilizzatore = 1.06
+corda_equilibratore = 0.65
+incidenza = 0.0
+x_deriva = -3.93
+altezza = 0.72
+corda_deriva = 1.10
+corda_timone = 0.62
+z_deriva = 0.55
+piena_deriva = 0.45
+
+[coda_prima]                              # fino alla 161.90: niente deriva, timone compensato a virgola [F]
+fino_al = "1918-07-01"                    # quando le nuove arrivano ai reparti [S]
+x_deriva = -4.43
+altezza = 0.76
+corda_deriva = 0.10
+corda_timone = 0.74
+
+[fusoliera]
+stile = "ufag"
+x_muso = 2.02
+x_abitacolo = 0.40
+x_osservatore = -1.10
+z_osservatore = 0.26
+z_pilota = 0.10                           # i fianchi arrivano a 0,76: siede alto [M]
+x_posteriore = -1.60
+x_coda = -3.30
+x_fine = -4.48
+semilarghezza = 0.43
+semialtezza = 0.62
+resistenza_perforata = 0.92
+cerchio_tiene = 2.15                      # kPa: 210 km/h con l'arma di traverso [S]
+paracadute = 2                            # Tubus sul fondo della fusoliera [F]
+sezioni = [                               # [M]
+  [2.14, 0.20, 0.17, -0.10, 2.2],
+  [2.02, 0.31, 0.30, -0.20, 2.4],
+  [1.79, 0.37, 0.36, -0.33, 2.8],
+  [1.42, 0.40, 0.38, -0.47, 3.2],
+  [1.13, 0.41, 0.42, -0.57, 3.4],
+  [0.72, 0.42, 0.52, -0.655, 3.6],
+  [0.50, 0.43, 0.72, -0.655, 3.6],
+  [0.26, 0.43, 0.75, -0.658, 3.6],
+  [-0.44, 0.42, 0.76, -0.655, 3.6],         # il ventre comincia a salire dove finisce l'ala bassa
+  [-0.80, 0.40, 0.765, -0.54, 3.6],
+  [-1.10, 0.37, 0.77, -0.455, 3.6],
+  [-1.60, 0.33, 0.77, -0.36, 3.6],
+  [-2.62, 0.22, 0.79, -0.19, 3.6],
+  [-3.30, 0.155, 0.80, -0.06, 3.4],
+  [-4.00, 0.08, 0.81, 0.07, 3.0],
+  [-4.48, 0.03, 0.81, 0.19, 2.6],
+]
+
+[carrello]
+x = 0.543
+z_asse = -1.28
+semicarreggiata = 0.95                    # 1,90 [F]
+raggio_ruota = 0.385
+corsa = 0.12
+discesa_rottura = 3.7
+z_pattino = -0.26
+gamba_davanti = 0.38
+gamba_dietro = -0.71
+
+[motore]
+tipo = "in_linea"
+nome = "Hiero 230 CV"
+cilindri = 6
+cavalli = 230.0
+giri = 1650.0                             # [F]
+inerzia = 6.8
+x = 1.36
+raggio = 0.36
+lungo = 0.74
+diametro_elica = 2.75                     # [F]
+rende = 0.64                              # [S]
+stallo = 0.0                              # [S]: decolla da campi corti
+consumo_kg_h = 52.0
+olio_kg_h = 2.2
+
+[radiatore]                               # la cassetta sul bordo d'attacco, al centro [M]
+x = 1.10
+y = 0.0
+z = 1.09
+sx = 0.10
+sy = 0.48
+sz = 0.13
+
+[[serbatoi]]
+nome = "serbatoio principale"
+x = 0.42
+y = 0.0
+z = -0.30
+sx = 0.26
+sy = 0.34
+sz = 0.28
+parte = 0.88
+pressione = true
+
+[[serbatoi]]
+nome = "serbatoio a caduta"
+x = 0.42
+y = -0.78
+z = 1.03
+sx = 0.28
+sy = 0.24
+sz = 0.05
+parte = 0.12
+fuori = true
+
+[bombe]                                   # dodici rastrelliere sotto le ali inferiori [F]
+nome = "dodici da 12 kg"
+quante = 12
+kg = 12.0
+x = 0.02
+y = 0.0
+z = -0.76
+tipo = "schegge"
+esplosivo = 0.18
+sotto_ali = true
+resistenza = 0.05
+nelle_prestazioni = false
+
+[[carichi]]
+nome = "sei da 12 kg"
+bombe = [[6, 12.0, "schegge", 0.18]]
+
+[[carichi]]
+nome = "sei incendiarie e sei da 12 kg"
+bombe = [[6, 12.0, "schegge", 0.18], [6, 12.0, "incendiaria", 0.0]]   # [S]
+
+[[carichi]]
+nome = "quattro da 20 kg"
+bombe = [[4, 20.0, "schegge", 0.20]]      # Skoda da 20 kg; quante [S]
+
+[[armi]]
+nome = "Schwarzlose sincronizzata"        # in basso a sinistra, sotto i cilindri [M]
+colpi = 250
+cadenza = 400.0                           # sincronizzata [R17, R19]
+v0 = 620.0
+massa_g = 15.8
+calibro_mm = 8.2
+frena_km = 1.3                           # palla tonda, più frenata [C]
+si_rovescia = 0.3                        # [S su R9]
+giri_colpo = 4.0                         # un colpo ogni quattro giri d'elica: 400 a 1.600 giri [R17, R19]
+fascia_giri = [1150, 1800]               # fuori di qui il sincronizzatore sbaglia tempo [R17]
+gelo = [-8, -26]
+x = 0.98
+y = 0.28
+z = 0.18
+cartucce = ["ordinaria", "ordinaria", "perforante", "ordinaria", "tracciante", "ordinaria"]   # [S]
+
+[[armi]]
+nome = "Schwarzlose dell'osservatore"    # su un gran cerchio di legno [F]
+colpi = 500
+cadenza = 450.0                           # M7/12 libera: 350–580 secondo la fonte [R5, R17]
+v0 = 620.0
+massa_g = 15.8
+calibro_mm = 8.2
+frena_km = 1.3                           # palla tonda, più frenata [C]
+si_rovescia = 0.3                        # [S su R9]
+gelo = [-7, -24]                         # sta all'aria, senza il tepore del motore [S]
+x = -1.10
+y = 0.0
+z = 0.95
+cerchio = 0.445
+mobile = true
+caricatore = 250                          # a nastro
+cartucce = ["ordinaria", "ordinaria", "perforante", "ordinaria", "tracciante", "ordinaria"]
+
+[aspetto]
+livrea = "ufag_161"

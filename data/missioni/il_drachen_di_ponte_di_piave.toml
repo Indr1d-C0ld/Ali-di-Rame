@@ -1,0 +1,63 @@
+# Una missione di Ali di Rame. I punti sono [latitudine, longitudine, quota in metri]; la prua è in gradi, 0 a nord e 90 a est; l'ora è quella del sole.
+missione = 1
+titolo = "Il Drachen di Ponte di Piave"
+autore = "Ali di Rame"
+racconto = "Un pallone frenato guarda dentro le nostre trincee da due giorni. Coi razzi basta una passata, se si arriva vicini. Se lo mancate avranno il tempo di tirarlo giù."
+bene = "Una torcia che si è vista da Treviso."
+male = "Il pallone è ancora lì, e le nostre batterie lo sanno."
+data = "1918-03-08"
+ora = 10.00
+tempo = 1
+limite = 25.0
+retrovie = true
+
+[voi]
+aereo = "nieuport11"
+campo = "Marcon"
+da_terra = false
+punto = [45.690, 12.390, 1500]
+prua = 45
+carico = -1
+compagni = 0
+razzi = true
+[[voi.rotta]]
+punto = [45.735, 12.480, 1200]
+nome = "Ponte di Piave"
+
+[[volo]]
+nome = "Guardia del pallone"
+aereo = "albatros_d3_oef153"
+quanti = 1
+bravura = 0.40
+punto = [45.790, 12.540, 1900]
+prua = 225
+fa = "caccia"
+entra = -1.0
+
+[[terra]]
+che = "pallone"
+nome = "Il Drachen"
+nostra = false
+punto = [45.738, 12.492]
+prua = 0
+cavo = 800
+
+[[terra]]
+che = "contraerea"
+nome = "Contraerea del pallone"
+nostra = false
+punto = [45.741, 12.497]
+prua = 225
+quanti = 3
+
+[[scopo]]
+che = "distruggi"
+chi = "Il Drachen"
+quanti = 1
+
+[[evento]]
+quando = "vicino"
+punto = [45.738, 12.492]
+raggio = 3000
+entra = "Guardia del pallone"
+testo = "Un Albatros scende da nord-est: guarda il pallone"

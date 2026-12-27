@@ -1,0 +1,112 @@
+titolo = "Le fotografie d'archivio"
+occhiello = "DA DOVE VENGONO, DI CHI SONO"
+capitolo = "Storia"
+ordine = 200
+dati = [
+  ["Fotografie", "24", "C"],
+  ["Da dove", "Wikimedia Commons, dicembre 2026", "F"],
+  ["Pubblico dominio", "19", "F"],
+  ["Creative Commons", "5", "F"],
+]
+viste = [
+  { tipo = "foto", che = "schwarzlose_contraerea.bmp 0.25", come = "Fortepan / Jankó Attila, 1916 · pubblico dominio", testo = "Una delle ventiquattro. Il credito sta sempre sul margine della stampa." },
+]
+vedi = ["rapporto", "fotografia", "macchina_aerea"]
+fonti = [
+  "Wikimedia Commons, le pagine dei singoli file: data/enciclopedia/foto/CREDITI.md",
+  "Creative Commons, i testi delle licenze: creativecommons.org/licenses",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Le altre figure di questo libro le disegna il motore del gioco. Queste invece sono vere: le hanno scattate i fotografi degli uffici stampa militari, e altri rimasti senza nome, negli anni della guerra. Fanno eccezione i due motori: uno è disegnato in un annuario del 1921, l'altro sta in un museo.
+"""
+
+[[sezioni]]
+titolo = "Che cosa abbiamo cambiato"
+testo = """
+Si sono tolti i bordi della scansione, si è ridotta la misura, si è passati al bianco e nero e si è tirato il contrasto. Il viraggio in seppia lo fa il gioco. Quelle di Pergine e della passerella schermata erano quasi nere, e le abbiamo schiarite. Quella delle posizioni sul Piave è tagliata: a destra, davanti a un ricovero, c'è qualcosa a terra che potrebbe essere un caduto.
+
+Quello che si vede non è stato ritoccato.
+"""
+
+[[sezioni]]
+titolo = "Quanto fidarsi delle didascalie"
+testo = """
+Nomi e luoghi sono quelli scritti da chi ha archiviato o pubblicato le foto. Dove non bastano, qui c'è scritto «secondo la didascalia». Le due di Brumowski e quella della 91ª squadriglia vengono da siti che non dicono chi le ha scattate: sono le meno sicure.
+"""
+
+[[sezioni]]
+titolo = "Aerei e motori"
+testo = """
+Hanriot HD.1 caduto sul muso vicino a Caporetto: autore ignoto, 1917. Pubblico dominio.
+
+Albatros D.III (Oef.) di Brumowski: autore ignoto, dicembre 1917. Pubblico dominio.
+
+SAML S.2 numero 1534: Archivi nazionali degli Stati Uniti, 165-WW-23A-18, senza data. Pubblico dominio.
+
+Hansa-Brandenburg C.I costruito dalla Phönix: K.u.k. Kriegspressequartier, Biblioteca nazionale austriaca, 1917. Pubblico dominio.
+
+Motore Fiat A.12 bis: da «L'Année Aéronautique», Gallica, 1921. Pubblico dominio.
+
+Motore rotativo Gnome et Rhône, sezionato: Museo nazionale della scienza e della tecnologia Leonardo da Vinci, Milano, motore del 1915. CC BY-SA 4.0.
+"""
+
+[[sezioni]]
+titolo = "Armi e contraerea"
+testo = """
+Schwarzlose 07/12 con lo scudo: Fortepan / Urbán Tamás, 1916. Pubblico dominio.
+
+Schwarzlose 07/12 puntate in alto: Fortepan / Jankó Attila, 1916. Pubblico dominio.
+
+Mitraglieri italiani sul Piave: Esercito italiano, 1918. CC BY 2.5.
+
+Pezzo contraereo austro-ungarico sul Piave: K.u.k. Kriegspressequartier, Biblioteca nazionale austriaca, 20 marzo 1918. Pubblico dominio.
+
+Contraerea austro-ungarica in riva al Piave: K.u.k. Kriegspressequartier, Biblioteca nazionale austriaca, 16 giugno 1918. Pubblico dominio.
+
+Avvistatori d'aeroplani a Gradiscutta: K.u.k. Kriegspressequartier, Biblioteca nazionale austriaca, 29 agosto 1917. Pubblico dominio.
+"""
+
+[[sezioni]]
+titolo = "Mezzi, palloni, ponti"
+testo = """
+Colonna di Fiat 18 BL: autore ignoto, 1915-1918. Pubblico dominio.
+
+Pallone Drachen italiano a Cormons: Esercito italiano, 1917. CC BY 2.5.
+
+Ponte di barche sul Piave: Esercito italiano, 27 ottobre 1918. CC BY 2.5.
+
+Passerella schermata sul Piave: Imperial War Museum, Q 19079, giugno 1918. Pubblico dominio.
+"""
+
+[[sezioni]]
+titolo = "Luoghi"
+testo = """
+Posizioni austro-ungariche sul Piave: K.u.k. Kriegspressequartier, Biblioteca nazionale austriaca, 16 giugno 1918. Pubblico dominio.
+
+Susegana: K.u.k. Kriegspressequartier, Biblioteca nazionale austriaca, 1918. Pubblico dominio.
+
+L'interno della chiesa di Susegana: K.u.k. Kriegspressequartier, Biblioteca nazionale austriaca, 1918. Pubblico dominio.
+
+Decollo dal campo di Pergine: K.u.k. Kriegspressequartier, Biblioteca nazionale austriaca, 17 settembre 1917. Pubblico dominio.
+"""
+
+[[sezioni]]
+titolo = "Uomini"
+testo = """
+I piloti della 91ª squadriglia: autore ignoto, prima del giugno 1918. Pubblico dominio.
+
+Francesco Baracca e Fulco Ruffo di Calabria: Attilio Prevost, 1917-1918. CC BY 4.0.
+
+Godwin Brumowski accanto al suo Albatros: autore ignoto, 1917-1918. Pubblico dominio.
+
+Fotografare dall'aeroplano, Kolomea: Kriegsvermessung, Biblioteca nazionale austriaca, 1916. Pubblico dominio.
+"""
+
+[[sezioni]]
+titolo = "Le licenze"
+testo = """
+Pubblico dominio vuol dire che si possono usare liberamente. Le CC BY chiedono di nominare l'autore e di dire che cosa si è cambiato. La CC BY-SA chiede anche di lasciare la stessa licenza a chi la modifica: vale per la foto del motore rotativo, e per la copia ridotta che sta qui.
+"""

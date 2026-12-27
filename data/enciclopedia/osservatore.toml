@@ -1,0 +1,37 @@
+titolo = "L'osservatore"
+occhiello = "GLI OCCHI E LA MITRAGLIATRICE DI DIETRO"
+capitolo = "Uomini"
+ordine = 80
+dati = [
+  ["Colpi, SAML", "500 in scatole da 50", "S"],
+]
+viste = [
+  { tipo = "aereo", che = "saml_s2", come = "coda", testo = "Il suo posto sul SAML." },
+  { tipo = "aereo", che = "brandenburg_c1", come = "coda", testo = "Il suo posto sul Brandenburg." },
+  { tipo = "danno", che = "saml_s2", come = "fori", testo = "Il SAML dopo un incontro andato male." },
+]
+vedi = ["fotografia", "tiro_artiglieria", "saml_s2", "brandenburg_c1", "equipaggio_caproni", "fiat_revelli", "armi_personali"]
+fonti = [
+  "Il Fronte del Cielo, solstizio, ultima estate, ricognizione: ilfrontedelcielo.it",
+  "Musei della Difesa, The Secret War on the Italian Front, p. 174 e 257: musei.difesa.it",
+  "Wikipedia, Hansa-Brandenburg C.I (da Grosz, Haddow e Schiemer): en.wikipedia.org/wiki/Hansa-Brandenburg_C.I",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Il pilota porta l'aereo, l'osservatore fa la missione. Legge la carta, scatta le lastre, manda i segnali alla batteria, sgancia le bombe, e intanto guarda dietro.
+"""
+
+[[sezioni]]
+titolo = "Quando arrivano i caccia"
+testo = """
+Posa quello che ha in mano, si alza in piedi, gira l'arma e spara. Contro vento la canna è pesante; in virata lui pesa il doppio. Non può sparare dove c'è la coda, né attraverso le ali. Il pilota lo aiuta tenendo l'aereo fermo e mettendogli l'altro in vista.
+"""
+
+[[sezioni]]
+titolo = "Se resta solo"
+testo = """
+Se l'osservatore è ferito la mitragliatrice tace e la missione di solito finisce. Se è ferito il pilota, può solo sperare: a bordo non ha comandi.
+"""

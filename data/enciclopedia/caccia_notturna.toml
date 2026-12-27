@@ -1,0 +1,53 @@
+titolo = "La caccia di notte"
+occhiello = "UN FASCIO, UNA SAGOMA, POCHI SECONDI"
+capitolo = "Contraerea"
+ordine = 75
+dati = [
+  ["Prima vittoria notturna italiana", "luglio 1918", "F"],
+  ["Pilota", "Giannino Ancillotto", "F"],
+  ["Dove", "sopra Marcon", "F"],
+]
+viste = [
+  { tipo = "faro", che = "nostro", testo = "Tre proiettori su un Brandenburg: per chi gli sta dietro è il momento." },
+  { tipo = "aereo", che = "hanriot_hd1", come = "campo", testo = "Un Hanriot. Non ha strumenti per il buio: si vola a occhio." },
+]
+vedi = ["riflettori", "notte", "brandenburg_c1_notte", "caproni_ca3", "hanriot_hd1", "bombardamento"]
+fonti = [
+  "Il fronte del cielo, reparti da bombardamento ed estate 1918: ilfrontedelcielo.it",
+  "The Aerodrome, Giannino Ancillotto: theaerodrome.com/aces/italy/ancillotto.php",
+  "Vrtulník, Flik 102/G: vrtulnik.cz/ww2/flik_102.htm",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Trovare un aereo al buio con gli occhi soli è quasi impossibile. Diventa possibile se qualcuno da terra lo illumina: chi è preso nel fascio non vede più niente, e si vede da lontano.
+"""
+
+[[sezioni]]
+titolo = "La notte di Marcon"
+testo = """
+Nel luglio 1918 Giannino Ancillotto, della 77ª squadriglia, abbatté due Brandenburg C.I da bombardamento. Uno cadde a Sant'Elena, l'altro a Trepalade. Sfruttò la luce dei proiettori.
+
+Le fonti non concordano sui particolari. Una mette i due abbattimenti nella stessa notte, fra il 23 e il 24. Un'altra dà il primo al 22 e il secondo al 24. Per alcuni volava su un Hanriot, per altri su un Nieuport 11.
+"""
+
+[[sezioni]]
+titolo = "I campi finti"
+testo = """
+Nel febbraio 1918 una circolare della 3ª Armata ordinò due campi falsi, a Visnadello e a Casale sul Sile, coi segnali luminosi dei campi austriaci. Quando i bombardieri tornavano, proiettori e cannoni dovevano tacere, per farli scendere lì. Non risulta che qualcuno ci sia cascato.
+"""
+
+[[sezioni]]
+titolo = "Le fiamme"
+testo = """
+Senza il fascio resta la fiamma degli scarichi. Un Caproni ne ha diciotto. Il Brandenburg notturno le nasconde nel tagliafiamma, e allora si cerca una macchia scura contro la luna.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+Scegliete la caccia e un'ora di notte. I posti d'ascolto dicono da che parte viene il motore, poi tocca ai proiettori. Se arrivate tardi le bombe cadono sul paese, una dopo l'altra. Potete inseguirlo mentre torna: scarico, va più svelto.
+"""

@@ -1,0 +1,30 @@
+titolo = "Pilota austro-ungarico"
+occhiello = "GIACCA DI CUOIO NERO"
+capitolo = "Uomini"
+ordine = 70
+dati = [
+  ["Giacca", "cuoio nero", "F"],
+  ["Guanti, calzoni, stivali", "ricostruiti", "S"],
+]
+viste = [
+  { tipo = "uomo", che = "pilota_au", testo = "A terra, prima di salire." },
+  { tipo = "uomo", che = "pilota_au", come = "volto", testo = "Casco e occhiali." },
+  { tipo = "cabina", che = "albatros_d3_oef153", testo = "Due mani sulla doppia presa, coi due grilletti." },
+]
+vedi = ["albatros_d3_oef153", "corpo", "assi_austroungarici", "paracadute", "reparti"]
+fonti = [
+  "Archivio Lessing, aviatori austro-ungarici: archive.lessingimages.com",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Nell'aviazione austro-ungarica il pilota era spesso un sottufficiale e l'osservatore un ufficiale, che comandava l'equipaggio. Nei caccia questa differenza contava meno: lì ci si andava per bravura.
+"""
+
+[[sezioni]]
+titolo = "La presa a due mani"
+testo = """
+Sull'Albatros la barra finisce in un anello fasciato con due grilletti, uno per arma. Si può tenere con una mano sola, ma nelle manovre dure ce ne vogliono due.
+"""

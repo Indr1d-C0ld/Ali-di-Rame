@@ -1,0 +1,41 @@
+titolo = "Il fuoco"
+occhiello = "LA PAURA DI TUTTI"
+capitolo = "Volo e danni"
+ordine = 40
+dati = [
+  ["300 colpi dalla coda", "incendi: ordinaria 0, tracciante 6, incendiaria 18", "C"],
+  ["300 colpi dal fianco", "incendi: ordinaria 0, tracciante 2, incendiaria 9", "C"],
+]
+viste = [
+  { tipo = "danno", che = "hanriot_hd1", come = "fuoco", testo = "Benzina accesa: il vento porta la fiamma verso la coda." },
+  { tipo = "danno", che = "saml_s2", come = "fuoco", testo = "Sul SAML i serbatoi sono due, e uno sta sotto l'ala." },
+]
+vedi = ["liquidi", "incendiaria", "paracadute", "atterraggio_emergenza"]
+fonti = [
+  "Calcolo della simulazione",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Tela verniciata, legno secco, un serbatoio in pressione, uno scarico rovente. Per accendersi ci vuole una perdita e qualcosa che la incontri.
+"""
+
+[[sezioni]]
+titolo = "Come va"
+testo = """
+La benzina che esce si accende dove trova la fiamma, e il vento della corsa la tiene bassa e la spinge indietro. La tela se ne va in pochi secondi, il legno resiste di più. Se brucia il serbatoio davanti, il pilota è sulla strada.
+"""
+
+[[sezioni]]
+titolo = "Che cosa fare"
+testo = """
+Chiudere la benzina, togliere il contatto, scivolare di lato: così le fiamme vanno dalla parte opposta a chi vola. Se la perdita era piccola il fuoco può spegnersi da solo. Poi restano solo la quota e un prato.
+"""
+
+[[sezioni]]
+titolo = "Il fuoco nel simulatore"
+testo = """
+Non è automatico. Dipende dalla cartuccia, da quanta benzina è uscita, dalla velocità. Un serbatoio quasi vuoto è pieno di vapori, uno pieno ha molto da bruciare.
+"""

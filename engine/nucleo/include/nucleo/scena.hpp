@@ -1,0 +1,257 @@
+#pragma once
+// Una scena: più velivoli, i loro rottami, il suolo, la cronaca. E un pilota automatico semplice, che usa solo la barra come un pilota vero.
+
+#include <deque>
+#include <functional>
+#include <memory>
+#include <vector>
+
+#include "nucleo/linea.hpp"
+#include "nucleo/bersagli.hpp"
+#include "nucleo/campagna.hpp"
+#include "nucleo/segni.hpp"
+#include "nucleo/campo.hpp"
+#include "nucleo/contraerea.hpp"
+#include "nucleo/fari.hpp"
+#include "nucleo/lanci.hpp"
+#include "nucleo/mezzo.hpp"
+#include "nucleo/guerra.hpp"
+#include "nucleo/retrovie.hpp"
+#include "nucleo/teatro.hpp"
+#include "nucleo/uomo.hpp"
+#include "nucleo/velivolo.hpp"
+
+namespace kots {
+
+inline constexpr double PASSO = 1.0 / 480.0;
+
+struct Traccia {               // un proiettile in volo, per chi disegna
+    Colpo c;
+    double vita = 0;
+    int tiratore = 0;
+    int uomo = -1;             // l'ultimo attraversato: a cavallo di due passi non si conta due volte
+    int passato = 0;           // il velivolo già attraversato
+    int rimbalzi = 0;          // sull'acqua, sul greto, sulla terra dura
+};
+
+struct Sparo {                 // un colpo che parte da un aereo: la vampa, il fumo, il bossolo e il lampo nascono da qui
+    double t = 0;
+    V3 p, v;                   // la bocca e la palla, nel mondo
+    int chi = 0, arma = 0;     // numero del velivolo, posto nella lista delle sue armi
+    Munizione tipo = Munizione::ordinaria;
+    int resto = 0;             // cartucce che restano: fa da seme
+};
+struct Impatto {               // un colpo in terra: lo sbuffo di polvere, e chi è vicino lo sente
+    double t = 0;
+    V3 p;
+    std::uint64_t seme = 0;
+    enum class Su : std::uint8_t { terra, acqua, pietra, legno, ferro, tela } su = Su::terra;
+    V3 v;                      // con che velocità arrivava
+    bool scheggia = false;
+};
+struct Strada {                // una strada bianca della scena: da un capo all'altro, larga il doppio di mezza
+    V3 a, b;
+    double mezza = 2.6;
+};
+struct Drappello {             // uomini in marcia su due file, ai lati della strada
+    std::vector<int> uomini;
+    V3 da, a;
+    double avanti = 0, passo = 1.35, distanza = 1.9, larghezza = 3.4;
+};
+
+class Scena {
+public:
+    Linea linea;                                   // dove si combatte: il fiume, o più in là (nucleo/linea.hpp)
+    explicit Scena(std::uint64_t seme = 1, Terreno terra = Terreno::prato) : suolo(terra), caso(seme) {
+        amb.suolo = &suolo, amb.caso = &caso, amb.cronaca = &cronaca;
+    }
+    Scena(const Scena&) = delete;
+    Scena& operator=(const Scena&) = delete;
+
+    Suolo suolo;
+    std::unique_ptr<SuoloTeatro> carta;
+    std::vector<Base> basi;            // i campi di volo della carta, coi loro hangar
+    std::vector<Retrovia> retrovie;    // batterie, accampamenti, depositi, treni: si costruiscono avvicinandosi
+    void popola(std::vector<Retrovia> r, const std::vector<V3>& libero = {});       // com'è il fronte quel giorno, non solo la carta
+    // Gli ordini di fuoco della giornata e chi è in marcia: chi vola ne vede quello che gli sta attorno
+    void guerra(const std::vector<Tiro>& ordini, const std::vector<Convoglio>& convogli);
+    std::vector<Tiro> ordini;          // di oggi, in ordine di ora; vuoto: le batterie sparano a caso
+    struct Arrivo { double t; V3 p; double kg; };
+    std::vector<Arrivo> in_arrivo;     // granate in aria
+    std::vector<V3> colpiti_da_te;     // dove i colpi e le bombe di chi gioca hanno preso qualcosa, un punto ogni quaranta metri
+    void da_te(V3 p) { if (!corpi.empty() && tira_ == corpi[0].numero && std::none_of(colpiti_da_te.begin(), colpiti_da_te.end(), [&](V3 q) { return std::hypot(q.x - p.x, q.y - p.y) < 40; })) colpiti_da_te.push_back(p); }
+    int cadute_vicine = 0;             // scoppi veri visti da qui: per il registro
+    void popola(int giorno, const std::vector<V3>& libero = {});      // libero: attorno a questi punti niente, ci sta già qualcosa della missione
+    // ogni gruppo di cose posate a terra vicino a un punto: f(cose, arde)
+    template <class F> void gruppi(V3 p, double entro, F&& f) {
+        bool campo = true;
+        for (auto& b : basi) if (std::hypot(p.x - b.campo->x, p.y - b.campo->y) < entro) f(b.cose, campo);
+        for (auto& r : retrovie) if (r.montata && std::hypot(p.x - r.p.x, p.y - r.p.y) < entro - 380 + r.raggio) f(r.cose, r.arde);
+    }
+    Campagna campagna;                 // case e piante attorno a chi vola basso: solo sulla carta, un quadro alla volta
+    struct Radura { V3 a, b; double r = 0; };
+    std::vector<Radura> radure;    // dove si è sgombrato: chi rifà la campagna da capo deve saperlo
+    void sgombra(V3 a, V3 b, double r) { campagna.sgombra(a, b, r), radure.push_back({a, b, r}); }
+    void ambienta(const Teatro& te) {
+        carta = std::make_unique<SuoloTeatro>(te), amb.suolo = carta.get(), basi.clear(), campagna.vuota();
+        for (const auto& c : te.campi) basi.push_back(Base::apri(c)), basi.back().volta(meteo);
+    }   // sotto le ruote c'è quello che si vede: ghiaia, acqua, vigne, trincee
+    Casuale caso;
+    Cronaca cronaca;
+    Ambiente amb;
+    Meteo meteo;
+    struct Orologio { int giorno = -1; double ora = 12; bool fisso = false; } orologio;   // quando si è cominciato, in ora solare. Senza un giorno il tempo resta fermo
+    void dal_calendario(int giorno, double ora);           // il tempo di quel giorno, e da qui in poi cambia con l'ora
+    void dal_calendario(int giorno, double ora, const Meteo& scelto);   // un tempo scelto a piacere, col sole di quel giorno
+    double ora() const { return orologio.ora + t / 3600; }
+    void tempo_che_fa(const Meteo& m) {
+        meteo = m, amb.meteo = &meteo;
+        for (auto& b : basi) b.volta(meteo);
+    }   // finché non si chiama: aria tipo
+    std::deque<Velivolo> corpi;        // deque: i riferimenti restano buoni quando nascono rottami
+    std::vector<Batteria> batterie;
+    std::vector<Faro> fari;            // di notte
+    std::vector<Rombo> rombi;          // chi passa senza essere in scena: si sente soltanto
+    std::vector<Lume> lumi;
+    std::vector<Lancio> lanci;         // paracadute e pacchi, in aria e a terra
+    std::vector<Manifestini> fogli;
+    struct Telo { V3 a, b; double mezzo = 0.6; };
+    std::vector<Telo> teli;            // lenzuola stese da chi sta di là, perché si leggano dall'alto
+    // Quanto lontano si distingue, rispetto a un giorno chiaro: la foschia, il buio. Chi è nel fascio di un proiettore o in fiamme si vede come di giorno
+    double chiaro(const Velivolo& lui, double quota) const {
+        const double a = std::min(1.0, meteo.visibile_a(std::max(quota, lui.pos.z)) / 9000), b = meteo.buio();
+        return b <= 0 || lui.in_luce > 0 || (lui.fuoco_massimo() > 0.1 && !lui.rottame) ? a : a * std::max(meteo.ci_si_vede(), misto(1.0, 0.11 * lui.bagliore(), b));      // al buio la fiamma dello scarico si scorge più lontano della sagoma [S]
+    }
+    bool notte() const { return meteo.buio() > 0.6; }
+    std::vector<Traccia> colpi;
+    // --- a terra ---
+    std::deque<Mezzo> mezzi;
+    std::vector<Uomo> uomini;
+    std::vector<Drappello> drappelli;
+    std::vector<Strada> strade;
+    std::deque<Pallone> palloni;
+    std::vector<Ponte> ponti;
+    std::vector<Nido> nidi;
+    std::vector<Sparo> spari;          // i colpi degli aerei, in ordine di tempo
+    std::vector<Botto> botti;          // scoppi e vampe di bocca, in ordine di tempo: chi disegna li legge
+    std::vector<Impatto> impatti;
+    struct Buca { V3 p; double lavoro; int chi; double nata = 0; double r() const { return 0.35 * std::cbrt(lavoro / 2e4); } };
+    std::vector<Buca> buche;           // dove un aereo è entrato nella terra
+    struct Rogo { V3 p; double r; int chi; double nato = 0; };
+    std::vector<Rogo> roghi;           // la terra bruciata sotto chi arde
+    std::vector<Orma> segni, vecchi;  // nati in questa scena; trovati già fatti
+    std::vector<Cicatrice> cicatrici;  // gli uni e gli altri, per chi disegna il terreno
+    std::vector<int> antichi, vecchi_mezzi;   // corpi e mezzi che erano già lì, distrutti
+    std::vector<Cicatrice> terreno() const;   // tutto quello che si vede per terra, roghi e buche compresi
+    void segna(Orma s);               // segni.cpp
+    void cicatrizza(const Orma& s, double fresca);
+    void macerie(const Cosa& c);
+    struct Croce { int chi; int pallottole = 0, bombe = 0; V3 p; bool mezzo = false; };     // mezzo: un'ambulanza in marcia
+    std::vector<Croce> croci;          // chi ha colpito un ospedale o un'ambulanza, e con che cosa
+    struct Caduta { V3 p, v; double kg; int chi; Ordigno che = Ordigno::schegge; double esplosivo = 0.18; };
+    std::vector<Caduta> cadute;        // bombe in aria
+    std::vector<Razzo> razzi;          // in volo
+    struct Incendio {                  // la termite e il liquido di un'incendiaria, dove è caduta. L'acqua non la spegne, e intanto dà fuoco a quello che ha accanto
+        V3 p;
+        double r = 1.8, da = 0, dura = 170;
+        int numero = 0;
+        std::uint64_t seme = 1;
+        enum class Che : std::uint8_t { termite, benzina, erba } che = Che::termite;
+        double massimo = 1.8, cresce = 0;      // m, m/s
+        double forza(double t) const { return liscio(0, 1.5, t - da) * liscio(dura, 0.6 * dura, t - da); }
+    };
+    std::vector<Incendio> incendi;
+    std::vector<V3> case_accese;       // dove stanno i fabbricati che bruciano
+    void ogni_casa_accesa(const std::function<void(const Cosa&)>& f) const;      // incendi.cpp
+    bool accendi_casa(V3 p, double quanto);
+    void spandi(V3 p, double kg);      // benzina accesa per terra
+    void accendi_erba(V3 p, double k);
+    double secca(V3 p) const;          // 0–1: quanto è pronta a bruciare l'erba
+    V3 vento_basso() const;
+    int bersaglio = 0;                 // corpo su cui tira la contraerea
+    double t = 0;
+    struct Centro { double t; int tiratore, colpito, parti; double energia; V3 p; bool moschetto = false; };   // chi ha preso chi
+    std::vector<Centro> centri;
+    bool a_caccia = true;              // chi sta a terra teme gli aerei nemici; falso: li ignora
+
+    int metti(Velivolo v, V3 pos, double prua, double velocita, double beccheggio = 0);
+    const Pilota& osservatore_di(int numero) const;
+    const Pilota& uomo_di(int numero, int posto) const;      // chi sedeva a quel posto, anche se il pezzo di aereo in cui stava si è staccato
+    const Pilota& pilota_di(int numero) const;   // il pilota resta lui, anche se ora sta su un rottame
+    int metti_mezzo(Mezzo m, V3 suolo, double prua);
+    int metti_uomo(Uomo u, V3 suolo, double prua);
+    void equipaggia(int mezzo, bool truppa = true);        // un uomo per ogni posto
+    int schiera(Divisa d, int quanti, V3 da, V3 a, std::uint64_t seme);   // un drappello in marcia
+    int metti_pallone(Pallone p);
+    int metti_ponte(Ponte p);
+    int metti_nido(V3 dove, bool nostro, double prua, std::uint64_t seme);
+    void granata(V3 dove, double kg, double ferro = -1);  // uno scoppio a terra: onda e schegge vere
+    void passo();
+    void avanza(double secondi, const std::function<void(Scena&)>& comanda = {});
+
+private:
+    void urti(std::vector<Velivolo>& nuovi);   // urti.cpp
+    double scontro_ = -1e9, ramo_ = -1e9;
+    void serve_nidi(double dt);        // bersagli.cpp
+    void volano_i_razzi();             // razzi.cpp
+    void addosso_ai_palloni(double dt);
+    void cose(double dt);
+    void arde(std::vector<Cosa>& gruppo, bool& ancora, double dt);
+    void salta(Cosa& c);
+    void scoppia_fusto(Cosa& c);       // incendi.cpp
+    void contagio(double dt);
+    void cammina_il_fuoco(double dt);
+    void ardono_le_case(double dt);
+    void bruciano_le_piante(V3 p, double r);
+    void incendiarie(double dt);
+    void marcia(double dt);            // le colonne e i treni sulle loro strade
+    void spara_gli_ordini();
+    struct Fuoco_ { std::size_t quale; int fatti = 0; double prossimo = 0; int retro = -1; };
+    std::vector<Fuoco_> aperti_;
+    std::size_t letto_ = 0;            // ordini già guardati
+    void retro(double dt);             // le retrovie: chi si avvicina le trova, e le batterie sparano
+    Casuale altrove_{4711};            // i dadi di chi non c'entra con la missione
+    void brucia_la_terra(double dt);   // segni.cpp
+    void scoppio_sulle_cose(V3 p, double kg);
+    bool colpo_sulle_cose(const Colpo& c, double corsa);
+    bool colpo_in_campagna(V3 p) const;
+    void sulla_croce(V3 p, bool mezzo, bool bomba);
+    int tira_ = -1;                            // chi ha sparato o sganciato quello che si sta contando
+    Impatto::Su su_ = Impatto::Su::terra;      // di che cos'era fatto quello che l'ultima palla ha preso
+    void urti_in_campagna(std::vector<Ostacolo>& r, const Velivolo& x, std::vector<std::pair<Cosa*, Verde>>& chi);
+    long passi_ = 0;
+    void terra();
+    void pensa();
+    bool attraversa(Traccia& c, double corsa);
+    std::size_t letti_ = 0;            // botti già fatti scoppiare
+    double per_terra(V3 p) const;      // il piano sotto i piedi: terra o pianale
+    long giro_ = 0;
+};
+
+struct Automatico {
+    double quota = 1000, prua = 0, velocita = 40;   // prua in radianti, dall'est, antioraria
+    double scesa = 5.0;            // m/s: quanto in fretta si scende a una quota più bassa
+    double rollio = 0;
+    bool tieni_rollio = false;
+    Comandi comanda(const Velivolo& v);
+    Comandi decolla(const Velivolo& v, double prua_pista, double suolo) const;   // coda su, corsa dritta, stacco, salita
+    bool in_volo(const Velivolo& v, double suolo) const { return !v.a_terra && v.pos.z - suolo > 45; }   // il decollo è finito
+    Comandi rientra(const Velivolo& v, const Base& b);     // giro largo, finale contro vento, atterraggio accanto alla T
+    int tratto() const { return tratto_; }
+    void ricomincia_giro() { tratto_ = 0; }
+    Comandi plana(const Velivolo& v, Scena& s, const Base* base, bool spinge = false);      // il motore non ce la fa: si sceglie un campo e ci si arriva. spinge: qualche giro lo dà ancora
+    static double stacco(const Velivolo& v);               // m/s: sotto, le ali non reggono il peso
+    Comandi atterra(const Velivolo& v, double suolo, double mano = 1) const;   // motore spento, richiamata, coda bassa, barra al petto dopo il contatto
+    Comandi mitraglia(const Velivolo& v, V3 bersaglio, double tiro = 420);   // picchia sul bersaglio, spara, e richiama prima di finirci dentro
+private:
+    double integ_ = 0;
+    int tratto_ = 0;               // del rientro: 0 verso il campo, 1 in asse, 2 finale, 3 a terra
+    bool forte_ = false;           // vento forte in finale, di fronte o di fianco: si scende col motore e si posano le ruote
+    double mosso_ = 0, peso_ = 0.0, storto_ = 0.0, affanno_ = 0.0, spinta_ = 0;             // rad, la deriva in finale: col vento di traverso si tocca veloci, sulle ruote, a coda alta
+    bool sale_ = false;
+public:
+    struct Planata { V3 p, av{1, 0, 0}; double mezzo = 100, voto = -1e9, rende = 7.0, muso = -0.09, scende = -4, corre = 35, lontano = 700; int provati = 0, lato = 0, scivola = 0; bool finale = false; } planata_;
+    const Planata& campo_scelto() const { return planata_; }      // rende: metri avanti per ogni metro giù
+};
+
+}  // namespace kots

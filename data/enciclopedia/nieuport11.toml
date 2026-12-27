@@ -1,0 +1,63 @@
+titolo = "Nieuport 11"
+occhiello = "IL BEBÈ, COSTRUITO DALLA MACCHI"
+capitolo = "Aerei"
+ordine = 9
+scheda = "aerei/nieuport11"
+dati = [
+  ["Apertura alare", "7,65 m, il Macchi", "F"],
+  ["Superficie", "13 m²", "F"],
+  ["Peso a vuoto e carico", "352 e 515 kg", "F"],
+  ["Motore", "Le Rhône 9C, 80 CV", "F"],
+  ["Tamburo della Lewis", "97 colpi", "F"],
+  ["Tamburi a bordo", "due", "S"],
+  ["Razzi", "otto, contati su una fotografia", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "nieuport11", come = "campo", testo = "Il Nieuport 11 della 77ª a Marcon, novembre 1917. La mimetica a riccioli è quella del Ni.1625 fotografato ad Aiello; le tinte sono una stima." },
+  { tipo = "aereo", che = "nieuport11", come = "volo", testo = "In volo. L'ala di sotto è larga poco più della metà di quella di sopra: un'ala e mezza, un sesquiplano." },
+  { tipo = "aereo", che = "nieuport11", come = "arma", testo = "La Lewis sull'ala, sopra il cerchio dell'elica. L'arco davanti la regge; il perno dietro la fa ribaltare." },
+  { tipo = "aereo", che = "nieuport11", come = "razzi", testo = "Quattro tubi per parte, legati al montante a V." },
+  { tipo = "aereo", che = "nieuport11", come = "coda", testo = "Niente deriva: tutta la parte verticale si muove." },
+  { tipo = "aereo", che = "nieuport11", come = "nudo", testo = "Senza pelle. L'ala di sotto ha un longherone solo." },
+  { tipo = "danno", che = "nieuport11", come = "fori", testo = "Dopo un incontro andato male." },
+  { tipo = "cabina", che = "nieuport11", testo = "L'abitacolo. La cappottina con la finestrella si vede in fotografia; la disposizione degli strumenti è una stima." },
+  { tipo = "grafico", che = "salita:nieuport11", testo = "I tempi di salita degli aerei, dai fogli dei dati." },
+]
+vedi = ["ancillotto", "le_rhone_9c", "lewis", "le_prieur", "drachen", "hanriot_hd1", "spad7", "confronto_aerei"]
+fonti = [
+  "Their Flying Machines, Nieuport 11/16 (Davilla e Soltan; Gentilli; Bruce; Shavrov): flyingmachines.ru/Site2/Crafts/Craft25458.htm",
+  "Wikipedia, Nieuport 11: en.wikipedia.org/wiki/Nieuport_11",
+  "Wikipedia, 77a Squadriglia: en.wikipedia.org/wiki/77a_Squadriglia",
+  "Dossier 33 del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Nel 1916 era il caccia che aveva chiuso il conto coi Fokker. A Varese la Macchi lo costruì su licenza, e su quello si fecero le squadriglie da caccia italiane. Alla fine del 1917 era superato da tutti. Qualcuno se ne teneva ancora uno per un mestiere preciso: i palloni.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+Leggero, piccolo, pronto. Gira in poco spazio e non pesa in mano. Ma ha ottanta cavalli: centocinquantacinque all'ora, quando gli Albatros ne fanno trenta di più. Non scappa da nessuno, e non raggiunge nessuno. Se vi vedono prima, avete già perso.
+"""
+
+[[sezioni]]
+titolo = "La Lewis sopra la testa"
+testo = """
+L'arma non è sincronizzata: spara sopra l'elica, da un tamburo di novantasette colpi. Quando è vuoto si tira indietro la mitragliatrice, che si ribalta verso il pilota, si sfila il tamburo e se ne infila un altro, con una mano sola e il vento in faccia. Qui ci vogliono nove secondi e più, in volo diritto. In virata stretta il tamburo pesa troppo, e bisogna aspettare.
+"""
+
+[[sezioni]]
+titolo = "Non tirate la picchiata"
+testo = """
+L'ala di sotto ha un solo longherone. Oltre una certa velocità comincia a torcersi, e chi insiste la perde. Prima vibra: è l'unico avviso. Qui succede verso i trecento all'ora.
+"""
+
+[[sezioni]]
+titolo = "Che cosa è stimato"
+testo = """
+La 77ª nel novembre 1917 volava con lo SPAD VII; nessuna fonte dice quanti Nieuport 11 avesse, e fino a quando. Matricola e insegna dell'aereo dei palloni non si conoscono: il numero 1650 sul fianco è inventato. Nella fotografia fatta dopo il 5 dicembre si vedono i tubi dei razzi e l'arco della mitragliatrice, ma la mitragliatrice no. Noi l'abbiamo lasciata.
+"""

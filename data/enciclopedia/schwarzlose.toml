@@ -1,0 +1,57 @@
+titolo = "Schwarzlose 8 mm"
+occhiello = "MITRAGLIATRICE AUSTRO-UNGARICA"
+capitolo = "Armi"
+ordine = 20
+dati = [
+  ["Calibro", "8 × 50 R", "F"],
+  ["Sistema", "massa battente ritardata da un ginocchiello", "F"],
+  ["Cadenza M.07/12", "400-580 colpi al minuto", "F"],
+  ["Cadenza M.16, M.16A", "600-880 colpi al minuto", "F"],
+  ["Cadenza usata qui, sincronizzata", "fino a 400: un colpo ogni quattro giri", "F"],
+  ["Cadenza usata qui, osservatore", "450", "F"],
+  ["Fascia di giri sicura", "da 1.100 a 1.600 al minuto", "F"],
+  ["Velocità iniziale", "620 m/s; altre fonti dicono 572 o 580", "F"],
+  ["Colpi sull'Albatros", "300 per arma", "S"],
+]
+viste = [
+  { tipo = "aereo", che = "albatros_d3_oef153", come = "arma", testo = "Le due canne escono appena dal cofano: il resto è sepolto." },
+  { tipo = "foto", che = "schwarzlose_tiro.bmp 0.45", come = "Fortepan / Urbán Tamás, 1916 · pubblico dominio", testo = "La versione di fanteria, con lo scudo e il manicotto dell'acqua." },
+  { tipo = "aereo", che = "brandenburg_c1", come = "coda", testo = "Quella dell'osservatore, sull'anello di legno a rulli." },
+  { tipo = "foto", che = "schwarzlose_contraerea.bmp 0.25", come = "Fortepan / Jankó Attila, 1916 · pubblico dominio", testo = "Puntate in alto su due palchi di tronchi, contro gli aerei bassi." },
+  { tipo = "nido", che = "loro", testo = "Una Schwarzlose di fanteria nella sua piazzola, contro gli aerei bassi." },
+  { tipo = "cartuccia", che = "8x50R", come = "ordinaria", testo = "La cartuccia 8 × 50 R, la stessa del fucile Mannlicher." },
+]
+vedi = ["albatros_d3_oef153", "brandenburg_c1", "nido", "sincronizzatore", "ordinaria", "armi_personali"]
+fonti = [
+  "Wikipedia, Schwarzlose machine gun: en.wikipedia.org/wiki/Schwarzlose_machine_gun",
+  "Wikipedia, Albatros D.III: en.wikipedia.org/wiki/Albatros_D.III",
+  "Their Flying Machines, didascalie da C. Owers, Hansa-Brandenburg Aircraft of WWI: flyingmachines.ru/Site2/Arts/Art29075.htm",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Semplice e pesante. La canna non si muove: a tenere chiuso l'otturatore bastano una molla robusta, un ginocchiello e la massa del pezzo. L'estrazione però è brusca, e senza olio i fondelli delle cartucce si strappano. Per questo dentro l'arma c'è un piccolo oliatore che unge ogni cartuccia.
+"""
+
+[[sezioni]]
+titolo = "In volo"
+testo = """
+Le versioni da aereo, M.16 e M.16A, persero il manicotto dell'acqua e sparavano più in fretta. Sincronizzarle era difficile: andavano d'accordo con l'elica solo in una fascia stretta di giri. Per questo gli aerei austro-ungarici avevano contagiri grandi e ben in vista, e su alcuni un indicatore Kravics che avvisava se un colpo toccava l'elica.
+
+Persero anche il cono rompifiamma: con la canna corta la vampa è grande, e di notte abbaglia chi spara.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+Sull'Albatros le due armi stanno in fusoliera e non si sbloccano in volo. L'osservatore del Brandenburg la sua ce l'ha in mano, e può farlo.
+
+Le due canne dell'Albatros sono incrociate a cento metri: lì le due rose si incontrano, più lontano si riaprono.
+"""
+
+[[sezioni]]
+titolo = "Il gelo"
+testo = """
+Il grasso si rapprende e la massa battente rallenta. Chi volava alto d'inverno la trovava sempre più lenta, e sopra i tremila metri spesso ferma. Nel simulatore comincia a rallentare a otto gradi sotto zero, e a venticinque sotto zero gli inceppamenti sono quaranta volte più frequenti. In un giorno di gennaio quella temperatura si trova a tremilacinquecento metri.
+"""

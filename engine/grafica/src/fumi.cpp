@@ -1,0 +1,404 @@
+// Fumi, fiamme, vapori, scoppi. Ogni sbuffo è un grumo di rumore illuminato dal sole: nessuno è uguale a un altro.
+
+#include <algorithm>
+
+#include "grafica/pittore.hpp"
+#include "grafica/rumore.hpp"
+
+namespace kots {
+
+namespace {
+using namespace rampa;
+V3 a_caso(Casuale& c) {
+    const double z = c.uniforme(-1, 1), f = c.uniforme(0, 2 * PI), r = std::sqrt(1 - z * z);
+    return {r * std::cos(f), r * std::sin(f), z};
+}
+}  // namespace
+
+void Fumi::scoppio(const Scoppio& q, const Meteo& m) {
+    Casuale c(q.seme ^ 0x9e3779b97f4a7c15ull);
+    const auto id = [&] { return static_cast<std::uint32_t>(c.prossimo() >> 33); };
+    const bool sh = q.tipo == Proietto::shrapnel;
+    if (sh) {   // il bossolo vuoto prosegue intero, e la spoletta davanti a lui: chi è vicino li vede ruzzolare
+        s.push_back({q.p, q.v * 0.93, 0, 9, 0.085, 0.085, 1.0, Fumo::bossolo, id()});
+        s.push_back({q.p + unita(q.v) * 0.4, q.v * 1.08 + a_caso(c) * 14, 0, 7, 0.045, 0.045, 1.0, Fumo::bossolo, id()});
+    }
+    nuvole.push_back(Nuvola::nasce(q, m));
+    if (nuvole.size() > 420) nuvole.erase(nuvole.begin());   // le più vecchie sono le più sfatte
+}
+
+void Fumi::emetti(const Velivolo& v, double dt) {
+    for (auto& n : nuvole) n.rompi(v, dt);
+    auto id = [&] { return static_cast<std::uint32_t>(caso_.prossimo() >> 33); };
+    auto quante = [&](double al_secondo) {
+        const double n = al_secondo * dt;
+        return static_cast<int>(n) + (caso_.uniforme() < n - std::floor(n) ? 1 : 0);
+    };
+    // l'urto e lo strisciare: zolle a ventaglio, polvere che resta; sull'acqua una colonna bianca
+    Terra& te = terra_.try_emplace(v.numero, Terra{v.rottame ? v.lavoro_terra : 0.0, 0.0}).first->second;
+    if (const double e = v.lavoro_terra - te.lavoro; e > 1800) {
+        te.lavoro = v.lavoro_terra;
+        if (const double f = v.fuoco_massimo(); f > 0.1)      // chi arriva bruciando sparge braci
+            for (int i = std::min(60, static_cast<int>(f * std::sqrt(e) / 4)); i-- > 0;) {
+                const double a = caso_.uniforme(0, 2 * PI);
+                s.push_back({v.pos + V3{0, 0, 0.4}, V3{std::cos(a), std::sin(a), 0} * caso_.uniforme(1, 9) + V3{0, 0, caso_.uniforme(3, 11)}, 0, caso_.uniforme(0.7, 1.8), 0.035, 0.02, 1.0, Fumo::scintilla, id()});
+            }
+        const V3 o{v.dove_terra.x, v.dove_terra.y, std::max(0.05, v.dove_terra.z)};
+        const bool acqua = v.toccato == Terreno::acqua;
+        const double g = std::cbrt(std::min(e, 2.5e6) / 4e4), forte = std::min(17.0, 2.5 + 5.2 * g);
+        for (int i = std::min(150, 2 + static_cast<int>(e / 3500)); i-- > 0;) {
+            const double a = caso_.uniforme(0, 2 * PI), su = caso_.uniforme(0.35, 1.0);
+            s.push_back({o + V3{std::cos(a), std::sin(a), 0} * (0.35 * g), V3{std::cos(a) * (1.1 - su), std::sin(a) * (1.1 - su), su} * (forte * caso_.uniforme(0.45, 1.0)) + V3{v.vel.x, v.vel.y, 0} * 0.15, 0, caso_.uniforme(0.7, 2.2), 0.04 + 0.02 * g, 0.07 + caso_.uniforme(0.02, 0.08) * g, 0.95, acqua ? Fumo::goccia : Fumo::terra, id()});
+        }
+        for (int i = std::min(34, 1 + static_cast<int>(e / 14000)); i-- > 0;) {
+            const double a = caso_.uniforme(0, 2 * PI);
+            s.push_back({o + V3{0, 0, 0.2}, V3{std::cos(a), std::sin(a), 0} * caso_.uniforme(0.6, 2.6 * g) + V3{0, 0, caso_.uniforme(0.5, 0.8 + 1.6 * g)} + V3{v.vel.x, v.vel.y, 0} * 0.12, -caso_.uniforme(0.0, 0.05), caso_.uniforme(1.8, 3.0 + 1.8 * g), 0.25 + 0.2 * g, caso_.uniforme(0.7, 1.3) * (0.6 + g), 0.62, acqua ? Fumo::bianco : Fumo::polvere, id()});
+        }
+    }
+    if (const double kg = v.vampata - te.vampata; kg > 0.1) {   // la benzina che l'urto nebulizza prende tutta insieme: grande quanto quella che c'era, sale e si fa nera
+        te.vampata = v.vampata;
+        const double g = std::clamp(std::cbrt(kg / 15), 0.25, 1.4);
+        const V3 o{v.dove_vampa.x, v.dove_vampa.y, std::max(0.4 * g, v.dove_vampa.z)};
+        for (int i = 4 + static_cast<int>(42 * g * g); i-- > 0;) {
+            const double a = caso_.uniforme(0, 2 * PI), k = caso_.uniforme(0.5, 5.5) * g;
+            s.push_back({o + V3{std::cos(a), std::sin(a), 0} * caso_.uniforme(0, 1.6 * g), V3{std::cos(a) * k, std::sin(a) * k, caso_.uniforme(2, 9) * g}, -caso_.uniforme(0.0, 0.12), caso_.uniforme(0.5, 1.3), 0.45 * g, caso_.uniforme(1.0, 2.1) * g, 1.0, Fumo::fiamma, id()});
+        }
+        for (int i = 2 + static_cast<int>(14 * g); i-- > 0;) s.push_back({o + V3{caso_.uniforme(-1, 1), caso_.uniforme(-1, 1), 1.2} * g, V3{caso_.uniforme(-1, 1), caso_.uniforme(-1, 1), caso_.uniforme(3, 7)} * g, -caso_.uniforme(0.4, 0.9), caso_.uniforme(5, 10), 0.7 * g, caso_.uniforme(2.2, 4.0) * g, 0.95, Fumo::nero, id()});
+    }
+    for (const auto& p : v.parti) {
+        if (!p.attiva || p.fuoco < 0.05) continue;
+        const double g = std::clamp(norma(p.semi), 0.3, 1.2);
+        auto dove = [&] { return v.in_mondo(p.cg + p.ax * (p.semi.x * caso_.uniforme(-0.9, 0.9)) + p.ay * (p.semi.y * caso_.uniforme(-0.9, 0.9)) + p.az * (p.semi.z * caso_.uniforme(-0.5, 1.0))); };
+        for (int i = quante(120 * p.fuoco * g); i-- > 0;)   // lingue: piccole, tante, stirate dal vento
+            s.push_back({dove(), v.vel * caso_.uniforme(0.80, 0.96) + V3{0, 0, 1.5}, 0, caso_.uniforme(0.10, 0.30), 0.06 + 0.07 * g, 0.16 + 0.22 * g * p.fuoco, 1.0, Fumo::fiamma, id()});
+        for (int i = quante(16 * p.fuoco * g); i-- > 0;)
+            s.push_back({dove(), v.vel * caso_.uniforme(0.25, 0.5) + V3{0, 0, 2.0}, -caso_.uniforme(0.05, 0.20), caso_.uniforme(3.5, 7.5), 0.35, caso_.uniforme(1.5, 3.0) * g, 0.95, Fumo::nero, id()});
+    }
+    if (v.fumo_benzina > 0.003 && v.fuoco_massimo() < 0.2)
+        for (int i = quante(std::min(50.0, 700 * v.fumo_benzina)); i-- > 0;)
+            s.push_back({v.in_mondo(v.scheda().grande() && !v.serbatoi.empty() ? v.parti[static_cast<std::size_t>(v.serbatoi[0].parte)].cg + V3{-0.5, caso_.uniforme(-0.7, 0.1), -0.9} : V3{0.2, caso_.uniforme(-0.2, 0.2), -0.5}), v.vel * 0.55, 0, caso_.uniforme(0.5, 1.3), 0.05, 0.42, 0.45, Fumo::benzina, id()});
+    for (int n = 0; n < v.quanti_motori(); ++n) {
+        const int quale = v.parte_motore(n);
+        if (quale < 0 || !v.parti[static_cast<std::size_t>(quale)].attiva) continue;
+        const Motore& mm = v.motore_n(n);
+        const double olio = n ? v.altri[static_cast<std::size_t>(n - 1)].olio_perso : v.olio_perso;
+        const V3 m = v.in_mondo(v.parti[static_cast<std::size_t>(quale)].cg + V3{-0.3, 0.2, -0.3});
+        for (int i = quante(28 * mm.fumo); i-- > 0;) s.push_back({m, v.vel * 0.45, 0, caso_.uniforme(1.5, 3.5), 0.25, 1.7, 0.8, Fumo::grigio, id()});
+        const double bolle = mm.acqua0 > 0 && mm.acqua_kg > 0.1 ? std::min(1.6, 9 * mm.perdita_acqua + 22 * mm.vapore) : 0.0;
+        if (olio > 0.002)   // l'olio esce in gocce e in velo, e corre lungo la pancia
+            for (int i = quante(std::min(90.0, 2200 * olio)); i-- > 0;) s.push_back({m + v.q.ruota({caso_.uniforme(-1.6, 0.1), caso_.uniforme(-0.55, 0.15), caso_.uniforme(-0.25, 0.10)}), v.vel * caso_.uniforme(0.45, 0.80) + V3{0, 0, caso_.uniforme(-1.5, 0.5)}, 0, caso_.uniforme(0.15, 0.5), 0.012, 0.022, 1.0, Fumo::olio, id()});
+        for (int i = quante(30 * bolle); i-- > 0;) s.push_back({m + V3{0, 0, 0.6}, v.vel * 0.5, 0, caso_.uniforme(0.6, 1.5), 0.15, 0.95, 0.6, Fumo::bianco, id()});
+    }
+}
+
+void Fumi::botta(const Velivolo& v, const Botta& b) {
+    Casuale c(b.seme);
+    const auto id = [&] { return static_cast<std::uint32_t>(c.prossimo() >> 33); };
+    const V3 p = v.in_mondo(b.p), d = v.q.ruota(b.dir);
+    const double f = static_cast<double>(b.forza);
+    auto lancia = [&](int quanti, Fumo tipo, double via, double apre, double vita, double r0, double r1, double denso) {
+        for (int i = 0; i < quanti; ++i) s.push_back({p + a_caso(c) * 0.03, v.vel * c.uniforme(0.72, 0.95) + (d + a_caso(c) * apre) * (via * c.uniforme(0.4, 1.0)), 0, vita * c.uniforme(0.6, 1.2), r0, r1 * c.uniforme(0.7, 1.2), denso, tipo, id()});
+    };
+    switch (b.che) {
+        case Botta::Che::tela: lancia(1 + static_cast<int>(3 * f), Fumo::tela, 7, 0.7, 0.7, 0.03, 0.05, 1.0), lancia(1, Fumo::polvere, 3, 0.4, 0.35, 0.03, 0.22, 0.45); break;
+        case Botta::Che::legno: lancia(4 + static_cast<int>(6 * f), Fumo::scheggia, 11, 0.9, 0.9, 0.028, 0.034, 1.0), lancia(2, Fumo::polvere, 4, 0.5, 0.4, 0.04, 0.26, 0.5); break;
+        case Botta::Che::metallo: lancia(5 + static_cast<int>(6 * f), Fumo::scintilla, 22, 0.8, 0.20, 0.020, 0.012, 1.0), lancia(1, Fumo::lampo, 0, 0, 0.05, 0.05, 0.13, 1.0), lancia(1, Fumo::grigio, 3, 0.4, 0.5, 0.04, 0.30, 0.45); break;
+        case Botta::Che::olio: lancia(10 + static_cast<int>(12 * f), Fumo::olio, 6, 0.8, 0.8, 0.018, 0.030, 1.0); break;
+        case Botta::Che::benzina: lancia(5, Fumo::benzina, 6, 0.8, 0.6, 0.04, 0.24, 0.6); break;
+        case Botta::Che::acqua: lancia(5 + static_cast<int>(3 * f), Fumo::goccia, 7, 0.8, 0.6, 0.03, 0.07, 0.9), lancia(3, Fumo::bianco, 5, 0.6, 0.8, 0.05, 0.42, 0.6); break;
+        case Botta::Che::stoffa: lancia(3, Fumo::polvere, 3, 0.7, 0.35, 0.03, 0.14, 0.6); break;
+    }
+}
+
+void Fumi::botto(const Botto& b, Terreno dove, double neve) {
+    Casuale c(b.seme);
+    const auto id = [&] { return static_cast<std::uint32_t>(c.prossimo() >> 33); };
+    if (b.vampa) {
+        const double g = std::cbrt(b.kg);
+        if (b.kg < 0.05) {   // un fucile: un lampo e un filo di fumo
+            s.push_back({b.p + b.dir * 0.12, b.dir * 2, 0, 0.05, 0.05, 0.16, 1.0, Fumo::vampa, id()});
+            for (int i = 0; i < 3; ++i) s.push_back({b.p + b.dir * (0.15 + 0.12 * i), b.dir * c.uniforme(1.5, 4) + a_caso(c) * 0.3, -0.02, c.uniforme(0.5, 1.1), 0.05, 0.28, 0.45, Fumo::bianco, id()});
+            return;
+        }
+        for (int i = 0; i < 7; ++i) s.push_back({b.p + b.dir * (g * (0.15 + 0.42 * i)) + a_caso(c) * (0.05 * i), b.dir * (30 - 3 * i), 0, c.uniforme(0.05, 0.11), g * (0.45 - 0.03 * i), g * (1.0 - 0.09 * i), 1.0, Fumo::vampa, id()});
+        for (int i = 0; i < 13; ++i) s.push_back({b.p + b.dir * (g * 0.30 * i) + a_caso(c) * (0.12 * g), b.dir * c.uniforme(3, 15) + a_caso(c) * 1.3, -c.uniforme(0.02, 0.07), c.uniforme(1.6, 4.2), 0.25 * g, c.uniforme(0.9, 1.9) * g, 0.75, Fumo::bianco, id()});
+        return;
+    }
+    if (b.benzina > 0) {                 // la palla di fuoco: larga 5,8·m^⅓ metri, e dura poco più di un secondo [C: la regola delle sfere di vapore; m in kg]
+        const double r = std::min(8.0, 0.85 * std::cbrt(b.benzina)), sale = 2.6 + 0.5 * r;
+        s.push_back({b.p + V3{0, 0, 0.6}, {}, 0, 0.08, 0.5 * r, 0.9 * r, 1.0, Fumo::vampa, id()});
+        for (int i = 0; i < 34; ++i) s.push_back({b.p + a_caso(c) * (0.35 * r) + V3{0, 0, 0.4 * r}, a_caso(c) * (0.9 * r) + V3{0, 0, sale * c.uniforme(0.6, 1.5)}, -c.uniforme(0, 0.12), c.uniforme(0.5, 1.5), 0.22 * r, c.uniforme(0.35, 0.62) * r, 1.0, Fumo::fiamma, id(), 0.8 * sale});
+        for (int i = 0; i < 16; ++i) s.push_back({b.p + a_caso(c) * (0.35 * r) + V3{0, 0, 0.8 * r}, a_caso(c) * (0.4 * r) + V3{0, 0, sale}, -c.uniforme(0.4, 1.3), c.uniforme(8, 18), 0.35 * r, c.uniforme(0.6, 1.1) * r, 0.95, Fumo::nero, id(), c.uniforme(0.8, 1.5) * sale});
+        for (int i = 0; i < 14; ++i) {   // benzina accesa che schizza, e un pezzo di lamiera
+            const double a = c.uniforme(0, 2 * PI);
+            s.push_back({b.p + V3{0, 0, 0.7}, V3{std::cos(a), std::sin(a), c.uniforme(0.7, 2.0)} * c.uniforme(3, 7), 0, c.uniforme(0.7, 1.7), 0.10, 0.06, 1.0, i % 5 ? Fumo::scintilla : Fumo::bossolo, id()});
+        }
+        return;
+    }
+    if (dove == Terreno::acqua) {          // la colonna: alta una decina di metri per radice cubica di chilo, e ricade in pioggia [S]
+        const double g = std::cbrt(b.kg);
+        s.push_back({b.p + V3{0, 0, 0.2 * g}, {}, 0, 0.06, 0.4 * g, 1.1 * g, 0.8, Fumo::vampa, id()});
+        for (int i = 0; i < 34; ++i) {
+            const double q = i / 33.0, a = c.uniforme(0, 2 * PI), largo = 0.16 + 0.22 * (1 - q);
+            s.push_back({b.p + V3{std::cos(a), std::sin(a), 0} * (0.25 * g * c.uniforme()), V3{largo * std::cos(a), largo * std::sin(a), 1} * ((3 + 10 * q) * std::sqrt(g)), 0, c.uniforme(1.3, 2.6), 0.18 * g, c.uniforme(0.35, 0.65) * g, 0.95, Fumo::goccia, id()});
+        }
+        for (int i = 0; i < 12; ++i) s.push_back({b.p + V3{0, 0, 0.5 * g * i * 0.4}, a_caso(c) * (0.8 * g) + V3{0, 0, 2.0}, 0, c.uniforme(2.0, 4.5), 0.4 * g, c.uniforme(0.9, 1.6) * g, 0.6, Fumo::bianco, id()});
+        for (int i = 0; i < 16; ++i) { const double a = 2 * PI * i / 16; s.push_back({b.p + V3{std::cos(a), std::sin(a), 0.05} * (0.5 * g), V3{std::cos(a), std::sin(a), 0.10} * (3.5 * std::sqrt(g)), 0, c.uniforme(0.8, 1.5), 0.15 * g, 0.40 * g, 0.7, Fumo::goccia, id()}); }
+        return;
+    }
+    const double g = std::cbrt(b.kg);   // a terra: lampo, terra scagliata in un ventaglio, fumo scuro che resta
+    s.push_back({b.p + V3{0, 0, 0.4 * g}, {}, 0, 0.09, 0.6 * g, 1.9 * g, 1.0, Fumo::vampa, id()});
+    for (int i = 0; i < 9; ++i) s.push_back({b.p + a_caso(c) * (0.4 * g) + V3{0, 0, 0.5 * g}, a_caso(c) * (2.2 * g) + V3{0, 0, 2.5 * g}, -0.02, c.uniforme(5, 11), 0.4 * g, c.uniforme(1.2, 2.2) * g, 0.95, Fumo::scoppio_nero, id()});
+    for (int i = 0; i < 26; ++i) {   // getti di terra: ogni braccio è una fila di zolle
+        const double a = c.uniforme(0, 2 * PI), alza = c.uniforme(0.9, 2.6);
+        const V3 d = unita(V3{std::cos(a), std::sin(a), alza});
+        const double v = c.uniforme(5, 14) * std::sqrt(g);
+        for (int k = 0; k < 4; ++k) s.push_back({b.p + d * (0.2 * k), d * (v * (1 - 0.18 * k)), 0, c.uniforme(0.7, 1.7), 0.08 * g, (0.36 - 0.06 * k) * g, 0.95, neve > 2 && i % 3 ? Fumo::bianco : dove == Terreno::ghiaia && i % 2 ? Fumo::polvere : Fumo::terra, id()});
+    }
+    for (int i = 0; i < 10; ++i) {
+        const double a = 2 * PI * (i + c.uniforme()) / 12;
+        s.push_back({b.p + V3{std::cos(a), std::sin(a), 0.15} * (0.5 * g), V3{std::cos(a), std::sin(a), 0.12} * c.uniforme(5, 9), -0.03, c.uniforme(1.6, 3.6), 0.25 * g, c.uniforme(0.7, 1.2) * g, 0.50, Fumo::polvere, id()});
+    }
+    if (b.kg > 2 && b.kg < 25) {         // un colpo di medio calibro entra nel terreno prima di scoppiare: una colonna di terra di una quindicina di metri, e un fumo che il vento porta via con comodo [S]
+        for (int i = 0; i < 16; ++i) {
+            const double q = i / 15.0;
+            s.push_back({b.p + a_caso(c) * (0.25 * g) + V3{0, 0, 0.3 * g}, V3{0, 0, (3 + 6.5 * q) * g} + a_caso(c) * (0.7 * g), 0, c.uniforme(1.8, 3.2), 0.35 * g, c.uniforme(0.7, 1.1) * g, 0.95, neve > 2 && i % 4 == 0 ? Fumo::bianco : Fumo::terra, id()});
+        }
+        for (int i = 0; i < 8; ++i) s.push_back({b.p + a_caso(c) * (0.5 * g) + V3{0, 0, (0.6 + 0.45 * i) * g}, V3{0, 0, (0.8 + 0.5 * i) * g}, -c.uniforme(0.1, 0.6), c.uniforme(14, 30), 0.6 * g, c.uniforme(1.8, 3.0) * g, 0.75, i % 3 ? Fumo::scoppio_nero : Fumo::polvere, id()});
+    }
+    if (b.kg < 25) return;
+    // Una catasta intera: la palla di fuoco dura due secondi, poi una colonna che si vede da tutto il fronte.
+    // Quanto sale: 76·(libbre)^¼ metri, la regola usata per le cariche a terra; il cappello è largo un quinto dell'altezza [S: la formula è citata a memoria]
+    const double alto = 76 * std::pow(b.kg * 2.205, 0.25), su = alto / 45;
+    for (int i = 0; i < 26; ++i) s.push_back({b.p + a_caso(c) * (0.9 * g) + V3{0, 0, 0.8 * g}, a_caso(c) * (5 * g) + V3{0, 0, 5 * g}, -c.uniforme(0, 0.25), c.uniforme(0.5, 2.1), 0.7 * g, c.uniforme(1.5, 2.6) * g, 1.0, Fumo::fiamma, id(), 2 * su});
+    for (int i = 0; i < 16; ++i) {                                                           // il cappello
+        const double q = c.uniforme(0.72, 1.0), a = c.uniforme(0, 2 * PI);
+        s.push_back({b.p + V3{std::cos(a), std::sin(a), 0} * c.uniforme(0, 1.3 * g) + V3{0, 0, 1.4 * g}, V3{std::cos(a), std::sin(a), 0} * (1.6 * g) + V3{0, 0, 4 * g}, -c.uniforme(0.1, 0.7), c.uniforme(110, 190), 1.1 * g, c.uniforme(0.10, 0.19) * alto, 0.95, i % 4 ? Fumo::scoppio_nero : Fumo::grigio, id(), q * su});
+    }
+    for (int i = 0; i < 18; ++i)                                                             // il gambo, più sottile e più sporco di terra
+        s.push_back({b.p + a_caso(c) * (0.8 * g) + V3{0, 0, 0.9 * g}, V3{0, 0, 2.5 * g}, -c.uniforme(0.2, 3.5), c.uniforme(45, 100), 0.8 * g, c.uniforme(0.035, 0.075) * alto, 0.85, i < 4 ? Fumo::polvere : c.uniforme() < 0.25 ? Fumo::grigio : Fumo::scoppio_nero, id(), (0.02 + 0.045 * i) * su});
+    for (int i = 0; i < 34; ++i) {                                                           // casse e proietti che volano, ognuno col suo filo di fumo
+        const double a = c.uniforme(0, 2 * PI), alza = c.uniforme(0.5, 2.4), v = c.uniforme(14, 34);
+        const V3 d = unita(V3{std::cos(a), std::sin(a), alza});
+        s.push_back({b.p + V3{0, 0, 1}, d * v, 0, c.uniforme(2.0, 4.5), 0.22, 0.30, 1.0, i % 3 ? Fumo::scheggia : Fumo::scintilla, id()});
+        if (i % 3 == 0) for (int k = 1; k < 7; ++k) s.push_back({b.p + V3{0, 0, 1} + d * (v * 0.10 * k), d * (v * 0.35), -0.10 * k, c.uniforme(2.5, 6), 0.25, c.uniforme(0.8, 1.6), 0.7, Fumo::bianco, id()});
+    }
+}
+
+void Fumi::impatto(const Impatto& i, const Meteo& m) {
+    using Su = Impatto::Su;
+    Casuale c(i.seme);
+    const auto id = [&] { return static_cast<std::uint32_t>(c.prossimo() >> 33); };
+    const double v = norma(i.v);
+    const V3 d = v > 1 ? i.v * (1 / v) : V3{0, 0, -1}, via{d.x, d.y, std::abs(d.z)}, contro = d * -1.0;       // via: dove schizza in avanti; contro: da dove è venuta
+    if (i.scheggia) {                    // un grammo o dieci di ferro: un puntino di terra, e basta
+        s.push_back({i.p + V3{0, 0, 0.05}, V3{d.x, d.y, 0} * 0.8 + V3{0, 0, c.uniforme(1.0, 2.6)}, 0, c.uniforme(0.25, 0.6), 0.04, 0.15, 0.9, i.su == Su::acqua ? Fumo::goccia : i.su == Su::pietra ? Fumo::polvere : m.neve > 2 ? Fumo::bianco : Fumo::terra, id()});
+        return;
+    }
+    switch (i.su) {
+        case Su::acqua:                  // uno zampillo dritto, più alto della terra
+            for (int k = 0; k < 7; ++k) s.push_back({i.p + V3{0, 0, 0.05}, V3{c.uniforme(-0.35, 0.35), c.uniforme(-0.35, 0.35), 2.0 + 0.75 * k} + via * 0.5, 0, 0.35 + 0.08 * k, 0.06, 0.20 - 0.015 * k, 0.95, Fumo::goccia, id()});
+            s.push_back({i.p, {0, 0, 0.3}, 0, 0.7, 0.15, 0.55, 0.45, Fumo::bianco, id()});
+            break;
+        case Su::pietra:                 // polvere chiara, schegge di sasso, qualche favilla
+            for (int k = 0; k < 3; ++k) s.push_back({i.p + V3{0, 0, 0.08}, V3{c.uniforme(-0.8, 0.8), c.uniforme(-0.8, 0.8), c.uniforme(0.8, 1.8)} + contro * 0.8, -0.03, c.uniforme(0.7, 1.6), 0.08, 0.42, 0.65, Fumo::polvere, id()});
+            for (int k = 0; k < 3; ++k) s.push_back({i.p, a_caso(c) * 2.5 + V3{0, 0, 2.5} + contro * 1.5, 0, c.uniforme(0.3, 0.7), 0.04, 0.04, 1.0, k ? Fumo::polvere : Fumo::scintilla, id()});
+            break;
+        case Su::legno:
+            for (int k = 0; k < 5; ++k) s.push_back({i.p, contro * c.uniforme(1.5, 4) + a_caso(c) * 1.2, 0, c.uniforme(0.4, 1.0), 0.05, 0.04, 1.0, Fumo::scheggia, id()});
+            s.push_back({i.p, contro * 0.6, -0.02, 0.8, 0.06, 0.26, 0.4, Fumo::polvere, id()});
+            break;
+        case Su::tela:
+            for (int k = 0; k < 2; ++k) s.push_back({i.p, d * c.uniforme(0.5, 1.8) + a_caso(c) * 0.6, 0, c.uniforme(0.4, 0.9), 0.05, 0.04, 1.0, Fumo::tela, id()});
+            break;
+        case Su::ferro:                  // un lampo e quattro faville
+            s.push_back({i.p + contro * 0.05, {}, 0, 0.04, 0.05, 0.13, 1.0, Fumo::lampo, id()});
+            for (int k = 0; k < 4; ++k) s.push_back({i.p, contro * c.uniforme(2, 5) + a_caso(c) * 2.4, 0, c.uniforme(0.12, 0.4), 0.03, 0.01, 1.0, Fumo::scintilla, id()});
+            break;
+        case Su::terra: {
+            zolla(i.p, i.seme);
+            const double secco = (1 - liscio(0.02, 0.35, m.fango)) * (m.pioggia > 0.05 ? 0 : 1);       // terra asciutta: la polvere resta in aria; col fango no
+            if (m.neve > 2) for (int k = 0; k < 4; ++k) s.push_back({i.p + V3{0, 0, 0.1}, V3{c.uniforme(-0.8, 0.8), c.uniforme(-0.8, 0.8), c.uniforme(1.5, 3.5)}, 0, c.uniforme(0.4, 0.9), 0.08, 0.32, 0.9, Fumo::bianco, id()});
+            else if (secco > 0.3) for (int k = 0; k < 2; ++k) s.push_back({i.p + V3{0, 0, 0.2}, V3{c.uniforme(-0.4, 0.4), c.uniforme(-0.4, 0.4), 0.9} + via * 0.6, -0.04, c.uniforme(1.6, 3.4), 0.15, 0.85, 0.45 * secco, Fumo::polvere, id()});
+            break;
+        }
+    }
+}
+
+void Fumi::zolla(V3 p, std::uint64_t seme) {
+    Casuale c(seme);
+    const auto id = [&] { return static_cast<std::uint32_t>(c.prossimo() >> 33); };
+    for (int i = 0; i < 4; ++i) s.push_back({p + V3{0, 0, 0.05 + 0.12 * i}, V3{c.uniforme(-0.7, 0.7), c.uniforme(-0.7, 0.7), c.uniforme(2.5, 4.5)}, 0, c.uniforme(0.35, 0.8), 0.05, 0.24 - 0.03 * i, 0.95, Fumo::terra, id()});
+    s.push_back({p + V3{0, 0, 0.15}, {0, 0, 0.7}, -0.05, c.uniforme(1.0, 2.0), 0.12, 0.60, 0.5, Fumo::polvere, id()});
+}
+
+void Fumi::emetti(const Mezzo& m, double dt) {
+    auto id = [&] { return static_cast<std::uint32_t>(caso_.prossimo() >> 33); };
+    auto quante = [&](double al_secondo) {
+        const double n = al_secondo * dt;
+        return static_cast<int>(n) + (caso_.uniforme() < n - std::floor(n) ? 1 : 0);
+    };
+    const V3 su{0, 0, 1};
+    for (std::size_t i = 0; i < m.pezzi.size(); ++i) {
+        const auto& p = m.pezzi[i];
+        if (p.fuoco < 0.05) continue;
+        const Sede q = m.sede(static_cast<int>(i));
+        const double g = std::clamp(norma(p.semi), 0.25, 1.1);
+        auto dove = [&] { return q.mondo(p.cg + V3{p.semi.x * caso_.uniforme(-0.95, 0.95), p.semi.y * caso_.uniforme(-0.95, 0.95), p.semi.z * caso_.uniforme(-0.6, 1.0)}); };
+        for (int k = quante(62 * p.fuoco * g); k-- > 0;) s.push_back({dove(), V3{caso_.uniforme(-0.5, 0.5), caso_.uniforme(-0.5, 0.5), caso_.uniforme(2.0, 4.2)} + m.vel * 0.7, 0, caso_.uniforme(0.22, 0.60), 0.08 + 0.07 * g, 0.14 + 0.24 * g * p.fuoco, 1.0, Fumo::fiamma, id()});
+        for (int k = quante(7 * p.fuoco * g); k-- > 0;) s.push_back({dove() + su * (0.7 * g), V3{caso_.uniforme(-0.4, 0.4), caso_.uniforme(-0.4, 0.4), caso_.uniforme(2.2, 3.8)}, -caso_.uniforme(0.1, 0.35), caso_.uniforme(4.0, 9.0), 0.30, caso_.uniforme(1.2, 2.5) * g, 0.95, Fumo::nero, id()});
+    }
+    const int r = m.trova(Organo::radiatore);
+    if (r >= 0 && m.intero(r) && m.acqua > 0.3 && (m.perdita_acqua > 0.005 || m.calore > 1.0))   // l'acqua se ne va in vapore
+        for (int k = quante(m.calore > 0.6 ? 24 : 7); k-- > 0;) s.push_back({m.sede(r).mondo(m.pezzi[static_cast<std::size_t>(r)].cg + V3{0.08, caso_.uniforme(-0.2, 0.2), caso_.uniforme(-0.2, 0.3)}), V3{0, 0, 1.5} + m.vel * 0.6, 0, caso_.uniforme(0.6, 1.6), 0.10, 0.62, 0.6, Fumo::bianco, id()});
+    if (m.acceso && m.giri > 200) {
+        const int s_ = m.trova(Organo::marmitta);
+        if (s_ >= 0 && m.intero(s_)) {
+            int rotti = 0;
+            for (bool c : m.cilindri) rotti += !c;
+            for (int k = quante(5 + 10 * m.gas + 14 * rotti); k-- > 0;) s.push_back({m.sede(s_).mondo(m.pezzi[static_cast<std::size_t>(s_)].cg - V3{1.0, -0.1, 0.03}), m.vel * 0.4 + m.q.ruota({-1.2, 0, 0.3}), 0, caso_.uniforme(0.8, 1.8), 0.05, 0.42, 0.30 + 0.2 * rotti, rotti ? Fumo::nero : Fumo::grigio, id()});
+        }
+    }
+    const double v = norma(m.vel);
+    if (v > 1.5)   // la strada bianca si alza dietro le ruote
+        for (const auto& w : m.ruote)
+            if (m.intero(w.pezzo))
+                for (int k = quante(2.2 * v * (w.motrice ? 1.0 : 0.5)); k-- > 0;) {
+                    V3 a = m.sede(w.pezzo).mondo(m.pezzi[static_cast<std::size_t>(w.pezzo)].cg);
+                    a.z -= w.raggio - 0.05;
+                    s.push_back({a, m.vel * 0.25 + V3{caso_.uniforme(-0.5, 0.5), caso_.uniforme(-0.5, 0.5), caso_.uniforme(0.2, 0.9)}, 0, caso_.uniforme(1.4, 3.6), 0.12, caso_.uniforme(0.7, 1.4), 0.45, Fumo::polvere, id()});
+                }
+    if (m.art.c_e && m.art.fumo > 0.03)   // dalla culatta aperta esce il fumo
+        for (int k = quante(18 * m.art.fumo * m.art.otturatore); k-- > 0;) s.push_back({m.culatta(), m.verso_canna() * -1.2 + V3{0, 0, 0.5}, 0, caso_.uniforme(0.7, 1.8), 0.06, 0.48, 0.45, Fumo::grigio, id()});
+}
+
+void Fumi::avanza(double dt, V3 vento, const Meteo* m) {
+    const V3 scarto = m ? vento - m->vento_a(400) : vento;
+    for (auto& n : nuvole) n.passo(dt, m ? m->vento_a(n.p.z) + scarto : vento);
+    std::erase_if(nuvole, [](const Nuvola& n) { return n.svanita(); });
+    for (auto& a : s) {
+        a.eta += dt;
+        const bool pesante = a.tipo == Fumo::terra || a.tipo == Fumo::scheggia || a.tipo == Fumo::goccia || a.tipo == Fumo::scintilla || a.tipo == Fumo::bossolo;
+        const double k = a.tipo == Fumo::bossolo ? 0.35 : a.tipo == Fumo::fiamma ? 1.5 : pesante ? 0.7 : a.tipo == Fumo::tela ? 2.6 : 1.9;
+        a.v += (vento - a.v) * std::min(1.0, k * dt), a.p += a.v * dt;
+        if (a.tipo == Fumo::nero) a.p.z += 0.5 * dt;
+        if (a.sale > 0 && a.eta > 0) a.p.z += a.sale * std::exp(-a.eta / 45) * dt;
+        if (pesante && a.eta > 0) a.v.z -= 8.0 * dt, a.p.z = std::max(a.p.z, 0.03);   // la terra ricade
+    }
+    std::erase_if(s, [](const Sbuffo& a) { return a.eta >= a.vita; });
+}
+
+void Fumi::pioggia(Pittore& p, double mm, V3 v, double tempo, bool neve) {
+    const auto& o = p.occhio();
+    Tela& t = p.tela();
+    const int n = static_cast<int>((neve ? 2200 : 330) * std::sqrt(std::max(0.0, mm)));
+    const double lato = 26;            // le gocce riempiono un cubo che si ripete attorno all'occhio
+    for (int i = 0; i < n; ++i) {
+        auto asse = [&](double c, double w, int k) { return std::remainder(grana(i, k, 71) * lato + w * tempo - c, lato); };
+        const double gira = neve ? 0.35 * std::sin(tempo * 1.7 + i) : 0.0;      // il fiocco non cade: ondeggia
+        const V3 a{asse(o.pos.x, v.x, 1) + gira, asse(o.pos.y, v.y, 2) + gira * 0.6, asse(o.pos.z, v.z, 3)};
+        double x0, y0, z0, x1, y1, z1;
+        if (!o.proietta(o.pos + a, x0, y0, z0) || !o.proietta(o.pos + a - v * 0.010, x1, y1, z1) || z0 < 0.8) continue;
+        const int passi = std::min(60, static_cast<int>(std::max(std::abs(x1 - x0), std::abs(y1 - y0))) + 1);
+        for (int k = 0; k <= passi; ++k) {
+            const int x = static_cast<int>(misto(x0, x1, static_cast<double>(k) / passi)), y = static_cast<int>(misto(y0, y1, static_cast<double>(k) / passi));
+            if (x < 0 || y < 0 || x >= t.larghezza() || y >= t.altezza() || z0 > static_cast<double>(p.prof(x, y)) || retino(x, y) > (neve ? 9.0 : 5.0) / z0) continue;
+            *(t.riga(y) + x) = NUBE.in(neve ? (z0 < 7 ? NUBE.gradini - 1 : NUBE.gradini - 3) : z0 < 6 ? 8 : 5);
+            if (neve && z0 < 5 && x + 1 < t.larghezza() && z0 < static_cast<double>(p.prof(x + 1, y))) *(t.riga(y) + x + 1) = NUBE.in(NUBE.gradini - 2);      // il fiocco vicino è un batuffolo
+        }
+    }
+}
+
+void Fumi::nube(Pittore& p, double tempo) {
+    // Ci si vede per sessanta metri; vicino all'orlo si vede fuori, dalla parte da cui si è entrati
+    Tela& t = p.tela();
+    const Occhio& o = p.occhio();
+    const V3 f = o.q.inversa(p.uscita);
+    const double inv = 1 / o.f, luce = 0.40 + 0.34 * p.su_nube - 0.12 * std::clamp(p.in_nube / 250, 0.0, 1.0);
+    for (int y = 0; y < t.altezza(); ++y) {
+        const double b = (o.cy - y - 0.5) * inv;
+        for (int x = 0; x < t.larghezza(); ++x) {
+            const double a = (o.cx - x - 0.5) * inv, lungo = std::sqrt(1 + a * a + b * b), esce = (f.x + a * f.y + b * f.z) / lungo;
+            const double n = trama(x * 0.004 + tempo * 0.7, y * 0.006 + tempo * 0.2, 83, 3);
+            const double via = std::min(static_cast<double>(p.prof(x, y)) * lungo, p.in_nube / std::max(0.03, esce)), u = 3 * via / 60 * (0.6 + 0.8 * n), k = 1 - 1 / (1 + u * (1 + u * (0.5 + u * 0.16667)));
+            if (k > 0.90 || k > retino(x, y)) *(t.riga(y) + x) = NUBE.in(static_cast<int>(std::floor(std::clamp(luce + 0.10 * (n - 0.5) + 0.16 * std::max(0.0, esce) * std::exp(-p.in_nube / 120), 0.0, 0.999) * NUBE.gradini + retino(x + 1, y + 2) - 0.5)));
+        }
+    }
+}
+
+void Fumi::disegna(Pittore& p) const {
+    struct Voce { double z, x, y; const Sbuffo* s; const Nuvola* n; };
+    std::vector<Voce> via;
+    for (const auto& a : s) {
+        double x, y, z;
+        if (p.occhio().proietta(a.p, x, y, z)) via.push_back({z, x, y, &a, nullptr});
+    }
+    for (const auto& n : nuvole) via.push_back({p.occhio().q.inversa(n.centro() - p.occhio().pos).x, 0, 0, nullptr, &n});
+    std::stable_sort(via.begin(), via.end(), [](const Voce& a, const Voce& b) { return a.z > b.z; });
+    Tela& t = p.tela();
+    const V3 sc = p.occhio().q.inversa(p.sole());   // il sole visto dalla camera
+    const double lx = -sc.y, ly = -sc.z;
+    for (const auto& e : via) {
+        if (e.n) {
+            e.n->disegna(p);
+            continue;
+        }
+        const Sbuffo& a = *e.s;
+        if (a.eta < 0) continue;   // non ancora nato: il fumo nero si forma dietro la fiamma
+        // le lingue di fuoco si allungano nel verso in cui l'aria le porta
+        double sx1 = 1, sy1 = 0, stira = 1;
+        if (a.tipo == Fumo::fiamma || a.tipo == Fumo::scheggia || a.tipo == Fumo::scintilla || a.tipo == Fumo::olio || a.tipo == Fumo::bossolo || a.tipo == Fumo::bossolo_ottone || a.tipo == Fumo::maglia) {
+            double x2, y2, z2;
+            if (p.occhio().proietta(a.p - a.v * 0.02, x2, y2, z2)) {
+                const double l = std::hypot(x2 - e.x, y2 - e.y);
+                if (l > 0.5) sx1 = (x2 - e.x) / l, sy1 = (y2 - e.y) / l, stira = a.tipo == Fumo::olio ? 5.0 : 2.6;
+                if (a.tipo == Fumo::scheggia || a.tipo == Fumo::bossolo || a.tipo == Fumo::bossolo_ottone || a.tipo == Fumo::maglia) {   // un trucciolo gira su sé stesso
+                    const double g = a.eta * 31 + a.seme % 7;
+                    sx1 = std::cos(g), sy1 = std::sin(g), stira = 2.2;
+                }
+            }
+        }
+        const double k = std::max(0.0, a.eta / a.vita), r = (a.r0 + (a.r1 - a.r0) * (1 - std::exp(-3.2 * k)) / 0.96) * p.occhio().f / e.z;
+        if (r > 1200) continue;
+        double denso = a.denso * (a.tipo == Fumo::fiamma ? 1.0 - 0.6 * k : std::min(1.0, 1.35 * (1 - k)));
+        const double m = r * stira + 1;
+        const int x0 = std::max(0, static_cast<int>(e.x - m)), x1 = std::min(t.larghezza() - 1, static_cast<int>(e.x + m)), y0 = std::max(0, static_cast<int>(e.y - m)), y1 = std::min(t.altezza() - 1, static_cast<int>(e.y + m));
+        const double sx = (a.seme % 977) * 0.37, sy = (a.seme % 1409) * 0.23, passo = r > 0.8 ? 1 / r : 1.0;
+        const int ott = r > 24 ? 4 : r > 8 ? 3 : 2;
+        for (int y = y0; y <= y1; ++y)
+            for (int x = x0; x <= x1; ++x) {
+                if (e.z > static_cast<double>(p.prof(x, y)) + 0.2) continue;
+                const double a1 = (x + 0.5 - e.x) * passo, b1 = (y + 0.5 - e.y) * passo, lungo = a1 * sx1 + b1 * sy1, u = lungo / (lungo < 0 ? 1.0 : stira), v = -a1 * sy1 + b1 * sx1, d = u * u + v * v;
+                if (d > 1) continue;
+                const double n = trama(u * 1.9 + sx, v * 1.9 + sy + (a.tipo == Fumo::fiamma ? a.eta * 5 : 0.0), a.seme & 1023u, ott);
+                const double alfa = denso * (1.55 * (1 - d) + 1.5 * (n - 0.55));
+                if (alfa <= 0.10 || alfa * 1.15 < retino(x, y)) continue;
+                std::uint8_t& c = *(t.riga(y) + x);
+                const double luce = 0.5 + 0.38 * (u * lx + v * ly) / std::sqrt(0.35 + d) + 1.15 * (n - 0.5);
+                auto metti = [&](Rampa q, double l) { c = q.in(static_cast<int>(std::floor(l * q.gradini + (retino(x + 1, y + 3) - 0.5) * 0.8))); };
+                switch (a.tipo) {
+                    case Fumo::nero: metti(FUMO, 0.05 + 0.30 * luce + 0.16 * k); break;
+                    case Fumo::grigio: metti(FUMO, 0.32 + 0.42 * luce); break;
+                    case Fumo::bianco: case Fumo::benzina: metti(NUBE, 0.42 + 0.60 * luce); break;
+                    case Fumo::scoppio_nero: metti(FUMO, 0.03 + 0.34 * luce + 0.20 * k); break;
+                    case Fumo::scoppio_bianco: metti(NUBE, 0.30 + 0.66 * luce); break;
+                    case Fumo::terra: metti(TERRA, 0.15 + 0.5 * luce); break;
+                    case Fumo::tela: metti(TELA, 0.3 + 0.6 * luce); break;
+                    case Fumo::scheggia: metti(LEGNO, 0.55 + 0.4 * luce); break;
+                    case Fumo::cordite: metti(FUMO, 0.55 + 0.40 * luce); break;
+                    case Fumo::bossolo_ottone: metti(OCRA, 0.35 + 0.6 * luce); break;
+                    case Fumo::maglia: metti(METALLO, 0.30 + 0.6 * luce); break;
+                    case Fumo::bossolo: metti(METALLO, 0.25 + 0.6 * luce); break;
+                    case Fumo::scintilla: c = k < 0.5 ? VAMPA.in(2) : FUOCO.in(static_cast<int>(11 - 8 * k)); break;
+                    case Fumo::olio: metti(CUOIO, 0.05 + 0.35 * luce); break;
+                    case Fumo::goccia: if (a.r1 > 0.3) metti(NUBE, 0.50 + 0.50 * luce); else metti(ACQUA, 0.45 + 0.5 * luce); break;      // schiuma, se è tanta
+                    case Fumo::polvere: metti(CAMPO, 0.42 + 0.46 * luce); break;
+                    case Fumo::vampa: c = d < 0.30 ? VAMPA.in(static_cast<int>(3.9 * (1 - d * 2.2))) : FUOCO.in(static_cast<int>(11.5 - 7 * (d - 0.30) + 2 * (n - 0.5))); break;
+                    case Fumo::lampo: c = VAMPA.in(static_cast<int>(3.6 * (1 - d))); break;
+                    case Fumo::fiamma: metti(FUOCO, 0.42 + 0.55 * (1 - d) * (1 - 0.5 * k) + 0.55 * (n - 0.45) - 0.28 * k); break;
+                }
+            }
+    }
+}
+
+}  // namespace kots

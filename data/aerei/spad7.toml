@@ -1,0 +1,237 @@
+# SPAD S.VII. Fonti, misure sulle fotografie e conflitti: docs/ricerca/19_spad7.md, e 10_aerei_equipaggi.md §4.3
+nome = "SPAD S.VII"
+sigla = "SPA"
+nazione = "italia"
+
+[storia]                                  # Hispano-Suiza 8Aa da 150 CV [A18, tabella Davilla]
+vmax_kmh = 193.0
+salita = [[2000.0, 400.0], [3000.0, 680.0]]
+tangenza = 5500.0
+
+[masse]                                   # vuoto 500, totale 705 kg [A17, A18]; la divisione fra i pezzi è [S]
+motore = 218.0                            # 202 a secco [A18, Flight], più il radiatore vuoto, 16 [A42]
+elica = 18.0
+cofano = 8.0
+castello = 12.0
+fusoliera = 62.0
+ala_superiore = 42.0
+ala_inferiore = 34.0
+montanti = 9.0
+cavi = 7.0
+cabane = 5.0
+impennaggi = 14.0
+carrello = 30.0
+pattino = 2.0
+serbatoi = 14.0
+comandi = 10.0
+pilota = 80.0
+arma = 16.0
+munizioni = 15.0
+equipaggiamento = 7.0
+benzina_l = 102.0                         # [C]: quel che resta dei 705 kg. Le fonti dicono 88 [A42] e 136 [A18]
+olio_l = 9.0                              # [C] idem; 20,5 per A18
+acqua_l = 20.0                            # [S]; 23,8 kg di liquidi per A42
+
+[limiti]
+rottura_g = 7.9                           # prova statica del 1917: 4.870 kg, coefficiente 7,9, contro 6 richiesto [A18]
+rottura_g_negativi = 4.0                  # [S]
+picchiata_rottura_kmh = 440.0             # 436 calcolati [A42]; «sicuro fino a 400» [A17]
+
+[leve]                                    # alettoni ad aste rigide e squadre: «leggeri e pronti» per chi l'ha volato [T1]; duri per chi veniva dal Nieuport [A17]
+sforzo = [1.0, 0.94, 1.0]
+prontezza = 0.06
+
+[profilo]                                 # sottile, portanza che cade di colpo [T1: «quick nose drop»]
+pendenza = 5.55
+alfa0 = -3.2
+cl_max = 1.36                             # stallo a 76 km/h [T1], 82 [A42]
+cl_min = -0.80
+cd0 = 0.012
+cm0 = -0.055
+cd_porta = 0.030                          # plana malissimo [T1; numero S]
+
+[ala_superiore]
+semiapertura = 3.911                      # 7,822 m [A18]
+corda = 1.32                              # [C] a tornare con 17,85 m²; Flight scrive 1,40, che ne farebbe 21
+semicentro = 0.42
+montante_y = 2.78                         # misurato sulla fotografia di fronte [C]
+x_attacco = 0.58
+z = 0.88
+diedro = 0.0                              # nessuno [T1, e la fotografia di fronte]
+incidenza = 1.5                           # n.t.: [S]
+longheroni = [0.13, 0.62]
+alettoni = true                           # solo sopra [A18]
+inizio_alettone = 1.75                    # [C, dalle fotografie]
+presa_alettone = 1.05
+corda_alettone = 0.25
+squadrata = true
+svaso = 0.50
+fondo_svaso = 0.17                        # l'incavo sopra la testa del pilota [fotografie]
+ausiliario_y = 1.60                       # tengono fermi gli incroci dei tiranti: sembrano una seconda campata, e non lo sono [A18]
+aste = true                               # aste rigide e squadre, a vista sull'ala bassa [A18, fotografie]
+
+[ala_inferiore]
+semiapertura = 3.785                      # 7,57 m [A18, Sheps]
+corda = 1.21                              # [C]
+semicentro = 0.42
+montante_y = 2.78
+x_attacco = 0.53                          # quasi senza scalamento [C, dalle fotografie]
+z = -0.39                                 # intervallo 1,27 [A18, Flight]: sotto l'ala alta deve passare la linea di mira. Sulla fotografia di fronte ne misuro 1,1
+diedro = 0.0
+incidenza = 1.5
+longheroni = [0.13, 0.62]
+alettoni = false
+squadrata = true
+svaso = 0.78
+fondo_svaso = 0.24
+
+[coda]
+x_stabilizzatore = -3.34
+z_stabilizzatore = 0.27
+semiapertura = 1.55                       # [C, dalle fotografie]
+corda_stabilizzatore = 0.76
+corda_equilibratore = 0.44
+incidenza = 0.0
+x_deriva = -3.47
+altezza = 0.80
+corda_deriva = 0.74
+corda_timone = 0.52
+z_deriva = 0.26
+
+[fusoliera]
+stile = "spad"                            # davanti lamiera d'alluminio, dietro traliccio, centine e tela
+x_muso = 1.52
+x_abitacolo = -0.32
+x_posteriore = -1.20
+x_coda = -2.70
+x_fine = -3.84
+semilarghezza = 0.42
+semialtezza = 0.50
+resistenza_perforata = 0.86
+z_pilota = -0.04                          # [C]: siede incassato, gli occhi appena sotto l'ala alta
+sezioni = [                               # x, mezza larghezza, dorso, ventre, squadratura [C, dalle fotografie]: il muso è un tamburo, poi i fianchi si fanno piatti e il ventre sporge col serbatoio
+  [1.52, 0.375, 0.40, -0.40, 2.0],
+  [1.45, 0.42, 0.45, -0.45, 2.1],
+  [1.30, 0.435, 0.47, -0.49, 2.3],
+  [1.00, 0.435, 0.48, -0.53, 2.9],
+  [0.50, 0.43, 0.51, -0.57, 3.2],
+  [0.00, 0.42, 0.56, -0.60, 3.2],
+  [-0.32, 0.41, 0.60, -0.58, 3.0],
+  [-0.75, 0.39, 0.60, -0.50, 2.8],
+  [-1.20, 0.355, 0.62, -0.40, 2.8],
+  [-2.00, 0.28, 0.47, -0.31, 2.8],
+  [-2.70, 0.21, 0.37, -0.23, 2.8],
+  [-3.30, 0.125, 0.32, -0.12, 2.8],
+  [-3.84, 0.022, 0.29, -0.02, 2.6],
+]
+
+[carrello]
+x = 0.88
+z_asse = -1.28
+semicarreggiata = 0.76                    # 5 piedi [A18, Flight]
+raggio_ruota = 0.34                       # 680 × 80 [A42]
+corsa = 0.12
+discesa_rottura = 3.9
+z_pattino = -0.62
+gamba_davanti = 0.12                      # dal fondo della V: quella davanti quasi dritta, quella dietro lunga e coricata [fotografie]
+gamba_dietro = -0.66
+
+[cabane]                                  # quattro montanti dritti sui longheroni della fusoliera
+x_davanti = 0.42
+z_davanti = 0.44
+x_dietro = -0.19
+z_dietro = 0.48
+y = 0.37
+
+[motore]
+tipo = "a_v"                              # otto cilindri in due file a 90°, raffreddati ad acqua, presa diretta
+nome = "Hispano-Suiza 8Aa"
+cilindri = 8
+cavalli = 150.0
+giri = 1500.0                             # [A42, dossier 10]
+inerzia = 4.6
+rende = 0.665
+x = 0.88
+raggio = 0.42
+lungo = 0.50
+diametro_elica = 2.50                     # [A18]
+consumo_kg_h = 34.0                       # mezza libbra per cavallo e per ora [Flight]
+olio_kg_h = 2.6                           # tre «quart» l'ora [Flight]
+
+[motore_dopo]                             # l'8Ab da 180 CV: in Francia dalla primavera 1917 [A18]; ai reparti italiani quando, non lo si trova: [S]
+dal = "1918-04-15"
+nome = "Hispano-Suiza 8Ab"
+cavalli = 180.0
+giri = 1700.0                             # [S]
+consumo_kg_h = 41.0
+vmax_kmh = 215.0                          # 212 a 2.000 m [A18]; vicino a terra [C]
+salita = [[2000.0, 280.0], [3000.0, 490.0], [4000.0, 769.0]]
+tangenza = 6550.0
+rende = 0.70
+
+[olio]                                    # dietro il motore [S]
+x = 0.38
+y = 0.12
+z = 0.10
+
+[persiane]                                # nove, verticali, davanti al radiatore: dalla fine del 1917 [A18]. D'estate bolliva, d'inverno non si scaldava [A17, A18]
+caldo = 0.0095                            # quanto pesa ogni grado d'aria sopra i 15 (gli altri: 0,0045) [S]
+fermo = 0.16                              # quanto scalda di più quando va piano [S]
+fredda = 0.16                             # quanta potenza perde con l'acqua fredda [S]
+
+[radiatore]                               # tondo, nel muso: l'albero dell'elica ci passa in mezzo [A18]
+x = 1.47
+y = 0.0
+z = 0.02
+sx = 0.06
+sy = 0.33
+sz = 0.33
+
+[[serbatoi]]                              # nel ventre, sotto e davanti al pilota: sporge fra le gambe del carrello
+nome = "serbatoio principale"
+x = 0.02
+y = 0.0
+z = -0.38
+sx = 0.36
+sy = 0.31
+sz = 0.19
+parte = 0.85
+sganciabile = true                        # si poteva buttare [A18]; che lo si facesse per il fuoco è [S]
+pressione = true                          # pompa d'aria sul motore, e a mano [dossier 10, A43]
+
+[[serbatoi]]                              # nel piano centrale: scende da solo
+nome = "serbatoio superiore"
+x = 0.18
+y = 0.0
+z = 0.88
+sx = 0.22
+sy = 0.32
+sz = 0.045
+parte = 0.15
+nell_ala = true
+
+[[armi]]
+nome = "Vickers 7,7"
+colpi = 500                               # [A18]; 400 per A42
+cadenza = 500.0
+v0 = 744.0
+massa_g = 11.3
+calibro_mm = 7.9
+frena_km = 0.9
+si_rovescia = 1.0
+giri_colpo = 3.0                          # sincronizzatore di Birkigt: 500 colpi a 1.500 giri [C]
+fascia_giri = [350, 2100]
+gelo = [-16, -42]
+x = 0.36
+y = -0.085                                # un po' a destra della mezzeria [A18, e la fotografia dell'abitacolo]
+z = 0.625
+sepolta = false
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante", "ordinaria"]   # [S], come l'Hanriot
+
+[aspetto]
+livrea = "spad_77"
+
+[razzi]                                   # Le Prieur sui montanti, tre per lato: sei sullo SPAD VII [F-e, dossier 30]. Si montano quando servono
+quanti = 6
+tubo_kg = 0.6                             # tubo, ganci e fili, per razzo [S]
+resistenza = 0.006                        # m² per razzo, bacchetta compresa [S]

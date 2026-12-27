@@ -1,0 +1,29 @@
+# VIRPIL, barra. Assi e tasti si contano da uno, come sull'apparecchio.
+nome = "VIRPIL, barra"
+nota = "Le basi MongoosT e WarBRD con ogni impugnatura. Torsione, se c'è, e altri pulsanti si assegnano con G, che guida comando per comando."
+pad = false
+provato = false
+sagoma = "leva"
+vibrazione = 0.0
+usb = ["3344:4391", "3344:8390"]
+parole = ["vpc stick", "virpil", "vpc"]
+
+[assi]
+rollio = { da = "asse 1 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+beccheggio = { da = "asse 2 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+
+[tasti]
+fuoco = ["tasto 1"]
+bomba = ["tasto 2"]
+taglia = ["tasto 3"]
+vista = ["tasto 4"]
+ginocchio = ["tasto 5"]
+motore = ["tasto 6"]
+posto = ["tasto 7"]
+sopra = ["cappello 1 su"]
+strumenti = ["cappello 1 giù"]
+sinistra = ["cappello 1 sinistra"]
+destra = ["cappello 1 destra"]
+
+[nomi]
+1 = "grilletto"

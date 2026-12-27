@@ -1,0 +1,224 @@
+# SAML S.2, ricognitore italiano. Fonti: docs/ricerca/05_sortita.md [F40-F43]
+nome = "SAML S.2"
+sigla = "SAML"
+nazione = "italia"
+
+[storia]
+vmax_kmh = 162.0                          # [F40, F41]
+salita = [[1000.0, 340.0], [2000.0, 720.0], [3000.0, 1320.0], [4000.0, 2220.0]]   # [F41]
+tangenza = 4000.0                         # [F40]
+
+[masse]                                   # vuoto 1000 [S, fra F40 e F41], carico 1395 kg [F40, F41]; la divisione fra i pezzi è [S]
+motore = 420.0
+elica = 32.0
+cofano = 12.0
+castello = 26.0
+fusoliera = 165.0
+ala_superiore = 92.0
+ala_inferiore = 70.0
+montanti = 24.0
+cavi = 14.0
+cabane = 12.0
+impennaggi = 30.0
+carrello = 48.0
+pattino = 4.0
+serbatoi = 30.0
+comandi = 22.0
+pilota = 80.0
+osservatore = 80.0
+arma = 17.0
+munizioni = 12.0
+equipaggiamento = 20.0                    # macchina fotografica e lastre
+benzina_l = 150.0                         # [S]
+olio_l = 18.0
+acqua_l = 38.0
+
+[limiti]
+rottura_g = 5.6                           # [S]
+rottura_g_negativi = 2.8
+picchiata_rottura_kmh = 300.0             # [S]
+
+[profilo]
+pendenza = 5.6
+alfa0 = -4.4
+cl_max = 1.36
+cl_min = -0.80
+cd0 = 0.014
+cm0 = -0.085
+
+[ala_superiore]
+semiapertura = 6.05                       # [F40]
+corda = 1.94                              # [S], a tornare con 39 m² netti: senza il tratto sotto la fusoliera, con le estremità tonde
+semicentro = 0.62
+interno_y = 1.95                          # due coppie di montanti per lato [F40], verticali nei profili [F41]
+montante_y = 4.25
+x_attacco = 0.82
+z = 1.06
+diedro = 1.5
+incidenza = 2.6
+longheroni = [0.11, 0.62]
+alettoni = true
+inizio_alettone = 3.30
+corda_alettone = 0.25
+
+[ala_inferiore]
+semiapertura = 5.40                       # [S]
+corda = 1.83                              # [S]
+semicentro = 0.48
+interno_y = 1.95
+montante_y = 4.25
+x_attacco = 0.66
+z = -0.56
+diedro = 1.5
+incidenza = 2.6
+longheroni = [0.11, 0.62]
+alettoni = false
+
+[coda]
+x_stabilizzatore = -4.95
+z_stabilizzatore = 0.22
+semiapertura = 1.90
+corda_stabilizzatore = 1.00
+corda_equilibratore = 0.62
+incidenza = 0.0
+x_deriva = -4.95
+altezza = 0.92
+corda_deriva = 0.80
+corda_timone = 0.72
+
+[fusoliera]
+stile = "saml"
+x_muso = 2.16
+x_abitacolo = -0.12                       # il pilota sta davanti, sotto l'ala; l'osservatore dietro [F41]
+x_osservatore = -1.86
+z_osservatore = 0.20                      # sta ritto all'arma, non seduto in fondo [S]
+x_posteriore = -2.35
+x_coda = -4.20
+x_fine = -5.50
+semilarghezza = 0.46
+semialtezza = 0.55
+resistenza_perforata = 0.80
+sezioni = [                               # x, mezza larghezza, dorso, ventre, squadratura
+  [2.34, 0.17, 0.16, -0.22, 2.2],
+  [2.16, 0.33, 0.24, -0.42, 2.8],
+  [1.50, 0.41, 0.29, -0.54, 3.4],
+  [0.80, 0.45, 0.34, -0.57, 4.0],
+  [0.40, 0.46, 0.55, -0.57, 3.4],
+  [-0.12, 0.46, 0.63, -0.57, 3.2],
+  [-1.20, 0.46, 0.62, -0.55, 3.4],
+  [-2.35, 0.42, 0.55, -0.48, 3.6],
+  [-3.30, 0.32, 0.45, -0.34, 4.0],
+  [-4.20, 0.21, 0.36, -0.20, 4.0],
+  [-5.50, 0.030, 0.25, 0.04, 3.0],
+]
+
+[carrello]
+x = 0.62
+z_asse = -1.48
+semicarreggiata = 0.95
+raggio_ruota = 0.40
+corsa = 0.13
+discesa_rottura = 3.6
+z_pattino = -0.82
+
+[motore]
+tipo = "in_linea"
+nome = "Fiat A.12 bis 300 CV"
+cilindri = 6
+cavalli = 300.0                           # [F40]
+giri = 1700.0
+inerzia = 8.5                             # [S]
+x = 1.52
+raggio = 0.38
+lungo = 0.80
+diametro_elica = 2.85                     # [S]
+rende = 0.47                              # [S], perché la salita sia quella storica
+stallo = 0.25
+consumo_kg_h = 66.0
+olio_kg_h = 3.0
+
+[radiatore]                               # la cassetta davanti al bordo d'attacco, sopra il motore [F41]
+x = 1.02
+y = 0.0
+z = 1.02
+sx = 0.10
+sy = 0.36
+sz = 0.20
+
+[[serbatoi]]
+nome = "serbatoio principale"
+x = 0.33
+y = 0.0
+z = -0.14
+sx = 0.26
+sy = 0.36
+sz = 0.32
+parte = 0.86
+pressione = true
+
+[[serbatoi]]                              # il cilindro sotto il bordo d'attacco dell'ala alta [F41]
+nome = "serbatoio a caduta"
+x = 0.62
+y = -0.62
+z = 0.90
+sx = 0.12
+sy = 0.30
+sz = 0.12
+parte = 0.14
+fuori = true
+
+[bombe]
+nome = "quattro da 10 kg"
+quante = 4                                # 40 kg [F40, F42]; quattro da dieci [S]
+kg = 10.0
+x = 0.10
+y = 0.0
+z = -0.66
+tipo = "schegge"
+esplosivo = 0.18
+
+[[carichi]]
+nome = "due torpedini da 15 kg"
+bombe = [[2, 15.0, "mina", 0.57]]         # torpedine da 162 mm: 8,5 kg di balistite su 15 [F A28]; quante [S]
+
+[[carichi]]
+nome = "tre incendiarie da 13 kg"
+bombe = [[3, 13.5, "incendiaria", 0.0]]   # 162 mm incendiaria, tipo leggero [F A28]; quante [S]
+
+[[armi]]
+nome = "Fiat-Revelli sull'ala"            # sopra l'ala: spara fuori dal disco dell'elica [F40, F42]
+colpi = 300
+cadenza = 450.0
+v0 = 645.0                                # contraddizione aperta: da 634 a 800 [§1.1 del dossier 07]
+massa_g = 10.45
+calibro_mm = 6.8
+frena_km = 1.4                           # palla tonda [C]
+si_rovescia = 0.3                        # resta di punta per almeno 13,5 cm [R9]
+gelo = [-10, -30]                        # cartucce oliate: il freddo le incolla [S]
+x = 0.35
+y = 0.0
+z = 1.34
+sopra_ala = true
+alzo = 4.0                                # [S]
+caricatore = 50
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante"]   # [S]
+
+[[armi]]
+nome = "Fiat-Revelli dell'osservatore"    # su un sostegno orientabile [F41, F43]
+colpi = 500
+cadenza = 450.0
+v0 = 645.0                                # contraddizione aperta: da 634 a 800 [§1.1 del dossier 07]
+massa_g = 10.45
+calibro_mm = 6.8
+frena_km = 1.4                           # palla tonda [C]
+si_rovescia = 0.3                        # resta di punta per almeno 13,5 cm [R9]
+gelo = [-10, -30]                        # cartucce oliate: il freddo le incolla [S]
+x = -1.86
+y = 0.0
+z = 0.70
+mobile = true
+caricatore = 50                           # la Revelli: scatola di dieci lastrine da cinque
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante"]
+
+[aspetto]
+livrea = "saml_s2958"

@@ -1,0 +1,48 @@
+titolo = "Vickers 7,7"
+occhiello = "MITRAGLIATRICE FISSA DELL'HANRIOT"
+capitolo = "Armi"
+ordine = 10
+dati = [
+  ["Calibro", "7,7 × 56 R (.303)", "F"],
+  ["Peso", "12,7 kg", "F"],
+  ["Cadenza", "450-500, fino a 850 con l'acceleratore", "F"],
+  ["Cadenza usata qui", "fino a 500, legata ai giri: un colpo ogni 2,4 giri d'elica", "S"],
+  ["Velocità iniziale", "744 m/s", "F"],
+  ["Colpi sull'Hanriot", "400", "F"],
+  ["Raffreddamento", "ad aria, manicotto vuoto e finestrato", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "hanriot_hd1", come = "arma", testo = "Sopra la carenatura, davanti al pilota, col manicotto finestrato." },
+  { tipo = "cartuccia", che = "303", come = "ordinaria", testo = "La cartuccia ordinaria, intera e in sezione." },
+  { tipo = "cabina", che = "hanriot_hd1", testo = "Vista dal posto di chi spara: la culatta è a portata di mano." },
+]
+vedi = ["hanriot_hd1", "sincronizzatore", "ordinaria", "duello"]
+fonti = [
+  "Wikipedia, Vickers machine gun: en.wikipedia.org/wiki/Vickers_machine_gun",
+  "Dinger's Aviation Pages, armi di bordo: dingeraviation.net/machineguns/aircraftmguns.htm",
+  "Rise of Flight, Hanriot HD.1 (cita Windsock Datafile 12): riseofflight.com/store/aircraft/hanriot-hd1",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+La Vickers di fanteria ha un manicotto pieno d'acqua. In volo l'aria basta: il manicotto resta, vuoto e pieno di feritoie, perché tiene la canna al suo posto. L'Italia ne ricevette in calibro .303 dal 1917 e la chiamò Vickers calibro 7,7.
+"""
+
+[[sezioni]]
+titolo = "Perché piaceva"
+testo = """
+Spara a otturatore chiuso: quando il sincronizzatore dà il comando il colpo parte subito, sempre con lo stesso ritardo. È la cosa più importante per un'arma che deve tirare fra le pale.
+
+Il nastro è di maglie d'acciaio che si separano dopo il colpo e cadono fuori. Prima si usava la tela: col gelo e l'umidità si gonfiava e si bloccava.
+"""
+
+[[sezioni]]
+titolo = "Quando si inceppa"
+testo = """
+Sull'Hanriot la culatta sta davanti agli occhi. Si tira la leva, si ricarica, e nella maggior parte dei casi si ricomincia a sparare. Con una mano sola, e l'altra sulla barra.
+
+La mano va sulla manovella di destra, che batte da sola a ogni colpo. Sul Camel le manovelle sono due leve lunghe, da afferrare col guanto.
+
+Il freddo la rallenta poco: nel simulatore comincia a soffrire sotto i sedici gradi sotto zero.
+"""

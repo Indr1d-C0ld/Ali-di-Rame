@@ -1,0 +1,61 @@
+titolo = "Bombardare le retrovie"
+occhiello = "DI GIORNO IN TANTI, DI NOTTE DA SOLI"
+capitolo = "Bersagli"
+ordine = 57
+dati = [
+  ["SAML S.2", "quattro bombe da 10 kg", "F"],
+  ["Brandenburg C.I, qui", "sei bombe da 10 kg", "S"],
+  ["Caproni Ca.3", "dieci bombe da 25 kg", "F"],
+  ["Caduta da 650 m", "12 secondi", "C"],
+  ["Bombe lasciate ogni", "tre quarti di secondo, 28 metri", "C"],
+]
+viste = [
+  { tipo = "cabina", che = "saml_s2", come = "traguardo", testo = "Dal foro nel pavimento si vede solo quello che sta sotto." },
+  { tipo = "retro", che = "treno loro", testo = "Un treno fermo: lungo cento metri, largo tre." },
+  { tipo = "retro", che = "deposito loro", come = "arde", testo = "Una catasta raggiunta da una bomba leggera." },
+  { tipo = "retro", che = "parco nostra", testo = "Carri a file serrate: il fuoco passa dall'uno all'altro." },
+]
+vedi = ["caproni_ca3", "brandenburg_c1_notte", "traguardo", "bombe", "retrovie", "notte", "riflettori", "atterraggio_emergenza"]
+fonti = [
+  "Their Flying Machines, Caproni Ca.1-Ca.3: flyingmachines.ru/Site2/Crafts/Craft25517.htm",
+  "Wikipedia, Hansa-Brandenburg C.I (da Grosz, Haddow e Schiemer): en.wikipedia.org/wiki/Hansa-Brandenburg_C.I",
+  "W. Wedgwood Benn, In the Side Shows: archive.org/details/insideshows01stangoog",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Il mestiere del bombardiere è quasi tutto attesa. Si vola un'ora per lasciare cadere in tre secondi quello che si porta, e poi bisogna tornare.
+"""
+
+[[sezioni]]
+titolo = "Di giorno"
+testo = """
+Nell'autunno del 1917 si videro masse di trenta o quaranta Caproni in un volo solo. Nel giugno del 1918, con gli austro-ungarici di qua dal Piave, gli stessi bombardieri scesero fino a cento metri. Nei giorni del Solstizio se ne contarono più di seimila chili il 16 e undicimila il 17. I biposto da ricognizione portavano poche bombe leggere e facevano lo stesso mestiere in piccolo.
+"""
+
+[[sezioni]]
+titolo = "Di notte"
+testo = """
+Di notte si partiva uno alla volta, su bersagli separati, per non scontrarsi. Dal febbraio 1918 i Brandenburg da bombardamento notturno ebbero luci sotto le ali per atterrare e tagliafiamma agli scarichi. I nostri reparti di Caproni volarono di giorno e di notte. Dall'altra parte non andava meglio: i giornali del gennaio 1918 raccontano di sei passaggi e novanta bombe su Treviso in una notte.
+"""
+
+[[sezioni]]
+titolo = "La passata"
+testo = """
+Si arriva lungo il bersaglio, mai di traverso. Un treno va preso per il lungo, seguendo il binario; un accampamento lungo le file. Le bombe si lasciano a intervalli: se la prima è corta, la terza è giusta.
+
+Più in alto si è al sicuro dalle mitragliatrici e si sbaglia di più. Più in basso si colpisce, e una catasta che salta arriva fino a voi.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+Il bersaglio è uno dei gruppi che quel giorno stanno davvero dietro la linea: un deposito, un treno, un parco, un accampamento, una batteria. Metà degli ordini è di notte. Conta ciò che va in pezzi per causa vostra, non quello che era già rotto.
+
+Con un Caproni dieci bombe non si lasciano in una volta sola: conviene passare due o tre volte, se la contraerea lo permette.
+
+Potete pilotare e farvi dire quando sganciare, oppure sedervi dietro e mirare: in quel caso è il pilota che tiene la rotta. Quante bombe leggere portasse il Brandenburg in una missione così dipende dalla serie; sei da dieci chili è una scelta nostra dentro il carico documentato.
+"""

@@ -1,0 +1,70 @@
+# Autocannone da 75/27 C.K. su autotelaio Itala X. [F] fonte, [C] calcolato, [S] stima dichiarata. Fonti in docs/ricerca/02_mezzi_di_terra_e_uomini.md
+nome = "Autocannone da 75/27 C.K. su Itala X"
+sigla = "75/27 C.K."
+nazione = "italia"
+stile = "itala_x"
+fisso = false
+
+[misure]                    # tutte [S]: delle misure dell'Itala X non ho trovato fonte
+lunghezza = 6.10
+larghezza = 1.95
+passo = 3.90
+x_muso = 2.52
+altezza_pianale = 1.05
+altezza_sponda = 0.42       # sponde che si ribaltano e allargano la piattaforma
+carreggiata_a = 1.46
+carreggiata_p = 1.50
+raggio_a = 0.46
+raggio_p = 0.52
+largo_a = 0.12
+largo_p = 0.26
+razze = 12
+
+[masse]                     # [S], tranne il pezzo
+telaio = 880
+motore = 470
+cambio = 190
+radiatore = 65
+cofano = 32
+cabina = 150
+serbatoio = 30
+assale_a = 210
+assale_p = 360
+ruota_a = 115
+ruota_p = 235
+cassone = 420
+telone = 0
+carico = 0
+
+[motore]                    # [S]
+nome = "Itala quattro cilindri"
+cilindri = 4
+cavalli = 45
+giri = 1250
+kmh = 24
+marce = [5.6, 3.2, 1.8, 1.0]
+benzina_l = 110
+acqua_l = 42
+consumo_kg_h = 13
+
+[cannone]
+nome = "75/27 C.K."
+calibro = 0.075             # [F2]
+canna = 2.025               # [F2] L/27
+granata_kg = 6.5            # [F2]
+v0 = 510                    # [F2]
+cadenza = 15                # [F2] con due caricatori
+tangenza = 4600             # [F2]
+el_min = 0                  # [F3]
+el_max = 70                 # [F3]
+massa_canna = 346           # [F2] canna e otturatore
+massa_affusto = 1554        # [C] 1 900 kg in tutto [F2] meno la canna
+rinculo = 0.95              # [S]
+orecchioni = 1.30           # [S] sopra il pianale
+x = -1.55                   # [S]
+colpi = 96                  # [F3] davanti e dietro
+bronzo = false
+
+[uomini]
+equipaggio = 8              # [F3] autista, comandante, quattro cannonieri, due graduatori
+cassone = 0

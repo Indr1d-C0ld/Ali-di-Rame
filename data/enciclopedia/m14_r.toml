@@ -1,0 +1,31 @@
+titolo = "8 cm L/30 M.14 R."
+occhiello = "CANNONI RUSSI CON LA DIVISA NUOVA"
+capitolo = "Contraerea"
+ordine = 60
+dati = [
+  ["Calibro", "76,2 mm", "F"],
+  ["Velocità iniziale", "580 m/s", "F"],
+  ["Cadenza", "15 colpi al minuto", "F"],
+  ["Arriva a", "5.600 m", "F"],
+  ["Granata", "6,6 kg, o 7,5: la fonte si contraddice", "F"],
+]
+viste = [
+  { tipo = "grafico", che = "quote", testo = "Arriva milleottocento metri più in alto dell'M 5/8." },
+  { tipo = "scoppio", che = "bianco", testo = "La nuvoletta di uno shrapnel. Quello russo la fa più densa." },
+]
+vedi = ["cannone_8cm_m5_8", "tiro_contraereo"]
+fonti = [
+  "Wikipedia, 8 cm L/30 M. 14 R.: en.wikipedia.org/wiki/8_cm_L/30_M._14_R.",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Gli austro-ungarici catturarono migliaia di cannoni russi da campagna, li montarono su affusti contraerei e tennero anche le munizioni. Era un pezzo migliore di quello di casa: più veloce, più preciso, più alto.
+"""
+
+[[sezioni]]
+titolo = "Che cosa cambia per chi vola"
+testo = """
+Sopra i quattromila metri l'M 5/8 non arriva; questo sì. Se vedete scoppiare granate accanto a voi a cinquemila metri, sotto c'è una batteria di questi.
+"""

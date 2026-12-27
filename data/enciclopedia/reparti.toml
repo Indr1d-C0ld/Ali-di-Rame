@@ -1,0 +1,38 @@
+titolo = "Squadriglie e Flik"
+occhiello = "COME ERANO ORGANIZZATE LE DUE AVIAZIONI"
+capitolo = "Storia"
+ordine = 80
+dati = [
+  ["Flik attive, al massimo", "77 o 79, di cui 16 o 20 da caccia", "F"],
+  ["Piloti per Flik", "di solito non più di otto", "F"],
+  ["Squadriglie italiane, giugno 1918", "65, e 9 sezioni", "F"],
+  ["D, K, F", "divisione, corpo d'armata, lungo raggio", "F"],
+  ["J, P, Rb", "caccia, foto da monoposto, foto in serie", "F"],
+  ["S, G", "attacco al suolo, bombardamento", "F"],
+]
+viste = [
+  { tipo = "campo", che = "Motta di Livenza", come = "linea", testo = "Una compagnia austro-ungarica sul suo campo." },
+  { tipo = "foto", che = "squadriglia_91.bmp 0.75", come = "Autore ignoto, prima del giugno 1918 · pubblico dominio", testo = "La 91ª squadriglia. La didascalia nomina fra gli altri Baracca, Ruffo, Piccio, Ranza e Novelli." },
+  { tipo = "campo", che = "S. Luca", come = "linea", testo = "Una squadriglia italiana sul suo." },
+  { tipo = "foto", che = "pergine.bmp", come = "K.u.k. Kriegspressequartier, 17 settembre 1917 · pubblico dominio", testo = "Un biposto austro-ungarico parte dal campo di Pergine. La lastra era quasi nera." },
+]
+vedi = ["phonix_d2", "motta", "san_luca", "brandenburg_c1", "brandenburg_c1_notte", "albatros_d3_oef153", "fronte_vivo"]
+fonti = [
+  "Wikipedia, Austro-Hungarian Aviation Troops: en.wikipedia.org/wiki/Austro-Hungarian_Aviation_Troops",
+  "Wikipedia, Battaglia del solstizio: it.wikipedia.org/wiki/Battaglia_del_solstizio",
+  "Il Fronte del Cielo, solstizio, ultima estate, ricognizione: ilfrontedelcielo.it",
+]
+
+[[sezioni]]
+titolo = "Italia"
+testo = """
+L'unità di base è la squadriglia, indicata con un numero. Più squadriglie formano un gruppo. Non ho trovato una regola che leghi il numero al compito: la 113ª e la 115ª facevano ricognizione, la 78ª e la 91ª caccia.
+"""
+
+[[sezioni]]
+titolo = "Austria-Ungheria"
+testo = """
+L'unità è la Fliegerkompanie, Flik in breve. Dal 1917 una lettera dopo il numero dice il compito: Flik 51/J è una compagnia da caccia, Flik 57/Rb fa fotografie in serie, Flik 69/S attacca al suolo.
+
+Erano poche e piccole. Una compagnia da caccia doveva avere diciotto aerei e non li ebbe mai; raramente aveva più di otto piloti.
+"""

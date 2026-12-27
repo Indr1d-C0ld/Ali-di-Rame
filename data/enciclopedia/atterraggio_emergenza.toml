@@ -1,0 +1,51 @@
+titolo = "Atterrare con quello che resta"
+occhiello = "PRATI, FOSSI E MEZZO CARRELLO"
+capitolo = "Volo e danni"
+ordine = 50
+dati = [
+  ["Il carrello cede a", "4,2 m/s di discesa, HD.1", "S"],
+  ["SAML", "3,6 m/s", "S"],
+]
+viste = [
+  { tipo = "danno", che = "hanriot_hd1", come = "pancia", testo = "L'Hanriot tocca terra senza carrello." },
+  { tipo = "danno", che = "brandenburg_c1", come = "pancia", testo = "Il Brandenburg fa lo stesso." },
+]
+vedi = ["fuoco", "struttura", "liquidi", "elica", "san_luca"]
+fonti = [
+  "Calcolo della simulazione",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Quasi ogni aereo colpito può ancora atterrare, se chi lo guida accetta presto l'idea.
+"""
+
+[[sezioni]]
+titolo = "Prima di toccare"
+testo = """
+Contatto e benzina chiusi. Controvento, anche a costo di scegliere un prato peggiore. Il più lento possibile, senza cadere: l'ultimo metro si fa tirando piano la barra finché l'aereo non vuole più volare.
+"""
+
+[[sezioni]]
+titolo = "Senza motore"
+testo = """
+La prima cosa è abbassare il muso. Chi cerca di allungare tirando la barra perde velocità, non guadagna strada, e cade d'ala a cento metri da terra. Ogni cento metri di quota valgono sette o ottocento metri di pianura: si sceglie subito un campo che stia dentro quella distanza, e non si cambia idea.
+
+Attorno al campo si gira finché la quota non è quella giusta, poi si va in finale. Se si è alti si zigzaga, o si scivola d'ala con la barra da una parte e il piede dall'altra. Se si è bassi non c'è rimedio: per questo si arriva sempre un po' alti.
+
+Nel simulatore lo fanno tutti, i vostri compagni e gli altri. Anche l'automatico, se il motore si ferma, smette di tornare a casa e cerca un prato dalla parte giusta del fronte.
+"""
+
+[[sezioni]]
+titolo = "Quello che manca"
+testo = """
+Senza una ruota si tiene su quell'ala finché c'è velocità, poi l'aereo gira da quella parte. Senza carrello la pancia fa da freno: l'elica si spezza, la fusoliera striscia, di solito ci si alza in piedi. Senza alettoni si vira col piede. Senza equilibratore si sale e si scende col gas.
+"""
+
+[[sezioni]]
+titolo = "Dove"
+testo = """
+Il granoturco frena bene. Un campo arato di traverso rovescia. I filari di viti hanno pali e fili di ferro. La ghiaia del Piave sembra liscia e non lo è.
+"""

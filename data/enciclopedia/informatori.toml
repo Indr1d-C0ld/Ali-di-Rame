@@ -1,0 +1,56 @@
+titolo = "Gli informatori"
+occhiello = "CHI STAVA DI LÀ"
+capitolo = "Storia"
+ordine = 52
+dati = [
+  ["De Carlo e Bottecchia, atterrati ad Aviano", "notte del 31 maggio 1918", "F"],
+  ["Tandura, col paracadute", "notte fra l'8 e il 9 agosto 1918", "F"],
+  ["Paracadutisti, a quanto scendono", "circa 5,5 metri al secondo", "C"],
+]
+viste = [
+  { tipo = "lancio", che = "uomo", come = "notte", testo = "Fuori dalla botola, con la luna." },
+  { tipo = "uomo", che = "borghese", testo = "Vestito da contadino. Se lo prendono così, non è un prigioniero di guerra." },
+  { tipo = "lancio", che = "teli", testo = "Sei lenzuola su un prato, viste dall'alto: il posto di ognuna nel quadrato vuol dire qualcosa." },
+]
+vedi = ["piccioni", "notte", "paracadute", "manifestini", "vittorio_veneto"]
+fonti = [
+  "C. De Carlo, The Flying Spy: gutenberg.org/ebooks/46567",
+  "W. Wedgwood Benn, In the Side Shows: archive.org/details/insideshows01stangoog",
+  "Wikipedia, Alessandro Tandura: it.wikipedia.org/wiki/Alessandro_Tandura",
+  "Musei della Difesa, The Secret War on the Italian Front, p. 174 e 257: musei.difesa.it",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Dopo Caporetto due province intere, e pezzi di altre, erano dall'altra parte con la loro gente. Dal maggio 1918 il servizio informazioni cominciò a mandarci uomini che ci erano nati, e a portarli furono gli aerei.
+"""
+
+[[sezioni]]
+titolo = "Atterrare in casa d'altri"
+testo = """
+Il tenente Camillo De Carlo e il soldato Giovanni Bottecchia furono portati di notte dal capitano Umberto Gelmetti, con un Voisin a cui avevano messo un silenziatore. L'aereo toccò sull'orlo del campo nemico di Aviano. I due lo voltarono spingendo la coda, e ripartì.
+
+Serviva un'elica dietro, perché davanti la gente scende al buio: SAML e Pomilio furono scartati per questo. Qui il Voisin non c'è ancora, e il suo posto lo prende il SAML.
+"""
+
+[[sezioni]]
+titolo = "Lanciarsi"
+testo = """
+Alessandro Tandura sedeva su una botola, rivolto alla coda. L'osservatore tirò la corda, e la botola si aprì soltanto al secondo strappo. Il pilota era William Barker. Due bombe su una ferrovia diedero al nemico una spiegazione per quel motore.
+"""
+
+[[sezioni]]
+titolo = "Parlare con le lenzuola"
+testo = """
+De Carlo stendeva lenzuola su un prato vicino a Vittorio: contava il posto che occupavano. Un aereo passava a ore fisse, fotografava, e rispondeva con una raffica.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+Chi arriva di là resta di là per settimane. Finché c'è, i suoi messaggi parlano di cose vere: treni, depositi e accampamenti che potete andare a cercare. Se lo prendono, tacciono.
+
+Prati, segnali e tempi dell'allarme sono inventati per il gioco. Di informatori austro-ungarici portati in aereo dietro le nostre linee non ho trovato notizie, perciò non ce ne sono.
+"""

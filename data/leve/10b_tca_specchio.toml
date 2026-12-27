@@ -1,0 +1,56 @@
+# Thrustmaster TCA Sidestick Airbus. Assi e tasti si contano da uno, come sull'apparecchio.
+nome = "TCA Sidestick, base a specchio"
+nota = "Per chi ha spostato la levetta sotto la base, che scambia i pulsanti di destra con quelli di sinistra: le funzioni restano sotto le stesse dita."
+pad = false
+provato = false
+sagoma = "sidestick"
+vibrazione = 0.0
+usb = ["044f:0405", "044f:0406"]
+parole = ["tca sidestick", "t.a320 pilot", "t.a320 copilot"]
+
+[assi]
+rollio = { da = "asse 1 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+beccheggio = { da = "asse 2 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+imbardata = { da = "asse 3 +", zona = 0.1, curva = 0.45, corsa = 1.0 }
+manetta = { da = "asse 4 -", zona = 0.03, curva = 0.0, corsa = 1.0 }
+
+[tasti]
+fuoco = ["tasto 1"]
+taglia = ["tasto 2"]
+vista = ["tasto 3"]
+ginocchio = ["tasto 4"]
+bomba = ["tasto 11"]
+motore = ["tasto 12"]
+numeri = ["tasto 13"]
+dietro = ["tasto 14"]
+lento = ["tasto 15"]
+svelto = ["tasto 16"]
+automatico = ["tasto 5"]
+rientro = ["tasto 6"]
+gesti = ["tasto 7"]
+posto = ["tasto 8"]
+rapporto = ["tasto 9"]
+ordini = ["tasto 10"]
+sopra = ["cappello 1 su"]
+strumenti = ["cappello 1 giù"]
+sinistra = ["cappello 1 sinistra"]
+destra = ["cappello 1 destra"]
+
+[nomi]
+1 = "grilletto"
+2 = "pulsante rosso"
+3 = "pollice, a sinistra"
+4 = "pollice, a destra"
+5 = "base destra 1"
+6 = "base destra 2"
+7 = "base destra 3"
+8 = "base destra 4"
+9 = "base destra 5"
+10 = "base destra 6"
+11 = "base sinistra 1"
+12 = "base sinistra 2"
+13 = "base sinistra 3"
+14 = "base sinistra 4"
+15 = "base sinistra 5"
+16 = "base sinistra 6"
+17 = "manetta sotto la tacca"

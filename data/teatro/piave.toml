@@ -1,0 +1,228 @@
+# Il teatro del Piave, primavera–autunno 1918. Coordinate geografiche (gradi decimali, WGS 84) messe a mano da memoria di carte: [S], errore atteso 300–800 m.
+# Il rilievo non c'è ancora nella fisica: colline e monti sono solo disegnati. Fonti dei fatti: docs/ricerca/03_danno_cabine_rapporto.md
+nome = "Il Piave, 1918"
+origine = [45.8189, 12.2544]              # lat, lon del punto (0, 0) della scena: riva destra fra Nervesa e il ponte della Priula
+bordi = [45.33, 11.55, 46.08, 12.96]      # sud, ovest, nord, est
+
+# raggio in metri dell'abitato; rovina: battuto dalle artiglierie nel 1918
+paesi = [
+  { nome = "Treviso", punto = [45.666, 12.245], raggio = 1150 },
+  { nome = "Venezia", punto = [45.437, 12.335], raggio = 1500, laguna = true },
+  { nome = "Mestre", punto = [45.491, 12.243], raggio = 700 },
+  { nome = "Conegliano", punto = [45.887, 12.297], raggio = 720, rovina = true },
+  { nome = "Vittorio V.", punto = [45.990, 12.297], raggio = 700 },
+  { nome = "Nervesa", punto = [45.823, 12.203], raggio = 380, rovina = true },
+  { nome = "Susegana", punto = [45.854, 12.250], raggio = 330, rovina = true },
+  { nome = "Spresiano", punto = [45.779, 12.255], raggio = 400, rovina = true },
+  { nome = "Maserada", punto = [45.751, 12.318], raggio = 330, rovina = true },
+  { nome = "Villorba", punto = [45.739, 12.236], raggio = 300 },
+  { nome = "Arcade", punto = [45.782, 12.212], raggio = 260 },
+  { nome = "Volpago", punto = [45.775, 12.120], raggio = 300 },
+  { nome = "Montebelluna", punto = [45.776, 12.046], raggio = 620 },
+  { nome = "Cornuda", punto = [45.831, 12.007], raggio = 330, rovina = true },
+  { nome = "Pederobba", punto = [45.876, 11.950], raggio = 280, rovina = true },
+  { nome = "Valdobbiadene", punto = [45.901, 11.995], raggio = 420, rovina = true },
+  { nome = "Vidor", punto = [45.866, 12.040], raggio = 280, rovina = true },
+  { nome = "Moriago", punto = [45.870, 12.102], raggio = 260, rovina = true },
+  { nome = "Pieve di Soligo", punto = [45.900, 12.172], raggio = 420 },
+  { nome = "Feltre", punto = [46.018, 11.906], raggio = 560 },
+  { nome = "Asolo", punto = [45.802, 11.913], raggio = 330 },
+  { nome = "Bassano", punto = [45.767, 11.736], raggio = 720 },
+  { nome = "Cittadella", punto = [45.649, 11.784], raggio = 520 },
+  { nome = "Castelfranco", punto = [45.672, 11.927], raggio = 600 },
+  { nome = "Istrana", punto = [45.678, 12.100], raggio = 330 },
+  { nome = "Paese", punto = [45.672, 12.160], raggio = 320 },
+  { nome = "Trevignano", punto = [45.737, 12.064], raggio = 280 },
+  { nome = "Povegliano", punto = [45.761, 12.206], raggio = 260 },
+  { nome = "Breda", punto = [45.722, 12.330], raggio = 280 },
+  { nome = "S. Biagio", punto = [45.688, 12.375], raggio = 280 },
+  { nome = "Roncade", punto = [45.628, 12.375], raggio = 330 },
+  { nome = "Monastier", punto = [45.655, 12.430], raggio = 250 },
+  { nome = "Cimadolmo", punto = [45.789, 12.362], raggio = 260, rovina = true },
+  { nome = "Ponte di Piave", punto = [45.719, 12.472], raggio = 330, rovina = true },
+  { nome = "Zenson", punto = [45.679, 12.492], raggio = 220, rovina = true },
+  { nome = "Fossalta", punto = [45.645, 12.511], raggio = 250, rovina = true },
+  { nome = "Noventa", punto = [45.664, 12.536], raggio = 260, rovina = true },
+  { nome = "S. Donà", punto = [45.632, 12.572], raggio = 480, rovina = true },
+  { nome = "Musile", punto = [45.617, 12.558], raggio = 240, rovina = true },
+  { nome = "Capo Sile", punto = [45.569, 12.554], raggio = 130, rovina = true },
+  { nome = "Grisolera", punto = [45.581, 12.679], raggio = 230 },
+  { nome = "Cavazuccherina", punto = [45.534, 12.642], raggio = 230, rovina = true },
+  { nome = "Cortellazzo", punto = [45.536, 12.722], raggio = 130, rovina = true },
+  { nome = "Caorle", punto = [45.598, 12.886], raggio = 330 },
+  { nome = "Oderzo", punto = [45.780, 12.488], raggio = 520 },
+  { nome = "Motta", punto = [45.779, 12.609], raggio = 450 },
+  { nome = "Codognè", punto = [45.868, 12.430], raggio = 260 },
+  { nome = "Portobuffolè", punto = [45.856, 12.538], raggio = 180 },
+  { nome = "Sacile", punto = [45.955, 12.503], raggio = 520 },
+  { nome = "Pordenone", punto = [45.957, 12.660], raggio = 820 },
+  { nome = "S. Vito", punto = [45.915, 12.856], raggio = 420 },
+  { nome = "Azzano", punto = [45.882, 12.714], raggio = 300 },
+  { nome = "Portogruaro", punto = [45.776, 12.838], raggio = 560 },
+  { nome = "S. Stino", punto = [45.731, 12.685], raggio = 300 },
+  { nome = "Ceggia", punto = [45.686, 12.635], raggio = 240 },
+]
+
+# prua in gradi dall'est, antioraria. Posizioni [S]; reparti: fonti nel dossier
+campi = [
+  { nome = "Istrana", punto = [45.686, 12.091], prua = 20, nostro = true, reparti = "139 Sqn RAF" },
+  { nome = "S. Pelagio", punto = [45.698, 12.262], prua = 80, nostro = true, reparti = "" },
+  { nome = "Casoni", punto = [45.738, 11.822], prua = 10, nostro = true, reparti = "" },
+  { nome = "S. Luca", punto = [45.722, 12.183], prua = 60, nostro = true, reparti = "" },
+  { nome = "Gazzo", punto = [45.585, 11.702], prua = 0, nostro = true, reparti = "" },
+  { nome = "Marcon", punto = [45.560, 12.300], prua = 30, nostro = true, reparti = "" },
+  { nome = "Quinto di Treviso", punto = [45.645, 12.165], prua = 20, nostro = true, reparti = "91a Squadriglia" },      # dall'11 marzo 1918 [F]; il punto è [S]
+  { nome = "Villaverla", punto = [45.640, 11.500], prua = 0, nostro = true, reparti = "" },
+  { nome = "Casona di Feltre", punto = [46.030, 11.890], prua = 45, nostro = false, reparti = "Flik 60/J" },
+  { nome = "S. Pietro in Campo", punto = [46.045, 12.020], prua = 20, nostro = false, reparti = "Flik 53/D" },
+  { nome = "Ghirano", punto = [45.862, 12.585], prua = 30, nostro = false, reparti = "Flik 51/J, 61/J" },
+  { nome = "Motta di Livenza", punto = [45.796, 12.632], prua = 15, nostro = false, reparti = "Flik 51/J" },
+  { nome = "S. Giacomo di Veglia", punto = [45.967, 12.308], prua = 80, nostro = false, reparti = "" },
+  { nome = "S. Fior", punto = [45.922, 12.358], prua = 20, nostro = false, reparti = "Flik 60/J, 72/J, 74/J" },
+  { nome = "Portobuffolè", punto = [45.846, 12.520], prua = 60, nostro = false, reparti = "" },
+  { nome = "Grossa", punto = [45.545, 11.640], prua = 20, nostro = true, reparti = "28, 45, 66 Sqn RFC" },      # inglese dal 28 novembre 1917 [F]; il punto è [S]
+  { nome = "S. Pietro in Gu", punto = [45.608, 11.672], prua = 40, nostro = true, reparti = "66 Sqn RAF" },      # il 66 dal 15 marzo 1918 [F]; il punto è [S]
+  { nome = "Mansuè", punto = [45.822, 12.540], prua = 30, nostro = false, reparti = "Flik 51/J" },      # attaccato il 30 marzo 1918 [F]; il punto è [S]
+  { nome = "Padova", punto = [45.396, 11.848], prua = 30, nostro = true, reparti = "7a Squadriglia Caproni" },
+  { nome = "La Comina", punto = [45.992, 12.636], prua = 60, nostro = false, reparti = "Flik 103/G, 104/G, 105/G" },      # la brughiera a nord di Pordenone, verso Roveredo
+  { nome = "Godega", punto = [45.928, 12.398], prua = 30, nostro = false, reparti = "Flik 28/D, 57/Rb" },      # di qui partì il 121.17, il 19 giugno 1918 [F]; il punto è [S]
+  { nome = "Colle Umberto", punto = [45.943, 12.345], prua = 50, nostro = false, reparti = "Flik 68/J" },      # dal 5 giugno 1918 [F]; il punto è [S]
+  { nome = "Gajarine", punto = [45.880, 12.485], prua = 40, nostro = false, reparti = "Flik 4/D, 69/S" },      # la Flik 4/D ci stava nel settembre 1918, con l'UFAG 161.106 [F]; il punto è [S]
+]
+
+# punti = [lat, lon, semilarghezza m, intreccio 0…1]: il greto a canali intrecciati sopra Zenson, l'alveo unico fra gli argini sotto
+[[fiume]]
+nome = "PIAVE"
+nemico = true                             # la linea corre qui
+punti = [[46.055, 11.985, 260, 0.9], [46.010, 11.975, 240, 0.9], [45.965, 11.950, 180, 0.9], [45.925, 11.935, 160, 0.9], [45.902, 11.945, 200, 0.9], [45.880, 11.972, 380, 1], [45.862, 12.020, 420, 1],
+          [45.855, 12.060, 620, 1], [45.857, 12.105, 760, 1], [45.850, 12.150, 620, 1], [45.845, 12.185, 420, 1], [45.832, 12.216, 360, 1], [45.817, 12.244, 420, 1], [45.800, 12.266, 560, 1], [45.785, 12.293, 640, 1],
+          [45.776, 12.325, 900, 1], [45.774, 12.365, 1250, 1], [45.765, 12.405, 1100, 1], [45.745, 12.435, 620, 1], [45.722, 12.458, 330, 0.9], [45.703, 12.478, 190, 0.6], [45.692, 12.490, 110, 0.2],
+          [45.684, 12.508, 85, 0], [45.676, 12.503, 80, 0], [45.667, 12.512, 80, 0], [45.660, 12.530, 80, 0], [45.648, 12.527, 80, 0], [45.638, 12.545, 85, 0], [45.626, 12.565, 85, 0], [45.605, 12.585, 85, 0],
+          [45.590, 12.625, 85, 0], [45.577, 12.670, 90, 0], [45.553, 12.700, 95, 0], [45.531, 12.735, 130, 0]]
+[[fiume]]
+nome = "SILE"
+punti = [[45.655, 12.020, 10, 0], [45.650, 12.110, 14, 0], [45.660, 12.190, 20, 0], [45.662, 12.245, 24, 0], [45.648, 12.290, 28, 0], [45.615, 12.325, 30, 0], [45.590, 12.360, 32, 0], [45.572, 12.410, 34, 0], [45.560, 12.450, 34, 0],
+          [45.562, 12.505, 36, 0], [45.566, 12.550, 38, 0], [45.548, 12.600, 40, 0], [45.532, 12.635, 42, 0], [45.500, 12.610, 44, 0], [45.474, 12.580, 50, 0]]
+[[fiume]]
+nome = "LIVENZA"
+punti = [[45.970, 12.470, 14, 0], [45.953, 12.505, 20, 0], [45.915, 12.535, 24, 0], [45.860, 12.545, 26, 0], [45.815, 12.580, 28, 0], [45.778, 12.608, 32, 0], [45.745, 12.655, 34, 0], [45.728, 12.690, 36, 0], [45.690, 12.745, 38, 0], [45.655, 12.810, 40, 0], [45.620, 12.840, 45, 0], [45.586, 12.862, 60, 0]]
+[[fiume]]
+nome = "Monticano"
+punti = [[45.930, 12.270, 7, 0], [45.888, 12.300, 9, 0], [45.862, 12.355, 10, 0], [45.835, 12.410, 11, 0], [45.795, 12.470, 12, 0], [45.780, 12.495, 13, 0], [45.778, 12.550, 14, 0], [45.777, 12.605, 15, 0]]
+[[fiume]]
+nome = "BRENTA"
+punti = [[45.955, 11.725, 50, 0.4], [45.918, 11.728, 55, 0.4], [45.880, 11.690, 50, 0.4], [45.855, 11.665, 50, 0.4], [45.815, 11.690, 60, 0.5], [45.768, 11.733, 110, 0.9], [45.720, 11.725, 220, 1], [45.660, 11.715, 260, 1], [45.600, 11.740, 220, 1], [45.550, 11.770, 150, 0.8], [45.500, 11.820, 90, 0.4], [45.450, 11.880, 60, 0], [45.415, 11.960, 50, 0], [45.400, 12.080, 45, 0], [45.340, 12.180, 45, 0]]
+[[fiume]]
+nome = "Soligo"
+punti = [[45.990, 12.140, 8, 0], [45.945, 12.155, 10, 0], [45.905, 12.165, 12, 0], [45.862, 12.172, 14, 0]]
+[[fiume]]
+nome = "Meschio"
+punti = [[46.000, 12.295, 8, 0], [45.960, 12.330, 9, 0], [45.930, 12.410, 10, 0], [45.945, 12.490, 12, 0]]
+[[fiume]]
+nome = "Canale della Vittoria"
+punti = [[45.843, 12.186, 6, 0], [45.800, 12.215, 6, 0], [45.755, 12.240, 6, 0], [45.700, 12.248, 6, 0], [45.670, 12.246, 6, 0]]
+
+# mare = true: di qua dalla linea è acqua. I punti chiudono un poligono
+[[acqua]]
+nome = "MARE ADRIATICO"
+punti = [[45.600, 12.900], [45.586, 12.865], [45.556, 12.790], [45.531, 12.738], [45.500, 12.645], [45.462, 12.545], [45.432, 12.440], [45.415, 12.385], [45.345, 12.328], [45.200, 12.320], [45.200, 13.200], [45.640, 13.200], [45.630, 13.050]]
+[[acqua]]
+nome = "LAGUNA"
+laguna = true
+punti = [[45.553, 12.470], [45.545, 12.540], [45.520, 12.590], [45.482, 12.555], [45.455, 12.500], [45.440, 12.425], [45.415, 12.372], [45.345, 12.315], [45.300, 12.300], [45.300, 12.150], [45.380, 12.160], [45.440, 12.250], [45.485, 12.285], [45.508, 12.330], [45.535, 12.395]]
+
+# la linea, da sinistra a destra di chi guarda verso il nemico: dalla foce al Grappa e al Brenta (giugno–ottobre 1918)
+[[fronte]]
+punti = [[45.531, 12.735], [45.553, 12.700], [45.577, 12.670], [45.590, 12.625], [45.605, 12.585], [45.626, 12.565], [45.638, 12.545], [45.648, 12.527], [45.660, 12.530], [45.667, 12.512], [45.676, 12.503], [45.684, 12.508], [45.692, 12.490], [45.703, 12.478], [45.722, 12.458], [45.745, 12.435], [45.765, 12.405], [45.774, 12.365], [45.776, 12.325], [45.785, 12.293], [45.800, 12.266], [45.817, 12.244], [45.832, 12.216], [45.845, 12.185], [45.850, 12.150], [45.857, 12.105], [45.855, 12.060], [45.862, 12.020], [45.880, 11.972],
+          [45.892, 11.930], [45.897, 11.890], [45.893, 11.850], [45.888, 11.805], [45.872, 11.765], [45.862, 11.725], [45.870, 11.680], [45.862, 11.620], [45.858, 11.550]]
+
+[[bosco]]
+nome = "MONTELLO"
+colle = 371
+punti = [[45.836, 12.055], [45.842, 12.110], [45.840, 12.160], [45.828, 12.198], [45.812, 12.195], [45.797, 12.150], [45.785, 12.090], [45.788, 12.055], [45.812, 12.040]]
+[[bosco]]
+nome = "Colli di Conegliano"
+colle = 280
+punti = [[45.905, 12.180], [45.895, 12.240], [45.885, 12.285], [45.915, 12.315], [45.965, 12.330], [45.985, 12.280], [45.960, 12.200], [45.930, 12.120], [45.912, 12.050], [45.895, 12.060], [45.885, 12.120]]
+[[bosco]]
+nome = "Colli Asolani"
+colle = 490
+punti = [[45.800, 11.880], [45.800, 11.940], [45.812, 12.000], [45.832, 11.990], [45.835, 11.930], [45.822, 11.880]]
+[[bosco]]
+nome = "Cansiglio"
+monte = true
+punti = [[45.985, 12.360], [45.990, 12.480], [46.080, 12.560], [46.200, 12.560], [46.200, 12.300], [46.030, 12.310]]
+[[bosco]]
+nome = "PREALPI"
+monte = true
+punti = [[45.905, 11.985], [45.935, 12.090], [45.975, 12.190], [46.010, 12.280], [46.200, 12.290], [46.200, 12.020], [46.060, 12.010], [45.990, 11.990], [45.940, 11.960]]
+[[bosco]]
+nome = "M. GRAPPA"
+monte = true
+punti = [[45.812, 11.740], [45.818, 11.800], [45.835, 11.870], [45.870, 11.930], [45.905, 11.925], [45.960, 11.930], [45.985, 11.860], [45.975, 11.780], [45.925, 11.745], [45.870, 11.705]]
+[[bosco]]
+nome = "ALTOPIANO"
+monte = true
+punti = [[45.790, 11.690], [45.850, 11.650], [45.905, 11.700], [45.980, 11.700], [46.200, 11.720], [46.200, 11.300], [45.780, 11.300], [45.770, 11.560]]
+
+[[cima]]
+nome = "Grappa 1775"
+punto = [45.873, 11.800]
+[[cima]]
+nome = "Tomba 868"
+punto = [45.888, 11.905]
+[[cima]]
+nome = "Cesen 1570"
+punto = [45.945, 12.010]
+[[cima]]
+nome = "Asolone 1520"
+punto = [45.862, 11.755]
+[[cima]]
+nome = "Montello 371"
+punto = [45.812, 12.125]
+
+[[strada]]
+punti = [[45.491, 12.243], [45.560, 12.250], [45.666, 12.245], [45.739, 12.243], [45.779, 12.255], [45.816, 12.246], [45.850, 12.258], [45.887, 12.297], [45.925, 12.400], [45.955, 12.503], [45.957, 12.660], [45.960, 12.960]]
+[[strada]]
+punti = [[45.767, 11.736], [45.700, 11.870], [45.672, 11.927], [45.690, 12.030], [45.712, 12.150], [45.733, 12.240], [45.722, 12.330], [45.714, 12.440], [45.719, 12.475], [45.780, 12.488], [45.779, 12.609], [45.776, 12.838]]
+[[strada]]
+punti = [[45.666, 12.245], [45.714, 12.148], [45.776, 12.046], [45.831, 12.007], [45.876, 11.950], [45.905, 11.938], [45.960, 11.945], [46.018, 11.906]]
+[[strada]]
+punti = [[45.666, 12.245], [45.672, 12.160], [45.678, 12.100], [45.672, 11.927], [45.649, 11.784], [45.640, 11.550]]
+[[strada]]
+punti = [[45.666, 12.245], [45.688, 12.375], [45.714, 12.450]]
+[[strada]]
+punti = [[45.666, 12.245], [45.645, 12.340], [45.628, 12.375], [45.628, 12.470], [45.620, 12.555], [45.632, 12.572], [45.686, 12.635], [45.731, 12.685], [45.776, 12.838]]
+[[strada]]
+punti = [[45.491, 12.243], [45.545, 12.390], [45.590, 12.470], [45.617, 12.555]]
+[[strada]]
+punti = [[45.672, 11.927], [45.720, 11.980], [45.776, 12.046], [45.775, 12.120], [45.782, 12.212], [45.779, 12.255], [45.751, 12.318], [45.722, 12.330]]
+[[strada]]
+punti = [[45.767, 11.736], [45.802, 11.913], [45.831, 12.007]]
+[[strada]]
+punti = [[45.887, 12.297], [45.940, 12.300], [45.990, 12.297], [46.080, 12.310]]
+[[strada]]
+punti = [[45.887, 12.297], [45.900, 12.172], [45.866, 12.040], [45.901, 11.995], [45.925, 11.950]]
+[[strada]]
+punti = [[45.780, 12.488], [45.868, 12.430], [45.887, 12.297]]
+[[strada]]
+punti = [[45.780, 12.488], [45.856, 12.538], [45.955, 12.503]]
+[[strada]]
+punti = [[45.632, 12.572], [45.581, 12.679], [45.598, 12.886]]
+[[strada]]
+punti = [[45.567, 12.555], [45.534, 12.642], [45.536, 12.722]]
+[[strada]]
+punti = [[45.776, 12.838], [45.882, 12.714], [45.957, 12.660]]
+
+[[ferrovia]]
+punti = [[45.450, 12.310], [45.482, 12.232], [45.560, 12.243], [45.660, 12.245], [45.735, 12.250], [45.775, 12.262], [45.814, 12.251], [45.848, 12.262], [45.882, 12.292], [45.918, 12.400], [45.950, 12.500], [45.953, 12.655], [45.955, 12.960]]
+[[ferrovia]]
+punti = [[45.660, 12.245], [45.668, 12.160], [45.673, 12.100], [45.668, 11.927], [45.643, 11.784], [45.560, 11.550]]
+[[ferrovia]]
+punti = [[45.660, 12.245], [45.720, 12.130], [45.772, 12.043], [45.827, 12.004], [45.872, 11.953], [45.902, 11.935], [45.960, 11.940], [46.012, 11.905]]
+[[ferrovia]]
+punti = [[45.482, 12.232], [45.555, 12.390], [45.625, 12.565], [45.682, 12.635], [45.728, 12.688], [45.773, 12.835], [45.780, 12.960]]
+[[ferrovia]]
+punti = [[45.660, 12.245], [45.685, 12.375], [45.716, 12.468], [45.776, 12.488], [45.776, 12.606], [45.773, 12.835]]
+[[ferrovia]]
+punti = [[45.668, 11.927], [45.772, 12.043]]

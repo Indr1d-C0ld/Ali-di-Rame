@@ -1,0 +1,81 @@
+titolo = "I duelli"
+occhiello = "GLI SCONTRI VERI E LA SFIDA LIBERA"
+capitolo = "Storia"
+ordine = 75
+dati = [
+  ["Scontri che si possono rivolare", "14, di cui tre contro un pallone", "F"],
+  ["Come combatte chi non ha lasciato notizie", "ricavato dal carattere", "S"],
+]
+viste = [
+  { tipo = "aereo", che = "phonix_d1#lettera_g", come = "fianco", testo = "Il Phönix di Kurt Gruber, segnato con una G." },
+  { tipo = "luogo", che = "45.709 12.351", come = "900 1800 320", testo = "Pero, presso Breda di Piave: qui cadde Gräser." },
+  { tipo = "aereo", che = "albatros_d3_oef153#numero_7", come = "fianco", testo = "Il 7 di Ferdinand Udvardy." },
+  { tipo = "aereo", che = "sopwith_camel#barker", come = "fianco", testo = "Il Camel B6313 di William Barker." },
+]
+vedi = ["ancillotto", "phonix_c1", "assi_italiani", "assi_austroungarici", "fronte_vivo", "hanriot_hd1", "sopwith_camel", "albatros_d3_oef153", "phonix_d1"]
+fonti = [
+  "Wikipedia, Franz Gräser: en.wikipedia.org/wiki/Franz_Gräser",
+  "Wikipedia, Frank Linke-Crawford: en.wikipedia.org/wiki/Frank_Linke-Crawford",
+  "Wikipedia, Ferdinand Udvardy: en.wikipedia.org/wiki/Ferdinand_Udvardy",
+  "Wikipedia, Kurt Gruber: en.wikipedia.org/wiki/Kurt_Gruber_(aviator)",
+  "Wikipedia, Ernst Strohschneider: en.wikipedia.org/wiki/Ernst_Strohschneider",
+  "Wikipedia, Silvio Scaroni: it.wikipedia.org/wiki/Silvio_Scaroni",
+  "Wikipedia, Romolo Ticconi: en.wikipedia.org/wiki/Romolo_Ticconi",
+  "Wikipedia, William George Barker: en.wikipedia.org/wiki/William_George_Barker",
+  "Wikipedia, Alan Jerrard: en.wikipedia.org/wiki/Alan_Jerrard",
+  "Wikipedia, József Kiss: en.wikipedia.org/wiki/József_Kiss",
+  "Wikipedia, Gerald Birks: en.wikipedia.org/wiki/Gerald_Birks",
+  "Wikipedia, Francesco Baracca e Flik 28; The Aerodrome, Francesco Baracca: theaerodrome.com/aces/italy/baracca.php",
+  "Their Flying Machines, Phönix C.I (Grosz, Haddow e Schiemer; Keimel; Kondratiev; Hauke): flyingmachines.ru/Site2/Crafts/Craft25602.htm",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Quattordici scontri documentati fra il novembre 1917 e il luglio 1918, con i nomi, gli aerei e i luoghi che le fonti riportano. Si vola dal posto di quasi tutti quelli che c'erano, da una parte e dall'altra.
+"""
+
+[[sezioni]]
+titolo = "Come si aprono"
+testo = """
+F3 dalla scrivania. Tab passa alla sfida libera. Dall'albo, F3 sfida il pilota che si sta guardando, se il suo aereo c'è.
+"""
+
+[[sezioni]]
+titolo = "Che cosa è vero"
+testo = """
+Il giorno, il luogo, chi c'era e con che aereo vengono dalle fonti. Quota, ora e posizioni quasi mai: ogni pagina dice che cosa abbiamo stimato. Com'era andata si legge solo dopo.
+"""
+
+[[sezioni]]
+titolo = "Ognuno a modo suo"
+testo = """
+Scaroni e Baracchini sparavano solo da vicino. Baracca aspettava in quota e scendeva una volta sola. Barker veniva dal sole. Chi li affronta li trova così; per gli altri il modo di combattere si ricava dal carattere, senza forzarlo.
+"""
+
+[[sezioni]]
+titolo = "La sfida libera"
+testo = """
+Il pilota si incontra solo nei mesi in cui era al fronte e con l'aereo che volava allora. Lo scontro invece è inventato. La guerra dell'albo non ne tiene conto: chi perde qui, domani è ancora al suo campo.
+"""
+
+[[sezioni]]
+titolo = "Contro i palloni"
+testo = """
+I tre attacchi di Ancillotto non sono duelli: di fronte c'è un pallone col suo verricello, due batterie e le mitragliatrici. Si vince se brucia. Se lo tirano giù e un minuto dopo è ancora intero, non ha vinto nessuno. Caccia nemici non ce ne sono, perché nessuna fonte ne parla.
+"""
+
+[[sezioni]]
+titolo = "L'ultimo volo di Baracca"
+testo = """
+Il 19 giugno 1918 Baracca cadde sul Montello. Le versioni sono due. Per gli italiani lo colpì il fuoco da terra, mentre mitragliava: è la più seguita, e Osnago, che era con lui, disse di non aver visto altri aerei. Per gli austro-ungarici fu il Phönix C.I 121.17 della Flik 28: due SPAD a un chilometro, uno che picchia, quindici o venti colpi dell'osservatore Barwig mentre risale, e il fuoco. Lo storico Christopher Shores propende per questa.
+
+Qui si vola la seconda, perché solo quella è uno scontro in aria. Non vuol dire che sia andata così.
+"""
+
+[[sezioni]]
+titolo = "Jerrard, e quanti fossero"
+testo = """
+Il 30 marzo 1918 Alan Jerrard fu abbattuto su Mansuè e preso. La motivazione della sua Victoria Cross parla di diciannove nemici e di tre distrutti; le carte dell'altra parte, di quattro o poco più. Lui non aveva rivendicato niente. Qui si combatte contro tre, e l'attacco agli hangar non c'è.
+"""

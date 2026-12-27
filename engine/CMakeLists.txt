@@ -1,0 +1,77 @@
+cmake_minimum_required(VERSION 3.25)
+project(ali-di-rame VERSION 1.0.0 LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+# -ffp-contract=off: stessi numeri su ogni macchina x86-64
+add_compile_options(-ffp-contract=off -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wno-sign-conversion)
+set(KOTS_DATI "${CMAKE_SOURCE_DIR}/../data" CACHE STRING "La cartella dei dati. Se è relativa, sta accanto al programma")
+add_compile_definitions(KOTS_DATI="${KOTS_DATI}" KOTS_VERSIONE="${PROJECT_VERSION}")
+if(WIN32)                                          # icona, versione e manifesto (UTF-8)
+  enable_language(RC)
+  configure_file(piattaforma/windows/ali-di-rame.manifest ${CMAKE_CURRENT_BINARY_DIR}/ali-di-rame.manifest @ONLY)
+  configure_file(piattaforma/windows/ali-di-rame.rc ${CMAKE_CURRENT_BINARY_DIR}/ali-di-rame.rc @ONLY)
+  set(RISORSE ${CMAKE_CURRENT_BINARY_DIR}/ali-di-rame.rc)
+  add_compile_definitions(_USE_MATH_DEFINES NOMINMAX WIN32_LEAN_AND_MEAN)
+endif()
+
+find_package(Threads REQUIRED)
+add_library(nucleo STATIC nucleo/src/scheda.cpp nucleo/src/costruzione.cpp nucleo/src/volo.cpp nucleo/src/struttura.cpp nucleo/src/suolo.cpp nucleo/src/teatro.cpp nucleo/src/meteo.cpp nucleo/src/nube.cpp nucleo/src/clima.cpp nucleo/src/astri.cpp nucleo/src/segni.cpp nucleo/src/guerra.cpp nucleo/src/convogli.cpp nucleo/src/comandi.cpp
+    nucleo/src/scenario.cpp nucleo/src/missione.cpp nucleo/src/linea.cpp nucleo/src/classifica.cpp nucleo/src/bollettino.cpp nucleo/src/dati.cpp nucleo/src/albo.cpp nucleo/src/fronte.cpp nucleo/src/attorno.cpp nucleo/src/registro.cpp
+  nucleo/src/materia.cpp nucleo/src/colpi.cpp nucleo/src/impianti.cpp nucleo/src/fuoco.cpp nucleo/src/corpo.cpp nucleo/src/avversario.cpp nucleo/src/uomo.cpp nucleo/src/mezzo.cpp nucleo/src/servizio.cpp nucleo/src/terra.cpp nucleo/src/contraerea.cpp nucleo/src/fari.cpp nucleo/src/lanci.cpp nucleo/src/scena.cpp nucleo/src/planata.cpp nucleo/src/campo.cpp nucleo/src/campagna.cpp nucleo/src/urti.cpp nucleo/src/avieri.cpp nucleo/src/equipaggio.cpp nucleo/src/bersagli.cpp nucleo/src/razzi.cpp nucleo/src/moschetto.cpp nucleo/src/incendi.cpp nucleo/src/allestimento.cpp nucleo/src/ordine.cpp nucleo/src/fotografia.cpp nucleo/src/retrovie.cpp nucleo/src/sortita.cpp nucleo/src/spie.cpp nucleo/src/salto.cpp nucleo/src/duello.cpp nucleo/src/pattuglia.cpp nucleo/src/carriera.cpp nucleo/src/officina.cpp nucleo/src/obiettivi.cpp)
+target_include_directories(nucleo PUBLIC nucleo/include)
+target_link_libraries(nucleo PUBLIC Threads::Threads)
+target_include_directories(nucleo SYSTEM PRIVATE terzi/tomlplusplus)
+
+add_executable(banco strumenti/banco.cpp)
+target_link_libraries(banco PRIVATE nucleo)
+add_executable(piazzale strumenti/piazzale.cpp)
+target_link_libraries(piazzale PRIVATE nucleo)
+add_executable(scenari strumenti/scenari.cpp)
+target_link_libraries(scenari PRIVATE nucleo)
+
+
+add_library(grafica STATIC grafica/src/tela.cpp grafica/src/caratteri.cpp grafica/src/tavolozza.cpp grafica/src/modello.cpp grafica/src/modello_trimotore.cpp grafica/src/modello_spad.cpp grafica/src/modello_phonix.cpp grafica/src/modello_phonix_c.cpp grafica/src/modello_camel.cpp grafica/src/modello_nieuport.cpp grafica/src/pittore.cpp grafica/src/insegne.cpp grafica/src/segni_camel.cpp grafica/src/ferite.cpp grafica/src/arma_vicina.cpp grafica/src/moschetto_vicino.cpp grafica/src/arma_pilota.cpp grafica/src/macchina_vicina.cpp grafica/src/cabina.cpp grafica/src/cabina_gira.cpp grafica/src/cabina_trimotore.cpp grafica/src/cabina_spad.cpp grafica/src/cabina_phonix.cpp grafica/src/cabina_phonix_due.cpp grafica/src/cabina_phonix_c.cpp grafica/src/cabina_camel.cpp grafica/src/cabina_nieuport.cpp grafica/src/corpo_cabina.cpp grafica/src/figura_uomo.cpp grafica/src/figura_mezzo.cpp grafica/src/figura_campo.cpp grafica/src/figura_guerra.cpp grafica/src/materiali_terra.cpp grafica/src/paesaggio.cpp grafica/src/cielo.cpp grafica/src/notte.cpp grafica/src/scarichi.cpp grafica/src/campagna.cpp grafica/src/carta.cpp grafica/src/fumi.cpp grafica/src/spari.cpp grafica/src/scoppio.cpp)
+target_include_directories(grafica PUBLIC grafica/include)
+target_link_libraries(grafica PUBLIC nucleo Threads::Threads)
+# Solo il disegno: istruzioni dei processori dal 2009 in poi e matematica senza errno. La fisica resta com'è, uguale su ogni macchina
+target_compile_options(grafica PRIVATE -O3 -march=x86-64-v2 -fno-math-errno -fno-trapping-math)
+add_executable(officina strumenti/officina.cpp)
+target_link_libraries(officina PRIVATE grafica)
+add_executable(campo strumenti/campo.cpp)
+target_link_libraries(campo PRIVATE grafica)
+add_executable(filmato strumenti/filmato.cpp)
+target_link_libraries(filmato PRIVATE grafica)
+
+add_library(suono STATIC suono/src/aria.cpp suono/src/ricette.cpp suono/src/voci.cpp suono/src/sintesi.cpp suono/src/ascolto.cpp)
+target_include_directories(suono PUBLIC suono/include)
+target_link_libraries(suono PUBLIC nucleo Threads::Threads)
+target_compile_options(suono PRIVATE -O3 -march=x86-64-v2 -fno-math-errno -fno-trapping-math)
+add_executable(ascolta strumenti/ascolta.cpp)
+target_link_libraries(ascolta PRIVATE suono)
+
+# Il gioco senza finestra: lo usano il programma, la ripresa, il cronometro e le prove
+add_library(gioco STATIC app/volo.cpp app/rapporto.cpp app/lastre.cpp app/tavolo.cpp app/ordini.cpp app/carico.cpp app/leve.cpp app/banco_leve.cpp app/tastiera.cpp app/impostazioni.cpp app/foglio_impostazioni.cpp app/veduta.cpp app/disegni.cpp app/enciclopedia.cpp app/albo.cpp app/ritratti.cpp app/icone.cpp app/carriera.cpp app/duelli.cpp app/editor.cpp)
+target_include_directories(gioco PUBLIC app)
+target_include_directories(gioco SYSTEM PRIVATE terzi/tomlplusplus)
+target_link_libraries(gioco PUBLIC grafica suono)
+
+find_package(SDL3 3.2 REQUIRED CONFIG COMPONENTS SDL3-shared)
+add_library(piattaforma STATIC piattaforma/src/finestra.cpp piattaforma/src/altoparlante.cpp)
+target_include_directories(piattaforma PUBLIC piattaforma/include)
+target_include_directories(piattaforma PUBLIC app)
+target_link_libraries(piattaforma PUBLIC grafica suono SDL3::SDL3-shared)
+add_executable(ali-di-rame app/main.cpp app/leve_sdl.cpp ${RISORSE})
+set_target_properties(ali-di-rame PROPERTIES WIN32_EXECUTABLE ON)      # su Windows niente console dietro la finestra
+target_link_libraries(ali-di-rame PRIVATE gioco piattaforma)
+add_executable(ripresa strumenti/ripresa.cpp)
+target_link_libraries(ripresa PRIVATE gioco)
+add_executable(cronometro strumenti/cronometro.cpp)
+target_link_libraries(cronometro PRIVATE gioco)
+
+add_executable(prove test/principale.cpp test/prove_nucleo.cpp test/prove_balistica.cpp test/prove_clima.cpp test/prove_segni.cpp test/prove_guerra.cpp test/prove_impostazioni.cpp test/prove_scenario.cpp test/prove_editor.cpp test/prove_incendi.cpp test/prove_carico.cpp test/prove_grafica.cpp test/prove_terra.cpp test/prove_duello.cpp test/prove_suono.cpp test/prove_campo.cpp test/prove_biposto.cpp test/prove_ufag.cpp test/prove_spad.cpp test/prove_spad13.cpp test/prove_phonix.cpp test/prove_phonix_due.cpp test/prove_nieuport.cpp test/prove_phonix_c1.cpp test/prove_camel.cpp test/prove_duelli.cpp test/prove_sortita.cpp test/prove_contraerea.cpp test/prove_leve.cpp test/prove_enciclopedia.cpp test/prove_fronte.cpp test/prove_osservatore.cpp test/prove_notte.cpp test/prove_spie.cpp test/prove_trimotore.cpp test/prove_notturno.cpp test/prove_nome.cpp test/prove_carriera.cpp test/prove_armi.cpp test/prove_sguardo.cpp test/prove_razzi.cpp test/prove_sanita.cpp)
+target_include_directories(prove SYSTEM PRIVATE terzi/doctest)
+target_link_libraries(prove PRIVATE gioco)

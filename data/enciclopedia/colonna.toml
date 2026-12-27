@@ -1,0 +1,33 @@
+titolo = "La colonna in marcia"
+occhiello = "AUTOCARRI E UOMINI SULLA STRADA"
+capitolo = "Mezzi"
+ordine = 30
+viste = [
+  { tipo = "uomo", che = "fante_it", come = "marcia", testo = "Fanti in marcia: se un aereo si avvicina si buttano nei fossi." },
+  { tipo = "foto", che = "colonna_18bl.bmp 0.3", come = "Autore ignoto, 1915-1918 · pubblico dominio", testo = "Autocarri a distanza regolare: dall'alto una colonna si riconosce così." },
+  { tipo = "uomo", che = "fante_au", come = "marcia", testo = "Una colonna austro-ungarica." },
+  { tipo = "mezzo", che = "fiat_18bl", testo = "Un autocarro sulla strada." },
+]
+vedi = ["ambulanza", "fiat_18bl", "fante_au", "fante_it", "bombe"]
+fonti = [
+  "Calcolo della simulazione",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Di giorno, vicino al fronte, una strada bianca con della polvere sopra si vede da dieci chilometri. Per questo si marciava di notte, o distanziati, o dietro stuoie appese ai pali.
+"""
+
+[[sezioni]]
+titolo = "Attaccarla"
+testo = """
+Lungo la strada, mai di traverso: così ogni colpo ha dietro un altro bersaglio. Una passata sola, bassa e veloce. Alla seconda gli uomini sono già nei fossi e sparano: un fucile da solo non fa paura, cinquanta sì.
+"""
+
+[[sezioni]]
+titolo = "Il primo autocarro"
+testo = """
+Fermando quello di testa si ferma la colonna. Gli altri devono uscire dalla strada o aspettare.
+"""

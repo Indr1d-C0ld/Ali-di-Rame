@@ -1,0 +1,29 @@
+ALI DI RAME @VERSIONE@ per Windows
+
+Come si avvia
+  Estrai tutta la cartella dallo zip, poi apri ali-di-rame.exe. SDL3.dll e la cartella
+  data devono restare accanto.
+  Il programma non ha una firma digitale: la prima volta Windows può mostrare un avviso
+  di SmartScreen. Prima di proseguire si può controllare l'impronta del file scaricato con
+  SHA256SUMS.txt, che sta nella stessa pagina della release.
+
+Che cosa serve
+  Windows 10 (versione 1903 o successiva) o Windows 11, a 64 bit. Non si installa niente.
+
+Il manuale
+  docs\manuale\Ali di Rame - Manuale (italiano).pdf
+
+Dove stanno carriere, missioni, mod e profili di joystick
+  %APPDATA%\melchior\ali-di-rame
+
+Tasti per cominciare
+  Dalla scrivania: Invio si vola   F1 enciclopedia   F2 joystick   F5 carriera   F7 missioni
+  In volo: frecce barra   A D pedaliera   W S manetta   Spazio fuoco   V vista   Esc pausa
+  F11 schermo intero
+
+In English
+  Extract the whole folder and open ali-di-rame.exe. The game is in Italian only for now;
+  an English quick guide is in docs\manuale\Ali di Rame - Quick guide (English).pdf
+
+Le licenze sono in LICENSE.txt e nella cartella licenze.
+Il codice sorgente di questa versione: https://github.com/Indr1d-C0ld/Ali-di-Rame/tree/v@VERSIONE@

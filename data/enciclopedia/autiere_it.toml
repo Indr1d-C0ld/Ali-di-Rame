@@ -1,0 +1,25 @@
+titolo = "Autiere italiano"
+occhiello = "CHI GUIDA IL 18 BL"
+capitolo = "Uomini"
+ordine = 30
+viste = [
+  { tipo = "uomo", che = "autiere_it", testo = "Giaccone di pelle e berretto: niente parabrezza." },
+  { tipo = "mezzo", che = "fiat_18bl", testo = "Il suo posto è allo scoperto, davanti a destra." },
+]
+vedi = ["fiat_18bl", "colonna"]
+fonti = [
+  "Wikipedia, Fiat 18: en.wikipedia.org/wiki/Fiat_18",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Conduce, ripara, dorme sotto il telone. Un autocarro del 1918 si avvia a manovella, si guida con le braccia e si frena con molto anticipo: a venticinque all'ora ci vogliono dieci metri.
+"""
+
+[[sezioni]]
+titolo = "La tenuta"
+testo = """
+Il giaccone di pelle è una ricostruzione: di questa divisa non ho trovato una fonte precisa.
+"""

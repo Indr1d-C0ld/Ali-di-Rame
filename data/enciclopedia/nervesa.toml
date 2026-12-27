@@ -1,0 +1,27 @@
+titolo = "Nervesa e Susegana"
+occhiello = "PAESI IN PRIMA LINEA"
+capitolo = "Luoghi"
+ordine = 40
+viste = [
+  { tipo = "luogo", che = "45.823 12.203", come = "90 260 20", testo = "Nervesa, sulla riva destra: muri senza tetto." },
+  { tipo = "foto", che = "susegana.bmp 0.75", come = "K.u.k. Kriegspressequartier, 1918 · pubblico dominio", testo = "Susegana: di una casa resta un muro. Sul colle, con ogni probabilità, il castello di San Salvatore." },
+  { tipo = "luogo", che = "45.854 12.250", come = "110 300 330", testo = "Susegana, dall'altra parte del fiume." },
+  { tipo = "foto", che = "susegana_chiesa.bmp 0.6", come = "K.u.k. Kriegspressequartier, 1918 · pubblico dominio", testo = "La chiesa di Susegana: il tetto è sfondato, il confessionale è a terra." },
+]
+vedi = ["montello", "piave", "solstizio"]
+fonti = [
+  "Wikipedia, Battaglia del solstizio: it.wikipedia.org/wiki/Battaglia_del_solstizio",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Quasi tutti i paesi a meno di cinque chilometri dal fiume furono distrutti dall'artiglieria dell'una o dell'altra parte. Gli abitanti erano stati mandati via, o scappati, nel novembre 1917.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+Le case vicino al fronte sono rovine: muri, travi, mucchi di sassi. Sono un buon punto per riconoscere dove si è, e un posto pessimo per atterrare.
+"""

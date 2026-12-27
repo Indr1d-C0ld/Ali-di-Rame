@@ -1,0 +1,48 @@
+titolo = "Isotta-Fraschini V.4B"
+occhiello = "SEI CILINDRI IN LINEA, TRE PER AEREO"
+capitolo = "Motori"
+ordine = 45
+dati = [
+  ["Cilindri", "6 in linea", "F"],
+  ["Alesaggio e corsa", "130 × 180 mm", "F"],
+  ["Cilindrata", "14,3 litri", "F"],
+  ["Potenza", "150 CV; 190 secondo un'altra fonte", "F"],
+  ["Peso a secco", "264 kg", "F"],
+  ["Acqua, ogni motore", "24 litri", "S"],
+  ["Olio, ogni motore", "25 litri", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "caproni_ca3", come = "motore", testo = "Il motore di sinistra in testa alla sua trave, col radiatore ritto dietro i cilindri." },
+  { tipo = "aereo", che = "caproni_ca3", come = "moto", testo = "Tre motori al minimo, poi su di giri. Non girano mai proprio uguali: Invio per sentirli battere." },
+  { tipo = "danno", che = "caproni_ca3", come = "acqua", testo = "Un radiatore forato: quel motore ha pochi minuti, gli altri due no." },
+]
+vedi = ["caproni_ca3", "liquidi", "elica", "avieri"]
+fonti = [
+  "Their Flying Machines, Caproni Ca.1-Ca.3: flyingmachines.ru/Site2/Crafts/Craft25517.htm",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Isotta-Fraschini di Milano faceva automobili di lusso prima della guerra, e motori d'aviazione durante. Il V.4B da sei cilindri è quello che portò in aria i Caproni da 450 cavalli.
+"""
+
+[[sezioni]]
+titolo = "Tre alla volta"
+testo = """
+Si avviano a mano, uno dopo l'altro. L'aviere sta fra la trave e la navicella, gira l'elica, aspetta il contatto; quando quel motore gira tondo passa al successivo. L'ordine che si vede qui, centrale, sinistro e destro, è una nostra scelta.
+"""
+
+[[sezioni]]
+titolo = "Tre alla volta, ma ognuno per sé"
+testo = """
+Ogni motore ha la sua acqua, il suo olio, il suo rubinetto della benzina. Quando uno è colpito si toglie il contatto e si chiude la benzina a quello solo. Un motore in fiamme si spegne così, se si fa in tempo.
+"""
+
+[[sezioni]]
+titolo = "Come si riconosce"
+testo = """
+Tre motori quasi alla stessa andatura fanno un suono che cresce e cala da solo, due o tre volte al secondo o una volta ogni tanto, secondo quanto sono d'accordo. Da terra, di notte, quel battimento diceva che sopra c'era un plurimotore.
+"""

@@ -1,0 +1,61 @@
+# Una missione di Ali di Rame. I punti sono [latitudine, longitudine, quota in metri]; la prua è in gradi, 0 a nord e 90 a est; l'ora è quella del sole.
+missione = 1
+titolo = "Riportateli a casa"
+autore = "Ali di Rame"
+racconto = "Dall'altra parte del fronte. Due biposto della Flik 19 tornano dal Montello con le lastre buone e un motore che tossisce. Li aspettano sul fiume: tocca a voi far sì che arrivino a Motta."
+bene = "Le lastre sono sul tavolo del comando prima di mezzogiorno."
+male = "Due sedie vuote alla mensa di Motta, e nessuna fotografia."
+data = "1918-04-20"
+ora = 10.50
+tempo = 3
+retrovie = true
+
+[voi]
+aereo = "aviatik_d1"
+campo = "S. Fior"
+da_terra = false
+punto = [45.815, 12.330, 2300]
+prua = 200
+carico = -1
+compagni = 1
+[[voi.rotta]]
+punto = [45.800, 12.260, 2200]
+nome = "i nostri biposto"
+[[voi.rotta]]
+punto = [45.800, 12.560, 1800]
+nome = "Motta"
+
+[[volo]]
+nome = "I biposto della Flik 19"
+aereo = "brandenburg_c1"
+quanti = 2
+bravura = 0.55
+punto = [45.800, 12.280, 2000]
+prua = 80
+fa = "rotta"
+rotta = [[45.815, 12.380, 1900], [45.810, 12.520, 1700]]
+
+[[volo]]
+nome = "Hanriot in agguato"
+aereo = "hanriot_hd1"
+quanti = 2
+bravura = 0.55
+punto = [45.745, 12.300, 2700]
+prua = 30
+fa = "caccia"
+entra = 1.0
+
+[[scopo]]
+che = "proteggi"
+chi = "I biposto della Flik 19"
+quanti = 1
+
+[[scopo]]
+che = "abbatti"
+quanti = 2
+facoltativo = true
+
+[[evento]]
+quando = "tempo"
+minuti = 1.0
+testo = "Da sud, più in alto: Hanriot"

@@ -1,0 +1,135 @@
+@@ tempo_piave | Il tempo sul Piave | OGNI GIORNO IL SUO, DAL 1917 AL 1918 | Cielo e terreno | 10
+D: Minima e massima medie, gennaio | -0,8 e 7,2 gradi | F
+D: Minima e massima medie, luglio | 17,8 e 28,7 gradi | F
+D: Giorni di nebbia in un anno | 73 | F
+D: Giorni di pioggia in un anno | 84 | F
+V: luogo | 45.70 12.45 | 1500 9000 330 19180621 14 | 21 giugno 1918, le due del pomeriggio: i cumuli del sole di giugno.
+V: luogo | 45.70 12.45 | 500 2600 330 19171223 10 | 23 dicembre 1917: neve sulla pianura.
+V: luogo | 45.70 12.45 | 600 3000 330 19171226 8 | 26 dicembre 1917, le otto: la nebbia di Santo Stefano.
+R: nebbia cumuli temporale piave istrana
+F: gazz dalt trev zens sonn doss mod
+# 
+Dal 24 ottobre 1917 al 4 novembre 1918 ogni giorno del simulatore ha il suo tempo. Dove i bollettini del Comando Supremo o i diari dicono com'era il cielo, si vola sotto quel cielo; negli altri giorni il tempo è sorteggiato fra quelli tipici del mese. Lo stesso giorno è sempre uguale.
+# Dentro la giornata
+La temperatura sale e scende col sole, la nebbia si alza a metà mattina, il vento rinforza nel pomeriggio, i fronti arrivano e passano. Una sortita lunga può partire con un tempo e tornare con un altro.
+# Le medie
+I numeri di questa pagina sono quelli di Treviso fra il 1971 e il 2000. La serie del 1917-18 non l'ho trovata: gli inverni di allora erano probabilmente un poco più freddi.
+# I servizi
+Gli austro-ungarici avevano stazioni da campo che osservavano il cielo prima dell'alba, perché i piloti volevano i dati prima di partire. In Italia c'era dal 1913 un Regio Servizio Aerologico: come lavorasse al fronte non l'ho trovato.
+# Due orologi
+Fra il 10 marzo e il 14 aprile 1918, e di nuovo fra il 16 settembre e il 6 ottobre, gli orologi italiani erano avanti di un'ora su quelli nemici, per l'ora legale. Il foglio degli ordini usa quella di chi vola.
+
+@@ nebbia | Nebbia e foschia | IL MURO BIANCO DELLA PIANURA | Cielo e terreno | 20
+D: Giorni di nebbia, dicembre e gennaio | 11 e 14 | F
+D: Giorni di nebbia, luglio | 1 | F
+D: Dentro la nebbia si vede a | 100 - 400 m | S
+V: luogo | 45.70 12.45 | 420 2200 330 19171226 8 | Dall'alto è un mare: sotto non si vede niente, sopra c'è il sole.
+V: luogo | 45.70 12.45 | 2300 7000 330 19180720 11 | 20 luglio 1918: la foschia dell'estate riempie la pianura fino a mille metri e più.
+R: tempo_piave cumuli istrana atterraggio_emergenza
+F: trev gazz bott doss
+# 
+Nelle notti serene e ferme l'aria vicino a terra si raffredda, e l'acqua che contiene diventa nebbia: uno strato spesso cento o duecento metri. Chi è sopra vola al sole e non trova il campo; chi è sotto non trova niente.
+# Quando si alza
+Il sole la consuma da sotto. D'inverno serve tutta la mattina, a giugno basta un'ora. L'ufficio non fa partire nessuno finché non si vede il bordo del prato.
+# La foschia
+D'estate la polvere e l'umidità restano nello strato d'aria che il sole rimescola. Dentro si vede a dieci chilometri, sopra a sessanta. La mattina di Santo Stefano del 1917 gli aerei nemici arrivarono su Istrana col favore della foschia.
+
+@@ cumuli | Le nubi | NASCONDERSI, E PERDERSI | Cielo e terreno | 30
+D: Quota della base | 125 m per ogni grado fra temperatura e punto di rugiada | C
+D: Dentro si vede a | 60 m | S
+D: Vita di un cumulo | mezz'ora - un'ora | S
+V: luogo | 45.70 12.45 | 1500 1900 330 19180621 14 | Cumuli visti da poco più in alto della base.
+V: luogo | 45.70 12.45 | 700 5200 10 19180621 14 | Da sotto si vede la pancia grigia, piatta: è la quota dove l'aria che sale arriva a cento per cento di umidità.
+R: temporale nebbia tiro_contraereo duello
+F: bish bott walc doss mod
+# 
+Il sole scalda i campi, l'aria calda sale a bolle, si raffredda e a una certa quota l'acqua che porta diventa nube. Per questo le basi sono tutte alla stessa altezza, e per questo sotto i cumuli si sale e in mezzo si scende.
+# Le stesse per tutti
+Ogni nube del simulatore ha un posto, una forma e una vita, e cammina col vento. È la stessa che vedi tu, che vede il nemico e che vede la batteria: se ti ci metti dietro, chi ti cerca non ti trova e i cannoni tacciono.
+# Dentro
+I piloti di allora raccontano che nella nube non si vedeva oltre un paio di metri, e che la bussola ruotava e ingannava. Non c'era nessuno strumento per sapere dov'è l'alto. Chi ci restava troppo ne usciva in vite.
+# Il sole
+Si attaccava col sole alle spalle. Entro otto gradi dal sole chi guarda non distingue niente: vale per te, per i piloti nemici e per i loro mitraglieri.
+
+@@ temporale | Il temporale | LA TORRE CHE CAMMINA | Cielo e terreno | 40
+D: Larghezza della torre | 3 - 8 km | S
+D: Altezza | fino a 7 - 8 km sopra la base | S
+D: Pioggia sotto la cella | fino a 38 mm all'ora | S
+V: luogo | 45.70 12.45 | 2300 16000 47 19180728 18 | 28 luglio 1918, le sei di sera: tronco, fianchi e incudine.
+R: cumuli struttura tempo_piave
+F: gazz bott doss mod
+# 
+Nasce nei pomeriggi afosi, matura in mezz'ora, si scioglie e intanto cammina. Da lontano è una torre bianca con una cortina scura sotto; in cima il vento di quota la stira in un'incudine.
+# Vicino
+Sotto la base l'aria cade insieme alla pioggia, davanti sale. Un'ala di legno e tela regge le raffiche solo se si va piano: chi ci entra in picchiata la perde.
+# Quel che manca
+Lampi, tuoni e grandine non ci sono ancora.
+
+@@ fiume_livelli | Le piene del Piave | QUANDO L'ACQUA DECIDE | Cielo e terreno | 50
+D: Minimo, 9 giugno 1918 | 0,07 m | F
+D: Massimo, 18 ottobre 1918 | 3,80 m | F
+D: Corrente, livello estivo | 5,6 km/h | F
+D: Corrente, in piena | 16 km/h | F
+V: luogo | 45.789 12.362 | 1200 3400 0 19180607 12 | Giugno 1918, in magra.
+V: luogo | 45.789 12.362 | 1200 3400 0 19181018 12 | 18 ottobre 1918, tre metri e ottanta all'idrometro di Zenson.
+R: piave solstizio vittorio_veneto passerella segni
+F: zens gazz piave2 doss
+# 
+Il fiume cambiava la guerra più dei generali. Nella prima settimana di giugno del 1918 si passava a piedi; il 18, in mezzo alla battaglia, la piena portò via quasi tutti i ponti austro-ungarici e lasciò le truppe sulla riva sbagliata.
+# I numeri
+I livelli vengono dall'idrometro di Zenson, giorno per giorno. Fra il 15 giugno e il 20 luglio l'idrometro era sulla linea del fuoco e nessuno lo leggeva: lì ho messo una stima, appoggiata ai racconti della battaglia.
+# Nel simulatore
+Una piena oltre un metro e venti spiana le buche nella ghiaia e si porta via i rottami rimasti nel greto.
+
+@@ segni | Quel che resta sul terreno | BUCHE, ROTTAMI, CASE | Cielo e terreno | 60
+D: Raggio di una buca | 0,85 m per la radice cubica dei chili di esplosivo | S
+D: Buca su un campo di volo | meno di un giorno | S
+D: Rottame vicino alla linea | da uno a due mesi | S
+D: Rottame altrove | da uno a cinque giorni | S
+D: Hangar bruciato | da una a due settimane | S
+D: Campata di un ponte | da una a tre notti | S
+V: campo | Portobuffolè | colpito | Mezzo minuto dopo le bombe: le tele bruciano.
+V: campo | Portobuffolè | dopo | La mattina dopo: le tele a terra, le buche fresche che gli avieri non hanno ancora riempito.
+R: bombe passerella fiume_livelli rapporto
+F: doss mod
+# 
+Quello che fai resta. Le buche, la terra bruciata, gli aerei caduti, le case crollate e gli alberi mozzati si ritrovano alla sortita dopo, dove li hai lasciati e coi pezzi che avevano.
+# E poi passa
+Ognuno ha la sua durata. Sul campo di volo gli avieri riempiono le buche in poche ore, perché ci si deve atterrare. Le strade si riparano in un paio di giorni. Fra le trincee nessuno va a prendere niente. Nei campi l'erba ricopre la cenere quando cresce, e l'aratro di primavera e d'autunno cancella il resto.
+# Le case no
+Una casa crollata e un albero mozzato restano così fino alla fine della guerra.
+# Quando si scrive
+I segni si scrivono quando una sortita è finita. Chi la ricomincia da capo prima della fine non lascia traccia.
+
+@@ notte | Volare di notte | LUNA, FIUMI E FUOCHI | Cielo e terreno | 70
+D: Luna piena, si distingue un aereo a | un quarto della distanza di giorno | S
+D: Senza luna | un ventesimo | S
+D: Lampada di bordo | tasto U | F
+V: luogo | 45.789 12.362 | 1500 2600 0 19180821 23 | Il Piave con la luna quasi piena, il 21 agosto 1918 alle undici di sera: la ghiaia e l'acqua si seguono da lontano.
+V: luogo | 45.789 12.362 | 1500 2600 0 19180807 23 | Lo stesso posto due settimane prima, senza luna: della ghiaia resta appena un'ombra.
+R: stelle riflettori caccia_notturna brandenburg_c1_notte informatori san_luca
+F: cava benn fuochi doss mod
+# 
+Di notte si volava, da una parte e dall'altra, soprattutto per bombardare. Si partiva uno alla volta, ognuno col suo bersaglio, per non scontrarsi al buio.
+# Trovare la strada
+Chi lo ha raccontato si regolava sulle stelle, sui fiumi e su poche lampade: qualche luce rossa lungo i canali, segnali in codice quando si tornava. In cabina c'era un lumino, tenuto basso, perché un cruscotto illuminato acceca chi deve guardare fuori.
+# Atterrare
+La striscia si segnava coi fuochi. Un diario di guerra del 1918 racconta di benzina accesa in fila lungo il prato.
+# Nel simulatore
+Il campo resta spento finché non torna uno dei suoi. La luna sorge, tramonta e cambia fase come fece davvero quella sera. Conviene guardarla nell'ordine di volo prima di partire. A luna piena si legge il terreno, ma anche chi vi cerca vede voi; senza luna restano l'orizzonte, gli incendi e i lampi del fronte.
+Quanto lontano si distingue una sagoma al buio è una stima. Le posizioni della luna e del sole invece sono calcolate.
+
+@@ stelle | La luna e le stelle | IL CIELO DI QUELLA SERA | Cielo e terreno | 75
+D: Nova dell'Aquila | dall'8 giugno 1918 | F
+D: Al massimo, il 9 giugno | più luminosa di quasi tutte le stelle | F
+D: Eclisse di luna | 28 dicembre 1917 | C
+V: luogo | 45.72 12.30 | 3400 1500 131 19180609 23 27 | Il 9 giugno 1918 verso sud-est: la stella più viva, a mezza altezza, il mese prima non c'era.
+V: luogo | 45.72 12.30 | 3400 1500 182 19180212 20 38 | Orione sopra le nubi, in una sera di febbraio.
+R: notte informatori solstizio
+F: nova mod
+# 
+Sopra il campo c'è il cielo vero di quella data e di quell'ora: le stelle principali, i pianeti, la Via Lattea, la luna con la sua fase. Serve anche a volare: la Polare sta ferma, e dice il nord meglio di una bussola che balla.
+# Una stella nuova
+L'8 giugno 1918, una settimana prima della battaglia del Solstizio, nell'Aquila si accese una stella che prima si vedeva solo col telescopio. Il giorno dopo era fra le più luminose del cielo. Poi calò, e a luglio bisognava già sapere dove cercarla.
+Nel simulatore c'è, nelle notti in cui c'era.
+

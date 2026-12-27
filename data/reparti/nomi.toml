@@ -1,0 +1,79 @@
+# Nomi per i piloti che le fonti non nominano. Sono nomi comuni del tempo e del luogo, messi insieme a caso: nessuna di queste persone è esistita [S].
+# I luoghi di nascita sono città vere della regione da cui viene quel gruppo di nomi. quota: quante persone su cento, dentro la stessa parte [S].
+
+[[gente]]
+parte = "it"
+quota = 100
+nomi = ["Giovanni", "Giuseppe", "Antonio", "Luigi", "Mario", "Carlo", "Francesco", "Pietro", "Angelo", "Ernesto", "Guido", "Umberto", "Alfredo", "Emilio", "Attilio", "Arturo", "Cesare", "Aldo", "Ettore", "Enrico", "Vittorio", "Silvio", "Giulio", "Ugo", "Domenico", "Paolo", "Augusto", "Achille", "Romeo", "Renato", "Oreste", "Virgilio", "Egidio", "Ottavio", "Gino", "Raffaele", "Salvatore", "Vincenzo", "Federico", "Amedeo", "Battista", "Costantino", "Dante", "Edoardo", "Felice", "Gaetano", "Italo", "Leone", "Nicola", "Primo"]
+cognomi = ["Bianchi", "Ferrari", "Colombo", "Ricci", "Marino", "Greco", "Conti", "Galli", "Barbieri", "Fontana", "Moretti", "Rinaldi", "Caruso", "Ferri", "Bellini", "Gatti", "Villa", "Serra", "Morandi", "Pellegrini", "Sala", "Parisi", "Marchetti", "Basile", "Grassi", "Benedetti", "Farina", "Guidi", "Testa", "Caputo", "Fabbri", "Negri", "Valentini", "Brambilla", "Zanetti", "Carminati", "Rota", "Gallo", "Bruno", "Mariani", "Santoro", "Leone", "Longo", "Martinelli", "Vitali", "Piazza", "Sartori", "Neri", "Silvestri", "Palumbo", "Monti", "Cattaneo", "Ferraro", "Orlando", "Bernardi", "Mazza", "Bassi", "Costa", "Rizzi", "Donati", "Poli", "Ruggeri", "Oliva", "Berti", "Pagani", "Cavalli", "Ballarin", "Trevisan", "Boscolo", "Dal Pozzo", "Lupi", "Tosi", "Gualtieri", "Scala", "Biondi", "Corsi", "Manzoni", "Pastore", "Viviani", "Zorzi", "Giacometti", "Pirovano", "Sormani", "Taddei", "Ugolini", "Vannini", "Bruni", "Cerri", "Dossi", "Falcone"]
+luoghi = ["Torino", "Milano", "Genova", "Bologna", "Firenze", "Roma", "Napoli", "Palermo", "Catania", "Bari", "Venezia", "Padova", "Verona", "Brescia", "Bergamo", "Como", "Novara", "Alessandria", "Cuneo", "Piacenza", "Parma", "Modena", "Ferrara", "Ravenna", "Forlì", "Ancona", "Perugia", "Livorno", "Pisa", "Lucca", "Siena", "Arezzo", "L'Aquila", "Foggia", "Lecce", "Taranto", "Salerno", "Cosenza", "Reggio Calabria", "Messina", "Siracusa", "Cagliari", "Sassari", "Savona", "La Spezia", "Mantova", "Cremona", "Pavia", "Varese", "Vicenza"]
+
+[[gente]]
+parte = "gb"
+quota = 78
+nomi = ["William", "John", "George", "Thomas", "James", "Arthur", "Charles", "Frederick", "Albert", "Ernest", "Harold", "Robert", "Henry", "Walter", "Joseph", "Edward", "Frank", "Percy", "Leonard", "Stanley", "Reginald", "Cecil", "Norman", "Francis", "Herbert", "Eric", "Geoffrey", "Ronald", "Hugh", "Alan"]
+cognomi = ["Taylor", "Harris", "Clarke", "Walker", "Turner", "Hughes", "Edwards", "Mitchell", "Parker", "Morris", "Cook", "Bennett", "Marsh", "Holland", "Reeve", "Pearce", "Whitfield", "Lawson", "Barton", "Hewitt", "Fletcher", "Dawson", "Ellis", "Gibbs", "Hartley", "Ingram", "Kemp", "Lamb", "Mercer", "Nash", "Osborne", "Pickering", "Radford", "Sharp", "Thorne", "Underwood", "Vickers", "Watkins", "Yates", "Ashton", "Brooke", "Chandler"]
+luoghi = ["Londra", "Bristol", "Leeds", "Sheffield", "Manchester", "Liverpool", "Birmingham", "Norwich", "York", "Exeter", "Plymouth", "Oxford", "Cambridge", "Glasgow", "Edimburgo", "Dundee", "Aberdeen", "Cardiff", "Swansea", "Belfast", "Dublino", "Leicester", "Derby", "Hull"]
+
+[[gente]]
+parte = "gb"                               # i canadesi erano molti: nel 28 e nel 66 Squadron ce n'è traccia in ogni elenco
+quota = 22
+nomi = ["William", "Clifford", "Gordon", "Kenneth", "Donald", "Roy", "Lloyd", "Murray", "Wilfrid", "Douglas", "Earl", "Stewart"]
+cognomi = ["MacDonald", "Campbell", "Fraser", "McLeod", "Sinclair", "Drummond", "Crawford", "Patterson", "Ross", "Boyd", "Gillespie", "Munro", "Ferguson", "Carruthers", "Tremblay"]
+luoghi = ["Toronto", "Montreal", "Winnipeg", "Ottawa", "Halifax", "Vancouver", "Calgary", "Hamilton", "Saskatoon", "Victoria"]
+
+[[gente]]
+parte = "au"
+lingua = "tedesca"
+quota = 38
+nomi = ["Josef", "Franz", "Johann", "Karl", "Rudolf", "Friedrich", "Leopold", "Otto", "Alois", "Heinrich", "Anton", "Ferdinand", "Hans", "Viktor", "Richard", "Robert", "Wilhelm", "Ernst", "Georg", "Hermann", "Max", "Oskar", "Paul", "Walter"]
+cognomi = ["Gruber", "Huber", "Wagner", "Steiner", "Bauer", "Moser", "Pichler", "Hofer", "Leitner", "Berger", "Fuchs", "Eder", "Fischer", "Schwarz", "Weber", "Brunner", "Lang", "Baumgartner", "Auer", "Egger", "Winkler", "Reiter", "Lechner", "Haas", "Schuster", "Aigner", "Wimmer", "Koller", "Riedl", "Strasser", "Zimmermann", "Vogt", "Kaltenbrunn", "Lindner", "Seidl", "Trattner"]
+luoghi = ["Vienna", "Graz", "Linz", "Salisburgo", "Innsbruck", "Klagenfurt", "Villach", "Leoben", "Steyr", "Wels", "Sankt Pölten", "Krems", "Wiener Neustadt", "Liberec", "Cheb", "Opava", "Sibiu", "Bolzano"]
+
+[[gente]]
+parte = "au"
+lingua = "ungherese"
+quota = 24
+nomi = ["István", "János", "József", "László", "Ferenc", "Sándor", "Károly", "Imre", "György", "Lajos", "Gyula", "Béla", "Mihály", "Pál", "Géza", "Antal"]
+cognomi = ["Nagy", "Kovács", "Tóth", "Szabó", "Horváth", "Varga", "Kiss", "Molnár", "Németh", "Farkas", "Balogh", "Papp", "Takács", "Juhász", "Lakatos", "Mészáros", "Oláh", "Simon", "Rácz", "Fekete", "Szilágyi", "Török", "Fehér", "Gál", "Kőszegi", "Vörös"]
+luoghi = ["Budapest", "Szeged", "Debrecen", "Pécs", "Győr", "Miskolc", "Kolozsvár", "Temesvár", "Nagyvárad", "Arad", "Szombathely", "Sopron", "Kassa", "Székesfehérvár", "Presburgo"]
+
+[[gente]]
+parte = "au"
+lingua = "ceca"
+quota = 15
+nomi = ["Jan", "Josef", "Václav", "František", "Karel", "Antonín", "Jaroslav", "Rudolf", "Bohumil", "Oldřich", "Emil", "Ladislav"]
+cognomi = ["Novák", "Svoboda", "Dvořák", "Černý", "Procházka", "Kučera", "Veselý", "Horák", "Němec", "Pokorný", "Marek", "Hájek", "Král", "Růžička", "Beneš", "Fiala", "Sedláček", "Kolář", "Vaněk", "Šimek"]
+luoghi = ["Praga", "Brno", "Plzeň", "Olomouc", "Kolín", "Pardubice", "Hradec Králové", "Tábor", "Kladno", "Jihlava", "Přerov"]
+
+[[gente]]
+parte = "au"
+lingua = "polacca"
+quota = 8
+nomi = ["Jan", "Stanisław", "Józef", "Kazimierz", "Tadeusz", "Władysław", "Franciszek", "Roman", "Stefan"]
+cognomi = ["Kowalski", "Nowak", "Zieliński", "Wójcik", "Lewandowski", "Kamiński", "Szymański", "Mazur", "Krawczyk", "Jankowski", "Sikora", "Baran", "Rutkowski"]
+luoghi = ["Cracovia", "Leopoli", "Tarnów", "Przemyśl", "Rzeszów", "Tarnobrzeg", "Stanisławów", "Jarosław"]
+
+[[gente]]
+parte = "au"
+lingua = "croata"
+quota = 8
+nomi = ["Ivan", "Josip", "Stjepan", "Marko", "Ante", "Nikola", "Milan", "Franjo", "Petar", "Mirko"]
+cognomi = ["Horvat", "Babić", "Marić", "Jurić", "Novak", "Kovačić", "Vuković", "Matić", "Tomić", "Pavlović", "Šarić", "Lovrić", "Perić"]
+luoghi = ["Zagabria", "Osijek", "Spalato", "Zara", "Karlovac", "Varaždin", "Sarajevo", "Mostar", "Ragusa", "Bjelovar"]
+
+[[gente]]
+parte = "au"
+lingua = "slovena"
+quota = 4
+nomi = ["Janez", "Anton", "Franc", "Jože", "Alojz", "Matija", "Rudolf"]
+cognomi = ["Zupan", "Kovač", "Krajnc", "Potočnik", "Mlakar", "Vidmar", "Golob", "Turk", "Kos", "Hribar"]
+luoghi = ["Lubiana", "Maribor", "Celje", "Kranj", "Ptuj", "Novo Mesto"]
+
+[[gente]]
+parte = "au"
+lingua = "slovacca o romena"
+quota = 3
+nomi = ["Ján", "Štefan", "Ion", "Gheorghe", "Andrej", "Nicolae"]
+cognomi = ["Hudák", "Baláž", "Kováč", "Popa", "Muntean", "Rusu", "Polák", "Lupu"]
+luoghi = ["Nitra", "Žilina", "Martin", "Alba Iulia", "Czernowitz"]

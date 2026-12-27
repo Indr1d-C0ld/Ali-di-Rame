@@ -1,0 +1,345 @@
+#include "nucleo/avversario.hpp"
+
+#include <algorithm>
+
+namespace kots {
+
+namespace {
+double carico_alare(const Velivolo& v) {   // kg/m²: chi ne ha di più gira più largo
+    const auto& s = v.scheda();
+    return v.massa() / (2 * (s.superiore.semiapertura * s.superiore.corda + s.inferiore.semiapertura * s.inferiore.corda) * 0.95);
+}
+double verso(double a, double b, double passo) { return a < b ? std::min(b, a + passo) : std::max(b, a - passo); }
+}  // namespace
+
+const char* Avversario::nome(Fa f) {
+    static constexpr const char* N[]{"cerca", "avvicina", "insegue", "spara", "schiva", "richiama", "rientra", "spegne", "atterra", "inerte", "vite", "allunga"};
+    return N[static_cast<std::size_t>(f)];
+}
+
+// Un biplano è pieno di angoli ciechi: sotto il muso, dietro la coda in basso, coperto dall'ala alta
+bool Avversario::scorge(const Velivolo& io, V3 p, const Scena& s) const {
+    const V3 d = p - io.pos;
+    const double l = norma(d), vista = io.vista();
+    double chiaro = std::min(1.0, s.meteo.visibile_a(std::max(io.pos.z, p.z)) / 9000);
+    if (s.meteo.buio() > 0) {
+        chiaro *= s.meteo.ci_si_vede();
+        for (const auto& c : s.corpi) if (&c != &io && !c.lontano && norma(c.pos - p) < 25) chiaro = std::max(chiaro, s.chiaro(c, io.pos.z));
+    }
+    const double lontano = (900 + 2600 * occhi()) * vista * chiaro;
+    if (l > lontano || l < 1) return l < 1;
+    if (s.amb.meteo && l > 90 && l > lontano * (1 - 0.96 * s.meteo.abbaglio(d))) return false;      // dal sole
+    if (s.amb.meteo && l > 45 && s.meteo.velo(io.pos, p) > 0.8) return false;     // la nebbia, le nubi, un temporale in mezzo
+    const V3 b = io.q.inversa(d) * (1 / l);
+    if (l < 45) return true;
+    if (b.x > 0.3 && b.z < -0.42 - 0.25 * b.x) return false;                    // il muso e l'ala bassa
+    if (b.x < -0.35 && b.z < -0.12) return false;                              // sotto la coda
+    if (b.z > 0.35 && b.z < 0.80 && b.x > 0.15 && std::abs(b.y) < 0.75) return s.t - visto_l_ < 1.2;   // l'ala alta: per un attimo ci si ricorda
+    return b.x > -0.5 || std::fmod(s.t * 0.23 + bravura, 1.0) < 0.25 + 0.45 * occhi();   // alle spalle, solo quando si volta
+}
+
+void Avversario::punta(const Velivolo& io, V3 dove, double tiro, Comandi& c, bool mira) {
+    dove = unita(dove);
+    // la quota e la velocità sono soldi: si spendono, ma non si va in rosso. Il mirino vicino al bersaglio resta sul bersaglio
+    const bool quasi = mira && std::acos(std::clamp(punto(dove, io.q.ruota({1, 0, 0})), -1.0, 1.0)) < 0.10;
+    if (!quasi || alto_ < 160) {
+        const double scende = -std::max(0.0, alto_ - 220) / 16.0;                               // quanto si può scendere da qui, m/s
+        dove.z += std::clamp((scende - io.vel.z) * 0.07, 0.0, 1.4);
+        // chi scappa in picchiata non si insegue a rotta di collo: oltre la propria andatura si spiana e la velocità torna quota
+        const double andatura = io.scheda().storia.vmax_kmh / 3.6 * (io.scheda().motore.rotativo ? 1.06 : 1.26) + 3 * guida();
+        dove.z += std::clamp((io.velocita - andatura) * 0.05, 0.0, 0.9);
+        if (io.velocita < 40) dove.z = std::min(dove.z, std::max(-0.35, (io.velocita - 32) * 0.07));
+        dove = unita(dove);
+    }
+    const V3 f = io.q.ruota({1, 0, 0}), b = io.q.inversa(dove);
+    const double fuori = std::acos(std::clamp(b.x, -1.0, 1.0)), v = std::max(24.0, io.velocita);
+    const auto& lim = io.scheda().limiti;
+    double regge = io.scheda().tirabile() * (0.50 + 0.17 * guida()), stanco = 0;                        // nessuno tira fino a rompere: si ferma al primo scricchiolio
+    for (const auto& p : io.parti)
+        if (p.attiva && p.tipo == Tipo::ala) stanco = std::max(stanco, p.giunto.uso + 0.5 * p.giunto.crepa[0]);
+    regge *= 1 - 0.7 * liscio(0.62, 0.95, stanco);
+    // L'accelerazione che porta il muso dove si vuole, più il peso da reggere: la portanza deve puntare lì. Così l'inclinazione è quella che serve, e non un coltello per ogni correzione
+    V3 e = dove - f * punto(dove, f);
+    e = norma(e) > 1e-6 ? unita(e) : V3{0, 0, 1};
+    const V3 su = V3{0, 0, 1} - f * f.z;
+    const double gira = std::min((mira ? 1.5 + 0.7 * guida() : 1.1) * fuori, 1.6);
+    V3 a = (e * gira + (mira ? linea_ - f * punto(linea_, f) : V3{})) * v + su * G0;
+    // un biplano rolla piano: chi si rovescia per seguire uno che sta sotto si ritrova in picchiata verticale. Si vira al coltello, non di più, a meno d'avere quota da spendere
+    const V3 ab = io.q.inversa(a);
+    const double sbanda = std::atan2(io.q.ruota({0, 1, 0}).z, io.q.ruota({0, 0, 1}).z), massimo = (1.25 + 0.20 * guida() + 0.6 * liscio(900, 1600, alto_) * liscio(48, 40, io.velocita)) * misto(0.66, 1.0, liscio(90, 300, alto_));   // vicino a terra nessuno si mette di coltello: un'ala che molla lì non si riprende
+    const double giu = std::clamp(std::remainder(sbanda + std::atan2(-ab.y, ab.z), 2 * PI), -massimo, massimo) - sbanda;
+    const double vuole = std::clamp(norma(a) / G0 * std::max(0.0, std::cos(giu)), 0.0, 1 + (regge - 1) * tiro * (1 - 0.38 * std::min(1.0, std::abs(io.w.x) / 1.2) * liscio(42, 54, io.velocita)));   // g: prima si mette la portanza dalla parte giusta, poi si tira
+    const double dolce = std::clamp((42 / v) * (42 / v), 0.22, 1.0);      // in velocità la stessa barra porta tre volte il carico: la mano deve essere tre volte più leggera
+    // la mano smorza: con meno di così l'Hanriot, che è leggero di muso, balla fra mezzo g e quattro due volte al secondo, e il legno si stanca fino a cedere
+    integ_ = std::clamp(integ_ + passo_ * 0.9 * dolce * (vuole - io.carico), -0.45 * dolce, 0.9);
+    c.beccheggio = std::clamp(integ_ + 0.16 * dolce * (vuole - io.carico) + io.w.y * 0.60 * dolce, -0.6 * dolce, 1.0);
+    // chi conosce una macchina lenta a rispondere toglie barra prima: col gesto di tutte il Phönix ondeggiava da un'ala all'altra dietro al bersaglio, e non lo prendeva
+    const double smorza = 0.55 + std::clamp((io.scheda().leve.prontezza - 0.10) * 8, 0.0, 0.30);
+    c.rollio = std::clamp(giu * 1.9 - io.w.x * smorza, -1.0, 1.0);
+    c.imbardata = std::clamp(-io.beta * 2.5, -0.6, 0.6);
+    if (mira && fuori < 0.12) c.imbardata = std::clamp(c.imbardata - std::atan2(b.y, b.x) * 4.0 * liscio(0.12, 0.05, fuori) + io.w.z * 0.35, -0.8, 0.8);   // l'ultimo grado lo mette il piede
+    c.beccheggio -= std::max(0.0, io.alfa - (0.20 + 0.03 * guida())) * 7 + std::max(0.0, io.carico - regge) * 0.45;   // lo stallo e il carico si sentono nella barra
+    if (io.velocita < 27) c.beccheggio = std::min(c.beccheggio, 0.10 - (27 - io.velocita) * 0.06);
+    const double troppo = lim.picchiata_rottura_kmh / 3.6 * (0.62 + 0.06 * guida());
+    if (io.velocita > troppo) c.manetta = 0.2, c.beccheggio = std::max(c.beccheggio, 0.12);
+    c.imbardata *= std::clamp((40 / io.velocita) * (40 / io.velocita), 0.15, 1.0);                                                    // piede leggero, in velocità
+    if (io.scheda().motore.rotativo && io.velocita > 62) c.manetta = 0.35;                                                          // l'Hanriot non insegue in picchiata chi pesa di più
+    // più si va forte, meno barra si dà, e meno ancora mentre le ali girano: tirare e rollare insieme carica una semiala sola
+    c.beccheggio = std::clamp(c.beccheggio, -0.7, std::clamp(1.18 * (36 / io.velocita) * (36 / io.velocita) * (1 - 0.6 * liscio(0.55, 0.90, stanco)) * (1 - 0.40 * std::min(1.0, std::abs(io.w.x) / 1.4) * liscio(42, 55, io.velocita)), 0.10, 1.0));
+    c.rollio *= std::clamp((50 / io.velocita) * (50 / io.velocita), 0.35, 1.0);
+    const double roll = std::atan2(io.q.ruota({0, 1, 0}).z, io.q.ruota({0, 0, 1}).z), piega = alto_ < 260 ? 0.95 + 0.7 * alto_ / 260 : 9.0;
+    if (std::abs(roll) > piega) c.rollio = std::clamp((std::copysign(piega, roll) - roll) * 2.2 - io.w.x * 0.5, -1.0, 1.0);          // vicino a terra niente ali a coltello
+}
+
+// Un aereo pesante contro uno che gira meglio: la quota è l'arma. Si scende, si tira una raffica, e con la velocità che resta si torna su dritti; mai più di mezzo giro.
+// Chi non ha quota se la prende prima, lontano
+void Avversario::picchia(const Velivolo& io, V3 davanti, double l, double dt, Comandi& c) {
+    const V3 avanti = io.q.ruota({1, 0, 0}), o = unita(V3{avanti.x, avanti.y, 1e-6}), r = stima_p_ - io.pos;
+    const double fuori = std::acos(std::clamp(punto(unita(davanti), avanti), -1.0, 1.0)), chiude = -punto(stima_v_ - io.vel, unita(r));
+    const bool mi_punta = punto(unita(stima_v_), unita(-r)) > 0.86 && punto(avanti, unita(r)) < 0.3;
+    auto passa_a = [&](Passata p) { if (passata_ != p) passata_ = p, passata_da_ = 0; };
+    passata_da_ += dt;
+    switch (passata_) {
+        case Passata::attacca:
+            linea_ = ((stima_v_ - io.vel) - unita(r) * punto(stima_v_ - io.vel, unita(r))) * (0.85 / std::max(40.0, l));
+            // si arriva da dietro, non di fronte: da lontano si mira un poco oltre la sua coda, da vicino al punto dove sarà
+            punta(io, l > 300 ? unita(davanti - unita(stima_v_) * std::min(150.0, 0.4 * (l - 300) + 20)) : unita(davanti) + errore_, 1.0, c, l < 300);
+            // in picchiata l'elica trascina il motore oltre la fascia in cui il sincronizzatore è in passo: il gas si toglie prima, non quando si vuole sparare
+            for (const auto& m : io.armi)
+                if (!m.mobile && !m.fuori_disco && l < 600 && m.giri_max > 0) c.manetta = std::min(c.manetta, std::clamp(1 - (io.giri_minuto() - 0.95 * m.giri_max) / (0.06 * m.giri_max), 0.25, 1.0));
+            if ((l < 330 && fuori > 0.75) || (l < 260 && chiude < 2 && fuori > 0.30) || l < 38) passa_a(Passata::risale);
+            break;
+        case Passata::risale: {        // su dritti finché la velocità paga; se lui è in coda e a tiro, prima giù e via
+            const bool scappa = mi_punta && l < 300;
+            // si risale voltandosi verso di lui: andando dritti ci si ritrovava a mezzo chilometro, e lui aveva il tempo di girarsi e venire incontro
+            const V3 torna = scappa || io.velocita < 38 ? V3{} : unita(V3{r.x, r.y, 1e-6}) * 1.5;
+            punta(io, o + torna + V3{0, 0, scappa ? (alto_ > 350 ? -0.20 : 0.0) : 0.08 + 0.50 * liscio(38, 60, io.velocita)}, 0.8, c, false);
+            // la velocità è finita, oppure si è già larghi: con quota da spendere si torna giù, senza si va a prenderla. In salita a regime non si scende mai sotto la velocità di salita
+            if (!scappa && (io.velocita < 41 || passata_da_ > 9 || l > 520)) passa_a(io.pos.z - stima_p_.z > 90 + 60 * maniera.alto && l > 260 ? Passata::attacca : Passata::prende_quota);
+            break;
+        }
+        case Passata::prende_quota: {  // via da lui, alla velocità di salita, e si volta quando c'è spazio
+            const V3 via = unita(V3{-r.x, -r.y, 1e-6});
+            punta(io, o * 0.8 + via * 0.6 + V3{0, 0, io.velocita > 36 ? 0.16 : 0.04}, 0.6, c, false);
+            const double sopra_ = io.pos.z - stima_p_.z;
+            if (l > 620 || (l > 330 && sopra_ > 90) || passata_da_ > 22) passa_a(Passata::attacca);
+            else if (mi_punta && l < 260) passa_a(Passata::risale);
+        }
+    }
+}
+
+Comandi Avversario::comanda(const Velivolo& io, const Velivolo& lui, Scena& s) {
+    const double dt = prima_ < 0 ? PASSO : std::max(1e-4, s.t - prima_);
+    prima_ = s.t, da += dt, passo_ = dt;
+    Comandi c;
+    c.rubinetto = io.comandi.rubinetto, c.pompa = io.comandi.pompa, c.manetta = 1;
+    auto diventa = [&](Fa f) { if (fa != f) fa = f, da = 0; };
+    const double terra = s.suolo.in(io.pos.x, io.pos.y).quota, alto = io.pos.z - terra;
+    const bool spento = io.motore.grippato || io.motore.scollegato || !io.parti[static_cast<std::size_t>(io.id.motore)].attiva || io.motore.resa() < 0.2 || (io.motore.mancanza > 0.95 && io.motore.giri < 0.4 * io.motore.giri0 && da > 0.0);
+    if (!io.comandabile()) {
+        diventa(Fa::inerte);
+        return c_ = Comandi{};
+    }
+    // --- chi e dove: si guarda dieci volte al secondo, e si reagisce a quello che si è visto un attimo prima
+    if (memoria_.empty() || s.t - memoria_.back().t > 0.1) {
+        vede = scorge(io, lui.pos, s);
+        if (vede) memoria_.push_back({s.t, lui.pos, lui.vel, 0}), visto_l_ = s.t;
+        const double sbaglia = (0.022 - 0.016 * occhio() + 0.035 * std::max(0.0, 0.42 - occhio())) / std::max(0.25, io.vista());        // rad: l'anticipo a occhio non è mai esatto
+        errore_ = errore_ * 0.93 + V3{s.caso.uniforme(-1, 1), s.caso.uniforme(-1, 1), s.caso.uniforme(-1, 1)} * (sbaglia * 0.55);
+    }
+    const double ritardo = 0.55 - 0.16 * (occhi() + guida());
+    while (memoria_.size() > 1 && memoria_[1].t < s.t - ritardo) memoria_.pop_front();
+    if (!memoria_.empty()) stima_p_ = memoria_.front().p + memoria_.front().v * (s.t - memoria_.front().t), stima_v_ = memoria_.front().v;
+    const bool sa = s.t - visto_l_ < 6.0;
+    const V3 r = stima_p_ - io.pos, avanti = io.q.ruota({1, 0, 0});
+    const double l = norma(r);
+    const double roll_ = std::atan2(io.q.ruota({0, 1, 0}).z, io.q.ruota({0, 0, 1}).z);
+    // --- la vite: barra avanti, piede contrario, gas ridotto, e aspettare. Chi è bravo la riconosce prima
+    if (fa != Fa::vite && std::abs(io.alfa) > 0.23 && std::abs(io.w.x) > 1.9) avvita_ += dt;
+    else if (fa != Fa::vite) avvita_ = std::max(0.0, avvita_ - 2 * dt);
+    if (fa != Fa::vite && fa != Fa::inerte && avvita_ > 0.75 - 0.45 * guida()) prima_di_ = fa, diventa(Fa::vite), ++viti;
+    if (fa == Fa::vite) {
+        c.beccheggio = -0.45, c.rollio = 0, c.imbardata = std::clamp(io.w.z * 2.0 + io.w.x * 0.35, -1.0, 1.0), c.manetta = 0.25;
+        if (std::abs(io.w.x) < 1.0 && std::abs(io.alfa) < 0.17 && da > 0.3) avvita_ = 0, diventa(prima_di_ >= Fa::rientra && prima_di_ < Fa::vite ? prima_di_ : Fa::richiama);
+        else return c_ = c;
+    }
+    // --- ha ancora senso combattere?
+    int armi = 0;
+    for (const auto& a : io.armi) armi += a.serve();
+    double ferita = 0;
+    ferita += 1.2 * (1 - io.pilota.coscienza) + 0.10 * (5.0 - io.pilota.sangue) + 0.9 * (1 - io.pilota.forza_braccia()) + 1.4 * io.pilota.ustioni;
+    ferita += 0.9 * io.motore.usura + 1.5 * (1 - io.motore.resa()) + (io.motore.perdita_acqua > 0.04 ? 0.5 : 0.0) + (io.olio_perso > 0.02 ? 0.45 : 0.0) + (io.fumo_benzina > 0.02 ? 0.35 : 0.0) + 0.6 * (1 - io.vista());
+    for (const auto& p : io.parti)
+        if (p.tipo == Tipo::ala) ferita += !p.attiva ? 1.0 : 0.35 * (1 - std::min(p.giunto.vivo[0], p.giunto.due ? p.giunto.vivo[1] : 1.0) * p.sano) + 0.15 * (1 - p.tela);
+    // chi ha visto l'altro finire non gli gira sopra: un'occhiata e si torna
+    if (vede && (lui.a_terra || lui.rottame || !lui.comandabile() || (lui.scheda().grande() ? lui.senza_motore() : !lui.parti[static_cast<std::size_t>(lui.id.motore)].attiva))) vinto_ += dt;
+    else if (vede) vinto_ = 0;
+    if (io.fuoco_massimo() > 0.12) diventa(Fa::spegne);
+    else if (spento && fa != Fa::atterra) diventa(Fa::atterra);
+    else if (fa != Fa::rientra && fa != Fa::atterra && fa != Fa::spegne && (armi == 0 || vinto_ > 4 || ferita > 1.35 - 0.7 * prudenza || io.benzina() < 6)) diventa(Fa::rientra);
+    if (sa && l < 900) mischia += dt;
+    if (mischia > pazienza && fa != Fa::rientra && fa != Fa::atterra && fa != Fa::spegne && fa != Fa::spara && !(l < 260 && punto(unita(r), avanti) > 0.8) && !(l < 260 && punto(unita(-r), unita(stima_v_)) > 0.9)) diventa(Fa::rientra);   // non quando sta per tirare, né con l'altro già in coda
+    if (fa == Fa::spegne && io.fuoco_massimo() <= 0.02) diventa(io.motore.contatto && !spento ? Fa::rientra : Fa::atterra);
+    if (fa == Fa::spegne) {            // chiudere la benzina, scivolare d'ala perché le fiamme vadano dall'altra parte, e giù
+        c.benzina = false, c.manetta = 0, c.contatto = false;
+        const double roll = roll_;
+        c.rollio = std::clamp((0.45 - roll) * 1.8 - io.w.x * 0.5, -1.0, 1.0), c.imbardata = -1.0, c.beccheggio = std::clamp((-0.22 - std::asin(std::clamp(avanti.z, -1.0, 1.0))) * 2.0 + io.w.y * 1.2, -0.6, 0.6);
+        if (alto < 90) return c_ = plana_.atterra(io, terra), c_.benzina = false, c_;
+        return c_ = c;
+    }
+    if (fa == Fa::atterra) {
+        if (da <= dt * 1.5) plana_.prua = std::atan2(avanti.y, avanti.x);
+        return c_ = plana_.plana(io, s, nullptr);
+    }
+    if (fa == Fa::rientra) {           // muso verso casa, in leggera discesa per fare velocità; a zigzag se lo inseguono
+        const bool braccato = sa && l < 350 && punto(unita(r), avanti) < -0.3;
+        if (s.t > cambia_) cambia_ = s.t + s.caso.uniforme(1.5, 3.2), lato_ = -lato_;
+        plana_.prua = casa + (braccato ? 0.5 * lato_ : 0.0), plana_.quota = std::max(terra + 260.0, io.pos.z - 60), plana_.velocita = 45;
+        c = plana_.comanda(io);
+        if (std::abs(roll_) > 0.95) c.rollio = std::clamp(-roll_ * 1.6 - io.w.x * 0.5, -1.0, 1.0), c.beccheggio = 0.12, c.imbardata = std::clamp(-io.beta * 2.5, -0.6, 0.6);   // prima le ali, poi la barra
+        c.beccheggio -= std::max(0.0, io.alfa - 0.19) * 7;
+        c.manetta = io.motore.usura > 0.3 || io.motore.acqua_t > 95 ? 0.6 : 1.0;
+        return c_ = c;
+    }
+    // --- la terra viene prima di tutto
+    const double cade = std::max(0.0, -io.vel.z), serve = 46 + cade * 1.3 + cade * io.velocita / 15.0 + cade * 1.3 * std::max(0.0, std::abs(roll_) - 0.5);   // con le ali storte prima bisogna raddrizzarle
+    alto_ = alto;
+    if (alto < std::max(serve, 60.0) && io.vel.z < 1.5) diventa(Fa::richiama);
+    if (fa == Fa::richiama) {
+        if (alto > serve + 70 && io.vel.z > -1) diventa(Fa::cerca);
+        const double roll = roll_;
+        c.rollio = std::clamp(-roll * 2.0 - io.w.x * 0.5, -1.0, 1.0), c.beccheggio = std::clamp((std::abs(roll) < 0.9 ? 0.80 : 0.05) - std::max(0.0, io.alfa - 0.20) * 7 - std::max(0.0, io.carico - 0.62 * io.scheda().tirabile()) * 0.45, -0.3, 0.9), c.manetta = io.velocita > 55 ? 0.3 : 1.0;
+        // in velocità si tira piano, e meno ancora finché le ali girano: tirare e rollare insieme carica una semiala sola
+        c.beccheggio = std::min(c.beccheggio, std::clamp(1.35 * (36 / io.velocita) * (36 / io.velocita), 0.18, 0.9) * (1 - 0.55 * std::min(1.0, std::abs(io.w.x) / 1.4)));
+        c.rollio *= std::clamp((44 / io.velocita) * (44 / io.velocita), 0.35, 1.0);
+        if (const double muso = std::asin(std::clamp(avanti.z, -1.0, 1.0)); muso > 0.12) c.beccheggio = std::min(c.beccheggio, std::clamp((0.26 - muso) * 2.2 + io.w.y * 0.5 + 0.12, -0.5, 0.9));   // fuori dalla picchiata si sale piano: a candela si resta senza velocità
+        c.beccheggio = verso(c_.beccheggio, c.beccheggio, dt * 2.2);
+        return c_ = c;
+    }
+    // chi pesa sensibilmente di più, e lo sa, non accetta la giostra
+    const bool pesante = bravura > 0.22 && !io.scheda().biposto() && !lui.scheda().biposto() && (maniera.alto > 0.6 || carico_alare(io) > 1.12 * carico_alare(lui) || io.scheda().motore.a_v);      // lo SPAD non fa la giostra con nessuno: picchia, spara, risale
+    // --- mi sta addosso?
+    const V3 suo = unita(stima_v_);
+    if (fa == Fa::vite) diventa(Fa::cerca);
+    const bool addosso = sa && l < 330 && punto(suo, unita(-r)) > 0.90 && punto(avanti, unita(r)) < 0.2;
+    if (addosso && fa != Fa::schiva && !(pesante && l > 120 && io.velocita > 44 && passata_ != Passata::attacca)) {
+        diventa(Fa::schiva), cambia_ = s.t + s.caso.uniforme(1.8, 4.0);
+        const V3 b = io.q.inversa(r);
+        lato_ = b.y > 0 ? 1 : -1;      // si vira verso chi attacca: gli si toglie il tiro
+        if (io.scheda().motore.rotativo && s.caso.uniforme() < 0.4 + 0.4 * guida()) lato_ = -1;   // il rotativo a destra gira prima
+    }
+    if (fa == Fa::schiva) {
+        if (!addosso && da > 1.6) diventa(Fa::insegue);
+        if (s.t > cambia_) cambia_ = s.t + s.caso.uniforme(1.6, 3.6), lato_ = s.caso.uniforme() < 0.35 ? -lato_ : lato_;
+        const V3 o = unita(V3{avanti.x, avanti.y, 0}), fianco = V3{-o.y, o.x, 0} * lato_;
+        punta(io, o * 0.25 + fianco + V3{0, 0, alto > 500 ? -0.22 : io.velocita > 38 ? 0.05 : -0.05}, 1.0, c, false);
+    } else if (!sa) {                  // perso di vista: si allarga il cerchio e si guarda
+        diventa(Fa::cerca);
+        const V3 o = unita(V3{avanti.x, avanti.y, 0}), verso_ = da < 4 && visto_l_ > 0 ? unita(r) : o + V3{-o.y, o.x, 0} * (0.5 * lato_);
+        punta(io, verso_ + V3{0, 0, io.velocita > 36 ? 0.10 : -0.02}, 0.55, c, false);
+    } else {
+        const double v0 = io.armi.empty() ? 700 : io.armi[0].v0, ka = (io.armi.empty() ? 0.0011 : io.armi[0].k) * aria_rada(io.pos.z), tempo_ = (std::exp(ka * l) - 1) / (ka * (v0 + 5));
+        const V3 davanti = r + (stima_v_ - io.vel) * tempo_ + V3{0, 0, 0.5 * G0 * tempo_ * tempo_};      // dove sarà, meno la caduta
+        const double mira = std::acos(std::clamp(punto(unita(davanti), avanti), -1.0, 1.0));
+        const bool biposto = lui.scheda().biposto() && (lui.scheda().grande() ? lui.in_se(2) : lui.c_e_osservatore()) && bravura > 0.35;
+        if (l > 420 && !(pesante && !biposto && passata_ != Passata::attacca)) {
+            diventa(Fa::avvicina);
+            // da lontano si guadagna quota, e si punta un poco dietro la coda
+            // e chi ha una sua maniera ci mette la sua: più in alto, o dalla parte del sole
+            const V3 sole_ = maniera.sole > 0 && s.amb.meteo && s.meteo.sole.z > 0.05 && l > 500 ? s.meteo.sole * (maniera.sole * std::min(700.0, 0.5 * l)) : V3{};
+            const V3 dietro = sole_ + V3{0, 0, maniera.alto * std::min(320.0, 0.30 * (l - 420))} + (biposto && alto > 320 ? r - suo * std::min(320.0, 0.45 * l) + V3{0, 0, -std::min(90.0, 0.10 * l + 20)} : r - suo * std::min(160.0, 0.25 * l) + V3{0, 0, std::min(120.0, 0.18 * l) * (0.3 + bravura)});
+            punta(io, dietro, 0.7, c, false);
+        } else {
+            if (fa != Fa::spara) diventa(Fa::insegue);
+            const double chiude = -punto(stima_v_ - io.vel, unita(r));
+            const double tiro = misto(185 + 75 * (1 - occhio()), 70.0, maniera.vicino);        // quasi tutti sparavano troppo presto e da troppo lontano
+            // un biposto si difende da dietro: ci si porta nell'ombra della sua coda, più in basso, all'andatura sua, e si sale a sparare di lì.
+            // Se lui vira e l'ombra scappa via non si resta a fare da bersaglio: o si spara lo stesso, da vicino, o ci si butta giù e si ricomincia
+            const V3 vista_ = lui.q.inversa(-r) * (1 / std::max(1.0, l));
+            const bool coperto = vista_.x < -0.4 && vista_.z < -0.15 && std::abs(vista_.y) < 0.25;
+            if (biposto && forza_ > 0) {
+                forza_ -= maniera.vicino > 0 && l > 1.2 * tiro && chiude > 2 ? dt * std::max(0.0, 1 - 1.15 * maniera.vicino) : dt;       // chi spara solo da vicino non volta prima di esserci arrivato
+                if (forza_ <= 0 && !coperto && l < 230) allo_scoperto_ = 0, fuga_ = s.caso.uniforme(5, 8), diventa(Fa::allunga);   // la passata è finita: giù, fuori tiro
+            } else if (biposto) {
+                allo_scoperto_ = coperto || l > 260 ? std::max(0.0, allo_scoperto_ - dt) : allo_scoperto_ + dt;
+                if (l < 125 || allo_scoperto_ > 3.5 - 1.5 * cuore()) forza_ = 3.5 + 3.0 * cuore(), allo_scoperto_ = 0;
+            }
+            if (pesante && !biposto) picchia(io, davanti, l, dt, c);
+            else if (biposto && !coperto && forza_ <= 0 && alto > 260) {
+                const V3 ombra = stima_p_ - suo * 95.0 + V3{0, 0, -30.0} - io.pos;
+                const double manca = norma(ombra), vorrei = norma(stima_v_) + std::clamp((punto(ombra, suo)) / 5.0, -8.0, 16.0);
+                linea_ = {};
+                punta(io, manca > 25 ? ombra + stima_v_ * std::clamp(manca / 45, 0.8, 3.0) : suo * 60.0 + ombra, 0.85, c, false);
+                c.manetta = std::min(c.manetta, std::clamp(0.62 + (vorrei - io.velocita) * 0.09, 0.15, 1.0));
+            } else if (l < 55 - 15 * maniera.vicino && chiude > 6 && punto(unita(r), avanti) > 0.6) {   // si sta per finirgli addosso: via, di lato e in su
+                punta(io, avanti + io.q.ruota({0, lato_ * 0.6, 0.8}), 0.8, c, false);
+            } else {
+                linea_ = ((stima_v_ - io.vel) - unita(r) * punto(stima_v_ - io.vel, unita(r))) * (0.85 / std::max(40.0, l));   // il bersaglio attraversa: il muso deve già muoversi con lui
+                punta(io, unita(davanti) + errore_, 1.0, c, true);
+                if (l < 160 && chiude > 10 && mira < 0.5) c.manetta = 0.45;                          // non sorpassarlo
+            }
+            const double largo = (3.2 - 0.9 * occhio()) / std::max(20.0, l) + 0.011;
+            pausa_ -= dt;
+            if (raffica_ > 0) {
+                raffica_ -= dt, c.fuoco = mira < 2.2 * largo && l < 1.5 * tiro;
+                if (raffica_ <= 0) pausa_ = s.caso.uniforme(0.25, 0.9);
+            } else if (l < tiro * (io.scheda().armi.size() > 1 ? 1.15 : 1.0) && mira < largo && pausa_ <= 0) {
+                raffica_ = s.caso.uniforme(0.5, 1.1) + (occhio() > 0.6 && l < 80 ? 0.7 : 0.0), ++raffiche, diventa(Fa::spara), c.fuoco = true;
+            } else if (fa == Fa::spara && da > 1.5) diventa(Fa::insegue);
+        }
+    }
+    // Due che si vengono incontro si scansano: si guarda dove passerà l'altro, amico o nemico, com'è inclinato adesso, e si fa la cosa più svelta che ce ne toglie:
+    // tirare dove già punta la portanza, o mollare e lasciarsi cadere sotto. Raddrizzare e inclinarsi dall'altra parte non si fa in tempo. Il novellino se ne accorge tardi
+    scansa_ -= dt;
+    if (scansa_ < 0.35) {
+        const V3 alto_mio = io.q.ruota({0, 0, 1}), giu_{0, 0, -G0};
+        double prima_di = 1.35 + 1.15 * guida();
+        for (const auto& x : s.corpi) {
+            if (&x == &io || x.lontano || x.rottame || !x.pilota.presente || norma(x.pos - io.pos) > 320) continue;
+            const V3 q = x.pos - io.pos, w = x.vel - io.vel, suo_a = x.q.ruota({0, 0, 1}) * (std::clamp(x.carico, -1.0, 4.0) * G0) + giu_;
+            const double fra = -punto(q, w) / std::max(1.0, punto(w, w));
+            if (fra <= 0 || fra >= prima_di || norma(w) < 5) continue;
+            const double tempo = 0.5 * std::pow(std::max(0.0, fra - 0.22), 2);       // la mano e il timone ci mettono un attimo
+            auto passa = [&](double g) { return norma(q + w * fra + (suo_a - alto_mio * (g * G0) - giu_) * tempo); };
+            if (passa(std::clamp(io.carico, -1.0, 4.0)) > 13 + 4 * fra) continue;
+            const double tirare = passa(1 + 0.45 * io.scheda().tirabile()), mollare = alto > 70 ? passa(0.0) : 0.0;
+            prima_di = fra, scansa_ = std::max(0.6, fra + 0.2), tira_ = tirare >= mollare;
+        }
+    }
+    if (scansa_ > 0 && fa != Fa::schiva) {
+        c.fuoco = false, c.manetta = 1;
+        if (tira_) punta(io, avanti + io.q.ruota({0, 0, 1}) * 0.8, 1.0, c, false);
+        else c.beccheggio = std::clamp(-0.30 + io.w.y * 0.5, -0.4, 0.2), c.rollio = std::clamp(-io.w.x * 0.5, -1.0, 1.0);
+    }
+    // Chi vira peggio non fa la giostra: dà un passaggio, si allontana in velocità, risale e torna. Il rotativo invece resta a girare
+    if (!pesante && !io.scheda().motore.rotativo && lui.scheda().motore.rotativo && fuga_ <= 0) {
+        const bool gira_a_vuoto = fa == Fa::schiva || (fa == Fa::insegue && punto(unita(r), avanti) < 0.80);   // finché il muso è quasi sul bersaglio si resta
+        giostra_ = std::max(0.0, giostra_ + (gira_a_vuoto ? dt : -0.6 * dt));
+        if (giostra_ > 7 + 9 * (1 - bravura) && fa != Fa::spara && !(sa && l < 200 && punto(unita(r), avanti) > 0.85) && alto > 260) giostra_ = 0, fuga_ = s.caso.uniforme(9, 14), diventa(Fa::allunga);
+    }
+    if (fuga_ > 0) {                   // e chi attacca un biposto ed è finito nel suo tiro si butta sotto
+        fuga_ -= dt, diventa(Fa::allunga);
+        // la fuga in linea serve se si stacca: con uno ancora in coda a tiro dopo qualche secondo si torna a virare
+        braccato_ = addosso && l < 270 ? braccato_ + dt : 0;
+        if (braccato_ > 3.2 - 1.2 * bravura) braccato_ = fuga_ = giostra_ = 0, diventa(Fa::schiva), cambia_ = s.t + s.caso.uniforme(1.8, 4.0);
+    }
+    if (fuga_ > 0) {
+        const V3 o = unita(V3{avanti.x, avanti.y, 0}), via = sa ? unita(V3{-r.x, -r.y, 0}) : o;
+        const bool lontano = !sa || l > 380;
+        c.fuoco = false, c.manetta = 1;
+        punta(io, unita(o * 0.6 + via) + V3{0, 0, lontano ? 0.22 : alto > 700 ? -0.16 : alto > 350 ? -0.07 : 0.02}, 0.7, c, false);   // prima giù a prendere velocità, poi su
+        if (fuga_ <= 0 || (sa && l > 750)) fuga_ = 0, diventa(Fa::avvicina);
+    }
+    if (alto < sotto && c.beccheggio < 0.2 && io.vel.z < 0) c.beccheggio = 0.25;
+    if (c.fuoco && bravura > 0.3 && !io.in_fase()) {   // chi conosce il suo sincronizzatore guarda il contagiri: in picchiata l'elica corre troppo, si toglie gas e si aspetta
+        c.fuoco = false;
+        for (const auto& m : io.armi) if (!m.mobile && !m.fuori_disco && io.giri_minuto() > m.giri_max) c.manetta = std::min(c.manetta, 0.35);
+    }
+    if (io.motore.riduttore < 1) c.manetta = std::min(c.manetta, 0.58);      // gli ingranaggi urlano: meno gas, e regge
+    // mani di carne: i comandi non scattano, e chi ha un braccio ferito è lento
+    const double passo = dt * 5.5 * std::max(0.2, io.pilota.forza_braccia());
+    c.rollio = verso(c_.rollio, c.rollio, passo), c.beccheggio = verso(c_.beccheggio, c.beccheggio, passo), c.imbardata = verso(c_.imbardata, c.imbardata, passo);
+    return c_ = c;
+}
+
+}  // namespace kots

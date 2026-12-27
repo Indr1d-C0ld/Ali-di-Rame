@@ -1,0 +1,44 @@
+titolo = "Schegge"
+occhiello = "CHI FERISCE DAVVERO"
+capitolo = "Colpi"
+ordine = 70
+dati = [
+  ["Bomba da dieci chili", "circa duemila capaci di ferire", "C"],
+  ["Massa media", "da 3 a 5 grammi", "C"],
+  ["Velocità alla partenza", "attorno ai 1.000 m/s", "S"],
+  ["4,5 grammi, dimezza in", "39 metri d'aria", "C"],
+  ["20 grammi, dimezza in", "64 metri d'aria", "C"],
+]
+viste = [
+  { tipo = "scoppio", che = "nero", testo = "Una granata dirompente: le schegge non si vedono, si vedono i buchi." },
+  { tipo = "ponte", che = "loro", come = "colpito", testo = "La stessa bomba fra le campate di un ponte." },
+]
+vedi = ["bombe", "granata", "shrapnel", "corpo"]
+fonti = [
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Lo scoppio fa rumore e fumo; sono i pezzi dell'involucro a ferire. Una scheggia è storta, larga e leggera: parte più veloce di una pallottola e in poche decine di metri l'aria se la mangia.
+"""
+
+[[sezioni]]
+titolo = "Vicino e lontano"
+testo = """
+Entro pochi metri ne arrivano decine, tutte insieme. A trenta metri ne arriva forse una, e ha perso più di un terzo della sua velocità. Le più grosse vanno più lontano: sono poche, e sono quelle che uccidono chi credeva di essere al sicuro.
+"""
+
+[[sezioni]]
+titolo = "Contro un aereo"
+testo = """
+Le schegge della contraerea trovano quasi sempre tela. Il pericolo sono le poche che trovano il resto: un tubo, un cavo di comando, il pilota.
+"""
+
+[[sezioni]]
+titolo = "Come le calcola il simulatore"
+testo = """
+Una per una, fino a tremila per scoppio, ciascuna con la sua massa e la sua frenata. Colpiscono aerei, uomini, autocarri e case con le stesse regole delle pallottole.
+"""

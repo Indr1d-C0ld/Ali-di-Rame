@@ -1,0 +1,38 @@
+titolo = "Nebbia e foschia"
+occhiello = "IL MURO BIANCO DELLA PIANURA"
+capitolo = "Cielo e terreno"
+ordine = 20
+dati = [
+  ["Giorni di nebbia, dicembre e gennaio", "11 e 14", "F"],
+  ["Giorni di nebbia, luglio", "1", "F"],
+  ["Dentro la nebbia si vede a", "100 - 400 m", "S"],
+]
+viste = [
+  { tipo = "luogo", che = "45.70 12.45", come = "420 2200 330 19171226 8", testo = "Dall'alto è un mare: sotto non si vede niente, sopra c'è il sole." },
+  { tipo = "luogo", che = "45.70 12.45", come = "2300 7000 330 19180720 11", testo = "20 luglio 1918: la foschia dell'estate riempie la pianura fino a mille metri e più." },
+]
+vedi = ["tempo_piave", "cumuli", "istrana", "atterraggio_emergenza"]
+fonti = [
+  "Wikipedia, stazione meteorologica di Treviso Sant'Angelo: it.wikipedia.org",
+  "Bollettini del Comando Supremo nella Gazzetta Ufficiale, 1917-1918 (docs/ricerca/08_meteo.md, M18)",
+  "A. Bott, Cavalry of the Clouds: gutenberg.org/ebooks/31211",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Nelle notti serene e ferme l'aria vicino a terra si raffredda, e l'acqua che contiene diventa nebbia: uno strato spesso cento o duecento metri. Chi è sopra vola al sole e non trova il campo; chi è sotto non trova niente.
+"""
+
+[[sezioni]]
+titolo = "Quando si alza"
+testo = """
+Il sole la consuma da sotto. D'inverno serve tutta la mattina, a giugno basta un'ora. L'ufficio non fa partire nessuno finché non si vede il bordo del prato.
+"""
+
+[[sezioni]]
+titolo = "La foschia"
+testo = """
+D'estate la polvere e l'umidità restano nello strato d'aria che il sole rimescola. Dentro si vede a dieci chilometri, sopra a sessanta. La mattina di Santo Stefano del 1917 gli aerei nemici arrivarono su Istrana col favore della foschia.
+"""

@@ -1,0 +1,43 @@
+titolo = "Austro-Daimler 200 CV"
+occhiello = "SEI CILINDRI IN LINEA, AD ACQUA"
+capitolo = "Motori"
+ordine = 20
+dati = [
+  ["Cilindri", "6 in linea", "F"],
+  ["Alesaggio e corsa", "135 × 175 mm", "F"],
+  ["Cilindrata", "15 litri", "F"],
+  ["Potenza", "200 CV a 1.400 giri, 222 a 1.600", "F"],
+  ["Peso a secco", "330 kg", "F"],
+  ["Carburatore", "uno, doppio", "F"],
+  ["In servizio", "dal dicembre 1916", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "albatros_d3_oef153", come = "muso", testo = "Il motore dell'Albatros esce a metà dal cofano, coi cilindri al vento." },
+  { tipo = "aereo", che = "albatros_d3_oef153", come = "moto", testo = "Su e giù di giri coi tacchi alle ruote. Invio per sentirlo." },
+  { tipo = "danno", che = "albatros_d3_oef153", come = "acqua", testo = "Un foro nel radiatore: vapore, poi bollore, poi il motore si ferma." },
+]
+vedi = ["albatros_d3_oef153", "liquidi", "benz_bz4"]
+fonti = [
+  "Wikipedia, Austro-Daimler 6: en.wikipedia.org/wiki/Austro-Daimler_6",
+  "J. Herris, Albatros Aircraft of WWI, vol. 4: flyingmachines.ru/Site2/Arts/Art29083.htm",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Il primo della famiglia lo disegnò Ferdinand Porsche nel 1910. Quello da duecento cavalli arrivò alla fine del 1916 e diede all'Albatros della Oeffag il fiato che il modello tedesco non aveva.
+"""
+
+[[sezioni]]
+titolo = "Perché in linea"
+testo = """
+Sei cilindri uno dietro l'altro fanno un motore lungo e stretto, che si nasconde bene in una fusoliera affusolata. Pesa più del doppio di un rotativo, e gli serve acqua, un radiatore, tubi: ma consuma poco olio, si regola con una manetta sola e regge i giri per ore.
+"""
+
+[[sezioni]]
+titolo = "I punti deboli"
+testo = """
+L'acqua. Il radiatore sta nell'ala alta, largo e in vista, e un tubo scende lungo il montante. Un foro piccolo dà il tempo di tornare, uno grande no. Fra gli strumenti che le fonti mostrano non c'è un termometro dell'acqua: l'avviso è il vapore.
+
+Albero ed elica pesano molto meno dei cilindri di un rotativo: l'effetto di trottola in virata quasi non si sente.
+"""

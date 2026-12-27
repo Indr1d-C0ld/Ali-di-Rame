@@ -1,0 +1,69 @@
+titolo = "L'albo e il fronte che va avanti"
+occhiello = "LA GUERRA DEGLI ALTRI, OGNI GIORNO"
+capitolo = "Storia"
+ordine = 85
+dati = [
+  ["Reparti seguiti giorno per giorno", "66", "F"],
+  ["Persone nominate dalle fonti", "75 piloti, più i comandanti", "F"],
+  ["Persone in un anno di guerra", "circa 1.600", "C"],
+  ["Primo e ultimo giorno", "10 novembre 1917, 4 novembre 1918", "F"],
+  ["Si entra in scena a", "7,6 km da chi vola", "S"],
+]
+viste = [
+  { tipo = "uomo", che = "pilota_it", come = "volto", testo = "Ognuno ha un volto, sempre lo stesso. È di fantasia, anche per chi è esistito davvero." },
+  { tipo = "uomo", che = "pilota_au", come = "volto", testo = "Dall'altra parte, lo stesso." },
+  { tipo = "campo", che = "S. Luca", come = "linea", testo = "Da qui ogni giorno partono anche gli altri." },
+]
+vedi = ["comandi", "linea_mobile", "duello_cannoni", "rifornimenti", "reparti", "assi_italiani", "assi_austroungarici", "tempo_piave"]
+fonti = [
+  "Wikipedia, Austro-Hungarian Aviation Troops: en.wikipedia.org/wiki/Austro-Hungarian_Aviation_Troops",
+  "Il Fronte del Cielo, solstizio, ultima estate, ricognizione: ilfrontedelcielo.it",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Mentre voi volate, volano anche gli altri. Ogni reparto ha i suoi ordini e il suo tempo: pattuglie, scorte, lastre, tiro, bombe. Se la strada di uno di quei voli passa vicino alla vostra, lo incontrate, con le persone che erano davvero a bordo.
+"""
+
+[[sezioni]]
+titolo = "E a terra"
+testo = """
+Anche i cannoni hanno la loro guerra. Ogni giorno sparano su quello che i loro ricognitori hanno visto, consumano le granate che i carri hanno portato, si spostano se sono scoperti. Quello che colpite o fotografate cambia i giorni dopo.
+
+Ogni mattina i comandi guardano la carta e decidono che cosa conta: da lì vengono anche i vostri ordini.
+"""
+
+[[sezioni]]
+titolo = "L'albo"
+testo = """
+F4 lo apre da dovunque. Ci sono tutti, alleati e nemici: vittorie, voli, ore, ferite, l'aereo preferito, il foglio matricolare riga per riga. I numeri non sono scritti da nessuna parte: si contano da quello che è successo.
+"""
+
+[[sezioni]]
+titolo = "Chiedere e vedersi riconoscere"
+testo = """
+Una vittoria chiesta non è una vittoria. Serve chi l'ha vista cadere: di qua dalla linea la vedono in tanti, lontano oltre la linea c'è solo la vostra parola.
+"""
+
+[[sezioni]]
+titolo = "Il carattere"
+testo = """
+Sette tratti fanno di ognuno un pilota diverso: mira, mano, coraggio, prudenza, disciplina, occhi, comando. In rosso, nell'albo, c'è quello che dicono le fonti. Il resto è generato, e il foglio lo dichiara.
+"""
+
+[[sezioni]]
+titolo = "Il destino"
+testo = """
+Di serie è aperto: al 10 novembre 1917 c'è chi c'era davvero, poi decide questa guerra. Con F5, dall'albo aperto sulla scrivania, chi è nei libri segue invece il destino che ebbe.
+
+Vale anche per la linea: in giugno e in ottobre si muove, e a destino aperto non è detto che si muova come allora.
+"""
+
+[[sezioni]]
+titolo = "Che cosa manca"
+testo = """
+Le compagnie tedesche, rimaste in Italia fino al marzo 1918, le squadriglie francesi e gli idrovolanti della marina non ci sono ancora. E molti voli stanno nell'albo ma non nel cielo, perché il loro aereo non ha ancora un modello.
+"""

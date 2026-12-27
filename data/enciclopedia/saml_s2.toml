@@ -1,0 +1,57 @@
+titolo = "SAML S.2"
+occhiello = "BIPOSTO ITALIANO DA RICOGNIZIONE"
+capitolo = "Aerei"
+ordine = 30
+scheda = "aerei/saml_s2"
+dati = [
+  ["Superficie delle ali", "39 m²", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "saml_s2", come = "campo", testo = "Il SAML S.2 coi colori della 113ª squadriglia: motore scoperto, radiatore davanti all'ala." },
+  { tipo = "foto", che = "saml_1534.bmp 0.6", come = "Archivi nazionali degli Stati Uniti, 165-WW-23A-18 · pubblico dominio", testo = "Il SAML 1534 sul prato: motore scoperto, due posti all'aria aperta." },
+  { tipo = "aereo", che = "saml_s2", come = "volo", testo = "In volo verso le linee, pilota davanti e osservatore dietro." },
+  { tipo = "aereo", che = "saml_s2", come = "nudo", testo = "Senza tela: due campate di montanti e funi per parte." },
+  { tipo = "aereo", che = "saml_s2", come = "coda", testo = "Il posto dell'osservatore, con la Fiat-Revelli sul sostegno girevole." },
+  { tipo = "cabina", che = "saml_s2", testo = "Davanti al pilota ci sono il motore, i tubi e il radiatore.", segni = [[0.5, 0.278, "radiatore"], [0.823, 0.296, "serbatoio a caduta"], [0.677, 0.574, "scarico"], [0.497, 0.56, "motore"], [0.273, 0.828, "benzina"], [0.377, 0.8, "contagiri"], [0.5, 0.754, "olio"], [0.6354, 0.807, "altimetro, km"], [0.735, 0.829, "orologio"], [0.808, 0.831, "acqua"], [0.734, 0.972, "leve delle bombe"], [0.893, 0.918, "bussola"], [0.5, 0.917, "barra"]] },
+  { tipo = "grafico", che = "salita:saml_s2", testo = "I tempi di salita: con trecento cavalli il SAML resta il più lento a salire." },
+]
+vedi = ["fiat_a12", "fiat_revelli", "osservatore", "fotografia", "tiro_artiglieria", "passerella", "san_luca"]
+fonti = [
+  "Wikipedia, SAML S.2: it.wikipedia.org/wiki/SAML_S.2",
+  "Their Flying Machines, SAML S.1/S.2 (Davilla, Gentilli, Sheps): flyingmachines.ru/Site2/Crafts/Craft25719.htm",
+  "Il Fronte del Cielo, solstizio, ultima estate, ricognizione: ilfrontedelcielo.it",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Derivava dall'Aviatik tedesco, che la SAML di Monza costruiva su licenza dal principio della guerra. Dell'originale tenne la grande cellula a due campate, e nel 1917 ricevette il Fiat da trecento cavalli. Fra S.1 e S.2 ne uscirono circa 657. Volavano con la 112ª, 113ª, 114ª, 115ª, 120ª, 121ª e 139ª squadriglia; la 115ª e la 139ª stavano a San Luca, a ridosso del Piave.
+"""
+
+[[sezioni]]
+titolo = "Che cosa ci si fa"
+testo = """
+Si fotografano le linee, si corregge il tiro dell'artiglieria, si bombardano ponti e colonne con quattro bombe leggere. Il 18 giugno 1918, durante la battaglia del Solstizio, la 113ª attaccò a bassa quota chi passava il Piave.
+
+Una motivazione del 2 giugno 1918 racconta di un SAML che perse la scorta, fu attaccato da due aerei e finì lo stesso le fotografie.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+Lento, stabile, pesante. Trecento cavalli e 162 chilometri all'ora non tornano, se non con molta resistenza: il motore è nudo, il radiatore sta di fronte all'aria, i montanti sono tanti. La salita è lunga: ventidue minuti per tremila metri. Bisogna partire presto e arrivare già in quota.
+"""
+
+[[sezioni]]
+titolo = "Difendersi"
+testo = """
+L'osservatore spara all'indietro e di lato, con caricatori da cinquanta colpi da cambiare a mano. Sotto la coda non vede e non arriva: chi attacca lo sa. Il pilota può aiutarlo scivolando di lato per scoprire l'angolo cieco.
+
+La seconda Revelli è fissa sopra l'ala, puntata un poco in alto perché i colpi passino sopra il disco dell'elica. Una fonte dice che era una possibilità, non la regola: qui c'è, perché i profili della 113ª la mostrano.
+"""
+
+[[sezioni]]
+titolo = "Dove le fonti litigano"
+testo = """
+L'apertura è 12,10 o 12,25 metri, il peso a vuoto 960 o 1.020 chili. Una fonte mette il pilota dietro; le altre, e i disegni, mettono dietro l'osservatore con la sua arma. Il simulatore segue questi ultimi.
+"""

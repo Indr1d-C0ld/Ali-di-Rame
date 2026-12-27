@@ -1,0 +1,59 @@
+titolo = "Hansa-Brandenburg C.I"
+occhiello = "BIPOSTO AUSTRO-UNGARICO, SERIE 169"
+capitolo = "Aerei"
+ordine = 40
+scheda = "aerei/brandenburg_c1"
+dati = [
+  ["Superficie delle ali", "38,4 m²", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "brandenburg_c1", come = "campo", testo = "Il Brandenburg della serie 169: i montanti inclinati verso l'interno sono il suo segno." },
+  { tipo = "foto", che = "brandenburg_phoenix.bmp 0.72", come = "K.u.k. Kriegspressequartier, 1917 · pubblico dominio", testo = "Un C.I costruito dalla Phönix; il nostro è della UFAG. L'arma sta in una cassetta sopra l'ala, e sul muso c'è dipinta una faccia." },
+  { tipo = "aereo", che = "brandenburg_c1", come = "volo", testo = "In volo. Il radiatore a blocco sta ritto davanti agli occhi del pilota." },
+  { tipo = "aereo", che = "brandenburg_c1", come = "nudo", testo = "Senza pelle: ossatura d'abete e, sulla fusoliera, compensato." },
+  { tipo = "aereo", che = "brandenburg_c1", come = "coda", testo = "L'abitacolo è uno solo per due uomini: possono toccarsi e passarsi un biglietto." },
+  { tipo = "cabina", che = "brandenburg_c1", testo = "Quello che vede il pilota, col radiatore in mezzo.", segni = [[0.2135, 0.804, "aria"], [0.274, 0.791, "olio"], [0.3646, 0.77, "altimetro, km"], [0.5, 0.709, "contagiri"], [0.629, 0.794, "orologio"], [0.704, 0.807, "acqua"], [0.773, 0.828, "benzina"], [0.63, 0.92, "leve delle bombe"], [0.5, 0.89, "volante"], [0.302, 0.65, "Schwarzlose"], [0.572, 0.55, "scarico"], [0.497, 0.556, "motore"], [0.5, 0.383, "mirino ad anello"]] },
+  { tipo = "grafico", che = "salita:brandenburg_c1", testo = "I tempi di salita degli aerei." },
+]
+vedi = ["brandenburg_c1_notte", "ufag_c1", "benz_bz4", "schwarzlose", "osservatore", "fotografia", "tiro_artiglieria", "motta", "reparti"]
+fonti = [
+  "Wikipedia, Hansa-Brandenburg C.I (da Grosz, Haddow e Schiemer): en.wikipedia.org/wiki/Hansa-Brandenburg_C.I",
+  "Their Flying Machines, didascalie da C. Owers, Hansa-Brandenburg Aircraft of WWI: flyingmachines.ru/Site2/Arts/Art29075.htm",
+  "Il Fronte del Cielo, solstizio, ultima estate, ricognizione: ilfrontedelcielo.it",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Fu il biposto tuttofare dell'aviazione austro-ungarica: ricognizione, fotografia, tiro d'artiglieria, bombardamento leggero, attacco al suolo. Lo costruirono in più di milletrecento, con motori sempre più forti, da varie fabbriche. La serie 169 della UFAG ha il Benz da 220 cavalli.
+"""
+
+[[sezioni]]
+titolo = "Il suo segno"
+testo = """
+I montanti fra le ali si inclinano verso l'interno salendo. Fra gli aerei che si incontrano qui nessun altro li ha così: basta quello per riconoscerlo, anche in controluce.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+Con meno cavalli del SAML va quasi alla stessa velocità e sale molto meglio: mille metri in poco più di quattro minuti. La fusoliera di compensato è liscia e resistente. Il radiatore a blocco, ritto sopra il bordo dell'ala alta, toglie al pilota la vista davanti e in alto: chi atterra guarda dai lati.
+"""
+
+[[sezioni]]
+titolo = "Due uomini in una buca"
+testo = """
+Pilota e osservatore stanno in un'apertura sola. L'osservatore ha una Schwarzlose su un anello di legno a rulli, introdotto proprio con la serie 169. Il pilota ne ha una fissa e sincronizzata sul fianco sinistro.
+"""
+
+[[sezioni]]
+titolo = "Dove volavano"
+testo = """
+Nel giugno 1918 la Flik 69/S stava a Gajarine, la 16 a Feltre, la 57/Rb a San Godega, la 19 e la 22 nella zona di Oderzo. Nel simulatore parte da Motta di Livenza: l'attribuzione precisa è una stima.
+"""
+
+[[sezioni]]
+titolo = "Fonti"
+testo = """
+Una serie completa di misure esiste solo per la 29.5 della Phönix. Le macchine della UFAG hanno la stessa cellula e motori diversi: quote di salita oltre i mille metri e tangenza sono stime.
+"""

@@ -1,0 +1,36 @@
+titolo = "Il Montello"
+occhiello = "UNA COLLINA CHE COMANDA LA PIANURA"
+capitolo = "Luoghi"
+ordine = 20
+dati = [
+  ["Presa di Nervesa", "15 giugno 1918", "F"],
+]
+viste = [
+  { tipo = "luogo", che = "45.840 12.16", come = "620 4200 330", testo = "Sopra il Montello, guardando verso i monti." },
+  { tipo = "carta", che = "45.815 12.13", come = "40", testo = "Il fiume gli gira attorno da tre parti." },
+]
+vedi = ["piave", "solstizio", "assi_italiani", "nervesa"]
+fonti = [
+  "Wikipedia, Battaglia del solstizio: it.wikipedia.org/wiki/Battaglia_del_solstizio",
+  "Wikipedia, Second Battle of the Piave River: en.wikipedia.org/wiki/Second_Battle_of_the_Piave_River",
+  "Wikipedia, Francesco Baracca: it.wikipedia.org/wiki/Francesco_Baracca",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Una gobba lunga dodici chilometri, alta un paio di centinaia di metri sulla pianura. Il Piave la aggira a nord e a est. Da lassù si vede tutto, da Treviso alle Prealpi.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+Per ora il terreno è piano anche qui: la collina è disegnata, ma chi vola basso non la trova sulla sua strada. Lo stesso vale per i monti, che si vedono all'orizzonte.
+"""
+
+[[sezioni]]
+titolo = "Giugno 1918"
+testo = """
+Il primo giorno della battaglia del Solstizio gli austro-ungarici passarono il fiume e ne presero la parte orientale, con Nervesa. La tennero una settimana. Il 19 giugno, mitragliando le trincee sopra il Montello, cadde Francesco Baracca.
+"""

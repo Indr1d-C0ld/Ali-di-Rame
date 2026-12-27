@@ -1,0 +1,47 @@
+titolo = "Volare di notte"
+occhiello = "LUNA, FIUMI E FUOCHI"
+capitolo = "Cielo e terreno"
+ordine = 70
+dati = [
+  ["Luna piena, si distingue un aereo a", "un quarto della distanza di giorno", "S"],
+  ["Senza luna", "un ventesimo", "S"],
+  ["Lampada di bordo", "tasto U", "F"],
+]
+viste = [
+  { tipo = "luogo", che = "45.789 12.362", come = "1500 2600 0 19180821 23", testo = "Il Piave con la luna quasi piena, il 21 agosto 1918 alle undici di sera: la ghiaia e l'acqua si seguono da lontano." },
+  { tipo = "luogo", che = "45.789 12.362", come = "1500 2600 0 19180807 23", testo = "Lo stesso posto due settimane prima, senza luna: della ghiaia resta appena un'ombra." },
+]
+vedi = ["stelle", "riflettori", "caccia_notturna", "brandenburg_c1_notte", "informatori", "san_luca"]
+fonti = [
+  "O. Cavara, Voli di guerra: gutenberg.org/ebooks/57977",
+  "W. Wedgwood Benn, In the Side Shows: archive.org/details/insideshows01stangoog",
+  "Air & Space Magazine, The Last Bombing Run, diario del 1918: airspacemag.com",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Di notte si volava, da una parte e dall'altra, soprattutto per bombardare. Si partiva uno alla volta, ognuno col suo bersaglio, per non scontrarsi al buio.
+"""
+
+[[sezioni]]
+titolo = "Trovare la strada"
+testo = """
+Chi lo ha raccontato si regolava sulle stelle, sui fiumi e su poche lampade: qualche luce rossa lungo i canali, segnali in codice quando si tornava. In cabina c'era un lumino, tenuto basso, perché un cruscotto illuminato acceca chi deve guardare fuori.
+"""
+
+[[sezioni]]
+titolo = "Atterrare"
+testo = """
+La striscia si segnava coi fuochi. Un diario di guerra del 1918 racconta di benzina accesa in fila lungo il prato.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+Il campo resta spento finché non torna uno dei suoi. La luna sorge, tramonta e cambia fase come fece davvero quella sera. Conviene guardarla nell'ordine di volo prima di partire. A luna piena si legge il terreno, ma anche chi vi cerca vede voi; senza luna restano l'orizzonte, gli incendi e i lampi del fronte.
+
+Quanto lontano si distingue una sagoma al buio è una stima. Le posizioni della luna e del sole invece sono calcolate.
+"""

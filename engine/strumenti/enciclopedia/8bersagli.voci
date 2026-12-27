@@ -1,0 +1,289 @@
+@@ drachen | Drachen | PALLONE FRENATO AUSTRO-UNGARICO | Bersagli | 10
+D: Volume | 760 m³ d'idrogeno | F
+D: Lunghezza | 27,5 m | F
+D: Equipaggio | due nella cesta, uno nel simulatore | F
+D: Vento massimo | 10 m/s; un'altra fonte dice quasi il doppio | F
+D: Quota usata qui | 700 m | S
+V: pallone | drachen |  | Il pallone a salsiccia, col sacco di coda gonfiato dal vento.
+V: foto | drachen_cormons.bmp 0.68 | Esercito italiano, 1917 · CC BY 2.5 | Un Drachen italiano a Cormons, nel 1917: il disegno era tedesco, ma lo usavano da tutte e due le parti.
+V: pallone | drachen | cesta | La cesta con l'osservatore: binocolo, carta, telefono.
+V: pallone | drachen | fuoco | Preso dalle incendiarie: brucia l'idrogeno, l'osservatore si butta.
+V: pallone | drachen | razzi | Uno SPAD VII coi razzi: la salva parte sgranata, e bisogna tenere la mira.
+V: pallone | drachen | vela | L'osservatore appeso al paracadute.
+R: ancillotto avorio incendiaria paracadute tiro_artiglieria le_prieur
+F: pars kite fronte
+# 
+Un sacco d'idrogeno legato a terra con un cavo. Sta in alto tutto il giorno e guarda. L'osservatore vede i lampi delle batterie nemiche a quindici chilometri e li racconta al telefono.
+# Perché ha quella forma
+Quelli rotondi giravano su sé stessi e davano il mal di mare. Il Drachen, tedesco, è una salsiccia inclinata col muso in alto: il vento lo spinge su invece di schiacciarlo a terra. Il sacco di coda, pieno d'aria, fa da banderuola.
+# Attaccarlo
+Attorno ha mitragliatrici e cannoni già puntati, e la quota la conoscono al metro: è scritta sul cavo. Appena vede un aereo la squadra al verricello comincia a tirarlo giù. Una passata sola, veloce, con cartucce incendiarie, da vicino.
+L'altra strada, dal 1916, sono i razzi: vedi la voce Le Prieur.
+Le pallottole ordinarie fanno buchi piccoli: l'idrogeno esce piano e il pallone si affloscia dopo un'ora.
+# L'osservatore
+Ha un paracadute già agganciato fuori dalla cesta. Quando il pallone prende fuoco salta e l'imbracatura fa il resto. Sparargli mentre scende era considerato una vergogna.
+# Date
+Il 28 giugno 1918 un Drachen fu costretto a scendere presso Grisolera; il 6 agosto un Hanriot ne abbatté uno presso San Stino.
+
+@@ avorio | Avorio-Prassone | PALLONE FRENATO ITALIANO | Bersagli | 20
+D: Progetto | 1915 | F
+D: Impennaggi | tre, gonfi d'aria | F
+D: Volume, vento massimo | non trovati | S
+V: pallone | avorio |  | Più tondo del Drachen, con tre impennaggi.
+V: pallone | avorio | cesta | La cesta.
+V: pallone | avorio | fuoco | Anche i nostri bruciano.
+R: drachen paracadute
+F: avorio kite
+# 
+Italiano, disegnato nel 1915 dagli ufficiali Avorio e Prassone. È più tondo dei concorrenti e porta tre impennaggi gonfi disposti a stella, che lo tengono fermo anche col vento.
+# Dal punto di vista di chi vola
+Se volate con l'Hanriot è una cosa vostra: difenderlo vuol dire restargli attorno, più in alto, e guardare verso il sole. Se volate con l'Albatros vale quello che è scritto alla voce Drachen.
+
+@@ passerella | Ponti e passerelle sul Piave | LEGNO SULL'ACQUA | Bersagli | 30
+D: Ponti preparati | circa sessanta, giugno 1918 | F
+D: Piena del Piave | massima il 18 giugno | F
+D: Campate spezzate | quattro o cinque per missione riuscita | C
+V: ponte | loro |  | Una passerella austro-ungarica, coi rinforzi che passano.
+V: foto | ponte_piave.bmp 0.9 | Esercito italiano, 27 ottobre 1918 · CC BY 2.5 | Ponte di barche italiano sul Piave, nei giorni di Vittorio Veneto. La corrente si vede.
+V: ponte | loro | colpito | Una bomba fra le barche.
+V: ponte | nostro |  | Un ponte italiano.
+R: solstizio bombe piave nido
+F: sols piave2 fronte mod
+# 
+Il 15 giugno 1918 l'esercito austro-ungarico passò il Piave in più punti, da Falzè a San Donà. Tutto quello che gli serviva, pane, granate, feriti da riportare, doveva attraversare il fiume su ponti di barche e passerelle larghe quanto un uomo.
+# Bombe e piena
+Gli aerei le bombardarono di continuo. Il 18 il fiume si gonfiò e portò via buona parte di quelle rimaste. Il 20 arrivò l'ordine di tornare indietro, e nella notte fra il 22 e il 23 gli ultimi ripassarono.
+# Come si spezza
+Il ponte è fatto di campate appoggiate su barche ancorate. Una bomba vicina ne sfonda una o due, e il tratto accanto resta appeso. Un colpo in acqua a quaranta metri alza solo uno spruzzo.
+# Come si attacca
+Per il lungo, a trecento metri, col vento in faccia se si può. Sulle due rive ci sono mitragliatrici.
+
+@@ nido | Nido di mitragliatrici | LA DIFESA CONTRO GLI AEREI BASSI | Bersagli | 40
+D: Pericoloso sotto | i 600-700 metri | S
+V: nido | loro |  | Una Schwarzlose austro-ungarica nella sua buca.
+V: foto | contraerea_riva.bmp 0.7 | K.u.k. Kriegspressequartier, 16 giugno 1918 · pubblico dominio | In riva al Piave, il secondo giorno della battaglia: la mitragliatrice è puntata al cielo, e tutti guardano lì.
+V: nido | nostro |  | Una Fiat-Revelli italiana.
+R: schwarzlose fiat_revelli passerella drachen
+F: schw rev mod
+# 
+Sacchi di terra, un treppiede alto, due o tre uomini. I cannoni non riescono a seguire un aereo basso e veloce; una mitragliatrice sì.
+# Riconoscerlo
+Da lontano non si vede. Si vedono le traccianti: fili di luce che sembrano lenti e poi accelerano. Se restano ferme nel parabrezza e si ingrandiscono, vengono proprio addosso.
+# Che cosa fare
+Non risalire: chi risale rallenta e mostra tutta la pancia. Restare basso, tenere la velocità, mettere in mezzo un argine o una fila di pioppi.
+
+@@ fotografia | La ricognizione fotografica | DODICI LASTRE IN FILA | Bersagli | 50
+D: Lastre italiane | 13 × 18 cm, di vetro | F
+D: Sovrapposizione per il rilievo | almeno il 60 % | F
+D: Lastre per missione, qui | dodici, ne bastano otto | S
+D: Quota | 2.200 m | S
+D: Terreno su una lastra | 1.140 × 1.580 m da 2.200 m | C
+V: lastra | batteria loro |  | Una stampa a contatto da 2.200 metri. C'è una batteria: si vede?
+V: lastra | batteria loro | 7 | La stessa batteria sotto la lente. Le piazzole sono cerchi, i sentieri le legano.
+V: aereo | saml_s2 | volo | In rotta sulla striscia, diritto e in piano.
+V: luogo | 45.719 12.472 | 2200 600 40 | Ponte di Piave da duemiladuecento metri, come lo vede l'occhio.
+R: macchina_aerea retrovie osservatore saml_s2 brandenburg_c1 tiro_contraereo reparti
+F: ives fronte secret doss
+# 
+Una batteria ben nascosta non si vede a occhio. Si vede confrontando la fotografia di oggi con quella di ieri: un sentiero nuovo, un'ombra che non c'era, erba bruciata davanti alle bocche.
+# Come si fa
+Si sorvola il bersaglio con la macchina puntata in giù, tenendo rotta, quota e ali in piano per tutto il tempo: due o tre minuti che sembrano molti di più.
+Lo stesso pezzo di terreno deve stare su due lastre. Guardandole insieme, una per occhio, le cose si alzano dal foglio. Una rete mimetica vista dall'alto è un prato; in rilievo è un prato con una gobba.
+# Che cosa rovina una lastra
+Un'ala giù, e viene storta. Una scossa mentre l'otturatore è aperto, e viene mossa. Troppa luce, poca luce. Una nube davanti: quello che c'è sotto non lo legge nessuno, il resto della lastra sì.
+# Dopo il ritorno
+Le fotografie valgono solo se arrivano a casa. Nel rapporto di volo il tasto L le mette sul tavolo: si sfogliano, si guardano con la lente, si incollano una accanto all'altra. In rosso c'è quello che ha trovato l'ufficio fotografico. Dove non ha segnato niente potete cercare voi.
+Le batterie finte si riconoscono solo in rilievo: le piazzole ci sono, i cannoni no.
+
+@@ macchina_aerea | La macchina fotografica | UN FORO NEL PAVIMENTO | Bersagli | 52
+D: Modello italiano | Lamperti, lastre 13 × 18 | F
+D: Lastre in macchina | 24 | F
+D: Otturatore | un solo tempo, 1/150 di secondo | F
+D: Focali austro-ungariche | 50 e 70 cm | F
+D: Focale della Lamperti, qui | 25 cm | S
+V: cabina | saml_s2 | foro | L'osservatore si china: la macchina sta sopra il foro, coi fili per la deriva.
+V: foto | fotografare_kolomea.bmp | Kriegsvermessung, 1916 · pubblico dominio | Fotografare dall'aeroplano, a Kolomea, sul fronte russo.
+V: cabina | brandenburg_c1 | foro | Sul Brandenburg la focale è più lunga: meno terreno, più vicino.
+V: lastra | parco loro | 5 | Un parco di carri. Ogni trattino chiaro è un telo di due metri per quattro.
+R: fotografia traguardo osservatore saml_s2 brandenburg_c1
+F: ives ghs doss
+# 
+La Lamperti era la macchina normale dei ricognitori italiani. Non aveva tempi da scegliere: la luce si regolava solo col diaframma.
+# La lastra scende da sé
+Dopo ogni scatto l'osservatore muove una leva e la lastra nuova cade al suo posto per il proprio peso. Se l'aereo è inclinato si pianta a metà. Bisogna rimettersi in piano e aspettare.
+# Come si usa
+T porta dietro, C fa chinare l'osservatore sul foro. Le frecce di lato girano la macchina finché il terreno scorre lungo i fili: col vento di traverso l'aereo va storto e la striscia verrebbe a scala. Le frecce su e giù cambiano il diaframma. Spazio scatta.
+Il cartoncino dice ogni quanti secondi scattare. Con la metà del tempo le lastre si coprono di più e si vedono in rilievo.
+Se restate ai comandi l'osservatore fa tutto da solo, ma scatta soltanto quando lo tenete fermo.
+# Quanto è vero
+Lastre, otturatore, cambio per gravità vengono da un manuale del 1920. La focale di venticinque centimetri è una stima: era una misura comune, ma per la Lamperti non l'ho trovata. Anche i tempi per cambiare lastra sono stimati.
+
+@@ traguardo | Il traguardo per le bombe | QUANTO PRIMA | Bersagli | 54
+D: Da 1.500 m | 17 secondi di caduta, 23 gradi | C
+D: Da 3.000 m | 25 secondi di caduta, 17 gradi | C
+D: Un secondo di ritardo | 36 metri | C
+D: Forma del traguardo, qui | un telaio con due fili | S
+V: cabina | brandenburg_c1 | traguardo | Quando il bersaglio passa sotto il filo di traverso si sgancia.
+V: cabina | saml_s2 | traguardo | Lo stesso sul SAML.
+R: bombardamento bombe macchina_aerea passerella retrovie osservatore
+F: doss mod
+# 
+La bomba lasciata da un aereo va avanti con lui. Chi sgancia sopra il bersaglio lo manca di centinaia di metri. Bisogna lasciarla prima, e quanto prima dipende dalla quota e dalla velocità sul terreno.
+# Il filo
+Il traguardo è un filo teso all'angolo giusto. Con vento contrario il terreno passa più piano e il filo va portato indietro; con vento in coda va avanti. Le frecce su e giù lo spostano.
+# Errori
+Dieci per cento di errore sulla velocità fanno sessanta metri da millecinquecento, quasi novanta da tremila. Per questo una passerella larga due metri si attacca in basso, dove però sparano tutti.
+# Quanto è vero
+Che si mirasse con una tabella o un traguardo tarato su quota e velocità è documentato. Com'era fatto quello di questi due aerei non l'ho trovato: quello che vedete è una ricostruzione.
+
+@@ retrovie | Dietro le linee | BATTERIE, CAMPI, DEPOSITI, TRENI | Bersagli | 56
+D: Dove si trovano, qui | fino a 13 km dalla linea | S
+D: Una batteria | quattro o sei pezzi | S
+D: Restano dove sono | circa tre settimane | S
+D: Batterie finte | una su sette | S
+V: retro | batteria loro |  | Una batteria austro-ungarica: piazzole, ricoveri, il camminamento.
+V: retro | batteria loro | reti | La stessa cosa sotto le reti.
+V: retro | batteria loro | finta | Una batteria finta: buche e basta.
+V: retro | accampamento nostra |  | Un accampamento italiano, con le tende coniche.
+V: retro | deposito loro | arde | Un deposito di munizioni, e una bomba leggera.
+V: retro | parco nostra |  | Un parco di carri.
+V: retro | treno loro |  | Un treno fermo.
+V: retro | ospedale nostra |  | Un ospedale da campo: con la croce sul tetto, e non è un bersaglio.
+R: duello_cannoni rifornimenti ospedale_da_campo bombardamento fotografia macchina_aerea traguardo tiro_artiglieria nido fronte_vivo
+F: fronte secret doss mod
+# 
+Dietro ogni trincea c'è una città che si sposta. Cannoni, tende, casse, cavalli, vagoni. È ciò che un ricognitore va a cercare e un bombardiere va a colpire.
+# Farsi vedere il meno possibile
+Le reti coprono i pezzi ma non i sentieri. Ruote e scarponi consumano l'erba, e dall'alto una riga chiara che finisce nel nulla dice tutto. Chi era bravo camminava lungo i fossi.
+Qualche batteria è finta: piazzole scavate per attirare bombe e granate. Si tradisce perché nessuno ci cammina.
+# Le munizioni
+Le cataste stanno lontane una dall'altra e fra terrapieni, perché se ne salta una le altre restino. Non sempre basta: il fuoco e i pezzi che volano ne raggiungono altre. Una bomba leggera a segno e la colonna di fumo si vede da tutto il fronte. Anche voi, se siete bassi, siete troppo vicini.
+# Nel simulatore
+Il posto di ogni gruppo dipende dalla data. Chi torna due giorni dopo ritrova le stesse cose; dopo qualche settimana si sono spostate. Una batteria scoperta può andarsene prima. Quello che distruggete lo ritrovate distrutto anche nei voli dopo; a un deposito serve circa un giorno e mezzo per rifare le cataste.
+Quanti sono e a che distanza stanno è una stima. Nessuno di questi gruppi pretende di essere un reparto vero.
+
+@@ bombardamento | Bombardare le retrovie | DI GIORNO IN TANTI, DI NOTTE DA SOLI | Bersagli | 57
+D: SAML S.2 | quattro bombe da 10 kg | F
+D: Brandenburg C.I, qui | sei bombe da 10 kg | S
+D: Caproni Ca.3 | dieci bombe da 25 kg | F
+D: Caduta da 650 m | 12 secondi | C
+D: Bombe lasciate ogni | tre quarti di secondo, 28 metri | C
+V: cabina | saml_s2 | traguardo | Dal foro nel pavimento si vede solo quello che sta sotto.
+V: retro | treno loro |  | Un treno fermo: lungo cento metri, largo tre.
+V: retro | deposito loro | arde | Una catasta raggiunta da una bomba leggera.
+V: retro | parco nostra |  | Carri a file serrate: il fuoco passa dall'uno all'altro.
+R: caproni_ca3 brandenburg_c1_notte traguardo bombe retrovie notte riflettori atterraggio_emergenza
+F: capr brc benn doss mod
+# 
+Il mestiere del bombardiere è quasi tutto attesa. Si vola un'ora per lasciare cadere in tre secondi quello che si porta, e poi bisogna tornare.
+# Di giorno
+Nell'autunno del 1917 si videro masse di trenta o quaranta Caproni in un volo solo. Nel giugno del 1918, con gli austro-ungarici di qua dal Piave, gli stessi bombardieri scesero fino a cento metri. Nei giorni del Solstizio se ne contarono più di seimila chili il 16 e undicimila il 17. I biposto da ricognizione portavano poche bombe leggere e facevano lo stesso mestiere in piccolo.
+# Di notte
+Di notte si partiva uno alla volta, su bersagli separati, per non scontrarsi. Dal febbraio 1918 i Brandenburg da bombardamento notturno ebbero luci sotto le ali per atterrare e tagliafiamma agli scarichi. I nostri reparti di Caproni volarono di giorno e di notte. Dall'altra parte non andava meglio: i giornali del gennaio 1918 raccontano di sei passaggi e novanta bombe su Treviso in una notte.
+# La passata
+Si arriva lungo il bersaglio, mai di traverso. Un treno va preso per il lungo, seguendo il binario; un accampamento lungo le file. Le bombe si lasciano a intervalli: se la prima è corta, la terza è giusta.
+Più in alto si è al sicuro dalle mitragliatrici e si sbaglia di più. Più in basso si colpisce, e una catasta che salta arriva fino a voi.
+# Nel simulatore
+Il bersaglio è uno dei gruppi che quel giorno stanno davvero dietro la linea: un deposito, un treno, un parco, un accampamento, una batteria. Metà degli ordini è di notte. Conta ciò che va in pezzi per causa vostra, non quello che era già rotto.
+Con un Caproni dieci bombe non si lasciano in una volta sola: conviene passare due o tre volte, se la contraerea lo permette.
+Potete pilotare e farvi dire quando sganciare, oppure sedervi dietro e mirare: in quel caso è il pilota che tiene la rotta. Quante bombe leggere portasse il Brandenburg in una missione così dipende dalla serie; sei da dieci chili è una scelta nostra dentro il carico documentato.
+
+@@ tiro_artiglieria | Correggere il tiro | L'OROLOGIO E IL TELEGRAFO SENZA FILI | Bersagli | 60
+D: Codice dell'orologio | britannico, aprile 1915 | F
+D: Trasmittente italiana | 20 watt, 10-15 km | F
+D: Ricevente a bordo | nessuna: pesava troppo | F
+V: mezzo | cannone_8cm_m5_8 |  | Una batteria è fatta di quattro pezzi, a poche decine di metri.
+V: aereo | brandenburg_c1 | volo | Avanti e indietro fra la batteria e il bersaglio.
+R: duello_cannoni osservatore fotografia brandenburg_c1 saml_s2
+F: secret spot fronte fia
+# 
+I cannoni sparano a bersagli che non vedono. Qualcuno dall'alto deve dire dove cadono i colpi.
+# Il codice
+Si immagina un orologio attorno al bersaglio, con le dodici a nord. «Tre, duecento» vuol dire duecento metri a est. L'osservatore batte due segni sul tasto, la batteria corregge e spara ancora. Dopo due o tre salve i colpi sono dentro.
+# Parlare a senso unico
+Dall'aereo si può trasmettere ma non ricevere. A terra rispondono stendendo teli bianchi: capito, pronti, aspettate.
+# Fonti
+Non ho trovato la procedura italiana del 1918. Il simulatore usa ore e metri, all'inglese. Fra gli austro-ungarici Benno Fiala fu tra i primi a provare la radio per il tiro, nel 1915.
+
+@@ duello_cannoni | Il duello dei cannoni | CHI È VISTO, È COLPITO | Bersagli | 61
+D: Pezzi alleati, giugno 1918 | circa 7.000 | F
+D: Pezzi austro-ungarici | circa 6.830 | F
+D: Colpi italiani nella battaglia | 3.526.000 | F
+D: Fuoco nei giorni quieti, qui | 4-7 colpi per pezzo | S
+V: retro | batteria loro |  | Una batteria austro-ungarica nelle sue piazzole.
+V: retro | batteria nostra | reti | Una batteria italiana sotto le reti: dall'alto si vede male.
+V: retro | batteria loro | finta | Una batteria finta: serve a far sprecare granate all'altro.
+R: rifornimenti tiro_artiglieria retrovie macchina_aerea passerella fronte_vivo
+F: sol solb awm fono doss
+# 
+Un cannone spara dove qualcuno ha guardato. Lo cercano le lastre dei ricognitori, i palloni, chi misura le vampe e chi misura il suono. Trovato, riceve le granate dell'altra parte.
+# Che cosa fanno i cannoni, qui
+Ogni batteria del fronte ha i suoi ordini per la giornata: tiri di disturbo sulle strade, fuoco sulle trincee, controbatteria sui pezzi scoperti, sbarramento e tiro sulle passerelle quando si combatte. Le vampe che vedete dall'aereo sono quei tiri, e gli scoppi cadono dove erano diretti.
+Una batteria scoperta e battuta perde pezzi, e può trasferirsi di notte. Al suo posto restano le piazzole vuote.
+# Che cosa ci mettete voi
+Le batterie sulle lastre che riportate a casa diventano bersagli per i vostri cannoni. Un tiro diretto bene o una bomba in piazzola tolgono pezzi al nemico per giorni. Il giorno dopo lo si legge nel bollettino.
+# Quanto è vero
+I numeri della battaglia vengono dalle fonti. Quanti colpi al giorno sparasse un pezzo nei mesi tranquilli non l'ho trovato: quelle cifre, e la probabilità di essere colpiti, sono stime. Le posizioni delle batterie sono inventate, nei luoghi dove potevano stare.
+
+@@ comandi | Chi decide dove si va | OGNI MATTINA, SULLA CARTA | Bersagli | 60
+D: Settori, per parte | 5, dalla foce all'Altopiano | S
+D: Cose che un comando può volere, qui | 7 | S
+D: Voci certe di un attacco sul Piave | 28 maggio 1918 | F
+D: L'ora esatta | saputa il 14 giugno 1918 | F
+V: tempo |  | marzo e aprile 1918: si notano i preparativi ¦ 28 maggio: il Piave è dato per certo ¦ 4 giugno: sarà a metà mese ¦ 9 giugno: l'artiglieria è quasi tutta al suo posto ¦ 14 giugno: si conosce l'ora ¦ 15 giugno, ore 3: comincia | Che cosa sapeva il Comando Supremo prima del Solstizio.
+V: retro | batteria loro |  | Quello che si cerca sulle lastre.
+R: duello_cannoni rifornimenti fotografia osservatore solstizio fronte_vivo
+F: secw hbr doss
+# 
+Un ordine di volo comincia da una carta. Sopra ci sono le batterie viste, i depositi trovati, i tratti che nessuno fotografa da giorni. Chi comanda sceglie che cosa conta di più oggi.
+# Che cosa può volere un comando, qui
+Guardare dove non si guarda da troppo. Far tacere le batterie conosciute. Tagliare le granate colpendo i depositi. Liberare il cielo quando mancano troppi equipaggi. Appoggiare chi combatte. Aspettare un attacco. Risparmiare, se granate o piloti sono pochi.
+Da questa scelta dipendono il lavoro dei reparti, i bersagli dei cannoni e i vostri ordini. Cambia dalle due parti, con quello che ognuno sa: dei nemici, solo ciò che i suoi hanno visto.
+# Che cosa ci mettete voi
+Le lastre che portate a casa finiscono su quella carta. Un deposito che nessuno conosceva può diventare il bersaglio di domani, e a colpirlo può andare un altro. Se succede, la cronaca dice che era sulle vostre lastre.
+Quando sull'ordine c'è scritto in rosso che lo chiede il comando, andate sul bersaglio cerchiato. Le carte dei comandi stanno nell'albo, al foglio Comandi.
+# La notte del Solstizio
+Prigionieri, disertori e telefonate intercettate dissero agli italiani giorno e ora. In qualche settore i loro cannoni aprirono il fuoco per primi. Qui succede dove si conoscono almeno quattro batterie nemiche: dipende da quanto si è fotografato prima.
+# Quanto è vero
+Le date vengono dalle fonti, e così l'uso di tenere un elenco delle batterie nemiche, che ho trovato descritto per gli inglesi. Come pesasse le sue scelte un comando italiano o austro-ungarico non l'ho trovato: i settori, le sette intenzioni e i loro pesi sono miei.
+
+@@ rifornimenti | Carri, autocarri e treni | DI NOTTE, SULLE STRADE | Bersagli | 62
+D: Un carro a due cavalli, qui | 4,5 km/h | S
+D: Un autocarro in colonna, qui | 11 km/h | S
+D: Un treno, qui | 27 km/h | S
+D: Riserva di una batteria, qui | 170-260 colpi per pezzo | S
+V: retro | colonna loro | vicino | Carri austro-ungarici verso la linea.
+V: retro | colonna nostra |  | Una colonna italiana su una strada alberata.
+V: retro | autocarri nostra | vicino | I Fiat 18 BL portano più granate, e più in fretta.
+V: retro | tradotta loro |  | Un treno di rifornimenti.
+R: duello_cannoni retrovie passerella colonna fiat_18bl fronte_vivo
+F: sol sole afw doss
+# 
+Una batteria senza granate è solo ferro. I treni le portano fino ai depositi, i carri dai depositi ai pezzi. Le strade dietro la linea si vedono dai palloni, così le colonne partono col buio; quando si combatte viaggiano anche di giorno.
+# Il Piave, giugno 1918
+Gli austro-ungarici avevano poche munizioni e dovevano fare in fretta. Il fiume in piena e il fuoco sulle passerelle fermarono i rifornimenti, e chi era passato di qua restò quasi senza niente.
+# Che cosa succede, qui
+Ogni deposito serve le sue batterie. Se brucia, quelle restano tre notti senza carri, finché non ne trovano un altro. In un mese quieto se ne accorgono appena; alla vigilia di una battaglia restano a corto.
+Un carro colpito si ferma, e ferma chi gli viene dietro. Le granate che portava non arrivano.
+# Quanto è vero
+Le strade maestre e le ferrovie sono quelle della carta. Orari, velocità, numero dei carri e riserve sono stime: di colonne notturne su questo fronte non ho trovato cifre. Si vedono solo i trasporti di munizioni; viveri, acqua e uomini mancano.
+
+@@ ospedale_da_campo | L'ospedale da campo | TENDE, BARACCHE E UNA CROCE SUL TETTO | Bersagli | 58
+D: Tenda della Croce Rossa, mod. 1911 | 9 × 11 m, 25 letti | F
+D: Ospedali da campo italiani, ottobre 1917 | 174 da cento letti e 46 da duecento | F
+D: Perduti a Caporetto | 20 e 14 | F
+D: Distanza dalla linea | da 1,5 a 20 km, secondo la fonte | F
+V: retro | ospedale nostra |  | Un ospedale italiano: le tende di corsia, l'accettazione, le ambulanze.
+V: retro | ospedale loro |  | Un ospedale austro-ungarico.
+V: mezzo | fiat_15ter_sanita |  | L'ambulanza Fiat 15 ter.
+R: ambulanza retrovie bombardamento piave
+F: z19 z20
+# 
+Dietro il Piave l'ospedale stava spesso in una villa: la chirurgia nelle barchesse, le tende nel parco. La tenda della Croce Rossa aveva la croce al centro del tetto, perché la si vedesse da sopra.
+# Dove li abbiamo messi
+Di tre conosciamo il luogo: Montebelluna, il numero 184; Casella d'Asolo, lo 042; e Conegliano occupata. Gli altri sono in posti stimati. Non si spostano, e chi vola in quella zona impara dove sono.
+# Il diritto, e i fatti
+Si dovevano rispettare, e risparmiare per quanto possibile. Non sempre andò così: il 14 agosto 1917 le bombe presero l'ospedale civile di Venezia, a fine gennaio 1918 un ospedale di Mestre pieno di feriti. Altri stavano a pochi passi da batterie e depositi. Di aviatori processati per questo non abbiamo trovato traccia.
+# Nel simulatore
+Colpirne uno costa, comunque sia andata la missione, e il comando scrive. Anche se non l'avete fatto apposta.
+

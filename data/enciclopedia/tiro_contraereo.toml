@@ -1,0 +1,56 @@
+titolo = "Il tiro contraereo"
+occhiello = "COLPIRE DOVE L'AEREO NON È ANCORA"
+capitolo = "Contraerea"
+ordine = 10
+dati = [
+  ["Colpi per aereo, 1914", "11.500, media tedesca", "F"],
+  ["Colpi per aereo, 1918", "5.040, media tedesca", "F"],
+  ["Colpi per aereo, simulatore", "circa 5.000, su chi vola diritto fra 1.500 e 3.000 m", "C"],
+  ["Tempo di volo a 2.000 m", "da 5 a 8 secondi", "C"],
+]
+viste = [
+  { tipo = "scoppio", che = "nero ekrasit bianco", testo = "Tre scoppi: shrapnel, granata al tritolo, granata all'ekrasit." },
+  { tipo = "foto", che = "pezzo_contraereo.bmp 0.75", come = "K.u.k. Kriegspressequartier, 20 marzo 1918 · pubblico dominio", testo = "Un pezzo da campagna contro gli aerei, sul Piave: la coda sta in una buca, così la bocca guarda in su." },
+  { tipo = "mezzo", che = "cannone_8cm_m5_8", come = "servizio", testo = "Un pezzo austro-ungarico fa fuoco." },
+  { tipo = "foto", che = "avvistatori_gradiscutta.bmp 0.8", come = "K.u.k. Kriegspressequartier, 29 agosto 1917 · pubblico dominio", testo = "Avvistatori a Gradiscutta: un binocolo, un lungo cannocchiale, e molta pazienza." },
+  { tipo = "grafico", che = "quote", testo = "Fin dove arrivano i pezzi, e gli aerei che cercano di evitarli." },
+]
+vedi = ["shrapnel", "granata", "nubi", "cannone_8cm_m5_8", "autocannone_75_27_ck", "m14_r"]
+fonti = [
+  "Warfare History, WWI Antiaircraft Weapons: warhistory.org",
+  "Wikipedia, 8 cm FK M. 5: en.wikipedia.org/wiki/8_cm_FK_M._5",
+  "Calcolo della simulazione",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Una granata impiega diversi secondi per salire a duemila metri. In quel tempo un aereo fa trecento metri. Chi comanda il pezzo non mira all'aereo, ma a un punto vuoto dove l'aereo dovrebbe arrivare se continuasse diritto.
+"""
+
+[[sezioni]]
+titolo = "Tre numeri da indovinare"
+testo = """
+Quota, velocità, rotta. Ognuno è stimato a occhio o con uno strumento semplice, e ognuno porta un errore. Da questi si ricavano l'alzo, la direzione e il tempo della spoletta, che un servente gradua a mano prima di caricare. Poi passano ancora i secondi del caricamento.
+"""
+
+[[sezioni]]
+titolo = "Come ci si difende"
+testo = """
+Cambiando qualcosa. Basta una virata dolce ogni dieci secondi, cento metri di quota in più o in meno, un po' di gas tolto. Le nuvolette compaiono dove si sarebbe stati.
+
+Chi fotografa non può farlo: deve volare diritto e in piano. È per questo che la ricognizione era il mestiere peggiore.
+"""
+
+[[sezioni]]
+titolo = "Bassi e vicini"
+testo = """
+Un pezzo da campagna sul suo perno gira circa ventidue gradi al secondo. Un aereo a cento metri di quota che passa a poche centinaia di metri lo supera: contro di lui servono le mitragliatrici. Non è una buona notizia per chi vola a cento metri.
+"""
+
+[[sezioni]]
+titolo = "Quanti aerei abbattono"
+testo = """
+Pochi. Le medie tedesche dicono migliaia di colpi per ciascuno. Ma ne disturbano molti, li fanno salire, rovinano le fotografie e indicano ai caccia amici, con le nuvolette, dove guardare.
+"""

@@ -1,0 +1,48 @@
+titolo = "Assi austro-ungarici"
+occhiello = "BRUMOWSKI, ARIGI, FIALA, LINKE-CRAWFORD"
+capitolo = "Storia"
+ordine = 70
+dati = [
+  ["Godwin Brumowski", "35 vittorie, Flik 41/J", "F"],
+  ["Julius Arigi", "32 vittorie", "F"],
+  ["Benno Fiala von Fernbrugg", "28 vittorie, Flik 51/J", "F"],
+  ["Frank Linke-Crawford", "27 vittorie, Flik 60/J", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "albatros_d3_oef153#brumowski", come = "fianco", testo = "L'Albatros rosso di Brumowski, coi teschi." },
+  { tipo = "aereo", che = "aviatik_d1#falco", come = "fianco", testo = "L'Aviatik di Linke-Crawford, col falco sui fianchi." },
+  { tipo = "aereo", che = "albatros_d3_oef153#civetta", come = "fianco", testo = "La civetta di Franz Gräser." },
+  { tipo = "foto", che = "brumowski.bmp 0.1", come = "Autore ignoto, 1917-1918 · pubblico dominio", testo = "Godwin Brumowski, secondo chi ha pubblicato la foto. Il teschio era la sua insegna." },
+  { tipo = "campo", che = "Ghirano", come = "linea", testo = "Ghirano, uno dei campi dei caccia." },
+]
+vedi = ["albatros_d3_oef153", "phonix_d1", "reparti", "motta", "assi_italiani", "fronte_vivo", "duelli"]
+fonti = [
+  "Wikipedia, Godwin Brumowski: en.wikipedia.org/wiki/Godwin_Brumowski",
+  "Wikipedia, Julius Arigi: en.wikipedia.org/wiki/Julius_Arigi",
+  "Wikipedia, Benno Fiala von Fernbrugg: en.wikipedia.org/wiki/Benno_Fiala_von_Fernbrugg",
+  "Wikipedia, Frank Linke-Crawford: en.wikipedia.org/wiki/Frank_Linke-Crawford",
+]
+
+[[sezioni]]
+titolo = "Godwin Brumowski"
+testo = """
+Nato a Wadowice, in Galizia, nel 1889. Fu il pilota austro-ungarico con più vittorie, trentacinque, e comandò la Flik 41/J. Volava su un Albatros rosso con dei teschi dipinti. Morì nel 1936 a Schiphol, in un incidente.
+"""
+
+[[sezioni]]
+titolo = "Julius Arigi"
+testo = """
+Nato a Tetschen, in Boemia, nel 1895. Trentadue vittorie, cominciate sui biposto; le ultime sette su un Aviatik D.I. Sul Piave rimase poco: dopo l'inverno era in Albania. L'imperatore gli offrì un grado insieme a una scrivania a Vienna; lui chiese invece il caccia migliore, e restò sottufficiale. Morì nel 1981.
+"""
+
+[[sezioni]]
+titolo = "Benno Fiala von Fernbrugg"
+testo = """
+Nato a Vienna nel 1890. Prima osservatore, nel 1915 provò la radio per correggere il tiro dell'artiglieria. Fra le sue ventotto vittorie c'è il dirigibile italiano M.4. Comandò la Flik 51/J. Morì nel 1964.
+"""
+
+[[sezioni]]
+titolo = "Frank Linke-Crawford"
+testo = """
+Nato a Cracovia nel 1893. Dal dicembre 1917 comandò la Flik 60/J. Ventisette vittorie: quelle del 1918 non sull'Albatros, ma sul Phönix D.I e poi, da maggio, su un Aviatik D.I. Portava un falco sui due fianchi. Cadde il 30 luglio 1918 vicino a Valdobbiadene.
+"""

@@ -1,0 +1,158 @@
+# Albatros D.III (Oeffag) serie 153. Fonti: docs/ricerca/01_primi_due_caccia_e_flak.md
+nome = "Albatros D.III (Oef.) 153"
+sigla = "D3O"
+nazione = "austria_ungheria"
+
+[storia]
+vmax_kmh = 188.0                          # [F6], con ogiva
+salita = [[1000.0, 155.0], [2000.0, 395.0], [3000.0, 680.0], [4000.0, 1130.0], [5000.0, 1980.0]]   # [F6, F7]
+tangenza = 5500.0                         # [S]
+
+[masse]                                   # vuoto 710, totale 987 kg [F6]; la divisione fra i pezzi è [S]
+motore = 330.0
+elica = 27.0
+cofano = 10.0
+castello = 18.0
+fusoliera = 108.0                         # guscio di compensato
+ala_superiore = 54.0
+ala_inferiore = 34.0
+montanti = 13.0
+cavi = 9.0
+cabane = 8.0
+impennaggi = 20.0
+carrello = 36.0
+pattino = 3.0
+serbatoi = 22.0
+comandi = 18.0
+pilota = 80.0
+arma = 17.0
+munizioni = 17.0
+equipaggiamento = 15.0
+benzina_l = 100.0                         # [S]
+olio_l = 14.0
+acqua_l = 28.0
+
+[limiti]
+rottura_g = 7.0                           # [S]: Oeffag rinforzò l'ala e ripeté le prove statiche [F6]
+rottura_g_negativi = 3.5
+picchiata_rottura_kmh = 430.0             # [S]
+
+[profilo]
+pendenza = 5.75
+alfa0 = -4.2
+cl_max = 1.38
+cl_min = -0.80
+cd0 = 0.013
+cm0 = -0.085
+
+[ala_superiore]
+semiapertura = 4.50                       # [F6]
+corda = 1.50                              # [F6]
+semicentro = 0.60                         # le cabane divaricate reggono il piano centrale ai suoi bordi [F25]
+montante_y = 3.00                         # [S]
+x_attacco = 0.98
+z = 0.98
+diedro = 0.0
+incidenza = 0.4
+longheroni = [0.10, 0.55]
+alettoni = true
+inizio_alettone = 2.70
+corda_alettone = 0.27
+
+[ala_inferiore]
+semiapertura = 4.365                      # [F6]
+corda = 1.00                              # [F6]
+semicentro = 0.42
+montante_y = 3.00
+x_attacco = 0.76                          # scalamento 0,22 m [F6]
+z = -0.49                                 # interplano 1,47 m [F6]
+diedro = 1.0
+incidenza = 0.4
+longheroni = [0.36]                       # monolongherone: i montanti a V finiscono in un punto
+alettoni = false
+
+[coda]
+x_stabilizzatore = -4.20
+z_stabilizzatore = 0.18
+semiapertura = 1.72
+corda_stabilizzatore = 0.95
+corda_equilibratore = 0.50
+incidenza = 0.0
+x_deriva = -4.10
+altezza = 0.95
+corda_deriva = 0.85
+corda_timone = 0.55
+
+[fusoliera]
+stile = "compensato"
+x_muso = 1.95
+x_abitacolo = -0.25
+x_posteriore = -1.25
+x_coda = -3.10
+x_fine = -4.75
+semilarghezza = 0.42
+semialtezza = 0.50
+resistenza_perforata = 0.95               # il guscio distribuisce: un foro conta meno
+
+[carrello]
+x = 0.80
+z_asse = -1.42
+semicarreggiata = 0.90                    # carreggiata 1,80 m [F6]
+raggio_ruota = 0.38
+corsa = 0.12
+discesa_rottura = 4.0
+z_pattino = -0.70
+
+[motore]
+tipo = "in_linea"
+nome = "Austro-Daimler 200 CV"
+cilindri = 6
+cavalli = 200.0                           # [F6]
+giri = 1400.0                             # [S]
+inerzia = 6.5                             # albero ed elica [S]
+x = 1.10
+raggio = 0.36
+diametro_elica = 2.75                     # [S]
+consumo_kg_h = 46.0
+olio_kg_h = 2.2
+
+[[armi]]
+nome = "Schwarzlose 8 mm sinistra"
+colpi = 300                               # [S]
+cadenza = 400.0                           # sincronizzata: 360–400 con quasi tutti gli impianti, 500 al massimo [R5, R17, R19]
+v0 = 620.0                                # contraddizione aperta: 572 [R5], 600–625 [R4]
+massa_g = 15.8
+calibro_mm = 8.2
+frena_km = 1.3                           # palla tonda, più frenata [C]
+si_rovescia = 0.3                        # [S su R9]
+giri_colpo = 4.0                         # un colpo ogni quattro giri d'elica: 350 a 1.400 giri, 400 al massimo [R17, R19]
+fascia_giri = [1100, 1600]               # fuori di qui il sincronizzatore sbaglia tempo [R17]
+gelo = [-8, -26]                         # M7/12 con la modifica Král: si fermava verso i 5.500 metri [R17]
+incrocio_m = 100                         # [S]: al fronte italiano non è documentato
+x = 0.95
+y = 0.24
+z = 0.36
+sepolta = true                            # in fusoliera: non si sblocca in volo [F7]
+cartucce = ["ordinaria", "ordinaria", "perforante", "ordinaria", "tracciante", "ordinaria", "ordinaria", "incendiaria"]   # i tipi sono documentati per questi reparti [R5], le proporzioni no [S]
+
+[[armi]]
+nome = "Schwarzlose 8 mm destra"
+colpi = 300
+cadenza = 400.0                           # sincronizzata: 360–400 con quasi tutti gli impianti, 500 al massimo [R5, R17, R19]
+v0 = 620.0                                # contraddizione aperta: 572 [R5], 600–625 [R4]
+massa_g = 15.8
+calibro_mm = 8.2
+frena_km = 1.3                           # palla tonda, più frenata [C]
+si_rovescia = 0.3                        # [S su R9]
+giri_colpo = 4.0                         # un colpo ogni quattro giri d'elica: 350 a 1.400 giri, 400 al massimo [R17, R19]
+fascia_giri = [1100, 1600]               # fuori di qui il sincronizzatore sbaglia tempo [R17]
+gelo = [-8, -26]                         # M7/12 con la modifica Král: si fermava verso i 5.500 metri [R17]
+incrocio_m = 100                         # [S]: al fronte italiano non è documentato
+x = 0.95
+y = -0.24
+z = 0.36
+sepolta = true
+cartucce = ["ordinaria", "ordinaria", "perforante", "ordinaria", "tracciante", "ordinaria", "ordinaria", "incendiaria"]   # i tipi sono documentati per questi reparti [R5], le proporzioni no [S]
+
+[aspetto]
+livrea = "oeffag_153"

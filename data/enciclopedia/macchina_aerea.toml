@@ -1,0 +1,51 @@
+titolo = "La macchina fotografica"
+occhiello = "UN FORO NEL PAVIMENTO"
+capitolo = "Bersagli"
+ordine = 52
+dati = [
+  ["Modello italiano", "Lamperti, lastre 13 × 18", "F"],
+  ["Lastre in macchina", "24", "F"],
+  ["Otturatore", "un solo tempo, 1/150 di secondo", "F"],
+  ["Focali austro-ungariche", "50 e 70 cm", "F"],
+  ["Focale della Lamperti, qui", "25 cm", "S"],
+]
+viste = [
+  { tipo = "cabina", che = "saml_s2", come = "foro", testo = "L'osservatore si china: la macchina sta sopra il foro, coi fili per la deriva." },
+  { tipo = "foto", che = "fotografare_kolomea.bmp", come = "Kriegsvermessung, 1916 · pubblico dominio", testo = "Fotografare dall'aeroplano, a Kolomea, sul fronte russo." },
+  { tipo = "cabina", che = "brandenburg_c1", come = "foro", testo = "Sul Brandenburg la focale è più lunga: meno terreno, più vicino." },
+  { tipo = "lastra", che = "parco loro", come = "5", testo = "Un parco di carri. Ogni trattino chiaro è un telo di due metri per quattro." },
+]
+vedi = ["fotografia", "traguardo", "osservatore", "saml_s2", "brandenburg_c1"]
+fonti = [
+  "H. E. Ives, Airplane Photography, 1920: gutenberg.org/ebooks/53508",
+  "Their Flying Machines, aerei fotografici e radio austro-ungarici: flyingmachines.ru/Site2/Arts/Art62980.htm",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+La Lamperti era la macchina normale dei ricognitori italiani. Non aveva tempi da scegliere: la luce si regolava solo col diaframma.
+"""
+
+[[sezioni]]
+titolo = "La lastra scende da sé"
+testo = """
+Dopo ogni scatto l'osservatore muove una leva e la lastra nuova cade al suo posto per il proprio peso. Se l'aereo è inclinato si pianta a metà. Bisogna rimettersi in piano e aspettare.
+"""
+
+[[sezioni]]
+titolo = "Come si usa"
+testo = """
+T porta dietro, C fa chinare l'osservatore sul foro. Le frecce di lato girano la macchina finché il terreno scorre lungo i fili: col vento di traverso l'aereo va storto e la striscia verrebbe a scala. Le frecce su e giù cambiano il diaframma. Spazio scatta.
+
+Il cartoncino dice ogni quanti secondi scattare. Con la metà del tempo le lastre si coprono di più e si vedono in rilievo.
+
+Se restate ai comandi l'osservatore fa tutto da solo, ma scatta soltanto quando lo tenete fermo.
+"""
+
+[[sezioni]]
+titolo = "Quanto è vero"
+testo = """
+Lastre, otturatore, cambio per gravità vengono da un manuale del 1920. La focale di venticinque centimetri è una stima: era una misura comune, ma per la Lamperti non l'ho trovata. Anche i tempi per cambiare lastra sono stimati.
+"""

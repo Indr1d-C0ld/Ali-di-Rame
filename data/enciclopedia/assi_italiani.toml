@@ -1,0 +1,61 @@
+titolo = "Assi italiani"
+occhiello = "BARACCA, SCARONI, BARACCHINI, REALI"
+capitolo = "Storia"
+ordine = 60
+dati = [
+  ["Francesco Baracca", "34 vittorie, 91ª squadriglia", "F"],
+  ["Silvio Scaroni", "26 vittorie, 76ª, con l'Hanriot", "F"],
+  ["Flavio Baracchini", "21 riconosciute su 31, 26ª, 76ª, 81ª", "F"],
+  ["Antonio Reali", "11 ufficiali, 79ª", "F"],
+  ["Giannino Ancillotto", "11, di cui tre palloni, 80ª e 77ª", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "hanriot_hd1", come = "vira", testo = "L'Hanriot, l'aereo di Scaroni." },
+  { tipo = "aereo", che = "spad7#cavallino", come = "fianco", testo = "Lo SPAD di Baracca: il cavallino a sinistra, il grifone della squadriglia a destra. La forma è nostra, il colore è discusso." },
+  { tipo = "aereo", che = "spad7#teschio", come = "fianco", testo = "Lo SPAD di Ruffo di Calabria." },
+  { tipo = "foto", che = "baracca_ruffo.bmp 0.05", come = "Attilio Prevost, 1917-1918 · CC BY 4.0", testo = "Baracca, primo da sinistra, e accanto a lui Ruffo di Calabria, dietro i resti di un aereo nemico: la scritta è in tedesco." },
+  { tipo = "luogo", che = "45.823 12.18", come = "700 1500 320", testo = "Il versante del Montello dove cadde Baracca." },
+]
+vedi = ["hanriot_hd1", "montello", "natale_1917", "assi_austroungarici", "duelli", "ancillotto", "le_prieur"]
+fonti = [
+  "Wikipedia, Francesco Baracca: it.wikipedia.org/wiki/Francesco_Baracca",
+  "Wikipedia, Silvio Scaroni: it.wikipedia.org/wiki/Silvio_Scaroni",
+  "Wikipedia, Flavio Baracchini: it.wikipedia.org/wiki/Flavio_Baracchini",
+  "Wikipedia, Antonio Reali: it.wikipedia.org/wiki/Antonio_Reali",
+]
+
+[[sezioni]]
+titolo = "Francesco Baracca"
+testo = """
+Nato a Lugo il 9 maggio 1888, ufficiale di cavalleria. Ottenne trentaquattro vittorie, il numero più alto fra gli italiani, e dal maggio 1917 volò con la 91ª squadriglia. Cadde il 19 giugno 1918 sul Montello mentre mitragliava le trincee. Se lo colpì il fuoco da terra o l'osservatore di un biposto non è mai stato chiarito: le due versioni sono nella voce sui duelli.
+"""
+
+[[sezioni]]
+titolo = "Silvio Scaroni"
+testo = """
+Nato a Brescia il 12 maggio 1893. Con l'Hanriot della 76ª squadriglia ottenne ventisei vittorie, seconde solo a quelle di Baracca. Fu ferito il 12 luglio 1918. Morì a Milano nel 1977.
+"""
+
+[[sezioni]]
+titolo = "Flavio Baracchini"
+testo = """
+Nato a Villafranca in Lunigiana il 28 luglio 1895. Volò con la 26ª, la 76ª e la 81ª squadriglia. Delle trentuno vittorie dichiarate ne furono riconosciute ventuno. Morì nel 1928.
+"""
+
+[[sezioni]]
+titolo = "Antonio Reali"
+testo = """
+Nato a Ozegna il 31 marzo 1891. Con la 79ª squadriglia ne ottenne undici ufficiali. Sul suo aereo era dipinto un fez. Morì a Fano nel 1975.
+"""
+
+[[sezioni]]
+titolo = "Giannino Ancillotto"
+testo = """
+Nato a San Donà di Piave il 15 novembre 1896. Fra il 30 novembre e il 5 dicembre 1917 incendiò tre palloni coi razzi, da un Nieuport 11, e l'ultimo lo attraversò. Ha una voce sua. Morì in un incidente d'automobile nel 1924.
+"""
+
+[[sezioni]]
+titolo = "I conti"
+testo = """
+Una vittoria andava confermata da testimoni a terra o da altri piloti, e dopo la guerra una commissione rivide gli elenchi. I numeri cambiano da un libro all'altro.
+"""

@@ -1,0 +1,55 @@
+titolo = "I tre palloni di Ancillotto"
+occhiello = "30 NOVEMBRE, 3 E 5 DICEMBRE 1917"
+capitolo = "Storia"
+ordine = 24
+dati = [
+  ["Nato", "a San Donà di Piave, il 15 novembre 1896", "F"],
+  ["Vittorie", "11, di cui tre palloni", "F"],
+  ["Alla 77ª", "dal 10 novembre 1917", "F"],
+  ["Medaglia d'oro", "marzo 1918", "F"],
+  ["Ora, quota, difese dei tre attacchi", "non le dice nessuno", "S"],
+]
+viste = [
+  { tipo = "pallone", che = "drachen", come = "razzi", testo = "I razzi partono sgranati: per più di un secondo bisogna restare fermi sul bersaglio." },
+  { tipo = "pallone", che = "drachen", come = "fuoco", testo = "Quando l'idrogeno prende." },
+  { tipo = "aereo", che = "nieuport11", come = "razzi", testo = "Otto tubi, quattro per parte: si contano nella fotografia del suo aereo." },
+  { tipo = "aereo", che = "nieuport11", come = "volo", testo = "Il Nieuport 11, nel novembre 1917 già un vecchio aereo." },
+  { tipo = "carta", che = "45.73 12.50", come = "60 0", testo = "Il fronte sul Piave: Fossalta sulla riva italiana, San Polo e Rustignè di là." },
+]
+vedi = ["nieuport11", "le_prieur", "drachen", "assi_italiani", "duelli", "caccia_notturna"]
+fonti = [
+  "The Aerodrome, Giannino Ancillotto: theaerodrome.com/aces/italy/ancillotto.php",
+  "Wikipedia, Giannino Ancillotto: it.wikipedia.org/wiki/Giannino_Ancillotto",
+  "Wikipedia, Giovanni Ancillotto: en.wikipedia.org/wiki/Giovanni_Ancillotto",
+  "Dossier 33 del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Tre settimane dopo la ritirata il fronte era fermo sul Piave, e San Donà, la sua città, era dall'altra parte. Ancillotto aveva ventun anni e quattro vittorie. In sei giorni incendiò tre palloni.
+"""
+
+[[sezioni]]
+titolo = "I tre attacchi"
+testo = """
+Il 30 novembre il pallone di Fossalta, il 3 dicembre quello di San Polo. Il 5 toccò a Rustignè: lanciò i razzi così da vicino che non fece in tempo a scansarsi, e passò nell'involucro in fiamme. Tornò con brandelli di tela addosso all'aereo. Nella stessa settimana ne costrinse altri a scendere.
+"""
+
+[[sezioni]]
+titolo = "Si possono rivolare"
+testo = """
+Stanno nel libro dei duelli, che si apre con F3. Il verricello tira giù il pallone appena vi vede: avete tre minuti, forse meno. Se tocca terra resta un minuto per dargli fuoco lì, sotto le mitragliatrici.
+"""
+
+[[sezioni]]
+titolo = "Dopo"
+testo = """
+Da febbraio 1918 provò la caccia di notte, e in luglio abbatté due Brandenburg. Nel settembre 1919 volò da Roma a Varsavia senza scalo; nel 1921 attraversò le Ande in Perù. Seguì D'Annunzio a Fiume. Morì il 18 ottobre 1924 a Caravaggio, in un incidente d'automobile.
+"""
+
+[[sezioni]]
+titolo = "Dove le fonti litigano"
+testo = """
+Una fonte lo dice ferito il 5 dicembre, un'altra ferito gravemente, la terza parla solo dell'aereo. Il grado è sottotenente o tenente. Una tabella gli dà il Nieuport 11 anche per le vittorie notturne del 1918, e ci sembra poco probabile. Fossalta sta dalla parte italiana: il nome dice il tratto di fronte, il pallone era oltre il fiume.
+"""

@@ -1,0 +1,62 @@
+titolo = "La linea che si muove"
+occhiello = "DAL PIAVE E RITORNO, POI OLTRE"
+capitolo = "Storia"
+ordine = 55
+dati = [
+  ["Teste di ponte presso San Donà, 18 giugno 1918", "circa 20 km per 4", "F"],
+  ["Ordine di ripiegare", "20 giugno 1918", "F"],
+  ["Montello sgombrato", "la sera del 21 giugno", "F"],
+  ["Vittorio", "presa il 30 ottobre 1918", "F"],
+  ["Terreno di qua dal Piave, qui, il 18 giugno", "circa 105 km²", "C"],
+]
+viste = [
+  { tipo = "carta", che = "45.76 12.36", come = "78 0 19180618", testo = "18 giugno 1918. Il tratteggio rosso è la terra presa dagli austro-ungarici." },
+  { tipo = "carta", che = "45.92 12.36", come = "90 0 19181029", testo = "29 ottobre 1918. Il tratteggio azzurro è la terra presa dagli alleati." },
+  { tipo = "carta", che = "45.85 12.55", come = "110 0 19181031", testo = "31 ottobre: la linea corre verso il Tagliamento." },
+  { tipo = "ponte", che = "loro", come = "colpito", testo = "Finché reggono le passerelle, chi è di qua mangia e spara." },
+]
+vedi = ["solstizio", "vittorio_veneto", "passerella", "tempo_piave", "comandi", "duello_cannoni", "fronte_vivo"]
+fonti = [
+  "Wikipedia, Battaglia del solstizio: it.wikipedia.org/wiki/Battaglia_del_solstizio",
+  "Wikipedia, Second Battle of the Piave River: en.wikipedia.org/wiki/Second_Battle_of_the_Piave_River",
+  "Wikipedia, Zweite Piaveschlacht: de.wikipedia.org/wiki/Zweite_Piaveschlacht",
+  "Wikipedia, Battaglia di Vittorio Veneto: it.wikipedia.org/wiki/Battaglia_di_Vittorio_Veneto",
+  "Wikipedia, Battle of Vittorio Veneto: en.wikipedia.org/wiki/Battle_of_Vittorio_Veneto",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Per quasi tutto l'anno la linea è il Piave. In due momenti non lo è più: nove giorni di giugno, quando passano gli austro-ungarici, e gli ultimi nove di guerra, quando passano gli alleati.
+"""
+
+[[sezioni]]
+titolo = "Giugno"
+testo = """
+Il 15 cadono Nervesa e il ciglio del Montello. Il 18 le teste di ponte in basso sono diventate una sola. Quel giorno la piena strappa i ponti, e da lì si torna indietro: due notti dopo arriva l'ordine, il 23 di qua non resta quasi nessuno.
+"""
+
+[[sezioni]]
+titolo = "Ottobre"
+testo = """
+La piena ferma tutti fino alla notte del 26. Poi tre teste di ponte, il 29 la rottura, il 30 Vittorio. Da quel giorno gli austro-ungarici non tengono più una linea: si ritirano.
+"""
+
+[[sezioni]]
+titolo = "Che cosa cambia, qui"
+testo = """
+Sulla carta la terra presa è a tratteggio. Le batterie travolte vengono prese, o si salvano di notte; quelle lontane si portano avanti; i palloni scendono, i reparti lasciano i campi. Chi atterra di là dal fiume, se quella terra è dei suoi, è fra i suoi.
+"""
+
+[[sezioni]]
+titolo = "Che cosa ci mettete voi"
+testo = """
+A destino aperto la testa di ponte di giugno vive di passerelle e di granate. Chi le spezza la accorcia. Chi fa tacere i cannoni italiani la allarga, e può durare settimane. In ottobre si va più in fretta o più piano, ma non si torna indietro.
+"""
+
+[[sezioni]]
+titolo = "Quanto è vero"
+testo = """
+Paesi e date vengono dalle fonti, che su qualche giorno non vanno d'accordo. Le profondità misurate in metri sono in parte mie. La linea cambia una volta al giorno, all'alba: quella vera si muoveva a ogni ora. Non c'è la striscia fra il vecchio e il nuovo Piave, che gli italiani ripresero ai primi di luglio.
+"""

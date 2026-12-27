@@ -1,0 +1,72 @@
+# Una missione di Ali di Rame. I punti sono [latitudine, longitudine, quota in metri]; la prua è in gradi, 0 a nord e 90 a est; l'ora è quella del sole.
+missione = 1
+titolo = "Il ricognitore delle nove"
+autore = "Ali di Rame"
+racconto = "Ogni mattina un Brandenburg passa il Piave alla stessa ora, fotografa le strade dietro Spresiano e torna indietro. Oggi porta la scorta, ma arriva tardi: chi lo attacca subito ha due minuti per farcela da solo contro l'osservatore."
+bene = "Il ricognitore non è tornato a raccontare quello che ha visto."
+male = "Le lastre hanno passato il fiume. Domani l'artiglieria nemica saprà dove tirare."
+data = "1918-05-12"
+ora = 9.00
+tempo = 0      # 5: quello che fece davvero quel giorno
+retrovie = true
+
+[voi]
+aereo = "hanriot_hd1"
+campo = "S. Luca"
+da_terra = false
+punto = [45.745, 12.330, 2300]
+prua = 45
+carico = -1
+compagni = 1
+[[voi.rotta]]
+punto = [45.785, 12.400, 2300]
+nome = "il Piave"
+
+[[volo]]
+nome = "Il ricognitore"
+aereo = "brandenburg_c1"
+quanti = 1
+bravura = 0.50
+punto = [45.835, 12.470, 1900]
+prua = 230
+fa = "rotta"
+rotta = [[45.770, 12.360, 1900], [45.720, 12.300, 1900], [45.840, 12.500, 1700]]
+
+[[volo]]
+nome = "La scorta in ritardo"
+aereo = "albatros_d3_oef153"
+quanti = 2
+bravura = 0.45
+punto = [45.840, 12.460, 2600]
+prua = 225
+fa = "caccia"
+entra = 2.0
+
+[[terra]]
+che = "contraerea"
+nome = "Contraerea di Breda"
+nostra = true
+punto = [45.745, 12.335]
+prua = 45
+quanti = 4
+
+[[scopo]]
+che = "abbatti"
+chi = "Il ricognitore"
+quanti = 1
+
+[[scopo]]
+che = "abbatti"
+chi = "La scorta in ritardo"
+quanti = 1
+facoltativo = true
+
+[[evento]]
+quando = "tempo"
+minuti = 2.0
+testo = "Due Albatros da nord-est: la scorta è arrivata"
+
+[[evento]]
+quando = "scopo"
+scopo = 1
+testo = "Il biposto è giù. Adesso pensate a tornare"

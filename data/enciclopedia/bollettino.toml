@@ -1,0 +1,61 @@
+titolo = "Il bollettino di guerra"
+occhiello = "LA STESSA GIORNATA, RACCONTATA DUE VOLTE"
+capitolo = "Storia"
+ordine = 87
+dati = [
+  ["Bollettini italiani", "uno al giorno; il n. 1268 è del 4 novembre 1918", "F"],
+  ["Firma", "Cadorna fino a Caporetto, poi Diaz", "F"],
+  ["Piloti nominati dagli italiani", "nessuno, nei giorni letti", "F"],
+  ["Piloti nominati da Vienna", "sì, col grado e il numero della vittoria", "F"],
+  ["Arigi, 29 maggio 1918", "la 25ª e la 26ª", "F"],
+  ["In un anno di gioco, dichiarati dagli alleati", "circa 690, e ne mancavano 365", "C"],
+]
+viste = [
+  { tipo = "carta", che = "45.76 12.36", come = "78 0 19180621", testo = "21 giugno 1918: di questa terra Vienna scriverà che l'ha sgombrata per la piena." },
+  { tipo = "aereo", che = "albatros_d3_oef153", come = "vira", testo = "L'Albatros austriaco, l'aereo di Arigi e di altri che Vienna nominava." },
+]
+vedi = ["fronte_vivo", "assi_italiani", "assi_austroungarici", "solstizio", "vittorio_veneto", "linea_mobile", "reparti"]
+fonti = [
+  "Il diario della guerra, i bollettini giorno per giorno: 14-18.ildiariodellaguerra.it",
+  "Amtliche Kriegs-Depeschen, bollettini austro-ungarici del 1918: stahlgewitter.com",
+  "La Gazzetta del Veneto, Udine, 30 luglio 1918: manoscrittisbhu.comune.udine.it",
+  "Wikipedia, Bollettino della Vittoria e Bollettino di guerra n. 887: it.wikipedia.org",
+  "Wikipedia, Aerial victory standards of World War I: en.wikipedia.org",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Ogni giorno, a guerra in corso, i due comandi scrivevano poche righe per chi stava a casa. Si leggevano sui giornali e sui muri. Prima la terra, poi l'aria.
+"""
+
+[[sezioni]]
+titolo = "Come lo scrivono gli italiani"
+testo = """
+Contano i velivoli abbattuti e non dicono da chi. Gli aerei propri che mancano non ci sono. Quando non ne manca nessuno, invece, lo si legge.
+"""
+
+[[sezioni]]
+titolo = "Come lo scrive Vienna"
+testo = """
+Più corto, e il pilota ha un nome: il grado, il cognome, il numero della vittoria. Il 24 giugno 1918 la ritirata dal Montello è colpa della piena e del maltempo.
+"""
+
+[[sezioni]]
+titolo = "Qui"
+testo = """
+All'alba i due comandi raccontano il giorno prima, nell'albo, al foglio Bollettini. Le frasi sono mie, i fatti sono quelli successi nel gioco, anche i vostri. Accanto ci sono i conti veri: quanti ne dichiara uno, quanti ne mancano all'altro.
+"""
+
+[[sezioni]]
+titolo = "La classifica"
+testo = """
+Un foglio dell'albo mette in fila tutti quelli che volano, amici e nemici: vittorie, palloni, ore, voli, scontri, lastre, tiri diretti, bombe. Le frecce dicono chi è salito e chi è sceso in sette giorni. Chi cade resta al suo posto, e gli altri lo passano.
+"""
+
+[[sezioni]]
+titolo = "Quanto è vero"
+testo = """
+Da quale vittoria Vienna facesse il nome non l'ho trovato: qui è dalla decima. I bollettini veri parlano anche di pattuglie e di prigionieri; qui la fanteria non fa niente di simile, e non lo invento.
+"""

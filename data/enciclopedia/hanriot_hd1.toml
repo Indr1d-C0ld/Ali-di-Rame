@@ -1,0 +1,61 @@
+titolo = "Hanriot HD.1"
+occhiello = "CACCIA ITALIANO, COSTRUZIONE MACCHI"
+capitolo = "Aerei"
+ordine = 10
+scheda = "aerei/hanriot_hd1"
+dati = [
+  ["Superficie delle ali", "18,2 m²", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "hanriot_hd1", come = "campo", testo = "L'Hanriot sul prato. Trascinando col mouse gli si gira attorno, con la rotella ci si avvicina." },
+  { tipo = "foto", che = "hanriot_caporetto.bmp 0.15", come = "Autore ignoto, 1917 · pubblico dominio", testo = "Un Hanriot caduto sul muso vicino a Caporetto, nel 1917. I soldati sono già arrivati." },
+  { tipo = "aereo", che = "hanriot_hd1", come = "volo", testo = "In volo a 1.500 metri, a nove decimi della velocità massima." },
+  { tipo = "aereo", che = "hanriot_hd1", come = "nudo", testo = "Senza tela: il traliccio di legno, le centine, le funi. Virgola e punto scelgono un pezzo." },
+  { tipo = "aereo", che = "hanriot_hd1", come = "moto", testo = "A terra coi tacchi, il motore che sale e scende di giri." },
+  { tipo = "cabina", che = "hanriot_hd1", testo = "Il posto di pilotaggio, in volo.", segni = [[0.408, 0.815, "contagiri"], [0.604, 0.815, "altimetro, km"], [0.248, 0.83, "benzina"], [0.327, 0.889, "magneti"], [0.5, 0.93, "barra col grilletto"], [0.708, 0.825, "orologio"], [0.895, 0.918, "bussola"], [0.5, 0.667, "culatta della Vickers"], [0.5, 0.383, "mirino ad anello"], [0.575, 0.78, "pulsatore dell'olio"], [0.115, 0.92, "manetta"]] },
+  { tipo = "grafico", che = "salita:hanriot_hd1", testo = "I tempi di salita degli aerei, dai fogli dei dati." },
+]
+vedi = ["le_rhone_9j", "vickers", "pilota_it", "san_luca", "assi_italiani", "albatros_d3_oef153"]
+fonti = [
+  "Wikipedia, Hanriot HD.1: en.wikipedia.org/wiki/Hanriot_HD.1",
+  "Rise of Flight, Hanriot HD.1 (cita Windsock Datafile 12): riseofflight.com/store/aircraft/hanriot-hd1",
+  "Aeronautica Militare, Hanriot HD.1: aeronautica.difesa.it/2023/10/09/hanriot_hd1",
+  "Hanriot HD.1 del museo di Vigna di Valle, fotografie: commons.wikimedia.org/wiki/Category:Hanriot_HD.1_at_Museo_Vigna_di_Valle",
+  "Vintage Aviation News, il progetto Hanriot «Baracchini»: vintageaviationnews.com",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+È un caccia piccolo e leggero: un solo pilota, una sola mitragliatrice, un motore rotativo che pesa meno di centocinquanta chili. Nacque in Francia, ma l'esercito francese non lo volle in prima linea. L'Italia sì, e la Macchi di Varese lo costruì in serie. Nel 1918 era il caccia di molte squadriglie sul Piave.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+Pesa poco, ha tanta ala, e risponde subito. Il motore rotativo gira tutto intero insieme all'elica: è una trottola di quasi un quintale e mezzo sul muso. In virata stretta spinge il muso in giù da una parte e in su dall'altra, e il piede deve correggere.
+
+In salita e in virata tiene testa all'Albatros. In picchiata no: chi vuole scappare da un Hanriot abbassa il muso e apre il gas.
+"""
+
+[[sezioni]]
+titolo = "Che cosa si rompe"
+testo = """
+Il motore non ha acqua, quindi non ha radiatore da forare. Ha però olio di ricino a perdere: tranciato il tubo, il serbatoio si svuota in circa sei minuti e il motore grippa poco dopo.
+
+Fusoliera e ali sono di legno coperto di tela. Una pallottola che passa fra due correnti lascia solo un buco; una che trova il longherone o un tirante comincia una storia più lunga. Oltre i 370 chilometri all'ora la tela dell'ala si strappa, ma l'ossatura resta.
+"""
+
+[[sezioni]]
+titolo = "L'abitacolo"
+testo = """
+Gli strumenti sono pochi e stanno su una tavola di compensato: benzina, contagiri, altimetro, orologio. L'altimetro italiano del 1917 gira a rovescio. In alto a destra una piccola campana di vetro mostra il battito dell'olio: quando smette di pulsare restano pochi minuti.
+
+La Vickers sta sopra la carenatura, proprio davanti agli occhi. Si può sbloccare in volo, tirando la leva col guanto.
+"""
+
+[[sezioni]]
+titolo = "Fonti che non vanno d'accordo"
+testo = """
+Il peso a vuoto va da 400 a 430 chili secondo chi scrive, la tangenza da 6.000 a 6.400 metri. Il simulatore usa 407 chili e 6.000 metri. Dei fattori di carico esiste solo il calcolo di un privato: nessuna prova statica trovata.
+"""

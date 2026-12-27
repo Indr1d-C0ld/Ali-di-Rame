@@ -1,0 +1,87 @@
+titolo = "Sopwith F.1 Camel"
+occhiello = "CACCIA BRITANNICO"
+capitolo = "Aerei"
+ordine = 13
+scheda = "aerei/sopwith_camel"
+dati = [
+  ["Superficie delle ali", "21,46 m²", "F"],
+  ["Apertura alare", "8,53 m; 8,57 per Flight", "F"],
+  ["Peso a pieno carico", "659 kg; 720 con le bombe", "F"],
+  ["Squadroni in Italia", "tre: 28, 45 e 66", "F"],
+  ["In Italia il 31 ottobre 1918", "75 col motore Clerget", "F"],
+  ["Bombe, se servono", "quattro Cooper da 20 libbre", "F"],
+  ["Fattore di carico", "7 g: è una stima", "S"],
+]
+viste = [
+  { tipo = "aereo", che = "sopwith_camel", come = "campo", testo = "Un Camel del 28 Squadron a Grossa: bruno PC10 sopra, tela chiara sotto, il quadrato bianco del reparto." },
+  { tipo = "aereo", che = "sopwith_camel", come = "volo", testo = "In volo. L'ala alta è piatta, la bassa sale verso le punte: così la fabbrica si semplificò il lavoro." },
+  { tipo = "aereo", che = "sopwith_camel", come = "muso", testo = "Motore, armi, pilota e benzina stanno tutti in due metri. La gobba di lamiera sulle due Vickers gli diede il nome." },
+  { tipo = "aereo", che = "sopwith_camel#barker", come = "fianco", testo = "Il B6313 di William Barker ai tempi del 66 Squadron: muso nero, fasce, un cuore trafitto sulla deriva." },
+  { tipo = "aereo", che = "sopwith_camel#sq66", come = "coda", testo = "Il 66 Squadron: una barra bianca davanti alla coccarda, una coricata dietro." },
+  { tipo = "aereo", che = "sopwith_camel", come = "nudo", testo = "Senza tela: il peso è tutto davanti. Nel piano centrale si vede il foro per guardare in su." },
+  { tipo = "danno", che = "sopwith_camel", come = "olio", testo = "Tranciato il tubo dell'olio. Il ricino va dove va il vento, cioè sul pilota." },
+  { tipo = "danno", che = "sopwith_camel", come = "fori", testo = "Dopo un incontro andato male." },
+  { tipo = "cabina", che = "sopwith_camel", testo = "L'abitacolo. Che strumenti c'erano lo dice Flight nel 1918; il posto esatto di ognuno è in parte una stima.", segni = [[0.358, 0.8, "contagiri"], [0.642, 0.8, "anemometro, miglia l'ora"], [0.738, 0.811, "altimetro, migliaia di piedi"], [0.812, 0.822, "orologio"], [0.273, 0.8, "aria, libbre"], [0.215, 0.793, "benzina, galloni"], [0.215, 0.9, "pulsometro dell'olio"], [0.5, 0.733, "bussola"], [0.33, 0.92, "interruttori dei magneti"], [0.627, 0.611, "culatta della Vickers"], [0.5, 0.31, "cannocchiale Aldis"], [0.575, 0.38, "mirino ad anello"]] },
+  { tipo = "grafico", che = "salita:sopwith_camel", testo = "I tempi di salita degli aerei, dai fogli dei dati." },
+]
+vedi = ["clerget_9b", "vickers", "duelli", "reparti", "hanriot_hd1", "spad7", "albatros_d3_oef153", "vite", "confronto_aerei"]
+fonti = [
+  "Flight, 12 settembre 1918, pp. 1019-1020, The Sopwith Camel, con disegni quotati: brenthugh.com/flightgear",
+  "Their Flying Machines, Sopwith F.1 Camel (King; Mason; Bruce): flyingmachines.ru/Site2/Crafts/Craft25445.htm",
+  "Wikipedia, Sopwith Camel: en.wikipedia.org/wiki/Sopwith_Camel",
+  "Wikipedia, William George Barker: en.wikipedia.org/wiki/William_George_Barker",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+I britannici arrivarono sul Piave nel novembre del 1917, dopo Caporetto, e portarono tre squadroni di Camel. Era il caccia più maneggevole del fronte, e il più difficile.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+Pilota, motore, armi e serbatoi stanno uno addosso all'altro. Un aereo così gira in un fazzoletto, ma non sta mai fermo da solo: tenete sempre la mano sulla barra.
+
+Il motore rotativo è un grosso giroscopio. In virata a destra il muso cade e il Camel perde quota; a sinistra il muso sale. A destra gira più in fretta. Se si tira troppo va in stallo di colpo, un'ala cade, e comincia la vite.
+"""
+
+[[sezioni]]
+titolo = "Dove conviene combattere"
+testo = """
+In basso. Sotto i millecinquecento metri nessun nemico lo segue nel cerchio. In alto l'Albatros è più veloce e sale meglio: lassù chi vola il Camel deve farsi venire addosso, o avere il sole alle spalle.
+"""
+
+[[sezioni]]
+titolo = "Il manettino"
+testo = """
+Oltre alla leva dell'aria ce n'è una fine per la benzina. Al decollo la miscela è ricca; salendo bisogna toglierne, o il motore soffoca. Chi se ne scordava appena staccato da terra restava senza forza sopra gli alberi.
+
+Di solito ci pensa il pilota, a orecchio. Con F6 e F7 la tenete voi: più povera, più ricca. In fondo alla corsa, un altro colpo la restituisce al pilota.
+"""
+
+[[sezioni]]
+titolo = "Le armi e i mirini"
+testo = """
+Due Vickers davanti al viso, coi comandi che le fanno sparare attraverso l'elica. Fra le due c'è il cannocchiale Aldis: non ingrandisce, mostra un cerchio. Sull'arma di destra c'è anche l'anello di ferro. Se un'arma si inceppa, la manovella è a portata di mano.
+"""
+
+[[sezioni]]
+titolo = "Le bombe"
+testo = """
+Per una colonna o per un campo si possono appendere quattro bombe da 20 libbre sotto la fusoliera. Bisogna chiederle: si scelgono sull'ordine. Il 15 giugno 1918 il 45 Squadron le sganciò da una quindicina di metri.
+"""
+
+[[sezioni]]
+titolo = "I segni"
+testo = """
+Il 28 portava un quadrato bianco, il 66 due barre. Del segno del 45 non abbiamo trovato una descrizione sicura: qui i suoi Camel non ne hanno. Quelli del B6313 vengono da fotografie, e cambiarono più volte.
+"""
+
+[[sezioni]]
+titolo = "Dove le fonti litigano"
+testo = """
+Sull'apertura, otto metri e cinquantatré o cinquantasette. Sulla velocità, che cambia col motore e con l'elica. La quota a cui il Camel cominciava a perdere contro l'Albatros è il giudizio di chi c'era, non una misura.
+"""

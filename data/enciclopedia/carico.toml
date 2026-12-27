@@ -1,0 +1,49 @@
+titolo = "Il carico"
+occhiello = "OGNI CHILO SI PAGA IN SALITA"
+capitolo = "Volo e danni"
+ordine = 47
+dati = [
+  ["Hanriot, da pieno a mezzo serbatoio", "da 606 a 576 kg", "C"],
+  ["Fino a 2.000 metri", "da 6,4 a 5,9 minuti", "C"],
+  ["Tangenza", "da 6.501 a 6.856 metri", "C"],
+  ["Velocità massima", "uno o due km/h di differenza", "C"],
+]
+viste = [
+  { tipo = "grafico", che = "salita", testo = "La salita è la prima cosa che il peso porta via." },
+  { tipo = "aereo", che = "hanriot_hd1", come = "nudo", testo = "Benzina e nastri stanno vicino al baricentro, ma non esattamente lì." },
+]
+vedi = ["struttura", "fuoco", "bombe", "le_prieur"]
+fonti = [
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+F6, dagli ordini o dalla carriera, apre il foglio di carico: benzina, nastri, tipo di pallottole, bombe, peso di chi pilota. Accanto c'è quello che la fisica ne ricava, a confronto col carico di regola.
+"""
+
+[[sezioni]]
+titolo = "Che cosa si guadagna"
+testo = """
+Un aereo leggero stacca prima, sale meglio, arriva più in alto e gira più stretto. La velocità in piano quasi non cambia: quella la fanno il motore e la resistenza.
+"""
+
+[[sezioni]]
+titolo = "Che cosa si paga"
+testo = """
+Minuti di volo e colpi da sparare. La rotta è scritta sul foglio: se la benzina non basta, con mezz'ora di riserva, il conto è in rosso. E un serbatoio a mezzo ha sopra la benzina i suoi vapori.
+"""
+
+[[sezioni]]
+titolo = "Il baricentro"
+testo = """
+Il peso che si toglie sposta l'equilibrio. Pochi centimetri indietro e il muso vuole salire, pochi avanti e vuole scendere. Durante il volo cambia ancora, man mano che serbatoi e nastri si vuotano.
+"""
+
+[[sezioni]]
+titolo = "Che cosa è stimato"
+testo = """
+Non abbiamo trovato una fonte che dica quanta scelta avesse davvero un pilota. Le miscele dei nastri sono stime.
+"""

@@ -1,0 +1,14 @@
+# Thrustmaster TCA Quadrant Airbus. Assi e tasti si contano da uno, come sull'apparecchio.
+nome = "Thrustmaster TCA Quadrant Airbus"
+nota = "Le due leve del gas: comanda la più avanti. Si usa insieme alla barra."
+pad = false
+provato = false
+sagoma = "manetta"
+vibrazione = 0.0
+usb = ["044f:0407"]
+parole = ["tca q-eng", "tca quadrant"]
+
+[assi]
+manetta = { da = "asse 1 -", zona = 0.03, curva = 0.0, corsa = 1.0 }
+
+[tasti]

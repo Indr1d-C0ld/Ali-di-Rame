@@ -1,0 +1,46 @@
+titolo = "Ponti e passerelle sul Piave"
+occhiello = "LEGNO SULL'ACQUA"
+capitolo = "Bersagli"
+ordine = 30
+dati = [
+  ["Ponti preparati", "circa sessanta, giugno 1918", "F"],
+  ["Piena del Piave", "massima il 18 giugno", "F"],
+  ["Campate spezzate", "quattro o cinque per missione riuscita", "C"],
+]
+viste = [
+  { tipo = "ponte", che = "loro", testo = "Una passerella austro-ungarica, coi rinforzi che passano." },
+  { tipo = "foto", che = "ponte_piave.bmp 0.9", come = "Esercito italiano, 27 ottobre 1918 · CC BY 2.5", testo = "Ponte di barche italiano sul Piave, nei giorni di Vittorio Veneto. La corrente si vede." },
+  { tipo = "ponte", che = "loro", come = "colpito", testo = "Una bomba fra le barche." },
+  { tipo = "ponte", che = "nostro", testo = "Un ponte italiano." },
+]
+vedi = ["solstizio", "bombe", "piave", "nido"]
+fonti = [
+  "Wikipedia, Battaglia del solstizio: it.wikipedia.org/wiki/Battaglia_del_solstizio",
+  "Wikipedia, Second Battle of the Piave River: en.wikipedia.org/wiki/Second_Battle_of_the_Piave_River",
+  "Il Fronte del Cielo, solstizio, ultima estate, ricognizione: ilfrontedelcielo.it",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Il 15 giugno 1918 l'esercito austro-ungarico passò il Piave in più punti, da Falzè a San Donà. Tutto quello che gli serviva, pane, granate, feriti da riportare, doveva attraversare il fiume su ponti di barche e passerelle larghe quanto un uomo.
+"""
+
+[[sezioni]]
+titolo = "Bombe e piena"
+testo = """
+Gli aerei le bombardarono di continuo. Il 18 il fiume si gonfiò e portò via buona parte di quelle rimaste. Il 20 arrivò l'ordine di tornare indietro, e nella notte fra il 22 e il 23 gli ultimi ripassarono.
+"""
+
+[[sezioni]]
+titolo = "Come si spezza"
+testo = """
+Il ponte è fatto di campate appoggiate su barche ancorate. Una bomba vicina ne sfonda una o due, e il tratto accanto resta appeso. Un colpo in acqua a quaranta metri alza solo uno spruzzo.
+"""
+
+[[sezioni]]
+titolo = "Come si attacca"
+testo = """
+Per il lungo, a trecento metri, col vento in faccia se si può. Sulle due rive ci sono mitragliatrici.
+"""

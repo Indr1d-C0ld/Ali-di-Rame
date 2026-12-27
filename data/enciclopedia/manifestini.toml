@@ -1,0 +1,37 @@
+titolo = "I manifestini"
+occhiello = "CARTA DAL CIELO"
+capitolo = "Storia"
+ordine = 54
+dati = [
+  ["Lanciati, con ogni mezzo", "circa 60 milioni, 15 maggio - 1° novembre 1918", "F"],
+  ["Un foglio scende a", "circa un metro al secondo", "C"],
+  ["Un pacco", "2.500 fogli", "S"],
+]
+viste = [
+  { tipo = "lancio", che = "fogli", testo = "I pacchi si aprono nel vento dell'elica." },
+]
+vedi = ["vienna", "informatori", "reparti"]
+fonti = [
+  "Musei della Difesa, The Secret War on the Italian Front, p. 174 e 257: musei.difesa.it",
+  "Wikipedia, Volo su Vienna: it.wikipedia.org/wiki/Volo_su_Vienna",
+  "Un giornale neozelandese del 29 giugno 1918: paperspast.natlib.govt.nz/newspapers/MT19180629.2.9",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Nell'esercito austro-ungarico si parlavano una decina di lingue. Dalla primavera del 1918 gli italiani scrissero ai soldati cechi, polacchi, croati e romeni nella loro, per convincerli che quella guerra non era la loro. La carta arrivava con gli aerei o dentro proiettili fatti apposta.
+"""
+
+[[sezioni]]
+titolo = "Dove finiscono"
+testo = """
+Un foglio che scende piano va dove vuole il vento. Da cinquecento metri sta in aria otto minuti, e con un vento di cinque metri al secondo atterra due chilometri e mezzo più in là. O si vola bassi, o si lascia tutto molto prima.
+"""
+
+[[sezioni]]
+titolo = "Dall'altra parte"
+testo = """
+Anche gli austro-ungarici ne lanciavano, in italiano. Un giornale del giugno 1918 racconta di aviatori, di mortai e di mucchi di fogli lasciati di notte fra le due linee. Quanti fossero non l'ho trovato.
+"""

@@ -1,0 +1,31 @@
+titolo = "Avorio-Prassone"
+occhiello = "PALLONE FRENATO ITALIANO"
+capitolo = "Bersagli"
+ordine = 20
+dati = [
+  ["Progetto", "1915", "F"],
+  ["Impennaggi", "tre, gonfi d'aria", "F"],
+  ["Volume, vento massimo", "non trovati", "S"],
+]
+viste = [
+  { tipo = "pallone", che = "avorio", testo = "Più tondo del Drachen, con tre impennaggi." },
+  { tipo = "pallone", che = "avorio", come = "cesta", testo = "La cesta." },
+  { tipo = "pallone", che = "avorio", come = "fuoco", testo = "Anche i nostri bruciano." },
+]
+vedi = ["drachen", "paracadute"]
+fonti = [
+  "Wikipedia, Avorio-Prassone kite balloon: en.wikipedia.org/wiki/Avorio-Prassone_kite_balloon",
+  "Wikipedia, Kite balloon: en.wikipedia.org/wiki/Kite_balloon",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Italiano, disegnato nel 1915 dagli ufficiali Avorio e Prassone. È più tondo dei concorrenti e porta tre impennaggi gonfi disposti a stella, che lo tengono fermo anche col vento.
+"""
+
+[[sezioni]]
+titolo = "Dal punto di vista di chi vola"
+testo = """
+Se volate con l'Hanriot è una cosa vostra: difenderlo vuol dire restargli attorno, più in alto, e guardare verso il sole. Se volate con l'Albatros vale quello che è scritto alla voce Drachen.
+"""

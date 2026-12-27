@@ -1,0 +1,45 @@
+titolo = "Hiero da 230 cavalli"
+occhiello = "SEI CILINDRI IN LINEA, AUSTRO-UNGARICO"
+capitolo = "Motori"
+ordine = 42
+dati = [
+  ["Cilindri", "6 in linea", "F"],
+  ["Potenza", "230 CV a 1.650 giri", "F"],
+  ["Peso a secco", "329,5 kg", "F"],
+  ["Benzina a tutto gas", "circa 52 kg l'ora", "S"],
+]
+viste = [
+  { tipo = "aereo", che = "ufag_c1", come = "motore", testo = "Sull'UFAG: cilindri scoperti, sei scarichi a sinistra, l'aspirazione dall'altra parte." },
+  { tipo = "aereo", che = "phonix_c1", come = "motore", testo = "Sul Phönix C.I: gli stessi cilindri, con sei silenziatori a tromba." },
+  { tipo = "aereo", che = "ufag_c1", come = "moto", testo = "Lo Hiero si scalda a terra." },
+  { tipo = "danno", che = "ufag_c1", come = "acqua", testo = "Forato il radiatore. Sta in alto, in piena aria: è un bersaglio facile." },
+]
+vedi = ["phonix_d2", "ufag_c1", "hiero_200", "austro_daimler", "benz_bz4", "liquidi"]
+fonti = [
+  "Their Flying Machines, UFAG C.I (Grosz, Haddow e Schiemer; Keimel; Kondratiev; Hauke): flyingmachines.ru/Site2/Crafts/Craft224314.htm",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Lo Hiero prende il nome da Otto Hieronimus, pilota e costruttore di automobili da corsa prima della guerra. Quello da duecentotrenta cavalli, sull'UFAG, spinge un aereo di poco più di una tonnellata: per un biposto del 1918 è molto.
+"""
+
+[[sezioni]]
+titolo = "Rispetto agli altri"
+testo = """
+Dà quasi la stessa potenza del Benz del Brandenburg pesando quaranta chili in meno. La differenza la si sente in salita, più che in velocità.
+"""
+
+[[sezioni]]
+titolo = "Sul caccia"
+testo = """
+Nell'estate del 1918 finì anche sul Phönix D.IIa, la serie 422. In salita si sente subito; circa un quinto di quegli aerei uscì però col motore da duecento.
+"""
+
+[[sezioni]]
+titolo = "Il punto debole"
+testo = """
+Il solito: l'acqua. La cassetta sull'ala raffredda bene e pende poco, ma un colpo da davanti la trova. Al suo posto si provarono due radiatori ai lati della fusoliera, le «orecchie», e furono scartati.
+"""

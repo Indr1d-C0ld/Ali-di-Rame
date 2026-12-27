@@ -1,0 +1,31 @@
+# Logitech Flight System G940 e WingMan. Assi e tasti si contano da uno, come sull'apparecchio.
+nome = "Logitech G940 e WingMan"
+nota = "Con la G940 anche manetta e pedaliera sono sullo stesso cavo. L'ordine di torsione e manetta cambia da modello a modello e qui non è stato provato: se non torna, G guida comando per comando."
+pad = false
+provato = false
+sagoma = "hotas"
+vibrazione = 0.0
+usb = ["046d:c287", "046d:c201", "046d:0200"]
+parole = ["g940", "wingman"]
+
+[assi]
+rollio = { da = "asse 1 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+beccheggio = { da = "asse 2 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+imbardata = { da = "asse 3 +", zona = 0.08, curva = 0.35, corsa = 1.0 }
+manetta = { da = "asse 4 -", zona = 0.03, curva = 0.0, corsa = 1.0 }
+
+[tasti]
+fuoco = ["tasto 1"]
+bomba = ["tasto 2"]
+taglia = ["tasto 3"]
+vista = ["tasto 4"]
+ginocchio = ["tasto 5"]
+motore = ["tasto 6"]
+posto = ["tasto 7"]
+sopra = ["cappello 1 su"]
+strumenti = ["cappello 1 giù"]
+sinistra = ["cappello 1 sinistra"]
+destra = ["cappello 1 destra"]
+
+[nomi]
+1 = "grilletto"

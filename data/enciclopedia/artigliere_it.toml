@@ -1,0 +1,29 @@
+titolo = "Artigliere italiano"
+occhiello = "SERVENTE AL PEZZO CONTRAEREO"
+capitolo = "Uomini"
+ordine = 20
+dati = [
+  ["Mostrine", "nere, con la stelletta", "F"],
+  ["Serventi del 75/27 C.K.", "otto", "F"],
+]
+viste = [
+  { tipo = "uomo", che = "artigliere_it", testo = "L'artigliere, con le mostrine nere." },
+  { tipo = "mezzo", che = "autocannone_75_27_ck", come = "servizio", testo = "Al lavoro sull'autocannone." },
+]
+vedi = ["autocannone_75_27_ck", "fante_it"]
+fonti = [
+  "Catalogo generale dei beni culturali, giubba da ufficiale d'artiglieria: sigecweb.beniculturali.it",
+  "Forum War Thunder, 75/27 C.K. su Ceirano: forum.warthunder.com",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Il panno è quello della fanteria, le mostrine sono nere. Il lavoro è diverso: ripetere lo stesso gesto, in fretta e senza sbagliare, mentre sopra la testa passa quello a cui si spara.
+"""
+
+[[sezioni]]
+titolo = "Ruoli"
+testo = """
+Autista, comandante, quattro cannonieri, due graduatori. I graduatori girano l'anello della spoletta sul tempo che il comandante grida: un secondo di errore sposta lo scoppio di oltre duecento metri.
+"""

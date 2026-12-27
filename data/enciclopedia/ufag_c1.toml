@@ -1,0 +1,86 @@
+titolo = "UFAG C.I"
+occhiello = "RICOGNITORE VELOCE AUSTRO-UNGARICO, SERIE 161"
+capitolo = "Aerei"
+ordine = 41
+scheda = "aerei/ufag_c1"
+dati = [
+  ["Superficie delle ali", "26,3 m²", "F"],
+  ["Aperture alari", "9,50 e 9,40 m", "F"],
+  ["Lunghezza", "7,41 m", "F"],
+  ["Peso a vuoto e carico", "750 e 1.150 kg", "F"],
+  ["Accettati entro ottobre 1918", "166: 126 UFAG e 40 Phönix", "F"],
+  ["Al fronte il 1° agosto 1918", "76", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "ufag_c1", come = "campo", testo = "La 161.106 della Flik 4/D a Gajarine, settembre 1918: mimetica a gradini, muso di lamiera nuda, ruote rosse e bianche." },
+  { tipo = "aereo", che = "ufag_c1", come = "volo", testo = "In volo. Una sola campata, montanti di tubo d'acciaio, due uomini vicini." },
+  { tipo = "aereo", che = "ufag_c1", come = "motore", testo = "Sei scarichi corti, ognuno per conto suo. Il radiatore è una cassetta sul bordo dell'ala." },
+  { tipo = "aereo", che = "ufag_c1", come = "coda", testo = "La coda delle macchine dalla 161.91 in poi: una piccola deriva fissa e un timone semplice." },
+  { tipo = "aereo", che = "ufag_c1@19180610", come = "volo", testo = "Com'era a giugno: esagoni di cinque colori, niente deriva, il timone a virgola. È la 161.37." },
+  { tipo = "aereo", che = "ufag_c1", come = "nudo", testo = "Senza pelle: il serbatoio dietro il motore, i due sedili, la mitragliatrice sepolta in basso a sinistra." },
+  { tipo = "danno", che = "ufag_c1", come = "cerchio", testo = "In picchiata con l'arma di traverso: il cerchio di legno, già allentato, se ne va nel vento." },
+  { tipo = "danno", che = "ufag_c1", come = "fori", testo = "Dopo un attacco da dietro." },
+  { tipo = "cabina", che = "ufag_c1", testo = "L'abitacolo. La disposizione della tavola è una stima: fotografie dell'interno non ne abbiamo trovate.", segni = [[0.408, 0.826, "contagiri"], [0.592, 0.826, "altimetro, km"], [0.5, 0.774, "orologio"], [0.704, 0.848, "acqua"], [0.773, 0.878, "benzina"], [0.283, 0.837, "olio"], [0.223, 0.856, "aria"], [0.348, 0.92, "otturatore"], [0.63, 0.918, "leve delle bombe"], [0.5, 0.17, "radiatore"]] },
+  { tipo = "cabina", che = "ufag_c1", come = "dietro", testo = "Il posto dell'osservatore: un cerchio largo, di legno, tenuto da poche staffe." },
+  { tipo = "lancio", che = "tubus", testo = "Con l'aereo perduto si va giù col Tubus: prima l'osservatore, poi il pilota." },
+  { tipo = "grafico", che = "salita:ufag_c1", testo = "I tempi di salita degli aerei." },
+]
+vedi = ["hiero_230", "brandenburg_c1", "phonix_c1", "schwarzlose", "osservatore", "fotografia", "paracadute", "reparti", "confronto_aerei"]
+fonti = [
+  "Their Flying Machines, UFAG C.I (Grosz, Haddow e Schiemer; Keimel; Kondratiev; Hauke): flyingmachines.ru/Site2/Crafts/Craft224314.htm",
+  "Wikipedia, Austro-Hungarian Aviation Troops: en.wikipedia.org/wiki/Austro-Hungarian_Aviation_Troops",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Doveva prendere il posto del Brandenburg C.I: più piccolo, più leggero, molto più svelto. È un biposto grande quasi come un caccia, e ne ha la velocità. Arrivò al fronte nella primavera del 1918, in meno di duecento esemplari, e lo ebbero una trentina di compagnie.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+Pronto ai comandi e veloce: un caccia italiano gli resta dietro solo se parte da più in alto. In cambio chiede attenzione. In salita il muso ogni tanto si impenna da solo, senza avvisare; regolare i tiranti non serviva. Si tiene la barra un filo avanti e non si sale mai al minimo della velocità.
+
+Sopra i quattromila metri non sta fermo nemmeno in piano. Per le fotografie da molto in alto gli equipaggi preferivano il Phönix C.I.
+"""
+
+[[sezioni]]
+titolo = "Il cerchio dell'osservatore"
+testo = """
+La mitragliatrice di dietro gira su un cerchio di legno largo e leggero. Nell'agosto 1918 la Flik 22/K e la 67/DS raccontarono che si strappava: per il vento, per le vibrazioni, per una posata un poco dura. Ci fu un ferito grave.
+
+Nel simulatore si consuma. Lo provano le picchiate con l'arma messa di traverso, e le botte a terra. Quando si legge che si è allentato, conviene rallentare e riportare la canna verso la coda. Se se ne va, dietro non c'è più arma.
+"""
+
+[[sezioni]]
+titolo = "La schiena"
+testo = """
+Sui campi cattivi le fusoliere si spezzavano. Una posata normale non fa niente. Ma se cede il carrello, di solito cede anche lei, dietro l'osservatore.
+"""
+
+[[sezioni]]
+titolo = "Due code"
+testo = """
+Le prime macchine non avevano deriva: solo un timone tondo, che sporgeva davanti al suo asse. Dalla 161.91, nel giugno 1918, arrivarono una piccola pinna fissa e un timone semplice. Nel simulatore si cambia il primo luglio; la data ai reparti è una stima.
+"""
+
+[[sezioni]]
+titolo = "Le bombe"
+testo = """
+Dodici da dodici chili, sei sotto ogni ala bassa. Partono una per parte, dall'esterno. Con tutte a bordo i primi mille metri chiedono cinque minuti, invece di quattro, e oltre i tremila quasi non sale più. Sganciate le bombe, torna se stesso. Anche il decollo si allunga: cento metri di prato in più.
+"""
+
+[[sezioni]]
+titolo = "Il Tubus"
+testo = """
+Sul fondo della fusoliera c'era posto per due paracadute. Salvarono almeno tre aviatori. In missione si preme Backspace due volte: esce l'osservatore, poi il pilota. L'aereo è perduto, e chi scende di là dalla linea è prigioniero.
+"""
+
+[[sezioni]]
+titolo = "I nostri colori"
+testo = """
+La 161.106 è ricostruita da fotografie e profili. La 161.37, a giugno, pure. Le tinte esatte sono una stima.
+"""

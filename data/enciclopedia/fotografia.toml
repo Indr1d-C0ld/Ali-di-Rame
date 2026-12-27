@@ -1,0 +1,52 @@
+titolo = "La ricognizione fotografica"
+occhiello = "DODICI LASTRE IN FILA"
+capitolo = "Bersagli"
+ordine = 50
+dati = [
+  ["Lastre italiane", "13 × 18 cm, di vetro", "F"],
+  ["Sovrapposizione per il rilievo", "almeno il 60 %", "F"],
+  ["Lastre per missione, qui", "dodici, ne bastano otto", "S"],
+  ["Quota", "2.200 m", "S"],
+  ["Terreno su una lastra", "1.140 × 1.580 m da 2.200 m", "C"],
+]
+viste = [
+  { tipo = "lastra", che = "batteria loro", testo = "Una stampa a contatto da 2.200 metri. C'è una batteria: si vede?" },
+  { tipo = "lastra", che = "batteria loro", come = "7", testo = "La stessa batteria sotto la lente. Le piazzole sono cerchi, i sentieri le legano." },
+  { tipo = "aereo", che = "saml_s2", come = "volo", testo = "In rotta sulla striscia, diritto e in piano." },
+  { tipo = "luogo", che = "45.719 12.472", come = "2200 600 40", testo = "Ponte di Piave da duemiladuecento metri, come lo vede l'occhio." },
+]
+vedi = ["macchina_aerea", "retrovie", "osservatore", "saml_s2", "brandenburg_c1", "tiro_contraereo", "reparti"]
+fonti = [
+  "H. E. Ives, Airplane Photography, 1920: gutenberg.org/ebooks/53508",
+  "Il Fronte del Cielo, solstizio, ultima estate, ricognizione: ilfrontedelcielo.it",
+  "Musei della Difesa, The Secret War on the Italian Front, p. 174 e 257: musei.difesa.it",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Una batteria ben nascosta non si vede a occhio. Si vede confrontando la fotografia di oggi con quella di ieri: un sentiero nuovo, un'ombra che non c'era, erba bruciata davanti alle bocche.
+"""
+
+[[sezioni]]
+titolo = "Come si fa"
+testo = """
+Si sorvola il bersaglio con la macchina puntata in giù, tenendo rotta, quota e ali in piano per tutto il tempo: due o tre minuti che sembrano molti di più.
+
+Lo stesso pezzo di terreno deve stare su due lastre. Guardandole insieme, una per occhio, le cose si alzano dal foglio. Una rete mimetica vista dall'alto è un prato; in rilievo è un prato con una gobba.
+"""
+
+[[sezioni]]
+titolo = "Che cosa rovina una lastra"
+testo = """
+Un'ala giù, e viene storta. Una scossa mentre l'otturatore è aperto, e viene mossa. Troppa luce, poca luce. Una nube davanti: quello che c'è sotto non lo legge nessuno, il resto della lastra sì.
+"""
+
+[[sezioni]]
+titolo = "Dopo il ritorno"
+testo = """
+Le fotografie valgono solo se arrivano a casa. Nel rapporto di volo il tasto L le mette sul tavolo: si sfogliano, si guardano con la lente, si incollano una accanto all'altra. In rosso c'è quello che ha trovato l'ufficio fotografico. Dove non ha segnato niente potete cercare voi.
+
+Le batterie finte si riconoscono solo in rilievo: le piazzole ci sono, i cannoni no.
+"""

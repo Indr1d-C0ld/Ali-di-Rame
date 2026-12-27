@@ -1,0 +1,39 @@
+titolo = "Hiero da 200 cavalli"
+occhiello = "SEI CILINDRI IN LINEA, AUSTRO-UNGARICO"
+capitolo = "Motori"
+ordine = 41
+dati = [
+  ["Cilindri", "6 in linea", "F"],
+  ["Potenza", "200 CV", "F"],
+  ["Giri a piena potenza", "1.400", "S"],
+  ["Benzina a tutto gas", "circa 43 kg l'ora", "S"],
+]
+viste = [
+  { tipo = "aereo", che = "phonix_d2", come = "motore", testo = "Sul Phönix D.II, su un castello che a maggio 1918 cedeva." },
+  { tipo = "aereo", che = "phonix_d1", come = "motore", testo = "Sul Phönix. Aspira da destra e scarica a sinistra, un tubo per cilindro." },
+  { tipo = "aereo", che = "phonix_d1", come = "moto", testo = "Al minimo, coi tacchi alle ruote. Invio per ingrandire e ascoltare." },
+  { tipo = "danno", che = "phonix_d1", come = "acqua", testo = "Un foro nella cassetta, e l'acqua se ne va sopra la testa del pilota." },
+]
+vedi = ["phonix_d2", "phonix_d1", "hiero_230", "austro_daimler", "liquidi"]
+fonti = [
+  "Their Flying Machines, Phönix D.I/D.II/D.III (Grosz, Haddow e Schiemer; Kondratiev; Keimel; Hauke): flyingmachines.ru/Site2/Crafts/Craft25510.htm",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Il fratello minore dello Hiero dell'UFAG. Mosse il Phönix D.I e altri aerei della Duplice Monarchia.
+"""
+
+[[sezioni]]
+titolo = "Tre serie, tre fabbriche"
+testo = """
+Il primo numero della matricola dice la serie del motore. I Phönix 128 hanno lo Hiero della casa, i 228 quello costruito dalla Fiat, i 328 una terza partita. Sotto il cofano la differenza non si vede.
+"""
+
+[[sezioni]]
+titolo = "Accanto alle armi"
+testo = """
+Sul Phönix le mitragliatrici stanno contro il basamento, al caldo e fuori portata. Nel gelo è un vantaggio: l'olio delle armi gela più tardi. Nelle altre stagioni no.
+"""

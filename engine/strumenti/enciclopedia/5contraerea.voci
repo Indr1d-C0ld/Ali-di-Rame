@@ -1,0 +1,144 @@
+@@ tiro_contraereo | Il tiro contraereo | COLPIRE DOVE L'AEREO NON È ANCORA | Contraerea | 10
+D: Colpi per aereo, 1914 | 11.500, media tedesca | F
+D: Colpi per aereo, 1918 | 5.040, media tedesca | F
+D: Colpi per aereo, simulatore | circa 5.000, su chi vola diritto fra 1.500 e 3.000 m | C
+D: Tempo di volo a 2.000 m | da 5 a 8 secondi | C
+V: scoppio | nero ekrasit bianco |  | Tre scoppi: shrapnel, granata al tritolo, granata all'ekrasit.
+V: foto | pezzo_contraereo.bmp 0.75 | K.u.k. Kriegspressequartier, 20 marzo 1918 · pubblico dominio | Un pezzo da campagna contro gli aerei, sul Piave: la coda sta in una buca, così la bocca guarda in su.
+V: mezzo | cannone_8cm_m5_8 | servizio | Un pezzo austro-ungarico fa fuoco.
+V: foto | avvistatori_gradiscutta.bmp 0.8 | K.u.k. Kriegspressequartier, 29 agosto 1917 · pubblico dominio | Avvistatori a Gradiscutta: un binocolo, un lungo cannocchiale, e molta pazienza.
+V: grafico | quote |  | Fin dove arrivano i pezzi, e gli aerei che cercano di evitarli.
+R: shrapnel granata nubi cannone_8cm_m5_8 autocannone_75_27_ck m14_r
+F: aa m5 mod doss
+# 
+Una granata impiega diversi secondi per salire a duemila metri. In quel tempo un aereo fa trecento metri. Chi comanda il pezzo non mira all'aereo, ma a un punto vuoto dove l'aereo dovrebbe arrivare se continuasse diritto.
+# Tre numeri da indovinare
+Quota, velocità, rotta. Ognuno è stimato a occhio o con uno strumento semplice, e ognuno porta un errore. Da questi si ricavano l'alzo, la direzione e il tempo della spoletta, che un servente gradua a mano prima di caricare. Poi passano ancora i secondi del caricamento.
+# Come ci si difende
+Cambiando qualcosa. Basta una virata dolce ogni dieci secondi, cento metri di quota in più o in meno, un po' di gas tolto. Le nuvolette compaiono dove si sarebbe stati.
+Chi fotografa non può farlo: deve volare diritto e in piano. È per questo che la ricognizione era il mestiere peggiore.
+# Bassi e vicini
+Un pezzo da campagna sul suo perno gira circa ventidue gradi al secondo. Un aereo a cento metri di quota che passa a poche centinaia di metri lo supera: contro di lui servono le mitragliatrici. Non è una buona notizia per chi vola a cento metri.
+# Quanti aerei abbattono
+Pochi. Le medie tedesche dicono migliaia di colpi per ciascuno. Ma ne disturbano molti, li fanno salire, rovinano le fotografie e indicano ai caccia amici, con le nuvolette, dove guardare.
+
+@@ shrapnel | Shrapnel | UN FUCILE CHE SI APRE IN CIELO | Contraerea | 20
+D: Carica | 80 g di polvere nera nel fondello | F
+D: Pallette | piombo, circa 11 g ciascuna | F
+D: Effetto | un cono in avanti, quasi niente di lato | F
+V: proietto | shrapnel |  | In sezione: la polvere spinge fuori le pallette in avanti, come da una canna.
+V: scoppio | bianco |  | La nuvoletta bianca e tonda della polvere nera.
+V: scoppio | bianco nero |  | A confronto con una granata.
+R: tiro_contraereo granata nubi
+F: shr ham aa
+# 
+Il proietto non si frantuma: è una canna corta che vola. Al momento giusto la spoletta dà fuoco alla polvere nel fondello, e questa caccia fuori dalla bocca trecento pallette di piombo, che proseguono in avanti a rosa.
+# Perché in avanti
+Le pallette partono con la velocità del proietto più quella della polvere. Di lato e indietro non va quasi niente. Uno shrapnel che scoppia cento metri dietro l'aereo è solo fumo; uno che scoppia cinquanta metri davanti e sotto è pericoloso.
+# Il fumo
+La polvere nera fa un fumo bianco, denso, che si gonfia subito in una palla e poi si sfilaccia nel vento. Nelle munizioni russe catturate, usate anche dagli austro-ungarici, fra le pallette c'era qualcosa in più per rendere la nuvola più visibile.
+
+@@ granata | Granata dirompente | PARETE SPESSA, ESPLOSIVO, SCHEGGE | Contraerea | 30
+D: Esplosivo | circa 0,45 kg | F
+D: Ammonal, ekrasit | i due tipi austro-ungarici | F
+D: Tritolo | granate italiane e russe | S
+D: Rumore a 50 metri | 157 decibel di picco | C
+V: proietto | granata |  | In sezione: l'esplosivo rompe la parete in schegge.
+V: scoppio | nero |  | Fumo nero: il tritolo ha poco ossigeno e lascia carbonio.
+V: scoppio | ammonal ekrasit |  | Ammonal ed ekrasit fanno fumi diversi.
+V: scoppio | rosso |  | Il fumo rosso italiano: un solo testimone, di seconda mano.
+R: tiro_contraereo shrapnel nubi
+F: fuze rosso mod doss
+# 
+Qui è il guscio a fare male. L'esplosivo lo spezza in centinaia di schegge irregolari che partono in tutte le direzioni, soprattutto di fianco. Non serve che scoppi davanti: basta che scoppi vicino.
+# Quanto vicino
+A dieci metri è quasi sempre grave. A trenta dipende da quante schegge trovano qualcosa. A cinquanta si sente lo schiaffo dell'aria e di solito nient'altro. Molto vicino anche la pressione da sola rompe centine e strappa tela.
+# Il colore
+Il fumo dice che cosa c'era dentro. Tritolo: nero. Ekrasit, che è acido picrico: scuro, con una sfumatura giallastra. Ammonal: grigio. Le granate italiane nel simulatore fanno un fumo rosso, perché così le ricorda un testimone; è una fonte sola e di seconda mano, da prendere con cautela.
+
+@@ nubi | Le nubi degli scoppi | PERCHÉ NON CE NE SONO DUE UGUALI | Contraerea | 40
+D: Lampo | pochi centesimi di secondo | S
+D: Colpi che non scoppiano | circa 3 su cento | S
+D: Scoppi a metà | circa 8 su cento | S
+D: Nube visibile | per qualche minuto, col vento calmo | C
+V: scoppio | nero |  | Lo stesso tipo di granata, mai la stessa nuvola: la scena ricomincia da sola con un altro scoppio.
+V: scoppio | nero ekrasit bianco ammonal |  | Quattro cariche, quattro fumi.
+V: grafico | nube |  | Quanto si allarga la nube nel tempo, secondo la carica.
+R: granata shrapnel tiro_contraereo
+F: ham fuze mod doss
+# 
+Nel simulatore ogni scoppio nasce da un numero diverso. Decide quanti lobi ha la nube, da che parte si spezza il guscio, quanto fumo resta appeso alle schegge. Il resto lo fa la fisica.
+# Come nasce
+Prima il lampo, che di giorno quasi non si vede. Poi la nuvola calda si gonfia in fretta finché la sua pressione è uguale a quella dell'aria attorno. Conserva un po' della velocità del proietto, quindi si allunga nella direzione in cui andava. Le schegge più grosse tirano fuori fili di fumo.
+# Come muore
+È calda e sale per qualche secondo, rotolando su sé stessa. Poi il vento la porta via tutta intera e la turbolenza la dirada. Dentro una nuvola vera quasi non si distingue; con l'aria umida resta di più.
+Un aereo che ci passa in mezzo la taglia: la scia dell'elica e delle ali la apre in due riccioli.
+# Che cosa insegna
+Una fila di nuvolette ferme mostra dove la batteria ha creduto che foste negli ultimi minuti. Se si avvicinano sempre di più, è ora di cambiare qualcosa.
+
+@@ cannone_8cm_m5_8 | 8 cm M 5/8 contraereo | IL PEZZO AUSTRO-UNGARICO PIÙ COMUNE | Contraerea | 50 | mezzi/cannone_8cm_m5_8
+V: mezzo | cannone_8cm_m5_8 |  | Il pezzo nella sua piazzola di sacchi.
+V: mezzo | cannone_8cm_m5_8 | servizio | I serventi al lavoro: chi punta, chi gradua, chi carica.
+R: artigliere_au tiro_contraereo m14_r
+F: m5
+# 
+È il cannone da campagna del 1905, tolto dalle ruote e messo su un perno centrale perché possa girare tutt'intorno e guardare in alto fino a settantatré gradi. La canna è di bronzo autofrettato, una specialità austriaca; solo le ultime furono d'acciaio.
+# Che cosa può fare
+Otto, dieci colpi al minuto con i serventi al completo, fino a 3.900 metri di quota. La velocità iniziale è bassa: la granata sale lenta e l'aereo ha il tempo di andarsene.
+# I serventi
+Ognuno ha il suo compito: uno punta in direzione, uno in altezza, uno gradua la spoletta, uno carica, uno chiude l'otturatore, due portano le munizioni. Se ne manca uno gli altri lo sostituiscono, e il pezzo rallenta. Con quattro uomini in meno spara quattro colpi al minuto invece di otto.
+# Attaccarlo
+Le mitragliatrici non rompono un cannone, ma allontanano gli uomini. I sacchi proteggono solo chi si abbassa. Una bomba nella piazzola fa saltare le cassette.
+
+@@ m14_r | 8 cm L/30 M.14 R. | CANNONI RUSSI CON LA DIVISA NUOVA | Contraerea | 60
+D: Calibro | 76,2 mm | F
+D: Velocità iniziale | 580 m/s | F
+D: Cadenza | 15 colpi al minuto | F
+D: Arriva a | 5.600 m | F
+D: Granata | 6,6 kg, o 7,5: la fonte si contraddice | F
+V: grafico | quote |  | Arriva milleottocento metri più in alto dell'M 5/8.
+V: scoppio | bianco |  | La nuvoletta di uno shrapnel. Quello russo la fa più densa.
+R: cannone_8cm_m5_8 tiro_contraereo
+F: m14
+# 
+Gli austro-ungarici catturarono migliaia di cannoni russi da campagna, li montarono su affusti contraerei e tennero anche le munizioni. Era un pezzo migliore di quello di casa: più veloce, più preciso, più alto.
+# Che cosa cambia per chi vola
+Sopra i quattromila metri l'M 5/8 non arriva; questo sì. Se vedete scoppiare granate accanto a voi a cinquemila metri, sotto c'è una batteria di questi.
+
+@@ riflettori | I proiettori | LA LUCE CHE CERCA A ORECCHIO | Contraerea | 70
+D: Portata utile | circa 3,3 km | S
+D: Apertura del fascio | 2,4 gradi | S
+D: Gruppi | tre insieme | F
+V: faro | loro |  | Tre proiettori austro-ungarici: ascoltano, poi accendono.
+V: faro | nostro |  | I nostri, su un Brandenburg.
+R: notte caccia_notturna tiro_contraereo informatori
+F: faro benn doss mod
+# 
+Al buio un cannone non sa dove tirare. Prima si ascolta: un apparecchio d'ascolto dice da che parte viene il motore. Poi si accende, e il fascio batte il cielo attorno a quel punto finché non tocca qualcosa.
+Una fotografia austriaca del 1° maggio 1918 mostra un proiettore col suo apparecchio d'ascolto, forse vicino a San Stino. Chi volava di notte sul nostro fronte ricorda linee di proiettori, a gruppi di tre.
+# Presi nella luce
+Chi è nel fascio non vede più niente fuori, e da terra lo vedono tutti, anche i mitraglieri. Il fascio segue con un po' di ritardo: si esce virando stretto e cambiando quota, non tirando dritto.
+# Passare senza svegliarli
+Quello che tradisce è il rumore. Col motore al minimo, in discesa, ci si sente molto meno. Anche una nube ferma la luce.
+Portata, larghezza del fascio e prontezza sono stime: non ho trovato le misure di quelli usati qui.
+
+@@ caccia_notturna | La caccia di notte | UN FASCIO, UNA SAGOMA, POCHI SECONDI | Contraerea | 75
+D: Prima vittoria notturna italiana | luglio 1918 | F
+D: Pilota | Giannino Ancillotto | F
+D: Dove | sopra Marcon | F
+V: faro | nostro |  | Tre proiettori su un Brandenburg: per chi gli sta dietro è il momento.
+V: aereo | hanriot_hd1 | campo | Un Hanriot. Non ha strumenti per il buio: si vola a occhio.
+R: riflettori notte brandenburg_c1_notte caproni_ca3 hanriot_hd1 bombardamento
+F: cielo anci flik102 doss mod
+# 
+Trovare un aereo al buio con gli occhi soli è quasi impossibile. Diventa possibile se qualcuno da terra lo illumina: chi è preso nel fascio non vede più niente, e si vede da lontano.
+# La notte di Marcon
+Nel luglio 1918 Giannino Ancillotto, della 77ª squadriglia, abbatté due Brandenburg C.I da bombardamento. Uno cadde a Sant'Elena, l'altro a Trepalade. Sfruttò la luce dei proiettori.
+Le fonti non concordano sui particolari. Una mette i due abbattimenti nella stessa notte, fra il 23 e il 24. Un'altra dà il primo al 22 e il secondo al 24. Per alcuni volava su un Hanriot, per altri su un Nieuport 11.
+# I campi finti
+Nel febbraio 1918 una circolare della 3ª Armata ordinò due campi falsi, a Visnadello e a Casale sul Sile, coi segnali luminosi dei campi austriaci. Quando i bombardieri tornavano, proiettori e cannoni dovevano tacere, per farli scendere lì. Non risulta che qualcuno ci sia cascato.
+# Le fiamme
+Senza il fascio resta la fiamma degli scarichi. Un Caproni ne ha diciotto. Il Brandenburg notturno le nasconde nel tagliafiamma, e allora si cerca una macchia scura contro la luna.
+# Nel simulatore
+Scegliete la caccia e un'ora di notte. I posti d'ascolto dicono da che parte viene il motore, poi tocca ai proiettori. Se arrivate tardi le bombe cadono sul paese, una dopo l'altra. Potete inseguirlo mentre torna: scarico, va più svelto.
+

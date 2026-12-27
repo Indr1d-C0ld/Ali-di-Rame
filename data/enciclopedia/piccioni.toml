@@ -1,0 +1,33 @@
+titolo = "Ceste e piccioni"
+occhiello = "LA POSTA DEGLI INFORMATORI"
+capitolo = "Storia"
+ordine = 53
+dati = [
+  ["Primi piccioni di De Carlo", "14 giugno 1918", "F"],
+  ["Una cesta scende a", "circa 6 metri al secondo", "C"],
+  ["Nella cesta", "piccioni, matita, carta, viveri, domande", "F"],
+]
+viste = [
+  { tipo = "lancio", che = "cesta", come = "notte", testo = "Una cesta scende vicino alla lanterna." },
+  { tipo = "lancio", che = "cesta", testo = "La stessa, di giorno." },
+]
+vedi = ["informatori", "notte", "traguardo"]
+fonti = [
+  "C. De Carlo, The Flying Spy: gutenberg.org/ebooks/46567",
+  "W. Wedgwood Benn, In the Side Shows: archive.org/details/insideshows01stangoog",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Un informatore senza modo di scrivere a casa non serve a niente. I piccioni tornavano da soli alla loro piccionaia; bisognava però portargliene sempre di nuovi, e di notte.
+
+Si metteva tutto in una cesta sotto un piccolo paracadute: gli animali, la carta, una matita, da mangiare e un foglio di domande. Chi aspettava faceva luce.
+"""
+
+[[sezioni]]
+titolo = "Mirare col vento"
+testo = """
+Una cesta lasciata da trecento metri sta in aria quasi un minuto. Con quattro metri al secondo di vento si sposta di duecento metri. Si passa sopravvento: dal foro nel pavimento il filo mostra il punto dove cadrà.
+"""

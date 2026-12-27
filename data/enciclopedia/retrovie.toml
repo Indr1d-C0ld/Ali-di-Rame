@@ -1,0 +1,55 @@
+titolo = "Dietro le linee"
+occhiello = "BATTERIE, CAMPI, DEPOSITI, TRENI"
+capitolo = "Bersagli"
+ordine = 56
+dati = [
+  ["Dove si trovano, qui", "fino a 13 km dalla linea", "S"],
+  ["Una batteria", "quattro o sei pezzi", "S"],
+  ["Restano dove sono", "circa tre settimane", "S"],
+  ["Batterie finte", "una su sette", "S"],
+]
+viste = [
+  { tipo = "retro", che = "batteria loro", testo = "Una batteria austro-ungarica: piazzole, ricoveri, il camminamento." },
+  { tipo = "retro", che = "batteria loro", come = "reti", testo = "La stessa cosa sotto le reti." },
+  { tipo = "retro", che = "batteria loro", come = "finta", testo = "Una batteria finta: buche e basta." },
+  { tipo = "retro", che = "accampamento nostra", testo = "Un accampamento italiano, con le tende coniche." },
+  { tipo = "retro", che = "deposito loro", come = "arde", testo = "Un deposito di munizioni, e una bomba leggera." },
+  { tipo = "retro", che = "parco nostra", testo = "Un parco di carri." },
+  { tipo = "retro", che = "treno loro", testo = "Un treno fermo." },
+  { tipo = "retro", che = "ospedale nostra", testo = "Un ospedale da campo: con la croce sul tetto, e non è un bersaglio." },
+]
+vedi = ["duello_cannoni", "rifornimenti", "ospedale_da_campo", "bombardamento", "fotografia", "macchina_aerea", "traguardo", "tiro_artiglieria", "nido", "fronte_vivo"]
+fonti = [
+  "Il Fronte del Cielo, solstizio, ultima estate, ricognizione: ilfrontedelcielo.it",
+  "Musei della Difesa, The Secret War on the Italian Front, p. 174 e 257: musei.difesa.it",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Dietro ogni trincea c'è una città che si sposta. Cannoni, tende, casse, cavalli, vagoni. È ciò che un ricognitore va a cercare e un bombardiere va a colpire.
+"""
+
+[[sezioni]]
+titolo = "Farsi vedere il meno possibile"
+testo = """
+Le reti coprono i pezzi ma non i sentieri. Ruote e scarponi consumano l'erba, e dall'alto una riga chiara che finisce nel nulla dice tutto. Chi era bravo camminava lungo i fossi.
+
+Qualche batteria è finta: piazzole scavate per attirare bombe e granate. Si tradisce perché nessuno ci cammina.
+"""
+
+[[sezioni]]
+titolo = "Le munizioni"
+testo = """
+Le cataste stanno lontane una dall'altra e fra terrapieni, perché se ne salta una le altre restino. Non sempre basta: il fuoco e i pezzi che volano ne raggiungono altre. Una bomba leggera a segno e la colonna di fumo si vede da tutto il fronte. Anche voi, se siete bassi, siete troppo vicini.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+Il posto di ogni gruppo dipende dalla data. Chi torna due giorni dopo ritrova le stesse cose; dopo qualche settimana si sono spostate. Una batteria scoperta può andarsene prima. Quello che distruggete lo ritrovate distrutto anche nei voli dopo; a un deposito serve circa un giorno e mezzo per rifare le cataste.
+
+Quanti sono e a che distanza stanno è una stima. Nessuno di questi gruppi pretende di essere un reparto vero.
+"""

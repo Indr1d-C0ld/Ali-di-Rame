@@ -1,0 +1,52 @@
+# Autoambulanza Fiat 15 ter. [F] fonte, [C] calcolato, [S] stima dichiarata. Fonti in docs/ricerca/31b_sanita_appunti.md e 32_sanita.md
+nome = "Autoambulanza Fiat 15 ter"
+sigla = "15 ter"
+nazione = "italia"
+stile = "fiat_15ter_sanita"
+fisso = false
+
+[misure]                    # metri
+lunghezza = 4.90            # [S] il telaio è 4,57 [F]; la cassa sporge dietro, perché una barella è lunga 2,35 [F]
+larghezza = 1.74            # [F]
+passo = 3.05                # [F]
+x_muso = 1.92               # [S]
+altezza_pianale = 1.02      # [S]
+altezza_sponda = 1.46       # [S] qui è la parete della cassa, chiusa
+carreggiata_a = 1.36        # [S]
+carreggiata_p = 1.38        # [S]
+raggio_a = 0.42             # [S]
+raggio_p = 0.44             # [S] misurato in proporzione sulla fotografia di Castions, 1915
+largo_a = 0.09              # [S]
+largo_p = 0.17              # [S]
+razze = 12                  # [S]
+
+[masse]                     # kg. A pieno carico 3 750 [F]; in ordine di marcia, senza feriti, circa 2 600 [S]
+telaio = 520
+motore = 300
+cambio = 120
+radiatore = 45
+cofano = 20
+cabina = 150
+serbatoio = 22
+assale_a = 130
+assale_p = 230
+ruota_a = 68
+ruota_p = 110
+cassone = 560
+telone = 30
+carico = 0
+
+[motore]
+nome = "Fiat 53 A"          # [F]
+cilindri = 4                # [F]
+cavalli = 36                # [F] la versione militare; 40 l'altra
+giri = 1800                 # [F]
+kmh = 40                    # [F] un'altra fonte dice 58
+marce = [5.0, 2.9, 1.7, 1.0] # [S] i rapporti; quattro marce [F]
+benzina_l = 70              # [S]
+acqua_l = 26                # [S]
+consumo_kg_h = 10           # [C] 36 CV × 285 g/CV·h
+
+[uomini]
+equipaggio = 2              # [S] autiere e milite di sanità
+cassone = 0                 # quattro barelle appese, vuote: non si disegna nessun ferito

@@ -1,0 +1,42 @@
+titolo = "Fante austro-ungarico"
+occhiello = "FANTERIA DELL'IMPERO, 1918"
+capitolo = "Uomini"
+ordine = 40
+dati = [
+  ["Panno", "grigio luccio dal 1908, grigio campo dal 1915", "F"],
+  ["Elmetto", "M 17, bruno", "F"],
+  ["Fucile", "Mannlicher M 95, cinque colpi", "F"],
+  ["Fucile, lungo e pesante", "1.272 mm, 3,78 kg", "F"],
+  ["Pallottola", "8 mm a 620 m/s", "F"],
+]
+viste = [
+  { tipo = "uomo", che = "fante_au", come = "fucile", testo = "Col Mannlicher." },
+  { tipo = "foto", che = "piave_posizioni.bmp 0.6", come = "K.u.k. Kriegspressequartier, 16 giugno 1918 · pubblico dominio", testo = "Soldati austro-ungarici nelle posizioni sul Piave, il secondo giorno della battaglia." },
+  { tipo = "uomo", che = "fante_au", come = "zaino", testo = "In ordine di marcia." },
+  { tipo = "uomo", che = "fante_au", come = "volto", testo = "L'elmetto M 17, verniciato di bruno in fabbrica." },
+  { tipo = "uomo", che = "fante_au", come = "marcia", testo = "In marcia verso il ponte." },
+]
+vedi = ["fante_it", "passerella", "nido", "solstizio"]
+fonti = [
+  "austro-hungarian-army.co.uk, uniformi della fanteria",
+  "valka.cz, elmetto M17: en.valka.cz/16310-Prilba-M17",
+  "Wikipedia, Mannlicher M1895: en.wikipedia.org/wiki/Mannlicher_M1895",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+In una stessa compagnia si vedevano due colori: il grigio azzurrato di prima della guerra, detto grigio luccio, e il grigio campo arrivato nel 1915. Colletto rovesciato, cuoio marrone, fasce mollettiere dal 1916.
+"""
+
+[[sezioni]]
+titolo = "L'elmetto"
+testo = """
+Scende fino alle orecchie e protegge meglio dell'Adrian. In fabbrica lo verniciavano di bruno.
+"""
+
+[[sezioni]]
+titolo = "Il fucile"
+testo = """
+Il Mannlicher si carica con un pacchetto di cinque colpi e si apre tirando diritto, senza girare la maniglia: spara svelto. La sua cartuccia da 8 millimetri è la stessa della Schwarzlose.
+"""

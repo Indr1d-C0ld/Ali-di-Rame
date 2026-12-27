@@ -1,0 +1,35 @@
+titolo = "Autocannone da 75/27 C.K."
+occhiello = "CANNONE KRUPP SU AUTOCARRO ITALA X"
+capitolo = "Mezzi"
+ordine = 20
+scheda = "mezzi/autocannone_75_27_ck"
+viste = [
+  { tipo = "mezzo", che = "autocannone_75_27_ck", testo = "L'Itala X con le sponde abbassate, pronta a sparare." },
+  { tipo = "mezzo", che = "autocannone_75_27_ck", come = "servizio", testo = "Il pezzo in azione." },
+  { tipo = "grafico", che = "quote", testo = "Arriva a 4.600 metri." },
+]
+vedi = ["artigliere_it", "tiro_contraereo", "fiat_18bl"]
+fonti = [
+  "Wikipedia, Cannone da 75/27 A.V.: en.wikipedia.org/wiki/Cannone_da_75/27_A.V.",
+  "Wikipedia, 75/27 C.K.: it.wikipedia.org/wiki/75/27_C.K.",
+  "H. Cance, disegno del C.K. su Itala X: hubertcance.com",
+  "Forum War Thunder, 75/27 C.K. su Ceirano: forum.warthunder.com",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Un cannone contraereo che si sposta da solo. Arriva, abbassa i martinetti, allarga le sponde che diventano una piattaforma, e in pochi minuti spara. Quando il fronte si muove, si muove anche lui. Dal settembre 1915 lo montarono sull'Itala X.
+"""
+
+[[sezioni]]
+titolo = "In azione"
+testo = """
+Quindici colpi al minuto con due caricatori che si alternano. Quasi cento granate a bordo, davanti e dietro. Nessuno scudo: gli otto uomini stanno in piedi, allo scoperto, in cima a un camion.
+"""
+
+[[sezioni]]
+titolo = "Dove le fonti non bastano"
+testo = """
+Dell'Itala X non ho trovato misure, pesi né dati del motore: sono stime. Su quale camion fosse montato il pezzo le fonti litigano: una italiana dice Itala X e Fiat 18 BL, una inglese dice Lancia 1Z. Il numero dei serventi e dei colpi viene da un forum di appassionati.
+"""

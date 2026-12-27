@@ -1,0 +1,32 @@
+titolo = "La battaglia aerea di Istrana"
+occhiello = "26 DICEMBRE 1917"
+capitolo = "Storia"
+ordine = 20
+dati = [
+  ["Attaccanti perduti", "11 secondo la medaglia, 9 o 6 secondo altri", "F"],
+  ["Squadriglie italiane", "70ª, 76ª, 78ª, 81ª, 82ª", "F"],
+  ["Reparto britannico", "28 Squadron", "F"],
+]
+viste = [
+  { tipo = "tempo", come = "25 dic. 1917: incursione britannica su un campo tedesco | 26 dic., mattina: i tedeschi attaccano Istrana | poche ore dopo: una seconda ondata | a sera: da sei a undici attaccanti perduti", testo = "Un giorno e mezzo." },
+  { tipo = "campo", che = "Istrana", come = "linea", testo = "Il campo." },
+  { tipo = "aereo", che = "hanriot_hd1", come = "volo", testo = "Gli Hanriot si alzarono da soli e in coppia, come riuscivano." },
+]
+vedi = ["istrana", "assi_italiani", "caporetto"]
+fonti = [
+  "Wikipedia, Air Battle on Istrana: en.wikipedia.org/wiki/Air_Battle_on_Istrana",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Dopo un'incursione subita il giorno di Natale, l'aviazione tedesca in Italia decise di rispondere. La mattina dopo mandò i suoi biposto su Istrana, bassi e in gruppo sparso.
+
+Trovarono i caccia già pronti. Undici aerei non tornarono, dieci DFW e un bimotore AEG, dice la motivazione della medaglia data al gruppo italiano; altri conti si fermano a nove, o a sei. Fu una delle poche vittorie nette in un cielo dove di solito tutto finiva con un pareggio.
+"""
+
+[[sezioni]]
+titolo = "Un numero da non scrivere"
+testo = """
+Sulle perdite italiane e britanniche le fonti non concordano, e qui non le riportiamo.
+"""

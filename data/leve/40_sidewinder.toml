@@ -1,0 +1,32 @@
+# Microsoft SideWinder Precision 2 e Force Feedback 2. Assi e tasti si contano da uno, come sull'apparecchio.
+nome = "Microsoft SideWinder"
+nota = "Le leve degli anni Novanta e Duemila, che funzionano ancora."
+pad = false
+provato = false
+sagoma = "leva"
+vibrazione = 0.0
+usb = ["045e:0038", "045e:001b"]
+parole = ["sidewinder precision", "sidewinder force"]
+
+[assi]
+rollio = { da = "asse 1 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+beccheggio = { da = "asse 2 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+imbardata = { da = "asse 3 +", zona = 0.08, curva = 0.35, corsa = 1.0 }
+manetta = { da = "asse 4 -", zona = 0.03, curva = 0.0, corsa = 1.0 }
+
+[tasti]
+fuoco = ["tasto 1"]
+taglia = ["tasto 2"]
+vista = ["tasto 3"]
+ginocchio = ["tasto 4"]
+bomba = ["tasto 5"]
+motore = ["tasto 6"]
+lento = ["tasto 7"]
+svelto = ["tasto 8"]
+sopra = ["cappello 1 su"]
+strumenti = ["cappello 1 giù"]
+sinistra = ["cappello 1 sinistra"]
+destra = ["cappello 1 destra"]
+
+[nomi]
+1 = "grilletto"

@@ -1,0 +1,187 @@
+#pragma once
+// La scheda di un aereo: i dati di data/aerei/<nome>.toml, con le stesse sezioni. I numeri e le loro fonti stanno là.
+
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstdint>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+#include "nucleo/materia.hpp"
+
+namespace kots {
+
+// Le nazioni nei dati: «italia», «gran_bretagna» e «austria_ungheria», scritte così in tutte le schede; ogni altra parola è un errore.
+// Italiana vuol dire della nostra parte: in Veneto gli inglesi volano con noi
+inline bool e_italiana(const std::string& nazione) {
+    if (nazione != "italia" && nazione != "gran_bretagna" && nazione != "austria_ungheria") throw std::runtime_error("nazione sconosciuta: " + nazione);
+    return nazione != "austria_ungheria";
+}
+inline bool e_britannica(const std::string& nazione) { return nazione == "gran_bretagna"; }
+
+struct SchedaAla {
+    double semiapertura = 4, corda = 1.2, semicentro = 0.4, montante_y = 2.7, x_attacco = 0.8, z = 0, diedro = 0, incidenza = 2;
+    std::vector<double> longheroni{0.12, 0.62};
+    bool alettoni = false;
+    double inizio_alettone = 2.7, corda_alettone = 0.25;
+    double presa_alettone = 1;         // quanto comandano: corsa e compensazione
+    bool trapezia = false;             // l'estremità: tonda, o tagliata di sbieco verso dietro
+    bool diritta = false;              // o quasi diritta, con gli angoli smussati e il bordo d'uscita che rientra
+    bool squadrata = false;            // appena arrotondata agli angoli
+    bool raccordata = false;           // lo SPAD XIII dei primi: un gran giro di legno curvato, e l'alettone che si allarga verso l'estremità
+    bool sbieca = false;               // tagliata in fuori e all'indietro, con gli angoli tondi
+    bool ellittica = false;            // un gran giro di legno curvato: la punta sta oltre metà corda, verso dietro
+    double fondo_svaso = 0.36;         // quanto è profondo lo scavo, in frazioni di corda
+    double ausiliario_y = 0;           // a metà campata, i montanti sottili che tengono fermi gli incroci dei tiranti: non portano
+    double esterno_y = 0;              // montanti a V: la gamba di fuori, che dal piede di quella interna va a reggere l'estremità dell'ala alta
+    double freccia = 0;                // gradi: di quanto l'ala va indietro verso l'estremità
+    double indietro(double y) const { return freccia == 0 ? 0.0 : std::abs(y) * std::tan(freccia * 0.017453292519943295); }      // m, a quella distanza dalla mezzeria
+    bool aste = false;                 // gli alettoni li muovono aste rigide e squadre, non cavi
+    double svaso = 0;                  // m dall'asse: fin qui il bordo d'uscita è scavato, perché chi pilota veda
+    double centina() const { return trapezia ? 0.27 : 0.32; }     // m, da una centina all'altra
+    double interno_y = 0;              // i montanti interni, se le campate sono due
+    double medio_y = 0;                // e quelli di mezzo, se sono tre
+    int campate() const { return medio_y > 0 ? 3 : interno_y > 0 ? 2 : 1; }
+    int pannelli() const { return medio_y > 0 ? 4 : 3; }      // di ogni semiala: uno per campata, più l'estremità; con una campata sola lo sbalzo è diviso in due
+    std::array<double, 5> tratti() const {   // dove cominciano e finiscono
+        if (medio_y > 0) return {semicentro, interno_y, medio_y, montante_y, semiapertura};
+        if (interno_y > 0) return {semicentro, interno_y, montante_y, semiapertura, semiapertura};
+        return {semicentro, montante_y, montante_y + 0.55 * (semiapertura - montante_y), semiapertura, semiapertura};
+    }
+};
+struct SchedaSerbatoio {
+    std::string nome;
+    double x = 0, y = 0, z = 0, sx = 0.2, sy = 0.2, sz = 0.2, parte = 1;   // centro, semilati, quota della benzina totale
+    bool pressione = false, fuori = false, nell_ala = false, sganciabile = false;      // nell'ala: dentro il piano centrale. Sganciabile: chi pilota lo può buttare.  fuori: appeso all'ala, non in fusoliera
+};
+struct Sezione { double x = 0, w = 0, su = 0, giu = 0, n = 2; };   // una centina della fusoliera: mezza larghezza, dorso, ventre, quanto è squadrata
+struct SchedaArma {
+    std::string nome;
+    int colpi = 0;
+    double cadenza = 500, v0 = 740, massa_g = 11.3, x = 0, y = 0, z = 0;
+    bool sepolta = false;
+    std::vector<Munizione> cartucce;   // il nastro, che si ripete
+    bool mobile = false, sopra_ala = false;     // mobile: dell'osservatore, sul cerchio. Sopra l'ala: spara fuori dal disco dell'elica
+    int caricatore = 0;                // colpi prima di doverne mettere un altro; 0: tutti di fila
+    double alzo = 0;                   // gradi: quanto guarda in su un'arma fissa
+    double calibro_mm = 7.7, frena_km = 0.9, sbanda = 1;           // la pallottola: diametro, velocità lasciata per chilometro (1/km), quanto si rovescia
+    double giri_colpo = 0, giri_min = 0, giri_max = 1e9, gelo_da = -15, gelo_a = -40, incrocio = 0;   // sincronizzatore, freddo, regolazione
+    int posto = 1;                     // di chi è, se è mobile: 1 osservatore, 2 mitragliere di poppa
+    double cerchio = 0.44;             // m, raggio del cerchio su cui gira
+    int a_portata_dal = -1;            // il giorno da cui le officine la montarono più indietro, dove il pilota ci arriva; −1: mai
+    double arretra = 0, alza = 0;      // m, di quanto: indietro, e in su perché la culatta esca dal dorso
+    double cambio_s = 0;               // s che il pilota ci mette a cambiare il tamburo, ribaltando l'arma indietro; zero: non ci arriva
+};
+// Un motore coi suoi annessi, sui plurimotori. Il primo è quello di [motore]; gli altri sono uguali, in un altro posto
+struct SchedaGruppo {
+    std::string nome;                  // «sinistro»: così lo chiamano gli eventi
+    double x = 0, y = 0, z = 0;        // il centro del motore
+    bool spinge = false;               // l'elica sta dietro
+    std::array<double, 6> radiatore{}; // centro e semilati
+    std::array<double, 3> olio{};      // il suo serbatoio
+};
+struct SchedaUomo { int posto = 2; double x = 0, y = 0, z = 0, kg = 80; };   // chi non è né il pilota né l'osservatore: 2 mitragliere di poppa, 3 secondo pilota
+// Che cosa c'è dentro una bomba: ghisa spessa che va in schegge; parete sottile e molto esplosivo; termite o liquido che brucia
+enum class Ordigno : std::uint8_t { schegge, mina, incendiaria };
+inline double raggio_di_bomba(double kg) { return 0.0245 * std::cbrt(kg); }      // m: la Skoda da 20 kg, 65 cm per 13 [F]; le altre in proporzione, cinque diametri di lunghezza
+struct SchedaLotto { int quante = 0; double kg = 0; Ordigno che = Ordigno::schegge; double esplosivo = 0.18; };      // esplosivo: frazione del peso
+struct SchedaCarico {              // quello che si può appendere: uno o più lotti, e parte per prima l'ultima appesa
+    std::string nome;
+    std::vector<SchedaLotto> lotti;
+    int quante() const { int n = 0; for (const auto& l : lotti) n += l.quante; return n; }
+    double peso(int prime) const { double p = 0; for (const auto& l : lotti) { const int k = std::min(prime, l.quante); p += k * l.kg, prime -= k; } return p; }     // kg delle prime n
+    double fronte(int prime) const { double a = 0; for (const auto& l : lotti) { const int k = std::min(prime, l.quante); a += k * std::cbrt(l.kg * l.kg), prime -= k; } return a; }    // quanto aria spostano, in proporzione
+};
+struct SchedaFaretto { double x = 0, y = 0, z = 0, forza = 0, cono = 0.3, in_giu = 0.2; };      // sotto l'ala bassa, uno per parte: m² di luce come per i proiettori, rad
+struct Scheda {
+    std::string nome, sigla, nazione, livrea;
+    std::string archivio;          // il nome del file, senza cartella né «.toml»: è così che i segni e le missioni la ritrovano
+    struct { double vmax_kmh = 180, tangenza = 5000; std::vector<std::array<double, 2>> salita; } storia;
+    struct {
+        double motore, elica, cofano, castello, fusoliera, ala_superiore, ala_inferiore, montanti, cavi, cabane, impennaggi, carrello, pattino, serbatoi,
+            comandi, pilota, arma, munizioni, equipaggiamento, benzina_l, olio_l, acqua_l, osservatore, bombe;
+        double capienza_l = 0;         // dei serbatoi pieni, se si parte con meno
+    } masse{};
+    struct { double rottura_g, rottura_g_negativi, picchiata_rottura_kmh, schiena = 1; } limiti{};      // schiena: quanto regge la fusoliera dietro gli abitacoli, rispetto alle altre
+    struct { double pendenza, alfa0, cl_max, cl_min, cd0, cm0, cd_porta = 0; } profilo{};      // cd_porta: quanto resiste in più un profilo sottile quando porta molto, per cl²
+    struct { std::array<double, 3> sforzo{1, 1, 1}; double prontezza = 0.07; } leve{};   // quanto poco pesano alettoni, equilibratore e timone in mano a un uomo solo (1: un aereo piccolo); secondi per portarli dove si vuole
+    SchedaAla superiore, inferiore;
+    struct {
+        double x_stabilizzatore, z_stabilizzatore, semiapertura, corda_stabilizzatore, corda_equilibratore, incidenza, x_deriva, altezza, corda_deriva, corda_timone;
+    } coda{};
+    double x_pattino = 0;              // dove il pattino di coda tocca; zero: al solito posto, poco davanti alla fine
+    double z_deriva = 0.2, piena_deriva = 0.8;      // dove comincia, sopra l'asse; quanto riempie il suo rettangolo
+    struct { int fino_al = -1; double x_deriva = 0, altezza = 0, corda_deriva = 0, corda_timone = 0; } coda_prima{};      // l'impennaggio verticale delle prime macchine, fino a quel giorno
+    double x_punta = 0;                // dove comincia un piano di coda a triangolo; zero: non lo è
+    double corno = 0;                  // m, in punta: l'equilibratore che sporge davanti alla cerniera; zero: non è compensato
+    bool senza_deriva = false;         // solo timone, compensato
+    struct { double cabra = 0, quota = 1e9; } indole{};      // cabra: momento (come cm) delle impennate improvvise in salita; quota: m, da dove balla anche in piano
+    double cerchio_tiene = 0;          // kPa di vento di traverso che il cerchio dell'osservatore regge a lungo; zero: più del resto
+    int paracadute = 0;                // quanti a bordo ce l'hanno: due, o nessuno
+    bool bombe_sotto_ali = false;
+    double piena = 1;                  // quanto della pianta rettangolare delle ali è tela davvero, oltre alle estremità
+    struct { double davanti = 0.42, dietro = -0.34; } gambe{};               // m dall'asse: dove le V del carrello salgono alla fusoliera
+    struct { double x_davanti = 0, z_davanti = 0, x_dietro = 0, z_dietro = 0, y = 0; } piedi_cabane{};      // y zero: sotto i longheroni
+    struct {
+        std::string stile;
+        double x_muso, x_abitacolo, x_posteriore, x_coda, x_fine, semilarghezza, semialtezza, resistenza_perforata;
+        double x_osservatore = 0, z_osservatore = 0.0;   // il busto di chi sta dietro; zero: monoposto
+        double z_pilota = 0;                             // quanto siede più su degli altri, dove i fianchi sono alti
+        double y_pilota = 0;                             // quanto siede a sinistra, se i piloti sono due
+        std::vector<Sezione> sezioni;                    // dal muso alla coda; vuoto: quelle dello stile
+    } fusoliera{};
+    struct {
+        double x, z_asse, semicarreggiata, raggio_ruota, corsa, discesa_rottura, z_pattino;
+        double x_prua = 0, z_prua = 0, raggio_prua = 0;  // le ruote davanti, che servono a non capottare
+    } carrello{};
+    // Le due travi che reggono la coda, coi motori in punta. In mezzo resta la navicella, che finisce a x_navicella
+    struct { bool ci_sono = false; double y = 0, x_muso = 0, x_giunto = 0, z = 0, semilarghezza = 0, semialtezza = 0, z_coda = 0, semilarghezza_coda = 0, semialtezza_coda = 0, x_navicella = 0; } travi{};
+    struct {
+        bool rotativo;
+        std::string nome;
+        int cilindri;
+        double cavalli, giri, inerzia, x, raggio, diametro_elica, consumo_kg_h, olio_kg_h;
+        bool a_v = false;              // otto cilindri in due file, a novanta gradi
+        double lungo = 0.72;           // mezza lunghezza di un motore in linea
+        double rende = 0.68, stallo = 0.0;   // elica: rendimento alla velocità massima; quanta spinta perde a pale stallate, da fermo
+        double riduzione = 1;          // giri dell'elica per ogni giro dell'albero: meno di uno, c'è il riduttore
+        bool sinistrorsa = false;      // vista dal pilota gira in senso antiorario
+        double guasti_h = 0;           // ogni quante ore, a pieno gas, gli ingranaggi si rovinano da soli: volte per ora
+        double z_elica = 0.02;         // m: l'asse dell'elica; col riduttore sta più in alto dell'albero
+    } motore{};
+    struct { int dal = -1; std::string nome; double cavalli = 0, giri = 0, consumo_kg_h = 0, rende = 0, vmax_kmh = 0, tangenza = 0; std::vector<std::array<double, 2>> salita; double riduzione = 0, guasti_h = 0; } motore_dopo{};      // lo stesso aereo con un motore più forte, da quel giorno
+    struct { bool ci_sono = false; double caldo = 0.0045, fermo = 0, fredda = 0; } persiane{};      // davanti al radiatore, e le apre chi pilota. caldo: per grado sopra i quindici; fermo: andando piano; fredda: potenza che manca finché l'acqua non è calda
+    struct { bool c_e = false; double ricca = 0, povera = 0; } miscela{};      // la leva fine della benzina, sui rotativi inglesi: quanta coppia si perde con troppa, e con troppo poca
+    std::vector<SchedaGruppo> gruppi;  // tutti i motori, il primo compreso; vuoto: ce n'è uno solo
+    std::vector<SchedaUomo> uomini;    // oltre al pilota e all'osservatore
+    struct { double x = 0, y = 0, z = 0, sx = 0, sy = 0, sz = 0; bool a_parte = false; } radiatore{};   // a parte: una cassetta fuori dall'ala
+    std::vector<SchedaSerbatoio> serbatoi;
+    struct { bool c_e = false; double x = 0, y = 0, z = 0; } olio{};      // il serbatoio dell'olio, se non sta al solito posto
+    struct { int quante = 0; double kg = 0, x = 0, y = 0, z = 0, resistenza = 0.02; bool pesata = true; } bombe{};       // quante: tutte; kg: del primo lotto; resistenza: m², col carico di regola; pesata: le prestazioni in [storia] sono con quel carico appeso
+    struct { int quanti = 0; double tubo_kg = 0.6, resistenza = 0.006; } razzi{};      // Le Prieur sui montanti: quanti ne porta; kg di tubo e ganci, m² di resistenza per ognuno
+    std::vector<SchedaCarico> carichi; // il primo è quello di regola
+    int carico = 0;                    // quale è appeso; -1 nessuno
+    void appendi(int quale);           // un altro carico, prima di costruire l'aereo; fuori dall'elenco: senza bombe
+    const SchedaLotto& bomba(int n) const;      // la n-esima appesa, da zero
+    bool tagliafiamma = false;         // una scatola forata in cima allo scarico: di notte la fiamma non si vede
+    SchedaFaretto faretto{};           // forza zero: non ne ha
+    std::vector<SchedaArma> armi;
+    struct { double tenuta = 0, scarico = 1, rinforzo = 1; int rinforzate_dal = -1; } centine{};      // N/m² che le centine reggono prima di cedere (zero: più dei longheroni); quanto meno dal lato dello scarico; quanto di più dopo la modifica
+    struct { double castello_g = 0, punte_g = 0; int castello_dal = -1, punte_dal = -1; } difetti{};      // i g a cui cedevano il castello del motore e le punte dell'ala alta (zero: non cedono prima del resto), e il giorno dei rinforzi
+    double tirabile() const { return std::min({limiti.rottura_g, difetti.castello_g > 0 ? difetti.castello_g : 1e9, difetti.punte_g > 0 ? difetti.punte_g : 1e9}); }      // g oltre i quali qualcosa se ne va: chi ci vola lo sa
+    bool phonix_due() const { return fusoliera.stile == "phonix" && corno > 0; }      // il Phönix D.II
+    Scheda al(int giorno) const;       // com'era quel giorno: lo stesso aereo, prima e dopo le modifiche dei parchi
+    double z_vetro() const { return (biposto() ? 0.61 : fusoliera.stile == "aviatik" ? 0.66 : fusoliera.stile == "spad" || fusoliera.stile == "phonix" ? 0.62 : fusoliera.stile == "camel" ? 0.64 : 0.58) + fusoliera.z_pilota; }      // il piede del parabrezza
+    bool spad13() const { return fusoliera.stile == "spad" && motore.riduzione != 1; }      // lo SPAD col motore a riduttore
+    bool compensato() const { return fusoliera.stile == "compensato" || fusoliera.stile == "aviatik" || fusoliera.stile == "ufag" || fusoliera.stile == "phonix" || fusoliera.stile == "phonix_c"; }      // la fusoliera è rivestita di legno, non di tela
+    bool biposto() const { return fusoliera.x_osservatore != 0; }      // c'è chi osserva e spara: biposto o più
+    double presa_alettoni() const { return superiore.presa_alettone + (inferiore.alettoni && !grande() ? inferiore.presa_alettone : 0.0); }      // tutti insieme: dice quanta ala storta c'è dietro una certa barra
+    bool grande() const { return travi.ci_sono; }
+    int motori() const { return gruppi.empty() ? 1 : static_cast<int>(gruppi.size()); }
+
+    static Scheda carica(const std::string& percorso);   // lancia std::runtime_error, col nome della voce che manca
+};
+
+}  // namespace kots

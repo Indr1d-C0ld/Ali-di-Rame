@@ -1,0 +1,115 @@
+// Il corpo: forza, ferite, sangue, coscienza, urti. Le regole sono le stesse per chi vola e per chi sta a terra. Le probabilità sono [S].
+
+#include <algorithm>
+
+#include "nucleo/velivolo.hpp"
+
+namespace kots {
+
+namespace {
+std::size_t S(int i) { return static_cast<std::size_t>(i); }
+}  // namespace
+
+double Pilota::forza_braccia() const {
+    const double s = braccio[0] * mano[0], d = braccio[1] * mano[1];
+    return std::max(s, d) * 0.65 + std::min(s, d) * 0.35 - 0.25 * dolore * std::max(0.0, 1 - std::max(s, d));
+}
+double Pilota::forza_gamba(int lato) const {
+    const std::size_t k = lato != 0 ? 1 : 0;
+    return std::max(0.10, gamba[k] * piede[k]);   // l'altra gamba può tirare la staffa
+}
+
+const char* gravita(double J) { return J > 380 ? "ferita grave" : J > 140 ? "ferita" : "ferita leggera"; }
+
+const char* ferisci(Pilota& u, Membro m, int lato, double J, Casuale& c) {
+    const double g = std::clamp(J / 600.0, 0.15, 1.4), x = c.uniforme();   // gravità
+    const std::size_t k = lato > 0 ? 0 : 1;
+    u.dolore = std::min(1.0, u.dolore + 0.35 * g);
+    switch (m) {
+        case Membro::testa:
+            if (x < 0.25 + 0.75 * g) return "colpito alla testa";
+            u.coscienza = std::min(u.coscienza, 0.1), u.emorragia += 0.002;
+            break;
+        case Membro::collo: u.emorragia += 0.020 * g; break;
+        case Membro::torace:
+            if (x < 0.30 * g) return "colpito al torace";
+            u.emorragia += 0.013 * g, u.ossigeno = std::max(0.4, u.ossigeno - 0.25 * g);
+            break;
+        case Membro::addome: u.emorragia += 0.008 * g; break;
+        case Membro::braccio: case Membro::avambraccio: u.braccio[k] = std::max(0.0, u.braccio[k] - c.uniforme(0.5, 1.1) * g), u.emorragia += (x < 0.15 ? 0.010 : 0.0015) * g; break;
+        case Membro::mano: u.mano[k] = std::max(0.0, u.mano[k] - c.uniforme(0.6, 1.2) * g), u.emorragia += 0.0008; break;
+        case Membro::coscia: u.gamba[k] = std::max(0.0, u.gamba[k] - c.uniforme(0.4, 1.0) * g), u.emorragia += (x < 0.18 ? 0.020 : 0.0025) * g; break;
+        case Membro::gamba: u.gamba[k] = std::max(0.0, u.gamba[k] - c.uniforme(0.4, 1.0) * g), u.emorragia += 0.0018 * g; break;
+        case Membro::piede: u.piede[k] = std::max(0.0, u.piede[k] - c.uniforme(0.5, 1.1) * g), u.emorragia += 0.0008; break;
+        case Membro::nessuno: break;
+    }
+    return nullptr;
+}
+
+Esito_f dissangua(Pilota& u, double dt, double meta, double aiuto) {
+    u.sangue = std::max(0.0, u.sangue - u.emorragia * dt);
+    u.emorragia *= std::exp(-dt * aiuto / 400.0);   // coagula, e si preme sulla ferita
+    if (u.sangue < 2.6) return Esito_f::muore;
+    const double prima = u.coscienza;
+    u.coscienza += (meta * liscio(2.9, 3.9, u.sangue) - u.coscienza) * dt / (meta * liscio(2.9, 3.9, u.sangue) > u.coscienza ? 9.0 : 3.0);
+    return prima > 0.25 && u.coscienza <= 0.25 ? Esito_f::sviene : Esito_f::niente;
+}
+
+void Velivolo::ferita(int parte, double J, Ambiente& a) {
+    const auto& p = parti[S(parte)];
+    Pilota& u = uomo(p.posto);
+    if (!u.presente) return;
+    if (a.cronaca && u.vivo) a.cronaca->scrivi(numero, std::string(gravita(J)) + (p.posto ? ": " : " del pilota: ") + p.nome, Evento::Peso::grave);
+    const char* fine = ferisci(u, p.membro, p.lato, J, *a.caso);
+    if (!fine || !u.vivo) return;
+    u.vivo = false, u.coscienza = 0, u.causa = fine;
+    if (a.cronaca) a.cronaca->scrivi(numero, std::string(nome_uomo(p.posto)) + " è morto: " + fine, Evento::Peso::fine);
+}
+
+void Velivolo::alza_prua(double quanto) {      // si alza o si siede: con lui si sposta quello che un colpo può trovare
+    const double z = 0.55 * (quanto - ritto);
+    ritto = quanto;
+    for (auto& p : parti) if (p.tipo == Tipo::corpo && p.posto == 1) p.cg.z += z, p.giunto.pos.z += z;
+}
+
+void Velivolo::fisiologia(double dt, Ambiente& a) {
+    if (scheda_->grande() && osservatore.presente)
+        if (const double vuole = in_piedi && in_se(1) ? 1.0 : 0.0; vuole != ritto) alza_prua(vuole > ritto ? std::min(vuole, ritto + dt / 0.9) : std::max(vuole, ritto - dt / 0.7));
+    for (std::size_t k = 0; k < id.toraci.size(); ++k)
+        if (k == 0 || id.toraci[k] >= 0) vive(uomo(static_cast<int>(k)), id.toraci[k], nome_uomo(static_cast<int>(k)), dt, a);
+    if (const int g = chi_guida(); g != guida_ && !rottame) {     // due piloti affiancati: se uno si abbandona, l'altro ha già il volante in mano
+        guida_ = g;
+        if (a.cronaca && in_se(g)) a.cronaca->scrivi(numero, g ? "prende il volante il secondo pilota" : "il pilota riprende il volante", Evento::Peso::grave);
+    }
+}
+
+void Velivolo::vive(Pilota& u, int torace, const char* chi, double dt, Ambiente& a) {
+    if (!u.presente || !u.vivo) return;
+    const std::string lui = chi;
+    auto muore = [&](const std::string& s) {
+        u.vivo = false, u.coscienza = 0, u.causa = s;
+        if (a.cronaca) a.cronaca->scrivi(numero, lui + " è morto: " + s, Evento::Peso::fine);
+    };
+    const double alta = isa(pos.z).p < 54000 ? 0.75 : 1.0;   // oltre 5.000 m senza ossigeno
+    const double g = std::abs(carico);
+    u.fatica = std::max(0.0, u.fatica + dt * (g > 4.5 ? g - 4.5 : -1.0));
+    const Esito_f e = dissangua(u, dt, alta * misto(0.5, 1.0, u.ossigeno) * (1 - 0.8 * liscio(4, 8, u.fatica)) * (1 - 0.15 * u.dolore));
+    if (e == Esito_f::muore) return muore("dissanguato");
+    if (e == Esito_f::sviene && a.cronaca) a.cronaca->scrivi(numero, lui + " perde conoscenza", Evento::Peso::grave);
+    // urti
+    if (torace < 0) return;
+    const double x = u.urto_max;
+    u.urto_max = 0;
+    if (x < 12) return;
+    const double schiaccia = parti[S(id.abitacolo)].attiva ? parti[S(id.abitacolo)].corsa_schiacciata : 0.3;
+    const double g2 = x * (1 + 2.5 * schiaccia);
+    if (g2 > 75) return muore("l'urto");
+    if (g2 > 28) {
+        const std::size_t k = a.caso->uniforme() < 0.5 ? 0 : 1;
+        u.coscienza = std::min(u.coscienza, g2 > 45 ? 0.05 : 0.5), u.gamba[k] = std::min(u.gamba[k], 0.3), u.dolore = 1;
+        if (g2 > 50) u.emorragia += 0.004;
+        if (a.cronaca) a.cronaca->scrivi(numero, lui + (g2 > 45 ? " è ferito gravemente nell'urto" : " è ferito nell'urto"), Evento::Peso::grave);
+    }
+}
+
+}  // namespace kots

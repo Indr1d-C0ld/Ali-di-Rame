@@ -1,0 +1,239 @@
+# Sopwith F.1 Camel col Clerget. Fonti, misure sul disegno quotato di Flight (12/9/1918) e conflitti: docs/ricerca/22_sopwith_camel.md
+# [M] misurato sul disegno, [F] fonte, [C] calcolo, [S] stima. Origine degli assi: x avanti, z in alto, vicino al baricentro.
+nome = "Sopwith F.1 Camel"
+sigla = "CAM"
+nazione = "gran_bretagna"
+
+[storia]                                  # Clerget 9B da 130 CV [Mason]: 117 miglia l'ora a terra
+vmax_kmh = 188.0
+salita = [[1981.0, 360.0], [3048.0, 635.0], [4572.0, 1240.0]]      # 6.500, 10.000 e 15.000 piedi
+tangenza = 5790.0
+
+[masse]                                   # vuoto 421, totale 659 kg (1.453 libbre) [F]; i pezzi sono quelli pesati dai tedeschi e riportati da Flight
+motore = 165.0                            # 159 pesato [Flight], 173 a secco [Clerget]
+elica = 18.0
+cofano = 7.0
+castello = 9.0
+fusoliera = 45.0                          # 48,5 col sedile a parte
+ala_superiore = 44.0                      # 100 le due ali coi montanti e i cavi
+ala_inferiore = 36.0
+montanti = 8.0
+cavi = 8.0
+cabane = 4.0
+impennaggi = 13.0
+carrello = 39.0
+pattino = 2.5
+serbatoi = 12.5                           # d'alluminio; 20 se di ferro
+comandi = 4.5
+pilota = 80.0
+arma = 16.0                               # ciascuna: settanta libbre la coppia
+munizioni = 7.0                           # ciascuna: trentuno libbre i due nastri da 250
+equipaggiamento = 5.5
+benzina_l = 118.0                         # [C] quel che torna coi 659 kg delle prove
+olio_l = 26.0
+capienza_l = 168.0                        # 30 + 7 galloni [F]
+
+[limiti]
+rottura_g = 7.0                           # non trovato: [S], fra l'Hanriot e lo SPAD
+rottura_g_negativi = 3.5                  # [S]
+picchiata_rottura_kmh = 420.0             # [S]
+
+[leve]                                    # equilibratore leggerissimo, alettoni duri [F]; i numeri sono [S]
+sforzo = [0.92, 1.0, 0.92]
+prontezza = 0.055
+
+[profilo]                                 # RAF 16
+pendenza = 5.65
+alfa0 = -3.0
+cl_max = 1.30
+cl_min = -0.78
+cd0 = 0.0125
+cm0 = -0.055
+cd_porta = 0.010
+
+[ala_superiore]
+semiapertura = 4.265                      # 28 piedi [F]
+corda = 1.372                             # 4 piedi e mezzo [F]
+semicentro = 0.82                         # il piano centrale, largo quasi quanto la distanza fra le ruote [M]
+montante_y = 2.70                         # [S]
+x_attacco = 0.628                         # scalamento 45 cm [M]
+z = 1.17
+diedro = 0.0                              # tutta diritta, per montarla in fretta: il diedro lo fa l'ala bassa [F]
+incidenza = 2.0                           # 2 gradi in mezzo, 3 all'estremità [Flight]
+longheroni = [0.127, 0.64]
+alettoni = true
+inizio_alettone = 2.12
+corda_alettone = 0.22
+presa_alettone = 0.60                     # quattro, ma duri e di poco effetto, con molta imbardata contraria [F: J. Arango, che ne provò uno in volo]; il numero è [S]
+sbieca = true
+svaso = 0.62
+fondo_svaso = 0.17
+piena = 0.998                             # le punte tagliate di sbieco: 21,46 m² [F]
+
+[ala_inferiore]
+semiapertura = 4.265
+corda = 1.372
+semicentro = 0.34
+montante_y = 2.70
+x_attacco = 0.18
+z = -0.34
+diedro = 5.0                              # [F]
+incidenza = 2.5
+longheroni = [0.127, 0.64]
+alettoni = true
+inizio_alettone = 2.12
+corda_alettone = 0.22
+presa_alettone = 0.60
+sbieca = true
+
+[coda]
+x_stabilizzatore = -3.72
+z_stabilizzatore = 0.23
+semiapertura = 1.25
+corda_stabilizzatore = 0.565
+corda_equilibratore = 0.455
+incidenza = 1.5                           # fissa: non c'è compensatore [Flight]
+x_deriva = -3.70
+altezza = 0.95
+corda_deriva = 0.60
+corda_timone = 0.56
+z_deriva = -0.14
+piena_deriva = 0.45                       # piccola, a quarto di cerchio: 0,28 m² [F]
+
+[fusoliera]
+stile = "camel"                           # davanti alluminio e compensato, dietro traliccio e tela; la gobba copre le culatte
+x_muso = 0.57
+x_abitacolo = 0.08
+x_posteriore = -1.00
+x_coda = -2.50
+x_fine = -4.01
+semilarghezza = 0.39
+semialtezza = 0.40
+resistenza_perforata = 0.85
+sezioni = [                               # x, mezza larghezza, dorso, ventre, squadratura [M]
+  [0.57, 0.500, 0.520, -0.440, 2.0],
+  [0.36, 0.460, 0.570, -0.410, 2.2],
+  [0.08, 0.405, 0.610, -0.375, 2.5],
+  [-0.12, 0.385, 0.620, -0.378, 2.6],
+  [-0.69, 0.310, 0.620, -0.388, 2.6],
+  [-1.29, 0.290, 0.550, -0.386, 2.7],
+  [-1.90, 0.264, 0.480, -0.280, 2.8],
+  [-2.52, 0.224, 0.380, -0.220, 2.8],
+  [-3.02, 0.182, 0.310, -0.175, 2.8],
+  [-3.48, 0.135, 0.265, -0.140, 2.8],
+  [-4.01, 0.022, 0.258, -0.117, 2.6],
+]
+
+[carrello]
+x = 0.227
+z_asse = -1.10
+semicarreggiata = 0.72                    # [M] un metro e mezzo; quattro piedi e otto per Bruce
+raggio_ruota = 0.35
+corsa = 0.11
+discesa_rottura = 4.0
+z_pattino = -0.34
+x_pattino = -4.10
+gamba_davanti = 0.18
+gamba_dietro = -0.61
+
+[cabane]
+x_davanti = 0.465
+z_davanti = 0.415
+x_dietro = -0.36
+z_dietro = 0.42
+y = 0.29
+
+[motore]
+tipo = "rotativo"
+nome = "Clerget 9B"
+cilindri = 9
+cavalli = 130.0
+giri = 1250.0                             # il massimo scritto sulla targhetta nell'abitacolo [Flight]
+inerzia = 14.0                            # kg·m² di cilindri, carter ed elica [S]
+x = 0.75
+raggio = 0.50                             # diametro 1,02 m
+diametro_elica = 2.59                     # [S]
+consumo_kg_h = 39.0
+olio_kg_h = 6.3                           # di ricino, a perdere
+
+[miscela]                                 # la leva fine della benzina: a terra ricca, poi si toglie man mano che si sale. A sessanta metri dal decollo, chi se ne scorda soffoca il motore [Bruce]
+ricca = 0.62                              # quanta coppia si perde tutta aperta quando ne vuole poca [S]
+povera = 0.90                             # e a corto di benzina [S]
+
+[olio]
+x = 0.40
+y = 0.0
+z = 0.27
+
+[[serbatoi]]                              # dietro la schiena, in pressione: finché è pieno la coda pesa [F]
+nome = "serbatoio principale"
+x = -0.93
+y = 0.0
+z = 0.05
+sx = 0.205
+sy = 0.27
+sz = 0.285
+parte = 0.82
+pressione = true
+
+[[serbatoi]]                              # sopra l'altro: scende da solo
+nome = "serbatoio a caduta"
+x = -0.89
+y = 0.0
+z = 0.44
+sx = 0.16
+sy = 0.20
+sz = 0.075
+parte = 0.18
+
+[bombe]                                   # quattro Cooper da venti libbre sotto la fusoliera [F]
+nome = "4 Cooper da 11 kg"
+quante = 4
+kg = 10.9
+x = -0.10
+y = 0.0
+z = -0.46
+resistenza = 0.05
+nelle_prestazioni = false
+a_richiesta = true                        # di regola parte senza: si appendono per attaccare a terra
+tipo = "schegge"
+esplosivo = 0.18
+
+[[armi]]
+nome = "Vickers sinistra"
+colpi = 250
+cadenza = 500.0
+v0 = 744.0
+massa_g = 11.3
+calibro_mm = 7.9
+frena_km = 0.9
+si_rovescia = 1.0
+giri_colpo = 2.5                          # [C]
+fascia_giri = [350, 1700]                 # [S]
+gelo = [-16, -42]
+x = 0.30
+y = 0.13
+z = 0.605
+sepolta = false
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante", "ordinaria"]   # [S]
+
+[[armi]]
+nome = "Vickers destra"
+colpi = 250
+cadenza = 500.0
+v0 = 744.0
+massa_g = 11.3
+calibro_mm = 7.9
+frena_km = 0.9
+si_rovescia = 1.0
+giri_colpo = 2.5
+fascia_giri = [350, 1700]
+gelo = [-16, -42]
+x = 0.30
+y = -0.13
+z = 0.605
+sepolta = false
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante", "ordinaria"]
+
+[aspetto]
+livrea = "camel_28"

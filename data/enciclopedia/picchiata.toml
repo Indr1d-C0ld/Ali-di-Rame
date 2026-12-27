@@ -1,0 +1,48 @@
+titolo = "La picchiata"
+occhiello = "IL LIMITE CHE NON È SCRITTO SUL CRUSCOTTO"
+capitolo = "Volo e danni"
+ordine = 20
+dati = [
+  ["HD.1: strappa la tela a", "377 km/h", "C"],
+  ["D.III: vibra a", "371 km/h", "C"],
+  ["D.III: perde l'ala bassa a", "378 km/h", "C"],
+  ["D.III, longherone all'80 %", "352 e 360 km/h", "C"],
+  ["D.III, longherone al 60 %", "330 e 336 km/h", "C"],
+]
+viste = [
+  { tipo = "danno", che = "albatros_d3_oef153", come = "picchiata", testo = "L'Albatros in picchiata a settanta gradi." },
+  { tipo = "danno", che = "hanriot_hd1", come = "picchiata", testo = "L'Hanriot nella stessa picchiata." },
+]
+vedi = ["struttura", "albatros_d3_oef153", "suono"]
+fonti = [
+  "Wikipedia, Albatros D.III: en.wikipedia.org/wiki/Albatros_D.III",
+  "J. Herris, Albatros Aircraft of WWI, vol. 4: flyingmachines.ru/Site2/Arts/Art29083.htm",
+  "Calcolo della simulazione",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+La forza dell'aria cresce col quadrato della velocità: al doppio, quattro volte tanto. Un aereo costruito per centottanta chilometri all'ora ne tocca facilmente trecentocinquanta scendendo.
+"""
+
+[[sezioni]]
+titolo = "Due modi di rompersi"
+testo = """
+L'Hanriot ha due longheroni per ala e non si torce: a un certo punto la tela si gonfia, si scuce e si strappa. Resta l'ossatura, resta un po' di portanza, e si può ancora provare ad atterrare.
+
+L'Albatros ha un longherone solo nell'ala bassa. Lontano da quell'asse l'ala si torce, la torsione aumenta la spinta, la spinta aumenta la torsione. Comincia con una vibrazione. Se la si ignora bastano pochi secondi.
+"""
+
+[[sezioni]]
+titolo = "Le velocità"
+testo = """
+Quelle della tabella vengono dal simulatore, con velocità di rottura stimate. Servono per confrontare i due aerei, non come limiti storici.
+"""
+
+[[sezioni]]
+titolo = "Ascoltare"
+testo = """
+Il fischio dei fili sale con la velocità. Quando diventa un urlo è ora di togliere gas e richiamare piano.
+"""

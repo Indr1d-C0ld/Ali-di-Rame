@@ -1,0 +1,41 @@
+titolo = "Granata dirompente"
+occhiello = "PARETE SPESSA, ESPLOSIVO, SCHEGGE"
+capitolo = "Contraerea"
+ordine = 30
+dati = [
+  ["Esplosivo", "circa 0,45 kg", "F"],
+  ["Ammonal, ekrasit", "i due tipi austro-ungarici", "F"],
+  ["Tritolo", "granate italiane e russe", "S"],
+  ["Rumore a 50 metri", "157 decibel di picco", "C"],
+]
+viste = [
+  { tipo = "proietto", che = "granata", testo = "In sezione: l'esplosivo rompe la parete in schegge." },
+  { tipo = "scoppio", che = "nero", testo = "Fumo nero: il tritolo ha poco ossigeno e lascia carbonio." },
+  { tipo = "scoppio", che = "ammonal ekrasit", testo = "Ammonal ed ekrasit fanno fumi diversi." },
+  { tipo = "scoppio", che = "rosso", testo = "Il fumo rosso italiano: un solo testimone, di seconda mano." },
+]
+vedi = ["tiro_contraereo", "shrapnel", "nubi"]
+fonti = [
+  "Notes on Austro-Hungarian Fuzes: bulletpicker.com",
+  "CombatACE, discussione 88443, testimonianza di seconda mano sul fumo rosso italiano: combatace.com",
+  "Calcolo della simulazione",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Qui è il guscio a fare male. L'esplosivo lo spezza in centinaia di schegge irregolari che partono in tutte le direzioni, soprattutto di fianco. Non serve che scoppi davanti: basta che scoppi vicino.
+"""
+
+[[sezioni]]
+titolo = "Quanto vicino"
+testo = """
+A dieci metri è quasi sempre grave. A trenta dipende da quante schegge trovano qualcosa. A cinquanta si sente lo schiaffo dell'aria e di solito nient'altro. Molto vicino anche la pressione da sola rompe centine e strappa tela.
+"""
+
+[[sezioni]]
+titolo = "Il colore"
+testo = """
+Il fumo dice che cosa c'era dentro. Tritolo: nero. Ekrasit, che è acido picrico: scuro, con una sfumatura giallastra. Ammonal: grigio. Le granate italiane nel simulatore fanno un fumo rosso, perché così le ricorda un testimone; è una fonte sola e di seconda mano, da prendere con cautela.
+"""

@@ -1,0 +1,41 @@
+titolo = "Fiat-Revelli Mod. 1914"
+occhiello = "MITRAGLIATRICE ITALIANA"
+capitolo = "Armi"
+ordine = 30
+dati = [
+  ["Calibro", "6,5 × 52", "F"],
+  ["Peso", "17 kg, 21,5 con l'acqua", "F"],
+  ["Cadenza", "200-500 colpi al minuto", "F"],
+  ["Cadenza usata qui", "450", "S"],
+  ["Alimentazione", "scatola da 50, dieci file da cinque", "F"],
+  ["Velocità iniziale", "645 m/s", "S"],
+]
+viste = [
+  { tipo = "aereo", che = "saml_s2", come = "coda", testo = "Quella dell'osservatore del SAML, sul sostegno girevole." },
+  { tipo = "foto", che = "mitraglieri_piave.bmp", come = "Esercito italiano, 1918 · CC BY 2.5", testo = "Mitraglieri italiani sul Piave. Secondo la didascalia, quella in spalla è una Fiat-Revelli." },
+  { tipo = "nido", che = "nostro", testo = "La versione di fanteria, col suo manicotto d'acqua, in una piazzola." },
+  { tipo = "cartuccia", che = "6,5x52", come = "ordinaria", testo = "La cartuccia 6,5 × 52, la stessa del Carcano." },
+]
+vedi = ["saml_s2", "osservatore", "nido", "armi_personali"]
+fonti = [
+  "Wikipedia, FIAT-Revelli Mod. 1914: it.wikipedia.org/wiki/FIAT-Revelli_Mod._1914",
+  "Their Flying Machines, SAML S.1/S.2 (Davilla, Gentilli, Sheps): flyingmachines.ru/Site2/Crafts/Craft25719.htm",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+La mitragliatrice con cui l'esercito italiano entrò in guerra. Il caricatore è una scatola che entra da sinistra e attraversa l'arma: dieci scomparti, cinque cartucce ciascuno. Finito uno scomparto la scatola avanza di uno scatto.
+"""
+
+[[sezioni]]
+titolo = "In volo"
+testo = """
+Quella da aereo si raffredda ad aria. Cinquanta colpi durano meno di sette secondi, poi l'osservatore deve sfilare la scatola vuota e metterne un'altra, in piedi, nel vento, coi guanti. È il momento che chi attacca aspetta.
+"""
+
+[[sezioni]]
+titolo = "Che cosa manca"
+testo = """
+Non ho trovato peso e cadenza esatti della versione da aereo. La cadenza usata nel simulatore è una stima dentro i limiti della versione di fanteria.
+"""

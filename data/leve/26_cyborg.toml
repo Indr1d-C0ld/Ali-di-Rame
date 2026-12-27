@@ -1,0 +1,36 @@
+# Saitek Cyborg e Cyborg Evo. Assi e tasti si contano da uno, come sull'apparecchio.
+nome = "Saitek Cyborg e Cyborg Evo"
+nota = "Tutto su una base. L'ordine di torsione e manetta cambia da modello a modello e qui non è stato provato: se non torna, G guida comando per comando."
+pad = false
+provato = false
+sagoma = "leva"
+vibrazione = 0.0
+usb = ["06a3:0006", "06a3:0464", "06a3:0471", "06a3:051e", "06a3:353e", "06a3:35be", "06a3:ffb5"]
+parole = ["cyborg evo", "cyborg gold", "cyborg graphite", "cyborg 3d"]
+
+[assi]
+rollio = { da = "asse 1 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+beccheggio = { da = "asse 2 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+imbardata = { da = "asse 3 +", zona = 0.08, curva = 0.35, corsa = 1.0 }
+manetta = { da = "asse 4 -", zona = 0.03, curva = 0.0, corsa = 1.0 }
+
+[tasti]
+fuoco = ["tasto 1"]
+taglia = ["tasto 2"]
+vista = ["tasto 3"]
+ginocchio = ["tasto 4"]
+bomba = ["tasto 5"]
+motore = ["tasto 6"]
+lento = ["tasto 7"]
+svelto = ["tasto 8"]
+automatico = ["tasto 9"]
+rientro = ["tasto 10"]
+posto = ["tasto 11"]
+rapporto = ["tasto 12"]
+sopra = ["cappello 1 su"]
+strumenti = ["cappello 1 giù"]
+sinistra = ["cappello 1 sinistra"]
+destra = ["cappello 1 destra"]
+
+[nomi]
+1 = "grilletto"

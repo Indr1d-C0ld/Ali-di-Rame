@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Ali di Rame
+GenericName=WWI flight simulator
+GenericName[it]=Simulatore di volo della Grande Guerra
+Comment=Fifteen aircraft over the Italian front, 1917-1918, in 256-colour pixel art
+Comment[it]=Quindici aerei sul fronte italiano, 1917-1918, in pixel art a 256 colori
+Exec=/usr/games/ali-di-rame
+Icon=it.melchior.alidirame
+Terminal=false
+Categories=Game;Simulation;
+Keywords=flight;simulator;WWI;aviation;volo;aerei;simulatore;guerra;
+StartupWMClass=it.melchior.alidirame

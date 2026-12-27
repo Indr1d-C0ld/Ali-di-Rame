@@ -1,0 +1,32 @@
+titolo = "La luna e le stelle"
+occhiello = "IL CIELO DI QUELLA SERA"
+capitolo = "Cielo e terreno"
+ordine = 75
+dati = [
+  ["Nova dell'Aquila", "dall'8 giugno 1918", "F"],
+  ["Al massimo, il 9 giugno", "più luminosa di quasi tutte le stelle", "F"],
+  ["Eclisse di luna", "28 dicembre 1917", "C"],
+]
+viste = [
+  { tipo = "luogo", che = "45.72 12.30", come = "3400 1500 131 19180609 23 27", testo = "Il 9 giugno 1918 verso sud-est: la stella più viva, a mezza altezza, il mese prima non c'era." },
+  { tipo = "luogo", che = "45.72 12.30", come = "3400 1500 182 19180212 20 38", testo = "Orione sopra le nubi, in una sera di febbraio." },
+]
+vedi = ["notte", "informatori", "solstizio"]
+fonti = [
+  "Wikipedia, V603 Aquilae: en.wikipedia.org/wiki/V603_Aquilae",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Sopra il campo c'è il cielo vero di quella data e di quell'ora: le stelle principali, i pianeti, la Via Lattea, la luna con la sua fase. Serve anche a volare: la Polare sta ferma, e dice il nord meglio di una bussola che balla.
+"""
+
+[[sezioni]]
+titolo = "Una stella nuova"
+testo = """
+L'8 giugno 1918, una settimana prima della battaglia del Solstizio, nell'Aquila si accese una stella che prima si vedeva solo col telescopio. Il giorno dopo era fra le più luminose del cielo. Poi calò, e a luglio bisognava già sapere dove cercarla.
+
+Nel simulatore c'è, nelle notti in cui c'era.
+"""

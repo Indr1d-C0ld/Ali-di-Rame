@@ -1,0 +1,52 @@
+# Autocarro Fiat 18 BL. [F] fonte, [C] calcolato, [S] stima dichiarata. Fonti in docs/ricerca/02_mezzi_di_terra_e_uomini.md
+nome = "Autocarro Fiat 18 BL"
+sigla = "18 BL"
+nazione = "italia"
+stile = "fiat_18bl"
+fisso = false
+
+[misure]                    # metri
+lunghezza = 5.55            # [F1]
+larghezza = 1.85            # [F1]
+passo = 3.65                # [F1]
+x_muso = 2.22               # [S] radiatore appena davanti all'assale anteriore
+altezza_pianale = 1.12      # [S]
+altezza_sponda = 0.62       # [S]
+carreggiata_a = 1.42        # [S]
+carreggiata_p = 1.44        # [S]
+raggio_a = 0.45             # [S] gomma piena
+raggio_p = 0.51             # [S] gomma piena gemella
+largo_a = 0.11              # [S]
+largo_p = 0.24              # [S] due gomme affiancate
+razze = 10                  # [S]
+
+[masse]                     # kg: la tara non è nelle fonti lette; 3 400 kg [S]
+telaio = 760
+motore = 430
+cambio = 170
+radiatore = 60
+cofano = 26
+cabina = 190
+serbatoio = 28
+assale_a = 190
+assale_p = 330
+ruota_a = 105
+ruota_p = 215
+cassone = 480
+telone = 62
+carico = 1500               # [S] la portata è 3 500 kg [F1]
+
+[motore]
+nome = "Fiat 64 CA"         # [F1]
+cilindri = 4                # [F1]
+cavalli = 38                # [F1]
+giri = 1300                 # [F1]
+kmh = 25                    # [F1]
+marce = [5.6, 3.2, 1.8, 1.0] # [S] rapporti rispetto alla presa diretta; quattro marce [F1]
+benzina_l = 105             # [S]
+acqua_l = 38                # [S]
+consumo_kg_h = 11           # [C] 38 CV × 290 g/CV·h
+
+[uomini]
+equipaggio = 2              # [S] autiere e aiuto
+cassone = 14                # [S] sulle due panche

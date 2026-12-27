@@ -1,0 +1,42 @@
+titolo = "Le Rhône 9C"
+occhiello = "ROTATIVO, OTTANTA CAVALLI"
+capitolo = "Motori"
+ordine = 9
+dati = [
+  ["Cilindri", "9, che girano con l'elica", "F"],
+  ["Alesaggio e corsa", "105 × 140 mm", "F"],
+  ["Cilindrata", "10,9 litri", "F"],
+  ["Potenza", "80 CV a 1.200 giri", "F"],
+  ["Diametro", "94,5 cm", "F"],
+  ["Peso a secco", "121,5 kg; 109 per un'altra fonte", "F"],
+  ["Olio", "di ricino, a perdere", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "nieuport11", come = "muso", testo = "Sul Nieuport 11. Il cofano è a ferro di cavallo, aperto sotto: di lì esce l'olio." },
+  { tipo = "aereo", che = "nieuport11", come = "moto", testo = "Al minimo e poi su di giri. Invio per ingrandire e sentirlo." },
+  { tipo = "danno", che = "nieuport11", come = "olio", testo = "Tranciato il tubo dell'olio." },
+]
+vedi = ["nieuport11", "le_rhone_9j", "clerget_9b", "liquidi", "suono"]
+fonti = [
+  "Wikipedia, Le Rhône 9C: en.wikipedia.org/wiki/Le_Rhône_9C",
+  "Smithsonian, Le Rhone Model C 9-Cylinder Rotary Engine: si.edu",
+  "Dossier 33 del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Il fratello minore del 9J dell'Hanriot: gli stessi nove cilindri che girano, gli stessi tubi di rame, quattro litri in meno. Nel 1916 ottanta cavalli bastavano per un caccia. Un anno e mezzo dopo erano meno della metà di quelli che aveva davanti.
+"""
+
+[[sezioni]]
+titolo = "Il vantaggio di essere piccolo"
+testo = """
+Pesa poco e trascina poco. La trottola si sente meno che sull'Hanriot o sul Camel, e a mezza forza beve una ventina di chili di benzina l'ora: con un serbatoio piccolo si resta in aria due ore e mezza.
+"""
+
+[[sezioni]]
+titolo = "Quando si guasta"
+testo = """
+Come tutti i rotativi: un cilindro perduto lo si sente subito, senza olio dura mezzo minuto. Con così pochi cavalli non c'è riserva, e quello che manca si paga in quota.
+"""

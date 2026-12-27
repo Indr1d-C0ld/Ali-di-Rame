@@ -1,0 +1,291 @@
+# Caproni Ca.3 da 450 cavalli, bombardiere italiano. Fonti: docs/ricerca/10_aerei_equipaggi.md §2.1 [A1, A24, A25, A26]
+# Le misure [M] sono prese dal trittico e dalle fotografie, con la scala del disegno (errore 5 %)
+nome = "Caproni Ca.3"
+sigla = "Caproni"
+nazione = "italia"
+
+[storia]
+vmax_kmh = 137.0                          # [F A1]
+salita = [[1000.0, 480.0], [4000.0, 2400.0]]   # la prova da 8 e 40 minuti [F A1]
+tangenza = 4100.0                         # [F A1]
+
+[masse]                                   # vuoto 2312, carico 3312 kg [F A1]; la divisione fra i pezzi è [S]
+motore = 294.0                            # l'uno: 264 kg a secco [F A26], più tubi e accessori
+elica = 19.0
+cofano = 7.0
+castello = 30.0
+fusoliera = 362.0                         # navicella e travi
+ala_superiore = 222.0
+ala_inferiore = 205.0
+montanti = 74.0
+cavi = 44.0
+cabane = 36.0
+impennaggi = 66.0
+carrello = 165.0
+pattino = 16.0
+serbatoi = 66.0
+comandi = 34.0
+pilota = 80.0
+osservatore = 80.0
+arma = 17.0
+munizioni = 12.0
+equipaggiamento = 18.0
+benzina_l = 480.0                         # si parte così per una sortita del settore: quattro ore di crociera a 111 l/h [F A24, S]
+capienza_l = 630.0                        # due serbatoi da 315 [F A1]
+olio_l = 25.0                             # per motore [F A1]
+acqua_l = 24.0                            # per motore [S]
+bombe = 0.0
+
+[limiti]
+rottura_g = 3.8                           # [F A24]
+rottura_g_negativi = 1.9                  # [S]
+picchiata_rottura_kmh = 215.0             # [S]
+
+[leve]                                    # superfici grandi e senza compenso: il momento di cerniera cresce con area per corda [C]
+sforzo = [0.50, 0.58, 0.73]               # quanto di quel che un uomo solo riesce a fare su un caccia; in due va meglio
+prontezza = 0.22                          # il volante fa un terzo di giro [S]
+
+[profilo]
+pendenza = 5.4
+alfa0 = -4.4
+cl_max = 1.36                             # stallo a 73 km/h con 3.312 kg [F A25, C]
+cl_min = -0.80
+cd0 = 0.015
+cm0 = -0.085
+
+[ala_superiore]
+semiapertura = 11.10                      # [F A1]
+corda = 2.15                              # [M]; 95,6 m² in tutto [F A24]
+semicentro = 1.93                         # il tratto fra le travi [M]
+interno_y = 4.70
+medio_y = 7.35
+montante_y = 9.95                         # tre campate per lato [M]
+x_attacco = 0.80
+z = 1.63                                  # intervallo 2,11 [F A24]
+diedro = 0.0
+incidenza = 3.0                           # [S]
+longheroni = [0.14, 0.735]                # [M]
+alettoni = true                           # su tutte e quattro le ali [F A1]
+inizio_alettone = 7.75
+corda_alettone = 0.27
+trapezia = true                           # estremità tagliate di sbieco [M]
+
+[ala_inferiore]
+semiapertura = 11.10
+corda = 2.15
+semicentro = 1.93
+interno_y = 4.70
+medio_y = 7.35
+montante_y = 9.95
+x_attacco = 0.80
+z = -0.48
+diedro = 0.0
+incidenza = 3.0
+longheroni = [0.14, 0.735]
+alettoni = true
+inizio_alettone = 7.75
+corda_alettone = 0.27
+trapezia = true                           # estremità tagliate di sbieco [M]
+
+[coda]                                    # un piano solo sopra le travi, tre timoni [M]
+x_stabilizzatore = -6.55
+z_stabilizzatore = 0.36
+semiapertura = 3.80
+corda_stabilizzatore = 0.95
+corda_equilibratore = 0.65
+incidenza = 0.0
+x_deriva = -6.85                          # la cerniera dei timoni
+altezza = 1.35
+corda_deriva = 0.0                        # timoni tutti mobili, senza deriva [F A25]
+corda_timone = 0.92
+
+[fusoliera]
+stile = "caproni"
+x_muso = 3.18                             # sporge 2,4 m davanti all'ala [M]
+x_abitacolo = 2.07
+x_osservatore = 2.55                      # a prua, in piedi [F A1, foto]
+z_osservatore = 0.42
+y_pilota = 0.25                           # due affiancati, doppio comando [F A1]
+x_posteriore = 1.03
+x_coda = -3.00
+x_fine = -7.70
+semilarghezza = 0.52                      # [M]
+semialtezza = 0.45
+resistenza_perforata = 0.82
+sezioni = [                               # la navicella: x, mezza larghezza, dorso, ventre, squadratura
+  [3.19, 0.07, 0.40, -0.22, 6.0],         # il muso è tondo in pianta e quasi dritto di fianco [M]
+  [3.17, 0.17, 0.41, -0.24, 6.0],
+  [3.12, 0.27, 0.42, -0.27, 6.5],
+  [3.03, 0.36, 0.43, -0.30, 7.0],
+  [2.92, 0.43, 0.44, -0.33, 7.5],
+  [2.75, 0.48, 0.45, -0.37, 8.0],
+  [2.40, 0.51, 0.45, -0.41, 8.0],
+  [1.90, 0.52, 0.45, -0.44, 8.0],
+  [1.03, 0.52, 0.45, -0.45, 8.0],
+  [-0.20, 0.52, 0.45, -0.45, 8.0],
+  [-0.95, 0.47, 0.42, -0.45, 8.0],
+  [-1.60, 0.38, 0.32, -0.42, 7.0],
+  [-2.10, 0.24, 0.20, -0.28, 5.0],
+]
+
+[travi]
+y = 1.93
+x_muso = 0.92
+x_giunto = -3.00
+z = -0.07
+semilarghezza = 0.265
+semialtezza = 0.375
+z_coda = 0.13
+semilarghezza_coda = 0.14
+semialtezza_coda = 0.175
+x_navicella = -2.10
+
+[[uomini]]                                # il mitragliere-motorista, in piedi nella gabbia sopra il motore centrale [F A1]
+posto = 2
+x = -1.70                                 # in piedi su una piattaforma a filo delle teste dei cilindri [M]
+y = 0.0
+z = 1.50
+kg = 80.0
+
+[[uomini]]                                # il secondo pilota
+posto = 3
+x = 1.55
+y = -0.25
+z = 0.0
+kg = 80.0
+
+[carrello]
+x = 0.15                                  # 0,65 m dietro il bordo d'attacco [M]
+z_asse = -1.62
+semicarreggiata = 0.44                    # dall'asse della trave a ogni coppia di ruote [M]
+raggio_ruota = 0.40
+corsa = 0.14
+discesa_rottura = 3.2                     # [S]
+z_pattino = -0.62
+x_prua = 3.05                             # le due davanti: servono solo a non capottare [F A1]
+z_prua = -1.56
+raggio_prua = 0.305
+
+[motore]                                  # tre uguali
+tipo = "in_linea"
+nome = "Isotta-Fraschini V.4B"
+cilindri = 6
+cavalli = 150.0                           # l'uno [F A1]
+giri = 1400.0                             # [S]; 1.450 a 190 cavalli secondo [F A26]
+inerzia = 5.0                             # [S]
+x = -1.38
+raggio = 0.36
+lungo = 0.55
+diametro_elica = 2.48                     # [F A24]
+rende = 0.53                              # [S], perché la salita e la tangenza siano quelle storiche
+stallo = 0.25
+consumo_kg_h = 38.0                       # [S]: a tre quarti di gas fanno i 111 l/h di crociera [F A24]
+olio_kg_h = 2.0
+
+[[gruppi]]                                # quello di mezzo spinge, dietro la navicella [F A1]
+nome = "centrale"
+x = -1.52
+y = 0.0
+z = 0.0
+spinge = true
+radiatore = [0.22, 0.0, 1.06, 0.08, 0.20, 0.40]      # le casse verticali: quella di mezzo dietro i serbatoi, le altre dietro i montanti posteriori [foto dell'esemplare di Dayton]
+olio = [-0.72, 0.30, 0.10]
+
+[[gruppi]]
+nome = "sinistro"
+x = 0.36
+y = 1.93
+z = 0.0
+radiatore = [-0.98, 1.93, 0.92, 0.08, 0.20, 0.40]
+olio = [-0.55, 1.93, 0.02]
+
+[[gruppi]]
+nome = "destro"
+x = 0.36
+y = -1.93
+z = 0.0
+radiatore = [-0.98, -1.93, 0.92, 0.08, 0.20, 0.40]
+olio = [-0.55, -1.93, 0.02]
+
+[[serbatoi]]                              # due, di lamiera, subito dietro i sedili: sporgono di mezzo metro sopra la navicella [F A1, foto]
+nome = "serbatoio sinistro"
+x = 0.90
+y = 0.25
+z = 0.46
+sx = 0.365
+sy = 0.245
+sz = 0.45
+fuori = true
+parte = 0.5
+pressione = true
+
+[[serbatoi]]
+nome = "serbatoio destro"
+x = 0.90
+y = -0.25
+z = 0.46
+sx = 0.365
+sy = 0.245
+sz = 0.45
+fuori = true
+parte = 0.5
+pressione = true
+
+[bombe]                                   # dieci da 162 mm, granate-mina da 25 kg, fra le gambe del carrello [F A1, A25, A28]
+nome = "dieci mine da 25 kg"
+quante = 10
+kg = 25.0
+tipo = "mina"
+esplosivo = 0.36                          # 9 kg di balistite su 25 [F A28]
+x = 0.12
+y = 0.0
+z = -0.72
+
+[[carichi]]                               # il carico tipico: dieci da 162 mm e due incendiarie dello stesso calibro [F A28]
+nome = "dieci mine, due incendiarie"
+bombe = [[10, 25.0, "mina", 0.36], [2, 18.75, "incendiaria", 0.0]]
+
+[[carichi]]                               # il 4069 ne portò due [F A28]
+nome = "due da 260 mm, 104 kg"
+bombe = [[2, 104.0, "mina", 0.29]]
+
+[[armi]]
+nome = "Fiat-Revelli di prua"
+colpi = 400                               # 800 a bordo [F A24]
+cadenza = 450.0
+v0 = 645.0
+massa_g = 10.45
+calibro_mm = 6.8
+frena_km = 1.4
+si_rovescia = 0.3
+gelo = [-10, -30]
+x = 2.58
+y = 0.0
+z = 0.78
+mobile = true
+posto = 1
+cerchio = 0.36
+caricatore = 50
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante"]
+
+[[armi]]
+nome = "Fiat-Revelli di poppa"
+colpi = 400
+cadenza = 450.0
+v0 = 645.0
+massa_g = 10.45
+calibro_mm = 6.8
+frena_km = 1.4
+si_rovescia = 0.3
+gelo = [-10, -30]
+x = -1.70
+y = 0.0
+z = 1.88
+mobile = true
+posto = 2
+cerchio = 0.34
+caricatore = 50
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante"]
+
+[aspetto]
+livrea = "caproni_ca3"

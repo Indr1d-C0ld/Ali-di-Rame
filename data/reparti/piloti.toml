@@ -1,0 +1,834 @@
+# I piloti che le fonti nominano. Fonti: docs/ricerca/09 §1 (vite, tratti), docs/ricerca/11 (vittorie al 9 novembre 1917, da The Aerodrome).
+# vittorie: riconosciute fino al 9 novembre 1917; da lì in poi conta solo quello che succede nella simulazione.
+# totale: quante ne ebbe davvero in tutta la guerra. storia: che cosa gli successe davvero, e quando.
+# tratti: solo quelli che una fonte dice, da 0 a 1 [F, messi in numero: S]. Chi non ne ha li riceve dal numero delle vittorie vere e dal caso, e il profilo lo dichiara.
+# maniera: come combatteva, solo dove una fonte lo dice, da 0 a 1 [F, messi in numero: S]. alto: aspetta in quota e scende. vicino: spara da pochi metri. sole: attacca col sole alle spalle. Per gli altri viene dal carattere
+# pittura: il disegno personale (grafica/src/insegne.cpp); manca a chi volava solo su aerei che non abbiamo ancora
+# storia, quarto campo (facoltativo): che cosa si scrive col destino aperto, quando il perché vero può non essere successo
+#   mira, guida, coraggio (quanto va a cercarsela), prudenza (quando molla), disciplina (resta in formazione), occhi, comando
+# reparto: [data, sigla]. grado: [data, grado]
+
+[[pilota]]
+nome = "Francesco Baracca"
+parte = "it"
+nato = "1888-05-09"
+dove = "Lugo"
+arma = "cavalleria"
+reparto = [["1917-11-10", "91a"]]
+grado = [["1917-11-10", "maggiore"]]
+vittorie = 27
+totale = 34
+insegna = "il cavallino rampante"
+tratti = { comando = 0.8 }
+storia = [["1918-06-19", "caduto", "Cade sul Montello mitragliando a bassa quota."]]
+nota = "Cavalleresco verso i vinti."
+maniera = { alto = 0.75 }
+pittura = "cavallino"
+[[pilota]]
+nome = "Silvio Scaroni"
+parte = "it"
+nato = "1893-05-12"
+dove = "Brescia"
+arma = "artiglieria"
+reparto = [["1917-11-10", "76a"]]
+grado = [["1917-11-10", "sottotenente"], ["1918-01-10", "tenente"]]
+vittorie = 0
+totale = 26
+tratti = { mira = 0.85, guida = 0.85, coraggio = 0.8 }
+storia = [["1918-07-12", "ferito", "Colpito da dietro sul Monte Tomatico, senza vedere chi: cinque mesi d'ospedale."]]
+nota = "Spara da vicino. Attrito con Baracchini."
+maniera = { vicino = 0.9 }
+[[pilota]]
+nome = "Pier Ruggero Piccio"
+parte = "it"
+nato = "1880-09-27"
+dove = "Roma"
+arma = "fanteria"
+reparto = [["1917-11-10", "77a"], ["1918-05-20", "91a"]]
+grado = [["1917-11-10", "tenente colonnello"]]
+vittorie = 17
+totale = 24
+tratti = { coraggio = 0.85, disciplina = 0.85, comando = 0.95 }
+storia = [["1918-10-27", "prigioniero", "Abbattuto da terra alla fine della guerra, fugge il 4 novembre travestito da ufficiale austriaco."]]
+nota = "Scrive le regole del volo in formazione. Guida gli attacchi di persona."
+[[pilota]]
+nome = "Flavio Torello Baracchini"
+parte = "it"
+nato = "1895-07-28"
+dove = "Villafranca in Lunigiana"
+arma = "genio"
+reparto = [["1918-03-01", "76a"], ["1918-05-03", "81a"]]
+grado = [["1918-03-01", "sottotenente"], ["1918-05-01", "tenente"]]
+vittorie = 12
+totale = 21
+insegna = "quattro assi, poi uno scudo nero"
+tratti = { mira = 0.85, guida = 0.9, coraggio = 0.95, prudenza = 0.15, disciplina = 0.35 }
+storia = [["1918-06-25", "ferito", "Colpito all'addome da terra mentre mitragliava una colonna: per lui la guerra finisce lì."]]
+nota = "Aspetta in alto, picchia ripido, spara da pochi metri. Torna spesso con l'aereo colpito."
+maniera = { alto = 0.95, vicino = 0.97 }
+pittura = "quattro_assi"
+[[pilota]]
+nome = "Fulco Ruffo di Calabria"
+parte = "it"
+nato = "1884-08-12"
+dove = "Napoli"
+arma = "cavalleria"
+reparto = [["1917-11-10", "91a"]]
+grado = [["1917-11-10", "capitano"]]
+vittorie = 18
+totale = 20
+insegna = "teschio e tibie neri"
+tratti = { comando = 0.6 }
+storia = [["1918-09-19", "congedo", "Lascia il comando della 91ª dopo un crollo nervoso.", "Lascia il comando della 91ª."]]
+nota = "Sangue freddo, dice la motivazione di una medaglia. Poi il logoramento."
+pittura = "teschio"
+[[pilota]]
+nome = "Ferruccio Ranza"
+parte = "it"
+nato = "1892-09-09"
+dove = "Fiorenzuola d'Arda"
+arma = "genio"
+reparto = [["1917-11-10", "91a"]]
+grado = [["1917-11-10", "tenente"], ["1918-08-20", "capitano"]]
+vittorie = 8
+totale = 17
+nota = "Quattrocentosessantacinque voli di guerra."
+[[pilota]]
+nome = "Marziale Cerutti"
+parte = "it"
+nato = "1895-03-10"
+dove = "Brescia"
+arma = "fanteria"
+reparto = [["1917-11-10", "79a"]]
+grado = [["1917-11-10", "sergente"]]
+vittorie = 0
+totale = 17
+insegna = "l'asso di fiori e la sigla MIR"
+tratti = { guida = 0.95, coraggio = 0.9 }
+nota = "Audace, esuberante. Sergente per tutta la guerra."
+[[pilota]]
+nome = "Antonio Reali"
+parte = "it"
+nato = "1891-03-31"
+dove = "Ozegna"
+arma = "genio"
+reparto = [["1917-11-10", "79a"]]
+grado = [["1917-11-10", "sergente"]]
+vittorie = 0
+totale = 11
+insegna = "il fez"
+nota = "Undici vittorie riconosciute su circa ventinove chieste."
+[[pilota]]
+nome = "Giovanni Nicelli"
+parte = "it"
+nato = "1893-10-27"
+dove = "Lugagnano Val d'Arda"
+reparto = [["1917-11-10", "79a"]]
+grado = [["1917-11-10", "sergente"]]
+vittorie = 3
+totale = 8
+storia = [["1918-05-05", "caduto", "Il suo Nieuport 27 si spezza in volo."]]
+[[pilota]]
+nome = "Flaminio Avet"
+parte = "it"
+nato = "1890-08-03"
+dove = "Nizza"
+reparto = [["1917-11-10", "82a"], ["1918-01-18", "70a"]]
+grado = [["1917-11-10", "tenente"]]
+vittorie = 0
+totale = 8
+tratti = { comando = 0.7 }
+[[pilota]]
+nome = "Leopoldo Eleuteri"
+parte = "it"
+nato = "1894-12-17"
+dove = "Castel Ritaldi"
+reparto = [["1918-02-22", "70a"]]
+grado = [["1918-02-22", "tenente"]]
+vittorie = 0
+totale = 7
+nota = "Centocinquantuno voli, ventisei scontri."
+[[pilota]]
+nome = "Guido Nardini"
+parte = "it"
+nato = "1881-07-30"
+dove = "Firenze"
+reparto = [["1917-11-10", "91a"]]
+grado = [["1917-11-10", "caporale"], ["1918-03-01", "sergente"]]
+vittorie = 3
+totale = 6
+tratti = { disciplina = 0.8 }
+nota = "Fra i più anziani. Vola spesso accanto a Baracca."
+[[pilota]]
+nome = "Gastone Novelli"
+parte = "it"
+nato = "1895-06-13"
+dove = "Ancona"
+reparto = [["1917-11-10", "91a"]]
+grado = [["1917-11-10", "tenente"]]
+vittorie = 3
+totale = 8
+[[pilota]]
+nome = "Romolo Ticconi"
+parte = "it"
+nato = "1893-03-25"
+dove = "Acuto"
+reparto = [["1918-01-27", "76a"]]
+grado = [["1918-01-27", "sergente"]]
+vittorie = 0
+totale = 6
+storia = [["1918-05-24", "ferito", "Il motore prende fuoco in volo: atterra con una gamba ustionata."]]
+[[pilota]]
+nome = "Mario Fucini"
+parte = "it"
+nato = "1891-02-01"
+dove = "Empoli"
+reparto = [["1917-11-13", "76a"], ["1918-02-11", "78a"]]
+grado = [["1917-11-13", "tenente"]]
+vittorie = 0
+totale = 7
+nota = "Scriverà le sue memorie, Voli sul nemico."
+[[pilota]]
+nome = "Antonio Riva"
+parte = "it"
+nato = "1896-04-08"
+dove = "Shanghai"
+arma = "fanteria"
+reparto = [["1917-11-12", "78a"]]
+grado = [["1917-11-12", "capitano"]]
+vittorie = 1
+totale = 7
+tratti = { comando = 0.75 }
+nota = "Ferito due volte in trincea prima di volare."
+[[pilota]]
+nome = "Cosimo Rennella"
+parte = "it"
+nato = "1890-02-15"
+dove = "Secondigliano"
+reparto = [["1917-11-12", "78a"]]
+grado = [["1917-11-12", "sergente"]]
+vittorie = 1
+totale = 7
+nota = "Cresciuto in Ecuador, dove volava prima della guerra."
+[[pilota]]
+nome = "Giannino Ancillotto"
+parte = "it"
+nato = "1896-11-15"
+dove = "San Donà di Piave"
+reparto = [["1917-11-10", "77a"]]
+grado = [["1917-11-10", "sottotenente"]]       # aspirante nel gennaio 1917 [F]; la promozione a tenente non ha data nelle fonti
+vittorie = 4
+totale = 11
+tratti = { coraggio = 0.95 }
+nota = "Di là dal Piave c'è casa sua. Contro i palloni va coi razzi, su un vecchio Nieuport 11."
+maniera = { vicino = 0.95 }
+[[pilota]]
+nome = "Francis Lombardi"
+parte = "it"
+nato = "1897-01-21"
+dove = "Genova"
+reparto = [["1917-11-10", "77a"]]
+grado = [["1917-11-10", "tenente"]]
+vittorie = 5
+totale = 8
+[[pilota]]
+nome = "Cesare Magistrini"
+parte = "it"
+nato = "1895-01-26"
+dove = "Maggiora"
+reparto = [["1917-11-10", "91a"]]
+grado = [["1917-11-10", "sergente"]]
+vittorie = 1
+totale = 6
+storia = [["1918-02-18", "ferito", "Colpito a un ginocchio."]]
+[[pilota]]
+nome = "Giulio Lega"
+parte = "it"
+nato = "1892-11-12"
+dove = "Firenze"
+reparto = [["1918-03-01", "76a"], ["1918-07-15", "81a"]]
+grado = [["1918-03-01", "tenente"], ["1918-07-15", "capitano"]]
+vittorie = 0
+totale = 5
+[[pilota]]
+nome = "Guglielmo Fornagiari"
+parte = "it"
+nato = "1892-01-01"
+incerto = true
+dove = "Lizzano in Belvedere"
+reparto = [["1917-11-12", "78a"]]
+grado = [["1917-11-12", "sergente maggiore"]]
+vittorie = 2
+totale = 6
+[[pilota]]
+nome = "Antonio Chiri"
+parte = "it"
+nato = "1894-08-26"
+dove = "Locana"
+reparto = [["1917-11-12", "78a"]]
+grado = [["1917-11-12", "sergente"], ["1918-09-15", "sergente maggiore"]]
+vittorie = 2
+totale = 6
+[[pilota]]
+nome = "Alvaro Leonardi"
+parte = "it"
+nato = "1895-11-16"
+dove = "Terni"
+reparto = [["1917-11-10", "80a"]]
+grado = [["1917-11-10", "sottotenente"]]
+vittorie = 3
+totale = 8
+storia = [["1918-10-25", "congedo", "Passa alla 122ª squadriglia."]]
+[[pilota]]
+nome = "Giorgio Michetti"
+parte = "it"
+nato = "1888-05-29"
+dove = "Francavilla al Mare"
+reparto = [["1917-11-10", "76a"]]
+grado = [["1917-11-10", "tenente"]]
+vittorie = 0
+totale = 5
+[[pilota]]
+nome = "Sebastiano Bedendo"
+parte = "it"
+nato = "1895-07-18"
+dove = "Rovigo"
+reparto = [["1918-03-11", "71a"]]
+grado = [["1918-03-11", "sottotenente"]]
+vittorie = 0
+totale = 5
+[[pilota]]
+nome = "Alessandro Buzio"
+parte = "it"
+nato = "1893-01-13"
+dove = "Pavia"
+reparto = [["1917-11-10", "76a"]]
+grado = [["1917-11-10", "tenente"]]
+vittorie = 3
+totale = 6
+[[pilota]]
+nome = "Michele Allasia"
+parte = "it"
+nato = "1893-06-24"
+dove = "Ferrara"
+reparto = [["1917-11-10", "80a"]]
+grado = [["1917-11-10", "sottotenente"]]
+vittorie = 3
+totale = 5
+storia = [["1918-06-08", "congedo", "Passa a una sezione SVA. Il 20 luglio muore in un incidente.", "Passa a una sezione SVA."]]
+[[pilota]]
+nome = "Amedeo Mecozzi"
+parte = "it"
+nato = "1892-01-17"
+dove = "Roma"
+reparto = [["1917-11-12", "78a"]]
+grado = [["1917-11-12", "tenente"]]
+vittorie = 0
+totale = 5
+[[pilota]]
+nome = "Cosimo Rizzotto"
+parte = "it"
+nato = "1893-06-26"
+dove = "Colognola ai Colli"
+reparto = [["1917-11-10", "77a"]]
+grado = [["1917-11-10", "sergente"]]
+vittorie = 5
+totale = 6
+[[pilota]]
+nome = "Bartolomeo Costantini"
+parte = "it"
+nato = "1889-02-14"
+dove = "Vittorio Veneto"
+reparto = [["1917-11-10", "91a"]]
+grado = [["1917-11-10", "capitano"]]
+vittorie = 2
+totale = 6
+[[pilota]]
+nome = "Aldo Astolfi"
+parte = "it"
+reparto = [["1918-02-01", "81a"]]
+grado = [["1918-02-01", "caporale"]]
+vittorie = 0
+totale = 1
+insegna = "l'8 e la stella dei bersaglieri"
+nota = "Il 30 luglio 1918 abbatte Linke-Crawford."
+
+# --- austro-ungarici
+pittura = "astolfi"
+[[pilota]]
+nome = "Godwin Brumowski"
+parte = "au"
+nato = "1889-07-26"
+dove = "Wadowice"
+arma = "artiglieria"
+reparto = [["1917-11-10", "41J"]]
+grado = [["1917-11-10", "Hauptmann"]]
+vittorie = 24
+totale = 35
+insegna = "Albatros rosso coi teschi"
+tratti = { coraggio = 0.85, occhi = 0.55, comando = 0.8, disciplina = 0.8 }
+storia = [["1918-06-25", "congedo", "Licenza d'autorità dopo 439 voli e un aereo tornato con trentasette fori.", "È mandato in licenza d'autorità."]]
+nota = "Energico, amato o detestato. Un difetto all'occhio destro, corretto col monocolo."
+pittura = "brumowski"
+[[pilota]]
+nome = "Julius Arigi"
+parte = "au"
+nato = "1895-10-03"
+dove = "Děčín"
+reparto = [["1917-11-15", "55J"]]
+grado = [["1917-11-15", "Offiziersstellvertreter"]]
+vittorie = 14
+totale = 32
+tratti = { guida = 0.95, disciplina = 0.2 }
+storia = [["1918-01-15", "congedo", "Dopo l'inverno è in Albania e poi a Igalo."]]
+nota = "Pilota naturale. Rifiuta il grado, se il prezzo è una scrivania."
+[[pilota]]
+nome = "Benno Fiala von Fernbrugg"
+parte = "au"
+nato = "1890-06-16"
+dove = "Vienna"
+arma = "artiglieria"
+reparto = [["1917-12-01", "56J"], ["1918-01-10", "51J"]]
+grado = [["1917-12-01", "Oberleutnant"]]
+vittorie = 8
+totale = 28
+tratti = { comando = 0.85 }
+storia = [["1918-09-15", "congedo", "Lascia la 51/J per incarichi a terra."]]
+nota = "Ingegnere. Sotto di lui la 51/J è la compagnia con più vittorie."
+[[pilota]]
+nome = "Frank Linke-Crawford"
+parte = "au"
+nato = "1893-08-18"
+dove = "Cracovia"
+arma = "cavalleria"
+reparto = [["1917-11-10", "41J"], ["1917-12-28", "60J"]]
+grado = [["1917-11-10", "Oberleutnant"]]
+vittorie = 9
+totale = 27
+insegna = "il falco sui fianchi"
+tratti = { guida = 0.8, coraggio = 0.9, comando = 0.85, prudenza = 0.25 }
+storia = [["1918-07-30", "caduto", "Resta separato dai suoi e cade presso Guia."]]
+nota = "Porta a termine una ricognizione con sessantotto fori. Cede vittorie ai novellini."
+pittura = "falco"
+[[pilota]]
+nome = "József Kiss"
+parte = "au"
+nato = "1896-01-26"
+dove = "Presburgo"
+reparto = [["1917-11-10", "55J"]]
+grado = [["1917-11-10", "Stabsfeldwebel"], ["1917-11-27", "Offiziersstellvertreter"]]
+vittorie = 7
+totale = 19
+insegna = "un anello bianco davanti alla coda"
+tratti = { comando = 0.8, disciplina = 0.8 }
+storia = [["1918-05-24", "caduto", "Tre Camel del 66 Squadron: cade presso Lamon."]]
+nota = "Figlio di un giardiniere. Manda avanti un'esca e scende da sopra. Senza diploma, niente grado da ufficiale."
+maniera = { alto = 0.9 }
+pittura = "anello"
+[[pilota]]
+nome = "Franz Gräser"
+parte = "au"
+nato = "1892-10-26"
+dove = "Nyír-Mada"
+reparto = [["1917-11-12", "42J"], ["1918-01-20", "61J"]]
+grado = [["1917-11-12", "Leutnant"]]
+vittorie = 6
+totale = 18
+storia = [["1918-05-17", "caduto", "Cade presso Treviso."]]
+nota = "Osservatore passato al caccia senza mai avere il brevetto."
+pittura = "civetta"
+insegna = "una civetta"
+[[pilota]]
+nome = "Eugen Bönsch"
+parte = "au"
+nato = "1897-05-01"
+dove = "Gross-Aupa"
+reparto = [["1917-11-15", "51J"]]
+grado = [["1917-11-15", "Zugsführer"], ["1918-03-01", "Feldwebel"]]
+vittorie = 3
+totale = 16
+nota = "Cacciatore di palloni. A fine guerra si salva col paracadute."
+[[pilota]]
+nome = "Stefan Fejes"
+parte = "au"
+nato = "1891-08-30"
+dove = "Győr"
+reparto = [["1917-11-15", "51J"]]
+grado = [["1917-11-15", "Zugsführer"], ["1918-02-01", "Feldwebel"], ["1918-07-01", "Stabsfeldwebel"]]
+vittorie = 5
+totale = 16
+[[pilota]]
+nome = "Ernst Strohschneider"
+parte = "au"
+nato = "1886-09-06"
+dove = "Ústí nad Labem"
+arma = "fanteria"
+reparto = [["1917-11-12", "42J"], ["1917-12-20", "61J"]]
+grado = [["1917-11-12", "Oberleutnant"]]
+vittorie = 9
+totale = 15
+storia = [["1918-03-21", "caduto", "Muore di notte, atterrando presso Zenson dopo un attacco al suolo."]]
+nota = "Tre ferite in fanteria, preso e fuggito."
+[[pilota]]
+nome = "Kurt Gruber"
+parte = "au"
+nato = "1896-01-01"
+incerto = true
+dove = "Linz"
+reparto = [["1917-11-10", "41J"], ["1917-12-28", "60J"]]
+grado = [["1917-11-10", "Offiziersstellvertreter"]]
+vittorie = 5
+totale = 11
+insegna = "una G"
+storia = [["1918-04-04", "caduto", "Cade in combattimento."]]
+pittura = "lettera_g"
+[[pilota]]
+nome = "Franz Rudorfer"
+parte = "au"
+nato = "1897-07-29"
+dove = "Vienna"
+reparto = [["1917-11-12", "19D"], ["1918-04-01", "51J"]]
+grado = [["1917-11-12", "Leutnant"]]
+vittorie = 0
+totale = 11
+tratti = { coraggio = 0.9, prudenza = 0.3, comando = 0.65 }
+nota = "Osservatore che impara a pilotare da sé. Preme sul pallone fino a duecento metri, sotto il fuoco."
+[[pilota]]
+nome = "Friedrich Navratil"
+parte = "au"
+nato = "1893-07-19"
+dove = "Sarajevo"
+reparto = [["1918-04-01", "41J"], ["1918-06-09", "3J"]]
+grado = [["1918-04-01", "Oberleutnant"]]
+vittorie = 0
+totale = 10
+storia = [["1918-10-21", "ferito", "Gravemente ferito in un incidente."]]
+nota = "Perde quattro dei suoi in un giorno solo, il 31 agosto 1918, e da allora vola pochissimo. Ministro nella Croazia ustascia, condannato e giustiziato nel 1947."
+[[pilota]]
+nome = "Georg Kenzian"
+parte = "au"
+nato = "1894-01-01"
+incerto = true
+dove = "Linz"
+reparto = [["1917-11-10", "55J"], ["1918-05-05", "68J"], ["1918-08-01", "42J"]]
+grado = [["1917-11-10", "Oberleutnant"]]
+vittorie = 3
+totale = 9
+[[pilota]]
+nome = "Ferdinand Udvardy"
+parte = "au"
+nato = "1895-01-01"
+incerto = true
+dove = "Presburgo"
+reparto = [["1917-11-12", "42J"]]
+grado = [["1917-11-12", "Zugsführer"], ["1918-04-01", "Feldwebel"], ["1918-08-01", "Stabsfeldwebel"]]
+vittorie = 6
+totale = 9
+insegna = "il numero 7"
+pittura = "numero_7"
+[[pilota]]
+nome = "Friedrich Hefty"
+parte = "au"
+nato = "1894-12-13"
+dove = "Presburgo"
+reparto = [["1917-11-12", "42J"]]
+grado = [["1917-11-12", "Offiziersstellvertreter"]]
+vittorie = 2
+totale = 5
+insegna = "il numero 6"
+nota = "Con Udvardy e Risztics era il Triumvirato d'oro."
+pittura = "numero_6"
+[[pilota]]
+nome = "Johann Risztics"
+parte = "au"
+nato = "1895-01-11"
+dove = "Budapest"
+reparto = [["1917-11-12", "42J"]]
+grado = [["1917-11-12", "Feldwebel"], ["1918-05-01", "Stabsfeldwebel"]]
+vittorie = 4
+totale = 7
+[[pilota]]
+nome = "Alexander Kasza"
+parte = "au"
+nato = "1896-01-01"
+incerto = true
+dove = "Tacskosuthfalva"
+reparto = [["1917-11-10", "55J"]]
+grado = [["1917-11-10", "Zugsführer"], ["1918-03-01", "Feldwebel"]]
+vittorie = 0
+totale = 6
+insegna = "tre anelli bianchi"
+tratti = { guida = 0.9, coraggio = 0.85 }
+nota = "Acrobata. È l'esca di Kiss."
+pittura = "tre_anelli"
+[[pilota]]
+nome = "Josef Maier"
+parte = "au"
+dove = "Presburgo"
+reparto = [["1917-11-10", "55J"]]
+grado = [["1917-11-10", "Hauptmann"]]
+vittorie = 0
+totale = 7
+[[pilota]]
+nome = "Karl Patzelt"
+parte = "au"
+nato = "1893-01-01"
+incerto = true
+dove = "Craiova"
+reparto = [["1917-11-12", "42J"], ["1918-02-15", "68J"]]
+grado = [["1917-11-12", "Oberleutnant"]]
+vittorie = 2
+totale = 5
+storia = [["1918-05-04", "caduto", "Lo abbatte Birks, del 66 Squadron."]]
+[[pilota]]
+nome = "Karl Kaszala"
+parte = "au"
+nato = "1892-01-01"
+incerto = true
+dove = "Nitra"
+reparto = [["1917-11-10", "41J"]]
+grado = [["1917-11-10", "Offiziersstellvertreter"]]
+vittorie = 5
+totale = 8
+[[pilota]]
+nome = "Alexander Tahy"
+parte = "au"
+nato = "1896-01-01"
+incerto = true
+dove = "Nyíregyháza"
+reparto = [["1917-11-15", "51J"]]
+grado = [["1917-11-15", "Oberleutnant"]]
+vittorie = 7
+totale = 8
+storia = [["1918-03-07", "caduto", "Muore in un incidente a Mansuè."]]
+[[pilota]]
+nome = "Adolf Heyrowsky"
+parte = "au"
+nato = "1882-02-18"
+dove = "Murau"
+reparto = [["1917-11-12", "19D"], ["1918-02-01", "9J"]]
+grado = [["1917-11-12", "Hauptmann"]]
+vittorie = 12
+totale = 12
+storia = [["1918-07-01", "congedo", "Lascia il comando della 9/J."]]
+[[pilota]]
+nome = "Roman Schmidt"
+parte = "au"
+nato = "1893-11-01"
+dove = "Varaždin"
+reparto = [["1918-06-15", "30J"], ["1918-08-01", "74J"]]
+grado = [["1918-06-15", "Oberleutnant"]]
+vittorie = 3
+totale = 6
+[[pilota]]
+nome = "Ludwig Hautzmayer"
+parte = "au"
+nato = "1893-04-25"
+dove = "Fürstenfeld"
+reparto = [["1918-02-01", "51J"], ["1918-03-22", "61J"]]
+grado = [["1918-02-01", "Oberleutnant"]]
+vittorie = 4
+totale = 7
+[[pilota]]
+nome = "Andreas Dombrowski"
+parte = "au"
+nato = "1894-11-30"
+dove = "Ostrava"
+reparto = [["1918-02-15", "68J"]]
+grado = [["1918-02-15", "Feldwebel"]]
+vittorie = 5
+totale = 6
+storia = [["1918-05-04", "ferito", "Abbattuto da Apps, si schianta in atterraggio."]]
+[[pilota]]
+nome = "Franz Lahner"
+parte = "au"
+nato = "1893-01-01"
+incerto = true
+dove = "Bad Goisern"
+reparto = [["1917-11-10", "55J"]]
+grado = [["1917-11-10", "Zugsführer"], ["1918-03-01", "Feldwebel"]]
+vittorie = 0
+totale = 5
+[[pilota]]
+nome = "Franz Peter"
+parte = "au"
+nato = "1896-10-08"
+dove = "Vienna"
+reparto = [["1918-04-01", "3J"]]
+grado = [["1918-04-01", "Oberleutnant"]]
+vittorie = 0
+totale = 6
+[[pilota]]
+nome = "Karl Teichmann"
+parte = "au"
+nato = "1897-01-01"
+incerto = true
+dove = "Rabersdorf"
+reparto = [["1917-11-12", "42J"], ["1918-02-01", "60J"], ["1918-08-10", "14J"]]
+grado = [["1917-11-12", "Feldwebel"]]
+vittorie = 2
+totale = 5
+[[pilota]]
+nome = "Alois Rodlauer"
+parte = "au"
+nato = "1897-07-15"
+dove = "Urfahr"
+reparto = [["1918-03-17", "60J"], ["1918-07-01", "9J"]]
+grado = [["1918-03-17", "Leutnant"]]
+vittorie = 0
+totale = 5
+storia = [["1918-10-10", "ferito", "Abbattuto e gravemente ferito."]]
+[[pilota]]
+nome = "Karl Urban"
+parte = "au"
+nato = "1894-12-29"
+dove = "Graz"
+reparto = [["1918-07-01", "14J"]]
+grado = [["1918-07-01", "Offiziersstellvertreter"]]
+vittorie = 4
+totale = 5
+storia = [["1918-07-12", "caduto", "Muore in un incidente."]]
+
+# --- britannici e canadesi
+[[pilota]]
+nome = "William Barker"
+parte = "gb"
+nato = "1894-11-03"
+dove = "Dauphin, Manitoba"
+reparto = [["1917-11-28", "28"], ["1918-04-10", "66"], ["1918-07-14", "139"]]
+grado = [["1917-11-28", "Captain"], ["1918-07-14", "Major"]]
+vittorie = 3
+totale = 50
+tipo = "camel"
+insegna = "Camel B6313, con le tacche bianche delle vittorie"
+tratti = { mira = 0.97, guida = 0.55, coraggio = 0.95, disciplina = 0.25, comando = 0.85, prudenza = 0.3 }
+storia = [["1918-09-28", "congedo", "Torna in Inghilterra."]]
+pittura = "barker"
+nota = "Molto preciso nel tiro, pilota non eccelso. Disobbedisce, cura i novellini, divide le vittorie."
+maniera = { sole = 0.9, vicino = 0.6 }
+[[pilota]]
+nome = "Clifford McEwen"
+parte = "gb"
+nato = "1897-07-02"
+dove = "Griswold, Manitoba"
+reparto = [["1917-11-28", "28"]]
+grado = [["1917-11-28", "Lieutenant"]]
+vittorie = 0
+totale = 27
+[[pilota]]
+nome = "Gerald Birks"
+parte = "gb"
+nato = "1894-10-30"
+dove = "Montreal"
+reparto = [["1918-03-10", "66"]]
+grado = [["1918-03-10", "Lieutenant"]]
+vittorie = 0
+totale = 12
+storia = [["1918-06-22", "congedo", "A riposo dopo sessantasei pattuglie in tre mesi.", "È mandato a riposo."]]
+nota = "Chiede solo distruzioni certe, mai un nemico fuori controllo."
+[[pilota]]
+nome = "Matthew Frew"
+parte = "gb"
+nato = "1895-04-07"
+dove = "Glasgow"
+reparto = [["1917-12-18", "45"]]
+grado = [["1917-12-18", "Captain"]]
+vittorie = 16
+totale = 23
+storia = [["1918-02-20", "congedo", "Rimpatriato dopo le ferite di gennaio.", "Torna in patria."]]
+[[pilota]]
+nome = "Gordon Apps"
+parte = "gb"
+nato = "1899-05-03"
+dove = "Lenham, Kent"
+reparto = [["1917-12-10", "66"]]
+grado = [["1917-12-10", "Lieutenant"]]
+vittorie = 0
+totale = 10
+storia = [["1918-07-17", "ferito", "Ferito in combattimento."]]
+[[pilota]]
+nome = "Harold Hudson"
+parte = "gb"
+nato = "1898-12-08"
+dove = "Cobham, Surrey"
+reparto = [["1917-11-28", "28"], ["1918-05-28", "45"]]
+grado = [["1917-11-28", "Lieutenant"]]
+vittorie = 0
+totale = 13
+nota = "Gregario di Barker."
+[[pilota]]
+nome = "Stanley Stanger"
+parte = "gb"
+nato = "1894-07-10"
+dove = "Montreal"
+reparto = [["1917-12-10", "66"], ["1918-04-20", "28"]]
+grado = [["1917-12-10", "Lieutenant"], ["1918-05-01", "Captain"]]
+vittorie = 0
+totale = 13
+[[pilota]]
+nome = "Peter Carpenter"
+parte = "gb"
+nato = "1891-12-06"
+dove = "Cardiff"
+reparto = [["1917-12-18", "45"], ["1918-02-20", "66"]]
+grado = [["1917-12-18", "Lieutenant"], ["1918-02-20", "Captain"]]
+vittorie = 4
+totale = 24
+[[pilota]]
+nome = "Hilliard Bell"
+parte = "gb"
+nato = "1897-03-09"
+dove = "Chatham, Ontario"
+reparto = [["1917-12-10", "66"]]
+grado = [["1917-12-10", "Captain"]]
+vittorie = 0
+totale = 10
+[[pilota]]
+nome = "Francis Symondson"
+parte = "gb"
+nato = "1897-03-27"
+dove = "Sutton, Surrey"
+reparto = [["1917-12-10", "66"]]
+grado = [["1917-12-10", "Lieutenant"], ["1918-06-01", "Captain"]]
+vittorie = 0
+totale = 13
+[[pilota]]
+nome = "Jack Cottle"
+parte = "gb"
+nato = "1894-06-19"
+dove = "Bengala"
+reparto = [["1917-12-18", "45"]]
+grado = [["1917-12-18", "Lieutenant"], ["1918-05-01", "Captain"]]
+vittorie = 0
+totale = 14
+[[pilota]]
+nome = "Thomas Williams"
+parte = "gb"
+nato = "1885-10-12"
+dove = "Ingersoll, Ontario"
+reparto = [["1917-12-18", "45"], ["1918-05-20", "28"]]
+grado = [["1917-12-18", "Captain"]]
+vittorie = 3
+totale = 14
+[[pilota]]
+nome = "Alan Jerrard"
+parte = "gb"
+nato = "1897-12-03"
+dove = "Lewisham"
+reparto = [["1918-02-22", "66"]]
+grado = [["1918-02-22", "Lieutenant"]]
+vittorie = 0
+totale = 7
+tratti = { coraggio = 0.95, prudenza = 0.1 }
+storia = [["1918-03-30", "prigioniero", "Preso dopo l'attacco al campo di Mansuè: l'unica Victoria Cross aerea di questo fronte."]]
+[[pilota]]
+nome = "Augustus Paget"
+parte = "gb"
+nato = "1898-01-01"
+incerto = true
+dove = "Bromham, Wiltshire"
+reparto = [["1918-09-01", "66"]]
+grado = [["1918-09-01", "2nd Lieutenant"]]
+vittorie = 0
+totale = 6
+storia = [["1918-10-30", "caduto", "Cade a Fontanafredda, negli ultimi giorni di guerra."]]

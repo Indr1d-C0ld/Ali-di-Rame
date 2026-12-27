@@ -1,0 +1,49 @@
+titolo = "Paracadute, sì e no"
+occhiello = "CHI L'AVEVA E CHI NO"
+capitolo = "Volo e danni"
+ordine = 70
+dati = [
+  ["Osservatori dei palloni", "l'avevano, agganciato fuori dalla cesta", "F"],
+  ["Lancio di Alessandro Tandura", "notte fra l'8 e il 9 agosto 1918", "F"],
+  ["Aviatori tedeschi morti senza combattere", "circa 1.450", "F"],
+  ["Morti in combattimento", "circa 1.420", "F"],
+]
+viste = [
+  { tipo = "pallone", che = "drachen", come = "vela", testo = "L'osservatore del pallone scende appeso alla vela." },
+  { tipo = "lancio", che = "uomo", testo = "Un informatore esce dalla botola di un biposto: la fune fissa sfila la seta." },
+  { tipo = "lancio", che = "tubus", testo = "Dall'UFAG si salta in due: prima l'osservatore, poi il pilota." },
+]
+vedi = ["ufag_c1", "drachen", "avorio", "informatori", "fuoco", "atterraggio_emergenza", "corpo"]
+fonti = [
+  "Wikipedia, Kite balloon: en.wikipedia.org/wiki/Kite_balloon",
+  "Wikipedia, Alessandro Tandura: it.wikipedia.org/wiki/Alessandro_Tandura",
+  "Università di Stoccarda, Bleed White, i piloti: hi.uni-stuttgart.de/wgt/ww-one",
+  "W. Wedgwood Benn, In the Side Shows: archive.org/details/insideshows01stangoog",
+  "Their Flying Machines, UFAG C.I (Grosz, Haddow e Schiemer; Keimel; Kondratiev; Hauke): flyingmachines.ru/Site2/Crafts/Craft224314.htm",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Chi stava nella cesta di un pallone aveva il paracadute. Era un sacco grande, appeso fuori, che si apriva tirato dal peso di chi saltava. In un abitacolo non ci stava, pesava troppo, e molti comandi pensavano che avrebbe invogliato ad abbandonare l'aereo.
+
+Per gli equipaggi italiani in linea non ho trovato notizie di paracadute. Nel simulatore non ne hanno.
+"""
+
+[[sezioni]]
+titolo = "Il Tubus"
+testo = """
+Nel 1918 gli austro-ungarici lo ebbero anche in volo. Il Tubus stava ripiegato sul fondo della fusoliera dell'UFAG C.I, e almeno tre uomini gli devono la vita. In missione: Backspace, due volte. La seta vuole un'ottantina di metri per aprirsi; se l'aereo brucia, può bruciare anche lei. Gli equipaggi nemici fanno lo stesso, quando l'aereo non si guida più: non tutti si decidono in tempo.
+"""
+
+[[sezioni]]
+titolo = "Un salto famoso"
+testo = """
+Nella notte fra l'8 e il 9 agosto 1918 il tenente Alessandro Tandura si lanciò oltre le linee, vicino a Vittorio, per raccogliere informazioni. Il paracadute, dunque, in Italia si usava: per far scendere uomini dietro il nemico.
+"""
+
+[[sezioni]]
+titolo = "Di che cosa si moriva"
+testo = """
+Il conto tedesco dice che a uccidere gli aviatori erano, metà e metà, il nemico e tutto il resto: guasti, errori, nebbia, atterraggi. Vale la pena ricordarsene quando la missione è finita e resta solo da tornare.
+"""

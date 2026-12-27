@@ -1,0 +1,59 @@
+titolo = "Le Rhône 9J"
+occhiello = "ROTATIVO, NOVE CILINDRI"
+capitolo = "Motori"
+ordine = 10
+dati = [
+  ["Cilindri", "9, che girano con l'elica", "F"],
+  ["Alesaggio e corsa", "112 × 170 mm", "F"],
+  ["Cilindrata", "15 litri", "C"],
+  ["Potenza", "da 110 a 135 CV secondo la fonte", "F"],
+  ["Giri", "1.350 al minuto a 135 CV", "F"],
+  ["Peso a secco", "146,5 kg", "F"],
+  ["Compressione", "5 : 1", "F"],
+  ["Olio", "di ricino, a perdere", "F"],
+  ["Ordine di scoppio", "1-3-5-7-9-2-4-6-8", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "hanriot_hd1", come = "muso", testo = "Il muso dell'Hanriot: dentro il cofano gira tutto il motore." },
+  { tipo = "foto", che = "rotativo_sezionato.bmp", come = "Museo della scienza e della tecnologia, Milano · CC BY-SA 4.0", testo = "Un rotativo Gnome et Rhône aperto per studio: si vedono i pistoni, e tre dei nove tubi di rame che portano la miscela." },
+  { tipo = "danno", che = "hanriot_hd1", come = "olio", testo = "Tranciato il tubo dell'olio: quello che esce va addosso al pilota." },
+  { tipo = "aereo", che = "hanriot_hd1", come = "moto", testo = "Al minimo e poi su di giri. Invio per ingrandire e sentirlo." },
+]
+vedi = ["hanriot_hd1", "liquidi", "suono"]
+fonti = [
+  "Wikipedia, Le Rhône 9J: en.wikipedia.org/wiki/Le_Rhone_9J",
+  "Wikipedia, Rotary engine: en.wikipedia.org/wiki/Rotary_engine",
+  "HistoryNet, The Truth About Rotaries: historynet.com/the-truth-about-rotaries.htm",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+In un motore rotativo l'albero sta fermo, imbullonato alla fusoliera, e sono i cilindri a girare insieme all'elica. L'aria li raffredda da sola: niente radiatore, niente acqua, niente volano. Per questo pesa così poco: un in linea ad acqua della stessa epoca pesa più del doppio.
+"""
+
+[[sezioni]]
+titolo = "Come respira"
+testo = """
+La miscela di aria e benzina entra dall'albero cavo nel carter, e di lì sale alle teste per nove tubi di rame che si vedono sul davanti dei cilindri. Il pilota ha due leve: quella dell'aria e quella fine della benzina. A ogni cambio di quota o di giri vanno ritoccate insieme, altrimenti il motore tossisce o si spegne.
+
+Per rallentare in atterraggio si usa un bottone sulla barra, che toglie l'accensione: il motore tace, l'elica continua a girare per inerzia, si lascia il bottone e riparte.
+"""
+
+[[sezioni]]
+titolo = "L'olio di ricino"
+testo = """
+Nel carter c'è benzina, e la benzina scioglie gli oli minerali. Quello di ricino no. Dopo aver fatto il suo lavoro esce dagli scarichi e se ne va nel vento, tutto: quasi cinque chili l'ora. Il cofano serve anche a buttarlo sotto, lontano dal pilota. Una parte arriva comunque sul parabrezza, sugli occhiali e nei polmoni.
+"""
+
+[[sezioni]]
+titolo = "La trottola"
+testo = """
+Nove cilindri e un carter che girano a milleduecento giri sono un giroscopio. Virando da una parte il muso vuole scendere, dall'altra vuole salire. Il pilota lo impara presto e lo usa: a chi insegue non viene facile imitarlo.
+"""
+
+[[sezioni]]
+titolo = "Quando si guasta"
+testo = """
+Un cilindro perduto lascia un buco ogni due giri, e il motore zoppica. Senza olio le bronzine durano circa mezzo minuto, poi battono; se si insiste una biella esce dal carter. La campanella dell'olio in cabina avvisa prima di tutto il resto.
+"""

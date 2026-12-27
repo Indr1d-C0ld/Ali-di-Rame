@@ -1,0 +1,51 @@
+#pragma once
+// Il suolo visto dalla fisica: quota, normale e natura del terreno. Piano semplice per le prove; il terreno del Piave verrà dopo, stessa interfaccia.
+
+#include <functional>
+
+#include "nucleo/mate.hpp"
+
+namespace kots {
+
+enum class Terreno : unsigned char { prato, arato, vigneto, ghiaia, trincee, acqua };
+
+struct PuntoSuolo {
+    double quota = 0.0;
+    V3 normale{0, 0, 1};
+    Terreno tipo = Terreno::prato;
+};
+
+class Suolo {
+public:
+    virtual ~Suolo() = default;
+    virtual PuntoSuolo in(double, double) const { return {quota_, {0, 0, 1}, tipo_}; }
+    explicit Suolo(Terreno t = Terreno::prato, double quota = 0.0) : tipo_(t), quota_(quota) {}
+
+private:
+    Terreno tipo_;
+    double quota_;
+};
+
+// Attrito di una ruota che gira, di traverso, e di una parte che striscia; quanto affonda (m di cedimento prima di reggere tutto il peso)
+struct Attrito {
+    double rotola, traverso, striscia, affonda;
+};
+inline Attrito attrito(Terreno t);
+inline Attrito attrito(Terreno t, double molle) {      // molle: quanto fango e neve frenano in più una ruota
+    Attrito a = attrito(t);
+    a.rotola += molle;
+    return a;
+}
+inline Attrito attrito(Terreno t) {
+    switch (t) {
+        case Terreno::prato: return {0.06, 0.65, 0.50, 0.02};
+        case Terreno::arato: return {0.18, 0.80, 0.75, 0.10};
+        case Terreno::vigneto: return {0.14, 0.75, 0.85, 0.06};
+        case Terreno::ghiaia: return {0.10, 0.60, 0.55, 0.04};
+        case Terreno::trincee: return {0.35, 0.90, 0.95, 0.15};
+        case Terreno::acqua: return {0.60, 0.60, 0.60, 0.40};
+    }
+    return {0.06, 0.65, 0.5, 0.02};
+}
+
+}  // namespace kots

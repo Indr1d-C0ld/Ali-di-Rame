@@ -1,0 +1,49 @@
+titolo = "Carri, autocarri e treni"
+occhiello = "DI NOTTE, SULLE STRADE"
+capitolo = "Bersagli"
+ordine = 62
+dati = [
+  ["Un carro a due cavalli, qui", "4,5 km/h", "S"],
+  ["Un autocarro in colonna, qui", "11 km/h", "S"],
+  ["Un treno, qui", "27 km/h", "S"],
+  ["Riserva di una batteria, qui", "170-260 colpi per pezzo", "S"],
+]
+viste = [
+  { tipo = "retro", che = "colonna loro", come = "vicino", testo = "Carri austro-ungarici verso la linea." },
+  { tipo = "retro", che = "colonna nostra", testo = "Una colonna italiana su una strada alberata." },
+  { tipo = "retro", che = "autocarri nostra", come = "vicino", testo = "I Fiat 18 BL portano più granate, e più in fretta." },
+  { tipo = "retro", che = "tradotta loro", testo = "Un treno di rifornimenti." },
+]
+vedi = ["duello_cannoni", "retrovie", "passerella", "colonna", "fiat_18bl", "fronte_vivo"]
+fonti = [
+  "Wikipedia, Battaglia del solstizio: it.wikipedia.org/wiki/Battaglia_del_solstizio",
+  "Wikipedia, Second Battle of the Piave River: en.wikipedia.org/wiki/Second_Battle_of_the_Piave_River",
+  "Austria-Hungary's Last War, vol. 7 (Glaise-Horstenau, traduzione di Hanna): austria-forum.org",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Una batteria senza granate è solo ferro. I treni le portano fino ai depositi, i carri dai depositi ai pezzi. Le strade dietro la linea si vedono dai palloni, così le colonne partono col buio; quando si combatte viaggiano anche di giorno.
+"""
+
+[[sezioni]]
+titolo = "Il Piave, giugno 1918"
+testo = """
+Gli austro-ungarici avevano poche munizioni e dovevano fare in fretta. Il fiume in piena e il fuoco sulle passerelle fermarono i rifornimenti, e chi era passato di qua restò quasi senza niente.
+"""
+
+[[sezioni]]
+titolo = "Che cosa succede, qui"
+testo = """
+Ogni deposito serve le sue batterie. Se brucia, quelle restano tre notti senza carri, finché non ne trovano un altro. In un mese quieto se ne accorgono appena; alla vigilia di una battaglia restano a corto.
+
+Un carro colpito si ferma, e ferma chi gli viene dietro. Le granate che portava non arrivano.
+"""
+
+[[sezioni]]
+titolo = "Quanto è vero"
+testo = """
+Le strade maestre e le ferrovie sono quelle della carta. Orari, velocità, numero dei carri e riserve sono stime: di colonne notturne su questo fronte non ho trovato cifre. Si vedono solo i trasporti di munizioni; viveri, acqua e uomini mancano.
+"""

@@ -1,0 +1,31 @@
+# Xbox 360, One e Series. Assi e tasti si contano da uno, come sull'apparecchio.
+nome = "Xbox 360, One e Series"
+nota = "Leva sinistra per la barra, destra per girare la testa, i due grilletti per la pedaliera, la croce su e giù per il gas."
+pad = true
+provato = false
+sagoma = "xbox"
+vibrazione = 0.7
+usb = ["045e:028e", "045e:028f", "045e:02ea", "045e:0b12"]
+parole = ["xbox"]
+
+[assi]
+rollio = { da = "asse 1 +", zona = 0.12, curva = 0.55, corsa = 0.98 }
+beccheggio = { da = "asse 2 +", zona = 0.12, curva = 0.55, corsa = 0.98 }
+guarda_x = { da = "asse 3 +", zona = 0.18, curva = 0.4, corsa = 0.95 }
+guarda_y = { da = "asse 4 -", zona = 0.18, curva = 0.4, corsa = 0.95 }
+imbardata = { da = "asse 6 +", contro = "asse 5 +", zona = 0.05, curva = 0.3, corsa = 1.0 }
+
+[tasti]
+fuoco = ["tasto 1", "tasto 11"]
+taglia = ["tasto 2"]
+vista = ["tasto 3"]
+ginocchio = ["tasto 4"]
+bomba = ["tasto 10"]
+posto = ["tasto 5"]
+rapporto = ["tasto 7"]
+motore = ["tasto 8"]
+dietro = ["tasto 9"]
+piu_gas = ["tasto 12"]
+meno_gas = ["tasto 13"]
+lento = ["tasto 14"]
+svelto = ["tasto 15"]

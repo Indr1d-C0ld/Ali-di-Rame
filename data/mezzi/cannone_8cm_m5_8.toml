@@ -1,0 +1,32 @@
+# Pezzo contraereo austro-ungarico su perno centrale. [F] fonte, [C] calcolato, [S] stima dichiarata. Fonti in docs/ricerca/02_mezzi_di_terra_e_uomini.md
+nome = "8 cm Luftfahrzeugabwehr-Kanone M 5/8 M.P."
+sigla = "M 5/8 M.P."
+nazione = "austria_ungheria"
+stile = "m5_8"
+fisso = true
+
+[misure]                    # la piazzola è [S]: anello di sacchi di terra con un varco
+raggio_piazzola = 3.10
+altezza_parapetto = 0.78
+
+[cannone]
+nome = "8 cm M 5/8"
+calibro = 0.0765            # [F4]
+canna = 2.285               # [F4] L/30
+granata_kg = 6.68           # [F4]
+v0 = 500                    # [F4]
+cadenza = 9                 # [F4] 8–10
+tangenza = 3900             # [F4]
+el_min = -5                 # [F4]
+el_max = 73                 # [F4]
+massa_canna = 330           # [S]
+massa_affusto = 1450        # [S]
+rinculo = 0.90              # [S] freno idraulico e molle [F4]
+orecchioni = 1.32           # [S] da terra
+x = 0
+colpi = 60                  # [S] cassette nella piazzola
+bronzo = true               # [F4] canna in bronzo autofrettato; d'acciaio solo le ultime
+
+[uomini]
+equipaggio = 7              # [S]
+cassone = 0

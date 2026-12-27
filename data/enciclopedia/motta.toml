@@ -1,0 +1,30 @@
+titolo = "Motta di Livenza e Oderzo"
+occhiello = "I CAMPI DALL'ALTRA PARTE"
+capitolo = "Luoghi"
+ordine = 70
+dati = [
+  ["Altri campi della zona", "Portobuffolè, Rivarotta, Mansuè", "F"],
+]
+viste = [
+  { tipo = "campo", che = "Motta di Livenza", come = "linea", testo = "Il campo di Motta, base del Brandenburg." },
+  { tipo = "campo", che = "Ghirano", come = "linea", testo = "Ghirano, da dove partono gli Albatros." },
+  { tipo = "campo", che = "Motta di Livenza", come = "alto", testo = "Un prato piccolo fra i filari." },
+  { tipo = "carta", che = "45.82 12.56", come = "50", testo = "Portobuffolè, Ghirano, Motta, Oderzo." },
+]
+vedi = ["brandenburg_c1", "albatros_d3_oef153", "reparti", "san_luca"]
+fonti = [
+  "Il Fronte del Cielo, solstizio, ultima estate, ricognizione: ilfrontedelcielo.it",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Fra Piave e Livenza gli austro-ungarici tennero campi molto piccoli e numerosi, nascosti fra le alberate, sullo stesso principio di San Luca. A nord ne avevano a Feltre, presa nel novembre 1917, e a San Pietro in Campo.
+"""
+
+[[sezioni]]
+titolo = "Come cambiano"
+testo = """
+Le compagnie si spostavano spesso. La posizione dei campi è attendibile; quale reparto ci fosse in un dato giorno, qui, è in parte una stima.
+"""

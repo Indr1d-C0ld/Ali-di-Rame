@@ -1,0 +1,52 @@
+titolo = "L'equipaggio di un Caproni"
+occhiello = "QUATTRO UOMINI, UN RUMORE SOLO"
+capitolo = "Uomini"
+ordine = 85
+dati = [
+  ["A prua", "osservatore: mira, sgancia, spara", "S"],
+  ["Ai comandi", "due piloti affiancati", "F"],
+  ["A poppa", "mitragliere e motorista", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "caproni_ca3", come = "muso", testo = "L'anello di prua, i due sedili, i serbatoi subito dietro le schiene." },
+  { tipo = "aereo", che = "caproni_ca3", come = "coda", testo = "Il posto peggiore: in piedi, all'aperto, sopra un motore." },
+  { tipo = "cabina", che = "caproni_ca3", come = "dietro", testo = "Quello che ha davanti l'osservatore di prua." },
+  { tipo = "cabina", che = "caproni_ca3", come = "traguardo", testo = "Lo stesso uomo, chinato sul foro nel pavimento." },
+]
+vedi = ["caproni_ca3", "osservatore", "bombardamento", "traguardo", "corpo", "fiat_revelli"]
+fonti = [
+  "Their Flying Machines, Caproni Ca.1-Ca.3: flyingmachines.ru/Site2/Crafts/Craft25517.htm",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Su un caccia si è soli. Qui ognuno fa un mestiere, e gli altri tre ne dipendono.
+"""
+
+[[sezioni]]
+titolo = "A prua"
+testo = """
+L'osservatore ha la vista migliore di tutti e niente che lo ripari. Legge la carta, mira, sgancia. Quando non c'è pericolo siede sul fondo, e i piloti vedono davanti; quando arriva qualcuno si alza all'arma.
+"""
+
+[[sezioni]]
+titolo = "In mezzo"
+testo = """
+I due piloti si dividono la rotta e i motori. I comandi sono pesanti, e in quattro ore di volo un paio di braccia in più conta. Se uno è colpito l'altro ha il suo volantino e i suoi pedali: è una delle poche macchine di allora su cui il pilota può essere ferito e l'aereo tornare. Alle loro spalle, a mezzo metro, ci sono seicento litri di benzina.
+"""
+
+[[sezioni]]
+titolo = "A poppa"
+testo = """
+Il mitragliere sta in piedi su una piattaforma sopra il motore centrale, dentro una gabbia di tubi che lo tiene lontano dall'elica. Spara sopra l'ala. Bada anche al motore che ha sotto i piedi. Con chi guida non può parlare né toccarsi: ci sono di mezzo i serbatoi.
+
+Di notte alcuni equipaggi francesi lo lasciavano a casa e volavano in due.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+Si passa da un posto all'altro: ai comandi, a prua, a poppa. Chi si lascia continua il suo lavoro da solo.
+"""

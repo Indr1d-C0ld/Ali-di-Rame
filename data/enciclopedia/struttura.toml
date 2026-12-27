@@ -1,0 +1,66 @@
+titolo = "Legno, tela e fili"
+occhiello = "PERCHÉ UN AEREO STA INSIEME"
+capitolo = "Volo e danni"
+ordine = 10
+dati = [
+  ["Peso di una pallottola", "11 grammi", "F"],
+  ["Tiro di un tirante in volo", "alcune centinaia di chili", "C"],
+  ["Rottura, HD.1", "6,8 g, calcolo di un privato", "F"],
+  ["Rottura, D.III", "7 g", "S"],
+]
+viste = [
+  { tipo = "aereo", che = "hanriot_hd1", come = "nudo", testo = "Lo scheletro dell'Hanriot. Virgola e punto passano da un pezzo all'altro." },
+  { tipo = "danno", che = "hanriot_hd1", come = "tiranti", testo = "Tagliati i tiranti di volo di sinistra, si tira la barra. Guardate l'ala." },
+  { tipo = "danno", che = "albatros_d3_oef153", come = "tiranti", testo = "La stessa cosa sull'Albatros." },
+]
+vedi = ["phonix_d2", "nieuport11", "picchiata", "duello", "penetrazione", "confronto_aerei"]
+fonti = [
+  "Hanriot HD.1 del museo di Vigna di Valle, fotografie: commons.wikimedia.org/wiki/Category:Hanriot_HD.1_at_Museo_Vigna_di_Valle",
+  "J. Herris, Albatros Aircraft of WWI, vol. 4: flyingmachines.ru/Site2/Arts/Art29083.htm",
+  "Calcolo della simulazione",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Un biplano è un ponte. Le due ali sono le travi, i montanti le tengono distanti, i fili incrociati fanno il resto: quelli di volo portano l'aereo quando le ali spingono in su, quelli di atterraggio lo reggono quando è a terra.
+"""
+
+[[sezioni]]
+titolo = "Si aiutano"
+testo = """
+Se un filo manca, il carico passa agli altri. In volo tranquillo non succede quasi niente: si sente un fischio in meno e l'ala vibra. In una richiamata quello stesso ammanco può bastare a chiudere la cella.
+
+Chi è stato colpito deve volare come se l'aereo fosse più vecchio di vent'anni: virate larghe, niente picchiate, niente strappi.
+"""
+
+[[sezioni]]
+titolo = "L'avviso"
+testo = """
+Prima di rompersi il legno scricchiola. Si sente dentro la cabina, sempre più fitto. Significa che si è oltre metà di quello che può portare: si molla la barra subito.
+"""
+
+[[sezioni]]
+titolo = "Non torna com'era"
+testo = """
+Fino a circa due terzi del carico di rottura il legno si piega e poi torna dritto. Oltre, no: resta un po' storto, e un'ala storta fa girare l'aereo da una parte per il resto del volo. Anche i fili si allungano e pendono, e da quel momento portano meno. A terra il montatore può rimettere tutto in squadra; in volo si tiene la barra di lato fino a casa.
+"""
+
+[[sezioni]]
+titolo = "Dove fa male un foro"
+testo = """
+Un longherone non lavora uguale dappertutto. Vicino agli attacchi è al limite, a metà fra un montante e l'altro anche, ma in mezzo ci sono punti in cui quasi riposa. Lo stesso foro toglie un sesto della resistenza da una parte e quasi niente dall'altra.
+"""
+
+[[sezioni]]
+titolo = "L'umidità"
+testo = """
+Legno bagnato, legno più debole. Dopo giorni di pioggia un'ala perde circa l'otto per cento della sua resistenza e scricchiola prima.
+"""
+
+[[sezioni]]
+titolo = "Un pezzo alla volta"
+testo = """
+Nel simulatore ogni aereo è fatto di decine di pezzi tenuti insieme da giunti con una resistenza propria. Quando uno cede il resto continua a volare finché può, e il pezzo che se ne va cade per conto suo.
+"""

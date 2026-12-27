@@ -1,0 +1,75 @@
+titolo = "Caproni Ca.3"
+occhiello = "BOMBARDIERE ITALIANO, TRE MOTORI"
+capitolo = "Aerei"
+ordine = 45
+scheda = "aerei/caproni_ca3"
+dati = [
+  ["Superficie delle ali", "95,6 m²", "F"],
+  ["Lunghezza", "10,90 m", "F"],
+  ["Peso a vuoto e carico", "2.312 e 3.312 kg", "F"],
+  ["Bombe, di solito", "dieci da 25 kg", "F"],
+  ["Stallo a carico normale", "73 km/h", "C"],
+]
+viste = [
+  { tipo = "aereo", che = "caproni_ca3", come = "campo", testo = "Il Caproni a terra: due travi con un motore in testa, la navicella in mezzo, tre timoni." },
+  { tipo = "aereo", che = "caproni_ca3", come = "volo", testo = "In volo. L'elica di mezzo spinge, le altre due tirano." },
+  { tipo = "aereo", che = "caproni_ca3", come = "nudo", testo = "Senza tela: tre campate per lato, frassino e tiranti d'acciaio." },
+  { tipo = "aereo", che = "caproni_ca3", come = "muso", testo = "Davanti sta l'osservatore, dietro di lui i due piloti affiancati." },
+  { tipo = "aereo", che = "caproni_ca3", come = "coda", testo = "La gabbia del mitragliere, sopra il motore centrale e a un braccio dalla sua elica." },
+  { tipo = "cabina", che = "caproni_ca3", testo = "I due piloti hanno un volantino ciascuno e una tavola sola.", segni = [[0.366, 0.822, "orologio"], [0.446, 0.844, "altimetro, km"], [0.688, 0.83, "contagiri"], [0.752, 0.804, "benzina"], [0.864, 0.804, "acqua"], [0.864, 0.889, "olio"], [0.746, 0.935, "bussola"], [0.36, 0.905, "leve delle bombe"], [0.4, 0.93, "volantino"], [0.7, 0.55, "osservatore"]] },
+  { tipo = "cabina", che = "caproni_ca3", come = "dietro", testo = "In piedi nell'anello di prua: davanti non c'è altro che aria." },
+  { tipo = "danno", che = "caproni_ca3", come = "fori", testo = "Dopo un incontro andato male. Si contano i buchi, poi si guarda che cosa c'era dietro." },
+  { tipo = "grafico", che = "salita:caproni_ca3", testo = "I tempi di salita: per i quattromila metri ci vogliono quaranta minuti." },
+]
+vedi = ["isotta_v4b", "equipaggio_caproni", "bombardamento", "bombe", "traguardo", "struttura", "atterraggio_emergenza", "confronto_aerei"]
+fonti = [
+  "Their Flying Machines, Caproni Ca.1-Ca.3: flyingmachines.ru/Site2/Crafts/Craft25517.htm",
+  "Il Fronte del Cielo, solstizio, ultima estate, ricognizione: ilfrontedelcielo.it",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Nel 1915 quasi nessun altro aveva un bombardiere con tre motori in servizio. Gianni Caproni aveva scelto la strada più prudente: tanti cavalli divisi in tre, e se uno si ferma si torna a casa lo stesso. Il Ca.3 da 450 cavalli arrivò nel 1917 e portò avanti la guerra di bombardamento italiana fino all'armistizio.
+"""
+
+[[sezioni]]
+titolo = "Com'è fatto"
+testo = """
+Non ha una fusoliera, ne ha tre. Due travi rettangolari portano ciascuna un motore in testa e la coda in fondo. In mezzo c'è la navicella, corta: gli uomini, i serbatoi e il terzo motore, che spinge. Le ruote grandi stanno sotto le travi, a quattro a quattro; le due davanti servono solo a non finire col muso per terra.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+Lento in tutto. Il volo sta in una cinquantina di chilometri all'ora: sotto gli ottanta cade, sopra i centoquaranta non ci va da solo. Quattro alettoni grandi frenano l'ala che sale e tirano il muso dalla parte sbagliata: per entrare in virata, e ancora di più per uscirne, ci vuole tutto il piede. Oltre i venticinque gradi d'inclinazione non è il caso di andare. Chi oggi ha pilotato una replica racconta le stesse cose.
+
+In salita bisogna guardare la velocità. Se scende troppo, dare gas non basta: si abbassa il muso, si riprendono quindici chilometri all'ora, e si ricomincia.
+"""
+
+[[sezioni]]
+titolo = "Con due motori"
+testo = """
+Con un motore laterale fermo l'altro tira tutto da una parte. Si tiene la rotta col timone e un'ala un poco bassa. Il Caproni resta in aria: qui, col carico di partenza, tiene la quota fin verso i millequattrocento metri, e da più in alto scende piano fin lì. Con uno solo si allunga la planata, e basta. Il 2 novembre 1918 un fratello maggiore, un Ca.5, perse il motore centrale per un incendio al carburatore e rientrò con gli altri due.
+
+Nel simulatore si possono comandare le tre manette insieme o una alla volta. Un motore a cui si toglie il contatto si riprende finché l'elica gira; quando si è fermata, in volo non riparte.
+"""
+
+[[sezioni]]
+titolo = "Difendersi"
+testo = """
+Due armi e nessuna fretta. A prua si vede tutto il davanti. A poppa si spara sopra l'ala superiore, indietro e di fianco. Sotto e dietro non guarda nessuno: è di lì che arriva chi lo conosce. Il 30 dicembre 1917 sette Ca.3 andarono sul campo di Godega; uno, il 4216, fu abbattuto da Fiala e cadde in fiamme a sud di Susegana.
+"""
+
+[[sezioni]]
+titolo = "I colori"
+testo = """
+Quello che si vede qui porta le stelle azzurre della 7ª squadriglia. I reparti avevano ognuno il suo segno: leoni la 4ª, semi delle carte l'8ª, margherite la 9ª, fiori rossi la 15ª. Alcuni aerei avevano un nome, e l'elenco delle missioni dipinto sulla navicella.
+"""
+
+[[sezioni]]
+titolo = "Dove le fonti litigano"
+testo = """
+I cavalli per motore sono 150 o 190; i mille metri si raggiungono in otto minuti o in tredici. Il simulatore usa 150 cavalli, e in salita è un poco più lento della prova migliore. Della tavola degli strumenti si conoscono la bussola, i contagiri e il manometro della benzina: la disposizione che si vede qui è una ricostruzione nostra. Sono veri i due volantini con la catena in vista, i sedili di lamiera, la pompa a mano sul pavimento.
+"""

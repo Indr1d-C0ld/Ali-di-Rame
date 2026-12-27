@@ -1,0 +1,42 @@
+titolo = "Palla incendiaria"
+occhiello = "FOSFORO CONTRO IDROGENO"
+capitolo = "Colpi"
+ordine = 40
+dati = [
+  ["Mk II, luglio 1916", "brucia fino a circa 230 m", "F"],
+  ["Mk III, luglio 1917", "punta piatta, fino a circa 460 m", "F"],
+  ["Peso", "170 grani, 11 g", "F"],
+]
+viste = [
+  { tipo = "cartuccia", che = "303", come = "incendiaria", testo = "La Buckingham: il fosforo sta in una camera nella metà davanti." },
+  { tipo = "pallone", che = "drachen", come = "fuoco", testo = "A che cosa serviva prima di tutto." },
+]
+vedi = ["drachen", "fuoco", "tracciante", "le_prieur"]
+fonti = [
+  "British Military Ammunition, .303 incendiarie: sites.google.com/site/britmilammo",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+La cartuccia Buckingham porta del fosforo, che allo sparo si scopre e brucia lungo la strada lasciando un filo di fumo. Nacque contro i dirigibili e i palloni, pieni d'idrogeno.
+"""
+
+[[sezioni]]
+titolo = "Quel che si vede"
+testo = """
+Più il fumo bianco che la fiamma: di giorno la scia resta in aria un paio di secondi.
+"""
+
+[[sezioni]]
+titolo = "Quanto lontano"
+testo = """
+Dopo qualche centinaio di metri il fosforo è finito e resta una palla qualunque. Contro un pallone si spara da vicino, e lungo: l'idrogeno puro non brucia finché non si mescola con l'aria, quindi i primi colpi aprono la strada agli altri.
+"""
+
+[[sezioni]]
+titolo = "Contro gli aerei"
+testo = """
+È la cartuccia che fa più incendi: nelle prove del simulatore, su novecento colpi sparati dalla coda contro un Hanriot, ottantadue hanno appiccato il fuoco; con la tracciante venticinque, con l'ordinaria uno. Averla nel nastro dell'Hanriot è una scelta nostra: i tipi esistevano, la miscela esatta dei nastri italiani non l'ho trovata.
+"""

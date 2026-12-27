@@ -1,0 +1,171 @@
+// La pianta dei campi, e l'urto fra scatole orientate.
+
+#include "nucleo/campo.hpp"
+
+#include "nucleo/casuale.hpp"
+
+namespace kots {
+
+// Assi separatori: tre facce, tre facce, nove spigoli. Quello con la compenetrazione minore dice da che parte si esce
+bool si_toccano(const Scatola& a, const Scatola& b, Contatto& c) {
+    const V3 d = a.c - b.c;
+    double meglio = 1e9;
+    V3 verso;
+    auto prova = [&](V3 n, double sconto) {
+        const double l = norma(n);
+        if (l < 1e-6) return true;
+        n = n * (1 / l);
+        const double s = punto(d, n), f = a.lungo(n) + b.lungo(n) - std::abs(s);
+        if (f <= 0) return false;
+        if (f * sconto < meglio) meglio = f * sconto, verso = s < 0 ? -n : n, c.fondo = f;
+        return true;
+    };
+    for (const V3& n : a.a)
+        if (!prova(n, 1)) return false;
+    for (const V3& n : b.a)
+        if (!prova(n, 1)) return false;
+    for (const V3& x : a.a)
+        for (const V3& y : b.a)
+            if (!prova(vett(x, y), 1.05)) return false;
+    c.n = verso;
+    // il punto: si rimbalza due volte fra le due scatole, e si finisce nella zona comune
+    V3 p = b.vicino(a.c);
+    p = b.vicino(a.vicino(p));
+    c.p = (p + a.vicino(p)) * 0.5;
+    return true;
+}
+
+double tenuta(Arredo a) {   // [S] abete, tela e corde: cedono prima di un longherone di fusoliera, dopo una centina
+    switch (a) {
+        case Arredo::hangar: return 2.2e4;
+        case Arredo::tenda: return 7e3;
+        case Arredo::baracca: return 3.5e4;
+        case Arredo::manica: return 4e3;
+        case Arredo::fusto: return 1.6e3;
+        case Arredo::cassa: case Arredo::cavalletto: return 9e2;
+        case Arredo::catasta: return 2e4;
+        case Arredo::casa: case Arredo::campanile: return 6e5;   // muri di mattoni di due teste
+        case Arredo::rudere: return 2.5e5;
+        case Arredo::telo: return 0;
+        case Arredo::conica: case Arredo::tendina: return 2.5e3;
+        case Arredo::rete: return 1.2e3;
+        case Arredo::carro: case Arredo::autolettiga: case Arredo::traino: case Arredo::autocarro: return 1.1e4;
+        case Arredo::corsia: return 7e3;
+        case Arredo::villa: case Arredo::barchessa: return 6e5;
+        case Arredo::pennone: return 4e3;
+        case Arredo::piazzola: case Arredo::fossa: case Arredo::ricovero: return 9e4;
+        case Arredo::mucchio: return 6e4;
+        case Arredo::vagone: return 1.6e5;
+        case Arredo::locomotiva: return 6e5;
+    }
+    return 0;
+}
+
+std::vector<Scatola> pareti(const Cosa& c) {
+    std::vector<Scatola> r;
+    const V3 s = c.semi;
+    auto box = [&](V3 l, V3 semi, double alza = 0) {   // alza: pendenza lungo il fianco
+        Scatola q;
+        q.c = c.mondo(l), q.semi = semi;
+        const Quat z = Quat::asse({0, 0, 1}, c.prua) * Quat::asse({1, 0, 0}, alza);
+        q.a = {z.ruota({1, 0, 0}), z.ruota({0, 1, 0}), z.ruota({0, 0, 1})};
+        r.push_back(q);
+    };
+    if (c.rotta > 0.95) return r;
+    switch (c.tipo) {
+        case Arredo::hangar: case Arredo::tenda: case Arredo::corsia: {
+            const double gronda = c.tipo == Arredo::hangar ? s.z * 1.04 : c.tipo == Arredo::corsia ? s.z : s.z * 0.80, h = 2 * s.z, a = std::atan2(h - gronda, s.y), l = std::hypot(s.y, h - gronda) / 2;   // muri fino alla gronda, poi due falde
+            for (double k : {1.0, -1.0}) {
+                box({0, k * s.y, gronda / 2}, {s.x, 0.12, gronda / 2});
+                box({0, k * s.y / 2, (gronda + h) / 2}, {s.x, l, 0.10}, -k * a);
+            }
+            box({-s.x, 0, h * 0.42}, {0.12, s.y, h * 0.42});
+            break;
+        }
+        case Arredo::casa: {          // muri fino alla gronda, poi due falde
+            const double g = 2 * s.z, alza = s.y * FALDA, a = std::atan2(alza, s.y), l = std::hypot(s.y, alza) / 2;
+            box({0, 0, s.z}, s);
+            for (double k : {1.0, -1.0}) box({0, k * s.y / 2, g + alza / 2 - 0.15}, {s.x, l, 0.15}, -k * a);
+            break;
+        }
+        case Arredo::rudere:          // quattro muri smozzicati, dentro niente
+            for (double k : {1.0, -1.0}) box({0, k * (s.y - 0.2), s.z * 0.6}, {s.x, 0.2, s.z * 0.6}), box({k * (s.x - 0.2), 0, s.z * 0.6}, {0.2, s.y, s.z * 0.6});
+            break;
+        case Arredo::manica: case Arredo::pennone: box({0, 0, s.z}, {0.07, 0.07, s.z}); break;
+        case Arredo::telo: break;
+        case Arredo::rete: box({0, 0, 2 * s.z - 0.1}, {s.x, s.y, 0.12}); break;
+        case Arredo::piazzola: case Arredo::fossa:        // un anello di sacchi, aperto dietro
+            for (double k : {1.0, -1.0}) box({0, k * (s.y - 0.4), 0.45}, {s.x * 0.8, 0.4, 0.45});
+            box({s.x - 0.4, 0, 0.40}, {0.4, s.y * 0.8, 0.40});
+            if (c.tipo == Arredo::piazzola) box({0.1, 0, 0.75}, {1.3, 0.9, 0.75});
+            break;
+        default: box({0, 0, s.z}, s);
+    }
+    return r;
+}
+
+// Undici posti davanti al prato, a 46 m l'uno dall'altro. Due o tre hanno un hangar grande [F44: uno, a San Luca], gli altri una tenda per aereo;
+// in mezzo le baracche, i fusti di benzina lontano da tutto il resto
+std::vector<Cosa> Base::pianta(const Teatro::Campo& c) {
+    std::vector<Cosa> r;
+    Casuale k(static_cast<std::uint64_t>(std::abs(c.x) * 3 + std::abs(c.y) * 7 + 11));
+    const V3 ax{std::cos(c.prua), std::sin(c.prua), 0}, ay{-ax.y, ax.x, 0};
+    const double fuori = c.prua - PI / 2;                                        // gli ingressi guardano il prato
+    auto metti = [&](Arredo t, double u, double v, double prua, V3 semi) {
+        r.push_back({t, V3{c.x, c.y, 0} + ax * u + ay * v, prua, semi, static_cast<std::uint32_t>(k.prossimo() >> 40)});
+    };
+    const int grandi = c.nostro ? 3 : 2, primo = static_cast<int>(k.uniforme(0, 4));
+    for (int i = 0; i < 11; ++i) {
+        const double u = (i - 5) * 46.0;
+        const bool grande = i >= primo * 2 + 1 && i < primo * 2 + 1 + grandi;
+        if (grande) metti(Arredo::hangar, u, 187, fuori, {13, 11.2, 3.1});
+        else if (k.uniforme() < (c.nostro ? 0.85 : 0.70)) metti(Arredo::tenda, u + k.uniforme(-2, 2), 178, fuori + k.uniforme(-0.03, 0.03), {5.2, 6.1, 2.0});
+        if (!grande && k.uniforme() < 0.45) metti(Arredo::baracca, u + 12, 203, fuori, {2.6, 5.5, 1.75});
+    }
+    for (int i = 0; i < 7; ++i) metti(Arredo::fusto, 252 + 0.75 * (i % 4) + 0.1 * (i / 4), 172 + 0.72 * (i / 4), 0, {0.29, 0.29, 0.44});
+    for (int i = 0; i < 6; ++i) metti(Arredo::cassa, -254 + 1.3 * (i % 3), 176 + 0.9 * (i / 3), 0.1 * i, {0.45, 0.28, 0.22});
+    metti(Arredo::catasta, -262, 181, c.prua, {2.0, 0.8, 0.6});
+    for (int i = 0; i < 3; ++i) metti(Arredo::cavalletto, (primo * 2 - 3) * 46.0 + 9 + 1.8 * i, 168, 0.4 * i, {0.45, 0.35, 0.45});
+    metti(Arredo::manica, 270, 150, c.prua, {0.1, 0.1, 3.6});
+    return r;
+}
+
+Base Base::apri(const Teatro::Campo& c) {
+    Base b;
+    b.campo = &c, b.cose = pianta(c);
+    return b;
+}
+// Un campo di allora non aveva piste: era un prato, e la T di teli si metteva dove tirava il vento. Finché il vento è poco si usa il lato lungo;
+// quando soffia forte di fianco si corre di traverso al prato, e basta un terzo dello spazio
+void Base::volta(const Meteo& m) {
+    const double lungo = m.vento.x * std::cos(campo->prua) + m.vento.y * std::sin(campo->prua), fianco = -m.vento.x * std::sin(campo->prua) + m.vento.y * std::cos(campo->prua);
+    verso = lungo > 0.3 ? -1 : 1, traverso = std::abs(fianco) > 5.5, contro = std::atan2(-m.vento.y, -m.vento.x);
+}
+V3 Base::partenza() const {
+    if (!traverso) return mondo(-240.0 * verso, 40);
+    const double g = contro - campo->prua, cu = std::cos(g), cv = std::sin(g);      // indietro dal centro finché c'è prato: da una parte la strada, dall'altra le tende
+    const double k = std::min(std::abs(cu) > 0.01 ? 260 / std::abs(cu) : 1e9, cv > 0 ? 160 / cv : 150 / std::max(0.01, -cv));
+    return mondo(-k * cu, -40 - k * cv);
+}
+V3 Base::aspetto(int i) const {
+    const V3 p = partenza();
+    return mondo(u(p) + (traverso ? 45 : 0) + 2.2 * i * (traverso ? 1 : verso), std::min(v(p) + 80, 124.0) + 1.1 * (i % 2));
+}
+V3 Base::t() const {
+    if (!traverso) return mondo(-150.0 * verso, -60);
+    const V3 av{std::cos(contro), std::sin(contro), 0}, p = partenza() + av * 60 + V3{av.y, -av.x, 0} * 60;
+    return mondo(u(p), std::min(v(p), 55.0));                                       // chi scende sopra gli hangar tocca più in là
+}
+// Benzina accesa in terra per far vedere la striscia [F65]; la disposizione a L è [S]: si posa accanto alla fila, verso il braccio corto
+std::vector<V3> Base::fuochi() const {
+    const double p = prua();
+    const V3 av{std::cos(p), std::sin(p), 0}, si{-av.y, av.x, 0}, q = t();
+    const double lato = traverso || verso > 0 ? 1 : -1;            // dalla parte dove si corre (Automatico::rientra)
+    std::vector<V3> r;
+    for (int i = 0; i < 6; ++i) r.push_back(q + av * (-70.0 + 62 * i));
+    for (int i = 1; i < 3; ++i) r.push_back(q + av * 240.0 + si * (lato * 22.0 * i));
+    return r;
+}
+V3 Base::linea(int i) const { return mondo((i % 11 - 5) * 46.0, 156); }
+
+}  // namespace kots

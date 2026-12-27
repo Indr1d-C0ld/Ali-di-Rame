@@ -1,0 +1,42 @@
+titolo = "Fiat A.12 bis"
+occhiello = "SEI CILINDRI IN LINEA, IL PIÙ GRANDE DEL FRONTE"
+capitolo = "Motori"
+ordine = 30
+dati = [
+  ["Cilindri", "6 in linea", "F"],
+  ["Alesaggio e corsa", "160 × 180 mm", "F"],
+  ["Cilindrata", "21,7 litri", "F"],
+  ["Potenza", "300 CV a 1.700 giri", "F"],
+  ["Peso", "438 kg, o 415 per un'altra fonte", "F"],
+  ["Costruiti", "13.260 fra 1916 e 1919", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "saml_s2", come = "muso", testo = "Sul SAML è quasi tutto fuori: cilindri, collettori, tubi dell'acqua." },
+  { tipo = "foto", che = "fiat_a12bis.bmp 0.35", come = "«L'Année Aéronautique», 1921, Gallica · pubblico dominio", testo = "Il motore nudo, da un annuario francese: sei cilindri in fila e il carburatore nel mezzo." },
+  { tipo = "aereo", che = "saml_s2", come = "moto", testo = "Il Fiat a terra, prima al minimo e poi su di giri." },
+  { tipo = "danno", che = "saml_s2", come = "acqua", testo = "Il radiatore a cassetta sta di fronte all'aria e ai colpi." },
+]
+vedi = ["saml_s2", "liquidi"]
+fonti = [
+  "Wikipedia, Fiat A.12: en.wikipedia.org/wiki/Fiat_A.12",
+  "Aircraft Investigation, Fiat A.12 bis: aircraftinvestigation.info/airplanes/FIAT_A-12bis.html",
+  "Wikipedia, SAML S.2: it.wikipedia.org/wiki/SAML_S.2",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Più di tre litri e mezzo per cilindro. La Fiat ne costruì oltre tredicimila, e finì su aerei italiani, francesi e britannici.
+"""
+
+[[sezioni]]
+titolo = "Che cosa dà e che cosa chiede"
+testo = """
+Dà trecento cavalli quando gli altri ne danno duecento. Chiede benzina, più di sessanta chili l'ora a tutto gas, e acqua: trentotto litri sul SAML. Col serbatoio forato la missione si accorcia in fretta.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+La potenza è quella dichiarata; l'elica rende poco, perché così la salita del SAML torna con quella storica. È una stima, scritta come tale nel foglio dei dati.
+"""

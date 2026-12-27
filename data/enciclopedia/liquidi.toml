@@ -1,0 +1,55 @@
+titolo = "Olio, acqua, benzina"
+occhiello = "QUELLO CHE SCORRE, E QUELLO CHE SUCCEDE SE ESCE"
+capitolo = "Motori"
+ordine = 50
+dati = [
+  ["Olio, HD.1, tubo reciso", "finito dopo 380 s, biella fuori a 477 s", "C"],
+  ["Olio, D.III, tubo reciso", "finito dopo 305 s, biella fuori a 408 s", "C"],
+  ["Acqua, D.III, un foro", "bolle dopo 396 s, grippa a 510 s", "C"],
+  ["Benzina, foro in alto", "pressione persa: tossisce dopo 11-13 s", "C"],
+  ["Benzina, foro in basso", "si vuota fino al foro", "C"],
+]
+viste = [
+  { tipo = "danno", che = "hanriot_hd1", come = "olio", testo = "Il tubo dell'olio reciso, sull'Hanriot." },
+  { tipo = "danno", che = "albatros_d3_oef153", come = "acqua", testo = "Il radiatore forato, sull'Albatros." },
+  { tipo = "danno", che = "saml_s2", come = "fuoco", testo = "La benzina che ha trovato una fiamma." },
+]
+vedi = ["fuoco", "le_rhone_9j", "austro_daimler"]
+fonti = [
+  "HistoryNet, The Truth About Rotaries: historynet.com/the-truth-about-rotaries.htm",
+  "Wikipedia, Rotary engine: en.wikipedia.org/wiki/Rotary_engine",
+  "Calcolo della simulazione",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Un aereo del 1918 è un motore con attorno dei liquidi. Ognuno, quando esce, dà il suo avviso e lascia il suo tempo.
+"""
+
+[[sezioni]]
+titolo = "Olio"
+testo = """
+Esce nero e lucido, va indietro con l'aria e si ferma dove trova qualcosa: parabrezza, occhiali, viso, guanti. Col dorso della mano il pilota si pulisce le lenti, e un po' toglie e un po' spalma. Il manometro o la campanella dicono quanta pressione resta davvero.
+"""
+
+[[sezioni]]
+titolo = "Acqua"
+testo = """
+Bianca di vapore. Non brucia, ma scotta: chi sta dietro il radiatore se la prende in faccia. Appena la si vede conviene togliere gas, scendere piano e cercare un prato.
+"""
+
+[[sezioni]]
+titolo = "Benzina"
+testo = """
+Non si vede quasi. Un foro sotto il livello la fa scendere fino a quel punto; uno sopra il livello lascia scappare la pressione che la spinge al motore, e il motore tossisce col serbatoio ancora pieno. Allora si pompa a mano, o si passa al serbatoio a caduta, se c'è.
+
+Il pericolo vero è quello che la benzina incontra fuori: uno scarico, una scintilla, un colpo incendiario.
+"""
+
+[[sezioni]]
+titolo = "Che cosa fare"
+testo = """
+Contatto e rubinetto chiusi prima di toccare terra. Un serbatoio sfondato nell'urto divampa secondo la benzina che c'era ancora dentro.
+"""

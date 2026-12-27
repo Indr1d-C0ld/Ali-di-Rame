@@ -1,0 +1,45 @@
+titolo = "Quel che resta sul terreno"
+occhiello = "BUCHE, ROTTAMI, CASE"
+capitolo = "Cielo e terreno"
+ordine = 60
+dati = [
+  ["Raggio di una buca", "0,85 m per la radice cubica dei chili di esplosivo", "S"],
+  ["Buca su un campo di volo", "meno di un giorno", "S"],
+  ["Rottame vicino alla linea", "da uno a due mesi", "S"],
+  ["Rottame altrove", "da uno a cinque giorni", "S"],
+  ["Hangar bruciato", "da una a due settimane", "S"],
+  ["Campata di un ponte", "da una a tre notti", "S"],
+]
+viste = [
+  { tipo = "campo", che = "Portobuffolè", come = "colpito", testo = "Mezzo minuto dopo le bombe: le tele bruciano." },
+  { tipo = "campo", che = "Portobuffolè", come = "dopo", testo = "La mattina dopo: le tele a terra, le buche fresche che gli avieri non hanno ancora riempito." },
+]
+vedi = ["bombe", "passerella", "fiume_livelli", "rapporto"]
+fonti = [
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Quello che fai resta. Le buche, la terra bruciata, gli aerei caduti, le case crollate e gli alberi mozzati si ritrovano alla sortita dopo, dove li hai lasciati e coi pezzi che avevano.
+"""
+
+[[sezioni]]
+titolo = "E poi passa"
+testo = """
+Ognuno ha la sua durata. Sul campo di volo gli avieri riempiono le buche in poche ore, perché ci si deve atterrare. Le strade si riparano in un paio di giorni. Fra le trincee nessuno va a prendere niente. Nei campi l'erba ricopre la cenere quando cresce, e l'aratro di primavera e d'autunno cancella il resto.
+"""
+
+[[sezioni]]
+titolo = "Le case no"
+testo = """
+Una casa crollata e un albero mozzato restano così fino alla fine della guerra.
+"""
+
+[[sezioni]]
+titolo = "Quando si scrive"
+testo = """
+I segni si scrivono quando una sortita è finita. Chi la ricomincia da capo prima della fine non lascia traccia.
+"""

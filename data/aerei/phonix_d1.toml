@@ -1,0 +1,229 @@
+# Phönix D.I, serie 128, 228 e 328. Fonti: docs/ricerca/10_aerei_equipaggi.md §4.2 e docs/ricerca/20_phonix_d1.md
+# [M]: misurato sul disegno in tre viste; la scala torna con lunghezza, corde e intervallo stampati
+nome = "Phönix D.I (128)"
+sigla = "PHX"
+nazione = "austria_ungheria"
+
+[storia]
+vmax_kmh = 178.0                          # [F]; un'altra fonte dice 180
+salita = [[1000.0, 185.0], [2000.0, 420.0], [3000.0, 735.0], [4000.0, 1119.0], [5000.0, 1659.0]]   # [F]
+tangenza = 6000.0                         # [F]
+
+[masse]                                   # vuoto 716, totale 951 kg [F]; la divisione fra i pezzi è [S]
+motore = 311.0
+elica = 27.0
+cofano = 10.0
+castello = 22.0
+fusoliera = 91.0                          # legno e compensato, dalla scuola del Brandenburg D.I [F]
+ala_superiore = 56.0
+ala_inferiore = 36.0
+montanti = 10.0
+cavi = 8.0
+cabane = 8.0
+impennaggi = 22.0
+carrello = 40.0
+pattino = 3.0
+serbatoi = 18.0
+comandi = 14.0
+pilota = 80.0
+arma = 17.0
+munizioni = 12.0
+equipaggiamento = 8.0
+benzina_l = 120.0                         # due ore [F]; i litri sono [S], tornano col carico
+olio_l = 11.5                             # [S]
+acqua_l = 32.0                            # [S]
+
+[limiti]                                  # costruito robusto: picchiava forte senza che si temesse per le ali [F]; i numeri sono [S]
+rottura_g = 8.8
+rottura_g_negativi = 4.4
+picchiata_rottura_kmh = 440.0
+
+[leve]                                    # stabile e lento a rispondere: «quasi troppo stabile», disse la Flik 30/J [F]
+sforzo = [0.80, 0.88, 0.95]
+prontezza = 0.13
+
+[profilo]
+pendenza = 5.45
+alfa0 = -4.0
+cl_max = 1.36
+cl_min = -0.80
+cd0 = 0.0115
+cm0 = -0.060
+
+[ala_superiore]
+semiapertura = 4.90                       # 9,80 m [F]
+corda = 1.70                              # [F]
+semicentro = 0.56                         # [M]
+montante_y = 3.18                         # [M]: in alto i montanti stanno più in dentro che in basso
+x_attacco = 1.09                          # [M]
+z = 0.965
+diedro = 1.0                              # [F]
+incidenza = 2.0                           # [S]
+longheroni = [0.12, 0.56]                 # [M]
+alettoni = true                           # solo sopra [F]
+inizio_alettone = 2.69                    # [M]
+corda_alettone = 0.27                     # [M]
+svaso = 0.56                              # il bordo d'uscita rientra davanti al pilota [M]
+fondo_svaso = 0.23                        # [M]
+ellittica = true                          # [M]
+piena = 0.985                             # estremità tonde: a tornare con 25,0 m² [F]
+
+[ala_inferiore]
+semiapertura = 4.50                       # 9,00 m [F]
+corda = 1.20                              # [F]
+semicentro = 0.43
+montante_y = 3.36                         # [M]
+x_attacco = 0.39                          # scalamento 0,70 [F]
+z = -0.545                                # intervallo 1,51 [F]
+diedro = 1.0
+incidenza = 2.0
+longheroni = [0.10, 0.57]                 # [M]
+alettoni = false
+ellittica = true
+
+[cabane]                                  # [M]
+x_davanti = 1.01
+z_davanti = 0.13
+x_dietro = 0.16
+z_dietro = 0.25
+y = 0.415
+
+[coda]                                    # un gran triangolo, che comincia a metà della fusoliera [M]
+x_stabilizzatore = -3.64                  # corda media: la punta sta a x_punta
+z_stabilizzatore = 0.05
+semiapertura = 1.20
+corda_stabilizzatore = 1.14
+corda_equilibratore = 0.50
+incidenza = 0.0
+x_punta = -2.23
+x_deriva = -3.57
+altezza = 0.96
+corda_deriva = 1.28
+corda_timone = 0.62
+z_deriva = 0.0
+piena_deriva = 0.27                       # un arco basso sul dorso [M]
+
+[fusoliera]
+stile = "phonix"
+x_muso = 1.68
+x_abitacolo = -0.10
+x_posteriore = -1.05
+x_coda = -2.70
+x_fine = -4.21
+semilarghezza = 0.43
+semialtezza = 0.60
+resistenza_perforata = 0.92
+sezioni = [                               # [M]
+  [1.73, 0.09, 0.33, -0.07, 2.0],           # la prua: alta e stretta, come una carena
+  [1.68, 0.16, 0.41, -0.14, 2.1],
+  [1.52, 0.28, 0.42, -0.27, 2.4],
+  [1.26, 0.365, 0.41, -0.42, 2.9],
+  [0.92, 0.41, 0.41, -0.54, 3.4],
+  [0.50, 0.425, 0.46, -0.595, 3.6],
+  [0.34, 0.43, 0.59, -0.60, 3.6],
+  [0.12, 0.43, 0.62, -0.60, 3.6],
+  [-0.36, 0.43, 0.625, -0.595, 3.6],
+  [-0.95, 0.40, 0.62, -0.54, 3.6],
+  [-1.60, 0.335, 0.59, -0.47, 3.6],
+  [-2.20, 0.265, 0.565, -0.39, 3.6],
+  [-2.90, 0.18, 0.53, -0.29, 3.4],
+  [-3.60, 0.10, 0.50, -0.21, 3.2],
+  [-4.21, 0.035, 0.48, -0.13, 2.8],
+]
+
+[carrello]
+x = 0.58                                  # [M]
+z_asse = -1.26                            # [M]
+semicarreggiata = 0.85                    # 1,70 m [F]
+raggio_ruota = 0.375                      # [M]
+corsa = 0.12
+discesa_rottura = 4.0                     # [S]: robusto
+z_pattino = -0.58                          # [M]
+x_pattino = -3.55
+gamba_davanti = 0.48                      # [M]
+gamba_dietro = -0.42
+
+[motore]
+tipo = "in_linea"
+nome = "Hiero sei cilindri"
+cilindri = 6
+cavalli = 200.0                           # [F]
+giri = 1400.0                             # [S]
+inerzia = 6.4
+x = 1.045                                 # [M]
+raggio = 0.36
+lungo = 0.655
+diametro_elica = 2.72                     # [M]
+rende = 0.61                              # [S]: così tornano velocità e salita insieme
+consumo_kg_h = 43.0                       # [S]: due ore col pieno
+olio_kg_h = 2.2
+
+[radiatore]                               # la cassetta ritta sul bordo d'attacco, al centro [M]
+x = 1.07
+y = 0.0
+z = 1.13
+sx = 0.075
+sy = 0.50
+sz = 0.115
+
+[[serbatoi]]                              # dove stessero non l'abbiamo trovato: come sul Brandenburg D.I e sull'UFAG [S]
+nome = "serbatoio principale"
+x = 0.34
+y = 0.0
+z = -0.24
+sx = 0.24
+sy = 0.33
+sz = 0.27
+parte = 0.86
+pressione = true
+
+[[serbatoi]]
+nome = "serbatoio superiore"
+x = 0.30
+y = 0.0
+z = 0.40
+sx = 0.14
+sy = 0.26
+sz = 0.10
+parte = 0.14
+
+[[armi]]                                  # nel cofano, una per lato del motore: il tubo di volata esce sotto il collettore d'aspirazione. In volo il pilota non ci arriva, ed era la critica più dura [F]
+nome = "Schwarzlose 8 mm sinistra"
+colpi = 250                               # [S]
+cadenza = 400.0                           # sincronizzata, impianto Zaparka [F]
+v0 = 620.0                                # contraddizione aperta: 572 [R5], 600–625 [R4]
+massa_g = 15.8
+calibro_mm = 8.2
+frena_km = 1.3                           # palla tonda, più frenata [C]
+si_rovescia = 0.3                        # [S su R9]
+giri_colpo = 4.0                         # un colpo ogni quattro giri d'elica [R17, R19]
+fascia_giri = [1100, 1600]               # fuori di qui il sincronizzatore sbaglia tempo [R17]
+gelo = [-10, -28]                         # stanno al caldo, accanto al motore [S]
+incrocio_m = 100                         # [S]: al fronte italiano non è documentato
+x = 1.07
+y = 0.29
+z = 0.16
+sepolta = true
+cartucce = ["ordinaria", "ordinaria", "perforante", "ordinaria", "tracciante", "ordinaria", "ordinaria", "incendiaria"]   # i tipi sono documentati per questi reparti [R5], le proporzioni no [S]
+
+[[armi]]
+nome = "Schwarzlose 8 mm destra"
+colpi = 250
+cadenza = 400.0
+v0 = 620.0
+massa_g = 15.8
+calibro_mm = 8.2
+frena_km = 1.3
+si_rovescia = 0.3
+giri_colpo = 4.0
+fascia_giri = [1100, 1600]
+gelo = [-10, -28]
+incrocio_m = 100
+x = 1.07
+y = -0.29
+z = 0.16
+sepolta = true
+cartucce = ["ordinaria", "ordinaria", "perforante", "ordinaria", "tracciante", "ordinaria", "ordinaria", "incendiaria"]
+
+[aspetto]
+livrea = "phonix_128"

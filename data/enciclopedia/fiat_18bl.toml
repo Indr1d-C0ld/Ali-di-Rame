@@ -1,0 +1,44 @@
+titolo = "Fiat 18 BL"
+occhiello = "L'AUTOCARRO DELL'ESERCITO ITALIANO"
+capitolo = "Mezzi"
+ordine = 10
+scheda = "mezzi/fiat_18bl"
+viste = [
+  { tipo = "mezzo", che = "fiat_18bl", testo = "Il 18 BL carico, col telone tirato." },
+  { tipo = "foto", che = "colonna_18bl.bmp 0.95", come = "Autore ignoto, 1915-1918 · pubblico dominio", testo = "Una colonna di 18 BL carica di tavole, su una strada di montagna." },
+  { tipo = "mezzo", che = "fiat_18bl", come = "truppa", testo = "Lo stesso, con i soldati sul cassone." },
+  { tipo = "mezzo", che = "fiat_18bl", come = "servizio", testo = "In moto. Invio per ingrandire e sentirlo." },
+]
+vedi = ["colonna", "autiere_it", "autocannone_75_27_ck"]
+fonti = [
+  "Wikipedia, Fiat 18: en.wikipedia.org/wiki/Fiat_18",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Tre tonnellate e mezzo di carico a venticinque chilometri all'ora, con quattro marce e la trasmissione a catena. Entrò in servizio nel 1915, e nel settembre 1918 l'esercito ne aveva più di cinquemila, contando anche la versione BLR.
+
+Nei giorni di Caporetto e in quelli del Solstizio furono gli autocarri a spostare le divisioni di riserva da un capo all'altro del fronte.
+"""
+
+[[sezioni]]
+titolo = "Com'è fatto"
+testo = """
+Un telaio di longheroni d'acciaio, un quattro cilindri da trentotto cavalli davanti, un cambio pesante in mezzo, e due catene in vista che portano la forza alle ruote di dietro. Le ruote hanno gomme piene: niente da forare, ma ogni buca arriva alla schiena.
+
+Il parabrezza non c'è. L'autiere sta all'aria con un giaccone di pelle.
+"""
+
+[[sezioni]]
+titolo = "Come si ferma"
+testo = """
+I colpi nel radiatore lo fermano dopo qualche chilometro. Un colpo nel serbatoio, sotto il sedile, può incendiarlo. Una bomba da dieci chili a tre metri gli toglie fiancate, telone, ruote; a mezzo metro ne resta il telaio.
+"""
+
+[[sezioni]]
+titolo = "Che cosa è stimato"
+testo = """
+Tara, serbatoio, misure delle ruote, colore, scritte e targa: di questi non ho trovato una fonte.
+"""

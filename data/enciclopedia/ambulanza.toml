@@ -1,0 +1,47 @@
+titolo = "Fiat 15 ter, ambulanza"
+occhiello = "LA SEZIONE DI SANITÀ IN VIAGGIO"
+capitolo = "Mezzi"
+ordine = 15
+scheda = "mezzi/fiat_15ter_sanita"
+dati = [
+  ["Motore", "quattro cilindri, 4,4 litri", "F"],
+  ["Barelle", "quattro o sei", "F"],
+  ["Per ogni sezione di sanità", "due ambulanze", "F"],
+  ["In servizio nel 1918", "da 710 a un migliaio, secondo la fonte", "F"],
+  ["Tinta della carrozzeria", "grigioverde", "S"],
+]
+viste = [
+  { tipo = "mezzo", che = "fiat_15ter_sanita", testo = "L'ambulanza: furgone chiuso, prese d'aria a persiana, la croce sui fianchi, dietro e sul tetto." },
+  { tipo = "mezzo", che = "fiat_15ter_sanita", come = "servizio", testo = "In moto. Invio per ingrandire e sentirla." },
+  { tipo = "retro", che = "ospedale nostra", testo = "Dove arriva: un ospedale da campo." },
+]
+vedi = ["ospedale_da_campo", "colonna", "autiere_it", "fiat_18bl"]
+fonti = [
+  "Wikipedia, Fiat 15: en.wikipedia.org/wiki/Fiat_15",
+  "G. M. Trevelyan, Scenes from Italy's War, 1919 (Croce Rossa britannica sul fronte italiano)",
+  "Dossier 32 del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Un autocarro leggero col furgone chiuso. Dentro, le barelle stavano appese a cinghie: caricarle poteva richiedere un quarto d'ora. I volontari britannici che la guidavano accanto alle loro la trovarono scomoda per i feriti, e imbattibile in salita.
+"""
+
+[[sezioni]]
+titolo = "La croce"
+testo = """
+Una fotografia del maggio 1916 mostra un grande riquadro bianco con la croce rossa sul tetto dei camion di un'unità chirurgica. Dall'alto è l'unico segno che si riconosca, e solo volando bassi. Non tutti i mezzi l'avevano.
+"""
+
+[[sezioni]]
+titolo = "Non è un bersaglio"
+testo = """
+La Convenzione di Ginevra del 1906 la protegge. Nelle colonne viaggia in coda, staccata dalle altre. Chi la colpisce lo ritrova nel rapporto, e perde più di quanto la colonna gli abbia dato.
+"""
+
+[[sezioni]]
+titolo = "Dall'altra parte"
+testo = """
+Che marca di ambulanze a motore usassero gli austro-ungarici sul Piave non siamo riusciti a trovarlo. Per questo non ne abbiamo messe.
+"""

@@ -1,0 +1,168 @@
+@@ fante_it | Fante italiano | FANTERIA DEL REGIO ESERCITO, 1918 | Uomini | 10
+D: Panno | grigioverde, dal 1908-1909 | F
+D: Elmetto | Adrian, dal 24 aprile 1916 | F
+D: Fucile | Carcano Mod. 91, sei colpi | F
+D: Fucile, lungo e pesante | 1.289 mm, 3,9 kg | F
+D: Pallottola | 6,5 mm a 730 m/s | F
+V: uomo | fante_it | fucile | Col Carcano al fianco.
+V: uomo | fante_it | zaino | In ordine di marcia, con zaino e coperta.
+V: uomo | fante_it | volto | L'elmetto Adrian, col crestino e i ribattini.
+V: uomo | fante_it | marcia | Una squadra in cammino.
+R: fante_au colonna passerella nido solstizio
+F: carc elmo giubba
+# 
+La divisa grigioverde sostituì quella turchina pochi anni prima della guerra. Ha il colletto in piedi, con le mostrine del reggimento e la stelletta.
+# L'elmetto
+È l'Adrian francese, adottato nell'aprile 1916: calotta, visiera, coprinuca e un crestino tenuto da quattro ribattini. Ferma le pallette di shrapnel e i sassi. Non ferma una pallottola di fucile.
+# Contro gli aerei
+Un uomo solo col fucile non colpisce quasi mai un aereo. Un plotone che spara insieme davanti al muso qualche volta sì. Quando si sente il motore scendere, la prima cosa è buttarsi a terra; la seconda è sparare.
+# Il corpo
+Nel simulatore ogni uomo ha testa, tronco, braccia e gambe con le loro ferite. Chi è colpito a una gamba non corre più, chi perde sangue si ferma, i compagni lo raccolgono se possono.
+
+@@ artigliere_it | Artigliere italiano | SERVENTE AL PEZZO CONTRAEREO | Uomini | 20
+D: Mostrine | nere, con la stelletta | F
+D: Serventi del 75/27 C.K. | otto | F
+V: uomo | artigliere_it |  | L'artigliere, con le mostrine nere.
+V: mezzo | autocannone_75_27_ck | servizio | Al lavoro sull'autocannone.
+R: autocannone_75_27_ck fante_it
+F: giubba ckwt
+# 
+Il panno è quello della fanteria, le mostrine sono nere. Il lavoro è diverso: ripetere lo stesso gesto, in fretta e senza sbagliare, mentre sopra la testa passa quello a cui si spara.
+# Ruoli
+Autista, comandante, quattro cannonieri, due graduatori. I graduatori girano l'anello della spoletta sul tempo che il comandante grida: un secondo di errore sposta lo scoppio di oltre duecento metri.
+
+@@ autiere_it | Autiere italiano | CHI GUIDA IL 18 BL | Uomini | 30
+V: uomo | autiere_it |  | Giaccone di pelle e berretto: niente parabrezza.
+V: mezzo | fiat_18bl |  | Il suo posto è allo scoperto, davanti a destra.
+R: fiat_18bl colonna
+F: f18 doss
+# 
+Conduce, ripara, dorme sotto il telone. Un autocarro del 1918 si avvia a manovella, si guida con le braccia e si frena con molto anticipo: a venticinque all'ora ci vogliono dieci metri.
+# La tenuta
+Il giaccone di pelle è una ricostruzione: di questa divisa non ho trovato una fonte precisa.
+
+@@ fante_au | Fante austro-ungarico | FANTERIA DELL'IMPERO, 1918 | Uomini | 40
+D: Panno | grigio luccio dal 1908, grigio campo dal 1915 | F
+D: Elmetto | M 17, bruno | F
+D: Fucile | Mannlicher M 95, cinque colpi | F
+D: Fucile, lungo e pesante | 1.272 mm, 3,78 kg | F
+D: Pallottola | 8 mm a 620 m/s | F
+V: uomo | fante_au | fucile | Col Mannlicher.
+V: foto | piave_posizioni.bmp 0.6 | K.u.k. Kriegspressequartier, 16 giugno 1918 · pubblico dominio | Soldati austro-ungarici nelle posizioni sul Piave, il secondo giorno della battaglia.
+V: uomo | fante_au | zaino | In ordine di marcia.
+V: uomo | fante_au | volto | L'elmetto M 17, verniciato di bruno in fabbrica.
+V: uomo | fante_au | marcia | In marcia verso il ponte.
+R: fante_it passerella nido solstizio
+F: aufan m17 m95
+# 
+In una stessa compagnia si vedevano due colori: il grigio azzurrato di prima della guerra, detto grigio luccio, e il grigio campo arrivato nel 1915. Colletto rovesciato, cuoio marrone, fasce mollettiere dal 1916.
+# L'elmetto
+Scende fino alle orecchie e protegge meglio dell'Adrian. In fabbrica lo verniciavano di bruno.
+# Il fucile
+Il Mannlicher si carica con un pacchetto di cinque colpi e si apre tirando diritto, senza girare la maniglia: spara svelto. La sua cartuccia da 8 millimetri è la stessa della Schwarzlose.
+
+@@ artigliere_au | Artigliere austro-ungarico | SERVENTE DELL'M 5/8 | Uomini | 50
+D: Serventi per pezzo | sette | S
+D: Colpi al minuto | 8 al completo, 4 con quattro uomini in meno | C
+V: uomo | artigliere_au |  | Le mostrine rosse sono una stima.
+V: foto | pezzo_contraereo.bmp 0.75 | K.u.k. Kriegspressequartier, 20 marzo 1918 · pubblico dominio | Serventi contraerei sul Piave: chi guarda, chi punta, chi aspetta col colpo in mano.
+V: mezzo | cannone_8cm_m5_8 | servizio | Nella piazzola di sacchi.
+R: cannone_8cm_m5_8 fante_au
+F: aufan m5 mod
+# 
+Sette uomini attorno a un cannone, dentro un cerchio di sacchi largo sei metri. Al fischio di allarme ognuno corre al suo posto; dal primo avviso al primo colpo passano una decina di secondi.
+# Sotto attacco
+Se un aereo mitraglia la piazzola i serventi si abbassano dietro i sacchi e il pezzo tace. Poi riprendono, con chi è rimasto.
+
+@@ pilota_it | Pilota italiano | GIACCA DI CUOIO BRUNO | Uomini | 60
+D: Giacca | cuoio bruno | F
+D: Guanti, calzoni, gambali | ricostruiti | S
+V: uomo | pilota_it |  | A terra, prima di salire.
+V: uomo | pilota_it | volto | Casco di cuoio e occhiali.
+V: cabina | hanriot_hd1 |  | Le sue mani, in volo.
+R: hanriot_hd1 corpo assi_italiani paracadute
+F: kari doss
+# 
+A tremila metri d'inverno ci sono venti gradi sotto zero, e un vento di centottanta all'ora. Cuoio, pelliccia, lana, grasso sulla faccia. Gli occhiali servono contro il vento e contro l'olio.
+# Il mestiere
+La mano destra sulla barra e sul grilletto, la sinistra sul gas, i piedi sulla pedaliera, gli occhi fuori. Gli strumenti si guardano un attimo ogni tanto. Il motore si ascolta.
+# Nel simulatore
+Il corpo nell'abitacolo è intero: spalle, gomiti, polsi e dita si muovono con i comandi. Una ferita al braccio rende la barra pesante, una alla gamba lascia la pedaliera ferma. Il sangue perduto toglie prima la vista ai lati, poi i sensi.
+
+@@ pilota_au | Pilota austro-ungarico | GIACCA DI CUOIO NERO | Uomini | 70
+D: Giacca | cuoio nero | F
+D: Guanti, calzoni, stivali | ricostruiti | S
+V: uomo | pilota_au |  | A terra, prima di salire.
+V: uomo | pilota_au | volto | Casco e occhiali.
+V: cabina | albatros_d3_oef153 |  | Due mani sulla doppia presa, coi due grilletti.
+R: albatros_d3_oef153 corpo assi_austroungarici paracadute reparti
+F: less doss
+# 
+Nell'aviazione austro-ungarica il pilota era spesso un sottufficiale e l'osservatore un ufficiale, che comandava l'equipaggio. Nei caccia questa differenza contava meno: lì ci si andava per bravura.
+# La presa a due mani
+Sull'Albatros la barra finisce in un anello fasciato con due grilletti, uno per arma. Si può tenere con una mano sola, ma nelle manovre dure ce ne vogliono due.
+
+@@ osservatore | L'osservatore | GLI OCCHI E LA MITRAGLIATRICE DI DIETRO | Uomini | 80
+D: Colpi, SAML | 500 in scatole da 50 | S
+V: aereo | saml_s2 | coda | Il suo posto sul SAML.
+V: aereo | brandenburg_c1 | coda | Il suo posto sul Brandenburg.
+V: danno | saml_s2 | fori | Il SAML dopo un incontro andato male.
+R: fotografia tiro_artiglieria saml_s2 brandenburg_c1 equipaggio_caproni fiat_revelli armi_personali
+F: fronte secret brc doss
+# 
+Il pilota porta l'aereo, l'osservatore fa la missione. Legge la carta, scatta le lastre, manda i segnali alla batteria, sgancia le bombe, e intanto guarda dietro.
+# Quando arrivano i caccia
+Posa quello che ha in mano, si alza in piedi, gira l'arma e spara. Contro vento la canna è pesante; in virata lui pesa il doppio. Non può sparare dove c'è la coda, né attraverso le ali. Il pilota lo aiuta tenendo l'aereo fermo e mettendogli l'altro in vista.
+# Se resta solo
+Se l'osservatore è ferito la mitragliatrice tace e la missione di solito finisce. Se è ferito il pilota, può solo sperare: a bordo non ha comandi.
+
+@@ equipaggio_caproni | L'equipaggio di un Caproni | QUATTRO UOMINI, UN RUMORE SOLO | Uomini | 85
+D: A prua | osservatore: mira, sgancia, spara | S
+D: Ai comandi | due piloti affiancati | F
+D: A poppa | mitragliere e motorista | F
+V: aereo | caproni_ca3 | muso | L'anello di prua, i due sedili, i serbatoi subito dietro le schiene.
+V: aereo | caproni_ca3 | coda | Il posto peggiore: in piedi, all'aperto, sopra un motore.
+V: cabina | caproni_ca3 | dietro | Quello che ha davanti l'osservatore di prua.
+V: cabina | caproni_ca3 | traguardo | Lo stesso uomo, chinato sul foro nel pavimento.
+R: caproni_ca3 osservatore bombardamento traguardo corpo fiat_revelli
+F: capr doss
+# 
+Su un caccia si è soli. Qui ognuno fa un mestiere, e gli altri tre ne dipendono.
+# A prua
+L'osservatore ha la vista migliore di tutti e niente che lo ripari. Legge la carta, mira, sgancia. Quando non c'è pericolo siede sul fondo, e i piloti vedono davanti; quando arriva qualcuno si alza all'arma.
+# In mezzo
+I due piloti si dividono la rotta e i motori. I comandi sono pesanti, e in quattro ore di volo un paio di braccia in più conta. Se uno è colpito l'altro ha il suo volantino e i suoi pedali: è una delle poche macchine di allora su cui il pilota può essere ferito e l'aereo tornare. Alle loro spalle, a mezzo metro, ci sono seicento litri di benzina.
+# A poppa
+Il mitragliere sta in piedi su una piattaforma sopra il motore centrale, dentro una gabbia di tubi che lo tiene lontano dall'elica. Spara sopra l'ala. Bada anche al motore che ha sotto i piedi. Con chi guida non può parlare né toccarsi: ci sono di mezzo i serbatoi.
+Di notte alcuni equipaggi francesi lo lasciavano a casa e volavano in due.
+# Nel simulatore
+Si passa da un posto all'altro: ai comandi, a prua, a poppa. Chi si lascia continua il suo lavoro da solo.
+
+@@ corpo | Il corpo e le ferite | CHE COSA SUCCEDE A CHI È COLPITO | Uomini | 90
+D: Parti del corpo | testa, collo, torace, addome, braccia, gambe | C
+D: Sangue | circa cinque litri | F
+V: uomo | pilota_it |  | Nel simulatore ogni parte è un corpo a sé, con il suo peso e il suo compito.
+V: cabina | hanriot_hd1 |  | Quello che vede chi è a bordo.
+R: pilota_it pilota_au osservatore paracadute duello
+F: mod doss
+# 
+Nessuno qui ha punti vita. Un colpo entra in una parte precisa, con una certa energia, e fa quello che può fare lì.
+# Che cosa cambia
+Una mano ferita non stringe: la barra scivola, il grilletto non risponde. Un braccio rotto non tira più in fondo. Una gamba colpita lascia la pedaliera da una parte sola. Un colpo al torace toglie il fiato e, poco dopo, i sensi.
+# Il sangue
+Chi perde sangue ha freddo, poi vede scuro ai lati, poi si addormenta. Quanto tempo ci vuole dipende dalla ferita. Chi se ne accorge in tempo toglie gas, scende e cerca un prato: atterrare presto è l'unica cura.
+# Le accelerazioni
+Nelle richiamate il sangue scende verso le gambe. Sopra i quattro o cinque g, per qualche secondo, il mondo diventa grigio. Chi ha già perso sangue resiste meno.
+
+@@ avieri | Gli avieri | CHI METTE IN MOTO E CHI RACCOGLIE | Uomini | 100
+V: aereo | hanriot_hd1 | moto | Coi tacchi alle ruote, il motore si scalda.
+V: campo | S. Luca | linea | Aerei in linea davanti alle tende di San Luca.
+V: campo | S. Luca | manica | La manica a vento: si decolla sempre verso di lei.
+R: san_luca hanriot_hd1 liquidi
+F: fronte doss
+# 
+Per ogni pilota ci sono diverse persone a terra: motoristi, montatori, armieri, fotografi. Un aereo vola un'ora e poi ne chiede parecchie di lavoro.
+# La messa in moto
+Benzina aperta, contatto tolto, l'elica girata a mano qualche volta per riempire i cilindri. Poi si grida «contatto», si dà un colpo secco e ci si scansa. A volte ne servono tre o quattro, soprattutto col freddo.
+I tacchi restano davanti alle ruote finché il motore è caldo. Uno strappo alla corda e l'aereo è libero.
+

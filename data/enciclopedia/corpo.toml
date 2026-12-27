@@ -1,0 +1,41 @@
+titolo = "Il corpo e le ferite"
+occhiello = "CHE COSA SUCCEDE A CHI È COLPITO"
+capitolo = "Uomini"
+ordine = 90
+dati = [
+  ["Parti del corpo", "testa, collo, torace, addome, braccia, gambe", "C"],
+  ["Sangue", "circa cinque litri", "F"],
+]
+viste = [
+  { tipo = "uomo", che = "pilota_it", testo = "Nel simulatore ogni parte è un corpo a sé, con il suo peso e il suo compito." },
+  { tipo = "cabina", che = "hanriot_hd1", testo = "Quello che vede chi è a bordo." },
+]
+vedi = ["pilota_it", "pilota_au", "osservatore", "paracadute", "duello"]
+fonti = [
+  "Calcolo della simulazione",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Nessuno qui ha punti vita. Un colpo entra in una parte precisa, con una certa energia, e fa quello che può fare lì.
+"""
+
+[[sezioni]]
+titolo = "Che cosa cambia"
+testo = """
+Una mano ferita non stringe: la barra scivola, il grilletto non risponde. Un braccio rotto non tira più in fondo. Una gamba colpita lascia la pedaliera da una parte sola. Un colpo al torace toglie il fiato e, poco dopo, i sensi.
+"""
+
+[[sezioni]]
+titolo = "Il sangue"
+testo = """
+Chi perde sangue ha freddo, poi vede scuro ai lati, poi si addormenta. Quanto tempo ci vuole dipende dalla ferita. Chi se ne accorge in tempo toglie gas, scende e cerca un prato: atterrare presto è l'unica cura.
+"""
+
+[[sezioni]]
+titolo = "Le accelerazioni"
+testo = """
+Nelle richiamate il sangue scende verso le gambe. Sopra i quattro o cinque g, per qualche secondo, il mondo diventa grigio. Chi ha già perso sangue resiste meno.
+"""

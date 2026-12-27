@@ -1,0 +1,525 @@
+@@ hanriot_hd1 | Hanriot HD.1 | CACCIA ITALIANO, COSTRUZIONE MACCHI | Aerei | 10 | aerei/hanriot_hd1
+D: Superficie delle ali | 18,2 m² | F
+V: aereo | hanriot_hd1 | campo | L'Hanriot sul prato. Trascinando col mouse gli si gira attorno, con la rotella ci si avvicina.
+V: foto | hanriot_caporetto.bmp 0.15 | Autore ignoto, 1917 · pubblico dominio | Un Hanriot caduto sul muso vicino a Caporetto, nel 1917. I soldati sono già arrivati.
+V: aereo | hanriot_hd1 | volo | In volo a 1.500 metri, a nove decimi della velocità massima.
+V: aereo | hanriot_hd1 | nudo | Senza tela: il traliccio di legno, le centine, le funi. Virgola e punto scelgono un pezzo.
+V: aereo | hanriot_hd1 | moto | A terra coi tacchi, il motore che sale e scende di giri.
+V: cabina | hanriot_hd1 |  | Il posto di pilotaggio, in volo. | 0.408; 0.815; contagiri | 0.604; 0.815; altimetro, km | 0.248; 0.83; benzina | 0.327; 0.889; magneti | 0.5; 0.93; barra col grilletto | 0.708; 0.825; orologio | 0.895; 0.918; bussola | 0.5; 0.667; culatta della Vickers | 0.5; 0.383; mirino ad anello | 0.575; 0.78; pulsatore dell'olio | 0.115; 0.92; manetta
+V: grafico | salita:hanriot_hd1 |  | I tempi di salita degli aerei, dai fogli dei dati.
+R: le_rhone_9j vickers pilota_it san_luca assi_italiani albatros_d3_oef153
+F: hd1 hd1rof hd1am hd1vdv hd1bar
+# 
+È un caccia piccolo e leggero: un solo pilota, una sola mitragliatrice, un motore rotativo che pesa meno di centocinquanta chili. Nacque in Francia, ma l'esercito francese non lo volle in prima linea. L'Italia sì, e la Macchi di Varese lo costruì in serie. Nel 1918 era il caccia di molte squadriglie sul Piave.
+# Come vola
+Pesa poco, ha tanta ala, e risponde subito. Il motore rotativo gira tutto intero insieme all'elica: è una trottola di quasi un quintale e mezzo sul muso. In virata stretta spinge il muso in giù da una parte e in su dall'altra, e il piede deve correggere.
+In salita e in virata tiene testa all'Albatros. In picchiata no: chi vuole scappare da un Hanriot abbassa il muso e apre il gas.
+# Che cosa si rompe
+Il motore non ha acqua, quindi non ha radiatore da forare. Ha però olio di ricino a perdere: tranciato il tubo, il serbatoio si svuota in circa sei minuti e il motore grippa poco dopo.
+Fusoliera e ali sono di legno coperto di tela. Una pallottola che passa fra due correnti lascia solo un buco; una che trova il longherone o un tirante comincia una storia più lunga. Oltre i 370 chilometri all'ora la tela dell'ala si strappa, ma l'ossatura resta.
+# L'abitacolo
+Gli strumenti sono pochi e stanno su una tavola di compensato: benzina, contagiri, altimetro, orologio. L'altimetro italiano del 1917 gira a rovescio. In alto a destra una piccola campana di vetro mostra il battito dell'olio: quando smette di pulsare restano pochi minuti.
+La Vickers sta sopra la carenatura, proprio davanti agli occhi. Si può sbloccare in volo, tirando la leva col guanto.
+# Fonti che non vanno d'accordo
+Il peso a vuoto va da 400 a 430 chili secondo chi scrive, la tangenza da 6.000 a 6.400 metri. Il simulatore usa 407 chili e 6.000 metri. Dei fattori di carico esiste solo il calcolo di un privato: nessuna prova statica trovata.
+
+@@ albatros_d3_oef153 | Albatros D.III (Oef.) 153 | CACCIA AUSTRO-UNGARICO, COSTRUZIONE OEFFAG | Aerei | 20 | aerei/albatros_d3_oef153
+D: Superficie delle ali | 20,56 m² | F
+V: aereo | albatros_d3_oef153 | campo | L'Albatros della Oeffag: fuso di compensato, ala bassa sottile, montanti a V.
+V: foto | albatros_brumowski.bmp | Autore ignoto, dicembre 1917 · pubblico dominio | L'Albatros col teschio, sul campo di Torresella. Davanti, secondo la didascalia, Brumowski e Linke-Crawford.
+V: aereo | albatros_d3_oef153 | volo | In volo. L'ogiva copre il mozzo: molti piloti la toglievano, perché si staccava.
+V: aereo | albatros_d3_oef153 | nudo | Senza pelle: il guscio, il motore in linea, il longherone solo dell'ala bassa.
+V: aereo | albatros_d3_oef153 | moto | Il sei cilindri si scalda prima del decollo.
+V: cabina | albatros_d3_oef153 |  | Niente cruscotto: gli strumenti stanno attorno al traverso delle armi. | 0.253; 0.8; altimetro, km | 0.745; 0.8; contagiri | 0.5; 0.676; benzina | 0.367; 0.796; Schwarzlose di sinistra | 0.633; 0.796; Schwarzlose di destra | 0.5; 0.862; doppia presa | 0.8375; 0.855; orologio | 0.115; 0.932; pressioni | 0.646; 0.2; radiatore nell'ala | 0.5; 0.54; motore | 0.5; 0.383; mirino ad anello
+V: grafico | salita:albatros_d3_oef153 |  | I tempi di salita degli aerei, dai fogli dei dati.
+R: austro_daimler schwarzlose pilota_au picchiata assi_austroungarici hanriot_hd1
+F: d3 herris d3man
+# 
+La Oeffag di Wiener Neustadt costruì su licenza il D.III tedesco e lo migliorò. Rinforzò longheroni, centine e attacco dell'ala inferiore, e ci mise l'Austro-Daimler da duecento cavalli. Ne uscì un caccia veloce, robusto, con due mitragliatrici: il migliore dell'aviazione austro-ungarica sul Piave.
+# Come vola
+È più pesante dell'Hanriot di quasi quattro quintali e più potente. Va più forte, sale meglio in alto, accelera in picchiata come un sasso. In virata stretta e lenta perde: conviene colpire scendendo e risalire.
+Il motore in linea non fa da trottola come il rotativo. L'aereo è stabile, spara diritto, stanca meno.
+# L'ala bassa
+L'ala inferiore è stretta e ha un longherone solo. Alle grandi velocità si torce: prima vibra, poi cede. I D.III tedeschi ne soffrirono; quelli della Oeffag no, secondo le fonti, grazie ai rinforzi. Nel simulatore il modo di rompersi è rimasto, ma con un margine alto: a longheroni sani comincia a vibrare oltre i 370 chilometri all'ora. Con un longherone ferito succede molto prima.
+# Le armi sepolte
+Le due Schwarzlose stanno dentro la fusoliera, sotto il cofano. Sono riparate dal vento e dal freddo, ma dal posto di pilotaggio non ci si arriva: se una si inceppa, tace fino all'atterraggio.
+# L'acqua
+Il radiatore sta nell'ala alta. Un foro lì e l'acqua comincia a bollire dopo sei o sette minuti; un paio di minuti più tardi il motore grippa. L'acqua bollente e l'olio arrivano addosso al pilota.
+# Muso con ogiva, muso tondo
+Dal numero 153.112 la Oeffag tolse l'ogiva e arrotondò il muso: la velocità salì di circa 14 chilometri all'ora. Quello del simulatore è un aereo della prima serie, con l'ogiva.
+
+@@ spad7 | SPAD S.VII | CACCIA ITALIANO, COSTRUZIONE FRANCESE | Aerei | 12 | aerei/spad7
+D: Superficie delle ali | 17,85 m² | F
+D: Apertura alare | 7,82 m | F
+D: Peso a vuoto e carico | 500 e 705 kg | F
+D: Arrivati in Italia | 214 | F
+D: Al fronte nel novembre 1917 | da 34 a 36 | F
+D: Al fronte il 18 ottobre 1918 | 74 | F
+D: Fattore di carico, prova statica | 7,9; richiesto 6 | F
+D: Stallo | 78 km/h, 76 secondo chi l'ha volato | C
+V: aereo | spad7 | campo | Lo SPAD S.1420 della 77ª squadriglia: tela ocra, cofano di lamiera oliva, il cuore rosso sul fianco.
+V: aereo | spad7 | volo | In volo. Sembra a due campate, ma i montanti in mezzo reggono solo gli incroci dei tiranti.
+V: aereo | spad7 | muso | Il muso tondo è il radiatore. Le nove persiane ritte le muove il pilota.
+V: aereo | spad7 | coda | Il tricolore sul timone, col verde davanti.
+V: aereo | spad7 | nudo | Senza tela: due longheroni per ala, il serbatoio nella pancia, il tubo di scarico che passa accanto al pilota.
+V: danno | spad7 | acqua | Un foro nel radiatore. Sta tutto davanti: chi spara di fronte lo trova.
+V: danno | spad7 | fori | Dopo un incontro andato male.
+V: cabina | spad7 |  | L'abitacolo. L'arma sta a destra: per questo la tavola ha una finestra. | 0.417; 0.822; contagiri | 0.7; 0.815; altimetro, km | 0.261; 0.796; orologio | 0.329; 0.811; aria | 0.194; 0.815; benzina | 0.775; 0.811; acqua | 0.828; 0.833; olio | 0.583; 0.865; livella | 0.583; 0.655; culatta della Vickers | 0.895; 0.885; bussola | 0.5; 0.383; mirino ad anello | 0.42; 0.43; cannocchiale
+V: grafico | salita:spad7 |  | I tempi di salita degli aerei, dai fogli dei dati.
+R: spad13 hispano_8a vickers pilota_it assi_italiani reparti picchiata hanriot_hd1 albatros_d3_oef153 confronto_aerei le_prieur
+F: spad spadw tall spadp doss mod
+# 
+Nacque in Francia nel 1916, attorno a un motore nuovo. Non gira stretto e non vola leggero: corre, picchia e regge. In Italia cominciò ad arrivare il 15 marzo 1917. Fu l'aereo di Francesco Baracca, e di chi la pensava come lui; a molti altri piloti italiani, abituati ai Nieuport, non piacque mai.
+# Come vola
+Ha poca ala per il peso che porta. In giostra perde con quasi tutti, e se si insiste a tirare la barra lo stallo arriva di colpo, col muso che cade. Il suo posto è in alto: si scende, si spara da vicino, e con la velocità che resta si torna su. Picchia oltre i quattrocento chilometri all'ora senza che l'ala si lamenti.
+Gli alettoni si muovono con aste rigide, non con cavi, e rispondono subito. Senza motore, invece, plana come un ferro: se il motore tace conviene scegliere il prato in fretta. Si arriva sul campo svelti, con un filo di gas.
+# Guardare fuori
+Si sta seduti bassi, con l'ala alta appena sopra gli occhi e il cofano largo davanti. Si mira nella fessura fra i due. Verso l'alto e in avanti si vede poco: prima di attaccare qualcuno conviene inclinarsi e guardare.
+# L'acqua, d'estate e d'inverno
+Il radiatore fece penare tutti: d'estate bolliva, d'inverno non si scaldava. Davanti ci misero delle persiane. Di solito ci pensa il pilota, guardando il termometro. Con F6 e F7 si chiudono e si aprono a mano: aperte in salita, chiuse nelle discese lunghe, perché l'acqua fredda toglie forza. Arrivati in fondo alla corsa, un altro colpo le restituisce al pilota.
+# Il serbatoio che si butta
+La benzina sta quasi tutta nella pancia, sotto i piedi del pilota, e quel serbatoio si poteva sganciare. Con F8 premuto due volte cade, con tutto quello che c'è dentro. Resta il serbatoio piccolo nell'ala, che scende da solo: una ventina di minuti. Se la pancia brucia, è la differenza fra tornare e no. Il pilota ci arriva anche da solo, ma ci mette qualche secondo.
+# I comandi rigidi
+Una pallottola che trancia un cavo toglie un alettone. Qui ci sono aste di tubo: due colpi su tre le bucano e basta. Però le aste e le squadre passano sull'ala bassa, in vista.
+# Il motore da 180 cavalli
+Volando dopo la metà di aprile del 1918 il motore è quello da 180 cavalli: una ventina di chilometri all'ora in più, e i duemila metri un minuto e mezzo prima. La data ai reparti italiani è una stima.
+# I colori
+L'S.1420 della 77ª squadriglia fu l'aereo di Ernesto Cabruna, che il 29 marzo 1918 attaccò da solo una formazione con una decina di aerei di scorta. Il cuore era il segno del reparto. Le tinte esatte vengono da profili e fotografie in bianco e nero: sono una stima.
+# Dove le fonti litigano
+La corda dell'ala è 1,40 metri per una rivista dell'epoca, ma così la superficie non torna. L'intervallo fra le ali va da 0,96 a 1,27 metri. La benzina è 88 o 136 litri; coi 705 chili dichiarati ce ne stanno circa cento. La leva delle persiane e la maniglia del serbatoio ci dovevano essere, ma il posto in cui si vedono qui è nostro.
+
+@@ spad13 | SPAD S.XIII | CACCIA ITALIANO, COSTRUZIONE FRANCESE | Aerei | 12 | aerei/spad13
+D: Superficie delle ali | 21,1 m² le prime serie, 20,2 quelle dopo | F
+D: Apertura alare | 8,25 m le prime serie, 8,08 quelle dopo | F
+D: Peso a vuoto e carico | 601,5 e 856,5 kg | F
+D: Cartucce | 400 per ognuna delle due Vickers | F
+D: Ceduti all'Italia | 273 | F
+D: Al fronte il 20 ottobre 1918 | 16, su 43 | F
+D: Elica | 1.170 giri col motore a 2.000 | C
+V: aereo | spad13 | campo | Uno SPAD XIII della 91ª squadriglia: mimetica francese, lamiere brune, il grifone nel tondo bianco. Le estremità delle ali sono tonde, come nelle prime serie.
+V: aereo | spad13 | volo | In volo. È uno SPAD VII cresciuto: più ala, più motore, un'arma in più.
+V: aereo | spad13 | muso | Al posto delle bugne ci sono due guance, aperte davanti con una rete. L'elica sta più in alto dell'albero: in mezzo ci sono due ingranaggi.
+V: aereo | spad13 | motore | Il tubo di scarico corre fin dietro il pilota. Sotto, lo sportello a feritoie.
+V: aereo | spad13#cavallino | fianco | Coi segni di Baracca, che ne ebbe uno. Le fotografie lo mostrano senza mimetica, una tavola lo dà mimetizzato: qui si segue la tavola.
+V: aereo | spad13 | nudo | Senza tela: la struttura è quella del VII, rinforzata.
+V: danno | spad13 | acqua | Un foro nel radiatore, che sta tutto davanti.
+V: danno | spad13 | fori | Dopo un incontro andato male.
+V: cabina | spad13 |  | L'abitacolo. Le armi stanno fuori, davanti a un parabrezza che si ripiega. Il contagiri a destra, sulla sua mensola, viene da una fotografia; il posto degli altri strumenti è una stima. | 0.723; 0.8; contagiri | 0.4; 0.81; altimetro, km | 0.273; 0.796; orologio | 0.329; 0.811; aria | 0.206; 0.815; benzina | 0.585; 0.8; acqua | 0.634; 0.805; olio | 0.5; 0.775; livella | 0.32; 0.62; Vickers di sinistra | 0.68; 0.62; Vickers di destra | 0.895; 0.885; bussola
+V: grafico | salita:spad13 |  | I tempi di salita degli aerei, dai fogli dei dati.
+R: spad7 hispano_8a vickers assi_italiani reparti picchiata hanriot_hd1 confronto_aerei
+F: sp13 sp13w sp13ai sp13mc sp13si sp13ta doss mod
+# 
+Volò per la prima volta il 4 aprile 1917. Doveva correre più del VII e sparare il doppio, e ci riuscì. In Italia ne arrivarono parecchi e ne volarono pochi: il motore passava più tempo in officina che in aria, e a molti piloti italiani bastava l'Hanriot.
+# Come vola
+È il caccia più veloce di questo fronte: 215 chilometri all'ora vicino a terra, 222 col motore dell'estate 1918. Picchia senza paura. In giostra perde con tutti, più ancora del VII. Vicino allo stallo diventa cattivo: si atterra col motore acceso, mai planando.
+# L'elica al contrario
+Fra l'albero e l'elica ci sono due ingranaggi, 24 denti contro 41. L'elica gira più lenta e nel verso opposto a quella del VII. Chi passa dall'uno all'altro lo scopre al decollo: questo scappa a destra, e vuole piede sinistro.
+# Il riduttore
+Nell'aprile del 1918 un rapporto disse che due terzi degli SPAD da 200 cavalli erano fermi. Vibrazioni, olio che non arrivava dove doveva. Nel simulatore un dente può andarsene in qualsiasi momento, più facilmente fuori giri: si sente un urlo di ferro. Togliete gas, sotto la metà, e tornate: di solito basta. Se insistete il riduttore cede, l'elica gira da sola e il motore non serve più. Anche una pallottola nella scatola davanti fa lo stesso.
+# Il motore da 220 cavalli
+Dopo la metà di luglio del 1918 il motore è l'8Be: più forte, col rapporto cambiato, e un po' più sano. La data ai reparti italiani è una stima.
+# Il radiatore
+In planata l'acqua si raffredda in fretta: le persiane vanno mosse di continuo. Se non lo fate voi con F6 e F7, ci pensa il pilota.
+# Chi l'ebbe
+La 91ª squadriglia, accanto agli SPAD VII; negli ultimi mesi qualcuno la 71ª e la 77ª. In carriera, dove ce ne sono pochi, va a chi guida una pattuglia o ha già tre vittorie: la regola è nostra. Francesco Baracca ne ebbe uno, ma il 19 giugno 1918 volava su un VII di riserva.
+# Dove le fonti litigano
+I cavalli e i giri del motore cambiano da una tabella all'altra. La tangenza va da 5.600 a 6.800 metri. Il disegno delle macchie della mimetica è nostro: quello vero cambiava da un'officina all'altra. Quanti XIII e quanti VII ci fossero alla 91ª, mese per mese, non lo sappiamo.
+
+@@ sopwith_camel | Sopwith F.1 Camel | CACCIA BRITANNICO | Aerei | 13 | aerei/sopwith_camel
+D: Superficie delle ali | 21,46 m² | F
+D: Apertura alare | 8,53 m; 8,57 per Flight | F
+D: Peso a pieno carico | 659 kg; 720 con le bombe | F
+D: Squadroni in Italia | tre: 28, 45 e 66 | F
+D: In Italia il 31 ottobre 1918 | 75 col motore Clerget | F
+D: Bombe, se servono | quattro Cooper da 20 libbre | F
+D: Fattore di carico | 7 g: è una stima | S
+V: aereo | sopwith_camel | campo | Un Camel del 28 Squadron a Grossa: bruno PC10 sopra, tela chiara sotto, il quadrato bianco del reparto.
+V: aereo | sopwith_camel | volo | In volo. L'ala alta è piatta, la bassa sale verso le punte: così la fabbrica si semplificò il lavoro.
+V: aereo | sopwith_camel | muso | Motore, armi, pilota e benzina stanno tutti in due metri. La gobba di lamiera sulle due Vickers gli diede il nome.
+V: aereo | sopwith_camel#barker | fianco | Il B6313 di William Barker ai tempi del 66 Squadron: muso nero, fasce, un cuore trafitto sulla deriva.
+V: aereo | sopwith_camel#sq66 | coda | Il 66 Squadron: una barra bianca davanti alla coccarda, una coricata dietro.
+V: aereo | sopwith_camel | nudo | Senza tela: il peso è tutto davanti. Nel piano centrale si vede il foro per guardare in su.
+V: danno | sopwith_camel | olio | Tranciato il tubo dell'olio. Il ricino va dove va il vento, cioè sul pilota.
+V: danno | sopwith_camel | fori | Dopo un incontro andato male.
+V: cabina | sopwith_camel |  | L'abitacolo. Che strumenti c'erano lo dice Flight nel 1918; il posto esatto di ognuno è in parte una stima. | 0.358; 0.8; contagiri | 0.642; 0.8; anemometro, miglia l'ora | 0.738; 0.811; altimetro, migliaia di piedi | 0.812; 0.822; orologio | 0.273; 0.8; aria, libbre | 0.215; 0.793; benzina, galloni | 0.215; 0.9; pulsometro dell'olio | 0.5; 0.733; bussola | 0.33; 0.92; interruttori dei magneti | 0.627; 0.611; culatta della Vickers | 0.5; 0.31; cannocchiale Aldis | 0.575; 0.38; mirino ad anello
+V: grafico | salita:sopwith_camel |  | I tempi di salita degli aerei, dai fogli dei dati.
+R: clerget_9b vickers duelli reparti hanriot_hd1 spad7 albatros_d3_oef153 vite confronto_aerei
+F: cam18 camfm camw barw doss mod
+# 
+I britannici arrivarono sul Piave nel novembre del 1917, dopo Caporetto, e portarono tre squadroni di Camel. Era il caccia più maneggevole del fronte, e il più difficile.
+# Come vola
+Pilota, motore, armi e serbatoi stanno uno addosso all'altro. Un aereo così gira in un fazzoletto, ma non sta mai fermo da solo: tenete sempre la mano sulla barra.
+Il motore rotativo è un grosso giroscopio. In virata a destra il muso cade e il Camel perde quota; a sinistra il muso sale. A destra gira più in fretta. Se si tira troppo va in stallo di colpo, un'ala cade, e comincia la vite.
+# Dove conviene combattere
+In basso. Sotto i millecinquecento metri nessun nemico lo segue nel cerchio. In alto l'Albatros è più veloce e sale meglio: lassù chi vola il Camel deve farsi venire addosso, o avere il sole alle spalle.
+# Il manettino
+Oltre alla leva dell'aria ce n'è una fine per la benzina. Al decollo la miscela è ricca; salendo bisogna toglierne, o il motore soffoca. Chi se ne scordava appena staccato da terra restava senza forza sopra gli alberi.
+Di solito ci pensa il pilota, a orecchio. Con F6 e F7 la tenete voi: più povera, più ricca. In fondo alla corsa, un altro colpo la restituisce al pilota.
+# Le armi e i mirini
+Due Vickers davanti al viso, coi comandi che le fanno sparare attraverso l'elica. Fra le due c'è il cannocchiale Aldis: non ingrandisce, mostra un cerchio. Sull'arma di destra c'è anche l'anello di ferro. Se un'arma si inceppa, la manovella è a portata di mano.
+# Le bombe
+Per una colonna o per un campo si possono appendere quattro bombe da 20 libbre sotto la fusoliera. Bisogna chiederle: si scelgono sull'ordine. Il 15 giugno 1918 il 45 Squadron le sganciò da una quindicina di metri.
+# I segni
+Il 28 portava un quadrato bianco, il 66 due barre. Del segno del 45 non abbiamo trovato una descrizione sicura: qui i suoi Camel non ne hanno. Quelli del B6313 vengono da fotografie, e cambiarono più volte.
+# Dove le fonti litigano
+Sull'apertura, otto metri e cinquantatré o cinquantasette. Sulla velocità, che cambia col motore e con l'elica. La quota a cui il Camel cominciava a perdere contro l'Albatros è il giudizio di chi c'era, non una misura.
+
+@@ aviatik_d1 | Aviatik (Berg) D.I | CACCIA AUSTRO-UNGARICO, SERIE 138 | Aerei | 25 | aerei/aviatik_d1
+D: Superficie delle ali | 21,25 m² | C
+V: aereo | aviatik_d1 | campo | L'Aviatik di Julius von Berg: fusoliera alta e stretta, radiatore da automobile, cilindri scoperti.
+V: aereo | aviatik_d1 | coda | Fascia e ruote bianche della Flik 74/J, col nome «MIZZI» che c'era davvero sul 138.55.
+V: aereo | aviatik_d1 | volo | In volo. Il pilota siede alto: vede sopra e sotto l'ala, meno davanti, dove c'è il motore.
+V: aereo | aviatik_d1 | motore | I cilindri restano fuori dal cofano: il motore scaldava troppo, e spesso si volava senza pannelli.
+V: aereo | aviatik_d1 | nudo | Senza pelle: quattro longheroni, compensato, le centine sottili dell'ala.
+V: danno | aviatik_d1 | centine | Giugno 1918, richiamata a fondo in velocità: cedono le centine, e la tela si apre lungo l'ala.
+V: cabina | aviatik_d1 |  | Il volantino che ai piloti non piaceva, e le finestrelle tonde che danno luce alla tavola. | 0.3875; 0.822; contagiri | 0.6125; 0.822; altimetro, km | 0.5; 0.763; orologio | 0.704; 0.848; acqua | 0.773; 0.874; benzina | 0.304; 0.844; olio | 0.244; 0.867; aria | 0.5; 0.383; mirino ad anello
+V: grafico | salita:aviatik_d1 |  | I tempi di salita degli aerei, dai fogli dei dati.
+R: austro_daimler schwarzlose pilota_au picchiata assi_austroungarici albatros_d3_oef153 hanriot_hd1
+F: avi avw doss
+# 
+Fu il primo caccia progettato e costruito tutto in Austria-Ungheria: lo disegnò Julius von Berg, dell'Aviatik di Vienna. Leggero e potente, saliva come pochi. L'aviazione ne accettò 677, di più fabbriche. Quello del simulatore è un 138, con l'Austro-Daimler da duecento cavalli.
+# Come vola
+Pesa oltre un quintale meno dell'Albatros, con lo stesso motore. Sale meglio e rolla più in fretta; una squadriglia che li aveva volati tutti e due lo giudicò anche più maneggevole. Contro un Hanriot conviene salire, non girare in tondo.
+Al posto della barra c'è un volantino. Un comandante lo disse poco adatto all'aria mossa: qui i comandi rispondono con un filo di ritardo in più.
+# Le centine
+L'ala ha longheroni forti e centine leggere, sottili verso il bordo d'uscita. Nelle richiamate veloci si rompevano: alla Flik 72/J ci furono due morti, alla 74/J tre aerei persi. La parte più esposta era l'ala alta dal lato dello scarico.
+Nel simulatore, fino a metà luglio 1918, oltre i cinque g in velocità si sente scricchiolare. È il momento di allentare: se si insiste, le centine cedono una alla volta e la tela si strappa. L'aereo torna a casa, ma pende e porta meno. Dal 15 luglio arrivano le ali rinforzate, con centine fitte il doppio.
+# Le armi
+Le due Schwarzlose stanno ai lati del motore. All'inizio erano montate troppo avanti: se una si inceppava, taceva fino all'atterraggio. Dall'estate 1918 gli aerei uscirono con le armi più indietro. Volando dal primo luglio le culatte si vedono accanto al parabrezza, e la mano le libera.
+# L'acqua
+Il radiatore è nel muso, dietro l'elica, e le feritoie non bastano. Nelle salite lunghe a tutto gas conviene guardare il termometro, che per questo sulla tavola è il più grande dei piccoli. Un colpo da davanti lo trova facilmente.
+# Che cosa non si sa
+Le fotografie dell'abitacolo che abbiamo trovato non bastano a dire dove stesse ogni strumento, né quale forma avesse lo scarico: sono stime, coerenti con gli altri aerei di Vienna. Il volantino, le finestrelle, il seggiolino e le armi vengono dalle fonti.
+
+@@ phonix_d1 | Phönix D.I | CACCIA AUSTRO-UNGARICO, SERIE 128 | Aerei | 27 | aerei/phonix_d1
+D: Superficie delle ali | 25,0 m² | F
+D: Aperture alari | 9,80 e 9,00 m | F
+D: Lunghezza | 6,75 m; 6,62 per un'altra fonte | F
+D: Peso a vuoto e carico | 716 e 951 kg | F
+D: Costruiti | 120, in tre serie | F
+D: Al fronte il 1° agosto 1918 | 72 | F
+V: aereo | phonix_d1 | campo | Il 128.12 della Flik 30/J a S. Pietro in Campo, estate 1918: bruno a colpi di spugna, i rovesci chiari.
+V: aereo | phonix_d1 | volo | In volo. Una campata sola, montanti inclinati, il radiatore a cassetta sull'ala.
+V: aereo | phonix_d1 | motore | Sei cilindri scoperti e sei scarichi corti. Dai fianchi del muso escono le due canne: le armi stanno sotto il cofano.
+V: aereo | phonix_d1 | coda | La coda è un gran triangolo che comincia a metà fusoliera. Il timone, tondo, scende fin sotto.
+V: aereo | phonix_d1 | nudo | Senza pelle: longheroni, centine, correnti. Le due armi restano nascoste dal cofano, com'era per il pilota.
+V: danno | phonix_d1 | acqua | Forato il radiatore. In piena aria raffredda bene, e si colpisce bene.
+V: danno | phonix_d1 | fori | Dopo un incontro andato male.
+V: cabina | phonix_d1 |  | L'abitacolo. Fondo e largo lo era; come fosse la tavola è una stima: fotografie non ne abbiamo trovate. | 0.5; 0.819; contagiri | 0.619; 0.819; altimetro, km | 0.392; 0.819; acqua | 0.31; 0.844; orologio | 0.246; 0.874; benzina | 0.703; 0.848; aria | 0.756; 0.87; olio | 0.804; 0.885; serbatoio di caduta | 0.5; 0.383; mirino ad anello
+V: grafico | salita:phonix_d1 |  | I tempi di salita degli aerei, dai fogli dei dati.
+R: phonix_d2 hiero_200 schwarzlose pilota_au picchiata assi_austroungarici reparti aviatik_d1 albatros_d3_oef153 confronto_aerei
+F: phx phxw doss mod
+# 
+La Phönix di Vienna partì dalla fusoliera del Brandenburg D.I e ne buttò via le ali: quelle nuove, coi montanti inclinati, erano di Sparmann. Arrivò al fronte nei primi mesi del 1918. Non era il più veloce né il più agile. Era quello che non si rompeva.
+# Come vola
+Dritto. La Flik 30/J lo giudicò «quasi troppo stabile»: si lascia la barra e torna in linea da solo, ma per inclinarlo bisogna insistere, e la risposta arriva un attimo dopo. Conviene togliere barra prima di quanto sembri giusto, o si oltrepassa.
+Sale bene, meno dell'Aviatik. In piano fa centosettantotto all'ora: chi vuole andarsene, da un Phönix se ne va.
+# Picchiare senza paura
+Qui si prende la rivincita. L'Aviatik della prima serie, tirato a fondo in velocità, perde le centine; il Phönix esce dalla stessa richiamata intero. Chi lo insegue in picchiata rischia più di lui.
+# Le armi che non si toccano
+Le due mitragliatrici stanno sotto il cofano, ai lati del motore. Se una si inceppa resta inceppata: la culatta è a un metro dalle mani. Raffiche corte, dunque, e quando ne resta una sola conviene pensarci. Nell'estate del 1918 qualche reparto le spostò più in alto; il nostro è quello di prima.
+# Guardare fuori
+Davanti c'è il motore, sopra c'è l'ala con la sua cassetta. L'incavo dell'ala sopra il pilota aiuta verso l'alto. Per vedere davanti si inclina, e col Phönix ci vuole un momento.
+# Chi lo ebbe
+La Flik 60/J di Frank Linke-Crawford lo volò a Grigno e a Feltre nei primi mesi del 1918, e non ne fu contenta: contro Hanriot, SPAD e Sopwith era lento. In maggio passò all'Aviatik. Altri lo tennero fino all'autunno. Parecchi finirono di scorta alle compagnie da ricognizione, e qualcuno portò una macchina fotografica.
+# I colori
+Il 128.12 fu di Roman Schmidt, della Flik 30/J: stella rossa a tre punte dentro una bianca, ruote bianche e azzurre. Una fonte lo data a giugno, un'altra ad agosto. Le tinte vengono da un profilo moderno e da una fotografia in bianco e nero.
+# Dove le fonti litigano
+Il Phönix del rapporto sulle ali che cedevano e del rifiuto della Flik 43/J è il D.II, non questo. La lunghezza è 6,75 o 6,62 metri, il peso a vuoto 716 o 665 chili. Quando la 30/J ricevette i suoi è una stima.
+
+@@ saml_s2 | SAML S.2 | BIPOSTO ITALIANO DA RICOGNIZIONE | Aerei | 30 | aerei/saml_s2
+D: Superficie delle ali | 39 m² | F
+V: aereo | saml_s2 | campo | Il SAML S.2 coi colori della 113ª squadriglia: motore scoperto, radiatore davanti all'ala.
+V: foto | saml_1534.bmp 0.6 | Archivi nazionali degli Stati Uniti, 165-WW-23A-18 · pubblico dominio | Il SAML 1534 sul prato: motore scoperto, due posti all'aria aperta.
+V: aereo | saml_s2 | volo | In volo verso le linee, pilota davanti e osservatore dietro.
+V: aereo | saml_s2 | nudo | Senza tela: due campate di montanti e funi per parte.
+V: aereo | saml_s2 | coda | Il posto dell'osservatore, con la Fiat-Revelli sul sostegno girevole.
+V: cabina | saml_s2 |  | Davanti al pilota ci sono il motore, i tubi e il radiatore. | 0.5; 0.278; radiatore | 0.823; 0.296; serbatoio a caduta | 0.677; 0.574; scarico | 0.497; 0.56; motore | 0.273; 0.828; benzina | 0.377; 0.8; contagiri | 0.5; 0.754; olio | 0.6354; 0.807; altimetro, km | 0.735; 0.829; orologio | 0.808; 0.831; acqua | 0.734; 0.972; leve delle bombe | 0.893; 0.918; bussola | 0.5; 0.917; barra
+V: grafico | salita:saml_s2 |  | I tempi di salita: con trecento cavalli il SAML resta il più lento a salire.
+R: fiat_a12 fiat_revelli osservatore fotografia tiro_artiglieria passerella san_luca
+F: saml saml2 fronte
+# 
+Derivava dall'Aviatik tedesco, che la SAML di Monza costruiva su licenza dal principio della guerra. Dell'originale tenne la grande cellula a due campate, e nel 1917 ricevette il Fiat da trecento cavalli. Fra S.1 e S.2 ne uscirono circa 657. Volavano con la 112ª, 113ª, 114ª, 115ª, 120ª, 121ª e 139ª squadriglia; la 115ª e la 139ª stavano a San Luca, a ridosso del Piave.
+# Che cosa ci si fa
+Si fotografano le linee, si corregge il tiro dell'artiglieria, si bombardano ponti e colonne con quattro bombe leggere. Il 18 giugno 1918, durante la battaglia del Solstizio, la 113ª attaccò a bassa quota chi passava il Piave.
+Una motivazione del 2 giugno 1918 racconta di un SAML che perse la scorta, fu attaccato da due aerei e finì lo stesso le fotografie.
+# Come vola
+Lento, stabile, pesante. Trecento cavalli e 162 chilometri all'ora non tornano, se non con molta resistenza: il motore è nudo, il radiatore sta di fronte all'aria, i montanti sono tanti. La salita è lunga: ventidue minuti per tremila metri. Bisogna partire presto e arrivare già in quota.
+# Difendersi
+L'osservatore spara all'indietro e di lato, con caricatori da cinquanta colpi da cambiare a mano. Sotto la coda non vede e non arriva: chi attacca lo sa. Il pilota può aiutarlo scivolando di lato per scoprire l'angolo cieco.
+La seconda Revelli è fissa sopra l'ala, puntata un poco in alto perché i colpi passino sopra il disco dell'elica. Una fonte dice che era una possibilità, non la regola: qui c'è, perché i profili della 113ª la mostrano.
+# Dove le fonti litigano
+L'apertura è 12,10 o 12,25 metri, il peso a vuoto 960 o 1.020 chili. Una fonte mette il pilota dietro; le altre, e i disegni, mettono dietro l'osservatore con la sua arma. Il simulatore segue questi ultimi.
+
+@@ brandenburg_c1 | Hansa-Brandenburg C.I | BIPOSTO AUSTRO-UNGARICO, SERIE 169 | Aerei | 40 | aerei/brandenburg_c1
+D: Superficie delle ali | 38,4 m² | F
+V: aereo | brandenburg_c1 | campo | Il Brandenburg della serie 169: i montanti inclinati verso l'interno sono il suo segno.
+V: foto | brandenburg_phoenix.bmp 0.72 | K.u.k. Kriegspressequartier, 1917 · pubblico dominio | Un C.I costruito dalla Phönix; il nostro è della UFAG. L'arma sta in una cassetta sopra l'ala, e sul muso c'è dipinta una faccia.
+V: aereo | brandenburg_c1 | volo | In volo. Il radiatore a blocco sta ritto davanti agli occhi del pilota.
+V: aereo | brandenburg_c1 | nudo | Senza pelle: ossatura d'abete e, sulla fusoliera, compensato.
+V: aereo | brandenburg_c1 | coda | L'abitacolo è uno solo per due uomini: possono toccarsi e passarsi un biglietto.
+V: cabina | brandenburg_c1 |  | Quello che vede il pilota, col radiatore in mezzo. | 0.2135; 0.804; aria | 0.274; 0.791; olio | 0.3646; 0.77; altimetro, km | 0.5; 0.709; contagiri | 0.629; 0.794; orologio | 0.704; 0.807; acqua | 0.773; 0.828; benzina | 0.63; 0.92; leve delle bombe | 0.5; 0.89; volante | 0.302; 0.65; Schwarzlose | 0.572; 0.55; scarico | 0.497; 0.556; motore | 0.5; 0.383; mirino ad anello
+V: grafico | salita:brandenburg_c1 |  | I tempi di salita degli aerei.
+R: brandenburg_c1_notte ufag_c1 benz_bz4 schwarzlose osservatore fotografia tiro_artiglieria motta reparti
+F: brc owers fronte
+# 
+Fu il biposto tuttofare dell'aviazione austro-ungarica: ricognizione, fotografia, tiro d'artiglieria, bombardamento leggero, attacco al suolo. Lo costruirono in più di milletrecento, con motori sempre più forti, da varie fabbriche. La serie 169 della UFAG ha il Benz da 220 cavalli.
+# Il suo segno
+I montanti fra le ali si inclinano verso l'interno salendo. Fra gli aerei che si incontrano qui nessun altro li ha così: basta quello per riconoscerlo, anche in controluce.
+# Come vola
+Con meno cavalli del SAML va quasi alla stessa velocità e sale molto meglio: mille metri in poco più di quattro minuti. La fusoliera di compensato è liscia e resistente. Il radiatore a blocco, ritto sopra il bordo dell'ala alta, toglie al pilota la vista davanti e in alto: chi atterra guarda dai lati.
+# Due uomini in una buca
+Pilota e osservatore stanno in un'apertura sola. L'osservatore ha una Schwarzlose su un anello di legno a rulli, introdotto proprio con la serie 169. Il pilota ne ha una fissa e sincronizzata sul fianco sinistro.
+# Dove volavano
+Nel giugno 1918 la Flik 69/S stava a Gajarine, la 16 a Feltre, la 57/Rb a San Godega, la 19 e la 22 nella zona di Oderzo. Nel simulatore parte da Motta di Livenza: l'attribuzione precisa è una stima.
+# Fonti
+Una serie completa di misure esiste solo per la 29.5 della Phönix. Le macchine della UFAG hanno la stessa cellula e motori diversi: quote di salita oltre i mille metri e tangenza sono stime.
+
+@@ brandenburg_c1_notte | Hansa-Brandenburg C.I notturno | BOMBARDIERE NOTTURNO AUSTRO-UNGARICO, SERIE 169 | Aerei | 42 | aerei/brandenburg_c1_notte
+D: Rastrelliera sotto la fusoliera | 200-250 kg | F
+V: aereo | brandenburg_c1_notte | campo | Vernice scura dappertutto, croci senza il bordo bianco. Che fosse scura è documentato, la tinta è una stima.
+V: aereo | brandenburg_c1_notte | muso | Il barilotto forato in cima al camino è il tagliafiamma.
+V: aereo | brandenburg_c1_notte | volo | In volo, coi due fari spenti sotto l'ala bassa.
+V: cabina | brandenburg_c1_notte |  | L'abitacolo del 169. In basso a destra c'è una leva per bomba.
+V: cabina | brandenburg_c1_notte | traguardo | Di notte si mira su quello che la luna lascia vedere.
+R: brandenburg_c1 bombe bombardamento notte caccia_notturna riflettori reparti
+F: owers flik102 cielo brc doss mod
+# 
+Nel 1918 le compagnie da bombardamento austro-ungariche aspettavano i Gotha, che arrivarono in pochi e volarono poco. Buona parte del lavoro la fecero al loro posto i Brandenburg C.I della serie 169, di notte, uno alla volta, con le bombe sotto la pancia.
+# Che cosa cambia
+È la stessa macchina che di giorno fa le fotografie, preparata per il buio. Una rastrelliera Klemperer o Kohlbach porta dai duecento ai duecentocinquanta chili. Lo scarico finisce in un tagliafiamma. Una vernice scura copre le ali e la fusoliera, le croci perdono il bianco.
+# Le luci sotto l'ala
+All'inizio del 1918 la Flik 37/D provò un proiettore Goerz da cinquanta centimetri. Pesava centodieci chili e toglieva trenta chilometri all'ora. Al suo posto vennero due piccoli fari sull'ala, per vedere il prato nell'atterraggio. Si accendono con F5. In volo, li vede anche chi vi cerca.
+# Come vola
+Vuoto va come il gemello di giorno: mille metri in quattro minuti e un quarto. Con dieci bombe da venti chili ce ne vogliono quasi sei: si stacca tardi, sale piano e non ama le virate strette. Sganciate le bombe torna leggero. Il peso cala una bomba alla volta, e si sente sulla barra.
+# Che cosa portare
+Le mine da cinquanta e ottanta chili per i ponti e i treni, le bombe da venti per i parchi, le incendiarie per gli hangar e le tende. L'ufficio ordini propone un carico secondo il bersaglio, e potete cambiarlo.
+# I reparti
+Erano le compagnie G, da Großflugzeug, grande aeroplano: dalla 101 alla 105, fra Aviano, Pordenone e La Comina. Una fotografia mostra il 169.119 della Flik 105/G: è il numero dipinto sul nostro.
+# Che cosa è stimato
+La forma esatta del tagliafiamma e dei fari, la tinta, la composizione dei carichi e la parte di esplosivo delle bombe. Peso della macchina, velocità e tempi di salita senza bombe vengono dalle fonti.
+
+@@ ufag_c1 | UFAG C.I | RICOGNITORE VELOCE AUSTRO-UNGARICO, SERIE 161 | Aerei | 41 | aerei/ufag_c1
+D: Superficie delle ali | 26,3 m² | F
+D: Aperture alari | 9,50 e 9,40 m | F
+D: Lunghezza | 7,41 m | F
+D: Peso a vuoto e carico | 750 e 1.150 kg | F
+D: Accettati entro ottobre 1918 | 166: 126 UFAG e 40 Phönix | F
+D: Al fronte il 1° agosto 1918 | 76 | F
+V: aereo | ufag_c1 | campo | La 161.106 della Flik 4/D a Gajarine, settembre 1918: mimetica a gradini, muso di lamiera nuda, ruote rosse e bianche.
+V: aereo | ufag_c1 | volo | In volo. Una sola campata, montanti di tubo d'acciaio, due uomini vicini.
+V: aereo | ufag_c1 | motore | Sei scarichi corti, ognuno per conto suo. Il radiatore è una cassetta sul bordo dell'ala.
+V: aereo | ufag_c1 | coda | La coda delle macchine dalla 161.91 in poi: una piccola deriva fissa e un timone semplice.
+V: aereo | ufag_c1@19180610 | volo | Com'era a giugno: esagoni di cinque colori, niente deriva, il timone a virgola. È la 161.37.
+V: aereo | ufag_c1 | nudo | Senza pelle: il serbatoio dietro il motore, i due sedili, la mitragliatrice sepolta in basso a sinistra.
+V: danno | ufag_c1 | cerchio | In picchiata con l'arma di traverso: il cerchio di legno, già allentato, se ne va nel vento.
+V: danno | ufag_c1 | fori | Dopo un attacco da dietro.
+V: cabina | ufag_c1 |  | L'abitacolo. La disposizione della tavola è una stima: fotografie dell'interno non ne abbiamo trovate. | 0.408; 0.826; contagiri | 0.592; 0.826; altimetro, km | 0.5; 0.774; orologio | 0.704; 0.848; acqua | 0.773; 0.878; benzina | 0.283; 0.837; olio | 0.223; 0.856; aria | 0.348; 0.92; otturatore | 0.63; 0.918; leve delle bombe | 0.5; 0.17; radiatore
+V: cabina | ufag_c1 | dietro | Il posto dell'osservatore: un cerchio largo, di legno, tenuto da poche staffe.
+V: lancio | tubus |  | Con l'aereo perduto si va giù col Tubus: prima l'osservatore, poi il pilota.
+V: grafico | salita:ufag_c1 |  | I tempi di salita degli aerei.
+R: hiero_230 brandenburg_c1 phonix_c1 schwarzlose osservatore fotografia paracadute reparti confronto_aerei
+F: ufag kuk doss mod
+# 
+Doveva prendere il posto del Brandenburg C.I: più piccolo, più leggero, molto più svelto. È un biposto grande quasi come un caccia, e ne ha la velocità. Arrivò al fronte nella primavera del 1918, in meno di duecento esemplari, e lo ebbero una trentina di compagnie.
+# Come vola
+Pronto ai comandi e veloce: un caccia italiano gli resta dietro solo se parte da più in alto. In cambio chiede attenzione. In salita il muso ogni tanto si impenna da solo, senza avvisare; regolare i tiranti non serviva. Si tiene la barra un filo avanti e non si sale mai al minimo della velocità.
+Sopra i quattromila metri non sta fermo nemmeno in piano. Per le fotografie da molto in alto gli equipaggi preferivano il Phönix C.I.
+# Il cerchio dell'osservatore
+La mitragliatrice di dietro gira su un cerchio di legno largo e leggero. Nell'agosto 1918 la Flik 22/K e la 67/DS raccontarono che si strappava: per il vento, per le vibrazioni, per una posata un poco dura. Ci fu un ferito grave.
+Nel simulatore si consuma. Lo provano le picchiate con l'arma messa di traverso, e le botte a terra. Quando si legge che si è allentato, conviene rallentare e riportare la canna verso la coda. Se se ne va, dietro non c'è più arma.
+# La schiena
+Sui campi cattivi le fusoliere si spezzavano. Una posata normale non fa niente. Ma se cede il carrello, di solito cede anche lei, dietro l'osservatore.
+# Due code
+Le prime macchine non avevano deriva: solo un timone tondo, che sporgeva davanti al suo asse. Dalla 161.91, nel giugno 1918, arrivarono una piccola pinna fissa e un timone semplice. Nel simulatore si cambia il primo luglio; la data ai reparti è una stima.
+# Le bombe
+Dodici da dodici chili, sei sotto ogni ala bassa. Partono una per parte, dall'esterno. Con tutte a bordo i primi mille metri chiedono cinque minuti, invece di quattro, e oltre i tremila quasi non sale più. Sganciate le bombe, torna se stesso. Anche il decollo si allunga: cento metri di prato in più.
+# Il Tubus
+Sul fondo della fusoliera c'era posto per due paracadute. Salvarono almeno tre aviatori. In missione si preme Backspace due volte: esce l'osservatore, poi il pilota. L'aereo è perduto, e chi scende di là dalla linea è prigioniero.
+# I nostri colori
+La 161.106 è ricostruita da fotografie e profili. La 161.37, a giugno, pure. Le tinte esatte sono una stima.
+
+@@ phonix_c1 | Phönix C.I | RICOGNITORE AUSTRO-UNGARICO, SERIE 121 | Aerei | 43 | aerei/phonix_c1
+D: Superficie delle ali | 29,0 m² | F
+D: Aperture alari | 11,00 e 8,60 m | F
+D: Lunghezza | 7,52-7,60 m | F
+D: Peso a vuoto e carico | 820 e 1.240 kg | F
+D: Autonomia | da due ore e mezza a quasi quattro | F
+D: Al fronte il 1° agosto 1918 | 16 | F
+V: aereo | phonix_c1 | campo | Il 121.17 della Flik 28/D a Godega, giugno 1918: ocra e bruno a colpi di spugna, muso e coda più scuri, la stella orlata di bianco.
+V: aereo | phonix_c1 | volo | In volo. Fuori, i montanti fanno una V: un piede solo sull'ala bassa, due teste sotto quella alta.
+V: aereo | phonix_c1 | motore | Sei tromboncini larghi in bocca: silenziano, e di notte nascondono la fiamma. Il tubo a sinistra è la volata dell'unica arma fissa.
+V: aereo | phonix_c1 | coda | Un piano a cuore, un timone a virgola, nessuna deriva. All'osservatore resta libero quasi tutto il cielo dietro.
+V: aereo | phonix_c1 | nudo | Senza pelle: il serbatoio dietro il motore, i due sedili, le ossature di compensato.
+V: danno | phonix_c1 | acqua | Forato il radiatore sopra l'ala.
+V: danno | phonix_c1 | fori | Dopo un attacco da dietro.
+V: cabina | phonix_c1 |  | L'abitacolo. La disposizione della tavola è una stima: fotografie dell'interno non ne abbiamo trovate. | 0.342; 0.826; contagiri | 0.658; 0.826; altimetro, km | 0.5; 0.774; acqua | 0.573; 0.856; orologio | 0.252; 0.856; olio | 0.196; 0.874; aria | 0.748; 0.856; benzina | 0.802; 0.863; serbatoio a caduta | 0.425; 0.85; otturatore | 0.5; 0.15; radiatore | 0.3; 0.62; scarichi
+V: cabina | phonix_c1 | dietro | Il posto dell'osservatore: un cerchio di tubo su un collare che fa corpo con la fusoliera.
+V: grafico | salita:phonix_c1 |  | I tempi di salita degli aerei.
+R: ufag_c1 brandenburg_c1 hiero_230 schwarzlose osservatore fotografia paracadute duelli reparti confronto_aerei
+F: phc phcw kuk doss mod
+# 
+Fu il concorrente dell'UFAG C.I, con lo stesso motore e un'altra idea: non correre, ma stare su. Ali grandi, comandi tranquilli, una fusoliera robusta. Arrivò al fronte nella primavera del 1918, e non furono mai molti: sedici ai reparti il primo d'agosto, sei il 20 ottobre.
+# Come vola
+Va a centosettantacinque all'ora: una quindicina meno dell'UFAG. In basso sale poco meno di lui; oltre i quattromila lo supera, e resta fermo, che è quello che serve a chi fotografa. Non ha capricci: a barra lasciata il muso resta dov'è, e c'è solo da reggere la coppia del motore, come su tutti. In virata è pesante. Un caccia lo raggiunge sempre: ci si difende con l'arma di dietro, non con la fuga.
+# I montanti a V
+Gli esterni partono da un punto solo dell'ala bassa e si aprono verso l'alto. La gamba di fuori regge la parte d'ala che sporge. Se la perde, quel pezzo resta appeso ai suoi longheroni: in volo piano tiene, in una richiamata no. Alla prova statica del marzo 1918 i montanti cedettero, e furono rinforzati.
+# Una coda senza deriva
+Dietro c'è solo il timone. L'osservatore può sparare quasi in ogni direzione senza colpire casa sua; il punto cieco resta sotto la coda.
+# Il cerchio
+Sulle prime dieci macchine era un tubo posato sul dorso. Dalla 121.11 è montato su un collare di compensato, e non si strappa come quello dell'UFAG. Ai lati del collare si aprono tre fori per parte: che servissero di presa per girarlo è una nostra ipotesi.
+# Sul fianco destro
+La bussola sta fuori, in un guscio a goccia; accanto, la fila delle cartucce da segnalazione. Che cosa ci fosse dentro, sulla tavola del pilota, non lo sappiamo.
+# Le bombe
+Di regola quattro da dodici chili. Una rastrelliera per sei sotto ogni ala fu provata nell'agosto 1918.
+# Il 121.17
+È quello di Max Kauer e Arnold Barwig, della Flik 28. Il 19 giugno 1918 dissero d'aver abbattuto uno SPAD sul Montello: poteva essere quello di Francesco Baracca. Le due versioni sono nella voce sui duelli. Kauer ottenne quattro vittorie.
+# Che cosa è stimato
+La tavola del pilota, le tinte esatte, il punto del campo di Godega, i pesi delle singole parti. Fra le fonti la velocità va da 170 a 182 chilometri orari, la tangenza da 5.400 a 6.500 metri. Qui fa i 175; in quota si ferma prima, verso i 4.700, per non farlo salire troppo in fretta in basso.
+
+@@ caproni_ca3 | Caproni Ca.3 | BOMBARDIERE ITALIANO, TRE MOTORI | Aerei | 45 | aerei/caproni_ca3
+D: Superficie delle ali | 95,6 m² | F
+D: Lunghezza | 10,90 m | F
+D: Peso a vuoto e carico | 2.312 e 3.312 kg | F
+D: Bombe, di solito | dieci da 25 kg | F
+D: Stallo a carico normale | 73 km/h | C
+V: aereo | caproni_ca3 | campo | Il Caproni a terra: due travi con un motore in testa, la navicella in mezzo, tre timoni.
+V: aereo | caproni_ca3 | volo | In volo. L'elica di mezzo spinge, le altre due tirano.
+V: aereo | caproni_ca3 | nudo | Senza tela: tre campate per lato, frassino e tiranti d'acciaio.
+V: aereo | caproni_ca3 | muso | Davanti sta l'osservatore, dietro di lui i due piloti affiancati.
+V: aereo | caproni_ca3 | coda | La gabbia del mitragliere, sopra il motore centrale e a un braccio dalla sua elica.
+V: cabina | caproni_ca3 |  | I due piloti hanno un volantino ciascuno e una tavola sola. | 0.366; 0.822; orologio | 0.446; 0.844; altimetro, km | 0.688; 0.83; contagiri | 0.752; 0.804; benzina | 0.864; 0.804; acqua | 0.864; 0.889; olio | 0.746; 0.935; bussola | 0.36; 0.905; leve delle bombe | 0.4; 0.93; volantino | 0.7; 0.55; osservatore
+V: cabina | caproni_ca3 | dietro | In piedi nell'anello di prua: davanti non c'è altro che aria.
+V: danno | caproni_ca3 | fori | Dopo un incontro andato male. Si contano i buchi, poi si guarda che cosa c'era dietro.
+V: grafico | salita:caproni_ca3 |  | I tempi di salita: per i quattromila metri ci vogliono quaranta minuti.
+R: isotta_v4b equipaggio_caproni bombardamento bombe traguardo struttura atterraggio_emergenza confronto_aerei
+F: capr fronte doss
+# 
+Nel 1915 quasi nessun altro aveva un bombardiere con tre motori in servizio. Gianni Caproni aveva scelto la strada più prudente: tanti cavalli divisi in tre, e se uno si ferma si torna a casa lo stesso. Il Ca.3 da 450 cavalli arrivò nel 1917 e portò avanti la guerra di bombardamento italiana fino all'armistizio.
+# Com'è fatto
+Non ha una fusoliera, ne ha tre. Due travi rettangolari portano ciascuna un motore in testa e la coda in fondo. In mezzo c'è la navicella, corta: gli uomini, i serbatoi e il terzo motore, che spinge. Le ruote grandi stanno sotto le travi, a quattro a quattro; le due davanti servono solo a non finire col muso per terra.
+# Come vola
+Lento in tutto. Il volo sta in una cinquantina di chilometri all'ora: sotto gli ottanta cade, sopra i centoquaranta non ci va da solo. Quattro alettoni grandi frenano l'ala che sale e tirano il muso dalla parte sbagliata: per entrare in virata, e ancora di più per uscirne, ci vuole tutto il piede. Oltre i venticinque gradi d'inclinazione non è il caso di andare. Chi oggi ha pilotato una replica racconta le stesse cose.
+In salita bisogna guardare la velocità. Se scende troppo, dare gas non basta: si abbassa il muso, si riprendono quindici chilometri all'ora, e si ricomincia.
+# Con due motori
+Con un motore laterale fermo l'altro tira tutto da una parte. Si tiene la rotta col timone e un'ala un poco bassa. Il Caproni resta in aria: qui, col carico di partenza, tiene la quota fin verso i millequattrocento metri, e da più in alto scende piano fin lì. Con uno solo si allunga la planata, e basta. Il 2 novembre 1918 un fratello maggiore, un Ca.5, perse il motore centrale per un incendio al carburatore e rientrò con gli altri due.
+Nel simulatore si possono comandare le tre manette insieme o una alla volta. Un motore a cui si toglie il contatto si riprende finché l'elica gira; quando si è fermata, in volo non riparte.
+# Difendersi
+Due armi e nessuna fretta. A prua si vede tutto il davanti. A poppa si spara sopra l'ala superiore, indietro e di fianco. Sotto e dietro non guarda nessuno: è di lì che arriva chi lo conosce. Il 30 dicembre 1917 sette Ca.3 andarono sul campo di Godega; uno, il 4216, fu abbattuto da Fiala e cadde in fiamme a sud di Susegana.
+# I colori
+Quello che si vede qui porta le stelle azzurre della 7ª squadriglia. I reparti avevano ognuno il suo segno: leoni la 4ª, semi delle carte l'8ª, margherite la 9ª, fiori rossi la 15ª. Alcuni aerei avevano un nome, e l'elenco delle missioni dipinto sulla navicella.
+# Dove le fonti litigano
+I cavalli per motore sono 150 o 190; i mille metri si raggiungono in otto minuti o in tredici. Il simulatore usa 150 cavalli, e in salita è un poco più lento della prova migliore. Della tavola degli strumenti si conoscono la bussola, i contagiri e il manometro della benzina: la disposizione che si vede qui è una ricostruzione nostra. Sono veri i due volantini con la catena in vista, i sedili di lamiera, la pompa a mano sul pavimento.
+
+@@ confronto_aerei | Gli aerei a confronto | CHI VINCE, E QUANDO | Aerei | 50
+D: Il più veloce | SPAD S.XIII, 218 km/h a 2.000 m col motore da 220 CV | F
+D: Il più leggero | Nieuport 11, 515 kg | F
+D: Il più potente | Caproni Ca.3, tre motori da 150 CV | F
+D: Il più alto | Aviatik D.I, 6.150 m | F
+D: Chi porta più bombe | Caproni Ca.3, 250 kg | F
+D: CV per tonnellata, HD.1 | 182 | C
+D: CV per tonnellata, Nieuport 11 | 155 | C
+D: CV per tonnellata, SPAD | 211 | C
+D: CV per tonnellata, SPAD XIII | 234 | C
+D: CV per tonnellata, Camel | 197 | C
+D: CV per tonnellata, D.III | 203 | C
+D: CV per tonnellata, Aviatik | 235 | C
+D: CV per tonnellata, Phönix | 210 | C
+D: CV per tonnellata, Phönix D.II | 222 | C
+D: CV per tonnellata, SAML | 215 | C
+D: CV per tonnellata, C.I | 167 | C
+D: CV per tonnellata, UFAG | 200 | C
+D: CV per tonnellata, Phönix C.I | 185 | C
+D: CV per tonnellata, Caproni | 136 | C
+V: grafico | velocita |  | Velocità massima, dai fogli dei dati.
+V: grafico | salita |  | Tempi di salita. Più la curva è ripida, più l'aereo sale.
+V: grafico | quote |  | Fin dove arrivano gli aerei, i palloni e i cannoni.
+R: nieuport11 phonix_d2 hanriot_hd1 spad7 spad13 sopwith_camel albatros_d3_oef153 aviatik_d1 phonix_d1 saml_s2 brandenburg_c1 ufag_c1 phonix_c1 caproni_ca3 duello
+F: hd1 spad sp13ai cam18 herris avi phx saml brc capr mod
+# 
+Nessuno è il migliore in tutto. Il mestiere sta nel portare l'altro a combattere dove si è più forti.
+# Hanriot contro Albatros
+L'Hanriot vira più stretto e perde meno velocità girando. L'Albatros va più forte, picchia meglio e ha il doppio delle armi. Chi vola l'Hanriot cerca il cerchio stretto; chi vola l'Albatros arriva dall'alto, spara una volta e se ne va in salita.
+In quaranta duelli simulati fra piloti di uguale bravura, partendo alla stessa quota, l'Hanriot ne ha vinti ventidue e l'Albatros nove; nove non si sono decisi.
+# L'Aviatik in mezzo
+Sale meglio di tutti e due e vola più forte, ma non può richiamare a fondo in velocità finché non arrivano le ali rinforzate, nel luglio 1918. In quaranta duelli simulati contro l'Hanriot, fra piloti uguali e con le ali della prima serie, ne ha vinti otto e persi undici: chi accetta il cerchio stretto dell'Hanriot butta via il suo vantaggio, che è la salita.
+# Lo SPAD, che non gira
+Alla pari e alla stessa quota, in quaranta duelli simulati contro l'Albatros fra piloti uguali, ne ha vinti diciassette e persi sette; sedici non si sono decisi. Partendo cinquecento metri più in alto ne ha vinti cinque e persi nessuno, ma trentacinque sono finiti senza un vincitore: chi picchia, spara e risale rischia poco, e poco conclude se l'altro lo vede arrivare. Contro l'Aviatik, che sale quanto lui e gira meglio, ne ha vinti sette e persi undici.
+# Il Phönix, che non si rompe
+Sempre in quaranta duelli simulati alla pari, contro l'Hanriot ne ha vinti dodici e persi venti: nel cerchio stretto arriva tardi. Contro l'Albatros finisce alla pari, dieci a dieci. Contro lo SPAD ne ha vinti otto e persi tre, ma ventinove non si sono decisi: lo SPAD se ne va quando vuole.
+# Il D.II, un Phönix più svelto
+In quaranta duelli simulati alla pari ne ha vinti tredici e persi sei contro lo SPAD VII, nove e sette contro il D.I suo fratello. Contro l'Hanriot ne ha vinti sei e persi undici, contro il Camel quattro e sedici: nel cerchio stretto resta un Phönix.
+# Il Nieuport 11, fuori tempo
+In quaranta duelli simulati alla pari contro l'Albatros non ne ha vinto nessuno e ne ha persi sei. Gli altri non si sono decisi: gira stretto e si fa mancare, ma per ogni colpo che mette ne prende otto. Si vola per i palloni, non per i caccia.
+# Il Camel, che gira e non perdona
+In quaranta duelli simulati alla pari ne ha vinti ventuno e persi due contro il Phönix, quindici e cinque contro l'Albatros, quindici e otto contro l'Aviatik; gli altri non si sono decisi. Si parte però a milleottocento metri, dove il Camel è ancora a casa sua, e fra piloti che lo sanno tenere: in mano a chi non lo conosceva uccideva da solo.
+# Un caccia contro un biposto
+Il biposto è lento, ma ha gli occhi e un'arma dalla parte della coda. Il posto migliore per attaccarlo è dietro e sotto, dove l'osservatore non arriva a sparare senza colpire la propria coda. Di fianco e alla stessa quota si prende un caricatore intero.
+# L'UFAG, che biposto sembra appena
+Centonovanta all'ora: quanto un caccia. Da dietro, alla stessa quota, l'Hanriot non lo riprende. Va aspettato più in alto e di lato, sulla strada di casa. Più in alto dei quattromila il suo osservatore ha altro da fare che mirare.
+# Il Phönix C.I, che sta fermo
+È l'opposto: si raggiunge quando si vuole. Ma dietro non ha deriva, e chi si mette in coda alla stessa quota, o risale davanti a lui dopo una picchiata, resta a lungo davanti alla canna. Bisogna venire da sotto, e uscire di sotto.
+# Un caccia contro un bombardiere
+Il Caproni è largo come tre caccia affiancati, e non scappa. Ma ha due uomini che sparano, tre motori da fermare e tanta ala da bucare prima che serva a qualcosa. Il posto è lo stesso: dietro, sotto il piano di coda. Conviene scegliere un motore, o i serbatoi dietro i piloti, e restarci.
+# I cavalli non bastano
+Il SAML ha più cavalli per tonnellata dell'Albatros, e resta fra i più lenti: la resistenza del motore scoperto, del radiatore e delle due campate si mangia quasi tutto. È la lezione che nel 1918 avevano imparato tutti.
+
+@@ nieuport11 | Nieuport 11 | IL BEBÈ, COSTRUITO DALLA MACCHI | Aerei | 9 | aerei/nieuport11
+D: Apertura alare | 7,65 m, il Macchi | F
+D: Superficie | 13 m² | F
+D: Peso a vuoto e carico | 352 e 515 kg | F
+D: Motore | Le Rhône 9C, 80 CV | F
+D: Tamburo della Lewis | 97 colpi | F
+D: Tamburi a bordo | due | S
+D: Razzi | otto, contati su una fotografia | F
+V: aereo | nieuport11 | campo | Il Nieuport 11 della 77ª a Marcon, novembre 1917. La mimetica a riccioli è quella del Ni.1625 fotografato ad Aiello; le tinte sono una stima.
+V: aereo | nieuport11 | volo | In volo. L'ala di sotto è larga poco più della metà di quella di sopra: un'ala e mezza, un sesquiplano.
+V: aereo | nieuport11 | arma | La Lewis sull'ala, sopra il cerchio dell'elica. L'arco davanti la regge; il perno dietro la fa ribaltare.
+V: aereo | nieuport11 | razzi | Quattro tubi per parte, legati al montante a V.
+V: aereo | nieuport11 | coda | Niente deriva: tutta la parte verticale si muove.
+V: aereo | nieuport11 | nudo | Senza pelle. L'ala di sotto ha un longherone solo.
+V: danno | nieuport11 | fori | Dopo un incontro andato male.
+V: cabina | nieuport11 |  | L'abitacolo. La cappottina con la finestrella si vede in fotografia; la disposizione degli strumenti è una stima.
+V: grafico | salita:nieuport11 |  | I tempi di salita degli aerei, dai fogli dei dati.
+R: ancillotto le_rhone_9c lewis le_prieur drachen hanriot_hd1 spad7 confronto_aerei
+F: z16 z17 z18 z6 mod
+# 
+Nel 1916 era il caccia che aveva chiuso il conto coi Fokker. A Varese la Macchi lo costruì su licenza, e su quello si fecero le squadriglie da caccia italiane. Alla fine del 1917 era superato da tutti. Qualcuno se ne teneva ancora uno per un mestiere preciso: i palloni.
+# Come vola
+Leggero, piccolo, pronto. Gira in poco spazio e non pesa in mano. Ma ha ottanta cavalli: centocinquantacinque all'ora, quando gli Albatros ne fanno trenta di più. Non scappa da nessuno, e non raggiunge nessuno. Se vi vedono prima, avete già perso.
+# La Lewis sopra la testa
+L'arma non è sincronizzata: spara sopra l'elica, da un tamburo di novantasette colpi. Quando è vuoto si tira indietro la mitragliatrice, che si ribalta verso il pilota, si sfila il tamburo e se ne infila un altro, con una mano sola e il vento in faccia. Qui ci vogliono nove secondi e più, in volo diritto. In virata stretta il tamburo pesa troppo, e bisogna aspettare.
+# Non tirate la picchiata
+L'ala di sotto ha un solo longherone. Oltre una certa velocità comincia a torcersi, e chi insiste la perde. Prima vibra: è l'unico avviso. Qui succede verso i trecento all'ora.
+# Che cosa è stimato
+La 77ª nel novembre 1917 volava con lo SPAD VII; nessuna fonte dice quanti Nieuport 11 avesse, e fino a quando. Matricola e insegna dell'aereo dei palloni non si conoscono: il numero 1650 sul fianco è inventato. Nella fotografia fatta dopo il 5 dicembre si vedono i tubi dei razzi e l'arco della mitragliatrice, ma la mitragliatrice no. Noi l'abbiamo lasciata.
+
+@@ phonix_d2 | Phönix D.II | CACCIA AUSTRO-UNGARICO, SERIE 122, 222 E 322 | Aerei | 28 | aerei/phonix_d2
+D: Costruiti | 48, più 48 D.IIa col motore da 230 CV | F
+D: Al fronte | da maggio 1918 | F
+D: Rispetto al D.I | una cinquantina di chili in meno | F
+D: A 3.000 metri | in 11 min 46 s, il prototipo | F
+D: D.IIa al fronte il 1° agosto 1918 | 34 | F
+V: aereo | phonix_d2 | campo | Il D.II della Flik 68/J a Colle Umberto, giugno 1918.
+V: aereo | phonix_d2 | volo | In volo: ali senza diedro, montanti dritti, alettoni lunghi e stretti.
+V: aereo | phonix_d1 | volo | Il D.I, per confronto: i montanti si inclinano verso l'esterno.
+V: aereo | phonix_d2 | coda | La coda è nuova, con gli equilibratori compensati: la parte che sporge davanti alla cerniera aiuta la mano del pilota.
+V: aereo | phonix_d2 | nudo | Senza pelle. L'ala di sopra è un pezzo solo.
+V: danno | phonix_d2 | fori | Dopo un incontro andato male.
+V: cabina | phonix_d2 |  | L'abitacolo. Viene dalla fotografia di un D.III svedese: per il D.II è una stima.
+V: grafico | salita:phonix_d2 |  | I tempi di salita degli aerei, dai fogli dei dati.
+R: phonix_d1 hiero_200 hiero_230 struttura schwarzlose reparti assi_austroungarici confronto_aerei
+F: phx z21 mod
+# 
+Al D.I si rimproverava di essere pesante e di rispondere tardi. La Phönix gli tolse cinquanta chili, raddrizzò i montanti, fece l'ala di sopra in un pezzo solo e rifece alettoni e coda. Ne venne un aereo più pronto e che sale meglio. E più fragile.
+# Come vola
+Si inclina prima del D.I e chiede meno forza al braccio. In piano la differenza è poca; in salita si sente, soprattutto col motore da duecentotrenta cavalli del D.IIa, che arriva in estate.
+# La primavera dei guai
+In maggio cedettero i sostegni del motore: la fabbrica mandò i pezzi di rinforzo, e a luglio era finita. In giugno un pilota della Flik 43/J morì perché le ali non ressero, e il reparto non ne volle più sapere. Il 17 luglio lo Stabsfeldwebel Karl Urban, della Flik 14/J, chiuse un looping troppo stretto sul 20.22: le estremità dell'ala di sopra si ripiegarono. Dopo quel giorno arrivò l'ordine di rinforzarle.
+# Nel simulatore
+I due difetti ci sono, ognuno fino alla sua data. Fino a luglio il castello del motore geme quando si tira forte: è un avviso, e va ascoltato. Fino a metà agosto le estremità dell'ala si piegano sopra i sei g. Poi il D.II regge come gli altri.
+# Chi lo ebbe
+Le Flik 9/J, 14/J, 30/J, 55/J, 60/J e 68/J. József Kiss, diciannove vittorie, cadde il 24 maggio 1918 col D.IIa 422.10. A chi poteva scegliere piaceva di più l'Albatros della serie 253.
+# I colori
+La X bianca della 68/J viene dalla fotografia di un relitto; le ruote mezze verdi e mezze bianche da un profilo moderno, che si dichiara ipotetico. Il resto della livrea è una stima.
+

@@ -1,0 +1,197 @@
+@@ vickers | Vickers 7,7 | MITRAGLIATRICE FISSA DELL'HANRIOT | Armi | 10
+D: Calibro | 7,7 × 56 R (.303) | F
+D: Peso | 12,7 kg | F
+D: Cadenza | 450-500, fino a 850 con l'acceleratore | F
+D: Cadenza usata qui | fino a 500, legata ai giri: un colpo ogni 2,4 giri d'elica | S
+D: Velocità iniziale | 744 m/s | F
+D: Colpi sull'Hanriot | 400 | F
+D: Raffreddamento | ad aria, manicotto vuoto e finestrato | F
+V: aereo | hanriot_hd1 | arma | Sopra la carenatura, davanti al pilota, col manicotto finestrato.
+V: cartuccia | 303 | ordinaria | La cartuccia ordinaria, intera e in sezione.
+V: cabina | hanriot_hd1 |  | Vista dal posto di chi spara: la culatta è a portata di mano.
+R: hanriot_hd1 sincronizzatore ordinaria duello
+F: vick ding hd1rof
+# 
+La Vickers di fanteria ha un manicotto pieno d'acqua. In volo l'aria basta: il manicotto resta, vuoto e pieno di feritoie, perché tiene la canna al suo posto. L'Italia ne ricevette in calibro .303 dal 1917 e la chiamò Vickers calibro 7,7.
+# Perché piaceva
+Spara a otturatore chiuso: quando il sincronizzatore dà il comando il colpo parte subito, sempre con lo stesso ritardo. È la cosa più importante per un'arma che deve tirare fra le pale.
+Il nastro è di maglie d'acciaio che si separano dopo il colpo e cadono fuori. Prima si usava la tela: col gelo e l'umidità si gonfiava e si bloccava.
+# Quando si inceppa
+Sull'Hanriot la culatta sta davanti agli occhi. Si tira la leva, si ricarica, e nella maggior parte dei casi si ricomincia a sparare. Con una mano sola, e l'altra sulla barra.
+La mano va sulla manovella di destra, che batte da sola a ogni colpo. Sul Camel le manovelle sono due leve lunghe, da afferrare col guanto.
+Il freddo la rallenta poco: nel simulatore comincia a soffrire sotto i sedici gradi sotto zero.
+
+@@ schwarzlose | Schwarzlose 8 mm | MITRAGLIATRICE AUSTRO-UNGARICA | Armi | 20
+D: Calibro | 8 × 50 R | F
+D: Sistema | massa battente ritardata da un ginocchiello | F
+D: Cadenza M.07/12 | 400-580 colpi al minuto | F
+D: Cadenza M.16, M.16A | 600-880 colpi al minuto | F
+D: Cadenza usata qui, sincronizzata | fino a 400: un colpo ogni quattro giri | F
+D: Cadenza usata qui, osservatore | 450 | F
+D: Fascia di giri sicura | da 1.100 a 1.600 al minuto | F
+D: Velocità iniziale | 620 m/s; altre fonti dicono 572 o 580 | F
+D: Colpi sull'Albatros | 300 per arma | S
+V: aereo | albatros_d3_oef153 | arma | Le due canne escono appena dal cofano: il resto è sepolto.
+V: foto | schwarzlose_tiro.bmp 0.45 | Fortepan / Urbán Tamás, 1916 · pubblico dominio | La versione di fanteria, con lo scudo e il manicotto dell'acqua.
+V: aereo | brandenburg_c1 | coda | Quella dell'osservatore, sull'anello di legno a rulli.
+V: foto | schwarzlose_contraerea.bmp 0.25 | Fortepan / Jankó Attila, 1916 · pubblico dominio | Puntate in alto su due palchi di tronchi, contro gli aerei bassi.
+V: nido | loro |  | Una Schwarzlose di fanteria nella sua piazzola, contro gli aerei bassi.
+V: cartuccia | 8x50R | ordinaria | La cartuccia 8 × 50 R, la stessa del fucile Mannlicher.
+R: albatros_d3_oef153 brandenburg_c1 nido sincronizzatore ordinaria armi_personali
+F: schw d3 owers
+# 
+Semplice e pesante. La canna non si muove: a tenere chiuso l'otturatore bastano una molla robusta, un ginocchiello e la massa del pezzo. L'estrazione però è brusca, e senza olio i fondelli delle cartucce si strappano. Per questo dentro l'arma c'è un piccolo oliatore che unge ogni cartuccia.
+# In volo
+Le versioni da aereo, M.16 e M.16A, persero il manicotto dell'acqua e sparavano più in fretta. Sincronizzarle era difficile: andavano d'accordo con l'elica solo in una fascia stretta di giri. Per questo gli aerei austro-ungarici avevano contagiri grandi e ben in vista, e su alcuni un indicatore Kravics che avvisava se un colpo toccava l'elica.
+Persero anche il cono rompifiamma: con la canna corta la vampa è grande, e di notte abbaglia chi spara.
+# Nel simulatore
+Sull'Albatros le due armi stanno in fusoliera e non si sbloccano in volo. L'osservatore del Brandenburg la sua ce l'ha in mano, e può farlo.
+Le due canne dell'Albatros sono incrociate a cento metri: lì le due rose si incontrano, più lontano si riaprono.
+# Il gelo
+Il grasso si rapprende e la massa battente rallenta. Chi volava alto d'inverno la trovava sempre più lenta, e sopra i tremila metri spesso ferma. Nel simulatore comincia a rallentare a otto gradi sotto zero, e a venticinque sotto zero gli inceppamenti sono quaranta volte più frequenti. In un giorno di gennaio quella temperatura si trova a tremilacinquecento metri.
+
+@@ fiat_revelli | Fiat-Revelli Mod. 1914 | MITRAGLIATRICE ITALIANA | Armi | 30
+D: Calibro | 6,5 × 52 | F
+D: Peso | 17 kg, 21,5 con l'acqua | F
+D: Cadenza | 200-500 colpi al minuto | F
+D: Cadenza usata qui | 450 | S
+D: Alimentazione | scatola da 50, dieci file da cinque | F
+D: Velocità iniziale | 645 m/s | S
+V: aereo | saml_s2 | coda | Quella dell'osservatore del SAML, sul sostegno girevole.
+V: foto | mitraglieri_piave.bmp | Esercito italiano, 1918 · CC BY 2.5 | Mitraglieri italiani sul Piave. Secondo la didascalia, quella in spalla è una Fiat-Revelli.
+V: nido | nostro |  | La versione di fanteria, col suo manicotto d'acqua, in una piazzola.
+V: cartuccia | 6,5x52 | ordinaria | La cartuccia 6,5 × 52, la stessa del Carcano.
+R: saml_s2 osservatore nido armi_personali
+F: rev saml2
+# 
+La mitragliatrice con cui l'esercito italiano entrò in guerra. Il caricatore è una scatola che entra da sinistra e attraversa l'arma: dieci scomparti, cinque cartucce ciascuno. Finito uno scomparto la scatola avanza di uno scatto.
+# In volo
+Quella da aereo si raffredda ad aria. Cinquanta colpi durano meno di sette secondi, poi l'osservatore deve sfilare la scatola vuota e metterne un'altra, in piedi, nel vento, coi guanti. È il momento che chi attacca aspetta.
+# Che cosa manca
+Non ho trovato peso e cadenza esatti della versione da aereo. La cadenza usata nel simulatore è una stima dentro i limiti della versione di fanteria.
+
+@@ sincronizzatore | Sparare fra le pale | IL SINCRONIZZATORE | Armi | 40
+V: aereo | hanriot_hd1 | arma | La Vickers spara in avanti, attraverso il disco dell'elica.
+V: aereo | saml_s2 | arma | Sul SAML il problema si aggira: l'arma sta sopra l'ala.
+R: vickers schwarzlose elica
+F: schw vick
+# 
+Un'elica a due pale a milletrecento giri passa davanti alla canna più di quaranta volte al secondo. L'arma non può sparare quando vuole: un comando mosso dal motore le dice quando può farlo.
+# Come funziona
+Una camma sull'albero preme un'asta o un filo, e questo arriva al grilletto. L'arma spara solo se il pilota tiene premuto e la camma dà il permesso. Se fra il permesso e lo sparo passa sempre lo stesso tempo, il colpo cade sempre nello stesso punto del giro, lontano dalle pale.
+# Quando non va
+Se il motore gira molto più piano o molto più in fretta di quanto previsto, quel tempo corrisponde a un altro punto del giro. Le Schwarzlose erano capricciose proprio qui: fuori dalla fascia fra 1.100 e 1.600 giri il tiro non era sicuro. Una pala forata non sempre si spezza, ma comincia a tremare.
+Il punto pericoloso è la picchiata: l'aria spinge l'elica, e il contagiri passa il limite anche col gas a metà. Chi conosce la sua arma toglie gas prima di sparare. Nel simulatore i piloti esperti lo fanno, i novellini no.
+# La cadenza la fa il motore
+La camma dà un permesso ogni certo numero di giri. Se il motore rallenta, rallenta anche l'arma: a mezzo gas si sentono i colpi diradarsi.
+# Le altre strade
+Mettere l'arma sopra l'ala, come sul SAML: niente sincronizzatore, ma cambiare caricatore in volo diventa un esercizio da acrobati.
+
+@@ duello | Il duello | AVVICINARSI, MIRARE, SPARARE POCO | Armi | 50
+D: Distanza buona | sotto i 100 metri | S
+D: Durata mediana | 50 secondi | C
+D: Duelli decisi in 5 minuti | 28 su 30 | C
+V: aereo | hanriot_hd1 | vira | In virata stretta l'Hanriot perde meno velocità.
+V: aereo | albatros_d3_oef153 | vira | L'Albatros in virata.
+V: danno | albatros_d3_oef153 | fori | Che cosa lascia una raffica ben messa.
+R: confronto_aerei struttura corpo ordinaria
+F: mod doss
+# 
+Un proiettile impiega un decimo di secondo per fare settanta metri. In quel tempo un aereo ne fa cinque. Chi spara da lontano deve indovinare dove sarà l'altro; chi spara da vicino lo vede.
+# Dove mirare
+Non all'aereo, ma a qualcosa dell'aereo. Il motore si ferma, il pilota si ferisce, il serbatoio brucia. Trenta buchi nella tela di un'ala non fermano nessuno.
+# Raffiche brevi
+La canna si scalda e la rosa si allarga. Ogni raffica lunga è anche un'occasione in più per un inceppamento. Due secondi bastano.
+# L'altro
+Nel simulatore chi vi combatte ha gli stessi comandi, lo stesso aereo e la stessa fisica, e vede solo quello che vedrebbe un pilota. Un novellino mira male, si stanca presto e torna a casa dopo una passata o due. Un veterano aspetta il sole alle spalle.
+# Chi pesa di più non gira
+In virata stretta l'Hanriot mette in fila l'Albatros quasi sempre. L'Albatros ha un altro modo di combattere: arriva dall'alto e da dietro, spara una raffica sola, e con la velocità che gli resta risale. Non fa mai più di mezzo giro.
+Gli avversari nel simulatore lo sanno e lo fanno, se hanno abbastanza ore di volo. Quando l'altro li ha visti, funziona molto meno: per questo valevano tanto la quota e il sole.
+# Scontrarsi
+Due che si corrono incontro a trecentocinquanta all'ora hanno un secondo e mezzo per decidere. Non c'è il tempo di inclinarsi dall'altra parte: si tira dove già punta la portanza, oppure si molla e si cade sotto.
+
+@@ bombe | Bombe leggere | QUELLO CHE PORTANO I BIPOSTO | Armi | 60
+D: SAML S.2 | 40 kg: quattro da dieci | F
+D: Brandenburg C.I | 60 kg, o una da 80 e due da 10 | F
+V: ponte | loro | colpito | Una bomba fra le campate di un ponte di barche.
+V: aereo | saml_s2 | campo | Le bombe stanno sotto la fusoliera del SAML.
+R: passerella colonna saml_s2 brandenburg_c1 brandenburg_c1_notte caproni_ca3
+F: saml brc fronte mod
+# 
+Dieci chili sono pochi per una casa e bastano per una campata di ponte, un autocarro, un gruppo di tende. A decidere è la precisione, e la precisione viene dalla quota.
+# Che cosa c'è dentro
+Meno di un quinto del peso è esplosivo. Il resto è ghisa, e la ghisa è l'arma: si rompe in un paio di migliaia di schegge da pochi grammi. A cinque metri quasi nessuno ne esce illeso; a undici, uno su due; a trenta, pochi.
+Il cratere è piccolo: la spoletta scatta appena tocca, e la bomba scoppia sopra la terra, non dentro.
+# Mine e incendiarie
+La mina ha l'involucro sottile e molto più esplosivo: poche schegge, un colpo d'aria forte, un cratere grande. Serve contro ponti, case e binari.
+L'incendiaria quasi non scoppia. Una piccola carica apre l'involucro, e quello che c'è dentro arde per qualche minuto dov'è caduto. In un prato non fa niente; accanto a una tenda, un hangar o un fusto di benzina basta. La pioggia la indebolisce, l'acqua del fiume la spegne. Quanto dura e fin dove arriva sono stime.
+Si sceglie il carico nell'ufficio ordini, alla voce delle bombe.
+# Come si sgancia
+Una bomba lasciata a trecento metri tocca terra dopo quasi otto secondi. Nel frattempo ha continuato ad andare avanti come l'aereo, un po' frenata dall'aria: a centoquaranta all'ora sono circa trecento metri. Si sgancia molto prima di avere il bersaglio sotto.
+L'osservatore guarda dal finestrino e dà la correzione con la mano. Si passa lungo il ponte, mai di traverso: così un errore in avanti o indietro cade comunque sul bersaglio.
+
+@@ armi_personali | Moschetti e pistole | QUANDO LA MITRAGLIATRICE TACE | Armi | 66
+D: Moschetto italiano | Carcano 91, 6,5 mm, sei colpi | F
+D: Moschetto austro-ungarico | Mannlicher M 95, 8 mm, cinque colpi | F
+D: Un colpo mirato | ogni 1,8 s circa | S
+D: Un caricatore nuovo | poco più di 4 s | S
+D: Cartucce a bordo | 24 o 25 | S
+V: aereo | saml_s2 | moschetto | L'osservatore del SAML ha finito i nastri: la Fiat è spinta da una parte, resta il 91.
+V: aereo | brandenburg_c1 | moschetto | Lo stesso gesto sul Brandenburg, col Mannlicher a otturatore diritto.
+R: osservatore fiat_revelli schwarzlose equipaggio_caproni drachen
+F: z7 z8 z9
+# 
+Una mitragliatrice finisce i nastri, si inceppa, si rompe. A bordo restava il moschetto: un colpo, l'otturatore, un altro colpo, in piedi nel vento.
+# È successo
+Il 3 giugno 1916 un Caproni dell'8ª squadriglia si difese da cinque caccia con la mitragliatrice e coi moschetti di bordo. Il 22 agosto, sulla costa albanese, un osservatore finì le cartucce della mitragliatrice e continuò col moschetto.
+# Nel simulatore
+L'osservatore lo imbraccia da solo quando la mitragliatrice non spara più; chi siede al suo posto può anche sceglierlo col tasto Y. Ci vogliono due braccia sane. Colpire è difficile, e un colpo solo di rado basta: serve più che altro a non farsi trovare muti.
+# Le pistole
+Il 9 luglio 1915, su Gorizia, il tenente De Bratti, osservatore di un Nieuport, affrontò due aerei con la sola pistola Mauser, finché non si inceppò. Più tardi, sul Carso e sul Piave, il tenente Baldassari rispose con la pistola a chi mitragliava il suo pallone.
+Per il 1917 e il 1918 non abbiamo trovato, su questo fronte, piloti da caccia che sparassero con la pistola a un altro aereo. Per questo qui non c'è.
+# E i dirigibili?
+Erano pieni d'idrogeno, non di elio. Ma sul Piave, nel 1918, non ne abbiamo trovati in missione, e nel simulatore non ce ne sono.
+
+@@ le_prieur | Razzi Le Prieur | BACCHETTE DI FUOCO CONTRO I PALLONI | Armi | 64
+D: Su uno SPAD VII | sei, sui montanti | F
+D: Sul Nieuport 11 di Ancillotto | otto, contati in fotografia | F
+D: Polvere nera | 200 g per razzo | F
+D: Bacchetta | circa 3 m | F
+D: Si tira da | 100-150 m, in picchiata | F
+D: Spinta | poco meno di un secondo | S
+D: Peso di sei razzi coi tubi | circa 10 kg | S
+V: aereo | spad7 | razzi | I tubi legati al montante dello SPAD VII, col filo dell'accensione elettrica.
+V: aereo | nieuport11 | razzi | Sul Nieuport 11: quattro tubi per ogni montante a V.
+V: pallone | drachen | razzi | L'attacco: i razzi partono uno dopo l'altro, e nessuno va proprio diritto.
+V: pallone | drachen | fuoco | Quando l'idrogeno prende.
+R: ancillotto nieuport11 drachen incendiaria spad7 carico assi_italiani
+F: z10 z4 z11 z9
+# 
+Un tubo di cartone pieno di polvere nera, una punta di legno con una lama triangolare, una bacchetta lunga quanto una stanza. La lama buca la seta, il fuoco che esce dalla coda accende l'idrogeno.
+# Come si usano
+Si scelgono nel foglio di carico, con l'ordine contro il pallone. Il contatto elettrico li accende tutti insieme, ma ogni miccia ci mette il suo tempo: per più di un secondo bisogna restare fermi sul bersaglio. Poi si tira su, e in fretta.
+Sbandano. Oltre i duecento metri è fortuna; sotto i cento c'è il pericolo di finire dentro la fiammata.
+# Ancillotto
+Tra il 30 novembre e il 5 dicembre 1917 Giannino Ancillotto, della 77ª squadriglia, ne incendiò tre: a Fossalta, a San Polo e a Rustignè. Volava su un vecchio Nieuport 11 coi razzi. Il terzo pallone lo attraversò mentre bruciava, e tornò con brandelli dell'involucro addosso all'aereo. Ebbe la medaglia d'oro.
+# Quando non andava
+Il 19 novembre 1917, a Soligo, gli SP.3 della 22ª squadriglia partirono coi razzi contro un pallone, e cinque caccia li fermarono. Anche gli austro-ungarici ne usarono, a Sdraussina nel 1916 e a Petrano nel 1917: palloni colpiti, nessuno in fiamme.
+# Che cosa è nostro
+Che lo SPAD VII ne portasse sei è documentato, ma non per un reparto italiano: averli qui è una scelta del simulatore. Per l'Hanriot non abbiamo trovato prove, e non li porta. Spinta, sbandata e probabilità di accendere sono stime. Nel 1918 le pallottole incendiarie li stavano già sostituendo.
+
+@@ lewis | Lewis | LA MITRAGLIATRICE COL TAMBURO | Armi | 14
+D: Calibro | .303 britannico, 7,7 mm | F
+D: Tamburo da aereo | 97 colpi | F
+D: Cadenza | circa 550 colpi al minuto | F
+D: Raffreddamento | ad aria | F
+D: Cambio del tamburo, qui | 9 s in volo diritto e lento | S
+V: aereo | nieuport11 | arma | Sul Nieuport 11, sopra l'ala. Un cavo Bowden porta il grilletto alla barra.
+V: aereo | nieuport11 | volo | La canna passa sopra l'elica: niente sincronizzatore, niente pallottole nelle pale.
+R: nieuport11 vickers fiat_revelli sincronizzatore incendiaria
+F: z14 z15 z6
+# 
+Leggera, ad aria, col tamburo piatto sopra la culatta. Non ha nastro da tenere dritto e non ha acqua. Ha però pochi colpi, e quando finiscono tocca al pilota.
+# Sull'ala
+Spara a otturatore aperto: il colpo parte quando vuole lui, e regolarlo sull'elica non riusciva bene. La si mise allora in alto, fuori dal disco. Per ricaricare gira su un perno e scende verso il pilota, che lavora sopra la testa. Se il vento prende il tamburo, lo strappa di mano.
+# Come si conta
+Novantasette colpi sono una decina di secondi. Raffiche corte, dunque, e il tamburo nuovo prima di averne bisogno: non mentre qualcuno vi sta dietro.
+

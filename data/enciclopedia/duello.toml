@@ -1,0 +1,57 @@
+titolo = "Il duello"
+occhiello = "AVVICINARSI, MIRARE, SPARARE POCO"
+capitolo = "Armi"
+ordine = 50
+dati = [
+  ["Distanza buona", "sotto i 100 metri", "S"],
+  ["Durata mediana", "50 secondi", "C"],
+  ["Duelli decisi in 5 minuti", "28 su 30", "C"],
+]
+viste = [
+  { tipo = "aereo", che = "hanriot_hd1", come = "vira", testo = "In virata stretta l'Hanriot perde meno velocità." },
+  { tipo = "aereo", che = "albatros_d3_oef153", come = "vira", testo = "L'Albatros in virata." },
+  { tipo = "danno", che = "albatros_d3_oef153", come = "fori", testo = "Che cosa lascia una raffica ben messa." },
+]
+vedi = ["confronto_aerei", "struttura", "corpo", "ordinaria"]
+fonti = [
+  "Calcolo della simulazione",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Un proiettile impiega un decimo di secondo per fare settanta metri. In quel tempo un aereo ne fa cinque. Chi spara da lontano deve indovinare dove sarà l'altro; chi spara da vicino lo vede.
+"""
+
+[[sezioni]]
+titolo = "Dove mirare"
+testo = """
+Non all'aereo, ma a qualcosa dell'aereo. Il motore si ferma, il pilota si ferisce, il serbatoio brucia. Trenta buchi nella tela di un'ala non fermano nessuno.
+"""
+
+[[sezioni]]
+titolo = "Raffiche brevi"
+testo = """
+La canna si scalda e la rosa si allarga. Ogni raffica lunga è anche un'occasione in più per un inceppamento. Due secondi bastano.
+"""
+
+[[sezioni]]
+titolo = "L'altro"
+testo = """
+Nel simulatore chi vi combatte ha gli stessi comandi, lo stesso aereo e la stessa fisica, e vede solo quello che vedrebbe un pilota. Un novellino mira male, si stanca presto e torna a casa dopo una passata o due. Un veterano aspetta il sole alle spalle.
+"""
+
+[[sezioni]]
+titolo = "Chi pesa di più non gira"
+testo = """
+In virata stretta l'Hanriot mette in fila l'Albatros quasi sempre. L'Albatros ha un altro modo di combattere: arriva dall'alto e da dietro, spara una raffica sola, e con la velocità che gli resta risale. Non fa mai più di mezzo giro.
+
+Gli avversari nel simulatore lo sanno e lo fanno, se hanno abbastanza ore di volo. Quando l'altro li ha visti, funziona molto meno: per questo valevano tanto la quota e il sole.
+"""
+
+[[sezioni]]
+titolo = "Scontrarsi"
+testo = """
+Due che si corrono incontro a trecentocinquanta all'ora hanno un secondo e mezzo per decidere. Non c'è il tempo di inclinarsi dall'altra parte: si tira dove già punta la portanza, oppure si molla e si cade sotto.
+"""

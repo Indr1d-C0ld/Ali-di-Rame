@@ -1,0 +1,85 @@
+titolo = "SPAD S.XIII"
+occhiello = "CACCIA ITALIANO, COSTRUZIONE FRANCESE"
+capitolo = "Aerei"
+ordine = 12
+scheda = "aerei/spad13"
+dati = [
+  ["Superficie delle ali", "21,1 m² le prime serie, 20,2 quelle dopo", "F"],
+  ["Apertura alare", "8,25 m le prime serie, 8,08 quelle dopo", "F"],
+  ["Peso a vuoto e carico", "601,5 e 856,5 kg", "F"],
+  ["Cartucce", "400 per ognuna delle due Vickers", "F"],
+  ["Ceduti all'Italia", "273", "F"],
+  ["Al fronte il 20 ottobre 1918", "16, su 43", "F"],
+  ["Elica", "1.170 giri col motore a 2.000", "C"],
+]
+viste = [
+  { tipo = "aereo", che = "spad13", come = "campo", testo = "Uno SPAD XIII della 91ª squadriglia: mimetica francese, lamiere brune, il grifone nel tondo bianco. Le estremità delle ali sono tonde, come nelle prime serie." },
+  { tipo = "aereo", che = "spad13", come = "volo", testo = "In volo. È uno SPAD VII cresciuto: più ala, più motore, un'arma in più." },
+  { tipo = "aereo", che = "spad13", come = "muso", testo = "Al posto delle bugne ci sono due guance, aperte davanti con una rete. L'elica sta più in alto dell'albero: in mezzo ci sono due ingranaggi." },
+  { tipo = "aereo", che = "spad13", come = "motore", testo = "Il tubo di scarico corre fin dietro il pilota. Sotto, lo sportello a feritoie." },
+  { tipo = "aereo", che = "spad13#cavallino", come = "fianco", testo = "Coi segni di Baracca, che ne ebbe uno. Le fotografie lo mostrano senza mimetica, una tavola lo dà mimetizzato: qui si segue la tavola." },
+  { tipo = "aereo", che = "spad13", come = "nudo", testo = "Senza tela: la struttura è quella del VII, rinforzata." },
+  { tipo = "danno", che = "spad13", come = "acqua", testo = "Un foro nel radiatore, che sta tutto davanti." },
+  { tipo = "danno", che = "spad13", come = "fori", testo = "Dopo un incontro andato male." },
+  { tipo = "cabina", che = "spad13", testo = "L'abitacolo. Le armi stanno fuori, davanti a un parabrezza che si ripiega. Il contagiri a destra, sulla sua mensola, viene da una fotografia; il posto degli altri strumenti è una stima.", segni = [[0.723, 0.8, "contagiri"], [0.4, 0.81, "altimetro, km"], [0.273, 0.796, "orologio"], [0.329, 0.811, "aria"], [0.206, 0.815, "benzina"], [0.585, 0.8, "acqua"], [0.634, 0.805, "olio"], [0.5, 0.775, "livella"], [0.32, 0.62, "Vickers di sinistra"], [0.68, 0.62, "Vickers di destra"], [0.895, 0.885, "bussola"]] },
+  { tipo = "grafico", che = "salita:spad13", testo = "I tempi di salita degli aerei, dai fogli dei dati." },
+]
+vedi = ["spad7", "hispano_8a", "vickers", "assi_italiani", "reparti", "picchiata", "hanriot_hd1", "confronto_aerei"]
+fonti = [
+  "Their Flying Machines, SPAD S.XIII (Davilla; Delve; Digmayer; didascalie): flyingmachines.ru/Site2/Crafts/Craft25468.htm",
+  "Wikipedia, SPAD S.XIII: en.wikipedia.org/wiki/SPAD_S.XIII",
+  "Aircraft Investigation, SPAD S.XIII: aircraftinvestigation.info/airplanes/SPAD_S.XIII.html",
+  "This Day in Aviation, la prova di McCook Field del 27 aprile 1921: thisdayinaviation.com",
+  "Smithsonian, l'abitacolo dello SPAD XIII «Smith IV»: airandspace.si.edu/multimedia-gallery/spad-xiii-cockpit",
+  "The Aerodrome, discussione sul volo dello SPAD XIII: theaerodrome.com/forum",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Volò per la prima volta il 4 aprile 1917. Doveva correre più del VII e sparare il doppio, e ci riuscì. In Italia ne arrivarono parecchi e ne volarono pochi: il motore passava più tempo in officina che in aria, e a molti piloti italiani bastava l'Hanriot.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+È il caccia più veloce di questo fronte: 215 chilometri all'ora vicino a terra, 222 col motore dell'estate 1918. Picchia senza paura. In giostra perde con tutti, più ancora del VII. Vicino allo stallo diventa cattivo: si atterra col motore acceso, mai planando.
+"""
+
+[[sezioni]]
+titolo = "L'elica al contrario"
+testo = """
+Fra l'albero e l'elica ci sono due ingranaggi, 24 denti contro 41. L'elica gira più lenta e nel verso opposto a quella del VII. Chi passa dall'uno all'altro lo scopre al decollo: questo scappa a destra, e vuole piede sinistro.
+"""
+
+[[sezioni]]
+titolo = "Il riduttore"
+testo = """
+Nell'aprile del 1918 un rapporto disse che due terzi degli SPAD da 200 cavalli erano fermi. Vibrazioni, olio che non arrivava dove doveva. Nel simulatore un dente può andarsene in qualsiasi momento, più facilmente fuori giri: si sente un urlo di ferro. Togliete gas, sotto la metà, e tornate: di solito basta. Se insistete il riduttore cede, l'elica gira da sola e il motore non serve più. Anche una pallottola nella scatola davanti fa lo stesso.
+"""
+
+[[sezioni]]
+titolo = "Il motore da 220 cavalli"
+testo = """
+Dopo la metà di luglio del 1918 il motore è l'8Be: più forte, col rapporto cambiato, e un po' più sano. La data ai reparti italiani è una stima.
+"""
+
+[[sezioni]]
+titolo = "Il radiatore"
+testo = """
+In planata l'acqua si raffredda in fretta: le persiane vanno mosse di continuo. Se non lo fate voi con F6 e F7, ci pensa il pilota.
+"""
+
+[[sezioni]]
+titolo = "Chi l'ebbe"
+testo = """
+La 91ª squadriglia, accanto agli SPAD VII; negli ultimi mesi qualcuno la 71ª e la 77ª. In carriera, dove ce ne sono pochi, va a chi guida una pattuglia o ha già tre vittorie: la regola è nostra. Francesco Baracca ne ebbe uno, ma il 19 giugno 1918 volava su un VII di riserva.
+"""
+
+[[sezioni]]
+titolo = "Dove le fonti litigano"
+testo = """
+I cavalli e i giri del motore cambiano da una tabella all'altra. La tangenza va da 5.600 a 6.800 metri. Il disegno delle macchie della mimetica è nostro: quello vero cambiava da un'officina all'altra. Quanti XIII e quanti VII ci fossero alla 91ª, mese per mese, non lo sappiamo.
+"""

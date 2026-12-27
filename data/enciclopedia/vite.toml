@@ -1,0 +1,32 @@
+titolo = "La vite"
+occhiello = "CADERE GIRANDO"
+capitolo = "Volo e danni"
+ordine = 30
+viste = [
+  { tipo = "danno", che = "hanriot_hd1", come = "vite", testo = "Muso su fino allo stallo, tutto piede: la vite. Poi piede contrario e barra avanti." },
+  { tipo = "danno", che = "albatros_d3_oef153", come = "vite", testo = "Con l'Albatros." },
+]
+vedi = ["struttura", "picchiata", "duello"]
+fonti = [
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Se l'aereo rallenta troppo le ali smettono di portare. Se nello stesso momento il muso sta scivolando di lato, un'ala cede prima dell'altra: l'aereo si rovescia su quella e comincia a girare scendendo, col muso in giù.
+"""
+
+[[sezioni]]
+titolo = "Uscirne"
+testo = """
+Togliere gas. Piede a fondo dalla parte contraria a quella in cui si gira. Barra avanti, poco oltre il centro. Appena smette di girare, piede al centro e richiamare dolcemente. Tirare la barra mentre si gira, che è quello che viene naturale, peggiora le cose.
+
+Ci vogliono alcune centinaia di metri. Vicino a terra non ci sono.
+"""
+
+[[sezioni]]
+titolo = "A cosa serve"
+testo = """
+Qualcuno la faceva apposta per scappare: un aereo in vite è difficile da colpire e sembra già perduto. Bisogna però uscirne prima dell'altro.
+"""

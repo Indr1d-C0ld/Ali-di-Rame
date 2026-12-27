@@ -1,0 +1,61 @@
+# Una missione di Ali di Rame. I punti sono [latitudine, longitudine, quota in metri]; la prua è in gradi, 0 a nord e 90 a est; l'ora è quella del sole.
+missione = 1
+titolo = "Solstizio 1. La prima mattina"
+autore = "Ali di Rame"
+racconto = "15 giugno 1918. Alle tre di notte il cannone ha cominciato da un capo all'altro della linea, e all'alba le barche sono in acqua. Sopra Fagarè un biposto nemico dirige il tiro sulle nostre batterie: finché resta lì, di qua nessuno alza la testa."
+bene = "Il cannone di là adesso tira alla cieca. Le nostre batterie hanno ricominciato a rispondere."
+male = "Il biposto è rimasto dov'era tutta la mattina. A mezzogiorno i ponti di Fagarè erano due."
+poi_bene = "solstizio_2_i_ponti"
+poi_male = "solstizio_2_a_volo_radente"
+data = "1918-06-15"
+ora = 8.00
+tempo = 4
+retrovie = true
+
+[voi]
+aereo = "hanriot_hd1"
+campo = "S. Luca"
+da_terra = false
+punto = [45.690, 12.400, 1900]
+prua = 70
+carico = -1
+compagni = 1
+[[voi.rotta]]
+punto = [45.705, 12.480, 1900]
+nome = "il fumo di Fagarè"
+
+[[volo]]
+nome = "Il direttore del tiro"
+aereo = "brandenburg_c1"
+quanti = 1
+bravura = 0.50
+punto = [45.712, 12.500, 1500]
+prua = 330
+fa = "rotta"
+rotta = [[45.735, 12.455, 1500], [45.700, 12.500, 1500], [45.735, 12.455, 1500], [45.700, 12.500, 1500], [45.735, 12.455, 1500], [45.700, 12.500, 1500], [45.735, 12.455, 1500], [45.700, 12.500, 1500], [45.790, 12.560, 1300]]
+
+[[volo]]
+nome = "Chi gli guarda le spalle"
+aereo = "albatros_d3_oef153"
+quanti = 2
+bravura = 0.45
+punto = [45.760, 12.560, 2600]
+prua = 225
+fa = "caccia"
+entra = 2.5
+
+[[scopo]]
+che = "abbatti"
+chi = "Il direttore del tiro"
+quanti = 1
+
+[[evento]]
+quando = "vicino"
+punto = [45.705, 12.480]
+raggio = 3500
+testo = "Eccolo, sopra il fumo. Gira sempre sugli stessi due punti"
+
+[[evento]]
+quando = "scopo"
+scopo = 1
+testo = "È giù. Di sotto, i nostri cannoni ricominciano"

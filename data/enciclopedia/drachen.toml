@@ -1,0 +1,59 @@
+titolo = "Drachen"
+occhiello = "PALLONE FRENATO AUSTRO-UNGARICO"
+capitolo = "Bersagli"
+ordine = 10
+dati = [
+  ["Volume", "760 m³ d'idrogeno", "F"],
+  ["Lunghezza", "27,5 m", "F"],
+  ["Equipaggio", "due nella cesta, uno nel simulatore", "F"],
+  ["Vento massimo", "10 m/s; un'altra fonte dice quasi il doppio", "F"],
+  ["Quota usata qui", "700 m", "S"],
+]
+viste = [
+  { tipo = "pallone", che = "drachen", testo = "Il pallone a salsiccia, col sacco di coda gonfiato dal vento." },
+  { tipo = "foto", che = "drachen_cormons.bmp 0.68", come = "Esercito italiano, 1917 · CC BY 2.5", testo = "Un Drachen italiano a Cormons, nel 1917: il disegno era tedesco, ma lo usavano da tutte e due le parti." },
+  { tipo = "pallone", che = "drachen", come = "cesta", testo = "La cesta con l'osservatore: binocolo, carta, telefono." },
+  { tipo = "pallone", che = "drachen", come = "fuoco", testo = "Preso dalle incendiarie: brucia l'idrogeno, l'osservatore si butta." },
+  { tipo = "pallone", che = "drachen", come = "razzi", testo = "Uno SPAD VII coi razzi: la salva parte sgranata, e bisogna tenere la mira." },
+  { tipo = "pallone", che = "drachen", come = "vela", testo = "L'osservatore appeso al paracadute." },
+]
+vedi = ["ancillotto", "avorio", "incendiaria", "paracadute", "tiro_artiglieria", "le_prieur"]
+fonti = [
+  "Wikipedia, Parseval-Sigsfeld kite balloon: en.wikipedia.org/wiki/Parseval-Sigsfeld_kite_balloon",
+  "Wikipedia, Kite balloon: en.wikipedia.org/wiki/Kite_balloon",
+  "Il Fronte del Cielo, solstizio, ultima estate, ricognizione: ilfrontedelcielo.it",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Un sacco d'idrogeno legato a terra con un cavo. Sta in alto tutto il giorno e guarda. L'osservatore vede i lampi delle batterie nemiche a quindici chilometri e li racconta al telefono.
+"""
+
+[[sezioni]]
+titolo = "Perché ha quella forma"
+testo = """
+Quelli rotondi giravano su sé stessi e davano il mal di mare. Il Drachen, tedesco, è una salsiccia inclinata col muso in alto: il vento lo spinge su invece di schiacciarlo a terra. Il sacco di coda, pieno d'aria, fa da banderuola.
+"""
+
+[[sezioni]]
+titolo = "Attaccarlo"
+testo = """
+Attorno ha mitragliatrici e cannoni già puntati, e la quota la conoscono al metro: è scritta sul cavo. Appena vede un aereo la squadra al verricello comincia a tirarlo giù. Una passata sola, veloce, con cartucce incendiarie, da vicino.
+
+L'altra strada, dal 1916, sono i razzi: vedi la voce Le Prieur.
+
+Le pallottole ordinarie fanno buchi piccoli: l'idrogeno esce piano e il pallone si affloscia dopo un'ora.
+"""
+
+[[sezioni]]
+titolo = "L'osservatore"
+testo = """
+Ha un paracadute già agganciato fuori dalla cesta. Quando il pallone prende fuoco salta e l'imbracatura fa il resto. Sparargli mentre scende era considerato una vergogna.
+"""
+
+[[sezioni]]
+titolo = "Date"
+testo = """
+Il 28 giugno 1918 un Drachen fu costretto a scendere presso Grisolera; il 6 agosto un Hanriot ne abbatté uno presso San Stino.
+"""

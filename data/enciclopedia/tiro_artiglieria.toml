@@ -1,0 +1,44 @@
+titolo = "Correggere il tiro"
+occhiello = "L'OROLOGIO E IL TELEGRAFO SENZA FILI"
+capitolo = "Bersagli"
+ordine = 60
+dati = [
+  ["Codice dell'orologio", "britannico, aprile 1915", "F"],
+  ["Trasmittente italiana", "20 watt, 10-15 km", "F"],
+  ["Ricevente a bordo", "nessuna: pesava troppo", "F"],
+]
+viste = [
+  { tipo = "mezzo", che = "cannone_8cm_m5_8", testo = "Una batteria è fatta di quattro pezzi, a poche decine di metri." },
+  { tipo = "aereo", che = "brandenburg_c1", come = "volo", testo = "Avanti e indietro fra la batteria e il bersaglio." },
+]
+vedi = ["duello_cannoni", "osservatore", "fotografia", "brandenburg_c1", "saml_s2"]
+fonti = [
+  "Musei della Difesa, The Secret War on the Italian Front, p. 174 e 257: musei.difesa.it",
+  "Warfare History, Spotting for the Army's Big Guns: warhistory.org",
+  "Il Fronte del Cielo, solstizio, ultima estate, ricognizione: ilfrontedelcielo.it",
+  "Wikipedia, Benno Fiala von Fernbrugg: en.wikipedia.org/wiki/Benno_Fiala_von_Fernbrugg",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+I cannoni sparano a bersagli che non vedono. Qualcuno dall'alto deve dire dove cadono i colpi.
+"""
+
+[[sezioni]]
+titolo = "Il codice"
+testo = """
+Si immagina un orologio attorno al bersaglio, con le dodici a nord. «Tre, duecento» vuol dire duecento metri a est. L'osservatore batte due segni sul tasto, la batteria corregge e spara ancora. Dopo due o tre salve i colpi sono dentro.
+"""
+
+[[sezioni]]
+titolo = "Parlare a senso unico"
+testo = """
+Dall'aereo si può trasmettere ma non ricevere. A terra rispondono stendendo teli bianchi: capito, pronti, aspettate.
+"""
+
+[[sezioni]]
+titolo = "Fonti"
+testo = """
+Non ho trovato la procedura italiana del 1918. Il simulatore usa ore e metri, all'inglese. Fra gli austro-ungarici Benno Fiala fu tra i primi a provare la radio per il tiro, nel 1915.
+"""

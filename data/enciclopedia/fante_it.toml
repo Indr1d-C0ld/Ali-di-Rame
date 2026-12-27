@@ -1,0 +1,47 @@
+titolo = "Fante italiano"
+occhiello = "FANTERIA DEL REGIO ESERCITO, 1918"
+capitolo = "Uomini"
+ordine = 10
+dati = [
+  ["Panno", "grigioverde, dal 1908-1909", "F"],
+  ["Elmetto", "Adrian, dal 24 aprile 1916", "F"],
+  ["Fucile", "Carcano Mod. 91, sei colpi", "F"],
+  ["Fucile, lungo e pesante", "1.289 mm, 3,9 kg", "F"],
+  ["Pallottola", "6,5 mm a 730 m/s", "F"],
+]
+viste = [
+  { tipo = "uomo", che = "fante_it", come = "fucile", testo = "Col Carcano al fianco." },
+  { tipo = "uomo", che = "fante_it", come = "zaino", testo = "In ordine di marcia, con zaino e coperta." },
+  { tipo = "uomo", che = "fante_it", come = "volto", testo = "L'elmetto Adrian, col crestino e i ribattini." },
+  { tipo = "uomo", che = "fante_it", come = "marcia", testo = "Una squadra in cammino." },
+]
+vedi = ["fante_au", "colonna", "passerella", "nido", "solstizio"]
+fonti = [
+  "Wikipedia, Carcano: en.wikipedia.org/wiki/Carcano",
+  "Ministero della Difesa, I 100 anni dell'elmetto italiano: musei.difesa.it",
+  "Catalogo generale dei beni culturali, giubba da ufficiale d'artiglieria: sigecweb.beniculturali.it",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+La divisa grigioverde sostituì quella turchina pochi anni prima della guerra. Ha il colletto in piedi, con le mostrine del reggimento e la stelletta.
+"""
+
+[[sezioni]]
+titolo = "L'elmetto"
+testo = """
+È l'Adrian francese, adottato nell'aprile 1916: calotta, visiera, coprinuca e un crestino tenuto da quattro ribattini. Ferma le pallette di shrapnel e i sassi. Non ferma una pallottola di fucile.
+"""
+
+[[sezioni]]
+titolo = "Contro gli aerei"
+testo = """
+Un uomo solo col fucile non colpisce quasi mai un aereo. Un plotone che spara insieme davanti al muso qualche volta sì. Quando si sente il motore scendere, la prima cosa è buttarsi a terra; la seconda è sparare.
+"""
+
+[[sezioni]]
+titolo = "Il corpo"
+testo = """
+Nel simulatore ogni uomo ha testa, tronco, braccia e gambe con le loro ferite. Chi è colpito a una gamba non corre più, chi perde sangue si ferma, i compagni lo raccolgono se possono.
+"""

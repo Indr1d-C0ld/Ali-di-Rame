@@ -1,0 +1,66 @@
+titolo = "Hansa-Brandenburg C.I notturno"
+occhiello = "BOMBARDIERE NOTTURNO AUSTRO-UNGARICO, SERIE 169"
+capitolo = "Aerei"
+ordine = 42
+scheda = "aerei/brandenburg_c1_notte"
+dati = [
+  ["Rastrelliera sotto la fusoliera", "200-250 kg", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "brandenburg_c1_notte", come = "campo", testo = "Vernice scura dappertutto, croci senza il bordo bianco. Che fosse scura è documentato, la tinta è una stima." },
+  { tipo = "aereo", che = "brandenburg_c1_notte", come = "muso", testo = "Il barilotto forato in cima al camino è il tagliafiamma." },
+  { tipo = "aereo", che = "brandenburg_c1_notte", come = "volo", testo = "In volo, coi due fari spenti sotto l'ala bassa." },
+  { tipo = "cabina", che = "brandenburg_c1_notte", testo = "L'abitacolo del 169. In basso a destra c'è una leva per bomba." },
+  { tipo = "cabina", che = "brandenburg_c1_notte", come = "traguardo", testo = "Di notte si mira su quello che la luna lascia vedere." },
+]
+vedi = ["brandenburg_c1", "bombe", "bombardamento", "notte", "caccia_notturna", "riflettori", "reparti"]
+fonti = [
+  "Their Flying Machines, didascalie da C. Owers, Hansa-Brandenburg Aircraft of WWI: flyingmachines.ru/Site2/Arts/Art29075.htm",
+  "Vrtulník, Flik 102/G: vrtulnik.cz/ww2/flik_102.htm",
+  "Il fronte del cielo, reparti da bombardamento ed estate 1918: ilfrontedelcielo.it",
+  "Wikipedia, Hansa-Brandenburg C.I (da Grosz, Haddow e Schiemer): en.wikipedia.org/wiki/Hansa-Brandenburg_C.I",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Nel 1918 le compagnie da bombardamento austro-ungariche aspettavano i Gotha, che arrivarono in pochi e volarono poco. Buona parte del lavoro la fecero al loro posto i Brandenburg C.I della serie 169, di notte, uno alla volta, con le bombe sotto la pancia.
+"""
+
+[[sezioni]]
+titolo = "Che cosa cambia"
+testo = """
+È la stessa macchina che di giorno fa le fotografie, preparata per il buio. Una rastrelliera Klemperer o Kohlbach porta dai duecento ai duecentocinquanta chili. Lo scarico finisce in un tagliafiamma. Una vernice scura copre le ali e la fusoliera, le croci perdono il bianco.
+"""
+
+[[sezioni]]
+titolo = "Le luci sotto l'ala"
+testo = """
+All'inizio del 1918 la Flik 37/D provò un proiettore Goerz da cinquanta centimetri. Pesava centodieci chili e toglieva trenta chilometri all'ora. Al suo posto vennero due piccoli fari sull'ala, per vedere il prato nell'atterraggio. Si accendono con F5. In volo, li vede anche chi vi cerca.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+Vuoto va come il gemello di giorno: mille metri in quattro minuti e un quarto. Con dieci bombe da venti chili ce ne vogliono quasi sei: si stacca tardi, sale piano e non ama le virate strette. Sganciate le bombe torna leggero. Il peso cala una bomba alla volta, e si sente sulla barra.
+"""
+
+[[sezioni]]
+titolo = "Che cosa portare"
+testo = """
+Le mine da cinquanta e ottanta chili per i ponti e i treni, le bombe da venti per i parchi, le incendiarie per gli hangar e le tende. L'ufficio ordini propone un carico secondo il bersaglio, e potete cambiarlo.
+"""
+
+[[sezioni]]
+titolo = "I reparti"
+testo = """
+Erano le compagnie G, da Großflugzeug, grande aeroplano: dalla 101 alla 105, fra Aviano, Pordenone e La Comina. Una fotografia mostra il 169.119 della Flik 105/G: è il numero dipinto sul nostro.
+"""
+
+[[sezioni]]
+titolo = "Che cosa è stimato"
+testo = """
+La forma esatta del tagliafiamma e dei fari, la tinta, la composizione dei carichi e la parte di esplosivo delle bombe. Peso della macchina, velocità e tempi di salita senza bombe vengono dalle fonti.
+"""

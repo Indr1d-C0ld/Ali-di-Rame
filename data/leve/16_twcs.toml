@@ -1,0 +1,14 @@
+# Thrustmaster TWCS, manetta. Assi e tasti si contano da uno, come sull'apparecchio.
+nome = "Thrustmaster TWCS, manetta"
+nota = "Solo il gas: si usa insieme alla barra. Se comanda la leva sbagliata, Invio sulla riga del gas e si muove quella giusta."
+pad = false
+provato = false
+sagoma = "manetta"
+vibrazione = 0.0
+usb = ["044f:b687"]
+parole = ["twcs"]
+
+[assi]
+manetta = { da = "asse 3 -", zona = 0.03, curva = 0.0, corsa = 1.0 }
+
+[tasti]

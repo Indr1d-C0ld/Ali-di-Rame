@@ -1,0 +1,31 @@
+titolo = "Il rapporto dopo il volo"
+occhiello = "LA CARTA, LE CARTOLINE, I NUMERI"
+capitolo = "Volo e danni"
+ordine = 80
+viste = [
+  { tipo = "carta", che = "45.76 12.40", come = "80", testo = "Sulla carta il rapporto disegna tutto il tragitto." },
+  { tipo = "grafico", che = "salita", testo = "Quota, velocità e giri si rileggono istante per istante." },
+]
+vedi = ["duello", "fotografia", "corpo"]
+fonti = [
+  "Calcolo della simulazione",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Finita la missione si torna al tavolo. La carta mostra il volo intero; dove è successo qualcosa c'è una cartolina, scattata in quel momento.
+"""
+
+[[sezioni]]
+titolo = "Che cosa ci si trova"
+testo = """
+Quota, velocità, giri, carico, colpi sparati e ricevuti, pezzi perduti e perché. Ogni caduta ha una causa scritta: il rapporto serve a trovarla.
+"""
+
+[[sezioni]]
+titolo = "Tenerlo"
+testo = """
+S salva il volo e la cartolina nella cartella di chi gioca. Un volo salvato si può riaprire.
+"""

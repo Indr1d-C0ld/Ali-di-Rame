@@ -1,0 +1,46 @@
+titolo = "La battaglia del Solstizio"
+occhiello = "15-23 GIUGNO 1918"
+capitolo = "Storia"
+ordine = 30
+dati = [
+  ["Reparti aerei italiani", "65 squadriglie e 9 sezioni", "F"],
+  ["Aerei italiani e alleati", "647 o 676, secondo la fonte", "F"],
+  ["Aerei perduti", "31 austro-ungarici, 42 italiani", "F"],
+]
+viste = [
+  { tipo = "tempo", come = "15 giu. 1918: passaggio del Piave; cadono Nervesa e parte del Montello | 18 giu.: il fiume in piena; attacco in massa ai ponti | 19 giu.: muore Francesco Baracca | 20 giu.: ordine di ripiegare | 22-23 giu.: gli ultimi ripassano il fiume", testo = "Nove giorni." },
+  { tipo = "foto", che = "passerella_schermata.bmp 0.75", come = "Imperial War Museum, Q 19079, giugno 1918 · pubblico dominio", testo = "Una passerella nascosta con teli e stuoie. La casa accanto non ha più il tetto." },
+  { tipo = "ponte", che = "loro", come = "colpito", testo = "I ponti furono bombardati senza sosta." },
+  { tipo = "foto", che = "contraerea_riva.bmp 0.7", come = "K.u.k. Kriegspressequartier, 16 giugno 1918 · pubblico dominio", testo = "16 giugno: austro-ungarici in riva al Piave, col naso in su." },
+  { tipo = "carta", che = "45.75 12.36", come = "60", testo = "I passaggi: Falzè, Nervesa, Cimadolmo, Candelù, Fagarè, Zenson, San Donà." },
+]
+vedi = ["linea_mobile", "passerella", "montello", "piave", "assi_italiani", "vittorio_veneto"]
+fonti = [
+  "Wikipedia, Battaglia del solstizio: it.wikipedia.org/wiki/Battaglia_del_solstizio",
+  "Wikipedia, Second Battle of the Piave River: en.wikipedia.org/wiki/Second_Battle_of_the_Piave_River",
+  "Il Fronte del Cielo, solstizio, ultima estate, ricognizione: ilfrontedelcielo.it",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Fu l'ultima grande offensiva austro-ungarica. All'alba del 15 giugno 1918 decine di divisioni attaccarono dagli Altipiani al mare e passarono il Piave in molti punti.
+"""
+
+[[sezioni]]
+titolo = "Perché fallì"
+testo = """
+Le teste di ponte erano piccole e avevano bisogno di tutto. L'artiglieria e gli aerei colpirono i ponti giorno e notte, poi il fiume in piena ne portò via altri. Senza rifornimenti le divisioni sull'altra riva dovettero tornare indietro.
+"""
+
+[[sezioni]]
+titolo = "Dall'aria"
+testo = """
+Per la prima volta su questo fronte l'aviazione fu usata tutta insieme e a bassa quota. Costò cara: chi volava a cento metri sopra i ponti riceveva colpi da entrambe le rive.
+"""
+
+[[sezioni]]
+titolo = "Le missioni del simulatore"
+testo = """
+Quasi tutte sono ambientate fra la primavera e l'estate del 1918, attorno a queste settimane.
+"""

@@ -1,0 +1,181 @@
+# Nieuport 11 «Bébé», costruzione Macchi. Fonti e conflitti: docs/ricerca/31a_nieuport11_appunti.md e 33_nieuport11.md
+# [F] fonte, [M] misura su disegni e fotografie, [C] calcolo, [S] stima. x avanti, z in alto, zero vicino al baricentro
+nome = "Nieuport 11"
+sigla = "Ni11"
+nazione = "italia"
+
+[storia]                                  # quelle del Macchi: le francesi sono un poco migliori
+vmax_kmh = 155.0                          # [F]; un'altra fonte dice 144
+salita = [[1000.0, 225.0], [2000.0, 510.0], [3000.0, 960.0]]      # 2.000 in 8'30" [F]; gli altri due fra il francese e il russo [S]
+tangenza = 4800.0                         # [F]
+
+[masse]                                   # vuoto 352, totale 515 kg [F]; la divisione fra i pezzi è [S]
+motore = 122.0                            # [F]
+elica = 15.0
+cofano = 7.0
+castello = 9.0
+fusoliera = 62.0
+ala_superiore = 41.0
+ala_inferiore = 18.0
+montanti = 7.0
+cavi = 6.0
+cabane = 5.0
+impennaggi = 11.0
+carrello = 28.0
+pattino = 2.0
+serbatoi = 10.0
+comandi = 9.0
+pilota = 80.0
+arma = 16.0                               # la Lewis col suo castelletto
+munizioni = 9.0                           # due tamburi da 97
+equipaggiamento = 5.0
+benzina_l = 59.0                          # due ore e mezza [F la durata, C i litri]
+olio_l = 10.5
+
+[limiti]
+rottura_g = 6.8                           # [C] di un privato
+rottura_g_negativi = 3.4                  # [S]
+picchiata_rottura_kmh = 320.0             # [S]: l'ala bassa si torce sul suo unico longherone; un calcolo dà 331
+
+[leve]                                    # alettoni duretti, timone tutto compensato [F, una replica in volo]; i numeri sono [S]
+sforzo = [1.06, 0.98, 0.92]
+prontezza = 0.070
+
+[profilo]                                 # «tipo N», sottile e curvo; le ordinate non si trovano [S]
+pendenza = 5.70
+alfa0 = -4.0
+cl_max = 1.32
+cl_min = -0.78
+cd0 = 0.013
+cm0 = -0.070
+
+[ala_superiore]
+semiapertura = 3.825                      # 7,65 m, il Macchi [F]
+corda = 1.20                              # [F]
+semicentro = 0.36                         # le due semiali si toccano in mezzeria, senza piano centrale [F]: qui è il tratto fra le cabane
+montante_y = 2.47                         # [M]
+x_attacco = 0.80
+z = 0.82
+diedro = 0.0                              # [F]
+incidenza = 2.5                           # [S]
+freccia = 3.5                             # [F]
+longheroni = [0.12, 0.70]                 # [M]
+alettoni = true
+inizio_alettone = 1.94                    # [M]
+corda_alettone = 0.26
+squadrata = true
+svaso = 0.44                              # l'intaglio tondo sopra il pilota [M]
+fondo_svaso = 0.23
+aste = true                               # tubi di torsione, non cavi [F per il 10 e per il 17]
+piena = 0.94                              # a tornare coi 13 m² [F]
+
+[ala_inferiore]                           # stretta, con un longherone solo: si può regolarne l'inclinazione a terra [F]
+semiapertura = 3.70                       # [F]
+corda = 0.70                              # [F]
+semicentro = 0.34
+montante_y = 2.47
+x_attacco = 0.08                          # [M]
+z = -0.41                                 # [M]
+diedro = 4.5                              # [M]; una fonte scrive 6
+incidenza = 2.5
+freccia = 3.5
+longheroni = [0.32]                       # dietro il centro di portanza: è lì il guaio [F il fatto, S il numero]
+alettoni = false
+squadrata = true
+
+[coda]                                    # trapezio col lato lungo dietro; niente deriva [F, M]
+x_stabilizzatore = -3.31
+z_stabilizzatore = 0.335
+semiapertura = 1.625                      # [F]
+corda_stabilizzatore = 0.45               # [F]
+corda_equilibratore = 0.55                # [M]
+incidenza = 0.0
+x_deriva = -3.50
+altezza = 0.91                            # [M]
+corda_deriva = 0.10                       # non c'è: è il palo su cui gira il timone
+corda_timone = 0.86                       # [M]; la parte dietro il palo
+z_deriva = 0.07
+piena_deriva = 0.05
+senza_deriva = true
+
+[fusoliera]                               # frassino e fili, tela; davanti compensato e lamiera
+stile = "nieuport"
+x_muso = 0.67
+x_abitacolo = 0.05
+x_posteriore = -0.85
+x_coda = -2.40
+x_fine = -3.60
+semilarghezza = 0.385
+semialtezza = 0.47
+z_pilota = -0.015                         # gli occhi all'altezza dell'ala, che così è una fetta sottile: era il pregio del Bébé [S]
+resistenza_perforata = 0.85
+sezioni = [                               # x, mezza larghezza, dorso, ventre, squadratura [M]
+  [0.67, 0.465, 0.495, -0.330, 2.2],
+  [0.45, 0.435, 0.500, -0.390, 2.8],
+  [0.05, 0.390, 0.500, -0.465, 3.8],
+  [-0.25, 0.380, 0.500, -0.485, 4.2],
+  [-0.85, 0.345, 0.500, -0.425, 4.2],
+  [-1.60, 0.275, 0.440, -0.285, 4.2],
+  [-2.40, 0.185, 0.385, -0.165, 4.2],
+  [-3.08, 0.100, 0.345, -0.055, 4.0],
+  [-3.60, 0.022, 0.335, 0.020, 3.0],
+]
+
+[carrello]
+x = 0.59                                  # [M]
+z_asse = -1.05
+semicarreggiata = 0.80                    # [F]
+raggio_ruota = 0.325                      # [M]
+corsa = 0.10
+discesa_rottura = 3.9
+z_pattino = -0.32
+x_pattino = -3.55
+gamba_davanti = 0.05
+gamba_dietro = -0.72
+
+[cabane]                                  # davanti due ritti dai correnti; dietro una V rovesciata che si chiude in mezzeria [M]
+x_davanti = 0.62
+z_davanti = 0.33
+x_dietro = -0.10
+z_dietro = 0.33
+y = 0.36
+
+[motore]
+tipo = "rotativo"
+nome = "Le Rhône 9C"
+cilindri = 9
+cavalli = 80.0                            # a 1.200 giri [F]
+giri = 1200.0
+inerzia = 8.6                             # [S]
+x = 0.89
+raggio = 0.4725                           # Ø 94,5 cm [F]
+diametro_elica = 2.40                     # [S]
+consumo_kg_h = 31.0                       # [C]
+olio_kg_h = 4.3                           # ricino, a perdere [C]
+
+[[armi]]
+nome = "Lewis sull'ala"                   # sopra il disco dell'elica: niente sincronizzatore
+colpi = 194                               # il tamburo da 97 [F] e uno di scorta [S]; che fossero pochi se ne lamentavano loro
+cadenza = 550.0
+v0 = 744.0
+massa_g = 11.3
+calibro_mm = 7.9
+frena_km = 0.9
+si_rovescia = 1.0
+gelo = [-18, -45]
+x = 0.04
+y = 0.0
+z = 1.17                                  # [M]
+sopra_ala = true
+alzo = 0.0
+caricatore = 97
+cambio_s = 9.0                            # si ribalta l'arma indietro e si lavora con una mano sola [F il modo, S i secondi]
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante", "ordinaria"]   # [S]
+
+[aspetto]
+livrea = "nieuport_77"
+
+[razzi]                                   # Le Prieur, quattro tubi per ogni V: si contano sull'aereo di Ancillotto [M]
+quanti = 8
+tubo_kg = 0.6
+resistenza = 0.006

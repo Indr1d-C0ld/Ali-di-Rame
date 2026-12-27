@@ -1,0 +1,79 @@
+# Una missione di Ali di Rame. I punti sono [latitudine, longitudine, quota in metri]; la prua è in gradi, 0 a nord e 90 a est; l'ora è quella del sole.
+missione = 1
+titolo = "La passerella di Zenson"
+autore = "Ali di Rame"
+racconto = "Il 17 giugno la testa di ponte di Zenson vive di quello che passa su poche barche legate. Il Piave è in piena. Una passerella in meno sono mille uomini senza pane e senza cartucce."
+bene = "La corrente si è portata via le barche. Di là dal fiume si aspetta un pane che non arriva."
+male = "La passerella regge, e nella notte ci passa un altro battaglione."
+data = "1918-06-17"
+ora = 8.50
+tempo = 3
+retrovie = true
+
+[voi]
+aereo = "saml_s2"
+campo = "Marcon"
+da_terra = false
+punto = [45.640, 12.440, 900]
+prua = 50
+carico = 0
+compagni = 0
+[[voi.rotta]]
+punto = [45.675, 12.503, 700]
+nome = "l'ansa di Zenson"
+
+[[volo]]
+nome = "Hanriot di protezione"
+aereo = "hanriot_hd1"
+quanti = 2
+bravura = 0.60
+punto = [45.641, 12.441, 1300]
+prua = 50
+fa = "scorta"
+di = "voi"
+
+[[volo]]
+nome = "Caccia della Flik 51"
+aereo = "albatros_d3_oef153"
+quanti = 2
+bravura = 0.50
+punto = [45.740, 12.600, 2200]
+prua = 225
+fa = "caccia"
+entra = 4.0
+
+[[terra]]
+che = "ponte"
+nome = "La passerella"
+nostra = false
+punto = [45.675498, 12.504478]
+altra_riva = [45.674680, 12.502533]
+
+[[terra]]
+che = "nido"
+nome = "Mitragliatrice della testa di ponte"
+nostra = false
+punto = [45.675900, 12.505100]
+prua = 240
+
+[[terra]]
+che = "contraerea"
+nome = "Contraerea di Noventa"
+nostra = false
+punto = [45.690, 12.530]
+prua = 225
+quanti = 3
+
+[[scopo]]
+che = "distruggi"
+chi = "La passerella"
+quanti = 1
+
+[[scopo]]
+che = "torna"
+
+[[evento]]
+quando = "vicino"
+punto = [45.675, 12.503]
+raggio = 2500
+testo = "L'osservatore: «Eccola, la vedo. Seguitela per il lungo»"

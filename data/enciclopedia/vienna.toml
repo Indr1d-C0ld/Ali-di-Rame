@@ -1,0 +1,31 @@
+titolo = "Il volo su Vienna"
+occhiello = "9 AGOSTO 1918"
+capitolo = "Storia"
+ordine = 40
+dati = [
+  ["Partiti", "11 SVA", "F"],
+  ["Arrivati su Vienna", "7 (la stessa fonte altrove dice 8)", "F"],
+  ["Percorso", "circa 1.000 km", "F"],
+  ["Durata", "dalle 5.30 alle 12.40", "F"],
+]
+viste = [
+  { tipo = "tempo", come = "ore 5.30: undici SVA decollano da San Pelagio | per strada: tre devono rinunciare e atterrano | un quarto: si ferma per un guasto oltre le linee | ore 9.20 circa: sette SVA e volantini su Vienna | ore 12.40: ritorno a San Pelagio", testo = "Sette ore." },
+]
+vedi = ["san_luca", "assi_italiani"]
+fonti = [
+  "Wikipedia, Volo su Vienna: it.wikipedia.org/wiki/Volo_su_Vienna",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+L'87ª squadriglia, con Gabriele D'Annunzio a bordo dell'unico biposto, volò fino alla capitale nemica e tornò. Non lanciò bombe: lanciò volantini.
+
+Mille chilometri con un motore solo, sopra le Alpi, con le carte sulle ginocchia. Il significato era chiaro: avremmo potuto portare altro.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+Gli SVA non ci sono ancora.
+"""

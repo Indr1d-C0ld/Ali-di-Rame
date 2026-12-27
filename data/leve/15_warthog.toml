@@ -1,0 +1,28 @@
+# Thrustmaster Hotas Warthog, barra. Assi e tasti si contano da uno, come sull'apparecchio.
+nome = "Thrustmaster Hotas Warthog, barra"
+nota = "Solo la barra: il gas e la pedaliera vengono da altri apparecchi, anche insieme."
+pad = false
+provato = false
+sagoma = "leva"
+vibrazione = 0.0
+usb = ["044f:0402"]
+parole = ["warthog", "joystick - hotas"]
+
+[assi]
+rollio = { da = "asse 1 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+beccheggio = { da = "asse 2 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+
+[tasti]
+posto = ["tasto 6"]
+fuoco = ["tasto 1"]
+taglia = ["tasto 2"]
+vista = ["tasto 3"]
+bomba = ["tasto 5"]
+ginocchio = ["tasto 4"]
+sopra = ["cappello 1 su"]
+strumenti = ["cappello 1 giù"]
+sinistra = ["cappello 1 sinistra"]
+destra = ["cappello 1 destra"]
+
+[nomi]
+1 = "grilletto"

@@ -1,0 +1,37 @@
+titolo = "8 cm M 5/8 contraereo"
+occhiello = "IL PEZZO AUSTRO-UNGARICO PIÙ COMUNE"
+capitolo = "Contraerea"
+ordine = 50
+scheda = "mezzi/cannone_8cm_m5_8"
+viste = [
+  { tipo = "mezzo", che = "cannone_8cm_m5_8", testo = "Il pezzo nella sua piazzola di sacchi." },
+  { tipo = "mezzo", che = "cannone_8cm_m5_8", come = "servizio", testo = "I serventi al lavoro: chi punta, chi gradua, chi carica." },
+]
+vedi = ["artigliere_au", "tiro_contraereo", "m14_r"]
+fonti = [
+  "Wikipedia, 8 cm FK M. 5: en.wikipedia.org/wiki/8_cm_FK_M._5",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+È il cannone da campagna del 1905, tolto dalle ruote e messo su un perno centrale perché possa girare tutt'intorno e guardare in alto fino a settantatré gradi. La canna è di bronzo autofrettato, una specialità austriaca; solo le ultime furono d'acciaio.
+"""
+
+[[sezioni]]
+titolo = "Che cosa può fare"
+testo = """
+Otto, dieci colpi al minuto con i serventi al completo, fino a 3.900 metri di quota. La velocità iniziale è bassa: la granata sale lenta e l'aereo ha il tempo di andarsene.
+"""
+
+[[sezioni]]
+titolo = "I serventi"
+testo = """
+Ognuno ha il suo compito: uno punta in direzione, uno in altezza, uno gradua la spoletta, uno carica, uno chiude l'otturatore, due portano le munizioni. Se ne manca uno gli altri lo sostituiscono, e il pezzo rallenta. Con quattro uomini in meno spara quattro colpi al minuto invece di otto.
+"""
+
+[[sezioni]]
+titolo = "Attaccarlo"
+testo = """
+Le mitragliatrici non rompono un cannone, ma allontanano gli uomini. I sacchi proteggono solo chi si abbassa. Una bomba nella piazzola fa saltare le cassette.
+"""

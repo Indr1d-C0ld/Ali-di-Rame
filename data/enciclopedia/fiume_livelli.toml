@@ -1,0 +1,39 @@
+titolo = "Le piene del Piave"
+occhiello = "QUANDO L'ACQUA DECIDE"
+capitolo = "Cielo e terreno"
+ordine = 50
+dati = [
+  ["Minimo, 9 giugno 1918", "0,07 m", "F"],
+  ["Massimo, 18 ottobre 1918", "3,80 m", "F"],
+  ["Corrente, livello estivo", "5,6 km/h", "F"],
+  ["Corrente, in piena", "16 km/h", "F"],
+]
+viste = [
+  { tipo = "luogo", che = "45.789 12.362", come = "1200 3400 0 19180607 12", testo = "Giugno 1918, in magra." },
+  { tipo = "luogo", che = "45.789 12.362", come = "1200 3400 0 19181018 12", testo = "18 ottobre 1918, tre metri e ottanta all'idrometro di Zenson." },
+]
+vedi = ["piave", "solstizio", "vittorio_veneto", "passerella", "segni"]
+fonti = [
+  "Livelli del Piave a Zenson, Ufficio idrografico, in una tesi dell'Università di Padova (docs/ricerca/08_meteo.md, M24)",
+  "Bollettini del Comando Supremo nella Gazzetta Ufficiale, 1917-1918 (docs/ricerca/08_meteo.md, M18)",
+  "Wikipedia, Second Battle of the Piave River: en.wikipedia.org/wiki/Second_Battle_of_the_Piave_River",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Il fiume cambiava la guerra più dei generali. Nella prima settimana di giugno del 1918 si passava a piedi; il 18, in mezzo alla battaglia, la piena portò via quasi tutti i ponti austro-ungarici e lasciò le truppe sulla riva sbagliata.
+"""
+
+[[sezioni]]
+titolo = "I numeri"
+testo = """
+I livelli vengono dall'idrometro di Zenson, giorno per giorno. Fra il 15 giugno e il 20 luglio l'idrometro era sulla linea del fuoco e nessuno lo leggeva: lì ho messo una stima, appoggiata ai racconti della battaglia.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+Una piena oltre un metro e venti spiana le buche nella ghiaia e si porta via i rottami rimasti nel greto.
+"""

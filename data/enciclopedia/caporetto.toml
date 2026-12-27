@@ -1,0 +1,35 @@
+titolo = "Caporetto e la linea del Piave"
+occhiello = "AUTUNNO 1917"
+capitolo = "Storia"
+ordine = 10
+dati = [
+  ["Squadriglie rimaste", "59, con 378 aerei", "F"],
+  ["Campi perduti", "22", "F"],
+]
+viste = [
+  { tipo = "tempo", come = "24 ott. 1917: attacco fra Plezzo e Tolmino, col gas alle due di notte | 30 ott.: l'ordine di ritirata | 10 nov.: la linea si ferma sul Piave e sul Grappa | 15 nov.: comincia la battaglia del Grappa | 23 dic.: finisce | 26 dic.: battaglia aerea di Istrana", testo = "Dodici settimane." },
+  { tipo = "carta", che = "45.80 12.25", come = "90", testo = "La linea su cui il fronte si fermò per undici mesi." },
+]
+vedi = ["piave", "grappa", "natale_1917", "solstizio"]
+fonti = [
+  "Wikipedia, Battle of Caporetto: en.wikipedia.org/wiki/Battle_of_Caporetto",
+  "Wikipedia, Corpo Aeronautico Militare: en.wikipedia.org/wiki/Corpo_Aeronautico_Militare",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Il 24 ottobre 1917 austro-ungarici e tedeschi sfondarono il fronte dell'Isonzo. In due settimane l'esercito italiano arretrò di oltre cento chilometri, fino al Piave.
+"""
+
+[[sezioni]]
+titolo = "In aria"
+testo = """
+L'aviazione perse ventidue campi e tutto quello che non si poté portare via. Restarono cinquantanove squadriglie con 378 aerei. I piloti volavano dalla mattina alla sera per vedere dov'era il nemico, mentre gli autocarri cercavano un prato nuovo dove aspettarli.
+"""
+
+[[sezioni]]
+titolo = "Il risultato"
+testo = """
+La linea nuova era più corta. L'inverno servì a rifare reparti, aerei e fiducia. Gli Hanriot arrivarono in quei mesi.
+"""

@@ -1,0 +1,51 @@
+titolo = "Bombe leggere"
+occhiello = "QUELLO CHE PORTANO I BIPOSTO"
+capitolo = "Armi"
+ordine = 60
+dati = [
+  ["SAML S.2", "40 kg: quattro da dieci", "F"],
+  ["Brandenburg C.I", "60 kg, o una da 80 e due da 10", "F"],
+]
+viste = [
+  { tipo = "ponte", che = "loro", come = "colpito", testo = "Una bomba fra le campate di un ponte di barche." },
+  { tipo = "aereo", che = "saml_s2", come = "campo", testo = "Le bombe stanno sotto la fusoliera del SAML." },
+]
+vedi = ["passerella", "colonna", "saml_s2", "brandenburg_c1", "brandenburg_c1_notte", "caproni_ca3"]
+fonti = [
+  "Wikipedia, SAML S.2: it.wikipedia.org/wiki/SAML_S.2",
+  "Wikipedia, Hansa-Brandenburg C.I (da Grosz, Haddow e Schiemer): en.wikipedia.org/wiki/Hansa-Brandenburg_C.I",
+  "Il Fronte del Cielo, solstizio, ultima estate, ricognizione: ilfrontedelcielo.it",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Dieci chili sono pochi per una casa e bastano per una campata di ponte, un autocarro, un gruppo di tende. A decidere è la precisione, e la precisione viene dalla quota.
+"""
+
+[[sezioni]]
+titolo = "Che cosa c'è dentro"
+testo = """
+Meno di un quinto del peso è esplosivo. Il resto è ghisa, e la ghisa è l'arma: si rompe in un paio di migliaia di schegge da pochi grammi. A cinque metri quasi nessuno ne esce illeso; a undici, uno su due; a trenta, pochi.
+
+Il cratere è piccolo: la spoletta scatta appena tocca, e la bomba scoppia sopra la terra, non dentro.
+"""
+
+[[sezioni]]
+titolo = "Mine e incendiarie"
+testo = """
+La mina ha l'involucro sottile e molto più esplosivo: poche schegge, un colpo d'aria forte, un cratere grande. Serve contro ponti, case e binari.
+
+L'incendiaria quasi non scoppia. Una piccola carica apre l'involucro, e quello che c'è dentro arde per qualche minuto dov'è caduto. In un prato non fa niente; accanto a una tenda, un hangar o un fusto di benzina basta. La pioggia la indebolisce, l'acqua del fiume la spegne. Quanto dura e fin dove arriva sono stime.
+
+Si sceglie il carico nell'ufficio ordini, alla voce delle bombe.
+"""
+
+[[sezioni]]
+titolo = "Come si sgancia"
+testo = """
+Una bomba lasciata a trecento metri tocca terra dopo quasi otto secondi. Nel frattempo ha continuato ad andare avanti come l'aereo, un po' frenata dall'aria: a centoquaranta all'ora sono circa trecento metri. Si sgancia molto prima di avere il bersaglio sotto.
+
+L'osservatore guarda dal finestrino e dà la correzione con la mano. Si passa lungo il ponte, mai di traverso: così un errore in avanti o indietro cade comunque sul bersaglio.
+"""

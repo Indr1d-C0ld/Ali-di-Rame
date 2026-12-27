@@ -1,0 +1,37 @@
+titolo = "Il temporale"
+occhiello = "LA TORRE CHE CAMMINA"
+capitolo = "Cielo e terreno"
+ordine = 40
+dati = [
+  ["Larghezza della torre", "3 - 8 km", "S"],
+  ["Altezza", "fino a 7 - 8 km sopra la base", "S"],
+  ["Pioggia sotto la cella", "fino a 38 mm all'ora", "S"],
+]
+viste = [
+  { tipo = "luogo", che = "45.70 12.45", come = "2300 16000 47 19180728 18", testo = "28 luglio 1918, le sei di sera: tronco, fianchi e incudine." },
+]
+vedi = ["cumuli", "struttura", "tempo_piave"]
+fonti = [
+  "Bollettini del Comando Supremo nella Gazzetta Ufficiale, 1917-1918 (docs/ricerca/08_meteo.md, M18)",
+  "A. Bott, Cavalry of the Clouds: gutenberg.org/ebooks/31211",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Nasce nei pomeriggi afosi, matura in mezz'ora, si scioglie e intanto cammina. Da lontano è una torre bianca con una cortina scura sotto; in cima il vento di quota la stira in un'incudine.
+"""
+
+[[sezioni]]
+titolo = "Vicino"
+testo = """
+Sotto la base l'aria cade insieme alla pioggia, davanti sale. Un'ala di legno e tela regge le raffiche solo se si va piano: chi ci entra in picchiata la perde.
+"""
+
+[[sezioni]]
+titolo = "Quel che manca"
+testo = """
+Lampi, tuoni e grandine non ci sono ancora.
+"""

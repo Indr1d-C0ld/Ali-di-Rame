@@ -1,0 +1,31 @@
+titolo = "Artigliere austro-ungarico"
+occhiello = "SERVENTE DELL'M 5/8"
+capitolo = "Uomini"
+ordine = 50
+dati = [
+  ["Serventi per pezzo", "sette", "S"],
+  ["Colpi al minuto", "8 al completo, 4 con quattro uomini in meno", "C"],
+]
+viste = [
+  { tipo = "uomo", che = "artigliere_au", testo = "Le mostrine rosse sono una stima." },
+  { tipo = "foto", che = "pezzo_contraereo.bmp 0.75", come = "K.u.k. Kriegspressequartier, 20 marzo 1918 · pubblico dominio", testo = "Serventi contraerei sul Piave: chi guarda, chi punta, chi aspetta col colpo in mano." },
+  { tipo = "mezzo", che = "cannone_8cm_m5_8", come = "servizio", testo = "Nella piazzola di sacchi." },
+]
+vedi = ["cannone_8cm_m5_8", "fante_au"]
+fonti = [
+  "austro-hungarian-army.co.uk, uniformi della fanteria",
+  "Wikipedia, 8 cm FK M. 5: en.wikipedia.org/wiki/8_cm_FK_M._5",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Sette uomini attorno a un cannone, dentro un cerchio di sacchi largo sei metri. Al fischio di allarme ognuno corre al suo posto; dal primo avviso al primo colpo passano una decina di secondi.
+"""
+
+[[sezioni]]
+titolo = "Sotto attacco"
+testo = """
+Se un aereo mitraglia la piazzola i serventi si abbassano dietro i sacchi e il pezzo tace. Poi riprendono, con chi è rimasto.
+"""

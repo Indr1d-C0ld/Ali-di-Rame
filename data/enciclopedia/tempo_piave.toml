@@ -1,0 +1,55 @@
+titolo = "Il tempo sul Piave"
+occhiello = "OGNI GIORNO IL SUO, DAL 1917 AL 1918"
+capitolo = "Cielo e terreno"
+ordine = 10
+dati = [
+  ["Minima e massima medie, gennaio", "-0,8 e 7,2 gradi", "F"],
+  ["Minima e massima medie, luglio", "17,8 e 28,7 gradi", "F"],
+  ["Giorni di nebbia in un anno", "73", "F"],
+  ["Giorni di pioggia in un anno", "84", "F"],
+]
+viste = [
+  { tipo = "luogo", che = "45.70 12.45", come = "1500 9000 330 19180621 14", testo = "21 giugno 1918, le due del pomeriggio: i cumuli del sole di giugno." },
+  { tipo = "luogo", che = "45.70 12.45", come = "500 2600 330 19171223 10", testo = "23 dicembre 1917: neve sulla pianura." },
+  { tipo = "luogo", che = "45.70 12.45", come = "600 3000 330 19171226 8", testo = "26 dicembre 1917, le otto: la nebbia di Santo Stefano." },
+]
+vedi = ["nebbia", "cumuli", "temporale", "piave", "istrana"]
+fonti = [
+  "Bollettini del Comando Supremo nella Gazzetta Ufficiale, 1917-1918 (docs/ricerca/08_meteo.md, M18)",
+  "H. Dalton, With British Guns in Italy (docs/ricerca/08_meteo.md, M7)",
+  "Wikipedia, stazione meteorologica di Treviso Sant'Angelo: it.wikipedia.org",
+  "Livelli del Piave a Zenson, Ufficio idrografico, in una tesi dell'Università di Padova (docs/ricerca/08_meteo.md, M24)",
+  "Sonnblick-Verein, annuario 1917-18: opac.geologie.ac.at",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Dal 24 ottobre 1917 al 4 novembre 1918 ogni giorno del simulatore ha il suo tempo. Dove i bollettini del Comando Supremo o i diari dicono com'era il cielo, si vola sotto quel cielo; negli altri giorni il tempo è sorteggiato fra quelli tipici del mese. Lo stesso giorno è sempre uguale.
+"""
+
+[[sezioni]]
+titolo = "Dentro la giornata"
+testo = """
+La temperatura sale e scende col sole, la nebbia si alza a metà mattina, il vento rinforza nel pomeriggio, i fronti arrivano e passano. Una sortita lunga può partire con un tempo e tornare con un altro.
+"""
+
+[[sezioni]]
+titolo = "Le medie"
+testo = """
+I numeri di questa pagina sono quelli di Treviso fra il 1971 e il 2000. La serie del 1917-18 non l'ho trovata: gli inverni di allora erano probabilmente un poco più freddi.
+"""
+
+[[sezioni]]
+titolo = "I servizi"
+testo = """
+Gli austro-ungarici avevano stazioni da campo che osservavano il cielo prima dell'alba, perché i piloti volevano i dati prima di partire. In Italia c'era dal 1913 un Regio Servizio Aerologico: come lavorasse al fronte non l'ho trovato.
+"""
+
+[[sezioni]]
+titolo = "Due orologi"
+testo = """
+Fra il 10 marzo e il 14 aprile 1918, e di nuovo fra il 16 settembre e il 6 ottobre, gli orologi italiani erano avanti di un'ora su quelli nemici, per l'ora legale. Il foglio degli ordini usa quella di chi vola.
+"""

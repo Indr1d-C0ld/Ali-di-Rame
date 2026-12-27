@@ -1,0 +1,36 @@
+titolo = "Pilota italiano"
+occhiello = "GIACCA DI CUOIO BRUNO"
+capitolo = "Uomini"
+ordine = 60
+dati = [
+  ["Giacca", "cuoio bruno", "F"],
+  ["Guanti, calzoni, gambali", "ricostruiti", "S"],
+]
+viste = [
+  { tipo = "uomo", che = "pilota_it", testo = "A terra, prima di salire." },
+  { tipo = "uomo", che = "pilota_it", come = "volto", testo = "Casco di cuoio e occhiali." },
+  { tipo = "cabina", che = "hanriot_hd1", testo = "Le sue mani, in volo." },
+]
+vedi = ["hanriot_hd1", "corpo", "assi_italiani", "paracadute"]
+fonti = [
+  "Asta Karinis, tenuta di volo italiana: onebid.gr",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+A tremila metri d'inverno ci sono venti gradi sotto zero, e un vento di centottanta all'ora. Cuoio, pelliccia, lana, grasso sulla faccia. Gli occhiali servono contro il vento e contro l'olio.
+"""
+
+[[sezioni]]
+titolo = "Il mestiere"
+testo = """
+La mano destra sulla barra e sul grilletto, la sinistra sul gas, i piedi sulla pedaliera, gli occhi fuori. Gli strumenti si guardano un attimo ogni tanto. Il motore si ascolta.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+Il corpo nell'abitacolo è intero: spalle, gomiti, polsi e dita si muovono con i comandi. Una ferita al braccio rende la barra pesante, una alla gamba lascia la pedaliera ferma. Il sangue perduto toglie prima la vista ai lati, poi i sensi.
+"""

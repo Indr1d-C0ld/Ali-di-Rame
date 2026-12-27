@@ -1,0 +1,33 @@
+# Joystick generico. Assi e tasti si contano da uno, come sull'apparecchio.
+nome = "Joystick generico"
+nota = "Per ogni leva che non ha un profilo suo: barra, torsione e manetta nell'ordine più comune. Se qualcosa non torna si riassegna in un momento."
+pad = false
+provato = false
+sagoma = "leva"
+vibrazione = 0.0
+usb = []
+parole = []
+
+[assi]
+rollio = { da = "asse 1 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+beccheggio = { da = "asse 2 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+imbardata = { da = "asse 3 +", zona = 0.08, curva = 0.35, corsa = 1.0 }
+manetta = { da = "asse 4 -", zona = 0.03, curva = 0.0, corsa = 1.0 }
+
+[tasti]
+fuoco = ["tasto 1"]
+taglia = ["tasto 2"]
+vista = ["tasto 3"]
+ginocchio = ["tasto 4"]
+bomba = ["tasto 5"]
+motore = ["tasto 6"]
+lento = ["tasto 7"]
+svelto = ["tasto 8"]
+automatico = ["tasto 9"]
+rientro = ["tasto 10"]
+posto = ["tasto 11"]
+rapporto = ["tasto 12"]
+sopra = ["cappello 1 su"]
+strumenti = ["cappello 1 giù"]
+sinistra = ["cappello 1 sinistra"]
+destra = ["cappello 1 destra"]

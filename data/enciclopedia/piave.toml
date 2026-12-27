@@ -1,0 +1,38 @@
+titolo = "Il Piave"
+occhiello = "IL FIUME DEL FRONTE, 1917-1918"
+capitolo = "Luoghi"
+ordine = 10
+dati = [
+  ["Linea del fronte", "dal 10 novembre 1917 al 24 ottobre 1918", "F"],
+]
+viste = [
+  { tipo = "carta", che = "45.775 12.32", come = "68 0", testo = "Il medio corso, da Nervesa a Ponte di Piave." },
+  { tipo = "foto", che = "passerella_schermata.bmp 0.75", come = "Imperial War Museum, Q 19079, giugno 1918 · pubblico dominio", testo = "Una passerella schermata, nel giugno 1918." },
+  { tipo = "luogo", che = "45.789 12.362", come = "1500 2600 0", testo = "Le Grave di Papadopoli e Cimadolmo, guardando a nord." },
+  { tipo = "luogo", che = "45.645 12.511", come = "1200 2200 20", testo = "A Fossalta il fiume si stringe fra gli argini e fa un'ansa." },
+]
+vedi = ["montello", "grappa", "passerella", "caporetto", "solstizio", "vittorio_veneto"]
+fonti = [
+  "Wikipedia, Battle of Caporetto: en.wikipedia.org/wiki/Battle_of_Caporetto",
+  "Wikipedia, Battaglia del solstizio: it.wikipedia.org/wiki/Battaglia_del_solstizio",
+  "Wikipedia, Battle of Vittorio Veneto: en.wikipedia.org/wiki/Battle_of_Vittorio_Veneto",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Sopra Ponte di Piave è largo anche un chilometro: ghiaia, canali che si dividono e si ritrovano, isole coperte di sterpi. Sotto Zenson diventa un fiume solo, stretto fra due argini. Per undici mesi è stato la linea del fronte.
+"""
+
+[[sezioni]]
+titolo = "Dall'alto"
+testo = """
+La ghiaia bianca si vede da trenta chilometri. È la strada più facile per chi si è perso: a ovest italiani, a est austro-ungarici. Il sole la fa brillare, e chi vola basso contro quel fondo si vede bene.
+"""
+
+[[sezioni]]
+titolo = "La carta"
+testo = """
+Le coordinate del simulatore sono state messe a mano, a memoria di carte: possono sbagliare di alcune centinaia di metri.
+"""

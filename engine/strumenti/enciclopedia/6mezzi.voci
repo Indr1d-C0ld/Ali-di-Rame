@@ -1,0 +1,65 @@
+@@ fiat_18bl | Fiat 18 BL | L'AUTOCARRO DELL'ESERCITO ITALIANO | Mezzi | 10 | mezzi/fiat_18bl
+V: mezzo | fiat_18bl |  | Il 18 BL carico, col telone tirato.
+V: foto | colonna_18bl.bmp 0.95 | Autore ignoto, 1915-1918 · pubblico dominio | Una colonna di 18 BL carica di tavole, su una strada di montagna.
+V: mezzo | fiat_18bl | truppa | Lo stesso, con i soldati sul cassone.
+V: mezzo | fiat_18bl | servizio | In moto. Invio per ingrandire e sentirlo.
+R: colonna autiere_it autocannone_75_27_ck
+F: f18 doss
+# 
+Tre tonnellate e mezzo di carico a venticinque chilometri all'ora, con quattro marce e la trasmissione a catena. Entrò in servizio nel 1915, e nel settembre 1918 l'esercito ne aveva più di cinquemila, contando anche la versione BLR.
+Nei giorni di Caporetto e in quelli del Solstizio furono gli autocarri a spostare le divisioni di riserva da un capo all'altro del fronte.
+# Com'è fatto
+Un telaio di longheroni d'acciaio, un quattro cilindri da trentotto cavalli davanti, un cambio pesante in mezzo, e due catene in vista che portano la forza alle ruote di dietro. Le ruote hanno gomme piene: niente da forare, ma ogni buca arriva alla schiena.
+Il parabrezza non c'è. L'autiere sta all'aria con un giaccone di pelle.
+# Come si ferma
+I colpi nel radiatore lo fermano dopo qualche chilometro. Un colpo nel serbatoio, sotto il sedile, può incendiarlo. Una bomba da dieci chili a tre metri gli toglie fiancate, telone, ruote; a mezzo metro ne resta il telaio.
+# Che cosa è stimato
+Tara, serbatoio, misure delle ruote, colore, scritte e targa: di questi non ho trovato una fonte.
+
+@@ autocannone_75_27_ck | Autocannone da 75/27 C.K. | CANNONE KRUPP SU AUTOCARRO ITALA X | Mezzi | 20 | mezzi/autocannone_75_27_ck
+V: mezzo | autocannone_75_27_ck |  | L'Itala X con le sponde abbassate, pronta a sparare.
+V: mezzo | autocannone_75_27_ck | servizio | Il pezzo in azione.
+V: grafico | quote |  | Arriva a 4.600 metri.
+R: artigliere_it tiro_contraereo fiat_18bl
+F: av ck cance ckwt
+# 
+Un cannone contraereo che si sposta da solo. Arriva, abbassa i martinetti, allarga le sponde che diventano una piattaforma, e in pochi minuti spara. Quando il fronte si muove, si muove anche lui. Dal settembre 1915 lo montarono sull'Itala X.
+# In azione
+Quindici colpi al minuto con due caricatori che si alternano. Quasi cento granate a bordo, davanti e dietro. Nessuno scudo: gli otto uomini stanno in piedi, allo scoperto, in cima a un camion.
+# Dove le fonti non bastano
+Dell'Itala X non ho trovato misure, pesi né dati del motore: sono stime. Su quale camion fosse montato il pezzo le fonti litigano: una italiana dice Itala X e Fiat 18 BL, una inglese dice Lancia 1Z. Il numero dei serventi e dei colpi viene da un forum di appassionati.
+
+@@ colonna | La colonna in marcia | AUTOCARRI E UOMINI SULLA STRADA | Mezzi | 30
+V: uomo | fante_it | marcia | Fanti in marcia: se un aereo si avvicina si buttano nei fossi.
+V: foto | colonna_18bl.bmp 0.3 | Autore ignoto, 1915-1918 · pubblico dominio | Autocarri a distanza regolare: dall'alto una colonna si riconosce così.
+V: uomo | fante_au | marcia | Una colonna austro-ungarica.
+V: mezzo | fiat_18bl |  | Un autocarro sulla strada.
+R: ambulanza fiat_18bl fante_au fante_it bombe
+F: mod doss
+# 
+Di giorno, vicino al fronte, una strada bianca con della polvere sopra si vede da dieci chilometri. Per questo si marciava di notte, o distanziati, o dietro stuoie appese ai pali.
+# Attaccarla
+Lungo la strada, mai di traverso: così ogni colpo ha dietro un altro bersaglio. Una passata sola, bassa e veloce. Alla seconda gli uomini sono già nei fossi e sparano: un fucile da solo non fa paura, cinquanta sì.
+# Il primo autocarro
+Fermando quello di testa si ferma la colonna. Gli altri devono uscire dalla strada o aspettare.
+
+@@ ambulanza | Fiat 15 ter, ambulanza | LA SEZIONE DI SANITÀ IN VIAGGIO | Mezzi | 15 | mezzi/fiat_15ter_sanita
+D: Motore | quattro cilindri, 4,4 litri | F
+D: Barelle | quattro o sei | F
+D: Per ogni sezione di sanità | due ambulanze | F
+D: In servizio nel 1918 | da 710 a un migliaio, secondo la fonte | F
+D: Tinta della carrozzeria | grigioverde | S
+V: mezzo | fiat_15ter_sanita |  | L'ambulanza: furgone chiuso, prese d'aria a persiana, la croce sui fianchi, dietro e sul tetto.
+V: mezzo | fiat_15ter_sanita | servizio | In moto. Invio per ingrandire e sentirla.
+V: retro | ospedale nostra |  | Dove arriva: un ospedale da campo.
+R: ospedale_da_campo colonna autiere_it fiat_18bl
+F: z1 z2 z3
+# 
+Un autocarro leggero col furgone chiuso. Dentro, le barelle stavano appese a cinghie: caricarle poteva richiedere un quarto d'ora. I volontari britannici che la guidavano accanto alle loro la trovarono scomoda per i feriti, e imbattibile in salita.
+# La croce
+Una fotografia del maggio 1916 mostra un grande riquadro bianco con la croce rossa sul tetto dei camion di un'unità chirurgica. Dall'alto è l'unico segno che si riconosca, e solo volando bassi. Non tutti i mezzi l'avevano.
+# Non è un bersaglio
+La Convenzione di Ginevra del 1906 la protegge. Nelle colonne viaggia in coda, staccata dalle altre. Chi la colpisce lo ritrova nel rapporto, e perde più di quanto la colonna gli abbia dato.
+# Dall'altra parte
+Che marca di ambulanze a motore usassero gli austro-ungarici sul Piave non siamo riusciti a trovarlo. Per questo non ne abbiamo messe.
+

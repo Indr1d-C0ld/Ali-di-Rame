@@ -1,0 +1,874 @@
+# I reparti che volavano fra l'Altopiano e il mare, dal 10 novembre 1917 al 4 novembre 1918, e i piloti che le fonti nominano.
+# Fonti: docs/ricerca/09_assi_gradi_tattiche.md (caccia, piloti, ritmi), 10_aerei_equipaggi.md (tipi), 11_reparti_ricognizione_bombardamento.md (gli altri reparti, vittorie al 9 novembre 1917).
+# Mancano, e si dice: le squadriglie tedesche (fino a marzo 1918), quelle francesi, i reparti di Marina, chi volava solo sul Trentino occidentale o dal Bresciano.
+
+# --- i tipi. vel: km/h, massima vicino a terra. forza: quanto vale in un combattimento fra caccia, 1 = Hanriot [S]. dietro: la difesa di chi siede dietro [S]. modello: la scheda, se si può già costruire
+[tipi]
+hanriot_hd1 = { nome = "Hanriot HD.1", vel = 183, forza = 1.00, modello = "hanriot_hd1" }
+spad7 = { nome = "SPAD VII", vel = 193, forza = 1.05, modello = "spad7" }
+spad13 = { nome = "SPAD XIII", vel = 215, forza = 1.18, modello = "spad13" }
+nieuport27 = { nome = "Nieuport 27", vel = 180, forza = 0.92 }
+camel = { nome = "Sopwith Camel", vel = 185, forza = 1.20, modello = "sopwith_camel" }
+bristol = { nome = "Bristol F.2b", vel = 195, forza = 0.95, dietro = 0.75, posti = 2 }
+re8 = { nome = "RE.8", vel = 160, dietro = 0.45, posti = 2 }
+saml_s2 = { nome = "SAML S.2", vel = 160, dietro = 0.45, posti = 2, modello = "saml_s2" }
+sp3 = { nome = "SP.3", vel = 145, dietro = 0.05, posti = 2 }
+sia7b = { nome = "SIA 7B", vel = 187, dietro = 0.40, posti = 2 }
+pomilio_pe = { nome = "Pomilio PE", vel = 190, dietro = 0.45, posti = 2 }
+sva = { nome = "SVA 5", vel = 225, forza = 0.55 }
+caproni3 = { nome = "Caproni Ca.3", vel = 140, dietro = 0.60, posti = 4, modello = "caproni_ca3" }
+albatros_d3 = { nome = "Albatros D.III (Oef)", vel = 187, forza = 1.00, modello = "albatros_d3_oef153" }
+phonix_d1 = { nome = "Phönix D.I", vel = 178, forza = 0.92, modello = "phonix_d1" }
+nieuport11 = { nome = "Nieuport 11", vel = 155, forza = 0.70, modello = "nieuport11" }
+phonix_d2 = { nome = "Phönix D.II", vel = 185, forza = 1.00, modello = "phonix_d2" }
+aviatik_d1 = { nome = "Aviatik (Berg) D.I", vel = 190, forza = 1.00, modello = "aviatik_d1" }
+brandenburg_c1 = { nome = "Brandenburg C.I", vel = 160, dietro = 0.50, posti = 2, modello = "brandenburg_c1" }
+brandenburg_c1_notte = { nome = "Brandenburg C.I notturno", vel = 155, dietro = 0.45, posti = 2, kg = 200, notte = true, modello = "brandenburg_c1_notte" }
+ufag_c1 = { nome = "UFAG C.I", vel = 190, dietro = 0.50, posti = 2, modello = "ufag_c1" }
+phonix_c1 = { nome = "Phönix C.I", vel = 175, dietro = 0.62, posti = 2, modello = "phonix_c1" }      # senza deriva, chi sta dietro spara quasi dappertutto [F]
+
+# --- i campi che la carta del teatro non ha ancora. Posizioni dei paesi, a memoria [S]
+[campi]
+"S. Pietro in Gu" = [45.608, 11.672]
+"Sovizzo" = [45.527, 11.447]
+"Castelgomberto" = [45.586, 11.397]
+"Isola di Carturo" = [45.570, 11.712]
+"Nove di Bassano" = [45.723, 11.682]
+"Quinto di Treviso" = [45.645, 12.165]
+"Grossa" = [45.545, 11.640]
+"Padova" = [45.396, 11.848]
+"San Pelagio" = [45.300, 11.800]
+"Fossalunga" = [45.705, 12.045]
+"Malcontenta" = [45.425, 12.200]
+"Limbraga" = [45.677, 12.268]
+"Arquà Petrarca" = [45.270, 11.718]
+"Tessera" = [45.505, 12.330]
+"Pergine" = [46.062, 11.238]
+"Romagnano" = [46.010, 11.105]
+"Ospedaletto" = [46.045, 11.555]
+"Grigno" = [46.016, 11.630]
+"Santa Giustina" = [46.083, 12.043]
+"Aviano" = [46.032, 12.596]
+"Portogruaro" = [45.795, 12.830]
+"Torresella" = [45.812, 12.880]
+"Pianzano" = [45.915, 12.385]
+"Casarsa" = [45.955, 12.842]
+"Colle Umberto" = [45.943, 12.345]
+"Godega" = [45.928, 12.398]
+"Mansuè" = [45.822, 12.540]
+"Pordenone" = [45.957, 12.660]
+"San Vendemiano" = [45.892, 12.345]
+"Corbolone" = [45.762, 12.760]
+"Pramaggiore" = [45.812, 12.735]
+"Pinzano" = [46.182, 12.945]
+"Cordenons" = [45.990, 12.705]
+"San Vito" = [45.915, 12.856]
+
+# --- i settori del fronte, dalla foce in su: da qui a lì lungo la linea della carta
+[settori]
+mare = [[45.531, 12.735], [45.667, 12.512]]
+piave = [[45.667, 12.512], [45.775, 12.345]]
+montello = [[45.775, 12.345], [45.862, 12.020]]
+grappa = [[45.862, 12.020], [45.872, 11.765]]
+altopiano = [[45.872, 11.765], [45.858, 11.550]]
+
+# --- i reparti. voli: decolli al giorno in media sull'anno. settore: dove lavora di solito
+# caccia italiani: 4,4 al giorno la 70ª, 8 la 76ª [F]; gli altri 5 [S]
+[[reparto]]
+sigla = "70a"
+nome = "70ª Squadriglia"
+parte = "it"
+compito = "caccia"
+settore = "montello"
+piloti = 16
+voli = 4.4
+campi = [["1917-11-10", "Istrana"], ["1918-01-18", "S. Pietro in Gu"], ["1918-03-14", "Istrana"], ["1918-05-21", "Gazzo"]]
+aerei = [["1917-11-10", "hanriot_hd1"]]
+comando = [["1917-11-10", "Buzzi"], ["1917-12-02", "Fougier"], ["1918-02-01", "Lombard"], ["1918-03-26", "Sequi"], ["1918-07-24", "Paldaoff"]]
+[[reparto]]
+sigla = "71a"
+nome = "71ª Squadriglia"
+parte = "it"
+compito = "caccia"
+settore = "altopiano"
+piloti = 14
+voli = 4.5
+campi = [["1917-11-23", "Sovizzo"], ["1918-05-15", "Castelgomberto"]]
+aerei = [["1917-11-23", "spad7"]]
+misti = [["1918-09-15", "spad13", 0.20]]       # tre il 20 ottobre [F A19]; il giorno è [S]
+comando = [["1917-11-23", "Notari"], ["1918-01-05", "Palli (71ª)"], ["1918-03-01", "Anesini"], ["1918-07-01", "Breglia"]]
+[[reparto]]
+sigla = "76a"
+nome = "76ª Squadriglia"
+parte = "it"
+compito = "caccia"
+settore = "grappa"
+piloti = 17
+voli = 8.0
+campi = [["1917-11-10", "Istrana"], ["1918-02-02", "Isola di Carturo"], ["1918-02-17", "Casoni"]]
+aerei = [["1917-11-10", "hanriot_hd1"]]
+comando = [["1917-11-10", "De Bernardi"], ["1918-09-09", "Notari"]]
+[[reparto]]
+sigla = "77a"
+nome = "77ª Squadriglia"
+parte = "it"
+compito = "caccia"
+settore = "piave"
+piloti = 15
+voli = 5.0
+campi = [["1917-11-10", "Marcon"]]
+aerei = [["1917-11-10", "spad7"]]
+misti = [["1917-11-10", "nieuport11", 0.07], ["1918-09-15", "spad13", 0.20]]       # il Nieuport 11 di Ancillotto [F]; fin quando sia rimasto non si sa, la quota è [S, dossier 33]. Tre XIII il 20 ottobre [F A19]; il giorno è [S]
+comando = [["1917-11-10", "Croce"], ["1918-02-01", "Marazzani"], ["1918-08-10", "Serafini"]]
+[[reparto]]
+sigla = "78a"
+nome = "78ª Squadriglia"
+parte = "it"
+compito = "caccia"
+settore = "montello"
+piloti = 16
+voli = 5.5
+campi = [["1917-11-10", "Istrana"], ["1918-03-18", "S. Luca"]]
+aerei = [["1917-11-10", "hanriot_hd1"]]
+comando = [["1917-11-12", "Riva"]]
+[[reparto]]
+sigla = "79a"
+nome = "79ª Squadriglia"
+parte = "it"
+compito = "caccia"
+settore = "montello"
+piloti = 15
+voli = 5.0
+campi = [["1917-11-10", "Nove di Bassano"], ["1918-03-18", "S. Luca"]]
+aerei = [["1917-11-10", "nieuport27"]]
+comando = [["1917-12-03", "Mazzini"], ["1918-09-03", "Mossi"], ["1918-10-03", "Freddi Cavallotti"]]
+[[reparto]]
+sigla = "80a"
+nome = "80ª Squadriglia"
+parte = "it"
+compito = "caccia"
+settore = "mare"
+piloti = 14
+voli = 4.5
+campi = [["1917-11-10", "Marcon"]]
+aerei = [["1917-11-10", "hanriot_hd1"]]
+comando = [["1917-11-10", "Da Barberino"], ["1918-03-01", "Sambonet"], ["1918-08-01", "Pierro"]]
+[[reparto]]
+sigla = "81a"
+nome = "81ª Squadriglia"
+parte = "it"
+compito = "caccia"
+settore = "grappa"
+piloti = 16
+voli = 5.5
+campi = [["1917-11-10", "Istrana"], ["1918-02-02", "Isola di Carturo"], ["1918-02-17", "Casoni"]]
+aerei = [["1917-11-10", "hanriot_hd1"]]
+comando = [["1917-11-10", "Zoboli"], ["1918-03-25", "Mazzucco"]]
+[[reparto]]
+sigla = "82a"
+nome = "82ª Squadriglia"
+parte = "it"
+compito = "caccia"
+settore = "montello"
+piloti = 14
+voli = 4.0
+campi = [["1917-11-10", "Istrana"]]          # dopo l'inverno le fonti lette non dicono dove [S]
+aerei = [["1917-11-10", "hanriot_hd1"]]
+[[reparto]]
+sigla = "91a"
+nome = "91ª Squadriglia"
+parte = "it"
+compito = "caccia"
+settore = "piave"
+piloti = 14
+voli = 6.0
+campi = [["1917-11-10", "Padova"], ["1918-03-11", "Quinto di Treviso"]]
+aerei = [["1917-11-10", "spad7"], ["1918-08-01", "spad13"]]
+misti = [["1917-11-10", "spad13", 0.35], ["1918-08-01", "spad7", 0.30]]      # i due tipi insieme: il XIII dall'autunno 1917, il VII ancora il 19 giugno 1918 [F]; le quote sono [S]
+comando = [["1917-11-10", "Baracca"], ["1918-06-21", "Ruffo di Calabria"], ["1918-09-19", "Ranza"]]
+
+# --- britannici: quattro pattuglie al giorno da quattro a sei caccia in tutto [F]
+[[reparto]]
+sigla = "28"
+nome = "28 Squadron"
+parte = "gb"
+compito = "caccia"
+settore = "piave"
+piloti = 18
+voli = 7.0
+campi = [["1917-11-28", "Grossa"], ["1918-10-22", "Limbraga"]]
+aerei = [["1917-11-28", "camel"]]
+[[reparto]]
+sigla = "45"
+nome = "45 Squadron"
+parte = "gb"
+compito = "caccia"
+settore = "montello"
+piloti = 18
+voli = 7.0
+fine = "1918-09-20"
+campi = [["1917-12-18", "Istrana"], ["1918-03-15", "Grossa"]]
+aerei = [["1917-12-18", "camel"]]
+[[reparto]]
+sigla = "66"
+nome = "66 Squadron"
+parte = "gb"
+compito = "caccia"
+settore = "altopiano"
+piloti = 18
+voli = 7.0
+campi = [["1917-12-10", "Grossa"], ["1918-03-15", "S. Pietro in Gu"]]
+aerei = [["1917-12-10", "camel"]]
+[[reparto]]
+sigla = "139"
+nome = "139 Squadron"
+parte = "gb"
+compito = "ricognizione"
+settore = "altopiano"
+piloti = 14
+voli = 5.0
+campi = [["1918-07-03", "Villaverla"], ["1918-10-09", "Grossa"]]
+aerei = [["1918-07-03", "bristol"]]
+comando = [["1918-07-14", "Barker"]]
+[[reparto]]
+sigla = "34"
+nome = "34 Squadron"
+parte = "gb"
+compito = "ricognizione"
+settore = "altopiano"
+piloti = 14
+voli = 4.0
+campi = [["1917-11-28", "Istrana"], ["1918-03-15", "Villaverla"], ["1918-10-22", "S. Luca"]]
+aerei = [["1917-11-28", "re8"]]
+[[reparto]]
+sigla = "42"
+nome = "42 Squadron"
+parte = "gb"
+compito = "ricognizione"
+settore = "montello"
+piloti = 14
+voli = 4.0
+fine = "1918-03-10"
+campi = [["1917-12-10", "Istrana"]]
+aerei = [["1917-12-10", "re8"]]
+
+# --- ricognizione italiana: fra 170 e 290 voli in tutto il 1918 [F debole]
+[[reparto]]
+sigla = "115a"
+nome = "115ª Squadriglia"
+parte = "it"
+compito = "ricognizione"
+settore = "montello"
+piloti = 11
+voli = 0.9
+campi = [["1917-11-10", "Nove di Bassano"], ["1917-12-08", "S. Pietro in Gu"], ["1918-03-18", "S. Luca"], ["1918-08-05", "Fossalunga"]]
+aerei = [["1917-11-10", "saml_s2"]]
+comando = [["1917-12-08", "Pascale"], ["1918-09-14", "Botta"]]
+[[reparto]]
+sigla = "114a"
+nome = "114ª Squadriglia"
+parte = "it"
+compito = "ricognizione"
+settore = "montello"
+piloti = 11
+voli = 0.8
+campi = [["1917-11-10", "Casoni"], ["1918-02-17", "Isola di Carturo"], ["1918-02-26", "San Pelagio"], ["1918-03-30", "Istrana"]]
+aerei = [["1917-11-10", "saml_s2"], ["1918-07-15", "pomilio_pe"]]
+comando = [["1917-11-10", "Forquet"], ["1918-03-01", "Fossombroni"]]
+[[reparto]]
+sigla = "118a"
+nome = "118ª Squadriglia"
+parte = "it"
+compito = "ricognizione"
+settore = "piave"
+piloti = 10
+voli = 0.7
+campi = [["1917-11-10", "Padova"], ["1917-11-27", "Marcon"], ["1918-03-20", "Istrana"]]
+aerei = [["1917-11-10", "saml_s2"], ["1918-07-10", "pomilio_pe"]]
+comando = [["1917-11-15", "Mutti"], ["1918-06-23", "Bardella"], ["1918-10-23", "Stefani"]]
+[[reparto]]
+sigla = "113a"
+nome = "113ª Squadriglia"
+parte = "it"
+compito = "ricognizione"
+settore = "grappa"
+piloti = 8
+voli = 0.8
+fine = "1918-02-28"                       # poi a Medole, lontano
+campi = [["1917-11-11", "Casoni"]]
+aerei = [["1917-11-11", "saml_s2"]]
+comando = [["1917-11-11", "Paroli"]]
+[[reparto]]
+sigla = "139a"
+nome = "139ª Squadriglia"
+parte = "it"
+compito = "ricognizione"
+settore = "altopiano"
+piloti = 8
+voli = 0.6
+fine = "1918-07-13"
+campi = [["1917-11-10", "Nove di Bassano"], ["1917-12-14", "S. Pietro in Gu"], ["1918-03-15", "S. Luca"], ["1918-07-01", "Villaverla"]]
+aerei = [["1917-11-10", "pomilio_pe"]]
+comando = [["1917-12-14", "Giannini"], ["1918-01-10", "Manzini"]]
+[[reparto]]
+sigla = "22a"
+nome = "22ª Squadriglia"
+parte = "it"
+compito = "ricognizione"
+settore = "montello"
+piloti = 8
+voli = 0.8
+campi = [["1917-11-10", "Istrana"], ["1918-02-25", "Casoni"], ["1918-05-15", "Istrana"]]
+aerei = [["1917-11-10", "sp3"], ["1918-02-15", "sia7b"], ["1918-06-24", "pomilio_pe"]]
+comando = [["1917-11-10", "Lodi"], ["1917-12-20", "Volontè"], ["1918-07-12", "Faccenda"]]
+[[reparto]]
+sigla = "23a"
+nome = "23ª Squadriglia"
+parte = "it"
+compito = "ricognizione"
+settore = "montello"
+piloti = 11
+voli = 0.8
+campi = [["1917-11-10", "Marcon"], ["1918-05-25", "Istrana"]]
+aerei = [["1917-11-10", "sp3"], ["1918-02-15", "pomilio_pe"]]
+comando = [["1917-11-20", "Simoncelli"], ["1918-07-30", "Valsecchi"], ["1918-09-06", "Borla"], ["1918-10-26", "Capuzzo"]]
+[[reparto]]
+sigla = "28a"
+nome = "28ª Squadriglia"
+parte = "it"
+compito = "ricognizione"
+settore = "mare"
+piloti = 9
+voli = 0.9
+campi = [["1917-11-10", "Marcon"], ["1918-07-24", "Malcontenta"]]
+aerei = [["1917-11-10", "sp3"], ["1918-02-03", "sia7b"], ["1918-07-05", "pomilio_pe"]]
+comando = [["1917-12-15", "Valsecchi"], ["1917-12-28", "Bardella"], ["1918-04-04", "Russo"]]
+[[reparto]]
+sigla = "33a"
+nome = "33ª Squadriglia"
+parte = "it"
+compito = "ricognizione"
+settore = "altopiano"
+piloti = 9
+voli = 0.8
+campi = [["1917-11-12", "S. Pietro in Gu"], ["1917-12-13", "Nove di Bassano"], ["1918-03-15", "S. Pietro in Gu"]]
+aerei = [["1917-11-12", "sp3"]]
+[[reparto]]
+sigla = "36a"
+nome = "36ª Squadriglia"
+parte = "it"
+compito = "ricognizione"
+settore = "grappa"
+piloti = 8
+voli = 0.8
+campi = [["1917-11-10", "Istrana"], ["1918-02-25", "Casoni"]]
+aerei = [["1917-11-10", "sp3"], ["1917-11-28", "sia7b"], ["1918-06-28", "pomilio_pe"]]
+comando = [["1917-12-10", "Gori"], ["1918-10-01", "Robino"]]
+[[reparto]]
+sigla = "38a"
+nome = "38ª Squadriglia"
+parte = "it"
+compito = "ricognizione"
+settore = "mare"
+piloti = 10
+voli = 1.0
+campi = [["1917-11-10", "Tessera"], ["1918-05-28", "Malcontenta"]]
+aerei = [["1917-11-10", "sia7b"], ["1918-06-28", "pomilio_pe"]]
+comando = [["1917-11-15", "Rizzani"], ["1918-07-07", "Panizzera"], ["1918-10-25", "Colombo"]]
+
+# --- bombardieri: quattro o sette uomini per aereo, qui si contano i piloti [S]
+[[reparto]]
+sigla = "1C"
+nome = "1ª Squadriglia Caproni"
+parte = "it"
+compito = "bombardamento"
+settore = "piave"
+piloti = 8
+voli = 0.5
+campi = [["1917-11-10", "San Pelagio"]]
+aerei = [["1917-11-10", "caproni3"]]
+comando = [["1917-11-23", "Pagliano"], ["1917-12-30", "Taramelli"], ["1918-10-20", "Lucherini"]]
+[[reparto]]
+sigla = "7C"
+nome = "7ª Squadriglia Caproni"
+parte = "it"
+compito = "bombardamento"
+settore = "piave"
+piloti = 8
+voli = 0.4
+campi = [["1918-01-04", "Padova"], ["1918-07-22", "Arquà Petrarca"]]
+aerei = [["1918-01-04", "caproni3"]]
+comando = [["1918-01-04", "Aliquò Mazzei"]]
+[[reparto]]
+sigla = "87a"
+nome = "87ª Squadriglia «Serenissima»"
+parte = "it"
+compito = "lontana"
+settore = "piave"
+piloti = 8
+voli = 0.8
+campi = [["1918-05-20", "San Pelagio"]]
+aerei = [["1918-05-20", "sva"]]
+comando = [["1918-05-20", "Masprone"], ["1918-09-07", "Palli"]]
+
+# --- caccia austro-ungarici: di solito non più di otto piloti [F]; voli al giorno mai trovati, tre [S]
+[[reparto]]
+sigla = "3J"
+nome = "Flik 3/J"
+parte = "au"
+compito = "caccia"
+settore = "altopiano"
+piloti = 8
+voli = 3.0
+campi = [["1918-02-01", "Romagnano"]]
+aerei = [["1918-02-01", "albatros_d3"]]
+comando = [["1918-06-09", "Navratil"]]
+[[reparto]]
+sigla = "9J"
+nome = "Flik 9/J"
+parte = "au"
+compito = "caccia"
+settore = "altopiano"
+piloti = 8
+voli = 3.0
+campi = [["1918-02-01", "Ospedaletto"]]
+aerei = [["1918-02-01", "phonix_d1"], ["1918-06-15", "aviatik_d1"]]
+misti = [["1918-05-15", "phonix_d2", 0.30]]      # Schreier col 122.12 a Ospedaletto [F, dossier 31]; giorno e quota sono [S]
+comando = [["1918-02-01", "Heyrowsky"], ["1918-07-01", "Stec"]]
+[[reparto]]
+sigla = "14J"
+nome = "Flik 14/J"
+parte = "au"
+compito = "caccia"
+settore = "grappa"
+piloti = 8
+voli = 3.0
+campi = [["1918-07-01", "Casona di Feltre"], ["1918-10-15", "Santa Giustina"]]
+aerei = [["1918-07-01", "phonix_d1"]]
+misti = [["1918-07-01", "phonix_d2", 0.40]]      # Urban muore il 17 luglio 1918 sul 20.22, il prototipo del D.II [F, dossier 31]; la quota è [S]
+comando = [["1918-07-01", "Stanger (Flik 14)"]]
+[[reparto]]
+sigla = "30J"
+nome = "Flik 30/J"
+parte = "au"
+compito = "caccia"
+settore = "montello"
+piloti = 8
+voli = 3.0
+campi = [["1917-12-10", "Aviano"], ["1918-06-10", "S. Pietro in Campo"], ["1918-10-15", "Santa Giustina"]]
+aerei = [["1917-12-10", "albatros_d3"], ["1918-06-10", "phonix_d1"]]
+misti = [["1918-08-20", "phonix_d2", 0.45]]      # quelli della 68/J, passati qui dopo il rinforzo [F, dossier 31]; giorno e quota sono [S]
+comando = [["1917-12-10", "Froreich"], ["1918-04-01", "Kruk"], ["1918-08-01", "Fischer"]]
+[[reparto]]
+sigla = "41J"
+nome = "Flik 41/J"
+parte = "au"
+compito = "caccia"
+settore = "piave"
+piloti = 9
+voli = 4.0
+campi = [["1917-11-10", "Torresella"], ["1918-02-01", "Portobuffolè"]]
+aerei = [["1917-11-10", "albatros_d3"]]
+comando = [["1917-11-10", "Brumowski"]]
+[[reparto]]
+sigla = "42J"
+nome = "Flik 42/J"
+parte = "au"
+compito = "caccia"
+settore = "piave"
+piloti = 9
+voli = 4.0
+campi = [["1917-11-12", "Pianzano"], ["1918-01-15", "Motta di Livenza"], ["1918-06-25", "Casarsa"]]
+aerei = [["1917-11-12", "albatros_d3"], ["1918-07-15", "phonix_d2"]]
+comando = [["1917-11-12", "Háry"], ["1918-03-01", "Újváry"], ["1918-08-01", "Kenzian"]]
+[[reparto]]
+sigla = "51J"
+nome = "Flik 51/J"
+parte = "au"
+compito = "caccia"
+settore = "piave"
+piloti = 10
+voli = 4.0
+campi = [["1917-11-15", "Gajarine"], ["1918-01-15", "Ghirano"]]
+aerei = [["1917-11-15", "albatros_d3"]]
+comando = [["1917-11-15", "Froreich"], ["1918-01-10", "Fiala"], ["1918-09-15", "Rudorfer"]]
+[[reparto]]
+sigla = "55J"
+nome = "Flik 55/J"
+parte = "au"
+compito = "caccia"
+settore = "altopiano"
+piloti = 9
+voli = 3.5
+campi = [["1917-11-10", "Pergine"]]
+aerei = [["1917-11-10", "albatros_d3"], ["1918-05-10", "phonix_d2"]]
+comando = [["1917-11-10", "Maier"], ["1918-08-01", "Hebra"]]
+[[reparto]]
+sigla = "56J"
+nome = "Flik 56/J"
+parte = "au"
+compito = "caccia"
+settore = "montello"
+piloti = 8
+voli = 3.0
+campi = [["1917-12-01", "Casona di Feltre"], ["1918-02-15", "S. Fior"]]
+aerei = [["1917-12-01", "albatros_d3"], ["1918-07-01", "aviatik_d1"]]
+comando = [["1917-12-01", "Ellner"], ["1918-04-01", "Oancea"], ["1918-08-01", "Fekete"]]
+[[reparto]]
+sigla = "60J"
+nome = "Flik 60/J"
+parte = "au"
+compito = "caccia"
+settore = "grappa"
+piloti = 8
+voli = 3.5
+campi = [["1917-12-28", "Grigno"], ["1918-03-15", "Casona di Feltre"], ["1918-10-15", "Santa Giustina"]]
+aerei = [["1917-12-28", "phonix_d1"], ["1918-05-05", "aviatik_d1"]]
+misti = [["1918-05-15", "phonix_d2", 0.25]]      # fra i reparti che ebbero il D.II [F, dossier 31]; giorno e quota sono [S]
+comando = [["1917-12-28", "Linke-Crawford"], ["1918-08-01", "Tilscher"]]
+[[reparto]]
+sigla = "61J"
+nome = "Flik 61/J"
+parte = "au"
+compito = "caccia"
+settore = "mare"
+piloti = 8
+voli = 3.5
+campi = [["1917-11-18", "Motta di Livenza"], ["1918-05-01", "Ghirano"]]
+aerei = [["1917-11-18", "albatros_d3"]]
+comando = [["1917-12-20", "Strohschneider"], ["1918-03-22", "Hautzmayer"]]
+[[reparto]]
+sigla = "63J"
+nome = "Flik 63/J"
+parte = "au"
+compito = "caccia"
+settore = "mare"
+piloti = 8
+voli = 3.0
+campi = [["1917-12-01", "Portogruaro"], ["1918-06-20", "Motta di Livenza"], ["1918-09-10", "Portobuffolè"]]
+aerei = [["1917-12-01", "albatros_d3"], ["1918-03-01", "phonix_d1"], ["1918-08-01", "aviatik_d1"]]       # il 228.01, primavera 1918 [F: profilo e didascalia]
+comando = [["1917-12-01", "Terk"], ["1918-08-01", "Huber"]]
+[[reparto]]
+sigla = "68J"
+nome = "Flik 68/J"
+parte = "au"
+compito = "caccia"
+settore = "montello"
+piloti = 8
+voli = 3.0
+campi = [["1917-12-28", "Aviano"], ["1918-06-05", "Colle Umberto"], ["1918-10-10", "Godega"]]
+aerei = [["1917-12-28", "albatros_d3"], ["1918-06-05", "phonix_d2"], ["1918-08-20", "albatros_d3"]]      # il D.II dopo il rinforzo va alla 30/J [F, dossier 31]; i giorni sono [S]
+comando = [["1917-12-28", "Wagner (Flik 68)"], ["1918-02-15", "Patzelt"], ["1918-05-05", "Kenzian"], ["1918-08-01", "Koczor"]]
+[[reparto]]
+sigla = "72J"
+nome = "Flik 72/J"
+parte = "au"
+compito = "caccia"
+settore = "montello"
+piloti = 8
+voli = 3.0
+campi = [["1918-01-14", "S. Fior"]]
+aerei = [["1918-01-14", "aviatik_d1"]]
+comando = [["1918-01-14", "Hebra"], ["1918-08-01", "Hoffmann"]]
+[[reparto]]
+sigla = "74J"
+nome = "Flik 74/J"
+parte = "au"
+compito = "caccia"
+settore = "montello"
+piloti = 8
+voli = 3.0
+campi = [["1918-01-23", "S. Fior"]]
+aerei = [["1918-01-23", "aviatik_d1"]]
+comando = [["1918-01-23", "Cserich"], ["1918-08-01", "Schmidt"]]
+
+# --- biposto austro-ungarici: quattro biposto e due caccia per Flik D [F]; voli al giorno 1,2 [S]. I comandanti hanno un nome e nessuna data: il primo dell'elenco
+[[reparto]]
+sigla = "2D"
+nome = "Flik 2/D"
+parte = "au"
+compito = "ricognizione"
+settore = "grappa"
+piloti = 6
+voli = 1.2
+campi = [["1917-12-01", "S. Pietro in Campo"], ["1918-10-15", "Casona di Feltre"]]
+aerei = [["1917-12-01", "brandenburg_c1"]]
+comando = [["1917-12-01", "Losert"]]
+[[reparto]]
+sigla = "4D"
+nome = "Flik 4/D"
+parte = "au"
+compito = "ricognizione"
+settore = "montello"
+piloti = 6
+voli = 1.2
+campi = [["1918-02-15", "Gajarine"]]
+aerei = [["1918-02-15", "brandenburg_c1"], ["1918-06-01", "ufag_c1"]]
+comando = [["1918-02-15", "Letin"]]
+[[reparto]]
+sigla = "8D"
+nome = "Flik 8/D"
+parte = "au"
+compito = "ricognizione"
+settore = "grappa"
+piloti = 6
+voli = 1.2
+campi = [["1918-01-20", "Casona di Feltre"], ["1918-10-15", "S. Pietro in Campo"]]
+aerei = [["1918-01-20", "brandenburg_c1"]]
+comando = [["1918-01-20", "von Lehmann"]]
+[[reparto]]
+sigla = "12Rb"
+nome = "Flik 12/Rb"
+parte = "au"
+compito = "ricognizione"
+settore = "piave"
+piloti = 6
+voli = 1.2
+campi = [["1917-11-20", "San Vito"]]
+aerei = [["1917-11-20", "brandenburg_c1"], ["1918-05-10", "phonix_c1"]]
+comando = [["1917-11-20", "Perini"]]
+[[reparto]]
+sigla = "19D"
+nome = "Flik 19/D"
+parte = "au"
+compito = "ricognizione"
+settore = "piave"
+piloti = 8
+voli = 1.6
+campi = [["1917-11-12", "Ghirano"]]
+aerei = [["1917-11-12", "brandenburg_c1"]]
+comando = [["1917-11-12", "Heyrowsky"], ["1918-02-01", "Polivka"]]
+[[reparto]]
+sigla = "28D"
+nome = "Flik 28/D"
+parte = "au"
+compito = "ricognizione"
+settore = "montello"
+piloti = 6
+voli = 1.2
+campi = [["1917-12-10", "Godega"]]
+aerei = [["1917-12-10", "brandenburg_c1"], ["1918-05-20", "phonix_c1"]]
+comando = [["1917-12-10", "Hartzer"]]
+[[reparto]]
+sigla = "32D"
+nome = "Flik 32/D"
+parte = "au"
+compito = "ricognizione"
+settore = "piave"
+piloti = 6
+voli = 1.2
+campi = [["1917-11-20", "Mansuè"]]
+aerei = [["1917-11-20", "brandenburg_c1"]]
+comando = [["1917-11-20", "von Pfiffer"]]
+[[reparto]]
+sigla = "34D"
+nome = "Flik 34/D"
+parte = "au"
+compito = "ricognizione"
+settore = "mare"
+piloti = 6
+voli = 1.2
+campi = [["1917-11-20", "Corbolone"]]
+aerei = [["1917-11-20", "brandenburg_c1"], ["1918-05-20", "phonix_c1"]]
+comando = [["1917-11-20", "Martinek"]]
+[[reparto]]
+sigla = "35D"
+nome = "Flik 35/D"
+parte = "au"
+compito = "ricognizione"
+settore = "mare"
+piloti = 6
+voli = 1.2
+campi = [["1917-11-20", "Portogruaro"], ["1918-05-25", "Motta di Livenza"]]
+aerei = [["1917-11-20", "brandenburg_c1"], ["1918-08-01", "ufag_c1"]]
+comando = [["1917-11-20", "Smetana"]]
+[[reparto]]
+sigla = "38S"
+nome = "Flik 38/D"
+parte = "au"
+compito = "assalto"
+settore = "montello"
+piloti = 6
+voli = 1.2
+campi = [["1918-01-20", "Pordenone"], ["1918-06-01", "San Vendemiano"]]
+aerei = [["1918-01-20", "brandenburg_c1"]]
+comando = [["1918-01-20", "Eichberger"]]
+[[reparto]]
+sigla = "44D"
+nome = "Flik 44/D"
+parte = "au"
+compito = "ricognizione"
+settore = "mare"
+piloti = 6
+voli = 1.2
+campi = [["1917-11-20", "Pramaggiore"]]
+aerei = [["1917-11-20", "brandenburg_c1"], ["1918-08-01", "ufag_c1"]]
+comando = [["1917-11-20", "Hangay"]]
+[[reparto]]
+sigla = "47F"
+nome = "Flik 47/F"
+parte = "au"
+compito = "lontana"
+settore = "montello"
+piloti = 6
+voli = 0.8
+campi = [["1918-01-10", "Pinzano"], ["1918-07-10", "Cordenons"]]
+aerei = [["1918-01-10", "brandenburg_c1"], ["1918-06-01", "ufag_c1"]]
+comando = [["1918-01-10", "Cavallar"]]
+[[reparto]]
+sigla = "52D"
+nome = "Flik 52/D"
+parte = "au"
+compito = "ricognizione"
+settore = "montello"
+piloti = 6
+voli = 1.2
+campi = [["1918-02-15", "S. Giacomo di Veglia"], ["1918-06-01", "S. Fior"]]
+aerei = [["1918-02-15", "brandenburg_c1"], ["1918-07-15", "ufag_c1"]]
+comando = [["1918-02-15", "Seebauer"]]
+[[reparto]]
+sigla = "53D"
+nome = "Flik 53/D"
+parte = "au"
+compito = "ricognizione"
+settore = "montello"
+piloti = 6
+voli = 1.2
+campi = [["1917-11-10", "Aviano"], ["1918-06-15", "S. Pietro in Campo"], ["1918-10-15", "Santa Giustina"]]
+aerei = [["1917-11-10", "brandenburg_c1"]]
+comando = [["1917-11-10", "Schifferer"]]
+[[reparto]]
+sigla = "57Rb"
+nome = "Flik 57/Rb"
+parte = "au"
+compito = "lontana"
+settore = "montello"
+piloti = 6
+voli = 0.8
+campi = [["1917-11-20", "Godega"], ["1918-07-20", "S. Giacomo di Veglia"]]
+aerei = [["1917-11-20", "brandenburg_c1"], ["1918-06-10", "ufag_c1"]]
+comando = [["1917-11-20", "Huppner"]]
+[[reparto]]
+sigla = "59D"
+nome = "Flik 59/D"
+parte = "au"
+compito = "ricognizione"
+settore = "montello"
+piloti = 6
+voli = 1.2
+campi = [["1917-11-15", "S. Giacomo di Veglia"], ["1918-06-28", "Cordenons"]]
+aerei = [["1917-11-15", "brandenburg_c1"]]
+comando = [["1917-11-15", "Lukács"]]
+[[reparto]]
+sigla = "65D"
+nome = "Flik 65/D"
+parte = "au"
+compito = "ricognizione"
+settore = "montello"
+piloti = 6
+voli = 1.2
+campi = [["1917-12-10", "Santa Giustina"], ["1918-05-20", "S. Giacomo di Veglia"], ["1918-06-28", "Cordenons"]]
+aerei = [["1917-12-10", "brandenburg_c1"]]
+comando = [["1917-12-10", "Kammerloher"]]
+[[reparto]]
+sigla = "66D"
+nome = "Flik 66/D"
+parte = "au"
+compito = "ricognizione"
+settore = "grappa"
+piloti = 6
+voli = 1.2
+campi = [["1917-12-15", "Casarsa"], ["1918-04-15", "Casona di Feltre"]]
+aerei = [["1917-12-15", "brandenburg_c1"], ["1918-08-01", "ufag_c1"]]
+comando = [["1917-12-15", "Macher"]]
+[[reparto]]
+sigla = "67D"
+nome = "Flik 67/D"
+parte = "au"
+compito = "ricognizione"
+settore = "piave"
+piloti = 6
+voli = 1.2
+campi = [["1917-12-27", "Gajarine"]]
+aerei = [["1917-12-27", "brandenburg_c1"]]
+comando = [["1917-12-27", "Bermann"]]
+[[reparto]]
+sigla = "69S"
+nome = "Flik 69/S"
+parte = "au"
+compito = "assalto"
+settore = "piave"
+piloti = 6
+voli = 1.2
+campi = [["1918-01-28", "Gajarine"]]
+aerei = [["1918-01-28", "brandenburg_c1"]]
+comando = [["1918-01-28", "Ferdinecz"]]
+[[reparto]]
+sigla = "71D"
+nome = "Flik 71/D"
+parte = "au"
+compito = "ricognizione"
+settore = "mare"
+piloti = 6
+voli = 1.2
+campi = [["1918-01-14", "Portogruaro"]]
+aerei = [["1918-01-14", "brandenburg_c1"]]
+comando = [["1918-01-14", "Neuhüttler"]]
+
+# --- le compagnie G, da bombardamento: il gruppo di Aviano, che fu di Jindra. Dovevano avere i Gotha; ne ebbero pochi, e volarono di notte coi Brandenburg serie 169 [F, dossier 16].
+# Comandanti e campi [F N6]; da che giorno, quanti equipaggi e quanti voli [S]. Löw è scritto anche Löv; Froreich, qui, è il Frohreich della fonte ceca: lo stesso che aveva avuto i caccia [S]
+[[reparto]]
+sigla = "101G"
+nome = "Flik 101/G"
+parte = "au"
+compito = "bombardamento"
+settore = "piave"
+piloti = 6
+voli = 0.6
+campi = [["1918-02-15", "Santa Giustina"], ["1918-06-20", "Pordenone"]]
+aerei = [["1918-02-15", "brandenburg_c1_notte"]]
+comando = [["1918-02-15", "Löw"]]
+[[reparto]]
+sigla = "102G"
+nome = "Flik 102/G"
+parte = "au"
+compito = "bombardamento"
+settore = "piave"
+piloti = 6
+voli = 0.6
+campi = [["1918-02-15", "Aviano"]]
+aerei = [["1918-02-15", "brandenburg_c1_notte"]]
+comando = [["1918-02-15", "Hesse"]]
+[[reparto]]
+sigla = "103G"
+nome = "Flik 103/G"
+parte = "au"
+compito = "bombardamento"
+settore = "piave"
+piloti = 6
+voli = 0.6
+campi = [["1918-04-01", "La Comina"]]
+aerei = [["1918-04-01", "brandenburg_c1_notte"]]
+comando = [["1918-04-01", "Froreich"]]
+[[reparto]]
+sigla = "104G"
+nome = "Flik 104/G"
+parte = "au"
+compito = "bombardamento"
+settore = "piave"
+piloti = 6
+voli = 0.6
+campi = [["1918-04-01", "La Comina"]]
+aerei = [["1918-04-01", "brandenburg_c1_notte"]]
+comando = [["1918-04-01", "von Holz"]]
+[[reparto]]
+sigla = "105G"
+nome = "Flik 105/G"
+parte = "au"
+compito = "bombardamento"
+settore = "piave"
+piloti = 6
+voli = 0.6
+campi = [["1918-04-01", "La Comina"]]
+aerei = [["1918-04-01", "brandenburg_c1_notte"]]
+comando = [["1918-04-01", "Guth"]]

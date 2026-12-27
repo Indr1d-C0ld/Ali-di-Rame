@@ -1,0 +1,733 @@
+# Gli scontri che si possono ricostruire con gli aerei che abbiamo. Fonti: docs/ricerca/09 §3 e docs/ricerca/21.
+# racconto: quello che dicono le fonti. fine: come andò. stima: che cosa abbiamo dovuto mettere noi, ed è dichiarato in gioco.
+# ora: solare; d'estate l'orologio di chi vola segna un'ora in più, e nelle fonti c'è quella
+# posto = [est, nord, su] in metri dal punto dello scontro; prua in gradi dalla bussola (0 nord, 90 est)
+# ruolo: caccia; gregario (di chi, contando da zero); ricognitore (rotta: [est, nord] in metri). meta: chi conta per vincere. pilota: il cognome come nell'albo; nome: chi nell'albo non c'è
+
+[[duello]]
+id = "casa_tagli"
+titolo = "Il SAML di Casa Tagli"
+data = "1917-11-29"
+ora = 11.0
+luogo = "Casa Tagli, basso Piave"
+punto = [45.640, 12.600]
+quota = 1500
+racconto = "Tre Albatros della Flik 42/J, con Strohschneider, Gräser e Patzelt, sorprendono un SAML italiano in ricognizione. A bordo il tenente Vincenzo Lioy e il sergente Francesco Montesi."
+fine = "Il SAML è costretto ad atterrare. Lioy e Montesi sono presi prigionieri. La vittoria è di tutti e tre."
+stima = "Ora, quota e rotta. Che alla barra ci fosse Montesi. Il punto: Casa Tagli non è sulle carte che abbiamo, la mettiamo di là dal Piave, dove i due furono presi."
+[[duello.chi]]
+pilota = "Ernst Strohschneider"
+aereo = "albatros_d3_oef153"
+reparto = "Flik 42/J"
+campo = "Ghirano"
+posto = [900, 1100, 420]
+prua = 215
+nota = "Il capo. Tre ferite di trincea addosso, e la barra non è il suo forte: ma sa dove mettere i suoi."
+[[duello.chi]]
+pilota = "Franz Gräser"
+aereo = "albatros_d3_oef153"
+reparto = "Flik 42/J"
+campo = "Ghirano"
+posto = [1010, 1080, 460]
+prua = 215
+ruolo = "gregario"
+di = 0
+nota = "Era osservatore. Il brevetto di pilota non l'ha mai preso."
+[[duello.chi]]
+pilota = "Karl Patzelt"
+aereo = "albatros_d3_oef153"
+reparto = "Flik 42/J"
+campo = "Ghirano"
+posto = [860, 1210, 460]
+prua = 215
+ruolo = "gregario"
+di = 0
+nota = "Il terzo della pattuglia."
+[[duello.chi]]
+nome = "Sergente Francesco Montesi"
+dietro = "Tenente Vincenzo Lioy"
+aereo = "saml_s2"
+parte = "it"
+reparto = "Regio Esercito, ricognizione"
+campo = "Marcon"
+posto = [0, 0, 0]
+prua = 235
+ruolo = "ricognitore"
+rotta = [[-2600, -1800], [-6500, -4200]]
+meta = true
+bravura = 0.5
+nota = "Due uomini, un motore pesante e il Piave ancora da passare. Di qua dal fiume siete salvi."
+
+[[duello]]
+id = "monte_melago"
+titolo = "Gruber sul Melago"
+data = "1918-02-26"
+ora = 11.0
+luogo = "Monte Melago"
+punto = [45.848, 11.605]
+quota = 3000
+racconto = "Sopra l'altopiano tre caccia austro-ungarici attaccano l'Hanriot del sergente Giuseppe Ghislanzoni, della 70ª. Fra loro c'è Kurt Gruber, della Flik 60/J, col suo Phönix segnato da una grande G."
+fine = "Ghislanzoni è abbattuto. La vittoria è di Gruber, che cadrà a sua volta il 4 aprile: le ali del suo Phönix cedono in combattimento."
+stima = "Ora e quota. Gli altri due: la fonte dice solo che erano in tre, e che tipo di aereo avessero non lo dice. Il Phönix della serie 228 è qui quello della 128, quasi uguale."
+[[duello.chi]]
+pilota = "Kurt Gruber"
+aereo = "phonix_d1"
+reparto = "Flik 60/J"
+campo = "Casona di Feltre"
+posto = [350, 1500, 350]
+prua = 190
+insegna = "lettera_g"
+nota = "Il Phönix è robusto e sale bene, ma non rincorre un Hanriot in virata. Scendete, sparate, risalite."
+[[duello.chi]]
+nome = "Il secondo della pattuglia"
+aereo = "phonix_d1"
+parte = "au"
+reparto = "Flik 60/J"
+campo = "Casona di Feltre"
+posto = [500, 1560, 400]
+prua = 190
+ruolo = "gregario"
+di = 0
+bravura = 0.5
+si_vola = false
+[[duello.chi]]
+nome = "Il terzo della pattuglia"
+aereo = "phonix_d1"
+parte = "au"
+reparto = "Flik 60/J"
+campo = "Casona di Feltre"
+posto = [200, 1620, 400]
+prua = 190
+ruolo = "gregario"
+di = 0
+bravura = 0.4
+si_vola = false
+[[duello.chi]]
+nome = "Sergente Giuseppe Ghislanzoni"
+aereo = "hanriot_hd1"
+parte = "it"
+reparto = "70ª Squadriglia"
+campo = "Gazzo"
+posto = [0, 0, 0]
+prua = 60
+meta = true
+bravura = 0.55
+nota = "Uno contro tre, e una mitragliatrice sola. L'Hanriot gira più stretto di loro: usatelo, e portateli verso casa."
+
+[[duello]]
+id = "graser"
+titolo = "La fine di Gräser"
+data = "1918-05-17"
+ora = 9.25
+luogo = "Pero, presso Breda di Piave"
+punto = [45.709, 12.351]
+quota = 2600
+racconto = "Franz Gräser, diciotto vittorie, scorta un ricognitore fotografico della Flik 12. Gli piombano addosso tre SPAD della 91ª: Nardini, Magistrini e Novelli."
+fine = "L'Albatros 153.221 cade in fiamme. Gräser muore. Alcuni elenchi mettono fra i vincitori anche Baracca e Chiri, ma uno studio più recente dice che non c'erano."
+stima = "La quota e da dove arrivano. Il tipo di biposto: qui un Brandenburg. La 91ª aveva anche lo SPAD XIII, e la fonte non dice quale volassero: qui è il VII."
+[[duello.chi]]
+pilota = "Guido Nardini"
+aereo = "spad7"
+reparto = "91ª Squadriglia"
+campo = "S. Pelagio"
+posto = [-1100, -900, 550]
+prua = 50
+insegna = "grifone"
+nota = "Fra i più anziani della squadriglia, e resta sergente. Lo SPAD non fa la giostra: giù, una raffica, e di nuovo su."
+[[duello.chi]]
+pilota = "Cesare Magistrini"
+aereo = "spad7"
+reparto = "91ª Squadriglia"
+campo = "S. Pelagio"
+posto = [-1220, -850, 590]
+prua = 50
+insegna = "grifone"
+ruolo = "gregario"
+di = 0
+[[duello.chi]]
+pilota = "Gastone Novelli"
+aereo = "spad7"
+reparto = "91ª Squadriglia"
+campo = "S. Pelagio"
+posto = [-1060, -1030, 590]
+prua = 50
+insegna = "grifone"
+ruolo = "gregario"
+di = 0
+[[duello.chi]]
+pilota = "Franz Gräser"
+aereo = "albatros_d3_oef153"
+reparto = "Flik 61/J"
+campo = "Ghirano"
+posto = [0, 0, 120]
+prua = 20
+insegna = "civetta"
+meta = true
+nota = "Il biposto è affar vostro: chi scorta non insegue. Ma sono tre, e vengono dall'alto."
+[[duello.chi]]
+nome = "Il ricognitore della Flik 12"
+aereo = "brandenburg_c1"
+parte = "au"
+reparto = "Flik 12"
+campo = "Motta di Livenza"
+posto = [250, 350, 0]
+prua = 35
+ruolo = "ricognitore"
+rotta = [[3000, 3600], [7500, 7000]]
+bravura = 0.5
+protetto = true
+si_vola = false
+
+[[duello]]
+id = "udvardy"
+titolo = "Udvardy sul Montello"
+data = "1918-05-20"
+ora = 9.0
+luogo = "Montello"
+punto = [45.812, 12.150]
+quota = 2200
+racconto = "Ferdinand Udvardy, della Flik 42/J, incontra un Hanriot sopra il Montello. È uno dei tre amici che la compagnia chiama il Triumvirato d'oro."
+fine = "Gli viene riconosciuta la settima vittoria. Del pilota italiano la fonte non dice il nome."
+stima = "Quasi tutto: la fonte dà solo il giorno, il luogo e i due aerei. Partono pari, di fronte: è un duello, non un'imboscata."
+[[duello.chi]]
+pilota = "Ferdinand Udvardy"
+aereo = "albatros_d3_oef153"
+reparto = "Flik 42/J"
+campo = "Ghirano"
+posto = [800, 500, 0]
+prua = 238
+insegna = "numero_7"
+meta = true
+nota = "Il numero 7 sui fianchi. L'Albatros è più pesante e più veloce: non lasciatevi portare in giostra."
+[[duello.chi]]
+nome = "Il pilota dell'Hanriot"
+aereo = "hanriot_hd1"
+parte = "it"
+reparto = "caccia italiana"
+campo = "Casoni"
+posto = [-800, -500, 0]
+prua = 58
+meta = true
+bravura = 0.6
+nota = "Di lui non si sa niente, nemmeno il nome. Può andare in un altro modo."
+
+[[duello]]
+id = "mareno"
+titolo = "Tre Hanriot su Mareno"
+data = "1918-06-25"
+ora = 10.5
+luogo = "Mareno di Piave"
+punto = [45.841, 12.352]
+quota = 2400
+racconto = "Finita la battaglia, la 76ª è di là dal Piave. Scaroni, col sergente Ticconi e con Lega, trova un biposto e un Albatros."
+fine = "Cadono tutti e due. Per Scaroni sono due vittorie in un giorno, per Ticconi la seconda e la terza."
+stima = "La quota e come cominciò. Sul primo le fonti non vanno d'accordo: una scrive biposto, un'altra dice due caccia. Il tipo del biposto e i nomi dei nemici non ci sono."
+[[duello.chi]]
+pilota = "Silvio Scaroni"
+aereo = "hanriot_hd1"
+reparto = "76ª Squadriglia"
+campo = "Casoni"
+posto = [-900, -1000, 380]
+prua = 42
+nota = "Spara da vicino, da molto vicino. Prima il caccia, poi il biposto: o il contrario, se vi fidate dei vostri."
+[[duello.chi]]
+pilota = "Romolo Ticconi"
+aereo = "hanriot_hd1"
+reparto = "76ª Squadriglia"
+campo = "Casoni"
+posto = [-1010, -950, 420]
+prua = 42
+ruolo = "gregario"
+di = 0
+[[duello.chi]]
+pilota = "Giulio Lega"
+aereo = "hanriot_hd1"
+reparto = "76ª Squadriglia"
+campo = "Casoni"
+posto = [-850, -1120, 420]
+prua = 42
+ruolo = "gregario"
+di = 0
+[[duello.chi]]
+nome = "Il pilota dell'Albatros"
+aereo = "albatros_d3_oef153"
+parte = "au"
+reparto = "caccia austro-ungarica"
+campo = "Ghirano"
+posto = [60, 60, 180]
+prua = 40
+meta = true
+bravura = 0.6
+nota = "Tre contro due, e uno dei due è un biposto lento. Tenerli lontani da lui basta."
+[[duello.chi]]
+nome = "Il biposto"
+aereo = "brandenburg_c1"
+parte = "au"
+reparto = "ricognizione austro-ungarica"
+campo = "Motta di Livenza"
+posto = [220, 260, 0]
+prua = 45
+ruolo = "ricognitore"
+rotta = [[3200, 3000], [9000, 6000]]
+meta = true
+protetto = true
+bravura = 0.5
+si_vola = false
+
+[[duello]]
+id = "tomatico"
+titolo = "L'ultimo di Scaroni"
+data = "1918-07-12"
+ora = 9.0
+luogo = "Monte Tomatico"
+punto = [45.978, 11.868]
+quota = 4000
+racconto = "A quattromila metri, fra il Grappa e il Tomatico, Scaroni attacca e abbatte. Un altro caccia gli si mette in coda e lui non lo vede."
+fine = "Colpito da dietro, sviene; rinviene mentre l'aereo cade e riesce ad atterrare di qua dalle linee. Cinque mesi d'ospedale: per lui la guerra è finita, con ventisei vittorie."
+stima = "L'ora, e i due avversari: chi fossero non si sa. L'uno è dato per un Albatros, l'altro forse per un Phönix. Che Scaroni fosse solo: la fonte non nomina compagni."
+[[duello.chi]]
+pilota = "Silvio Scaroni"
+aereo = "hanriot_hd1"
+reparto = "76ª Squadriglia"
+campo = "Casoni"
+posto = [-150, -420, 150]
+prua = 25
+nota = "Sapete quello che lui non sapeva: ce n'è un altro, dietro. Voltatevi."
+meta = true
+[[duello.chi]]
+nome = "Il primo Albatros"
+aereo = "albatros_d3_oef153"
+parte = "au"
+reparto = "caccia austro-ungarica"
+campo = "Casona di Feltre"
+posto = [0, 0, 0]
+prua = 25
+meta = true
+bravura = 0.5
+si_vola = false
+[[duello.chi]]
+nome = "Quello che non vide"
+aereo = "phonix_d1"
+parte = "au"
+reparto = "caccia austro-ungarica"
+campo = "Casona di Feltre"
+posto = [-620, -1350, 620]
+prua = 22
+meta = true
+bravura = 0.7
+nota = "Lui guarda avanti, sul vostro compagno. Avete quota, il sole e una sola buona occasione."
+
+[[duello]]
+id = "linke"
+titolo = "La fine del Falco"
+data = "1918-07-30"
+ora = 8.5
+luogo = "Guia, presso Valdobbiadene"
+punto = [45.905, 12.045]
+quota = 2600
+racconto = "Quattro Aviatik della Flik 60/J incontrano un gruppo di Hanriot. Linke-Crawford resta separato dai suoi; il suo aereo va in vite, lui lo riprende, e in quel momento due Hanriot dell'81ª gli sono addosso."
+fine = "L'Aviatik 115.32 brucia e si spezza in aria. La vittoria è del caporale Aldo Astolfi: l'unica della sua vita. Resta il sospetto che le ali, fragili in quella serie, abbiano ceduto da sole."
+stima = "L'ora e la quota. Chi fosse l'altro Hanriot: la fonte nomina il solo Astolfi. Dove fossero i tre compagni: qui sono un paio di chilometri a nord, e cercano di tornare. Alcuni scrivono 31 luglio."
+[[duello.chi]]
+pilota = "Frank Linke-Crawford"
+aereo = "aviatik_d1"
+reparto = "Flik 60/J"
+campo = "Casona di Feltre"
+posto = [0, 0, 0]
+prua = 320
+insegna = "lettera_l"
+meta = true
+nota = "Siete appena usciti dalla vite, lenti e più bassi. I vostri sono a nord. Non tirate a fondo: le centine di questa serie cedono."
+velocita = 34
+[[duello.chi]]
+pilota = "Aldo Astolfi"
+aereo = "hanriot_hd1"
+reparto = "81ª Squadriglia"
+campo = "Casoni"
+posto = [260, -620, 260]
+prua = 338
+insegna = "astolfi"
+nota = "Un caporale contro ventisette vittorie. Ma lui è solo, lento e più basso, e voi siete in due."
+[[duello.chi]]
+nome = "L'altro Hanriot dell'81ª"
+aereo = "hanriot_hd1"
+parte = "it"
+reparto = "81ª Squadriglia"
+campo = "Casoni"
+posto = [380, -640, 300]
+prua = 336
+ruolo = "gregario"
+di = 1
+bravura = 0.55
+si_vola = false
+[[duello.chi]]
+nome = "Un Aviatik della 60/J"
+aereo = "aviatik_d1"
+parte = "au"
+reparto = "Flik 60/J"
+campo = "Casona di Feltre"
+posto = [-900, 2500, 150]
+prua = 160
+bravura = 0.5
+si_vola = false
+[[duello.chi]]
+nome = "Un altro della 60/J"
+aereo = "aviatik_d1"
+parte = "au"
+reparto = "Flik 60/J"
+campo = "Casona di Feltre"
+posto = [-1020, 2580, 190]
+prua = 160
+ruolo = "gregario"
+di = 3
+bravura = 0.45
+si_vola = false
+
+[[duello]]
+id = "jerrard"
+titolo = "Jerrard su Mansuè"
+data = "1918-03-30"
+ora = 11.75
+luogo = "Mansuè"
+punto = [45.822, 12.54]
+quota = 320
+racconto = "Tre Camel del 66 Squadron, con Carpenter, Jerrard ed Eycott-Martin, passano il Piave e arrivano bassi sul campo di Mansuè. Da terra si alzano gli Albatros della Flik 51/J."
+fine = "Jerrard è abbattuto da Fiala e preso prigioniero. Riceve la Victoria Cross: la motivazione parla di diciannove nemici e di tre distrutti. Le carte austro-ungariche dicono quattro, forse sei Albatros, uno costretto a terra e un pilota ferito di striscio. Lui non rivendicò niente."
+stima = "La quota, le posizioni, e che gli Albatros siano già in volo. Qui si combatte soltanto: l'attacco agli hangar non c'è. Quanti fossero gli Albatros, le fonti non lo dicono allo stesso modo: ne mettiamo tre."
+[[duello.chi]]
+pilota = "Alan Jerrard"
+aereo = "sopwith_camel"
+reparto = "66 Squadron"
+campo = "S. Pietro in Gu"
+posto = [-750, -650, 170]
+prua = 48
+insegna = "b5648"
+meta = true
+nota = "Bassi, lontani da casa, e loro si alzano a uno a uno. Il Camel quaggiù gira più stretto di tutti: soprattutto a destra."
+[[duello.chi]]
+pilota = "Peter Carpenter"
+aereo = "sopwith_camel"
+reparto = "66 Squadron"
+campo = "S. Pietro in Gu"
+posto = [-600, -820, 230]
+prua = 48
+insegna = "sq66"
+nota = "Il capo. Di qua dal Piave ci si torna in tre, se si può."
+[[duello.chi]]
+nome = "Tenente Harold Eycott-Martin"
+aereo = "sopwith_camel"
+parte = "gb"
+reparto = "66 Squadron"
+campo = "S. Pietro in Gu"
+posto = [-900, -760, 230]
+prua = 48
+insegna = "b7283"
+ruolo = "gregario"
+di = 1
+bravura = 0.6
+si_vola = false
+[[duello.chi]]
+pilota = "Benno Fiala von Fernbrugg"
+aereo = "albatros_d3_oef153"
+reparto = "Flik 51/J"
+campo = "Mansuè"
+posto = [0, 0, 0]
+prua = 220
+meta = true
+nota = "È il vostro campo. In quota l'Albatros gli scappa, qui sotto no: non accettate la giostra, prendete velocità."
+[[duello.chi]]
+pilota = "Stefan Fejes"
+aereo = "albatros_d3_oef153"
+reparto = "Flik 51/J"
+campo = "Mansuè"
+posto = [120, 130, -60]
+prua = 220
+ruolo = "gregario"
+di = 3
+[[duello.chi]]
+pilota = "Eugen Bönsch"
+aereo = "albatros_d3_oef153"
+reparto = "Flik 51/J"
+campo = "Mansuè"
+posto = [-140, 170, -90]
+prua = 220
+ruolo = "gregario"
+di = 3
+
+[[duello]]
+id = "kiss"
+titolo = "La fine di Kiss"
+data = "1918-05-24"
+ora = 9.75
+luogo = "fra Grigno e Lamon"
+punto = [46.03, 11.7]
+quota = 3600
+racconto = "Kiss, Kirjak e Kasza, della Flik 55/J, incontrano Barker, Birks e Apps. Kasza fa da esca con una picchiata dolce; gli altri due fingono di andarsene, salgono, e tornano da dietro."
+fine = "Un quarto d'ora di combattimento. Kiss muore presso Lamon: la vittoria è di Birks, ma spara anche Barker. Kasza atterra a Feltre coi comandi colpiti; Kirjak si batte con tutti e tre e torna a Pergine. I britannici ne rivendicarono cinque su sei: ne era caduto uno."
+stima = "La quota e le posizioni. Pergine è fuori dalla nostra carta: di qui si torna a Casona di Feltre. Sull'aereo di Kiss le fonti si contraddicono: Albatros, Phönix, e nel rapporto inglese un Berg. Qui è il Phönix D.II 422.10, che due fonti indicano; col motore da 200 cavalli, perché quello da 230 noi lo diamo da luglio. I gregari restano sull'Albatros. Le montagne, sotto, sono dipinte e non rilevate."
+[[duello.chi]]
+pilota = "József Kiss"
+aereo = "phonix_d2"
+reparto = "Flik 55/J"
+campo = "Casona di Feltre"
+posto = [250, 950, 330]
+prua = 195
+meta = true
+nota = "A gennaio l'ha ferito all'addome un altro Camel. Avete la quota e un'esca là sotto: una sola buona occasione, poi risalite."
+[[duello.chi]]
+nome = "Kirjak, il secondo gregario"
+aereo = "albatros_d3_oef153"
+parte = "au"
+reparto = "Flik 55/J"
+campo = "Casona di Feltre"
+posto = [400, 1040, 360]
+prua = 195
+ruolo = "gregario"
+di = 0
+bravura = 0.7
+si_vola = false
+[[duello.chi]]
+pilota = "Alexander Kasza"
+aereo = "albatros_d3_oef153"
+reparto = "Flik 55/J"
+campo = "Casona di Feltre"
+posto = [0, 150, -180]
+prua = 200
+nota = "Siete l'esca. Fatevi seguire, girate, e lasciate che Kiss arrivi."
+[[duello.chi]]
+pilota = "William Barker"
+aereo = "sopwith_camel"
+reparto = "66 Squadron"
+campo = "S. Pietro in Gu"
+posto = [-350, -900, 60]
+prua = 20
+meta = true
+nota = "Il B6313. Quello solo là davanti è troppo facile: guardate in alto, dietro."
+[[duello.chi]]
+pilota = "Gerald Birks"
+aereo = "sopwith_camel"
+reparto = "66 Squadron"
+campo = "S. Pietro in Gu"
+posto = [-460, -990, 110]
+prua = 20
+insegna = "b6424"
+ruolo = "gregario"
+di = 3
+nota = "Rivendicate solo quello che vedete cadere."
+[[duello.chi]]
+pilota = "Gordon Apps"
+aereo = "sopwith_camel"
+reparto = "66 Squadron"
+campo = "S. Pietro in Gu"
+posto = [-230, -1010, 110]
+prua = 20
+insegna = "sq66"
+ruolo = "gregario"
+di = 3
+
+[[duello]]
+id = "motta"
+titolo = "Barker, dal sole"
+data = "1918-06-21"
+ora = 8.1
+luogo = "fra Motta e Oderzo"
+punto = [45.790, 12.560]
+quota = 2700
+racconto = "Barker vede dei caccia alzarsi da Motta. Non li attacca: sale verso nord-est, aspetta, fa il giro e torna col sole del mattino alle spalle, con Birks e Apps."
+fine = "I tre rivendicano una vittoria a testa. Quella che si ritrova nelle carte dell'altra parte è una: l'Oberleutnant F. Dechant, della Flik 51/J, sull'Albatros 153.88."
+stima = "La quota e quanti fossero gli Albatros. Dei compagni di Dechant la fonte non dice niente. Mettiamo i Camel già a est, sul punto di scendere."
+[[duello.chi]]
+pilota = "William Barker"
+aereo = "sopwith_camel"
+reparto = "66 Squadron"
+campo = "S. Pietro in Gu"
+posto = [1350, 250, 720]
+prua = 258
+nota = "Il lavoro è già fatto: siete più alti, e il sole è dietro di voi. Una picchiata, da vicino, e di nuovo su."
+[[duello.chi]]
+pilota = "Gerald Birks"
+aereo = "sopwith_camel"
+reparto = "66 Squadron"
+campo = "S. Pietro in Gu"
+posto = [1460, 150, 760]
+prua = 258
+insegna = "d8101"
+ruolo = "gregario"
+di = 0
+[[duello.chi]]
+pilota = "Gordon Apps"
+aereo = "sopwith_camel"
+reparto = "66 Squadron"
+campo = "S. Pietro in Gu"
+posto = [1450, 370, 760]
+prua = 258
+insegna = "sq66"
+ruolo = "gregario"
+di = 0
+[[duello.chi]]
+nome = "Oberleutnant F. Dechant"
+aereo = "albatros_d3_oef153"
+parte = "au"
+reparto = "Flik 51/J"
+campo = "Motta di Livenza"
+posto = [0, 0, 0]
+prua = 240
+meta = true
+bravura = 0.55
+nota = "Guardate a est, nel sole. Se li vedete prima voi, l'imboscata non c'è più."
+[[duello.chi]]
+nome = "Un Albatros della 51/J"
+aereo = "albatros_d3_oef153"
+parte = "au"
+reparto = "Flik 51/J"
+campo = "Motta di Livenza"
+posto = [70, 120, 40]
+prua = 240
+ruolo = "gregario"
+di = 3
+bravura = 0.5
+si_vola = false
+[[duello.chi]]
+nome = "L'altro della 51/J"
+aereo = "albatros_d3_oef153"
+parte = "au"
+reparto = "Flik 51/J"
+campo = "Motta di Livenza"
+posto = [60, -130, 40]
+prua = 240
+ruolo = "gregario"
+di = 3
+bravura = 0.45
+si_vola = false
+
+[[duello]]
+id = "montello"
+titolo = "L'ultimo volo di Baracca"
+data = "1918-06-19"
+ora = 17.4
+luogo = "Il Montello, presso Nervesa"
+punto = [45.823, 12.180]
+quota = 900
+racconto = "Quinto giorno del Solstizio. Baracca, con uno SPAD VII di riserva e il solo Osnago accanto, è sul Montello a mitragliare. Il Phönix 121.17 della Flik 28 sta fotografando il fronte della 17ª divisione, e il suo equipaggio vede due SPAD a un chilometro."
+fine = "Baracca cade in fiamme sul Montello. Kauer e Barwig riferirono d'averlo colpito dal posto di dietro, mentre risaliva dopo una picchiata. Gli italiani lo dissero abbattuto da terra, e Osnago non aveva visto altri aerei. Non è mai stato chiarito. Lo ritrovarono il 23 giugno."
+stima = "Che i due si siano incontrati: è la versione austro-ungarica, quella italiana dice fuoco da terra. Quota, rotta e posizioni. L'ora: le fonti danno il decollo del biposto alle 18.10, ma una parla del mattino. Il segno sullo SPAD di riserva."
+[[duello.chi]]
+pilota = "Francesco Baracca"
+aereo = "spad7"
+reparto = "91ª Squadriglia"
+campo = "S. Pelagio"
+posto = [-800, -600, 220]
+prua = 53
+insegna = "grifone"
+nota = "Uno SPAD di riserva: il vostro è in officina. Il biposto ha gli occhi e un'arma dietro, e senza deriva spara quasi dappertutto. Non risalite davanti alla sua canna."
+[[duello.chi]]
+nome = "Osnago, il gregario"
+aereo = "spad7"
+parte = "it"
+reparto = "91ª Squadriglia"
+campo = "S. Pelagio"
+posto = [-960, -760, 250]
+prua = 53
+insegna = "grifone"
+ruolo = "gregario"
+di = 0
+bravura = 0.35
+nota = "Siete al fronte da poco. State vicino al comandante, e guardate anche in su."
+[[duello.chi]]
+nome = "Zugsführer Max Kauer"
+dietro = "Oberleutnant Arnold Barwig"
+aereo = "phonix_c1"
+parte = "au"
+reparto = "Flik 28/D"
+campo = "Godega"
+posto = [0, 0, 0]
+prua = 250
+ruolo = "ricognitore"
+rotta = [[-3800, -1500], [-4200, 700], [4500, 7000]]
+meta = true
+bravura = 0.6
+nota = "La macchina non corre, ma è ferma come un tavolo. Tenetela dritta e lasciate lavorare Barwig, o passate voi al suo posto con T."
+
+# I tre palloni di Ancillotto. Fonti: docs/ricerca/31a parte B e docs/ricerca/33. pallone: il primo è il bersaglio, gli altri osservano anche loro
+[[duello]]
+id = "ancillotto_fossalta"
+titolo = "Il primo pallone"
+data = "1917-11-30"
+ora = 11.0
+luogo = "davanti a Fossalta di Piave"
+punto = [45.684, 12.572]
+quota = 1500
+racconto = "Il fronte si è fermato sul Piave da tre settimane, e dai palloni frenati gli austro-ungarici dirigono il tiro sulle rive. Giannino Ancillotto, ventun anni, è di San Donà: di là dal fiume c'è casa sua. Parte da Marcon con un vecchio Nieuport 11 e i razzi Le Prieur sui montanti."
+fine = "Il pallone brucia. È la quinta vittoria di Ancillotto, la prima con la 77ª."
+stima = "Ora, quota e difese. Il punto: Fossalta è sulla riva italiana e dà il nome al tratto di fronte, il pallone lo mettiamo quattro chilometri di là dal fiume. Se avesse a bordo anche la mitragliatrice: sulla fotografia non si vede. Di caccia di scorta le fonti non parlano, e non ce ne sono."
+[[duello.chi]]
+pilota = "Giannino Ancillotto"
+aereo = "nieuport11"
+parte = "it"
+reparto = "77ª Squadriglia"
+campo = "Marcon"
+posto = [-3900, -2900, 0]
+prua = 53
+nota = "Otto razzi con un contatto solo, e in un secondo e mezzo sono partiti tutti. Picchiate verso il pallone, contatto a duecento metri, e tenete ferma la mira."
+[[duello.pallone]]
+luogo = "Fossalta"
+punto = [45.684, 12.572]
+quota = 800
+pezzi = 3
+
+[[duello]]
+id = "ancillotto_san_polo"
+titolo = "San Polo"
+data = "1917-12-03"
+ora = 14.0
+luogo = "San Polo di Piave"
+punto = [45.790, 12.395]
+quota = 1300
+racconto = "Tre giorni dopo tocca al pallone di San Polo. Di là dal Piave adesso sanno che c'è un italiano coi razzi: quando si avvicina, il verricello si mette subito a tirare."
+fine = "Anche il secondo brucia. Nella stessa settimana Ancillotto ne costringe altri a scendere."
+stima = "Ora, quota, difese, e che le batterie fossero state rinforzate. Il punto è quello del paese: dove stesse il verricello non è scritto."
+[[duello.chi]]
+pilota = "Giannino Ancillotto"
+aereo = "nieuport11"
+parte = "it"
+reparto = "77ª Squadriglia"
+campo = "Marcon"
+posto = [-1900, -3300, 0]
+prua = 30
+nota = "Il cavo rientra a quattro metri al secondo. Chi ci pensa troppo si trova a sparare a un pallone basso, in mezzo alle mitragliatrici."
+[[duello.pallone]]
+luogo = "San Polo"
+punto = [45.790, 12.395]
+quota = 650
+pezzi = 4
+
+[[duello]]
+id = "ancillotto_rustigne"
+titolo = "Dentro il fuoco"
+data = "1917-12-05"
+ora = 10.0
+luogo = "Rustignè, presso Oderzo"
+punto = [45.771, 12.447]
+quota = 1500
+racconto = "Il terzo in sei giorni. Ancillotto arriva sul pallone di Rustignè così vicino che, quando i razzi partono, non fa più in tempo a scansarsi."
+fine = "Il pallone gli scoppia davanti e lui ci passa dentro. Torna a Marcon con l'aereo malconcio e i brandelli dell'involucro ancora addosso. Alcune fonti lo dicono ferito, altre no. Per i tre palloni avrà la medaglia d'oro."
+stima = "Ora, quota e difese. L'altro pallone, a Levada: le fonti dicono che ne cercò anche là, non quel giorno."
+[[duello.chi]]
+pilota = "Giannino Ancillotto"
+aereo = "nieuport11"
+parte = "it"
+reparto = "77ª Squadriglia"
+campo = "Marcon"
+posto = [-2300, -3100, 0]
+prua = 36
+nota = "Dopo il contatto si vira subito, e verso l'alto. Mezzo secondo nella fiammata basta a strinare la tela, e a volte a darle fuoco."
+[[duello.pallone]]
+luogo = "Rustignè"
+punto = [45.771, 12.447]
+quota = 900
+pezzi = 3
+[[duello.pallone]]
+luogo = "Levada"
+punto = [45.727, 12.500]
+quota = 750
+pezzi = 2

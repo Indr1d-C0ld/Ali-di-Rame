@@ -1,0 +1,42 @@
+titolo = "I proiettori"
+occhiello = "LA LUCE CHE CERCA A ORECCHIO"
+capitolo = "Contraerea"
+ordine = 70
+dati = [
+  ["Portata utile", "circa 3,3 km", "S"],
+  ["Apertura del fascio", "2,4 gradi", "S"],
+  ["Gruppi", "tre insieme", "F"],
+]
+viste = [
+  { tipo = "faro", che = "loro", testo = "Tre proiettori austro-ungarici: ascoltano, poi accendono." },
+  { tipo = "faro", che = "nostro", testo = "I nostri, su un Brandenburg." },
+]
+vedi = ["notte", "caccia_notturna", "tiro_contraereo", "informatori"]
+fonti = [
+  "Bildarchiv Austria, proiettore austro-ungarico con apparecchio d'ascolto, 1° maggio 1918: europeana.eu",
+  "W. Wedgwood Benn, In the Side Shows: archive.org/details/insideshows01stangoog",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Al buio un cannone non sa dove tirare. Prima si ascolta: un apparecchio d'ascolto dice da che parte viene il motore. Poi si accende, e il fascio batte il cielo attorno a quel punto finché non tocca qualcosa.
+
+Una fotografia austriaca del 1° maggio 1918 mostra un proiettore col suo apparecchio d'ascolto, forse vicino a San Stino. Chi volava di notte sul nostro fronte ricorda linee di proiettori, a gruppi di tre.
+"""
+
+[[sezioni]]
+titolo = "Presi nella luce"
+testo = """
+Chi è nel fascio non vede più niente fuori, e da terra lo vedono tutti, anche i mitraglieri. Il fascio segue con un po' di ritardo: si esce virando stretto e cambiando quota, non tirando dritto.
+"""
+
+[[sezioni]]
+titolo = "Passare senza svegliarli"
+testo = """
+Quello che tradisce è il rumore. Col motore al minimo, in discesa, ci si sente molto meno. Anche una nube ferma la luce.
+
+Portata, larghezza del fascio e prontezza sono stime: non ho trovato le misure di quelli usati qui.
+"""

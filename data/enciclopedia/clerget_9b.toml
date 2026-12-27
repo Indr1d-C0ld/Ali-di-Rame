@@ -1,0 +1,47 @@
+titolo = "Clerget 9B"
+occhiello = "ROTATIVO, NOVE CILINDRI"
+capitolo = "Motori"
+ordine = 11
+dati = [
+  ["Cilindri", "9, che girano con l'elica", "F"],
+  ["Potenza", "130 CV a 1.250 giri; 134 misurati", "F"],
+  ["Peso a secco", "173 kg", "F"],
+  ["Diametro", "1.020 mm", "F"],
+  ["Costruttore", "Gwynnes, su licenza francese", "F"],
+  ["Olio", "di ricino, a perdere", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "sopwith_camel", come = "muso", testo = "Due aste davanti a ogni cilindro: così lo si distingue dal Le Rhône, che ne ha una e i tubi di rame." },
+  { tipo = "aereo", che = "sopwith_camel", come = "moto", testo = "Al minimo e poi su di giri. Invio per ingrandire e sentirlo." },
+  { tipo = "danno", che = "sopwith_camel", come = "olio", testo = "L'olio che esce." },
+]
+vedi = ["sopwith_camel", "le_rhone_9j", "liquidi", "vite"]
+fonti = [
+  "Wikipedia, Clerget 9B: en.wikipedia.org/wiki/Clerget_9B",
+  "Flight, 12 settembre 1918, pp. 1019-1020, The Sopwith Camel, con disegni quotati: brenthugh.com/flightgear",
+  "Wikipedia, Rotary engine: en.wikipedia.org/wiki/Rotary_engine",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+È un rotativo come il Le Rhône: l'albero sta fermo, i cilindri girano. Ma ogni cilindro ha due valvole in testa, ognuna con la sua asta, e la miscela passa da dietro.
+"""
+
+[[sezioni]]
+titolo = "Più ricca, più povera"
+testo = """
+Il pilota regola l'aria con una leva e la benzina con un'altra, più fine. Se la benzina è troppa il motore borbotta, poi soffoca; se è poca scoppietta e si spegne. Con la quota l'aria cala e la benzina va tolta. Il simulatore ne tiene conto; dove cominci a perdere forza, e quanta, è una stima.
+"""
+
+[[sezioni]]
+titolo = "Il pulsometro"
+testo = """
+Una campanella di vetro sulla tavola: a ogni giro della pompa l'olio batte. Se non batte più, il motore ha pochi minuti.
+"""
+
+[[sezioni]]
+titolo = "Il giroscopio"
+testo = """
+Più di un quintale e mezzo che gira. Quando il muso si sposta di lato, il motore lo spinge in su o in giù. Su un aereo corto come il Camel si sente più che altrove.
+"""

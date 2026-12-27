@@ -1,0 +1,40 @@
+# Thrustmaster T.16000M. Assi e tasti si contano da uno, come sull'apparecchio.
+nome = "Thrustmaster T.16000M"
+nota = "Torsione per la pedaliera, levetta per il gas."
+pad = false
+provato = false
+sagoma = "leva"
+vibrazione = 0.0
+usb = ["044f:b10a"]
+parole = ["t.16000m"]
+
+[assi]
+rollio = { da = "asse 1 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+beccheggio = { da = "asse 2 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+imbardata = { da = "asse 3 +", zona = 0.08, curva = 0.35, corsa = 1.0 }
+manetta = { da = "asse 4 -", zona = 0.03, curva = 0.0, corsa = 1.0 }
+
+[tasti]
+fuoco = ["tasto 1"]
+taglia = ["tasto 2"]
+vista = ["tasto 3"]
+ginocchio = ["tasto 4"]
+bomba = ["tasto 5"]
+motore = ["tasto 6"]
+numeri = ["tasto 7"]
+lento = ["tasto 8"]
+svelto = ["tasto 9"]
+dietro = ["tasto 10"]
+automatico = ["tasto 11"]
+rientro = ["tasto 12"]
+gesti = ["tasto 13"]
+posto = ["tasto 14"]
+rapporto = ["tasto 15"]
+ordini = ["tasto 16"]
+sopra = ["cappello 1 su"]
+strumenti = ["cappello 1 giù"]
+sinistra = ["cappello 1 sinistra"]
+destra = ["cappello 1 destra"]
+
+[nomi]
+1 = "grilletto"

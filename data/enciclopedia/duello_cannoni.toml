@@ -1,0 +1,49 @@
+titolo = "Il duello dei cannoni"
+occhiello = "CHI È VISTO, È COLPITO"
+capitolo = "Bersagli"
+ordine = 61
+dati = [
+  ["Pezzi alleati, giugno 1918", "circa 7.000", "F"],
+  ["Pezzi austro-ungarici", "circa 6.830", "F"],
+  ["Colpi italiani nella battaglia", "3.526.000", "F"],
+  ["Fuoco nei giorni quieti, qui", "4-7 colpi per pezzo", "S"],
+]
+viste = [
+  { tipo = "retro", che = "batteria loro", testo = "Una batteria austro-ungarica nelle sue piazzole." },
+  { tipo = "retro", che = "batteria nostra", come = "reti", testo = "Una batteria italiana sotto le reti: dall'alto si vede male." },
+  { tipo = "retro", che = "batteria loro", come = "finta", testo = "Una batteria finta: serve a far sprecare granate all'altro." },
+]
+vedi = ["rifornimenti", "tiro_artiglieria", "retrovie", "macchina_aerea", "passerella", "fronte_vivo"]
+fonti = [
+  "Wikipedia, Battaglia del solstizio: it.wikipedia.org/wiki/Battaglia_del_solstizio",
+  "L'artiglieria e la battaglia del Solstizio: battagliadelsolstizio.it",
+  "Australian War Memorial, Wartime 84, l'avvistamento delle vampe: awm.gov.au/wartime/84",
+  "U.S. Army, la misura del suono: army.mil/article/184559",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Un cannone spara dove qualcuno ha guardato. Lo cercano le lastre dei ricognitori, i palloni, chi misura le vampe e chi misura il suono. Trovato, riceve le granate dell'altra parte.
+"""
+
+[[sezioni]]
+titolo = "Che cosa fanno i cannoni, qui"
+testo = """
+Ogni batteria del fronte ha i suoi ordini per la giornata: tiri di disturbo sulle strade, fuoco sulle trincee, controbatteria sui pezzi scoperti, sbarramento e tiro sulle passerelle quando si combatte. Le vampe che vedete dall'aereo sono quei tiri, e gli scoppi cadono dove erano diretti.
+
+Una batteria scoperta e battuta perde pezzi, e può trasferirsi di notte. Al suo posto restano le piazzole vuote.
+"""
+
+[[sezioni]]
+titolo = "Che cosa ci mettete voi"
+testo = """
+Le batterie sulle lastre che riportate a casa diventano bersagli per i vostri cannoni. Un tiro diretto bene o una bomba in piazzola tolgono pezzi al nemico per giorni. Il giorno dopo lo si legge nel bollettino.
+"""
+
+[[sezioni]]
+titolo = "Quanto è vero"
+testo = """
+I numeri della battaglia vengono dalle fonti. Quanti colpi al giorno sparasse un pezzo nei mesi tranquilli non l'ho trovato: quelle cifre, e la probabilità di essere colpiti, sono stime. Le posizioni delle batterie sono inventate, nei luoghi dove potevano stare.
+"""

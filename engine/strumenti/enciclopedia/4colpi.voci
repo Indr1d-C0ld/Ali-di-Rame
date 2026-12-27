@@ -1,0 +1,120 @@
+@@ ordinaria | Palla ordinaria | PIOMBO IN UNA CAMICIA DI METALLO | Colpi | 10
+D: 7,7 Vickers | 11,3 g a 744 m/s | F
+D: 8 mm Schwarzlose | 15,8 g a 620 m/s | S
+D: 6,5 Revelli | 10,45 g a 645 m/s | S
+D: Entra nell'abete | 1,48 m di punta, a bruciapelo | C
+D: Entra nell'acciaio dolce | 20,7 mm | C
+D: 7,7 dopo 600 m | 428 m/s, più della metà | C
+D: 8 mm dopo 600 m | 304 m/s, meno della metà | C
+D: 7,7 dopo 600 m, a 3.000 metri | 500 m/s | C
+V: cartuccia | 303 | ordinaria | La 7,7 britannica: bossolo con l'orlo, cordite in fili.
+V: cartuccia | 8x50R | ordinaria | La 8 mm austro-ungarica, corta e grossa.
+V: cartuccia | 6,5x52 | ordinaria | La 6,5 italiana, lunga e sottile, col bossolo senza orlo.
+R: penetrazione perforante vickers schwarzlose fiat_revelli
+F: ball fspb mod
+# 
+La cartuccia di tutti i giorni, la stessa dei fucili. Fa un buco grande come sé stessa, e quasi sempre basta trovarsi nel posto giusto.
+# Si ribalta
+La palla vola di punta perché gira su sé stessa. Quando incontra qualcosa di resistente perde l'equilibrio e continua di traverso: va meno lontano e fa molto più danno. La Mk VII britannica lo faceva facilmente. Per questo il secondo pezzo colpito sta spesso peggio del primo.
+# L'aria la frena
+Ogni calibro a modo suo. La 7,7 britannica ha la punta aguzza e tiene la velocità; la 8 millimetri austro-ungarica ha la punta tonda, parte più lenta e si ferma prima. In alto l'aria è più rada: a tremila metri tutte arrivano più lontano, e la stessa mira fatta in basso porta i colpi troppo alti.
+# Che cosa non fa
+Non accende la benzina. Nelle prove del simulatore, su milleduecento colpi sparati contro un Hanriot da ogni parte, l'ordinaria ha provocato un incendio solo; la tracciante trentasette, l'incendiaria centootto.
+
+@@ perforante | Palla perforante | NOCCIOLO D'ACCIAIO TEMPRATO | Colpi | 20
+D: Corazza, dato d'epoca | 10 mm a 90 m, sette volte su dieci | F
+D: Corazza, a bruciapelo | 23 mm | C
+V: cartuccia | 303 | perforante | Il nocciolo d'acciaio dentro il piombo.
+V: grafico | penetrazione |  | Quanto entrano ordinaria e perforante nei vari materiali.
+R: penetrazione ordinaria
+F: ap mod
+# 
+Dentro la camicia c'è una punta d'acciaio duro. Quando la palla batte su una lamiera il piombo si schiaccia e resta fuori, il nocciolo prosegue.
+# A che serve in aria
+Un aereo del 1918 non ha corazza, ma ha un motore: basamenti, cilindri, il blocco di una mitragliatrice. Lì l'ordinaria si ammacca e la perforante passa. Nel legno e nella tela non c'è differenza.
+
+@@ tracciante | Palla tracciante | SI VEDE DOVE VA | Colpi | 30
+D: Una ogni | sette (HD.1), sei (D.III), cinque (SAML) | S
+V: cartuccia | 303 | tracciante | Il composto brucia dalla base, guardando chi ha sparato.
+V: aereo | hanriot_hd1 | volo | Nel nastro dell'Hanriot una cartuccia ogni sette è tracciante.
+R: ordinaria incendiaria duello
+F: inc mod
+# 
+Il fondo è pieno di un composto che si accende allo sparo e lascia una scia. Chi spara vede dove finiscono i colpi e corregge senza guardare il mirino.
+# Di giorno e di notte
+Di giorno è un punto chiaro con un filo di fumo che svanisce subito. Di notte è una striscia di fuoco, e la vede anche chi sta lontano. Quando il composto è finito la palla non si vede più. Le altre palle non si vedono mai.
+# Inganna
+La scia sembra dritta e invece cade e resta indietro. Vista da dietro, una tracciante che passa sotto l'altro aereo sembra averlo colpito. È anche un poco più leggera e più lenta delle altre, e mentre brucia si alleggerisce ancora: a lunga distanza non va dove vanno le altre.
+# Accende?
+Ogni tanto. Nelle prove del simulatore meno della metà degli incendi di una incendiaria.
+
+@@ incendiaria | Palla incendiaria | FOSFORO CONTRO IDROGENO | Colpi | 40
+D: Mk II, luglio 1916 | brucia fino a circa 230 m | F
+D: Mk III, luglio 1917 | punta piatta, fino a circa 460 m | F
+D: Peso | 170 grani, 11 g | F
+V: cartuccia | 303 | incendiaria | La Buckingham: il fosforo sta in una camera nella metà davanti.
+V: pallone | drachen | fuoco | A che cosa serviva prima di tutto.
+R: drachen fuoco tracciante le_prieur
+F: inc mod
+# 
+La cartuccia Buckingham porta del fosforo, che allo sparo si scopre e brucia lungo la strada lasciando un filo di fumo. Nacque contro i dirigibili e i palloni, pieni d'idrogeno.
+# Quel che si vede
+Più il fumo bianco che la fiamma: di giorno la scia resta in aria un paio di secondi.
+# Quanto lontano
+Dopo qualche centinaio di metri il fosforo è finito e resta una palla qualunque. Contro un pallone si spara da vicino, e lungo: l'idrogeno puro non brucia finché non si mescola con l'aria, quindi i primi colpi aprono la strada agli altri.
+# Contro gli aerei
+È la cartuccia che fa più incendi: nelle prove del simulatore, su novecento colpi sparati dalla coda contro un Hanriot, ottantadue hanno appiccato il fuoco; con la tracciante venticinque, con l'ordinaria uno. Averla nel nastro dell'Hanriot è una scelta nostra: i tipi esistevano, la miscela esatta dei nastri italiani non l'ho trovata.
+
+@@ esplosiva | Palla esplosiva | UNA CAPSULA NELLA PUNTA | Colpi | 50
+V: cartuccia | 303 | esplosiva | Una piccola carica detonante davanti al piombo.
+V: danno | hanriot_hd1 | fori | La tela non sempre basta a farla scoppiare.
+R: ordinaria incendiaria
+F: espl
+# 
+Brock e Pomeroy, britannici, ne fecero due tipi che scoppiavano davvero all'urto. Servivano ad aprire uno strappo nell'involucro dei dirigibili, perché l'idrogeno uscisse e si mescolasse all'aria.
+# Che cosa fa
+Su un longherone o su un cilindro fa un piccolo cratere invece di un foro. Sulla tela tesa può passare senza accorgersene. Va meno a fondo di tutte le altre.
+# Dove si trova qui
+In nessun nastro di partenza: il simulatore la conosce, ma nessuno degli aerei la porta.
+
+@@ penetrazione | Quanto entra una palla | MATERIALI A CONFRONTO | Colpi | 60
+D: Abete, tabella d'epoca | 1.473 mm | F
+D: Abete, simulatore | 1.475 mm | C
+D: Acciaio dolce, tabella | 19 mm | F
+D: Acciaio dolce, simulatore | 20,7 mm | C
+D: Corazza, tabella | 11 mm | F
+D: Corazza, simulatore | 12,1 mm | C
+D: Terra, tabella | 1.016 mm | F
+D: Terra, simulatore | 1.239 mm | C
+V: grafico | penetrazione |  | Calcolato dalla stessa funzione che buca i longheroni durante il gioco. La scala è logaritmica.
+V: danno | saml_s2 | fori | Sessanta colpi su un SAML.
+R: ordinaria perforante struttura
+F: fspb ap ball mod
+# 
+Un manuale tascabile britannico della guerra ha una tabella: quanto entra una palla di fucile in ogni materiale. Il simulatore è tarato su quella.
+# Tre cose che contano
+La velocità, prima di tutto: a 450 metri al secondo, cioè dopo qualche centinaio di metri d'aria, si entra meno della metà. La durezza e il peso di quello che si colpisce. E come arriva la palla: di punta buca, di traverso strappa.
+# In volo
+Conta la velocità relativa. Una palla sparata a un aereo che viene incontro arriva più forte, una sparata a chi scappa arriva più debole. La stessa cartuccia può trapassare il basamento di un motore o fermarcisi dentro.
+# Un'ala non ferma niente
+Un'ala è quasi tutta aria e tela. La palla passa e lascia due buchi. Perché succeda qualcosa deve trovare un longherone largo quattro dita, un tirante di mezzo centimetro, un tubo, un uomo.
+
+@@ schegge | Schegge | CHI FERISCE DAVVERO | Colpi | 70
+D: Bomba da dieci chili | circa duemila capaci di ferire | C
+D: Massa media | da 3 a 5 grammi | C
+D: Velocità alla partenza | attorno ai 1.000 m/s | S
+D: 4,5 grammi, dimezza in | 39 metri d'aria | C
+D: 20 grammi, dimezza in | 64 metri d'aria | C
+V: scoppio | nero |  | Una granata dirompente: le schegge non si vedono, si vedono i buchi.
+V: ponte | loro | colpito | La stessa bomba fra le campate di un ponte.
+R: bombe granata shrapnel corpo
+F: doss mod
+# 
+Lo scoppio fa rumore e fumo; sono i pezzi dell'involucro a ferire. Una scheggia è storta, larga e leggera: parte più veloce di una pallottola e in poche decine di metri l'aria se la mangia.
+# Vicino e lontano
+Entro pochi metri ne arrivano decine, tutte insieme. A trenta metri ne arriva forse una, e ha perso più di un terzo della sua velocità. Le più grosse vanno più lontano: sono poche, e sono quelle che uccidono chi credeva di essere al sicuro.
+# Contro un aereo
+Le schegge della contraerea trovano quasi sempre tela. Il pericolo sono le poche che trovano il resto: un tubo, un cavo di comando, il pilota.
+# Come le calcola il simulatore
+Una per una, fino a tremila per scoppio, ciascuna con la sua massa e la sua frenata. Colpiscono aerei, uomini, autocarri e case con le stesse regole delle pallottole.
+

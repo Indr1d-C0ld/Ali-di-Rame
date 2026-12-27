@@ -1,0 +1,24 @@
+titolo = "Istrana"
+occhiello = "LA BATTAGLIA DI SANTO STEFANO"
+capitolo = "Luoghi"
+ordine = 60
+dati = [
+  ["Hangar", "tipo Centocelle, 36,2 × 25,5 m", "F"],
+  ["La battaglia aerea", "25-26 dicembre 1917", "F"],
+  ["Attaccanti perduti", "11: dieci DFW C.V e un AEG G.IV", "F"],
+]
+viste = [
+  { tipo = "campo", che = "Istrana", come = "linea", testo = "Il campo di Istrana." },
+  { tipo = "campo", che = "Istrana", come = "alto", testo = "Dall'alto, a ovest di Treviso." },
+]
+vedi = ["san_luca", "natale_1917", "assi_italiani"]
+fonti = [
+  "Wikipedia, Air Battle on Istrana: en.wikipedia.org/wiki/Air_Battle_on_Istrana",
+  "Il Fronte del Cielo, solstizio, ultima estate, ricognizione: ilfrontedelcielo.it",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Campo grande, a ovest di Treviso, usato da squadriglie italiane e britanniche. È ricordato soprattutto per quello che accadde il giorno dopo il Natale del 1917.
+"""

@@ -1,0 +1,64 @@
+titolo = "Phönix D.II"
+occhiello = "CACCIA AUSTRO-UNGARICO, SERIE 122, 222 E 322"
+capitolo = "Aerei"
+ordine = 28
+scheda = "aerei/phonix_d2"
+dati = [
+  ["Costruiti", "48, più 48 D.IIa col motore da 230 CV", "F"],
+  ["Al fronte", "da maggio 1918", "F"],
+  ["Rispetto al D.I", "una cinquantina di chili in meno", "F"],
+  ["A 3.000 metri", "in 11 min 46 s, il prototipo", "F"],
+  ["D.IIa al fronte il 1° agosto 1918", "34", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "phonix_d2", come = "campo", testo = "Il D.II della Flik 68/J a Colle Umberto, giugno 1918." },
+  { tipo = "aereo", che = "phonix_d2", come = "volo", testo = "In volo: ali senza diedro, montanti dritti, alettoni lunghi e stretti." },
+  { tipo = "aereo", che = "phonix_d1", come = "volo", testo = "Il D.I, per confronto: i montanti si inclinano verso l'esterno." },
+  { tipo = "aereo", che = "phonix_d2", come = "coda", testo = "La coda è nuova, con gli equilibratori compensati: la parte che sporge davanti alla cerniera aiuta la mano del pilota." },
+  { tipo = "aereo", che = "phonix_d2", come = "nudo", testo = "Senza pelle. L'ala di sopra è un pezzo solo." },
+  { tipo = "danno", che = "phonix_d2", come = "fori", testo = "Dopo un incontro andato male." },
+  { tipo = "cabina", che = "phonix_d2", testo = "L'abitacolo. Viene dalla fotografia di un D.III svedese: per il D.II è una stima." },
+  { tipo = "grafico", che = "salita:phonix_d2", testo = "I tempi di salita degli aerei, dai fogli dei dati." },
+]
+vedi = ["phonix_d1", "hiero_200", "hiero_230", "struttura", "schwarzlose", "reparti", "assi_austroungarici", "confronto_aerei"]
+fonti = [
+  "Their Flying Machines, Phönix D.I/D.II/D.III (Grosz, Haddow e Schiemer; Kondratiev; Keimel; Hauke): flyingmachines.ru/Site2/Crafts/Craft25510.htm",
+  "Dossier 31 del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Al D.I si rimproverava di essere pesante e di rispondere tardi. La Phönix gli tolse cinquanta chili, raddrizzò i montanti, fece l'ala di sopra in un pezzo solo e rifece alettoni e coda. Ne venne un aereo più pronto e che sale meglio. E più fragile.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+Si inclina prima del D.I e chiede meno forza al braccio. In piano la differenza è poca; in salita si sente, soprattutto col motore da duecentotrenta cavalli del D.IIa, che arriva in estate.
+"""
+
+[[sezioni]]
+titolo = "La primavera dei guai"
+testo = """
+In maggio cedettero i sostegni del motore: la fabbrica mandò i pezzi di rinforzo, e a luglio era finita. In giugno un pilota della Flik 43/J morì perché le ali non ressero, e il reparto non ne volle più sapere. Il 17 luglio lo Stabsfeldwebel Karl Urban, della Flik 14/J, chiuse un looping troppo stretto sul 20.22: le estremità dell'ala di sopra si ripiegarono. Dopo quel giorno arrivò l'ordine di rinforzarle.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+I due difetti ci sono, ognuno fino alla sua data. Fino a luglio il castello del motore geme quando si tira forte: è un avviso, e va ascoltato. Fino a metà agosto le estremità dell'ala si piegano sopra i sei g. Poi il D.II regge come gli altri.
+"""
+
+[[sezioni]]
+titolo = "Chi lo ebbe"
+testo = """
+Le Flik 9/J, 14/J, 30/J, 55/J, 60/J e 68/J. József Kiss, diciannove vittorie, cadde il 24 maggio 1918 col D.IIa 422.10. A chi poteva scegliere piaceva di più l'Albatros della serie 253.
+"""
+
+[[sezioni]]
+titolo = "I colori"
+testo = """
+La X bianca della 68/J viene dalla fotografia di un relitto; le ruote mezze verdi e mezze bianche da un profilo moderno, che si dichiara ipotetico. Il resto della livrea è una stima.
+"""

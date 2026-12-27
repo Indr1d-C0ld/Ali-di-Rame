@@ -1,0 +1,61 @@
+titolo = "Albatros D.III (Oef.) 153"
+occhiello = "CACCIA AUSTRO-UNGARICO, COSTRUZIONE OEFFAG"
+capitolo = "Aerei"
+ordine = 20
+scheda = "aerei/albatros_d3_oef153"
+dati = [
+  ["Superficie delle ali", "20,56 m²", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "albatros_d3_oef153", come = "campo", testo = "L'Albatros della Oeffag: fuso di compensato, ala bassa sottile, montanti a V." },
+  { tipo = "foto", che = "albatros_brumowski.bmp", come = "Autore ignoto, dicembre 1917 · pubblico dominio", testo = "L'Albatros col teschio, sul campo di Torresella. Davanti, secondo la didascalia, Brumowski e Linke-Crawford." },
+  { tipo = "aereo", che = "albatros_d3_oef153", come = "volo", testo = "In volo. L'ogiva copre il mozzo: molti piloti la toglievano, perché si staccava." },
+  { tipo = "aereo", che = "albatros_d3_oef153", come = "nudo", testo = "Senza pelle: il guscio, il motore in linea, il longherone solo dell'ala bassa." },
+  { tipo = "aereo", che = "albatros_d3_oef153", come = "moto", testo = "Il sei cilindri si scalda prima del decollo." },
+  { tipo = "cabina", che = "albatros_d3_oef153", testo = "Niente cruscotto: gli strumenti stanno attorno al traverso delle armi.", segni = [[0.253, 0.8, "altimetro, km"], [0.745, 0.8, "contagiri"], [0.5, 0.676, "benzina"], [0.367, 0.796, "Schwarzlose di sinistra"], [0.633, 0.796, "Schwarzlose di destra"], [0.5, 0.862, "doppia presa"], [0.8375, 0.855, "orologio"], [0.115, 0.932, "pressioni"], [0.646, 0.2, "radiatore nell'ala"], [0.5, 0.54, "motore"], [0.5, 0.383, "mirino ad anello"]] },
+  { tipo = "grafico", che = "salita:albatros_d3_oef153", testo = "I tempi di salita degli aerei, dai fogli dei dati." },
+]
+vedi = ["austro_daimler", "schwarzlose", "pilota_au", "picchiata", "assi_austroungarici", "hanriot_hd1"]
+fonti = [
+  "Wikipedia, Albatros D.III: en.wikipedia.org/wiki/Albatros_D.III",
+  "J. Herris, Albatros Aircraft of WWI, vol. 4: flyingmachines.ru/Site2/Arts/Art29083.htm",
+  "Manuale del modello Albatros D.III (Oef.) 253.24: simshack.net",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+La Oeffag di Wiener Neustadt costruì su licenza il D.III tedesco e lo migliorò. Rinforzò longheroni, centine e attacco dell'ala inferiore, e ci mise l'Austro-Daimler da duecento cavalli. Ne uscì un caccia veloce, robusto, con due mitragliatrici: il migliore dell'aviazione austro-ungarica sul Piave.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+È più pesante dell'Hanriot di quasi quattro quintali e più potente. Va più forte, sale meglio in alto, accelera in picchiata come un sasso. In virata stretta e lenta perde: conviene colpire scendendo e risalire.
+
+Il motore in linea non fa da trottola come il rotativo. L'aereo è stabile, spara diritto, stanca meno.
+"""
+
+[[sezioni]]
+titolo = "L'ala bassa"
+testo = """
+L'ala inferiore è stretta e ha un longherone solo. Alle grandi velocità si torce: prima vibra, poi cede. I D.III tedeschi ne soffrirono; quelli della Oeffag no, secondo le fonti, grazie ai rinforzi. Nel simulatore il modo di rompersi è rimasto, ma con un margine alto: a longheroni sani comincia a vibrare oltre i 370 chilometri all'ora. Con un longherone ferito succede molto prima.
+"""
+
+[[sezioni]]
+titolo = "Le armi sepolte"
+testo = """
+Le due Schwarzlose stanno dentro la fusoliera, sotto il cofano. Sono riparate dal vento e dal freddo, ma dal posto di pilotaggio non ci si arriva: se una si inceppa, tace fino all'atterraggio.
+"""
+
+[[sezioni]]
+titolo = "L'acqua"
+testo = """
+Il radiatore sta nell'ala alta. Un foro lì e l'acqua comincia a bollire dopo sei o sette minuti; un paio di minuti più tardi il motore grippa. L'acqua bollente e l'olio arrivano addosso al pilota.
+"""
+
+[[sezioni]]
+titolo = "Muso con ogiva, muso tondo"
+testo = """
+Dal numero 153.112 la Oeffag tolse l'ogiva e arrotondò il muso: la velocità salì di circa 14 chilometri all'ora. Quello del simulatore è un aereo della prima serie, con l'ogiva.
+"""

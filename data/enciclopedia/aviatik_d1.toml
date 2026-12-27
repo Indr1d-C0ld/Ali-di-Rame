@@ -1,0 +1,64 @@
+titolo = "Aviatik (Berg) D.I"
+occhiello = "CACCIA AUSTRO-UNGARICO, SERIE 138"
+capitolo = "Aerei"
+ordine = 25
+scheda = "aerei/aviatik_d1"
+dati = [
+  ["Superficie delle ali", "21,25 m²", "C"],
+]
+viste = [
+  { tipo = "aereo", che = "aviatik_d1", come = "campo", testo = "L'Aviatik di Julius von Berg: fusoliera alta e stretta, radiatore da automobile, cilindri scoperti." },
+  { tipo = "aereo", che = "aviatik_d1", come = "coda", testo = "Fascia e ruote bianche della Flik 74/J, col nome «MIZZI» che c'era davvero sul 138.55." },
+  { tipo = "aereo", che = "aviatik_d1", come = "volo", testo = "In volo. Il pilota siede alto: vede sopra e sotto l'ala, meno davanti, dove c'è il motore." },
+  { tipo = "aereo", che = "aviatik_d1", come = "motore", testo = "I cilindri restano fuori dal cofano: il motore scaldava troppo, e spesso si volava senza pannelli." },
+  { tipo = "aereo", che = "aviatik_d1", come = "nudo", testo = "Senza pelle: quattro longheroni, compensato, le centine sottili dell'ala." },
+  { tipo = "danno", che = "aviatik_d1", come = "centine", testo = "Giugno 1918, richiamata a fondo in velocità: cedono le centine, e la tela si apre lungo l'ala." },
+  { tipo = "cabina", che = "aviatik_d1", testo = "Il volantino che ai piloti non piaceva, e le finestrelle tonde che danno luce alla tavola.", segni = [[0.3875, 0.822, "contagiri"], [0.6125, 0.822, "altimetro, km"], [0.5, 0.763, "orologio"], [0.704, 0.848, "acqua"], [0.773, 0.874, "benzina"], [0.304, 0.844, "olio"], [0.244, 0.867, "aria"], [0.5, 0.383, "mirino ad anello"]] },
+  { tipo = "grafico", che = "salita:aviatik_d1", testo = "I tempi di salita degli aerei, dai fogli dei dati." },
+]
+vedi = ["austro_daimler", "schwarzlose", "pilota_au", "picchiata", "assi_austroungarici", "albatros_d3_oef153", "hanriot_hd1"]
+fonti = [
+  "Their Flying Machines, Aviatik (Berg) D.I (Grosz, Haddow e Schiemer; Kondratiev; Keimel): flyingmachines.ru/Site2/Crafts/Craft25502.htm",
+  "Wikipedia, Aviatik (Berg) D.I: en.wikipedia.org/wiki/Aviatik_(Berg)_D.I",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Fu il primo caccia progettato e costruito tutto in Austria-Ungheria: lo disegnò Julius von Berg, dell'Aviatik di Vienna. Leggero e potente, saliva come pochi. L'aviazione ne accettò 677, di più fabbriche. Quello del simulatore è un 138, con l'Austro-Daimler da duecento cavalli.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+Pesa oltre un quintale meno dell'Albatros, con lo stesso motore. Sale meglio e rolla più in fretta; una squadriglia che li aveva volati tutti e due lo giudicò anche più maneggevole. Contro un Hanriot conviene salire, non girare in tondo.
+
+Al posto della barra c'è un volantino. Un comandante lo disse poco adatto all'aria mossa: qui i comandi rispondono con un filo di ritardo in più.
+"""
+
+[[sezioni]]
+titolo = "Le centine"
+testo = """
+L'ala ha longheroni forti e centine leggere, sottili verso il bordo d'uscita. Nelle richiamate veloci si rompevano: alla Flik 72/J ci furono due morti, alla 74/J tre aerei persi. La parte più esposta era l'ala alta dal lato dello scarico.
+
+Nel simulatore, fino a metà luglio 1918, oltre i cinque g in velocità si sente scricchiolare. È il momento di allentare: se si insiste, le centine cedono una alla volta e la tela si strappa. L'aereo torna a casa, ma pende e porta meno. Dal 15 luglio arrivano le ali rinforzate, con centine fitte il doppio.
+"""
+
+[[sezioni]]
+titolo = "Le armi"
+testo = """
+Le due Schwarzlose stanno ai lati del motore. All'inizio erano montate troppo avanti: se una si inceppava, taceva fino all'atterraggio. Dall'estate 1918 gli aerei uscirono con le armi più indietro. Volando dal primo luglio le culatte si vedono accanto al parabrezza, e la mano le libera.
+"""
+
+[[sezioni]]
+titolo = "L'acqua"
+testo = """
+Il radiatore è nel muso, dietro l'elica, e le feritoie non bastano. Nelle salite lunghe a tutto gas conviene guardare il termometro, che per questo sulla tavola è il più grande dei piccoli. Un colpo da davanti lo trova facilmente.
+"""
+
+[[sezioni]]
+titolo = "Che cosa non si sa"
+testo = """
+Le fotografie dell'abitacolo che abbiamo trovato non bastano a dire dove stesse ogni strumento, né quale forma avesse lo scarico: sono stime, coerenti con gli altri aerei di Vienna. Il volantino, le finestrelle, il seggiolino e le armi vengono dalle fonti.
+"""

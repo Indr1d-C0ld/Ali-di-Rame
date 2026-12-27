@@ -1,487 +1,428 @@
 # Ali di Rame
 
-**Autunno 1917 · Simulatore di volo sul fronte italiano · Pixel art a 256 colori**
+Simulatore di volo della Grande Guerra sul **fronte italiano**, 1917–1918. C++20 + SDL3, 960 × 540, 256 colori, pixel art calcolata punto per punto. Sotto, ogni aereo e ogni mezzo di terra è un albero di pezzi che pesano, portano, si colpiscono, bruciano e si staccano.
 
-[Scarica la versione v0.1.0](https://github.com/Indr1d-C0ld/Ali-di-Rame/archive/refs/tags/v0.1.0.zip) · [Manuale italiano](output/pdf/Ali-di-Rame-IT.pdf) · [English manual](output/pdf/Ali-di-Rame-EN.pdf) · [Fonti e crediti](CREDITI.md)
+[Scarica](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest) · [Manuale in PDF](docs/manuale/Ali%20di%20Rame%20-%20Manuale%20%28italiano%29.pdf) · [Quick guide in English](docs/manuale/Ali%20di%20Rame%20-%20Quick%20guide%20%28English%29.pdf) · [Missioni](data/missioni/GUIDA.md) · [Mod](data/MOD.md) · [Che cosa manca](#che-cosa-manca)
 
-![Ali di Rame, un biplano sulla valle al tramonto](docs/images/menu.png)
+![Hanriot HD.1](docs/immagini/hanriot_hd1.png)
+![Albatros D.III (Oef.) 153](docs/immagini/albatros_d3.png)
 
-Il ponte di Selva è sotto tiro. Per osservarlo devi scendere sotto i 320 metri, tenere le ali quasi orizzontali e trovare il momento giusto per passare sul fiume. Una volta raccolte le informazioni, resta da riportare a casa il tuo SPAD.
+## Scaricare e installare
 
-**Ali di Rame** è un omaggio indipendente ai simulatori di volo degli anni Novanta. Si vola dall'abitacolo, con una scena di 480 × 270 pixel, strumenti animati e comandi per guardarsi attorno. La valle di Selva, i reparti e gli ordini di missione sono immaginari. Le [note storiche](#criteri-storici-e-limiti) spiegano quali caratteristiche derivano dalle fonti e quali sono scelte di gioco.
+Versione **1.0.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
 
-> **English** — A cockpit-view WWI flight simulator set on the Italian front. Download the ZIP, extract it and open `index.html` in a modern browser. The interface is in Italian. The [English flight manual](output/pdf/Ali-di-Rame-EN.pdf) covers controls, missions and aircraft.
+| Sistema | File | Che cosa fare |
+|---|---|---|
+| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-1.0.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
+| Debian 13 e derivate, amd64 | `ali-di-rame_1.0.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
+| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-1.0.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
 
-## In volo in un minuto
-
-1. **Estrai lo ZIP** e apri **`index.html`** in un browser moderno. Il gioco funziona offline. Su telefono usa lo schermo in orizzontale.
-2. Scegli **Il ponte di Selva** e premi **Invio**. Attiva la guida assistita con **A**.
-3. Quando leggi **OSSERVA**, premi **Spazio** o tocca **AZIONE**. La guida di rientro si attiva dopo la conferma.
-4. Per passare al volo manuale usa le frecce. Consulta la [tabella dei comandi](#il-primo-passaggio) o configura il [joystick](#joystick-opzionale--u) con **U**.
-
-**Conserva la carriera.** Prima di aggiornare, cambiare browser o spostare il gioco, apri il Diario con **G** ed esporta ciascun pilota in JSON. Il browser associa i salvataggi al contesto in cui apri il gioco.
-
-| Osservazione sul fiume | Intercettazione in virata |
-| :---: | :---: |
-| ![Il ponte visto dal posto di pilotaggio](docs/images/selva.png) | ![Contatti in quota sopra la valle](docs/images/intercettazione.png) |
-
-## Scegli la tua sortita
-
-| Dal menu | Cosa puoi fare |
-| --- | --- |
-| **L** · [Circolo degli aviatori](#circolo-degli-aviatori) | Segui le lezioni, sfida un asso in duello e consulta i 100 traguardi da sbloccare. |
-| **Z** · [Hangar](#hangar--z) | Confronta SPAD VII, Nieuport 17, Hanriot HD.1, SAML S.2 e Caproni Ca.3 prima di scegliere il mezzo. |
-| **X** · Sortita rapida | Genera una missione per volare subito. |
-| **N** · [Sala operazioni](#sala-operazioni) | Prepara uno scenario, salvalo in JSON e condividilo con altri piloti. |
-| **G** · [Diario](#la-carriera-nella-valle-di-selva) | Segui lo storico del pilota e le conseguenze delle sortite nella valle. |
-
-![Preparazione di una missione nell'editor](docs/images/editor.png)
-
-## Oltre il caccia monoposto
-
-Passa al [posto del mitragliere](#prima-sortita-con-equipaggio), prova la [fotografia manuale](#fotografia-manuale) o studia un velivolo in [Officina](#officina). In volo, un danno può cambiare la risposta ai comandi. La guida spiega come riconoscere i [cedimenti](#cedimenti-e-incendi) e affrontare un [rientro di emergenza](#emergenze-in-volo).
-
-| Postazione difensiva | Hansa-Brandenburg C.I | Albatros D.III in sezione |
-| :---: | :---: | :---: |
-| ![Visuale del mitragliere](docs/images/gunner.png) | ![Biposto in Officina](docs/images/ci.png) | ![Struttura dell’Oeffag](docs/images/oeffag.png) |
-
-## Sviluppo e contributi
-
-Il file [index.html](index.html) contiene il sorgente HTML, CSS e JavaScript. La scena usa Canvas, modelli poligonali e sprite procedurali. Il suono usa Web Audio. [Selva.mid](Selva.mid) contiene il tema musicale. Puoi modificare il sorgente e ricaricare la pagina senza compilare. Per provare il gioco tramite HTTP locale, dalla cartella estratta esegui
-
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1
+```bash
+sudo apt install ./ali-di-rame_1.0.0_amd64.deb
 ```
 
-Apri `http://127.0.0.1:8000/`. Per [segnalare un problema](https://github.com/Indr1d-C0ld/Ali-di-Rame/issues), indica versione, browser, periferica, velivolo, missione e passi per riprodurlo. Per correzioni storiche, includi la fonte e la variante del mezzo interessata.
+- Bastano tastiera e mouse; joystick e gamepad si configurano con F2. La rete non serve mai.
+- Serve un processore x86-64 dal 2009 in poi.
+- Il programma per Windows non ha una firma digitale: SmartScreen può avvisare la prima volta. È compilato da Linux e provato con Wine, non ancora su un Windows vero.
+- Per il primo volo c'è il primo capitolo del [manuale](docs/manuale/Ali%20di%20Rame%20-%20Manuale%20%28italiano%29.pdf): si parte dalla scrivania, e in cinque minuti si è in aria.
+
+## In English
+
+**Ali di Rame** ("Copper Wings") is a free, open-source flight simulator of the Italian front, 1917–1918, written in C++20 and SDL3: 960 × 540, 256 colours, every pixel computed by the program. Fifteen aircraft are built from parts that carry weight, produce lift, get hit, burn and break off. Around them runs a war with 66 squadrons, artillery, supply columns and a moving front line. There's a career, fourteen historical duels, a mission editor, 35 joystick profiles, an encyclopedia and mod support. The game itself is in Italian only for now; the [quick guide](docs/manuale/Ali%20di%20Rame%20-%20Quick%20guide%20%28English%29.pdf) covers the keys and the first flight.
+
+## Che cosa c'è
+
+**Si vola**
+- **Quindici aerei**: i caccia Nieuport 11, Hanriot HD.1, SPAD VII, SPAD XIII, Sopwith Camel, Albatros D.III (Oef.) serie 153, Aviatik (Berg) D.I serie 138, Phönix D.I serie 128 e D.II serie 222, i biposto SAML S.2, Hansa-Brandenburg C.I serie 169, UFAG C.I serie 161 e Phönix C.I serie 121, il trimotore da bombardamento Caproni Ca.3, e il Brandenburg delle compagnie G, bombardiere notturno.
+- **Il Brandenburg notturno**: vernice scura, tagliafiamma, due fari d'atterraggio sotto l'ala (F5), fino a 240 kg di bombe. Vola solo al buio.
+- **L'Aviatik cambia col calendario**: fino a metà luglio 1918 una richiamata troppo forte in velocità gli strappa le centine; poi arrivano le ali rinforzate. Dal primo luglio le armi sono a portata di mano, e il pilota le libera se si inceppano.
+- **L'UFAG è veloce e ha i suoi difetti**: in salita il muso si impenna da solo, la fusoliera soffre le posate dure, il cerchio di legno dell'osservatore si allenta e può strapparsi. In cambio ha i paracadute: Backspace due volte, e ci si lancia in due. Lo fanno anche gli equipaggi nemici.
+- **Il Phönix C.I è il suo contrario**: lento e fermo. I montanti a V reggono lo sbalzo dell'ala alta: persa la gamba di fuori, si torna a casa in volo piano, ma non si richiama più. Dietro non ha deriva, e l'osservatore spara quasi dappertutto.
+- **Lo SPAD VII non gira, picchia**: è veloce e robusto, ma plana come un sasso. Il radiatore ha le persiane, da tenere d'occhio (F6, F7); se brucia il serbatoio del ventre lo si butta (F8 due volte) e si torna con quello dell'ala. Dalla metà di aprile del 1918 ha il motore da 180 cavalli.
+- **Lo SPAD XIII corre, e può tradire**: due Vickers e il più veloce di tutti, ma fra motore ed elica ci sono due ingranaggi. L'elica gira al contrario di quella del VII, e il decollo vuole l'altro piede. Se un dente si rompe si sente urlare: a mezzo gas di solito si torna a casa, a tutto gas no. Ce l'hanno in pochi, nella 91ª accanto agli SPAD VII.
+- **Il Phönix D.I non si rompe**: è stabile e lento a rispondere, e chi lo pilota deve togliere barra in anticipo. Esce intero dalle richiamate che all'Aviatik strappano le centine. Le due armi stanno sotto il cofano: una che si inceppa resta inceppata.
+- **Il Phönix D.II è più svelto e più fragile**: cinquanta chili in meno, alettoni e coda nuovi. Fino a luglio 1918 il castello del motore geme quando si tira; fino a metà agosto le estremità dell'ala si ripiegano. Poi arrivano i rinforzi, e il motore da 230 cavalli.
+- **Il Nieuport 11 è già vecchio**: ottanta cavalli, un'ala e mezza, una Lewis sopra la testa. Finito il tamburo, il pilota ribalta l'arma e lo cambia a mano, in volo diritto. In picchiata l'ala piccola vibra, e chi insiste la perde.
+- **Il Sopwith Camel non perdona**: gira più stretto di ogni avversario, soprattutto a destra, dove però il muso cade; tirato troppo va in vite. Vola col 28 Squadron, dal 28 novembre 1917. La miscela della benzina va tolta salendo: di solito ci pensa il pilota, con F6 e F7 la tenete voi. Per una colonna o un campo si possono chiedere quattro bombe da venti libbre.
+- **Il carico si sceglie**: bombe a schegge, mine, incendiarie. Ognuna ha il suo peso, il suo effetto e la sua forma; l'aereo si alleggerisce una bomba alla volta.
+- **Il foglio di carico** (F6): benzina, nastri, tipo di pallottole, bombe, peso di chi pilota. Accanto si legge che cosa ne viene, calcolato con la fisica del volo: corsa, salita, tangenza, carico di rottura, minuti di benzina, e dove cade il baricentro.
+- **I razzi Le Prieur** contro i palloni, dal foglio di carico: sei sullo SPAD VII, otto sul Nieuport 11. Si accendono con un contatto solo (O) e partono sgranati, ognuno coi suoi ritardi e la sua sbandata; la mira va tenuta fino all'ultimo. Se l'idrogeno prende, conviene essere già altrove: la fiammata strina la tela.
+- **Il moschetto dell'osservatore**: finiti i nastri, o rotta la mitragliatrice, resta il Carcano 91 o il Mannlicher 95. Un colpo, l'otturatore, un altro colpo, il caricatore da infilare. Ci vogliono due braccia sane. Lo fanno anche gli equipaggi nemici.
+- **Di notte gli scarichi fanno fiamma**, su ogni aereo, e la fiamma tradisce. Con un caccia si può aspettare il bombardiere sopra un paese, mentre i proiettori lo cercano.
+- **Ci si guarda attorno col mouse**, da ogni posto. La testa resta dove la si lascia, fino a sbirciare la coda sopra la spalla; abitacolo, braccia e ali girano nella stessa prospettiva. Dietro l'arma il mouse mira, e col tasto destro tenuto giù si guarda altrove senza muoverla.
+- **Un abitacolo per ogni tipo**: strumenti, comandi e disposizione di ciascun aereo. Le lancette leggono il modello.
+- **Quattordici compiti**, diversi secondo l'aereo: caccia al ricognitore, scorta, pallone, colonna, campo nemico, fotografie, direzione del tiro, ponte, bombardamento delle retrovie di giorno e di notte. Poi quelli per il servizio informazioni: posare un uomo di là di notte, lanciarlo col paracadute, leggere le sue lenzuola, portargli piccioni, spargere manifestini. Si parte dal campo e ci si torna.
+- **Il biposto ha due persone**, e ci si può sedere al posto dell'una o dell'altra (T). Dietro si gira l'anello, si spara con la Revelli o la Schwarzlose, si cambia caricatore o nastro. Dal foro nel pavimento (C) si lavora con la macchina fotografica e col traguardo per le bombe. Chi non siete voi continua a fare il suo mestiere.
+- **Il Caproni ha tre motori e quattro uomini**: si governano le manette insieme o una alla volta (Y), si passa dal volante alla mitragliatrice di prua e a quella di poppa. Con un motore fermo si torna a casa, più bassi; se il pilota è ferito il volante lo prende il secondo.
+- **Fotografare è un lavoro**: ventiquattro lastre 13 × 18, diaframma, tempo fra uno scatto e l'altro, rotta dritta e livellata. Il foro è una finestra sul terreno vero, e la nube che copre la lastra è la stessa che si vede in cielo.
+- **Le armi viste da chi spara**: Vickers, Schwarzlose e Fiat-Revelli sono modelli in tre dimensioni, coi coperchi, le viti e la manovella che batte. Le cartucce nel nastro sono quelle che partiranno, con la punta rossa per le traccianti.
+- **Gli spari**: la palla ordinaria non si vede. La tracciante di giorno è un punto con un filo di fumo, di notte una striscia di fuoco finché brucia. La vampa di notte rischiara l'abitacolo e abbaglia; bossoli e maglie cadono dal fianco.
+- **Il pilota visto dal suo posto**: braccia, mani, ginocchia e piedi muovono barra, manetta e pedali.
+
+**Il danno**
+- **Un pezzo solo per tutto**: lo stesso pezzo pesa, porta, resiste, si colpisce, si rompe e si disegna. Se un giunto cede, ciò che regge diventa un rottame che vola con la stessa fisica.
+- **Balistica**: velocità, caduta, energia che resta, penetrazione, rimbalzi, inceppamenti. Contano materiale, spessore, angolo e tipo di munizione.
+- **Liquidi e fuoco**: olio, acqua e benzina hanno livello e pressione. Il fuoco nasce, cresce e passa ai pezzi vicini.
+- **Il corpo del pilota**: testa, collo, torace, addome, braccia, mani, gambe, piedi. Un braccio ferito tira meno la barra.
+- **Atterraggi di fortuna**: senza ruota, senza carrello, con un'ala mozza, su prato, vigneto o trincee. A motore fermo anche i piloti automatici scelgono un campo a portata e ci planano.
+
+**La guerra intorno**
+- **Il fronte va avanti da solo**: 66 reparti hanno ordini propri ogni giorno, dal 10 novembre 1917 al 4 novembre 1918; in un anno ci passano circa 1.600 persone. Chi passa vicino a voi lo incontrate, con chi era davvero a bordo.
+- **L'albo** (F4): tutti i piloti, alleati e nemici, con vittorie, voli, ore, ferite, carattere e foglio matricolare. I numeri si contano da quello che succede.
+- **Una classifica sola**: italiani, britannici e austro-ungarici in fila per vittorie, palloni, ore, voli, lastre, tiri diretti o bombe. Si vede chi è in aria in questo momento, chi è salito e chi è sceso in sette giorni, chi è caduto e viene passato, e fra quanto, di questo passo, uno raggiunge l'altro. Chi va in testa finisce in cronaca; in carriera ci siete anche voi.
+
+  ![Il foglio Classifica dell'albo: tutti i piloti del fronte, le frecce della settimana e il grafico della corsa](docs/immagini/albo_classifica.png)
+- **Due bollettini al giorno**: la stessa giornata scritta dal Comando Supremo e da Vienna, ognuno a modo suo, come nei documenti. Gli italiani non nominano nessuno; Vienna fa il nome dell'asso e dà la colpa alla piena. Accanto, i conti veri.
+
+  ![Il foglio Bollettini dell'albo: il 23 giugno 1918 visto dalle due parti, e accanto i numeri del registro](docs/immagini/albo_bollettini.png)
+- **La carriera** (F5, dalla scrivania): ci si presenta a un reparto vero, in un giorno vero, da gregario. Gradi, medaglie, incarichi, licenze e trasferimenti arrivano con la posta; libretto di volo e statistiche si riempiono da soli. In officina ogni aereo del reparto ha le sue ore, le sue toppe e i suoi giorni di riparazione; chi comanda decide se il reparto spinge, risparmia, resta a terra o addestra i nuovi. Sei carriere, destino clemente o com'era davvero.
+- **La pattuglia**: da gregario si sta al proprio posto dietro al capo; col grado si scelgono compagni e formazione e si comanda in volo con la lavagna dei segnali (G). Un ordine vale se chi vola accanto lo vede.
+- **L'aereo personale**: emblema, colore, fascia e muso, per chi ha cinque vittorie o una pattuglia. Il segno compare anche in volo.
+- **115 obiettivi**, ognuno con la sua icona in pixel art e l'avviso in gioco.
+- **I duelli** (F3): quattordici scontri veri del 1917 e 1918, dai tre palloni di Ancillotto all'ultimo volo di Baracca, da rivolare dal posto di quasi tutti quelli che c'erano, da una parte e dall'altra. Ogni pagina dice che cosa viene dalle fonti e che cosa è stimato; com'era andata si legge dopo.
+- **La sfida libera**: si sceglie un pilota vero, il giorno, la quota, i gregari e chi comincia in vantaggio. Lo si incontra solo quando era al fronte, con l'aereo che volava.
+- **Ognuno combatte a modo suo**: Scaroni spara solo da vicino, Baracca aspetta in quota e scende, Barker viene dal sole. Baracca, Ruffo, Brumowski, Linke-Crawford e altri hanno i loro segni dipinti sull'aereo, anche nel fronte vivo.
+- **Contraerea**: la batteria stima, spara, osserva e corregge. Ogni scoppio nasce da un seme, e nessuno è uguale a un altro.
+- **Il campo ricorda**: buche, relitti, macerie e campi bruciati restano da una sortita all'altra, finché qualcuno li ripara.
+- **Il tempo di ogni giorno**: dove i bollettini lo dicono è quello vero, negli altri giorni è quello tipico del mese. Nebbia, fronti, temporali, vento in quota.
+- **I cannoni sparano davvero**: ogni batteria ha i suoi ordini per la giornata e spara su quello che i suoi hanno visto, con le granate che le restano. La vampa, i secondi di volo e lo scoppio appartengono allo stesso colpo. Chi è scoperto trasloca di notte.
+- **Carri, autocarri e treni** portano le munizioni dai depositi ai pezzi, sulle strade della carta e quasi sempre col buio. Un carro colpito ferma chi gli sta dietro, e quello che portava non arriva.
+- **Quello che fate resta**: una batteria bombardata tace, un deposito bruciato lascia le sue batterie senza carri per tre notti, le lastre riportate a casa danno bersagli all'artiglieria. Il giorno dopo si legge nel bollettino.
+- **I comandi decidono**: ogni mattina, settore per settore e dalle due parti, si sceglie che cosa conta con quello che si sa: guardare, far tacere le batterie, tagliare le granate, liberare il cielo, aspettare un attacco. Da lì vengono voli, tiri e molti dei vostri ordini, col motivo scritto sul foglio. Un deposito che avete fotografato può diventare il bersaglio di un altro. Le carte dei comandi stanno nell'albo:
+
+  ![Il foglio Comandi dell'albo: cinque settori, che cosa si vuole e che cosa si sa, e la carta con i bersagli cerchiati](docs/immagini/albo_comandi.png)
+- **La linea si muove**: in giugno gli austro-ungarici passano il Piave, in ottobre lo passano gli alleati. Paesi, batterie, palloni, campi e ordini seguono la linea di quel giorno, e la terra presa si vede a tratteggio su ogni carta. A destino aperto la testa di ponte di giugno dura finché reggono passerelle e granate: chi le spezza la accorcia, chi fa tacere i cannoni che ha davanti la allarga. Si vola fino al 1º novembre 1918.
+
+  ![Un ordine di volo del 31 ottobre 1918: la terra presa a tratteggio, i campi abbandonati sbarrati, una colonna in ritirata da fermare](docs/immagini/linea_ottobre.png)
+- **Le retrovie**: batterie, accampamenti, depositi di munizioni, parchi di carri, treni. Alcune sono sotto le reti, altre sono finte. Un deposito colpito salta una catasta dopo l'altra, e il giorno dopo c'è ancora il buco.
+- **Gli ospedali da campo**: ville, tende con la croce sul tetto, ambulanze. Tre stanno dov'erano davvero. Non sono bersagli: chi li colpisce ne risponde.
+- **Il fuoco cammina**: fusti di benzina, autocarri cisterna, tende, hangar, case ed erba secca si accendono l'uno dall'altro, e il vento decide da che parte. Un tetto brucia, si buca e crolla; il giorno dopo c'è il rudere nero.
+- **Ogni colpo a terra lascia il suo segno**: terra, acqua, pietra, legno e ferro rispondono in modo diverso, e una palla radente rimbalza.
+- **La notte**: il cielo di quella data, con luna, pianeti e stelle vere, e la Nova dell'Aquila del giugno 1918. Proiettori che ascoltano prima di accendersi, fuochi sul campo per chi torna.
+- **A terra**: quattro mezzi (Fiat 18 BL, ambulanza Fiat 15 ter, autocannone da 75/27 C.K., pezzo da 8 cm M 5/8 M.P.), palloni, ponti, nidi di mitragliatrici, uomini dei due eserciti con corpo articolato.
+
+**Sul tavolo**
+- **Le lastre sul tavolo**: tornati a casa si guardano a una a una con la lente, si contano le piazzole e si monta il mosaico. Il comando sa solo quello che si legge lì sopra.
+- **Rapporto di volo**: replay sulla carta del Piave, telemetrie, riquadri sui fatti notevoli e una cartolina per ciascuno.
+- **Enciclopedia** (F1): 124 voci con figure girate dal motore del gioco, dati e fonti. Ci sono anche 24 immagini d'archivio, quasi tutte degli anni di guerra, stampate in seppia nella tavolozza del gioco: si ingrandiscono, si avvicinano e portano il credito sul margine.
+- **Editor di missioni** (F7, dalla scrivania): sulla carta del Piave si posano voli, batterie, ponti, palloni e depositi, si scrivono scopi ed eventi, si prova in volo e si torna alla carta. Ogni missione è un file che si salva, si esporta e si importa anche trascinandolo. Più missioni si legano in una campagna, con strade diverse se si riesce o si fallisce. Otto vengono col gioco, quattro formano la campagna «Solstizio». La guida è in [data/missioni/GUIDA.md](data/missioni/GUIDA.md).
+- **Joystick e gamepad** (F2): 35 profili per joystick, manette, pedaliere e gamepad, fra cui il Thrustmaster TCA Sidestick Airbus Edition col suo quadrante; e poi Logitech, Saitek, VKB, VIRPIL, WinWing, Turtle Beach, CH. Se ne fanno di propri, con un nome: si copiano, si importano, si esportano, e una guida assegna i comandi uno alla volta. Ogni asse si calibra e si ritocca.
+- **Impostazioni** (F10, da ogni pagina e in volo): schermo, suono, comandi, tastiera, gioco, interfaccia. Ogni voce ha la sua spiegazione e una figura che mostra che cosa cambia. Vale subito, si salva da sé e con R torna di serie.
+  - L'immagine riempie la finestra, in proporzione, stirata o a multipli interi. Si regolano luminosità, contrasto e colore.
+  - Sette famiglie di suoni, ognuna col suo volume. L'orecchio del pilota resta quello simulato: si regola solo ciò che esce.
+  - Quarantadue comandi da tastiera, tutti riassegnabili; i testi in volo seguono i tasti scelti.
+  - La velocità va dal 25 al 200 %: cambia il ritmo, non la fisica. I duelli vinti al rallentatore hanno un tempo a parte.
+- **Mod**: una cartella con gli stessi file del gioco, anche solo con le righe che cambiano. Si creano, si accendono e si ordinano dal gioco, che le prova prima e dice quale riga non va. La guida è in [data/MOD.md](data/MOD.md).
+- **Suono**: nessuna registrazione, tutto calcolato dalla fisica. La granata si vede prima e si sente dopo, la palla schiocca prima dello sparo.
+
+| | |
+|---|---|
+| ![](docs/immagini/ordini.png) L'ordine di volo, col tempo del giorno e le notizie di ieri | ![](docs/immagini/rapporto_missione.png) Il rapporto della missione |
+| ![](docs/immagini/bombardamento_traguardo.png) Il deposito sotto il filo: «adesso! sgancia!» | ![](docs/immagini/rapporto_bombardamento.png) Il rapporto, con la cartolina della catasta che salta |
+| ![](docs/immagini/impostazioni_schermo.png) Le impostazioni: lo schermo | ![](docs/immagini/impostazioni_tastiera.png) La tastiera, tutta da riassegnare |
+| ![](docs/immagini/impostazioni_mod.png) Le mod, e una scheda di serie da copiare | ![](docs/immagini/pausa.png) La pausa |
+| ![](docs/immagini/albo.png) L'albo: il foglio di un asso | ![](docs/immagini/albo_cronaca.png) La cronaca di un giorno |
+| ![](docs/immagini/albo_reparti.png) I reparti | ![](docs/immagini/albo_bilancio.png) Il bilancio, settimana per settimana |
+| ![](docs/immagini/editor_carta.png) L'editor di missioni | ![](docs/immagini/editor_elenco.png) L'elenco, con la campagna «Solstizio» |
+| ![](docs/immagini/carriera_comandante.png) Chi comanda il reparto ne decide la giornata | |
+| ![](docs/immagini/joystick_profili.png) L'archivio dei profili di joystick | ![](docs/immagini/carriera_officina.png) L'officina del reparto |
+| ![](docs/immagini/carriera_oggi.png) La carriera: gli ordini del giorno e il proprio foglio | ![](docs/immagini/carriera_aereo.png) L'aereo personale |
+| ![](docs/immagini/carico_razzi.png) Il foglio di carico: che cosa si mette a bordo, e che cosa ne viene | ![](docs/immagini/terra_autocarri.png) Una colonna con la benzina, colpita |
+| ![](docs/immagini/terra_casa.png) Un rustico: prende, si buca, crolla, resta nero | ![](docs/immagini/terra_notte.png) Un fusto che cede, di notte |
+| ![](docs/immagini/carriera_obiettivi.png) Gli obiettivi | ![](docs/immagini/carriera_lavagna.png) In volo, la lavagna dei segnali alla pattuglia |
+| ![](docs/immagini/armi_vampa_notte.png) Un colpo di Vickers nella notte: la vampa accende tutto l'abitacolo | ![](docs/immagini/armi_manovella.png) L'arma è inceppata: la mano è sulla manovella |
+| ![](docs/immagini/duelli.png) Gli scontri veri | ![](docs/immagini/sfida.png) La sfida libera |
+| ![](docs/immagini/duello_rapporto.png) Il rapporto: com'è andata, e come andò allora | ![](docs/immagini/insegne.png) I segni personali |
+| ![](docs/immagini/saml_s2.png) SAML S.2 | ![](docs/immagini/brandenburg_c1.png) Hansa-Brandenburg C.I |
+| ![](docs/immagini/cabina_saml.png) Il posto di pilotaggio del SAML | ![](docs/immagini/cabina_brandenburg.png) Quello del Brandenburg, col volante |
+| ![](docs/immagini/aviatik_d1.png) Aviatik (Berg) D.I | ![](docs/immagini/cabina_aviatik.png) Il volantino, le finestrelle, le armi arretrate dell'estate 1918 |
+| ![](docs/immagini/aviatik_centine.png) Una richiamata di troppo, nel giugno 1918 | ![](docs/immagini/aviatik_muso.png) Il radiatore nel muso e i cilindri scoperti |
+| ![](docs/immagini/spad7.png) SPAD VII della 77ª | ![](docs/immagini/cabina_spad.png) L'abitacolo dello SPAD, con la finestra per l'arma |
+| ![](docs/immagini/spad13.png) SPAD XIII della 91ª, col grifone | ![](docs/immagini/cabina_spad13.png) Il suo abitacolo: due Vickers, l'anello sulla sinistra |
+| ![](docs/immagini/spad13_muso.png) L'elica più alta dell'albero, e il mozzo coi suoi bulloni | ![](docs/immagini/spad13_tavola.png) Il contagiri grande a destra, sulla sua mensola |
+| ![](docs/immagini/phonix_d1.png) Phönix D.I della Flik 30/J | ![](docs/immagini/cabina_phonix.png) L'abitacolo del Phönix, con gli indicatori di benzina |
+| ![](docs/immagini/phonix_coda.png) La coda a triangolo e il dorso a colpi di spugna | ![](docs/immagini/phonix_muso.png) Le canne che escono dai fianchi: in volo non si raggiungono |
+| ![](docs/immagini/sopwith_camel.png) Sopwith Camel del 28 Squadron | ![](docs/immagini/cabina_camel.png) L'abitacolo del Camel: due Vickers, il cannocchiale Aldis e l'anello |
+| ![](docs/immagini/camel_barker.png) Il B6313 di William Barker | ![](docs/immagini/camel_bombe.png) Quattro bombe Cooper sotto la fusoliera |
+| ![](docs/immagini/camel_dal_sole.png) 21 giugno 1918: Barker scende dal sole su Motta | |
+| ![](docs/immagini/spad_serbatoio.png) Il serbatoio del ventre, buttato in volo | ![](docs/immagini/spad_pancia.png) L'apertura che resta |
+| ![](docs/immagini/ufag_c1.png) UFAG C.I | ![](docs/immagini/cabina_ufag.png) Il posto di pilotaggio dell'UFAG |
+| ![](docs/immagini/ufag_esagoni.png) La 161.37 a esagoni, giugno 1918 | ![](docs/immagini/ufag_tubus.png) Giù col Tubus |
+| ![](docs/immagini/phonix_c1.png) Phönix C.I 121.17 della Flik 28/D | ![](docs/immagini/cabina_phonix_c.png) Il suo posto di pilotaggio |
+| ![](docs/immagini/phonix_c_coda.png) Il piano a cuore, il timone a virgola, nessuna deriva | ![](docs/immagini/phonix_c_osservatore.png) Dal cerchio dell'osservatore |
+| ![](docs/immagini/duello_montello.png) 19 giugno 1918: il Montello, da tre posti | ![](docs/immagini/ospedale.png) Un ospedale da campo: la villa, le tende, le ambulanze |
+| ![](docs/immagini/guerra_autocarri.png) 17 giugno 1918: autocarri verso le batterie | ![](docs/immagini/guerra_controbatteria.png) 15 giugno, controbatteria: le granate cadono fra le piazzole |
+| ![](docs/immagini/guerra_treno.png) Un treno di munizioni | ![](docs/immagini/guerra_carri.png) Carri austro-ungarici |
+| ![](docs/immagini/nieuport11.png) Nieuport 11 della 77ª | ![](docs/immagini/cabina_nieuport.png) Il suo abitacolo, con la cappottina di lamiera |
+| ![](docs/immagini/nieuport11_coda.png) La mimetica a riccioli e il cuore della squadriglia | ![](docs/immagini/ancillotto_razzi.png) 5 dicembre 1917: gli otto razzi partono verso il pallone di Rustignè |
+| ![](docs/immagini/phonix_d2.png) Phönix D.II della Flik 68/J | ![](docs/immagini/cabina_phonix_d2.png) Il suo abitacolo |
+| ![](docs/immagini/caproni_ca3.png) Caproni Ca.3 | ![](docs/immagini/caproni_notte.png) La tinta per la notte |
+| ![](docs/immagini/cabina_caproni.png) I due volanti del Caproni, e davanti l'uomo di prua | ![](docs/immagini/caproni_poppa.png) In piedi sopra il motore centrale, a poppa |
+| ![](docs/immagini/brandenburg_notte.png) Il Brandenburg notturno: la vernice scura e il tagliafiamma | ![](docs/immagini/incendiarie.png) Tre incendiarie fra le tende di un campo |
+| ![](docs/immagini/fiamme_scarico.png) Senza tagliafiamma lo scarico si vede da lontano | ![](docs/immagini/fari_atterraggio.png) I due fari sotto l'ala, a cinque metri dal prato |
+| ![](docs/immagini/caproni_avviamento.png) Padova: si lancia l'elica centrale | ![](docs/immagini/enciclopedia_caproni.png) Il Caproni nell'enciclopedia |
+| ![](docs/immagini/osservatore_arma.png) Dietro, nel SAML: la Fiat-Revelli sull'anello | ![](docs/immagini/osservatore_macchina.png) Il foro nel pavimento e la macchina Lamperti |
+| ![](docs/immagini/osservatore_traguardo.png) Il traguardo per le bombe, sul Brandenburg | ![](docs/immagini/deposito_in_aria.png) Un deposito di munizioni che salta |
+| ![](docs/immagini/lastra_lente.png) Una lastra sotto la lente | ![](docs/immagini/lastre_mosaico.png) Il mosaico della striscia |
+| ![](docs/immagini/piave_dall_alto.png) Il Piave, con le buche della linea | ![](docs/immagini/nebbia.png) 26 dicembre 1917: la nebbia di Santo Stefano |
+| ![](docs/immagini/notte_informatore.png) L'informatore è di là, e saluta chi riparte | ![](docs/immagini/notte_cabina.png) Di notte, col lumino sul cruscotto |
+| ![](docs/immagini/notte_ceste.png) Piccioni per un informatore: il filo segna dove cadrà la cesta | ![](docs/immagini/notte_proiettori.png) I proiettori |
+| ![](docs/immagini/manifestini.png) Manifestini | ![](docs/immagini/rapporto_notte.png) Il rapporto di un volo notturno |
+| ![](docs/immagini/enciclopedia_shrapnel.png) L'enciclopedia | ![](docs/immagini/enciclopedia_drachen.png) Il pallone austro-ungarico |
+| ![](docs/immagini/enciclopedia_fotografia.png) Una fotografia d'archivio nel libro | ![](docs/immagini/fotografia_ingrandita.png) La stampa ingrandita, sul tavolo |
+| ![](docs/immagini/comandi.png) La prova dei comandi | ![](docs/immagini/enciclopedia_saml.png) Una scheda d'aereo |
+
+### I primi due caccia, il danno, la terra
+
+![Animazione: cabina, olio, fuoco, rapporto](docs/immagini/duello.gif)
+
+| | |
+|---|---|
+| ![](docs/immagini/cabina_hanriot.png) Hanriot HD.1, dal posto di pilotaggio | ![](docs/immagini/cabina_hanriot_giu.png) Lo sguardo in basso: tavola, scarichi, mani |
+| ![](docs/immagini/cabina_albatros.png) Albatros D.III, col radiatore nell'ala | ![](docs/immagini/cabina_albatros_giu.png) La doppia presa ad anello e i rubinetti |
+| ![](docs/immagini/sguardo_fianco.png) SPAD XIII: la testa girata a sinistra | ![](docs/immagini/sguardo_dietro.png) Sopra la spalla, verso la coda |
+| ![](docs/immagini/razzi_tubi.png) I razzi Le Prieur sui montanti dello SPAD VII | ![](docs/immagini/razzi_pallone.png) La salva, e il pallone che prende fuoco |
+| ![](docs/immagini/moschetto_mira.png) Finiti i nastri: il moschetto 91, dagli occhi dell'osservatore | ![](docs/immagini/moschetto_fuori.png) Lo stesso gesto da fuori, sul SAML |
+| ![](docs/immagini/cabina_olio.png) Tubo dell'olio reciso | ![](docs/immagini/cabina_occhiali.png) La mano lascia la manetta e pulisce gli occhiali |
+| ![](docs/immagini/duello.png) Nel mirino | ![](docs/immagini/fuoco_in_volo.png) Il fuoco sale verso l'abitacolo |
+| ![](docs/immagini/rapporto.png) Il rapporto di volo | ![](docs/immagini/rapporto_telemetria.png) Le telemetrie |
+| ![](docs/immagini/cartoline.png) Le cartoline di un volo | ![](docs/immagini/schianto.png) A serbatoi pieni |
+| ![](docs/immagini/ala_persa.png) Tiranti tranciati: l'ala cede | ![](docs/immagini/incendio.png) Serbatoio in fiamme |
+| ![](docs/immagini/senza_carrello.png) Sulla pancia, senza carrello | ![](docs/immagini/crivellato.png) Tela strappata, benzina che cola |
+| ![](docs/immagini/contraerea.png) Shrapnel e granate | ![](docs/immagini/hanriot_sotto.png) L'Hanriot visto da sotto |
+| ![](docs/immagini/fiat_18bl.png) Fiat 18 BL | ![](docs/immagini/autocannone.png) Autocannone da 75/27 C.K. coi serventi |
+| ![](docs/immagini/m5_8.png) 8 cm M 5/8 M.P. nella piazzola | ![](docs/immagini/uomini.png) Le divise dei due eserciti |
+| ![](docs/immagini/marcia.png) Colonna in marcia | ![](docs/immagini/granata.png) Granata accanto al camion |
+
+![Animazione: serventi, marcia, danni](docs/immagini/a_terra.gif)
+
+Il suono si controlla anche con gli occhi: tempo da sinistra a destra, frequenza dal basso in alto.
+
+![Spettrogrammi di otto registrazioni](docs/immagini/spettri.png)
+
+## Compilare
+
+I salvataggi (segni sul campo, diario del fronte, comandi) stanno nella cartella dei dati dell'utente, in `melchior/ali-di-rame`. Il gioco si chiamava provvisoriamente KOTS: se c'è la vecchia cartella `melchior/kots`, al primo avvio il suo contenuto viene copiato nella nuova, e la vecchia resta dov'è.
+
+Servono un compilatore C++20, CMake 3.25, Ninja e SDL3 3.2 o più recente. Su Debian 13:
+
+```bash
+sudo apt install g++ cmake ninja-build libsdl3-dev
+```
+
+Poi, dalla cartella del repo, si compila; senza `--solo` si lanciano anche le prove:
+
+```bash
+engine/costruisci.sh --solo
+```
+
+```bash
+engine/build/ali-di-rame
+```
+
+I pacchetti si fanno con `tools/pacchetto.sh` (`linux`, `debian`, `windows`), le prove della versione per Windows con `tools/prove-windows.sh`, che usa Wine. Per quella versione servono [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) e il pacchetto di sviluppo mingw di SDL3, in `tools/deps/windows/llvm-mingw` e `tools/deps/windows/sdl3`, oppure altrove con `LLVM_MINGW` e `SDL3_MINGW`. Quello generico per Linux porta con sé SDL3 e sndio, presi da `tools/deps/sysroot`: due pacchetti Debian estratti lì.
+
+## Volare
+
+Alla partenza si apre la scrivania degli ordini: le frecce scelgono aereo, compito, giorno, ora, tempo e avversari; Invio parte.
+
+Questi sono i tasti di serie. Si cambiano con F10, foglio Tastiera; fissi restano Esc, Invio, le cifre, F1, F2, F4, F10, F11, + e −.
+
+| Tasto | Effetto |
+|---|---|
+| frecce, A D, W S | barra (giù tira), pedaliera, manetta |
+| spazio, O | fuoco; sgancio delle bombe, o contatto ai razzi |
+| I, K | contatto e poi via i tacchi; toglie il contatto |
+| V | vista |
+| F5 | luci d'atterraggio, sul Brandenburg notturno |
+| F6, F7 | sullo SPAD: chiudono e aprono le persiane del radiatore; insistendo oltre il fondo tornano automatiche |
+| F6, F7 | sul Camel: miscela più povera, più ricca; insistendo oltre il fondo torna al pilota |
+| F8 | sullo SPAD, due volte: via il serbatoio principale |
+| Backspace | due volte: ci si lancia col paracadute, se l'aereo lo ha (UFAG, Phönix C.I) |
+| T | nel biposto: dal pilota all'osservatore e ritorno; sul Caproni pilota, prua, poppa |
+| Y | sul Caproni, dal volante: una manetta alla volta (sinistra, centrale, destra), poi di nuovo tutte |
+| Y, dal posto dietro | il moschetto al posto della mitragliatrice, e ritorno |
+| C, dal posto dietro | dall'arma al foro nel pavimento: macchina fotografica e traguardo |
+| mouse, da chi pilota | gira la testa; tasto sinistro: fuoco; tasto destro, tasto di mezzo o Inizio: di nuovo davanti |
+| mouse, dal posto dietro | si punta l'arma, si guarda dal foro; tasto sinistro: fuoco; tasto destro tenuto giù: si guarda altrove |
+| Q E X Z, Maiusc | la testa: sinistra, destra, dietro, in alto; gli strumenti |
+| J | carta sul ginocchio |
+| G, poi 1–6 | in missione: la lavagna dei segnali alla pattuglia |
+| L, P | si torna a casa; pilota automatico |
+| virgola e punto | tempo più lento e più svelto |
+| Invio, R | rapporto, da capo |
+| Esc, Pausa | la pausa, da cui si va a impostazioni, joystick, libro, albo, rapporto, ordini |
+| + e −, 0 | volume, muto |
+| N, H | numeri sì o no, aiuto sì o no |
+| F1, F2, F4, F10, F11 | enciclopedia, joystick e gamepad, albo, impostazioni, schermo intero |
+| F2, ultime tre righe | il mouse: sguardo acceso o spento, sensibilità, alto e basso rovesciati; si salva da sé |
+| F3, F5, F6, F7 | dalla scrivania: duelli, carriera, foglio di carico, missioni |
+
+G, dalla scrivania, apre il **volo libero**, che serve a provare: 1–9 rompono un pezzo (tiranti, incendio, estremità d'ala, ruota, carrello, pala, raffreddamento, pilota, equilibratore), B sceglie l'avversario, C accende la contraerea, G mette le truppe a terra, M cambia ora e tempo, Tab cambia aereo.
+
+### Nelle impostazioni
+
+| Tasto | Effetto |
+|---|---|
+| Tab | il foglio: schermo, suono, comandi, tastiera, gioco, interfaccia, mod |
+| su, giù; di lato | la voce; si cambia. Sulle mod: l'ordine |
+| Invio | si cambia il tasto; la mod si accende o si spegne |
+| Canc | si toglie il tasto a un comando |
+| R, Maiusc R due volte | di serie la voce; di serie tutto il foglio |
+| F10, Esc | si chiude |
+
+### Nell'albo
+
+| Tasto | Effetto |
+|---|---|
+| lettere | si cerca un nome, anche senza accenti |
+| frecce, Pag, Inizio, Fine | si sceglie una riga; di lato si cambia colonna o giorno |
+| virgola, punto | parte (italiani, britannici, austro-ungarici), stato (in forza, perduti, assi) |
+| Invio | dal pilota al suo reparto, dal reparto ai suoi uomini, dalla notizia a chi c'era |
+| Tab | piloti, classifica, reparti, cronaca, bollettini, comandi, bilancio |
+| di lato, nella classifica | che cosa si conta; il punto lascia solo chi può ancora volare |
+| F3, dalla scrivania | si sfida il pilota che si sta guardando |
+| F5, dalla scrivania | destino aperto oppure storico |
+
+### Nella carriera
+
+| Tasto | Effetto |
+|---|---|
+| Tab | oggi, posta, libretto, reparto, officina, conti, obiettivi, aereo |
+| frecce | su e giù una riga, di lato si cambia la voce scelta |
+| Invio | si vola; dall'aereo, si dipinge |
+| F6 | il foglio di carico per il volo scelto; le bombe solo da capopattuglia in su |
+| S, N | si accetta o si rifiuta una proposta |
+| D, W | a domani; una settimana |
+| Invio, R, P in officina | si prende quella macchina; revisione del motore; precedenza |
+| L, T | si chiede una licenza; dalla pagina del reparto, un trasferimento |
+| Canc due volte | il foglio va in archivio: non si cancella niente |
+
+### Nell'editor di missioni
+
+| Tasto | Effetto |
+|---|---|
+| N, M | una missione nuova; si modifica quella scelta (di una del gioco si fa una copia) |
+| Tab | i fogli: missione, voi, voli, a terra, scopi, eventi |
+| topo, o frecce e Invio | si posa e si sposta sulla carta; la rotella avvicina |
+| F5 | si prova in volo |
+| Ctrl Z, Ctrl Y, Ctrl S | indietro, avanti, salva |
+| I, E, Ctrl C, Ctrl V | importa, esporta, copia e incolla il testo |
+
+### Fra i joystick (F2)
+
+| Tasto | Effetto |
+|---|---|
+| Invio, Canc, R | si assegna il comando muovendolo; si toglie; si rovescia |
+| Tab, frecce | zona morta, curva, corsa |
+| G | la guida: un comando alla volta; Invio salta quello che non si ha |
+| C, S | si calibra; si salva |
+| P | i profili: Invio lo usa, N ne copia uno, V ne comincia uno vuoto, M cambia nome, Canc lo butta, I importa, E esporta, O apre la cartella |
+
+### Nel foglio di carico
+
+| Tasto | Effetto |
+|---|---|
+| su, giù | la voce |
+| sinistra, destra | meno, più |
+| R | il carico di regola |
+| Invio, Esc, F6 | si torna, col carico scelto |
+
+### Nei duelli
+
+| Tasto | Effetto |
+|---|---|
+| su e giù | lo scontro, o il pilota da sfidare |
+| destra e sinistra | il vostro posto; nella sfida libera cambiano la voce scelta |
+| PagSu, PagGiù | nella sfida libera: aereo, giorno, inizio, quota, gregari |
+| Tab | dagli scontri veri alla sfida libera |
+| Invio | si parte |
+| F3, Esc | si chiude |
+
+### Nel rapporto
+
+| Tasto | Effetto |
+|---|---|
+| spazio | pausa |
+| frecce destra e sinistra | fatto seguente, fatto precedente |
+| frecce su e giù | velocità, da 0,25 a 16 volte |
+| + e − | carta più vicina, più lontana |
+| Tab | foglio: rapporto, telemetria, momenti |
+| L | le lastre: una alla volta con la lente, poi il mosaico |
+| S | salva il volo e la cartolina |
+| mouse | si clicca su riquadri, linea del tempo e fogli |
+
+Un volo salvato si riapre così:
+
+```bash
+engine/build/ali-di-rame --rapporto volo.volo
+```
+
+## Strumenti
+
+| Programma | A che serve |
+|---|---|
+| `build/banco` | masse, salita, velocità, resistenze |
+| `build/scenari` | vite, picchiata, richiamata, incendio, contraerea, atterraggi |
+| `build/officina` | fotografa modelli e scene senza finestra |
+| `build/campo` | fotografa mezzi, pezzi e uomini a terra |
+| `build/piazzale` | prove dei mezzi: marcia, frenata, cadenza, raffiche, granate |
+| `engine/filmato.sh <cartella>` | gira le scene a terra e le unisce in un MP4 (serve ffmpeg) |
+| `engine/ripresa.sh <cartella>` | gira il gioco vero, dalla cabina al rapporto, e ne fa un MP4 col sonoro (serve ffmpeg) |
+| `build/ascolta <scena> <file.wav>` | registra una scena di laboratorio come la sente il pilota, con i livelli in decibel |
+| `engine/strumenti/spettro.py` | spettrogrammi di più registrazioni in un foglio (vuole numpy, scipy, Pillow) |
+| `build/cronometro` | tempo di processore di ogni tappa di un quadro, anche in duello |
+| `engine/strumenti/enciclopedia/genera.py` | dai testi `.voci` alle pagine dell'enciclopedia |
+| `engine/strumenti/enciclopedia/foto.py <originali> <cartella>` | dalle foto d'archivio alle stampe del libro, coi crediti (vuole Pillow) |
+| `engine/strumenti/enciclopedia/riprendi.py` | il contrario: dalle pagine corrette ai testi `.voci` |
+| `build/prove` | 411 prove automatiche (`engine/prove.sh`) |
+
+## Quanto è vero
+
+I dati stanno in `data/`, in file TOML che si leggono e si cambiano. Ogni valore porta il segno **[F]** fonte, **[C]** calcolato, **[S]** stima dichiarata. Le fonti sono nei dossier: [aerei e contraerea](docs/ricerca/01_primi_due_caccia_e_flak.md), [mezzi e uomini](docs/ricerca/02_mezzi_di_terra_e_uomini.md), [danno, cabine e teatro](docs/ricerca/03_danno_cabine_rapporto.md), [suono](docs/ricerca/04_suono.md), [sortita](docs/ricerca/05_sortita.md), [balistica e materiali](docs/ricerca/07_balistica_materiali.md), [meteo](docs/ricerca/08_meteo.md), [assi, gradi, tattiche](docs/ricerca/09_assi_gradi_tattiche.md), [altri aerei ed equipaggi](docs/ricerca/10_aerei_equipaggi.md), [reparti](docs/ricerca/11_reparti_ricognizione_bombardamento.md), [il fronte vivo](docs/ricerca/12_fronte_vivo.md), [osservatore, lastre, retrovie](docs/ricerca/13_osservatore_lastre_retrovie.md), [notte e informatori](docs/ricerca/14_notte_informatori.md), [il Caproni](docs/ricerca/15_caproni.md), [Brandenburg notturno](docs/ricerca/16_brandenburg_notturno.md), [Aviatik D.I](docs/ricerca/17_aviatik_d1.md), [UFAG C.I](docs/ricerca/18_ufag_c1.md), [SPAD VII](docs/ricerca/19_spad7.md), [Phönix](docs/ricerca/20_phonix_d1.md), [assi e duelli](docs/ricerca/21_assi_e_duelli.md), [Sopwith Camel](docs/ricerca/22_sopwith_camel.md), [carriera e obiettivi](docs/ricerca/23_carriera_obiettivi.md), [armi e spari](docs/ricerca/24_armi_e_spari.md), [effetti a terra](docs/ricerca/25_effetti_a_terra.md), [carico e peso](docs/ricerca/26_carico_e_peso.md), [Phönix C.I](docs/ricerca/27_phonix_c1.md), [SPAD XIII](docs/ricerca/28_spad13.md), [che cosa manca al fronte](docs/ricerca/29_mezzi_mancanti.md), [armi personali e razzi](docs/ricerca/30_armi_personali_e_razzi.md), [Phönix D.II](docs/ricerca/31_phonix_d2.md), [ambulanze e ospedali](docs/ricerca/32_sanita.md), [Nieuport 11 e Ancillotto](docs/ricerca/33_nieuport11.md), [guerra a terra](docs/ricerca/34_guerra_a_terra.md), [comandi](docs/ricerca/35_comandi.md), [la linea che si muove](docs/ricerca/36_linea_mobile.md).
+
+- **Tarati** sui dati storici: velocità massima, carichi di rottura, velocità di picchiata. Coincidono perché li imponiamo.
+- **Controllati**: massa, superficie e tempi di salita, entro il 15 %. Fa eccezione l'Aviatik, che ai primi mille metri arriva venti secondi dopo quello vero.
+- **Controllati** nel suono: assorbimento dell'aria (norma ISO), rumore dell'elica (misure NACA, entro 5 dB), spettro dello scarico (manuale militare americano, entro 5 dB fra 63 e 1000 Hz).
+- **Tarata** su una tabella militare dell'epoca: la penetrazione delle pallottole in legno, ferro e terra.
+- **Tarato** sui registri di due squadriglie: quanto vola il fronte. La 70ª fece 1.357 voli nel 1918, la simulazione gliene dà fra 1.300 e 1.335.
+- **Stime**: probabilità d'incontro e di colpire nella guerra degli altri, riconoscimento delle vittorie, livelli di colpi a segno, fuoco, tela che sbatte, coordinate della carta del Piave (errore atteso 300–800 m), posto di alcuni strumenti, probabilità d'incendio, resistenza dei singoli giunti, piazzole, colori dei mezzi. L'elenco completo è in ogni dossier.
+- **Di fantasia**: i volti dell'albo, anche per le persone vere, e i nomi di chi le fonti non nominano.
+
+## Che cosa manca
+
+- **Aerei**: molti voli del giorno sono di aerei che non hanno ancora un modello (Pomilio, SP.3, SIA 7B, R.E.8). Nell'albo ci sono, nel cielo no.
+- **Reparti** tedeschi, francesi e della marina.
+- **Rilievo**: colli e monti si vedono, ma per la fisica la pianura è piatta.
+- **Aviatik**: strumenti e scarico sono ricostruiti per analogia; mancano le serie 238 e 338.
+- **SPAD VII**: chi attacca dall'alto è al sicuro, ma conclude di rado. La data italiana del motore da 180 cavalli è una stima.
+- **SPAD XIII**: il disegno della mimetica, la data italiana del motore da 220 cavalli, quanti ne volassero nella 91ª mese per mese e i tempi del riduttore che cede sono stime. Il parabrezza ha tre lastre, perché con le due dello Smith la cerniera cadeva sulla mira.
+- **Phönix D.I**: la tavola degli strumenti è una stima, perché fotografie non se ne trovano; mancano le livree della 14/J e della 60/J e la versione fotografica.
+- **Phönix D.II**: l'abitacolo viene da quello di un D.III, la livrea in parte da un profilo ipotetico; i pesi dei pezzi sono stime.
+- **Nieuport 11**: matricola, colori, numero dei tamburi e tempo del cambio sono stime. Nella fotografia dopo il 5 dicembre la mitragliatrice non si vede: noi l'abbiamo lasciata. Guardando in su durante il cambio, la mano non c'è.
+- **I tre palloni di Ancillotto**: ora, quota e difese sono nostre; caccia di scorta non ce ne sono, perché nessuna fonte ne parla.
+- **Sanità**: solo tre ospedali hanno un posto documentato; ambulanze austro-ungariche a motore non ce ne sono, perché non si sa com'erano.
+- **Sopwith Camel**: il posto esatto degli strumenti, il fattore di carico e gli effetti della miscela sono stime; il segno del 45 Squadron non è dipinto, perché una descrizione sicura non l'abbiamo trovata.
+- **UFAG**: la tavola degli strumenti è una stima; mancano le macchine costruite dalla Phönix.
+- **Phönix C.I**: la tavola degli strumenti è una stima; c'è solo la livrea del 121.17, e mancano la radio e il supporto per la macchina fotografica.
+- **Caproni**: ai 4.000 metri ci mette il doppio del tempo storico; il cruscotto è in gran parte ricostruito, perché le fonti ne dicono poco.
+- **Duelli**: del 19 giugno 1918 si vola la versione austro-ungarica; quella italiana, il fuoco da terra, è raccontata e non simulata. Chi fossero alcuni avversari, quote e posizioni sono stime, dichiarate in gioco.
+- **Carriera**: le soglie di merito e anzianità sono stime; i reparti dell'Altopiano sono chiusi finché manca il rilievo.
+- **Carico**: quanta scelta avesse davvero un pilota non lo dice nessuna fonte trovata; le miscele dei nastri e la corsa di decollo sono stime.
+- **Razzi**: che lo SPAD VII ne portasse sei è documentato, ma non per un reparto italiano. Sul Nieuport 11 di Ancillotto se ne contano otto in fotografia. Spinta, sbandata e probabilità di accendere sono stime.
+- **Moschetto**: cadenza, dispersione e cartucce a bordo sono stime. La pistola del pilota non c'è: per il 1917-18, su questo fronte, non ne abbiamo trovato prove.
+- **Incendi a terra**: i ritmi del fuoco sono stime.
+- **Mod**: cambiano gli aerei che ci sono, non ne aggiungono di nuovi. Valgono dopo un riavvio del gioco.
+- **Joystick**: nessun profilo è stato provato sull'apparecchio vero; l'ordine degli assi è confermato da fonti solo per il TCA Sidestick.
+- **Officina**: tempi e soglie sono stime; i piloti che non volano con chi gioca consumano le macchine, ma non restano a terra se mancano.
+- **In programma**: altri aerei del fronte e il rilievo. Il piano è in [docs/00_VISIONE.md](docs/00_VISIONE.md).
 
 ## Licenza
 
-Il codice è distribuito con [GNU GPL versione 3](LICENSE) (`GPL-3.0-only`). I cinque campioni sonori di terzi incorporati nel gioco conservano le rispettive licenze. Consulta [CREDITI.md](CREDITI.md) per attribuzioni, provenienza e condizioni di riutilizzo.
+GPL-3.0 per il programma e i dati. Le fotografie d'archivio in `data/enciclopedia/foto` vengono da Wikimedia Commons e restano con la loro licenza: 19 di pubblico dominio, 3 CC BY 2.5, 1 CC BY 4.0, 1 CC BY-SA 4.0. Autori, date e pagine originali sono in [CREDITI.md](data/enciclopedia/foto/CREDITI.md) e, nel gioco, alla voce «Le fotografie d'archivio».
 
----
+[toml++](https://github.com/marzer/tomlplusplus) e [doctest](https://github.com/doctest/doctest) stanno in `engine/terzi` con la loro licenza MIT; SDL3 ha licenza zlib.
 
-## Circolo degli aviatori
+## Il gioco di prima
 
-**L** apre il Circolo dal menu. **G** seleziona il pilota nel Diario. Per aggiornare il gioco conserva una copia JSON di ogni pilota usando **Esporta** prima di sostituire o spostare il file HTML. Il salvataggio dipende dal browser e dal percorso locale.
-
-- **Traguardi** raccoglie 100 distintivi individuali. Il lucchetto nasconde immagine, nome e condizione. Dopo lo sblocco compare la data di riconoscimento. Avvisi silenzia le notifiche. Le imprese di missione si basano sui voli ordinari conservati nello storico. Le assegnazioni restano nel diario anche dopo lo scorrimento delle ultime 60 registrazioni. I vecchi profili recuperano quanto documentato, senza retrodatazione.
-- **Scuola**, anche con **T**, offre 16 lezioni a scelta. Inizia dalla cabina e segui le consegne. Nella prova di virata punta a 090° e controlla la quota. Il cambio di lastra si completa in circa un secondo e mezzo. Nella prova di segnali aspetta la conferma del gregario prima di cambiare di nuovo ordine. La scuola conserva i brevetti e lascia intatti i record.
-- **Duello** propone dodici sfide immaginarie a partire da episodi e velivoli storici. Scegli un caccia nell’hangar con Z. Se hai un pluriposto, ricevi lo SPAD VII. Per i primi sei secondi i contendenti si salutano passando affiancati a distanza di sicurezza, con armi bloccate. Poi A assiste la virata e Spazio apre il fuoco. Un ritiro senza abbattimento vale una prova persa. Il simulatore riconosce anche la distruzione entro 25 secondi da un colpo del giocatore. La familiarità sale a ogni sfida conclusa contro lo stesso avversario. A dieci scontri la frequenza di rivalutazione tattica aumenta del 10%. Le cifre sono parametri ludici.
-- **Albo** ordina gli assi per vittorie nelle sfide contro il pilota attivo. Nella scheda Duello le vittorie sono quelle del giocatore. **R** mantiene le due graduatorie di servizio. Scuola, duello e pattuglia non alimentano le vittorie confermate di carriera.
-- **Comando** permette il trasferimento immediato fra Selva, Prati di ponente e Campo del larice. La scelta vale nelle pattuglie del profilo. I sei ordini della campagna mantengono le sedi e la logistica proprie. Il reparto parte in volo. A fine intercettazione porta l’aereo entro 170 m dal campo sotto 100 m e 150 km/h, ali livellate e carrello efficiente. A assiste il rientro. Il conteggio dei superstiti avviene quando rientra il capopattuglia.
-
-| Grado | Ordini riusciti | Aerei compreso il giocatore |
-|---|---:|---:|
-| Aspirante | 0 | 1 |
-| Sottotenente | 2 | 1 |
-| Tenente | 4 | 2 |
-| Capitano | 6 | 3 |
-| Maggiore | 6 e almeno sei pattuglie riuscite con gregari | 5 |
-
-Scegli cuneo, scalare a destra o colonna. Durante la pattuglia **Z** o il pulsante a sinistra trasmette un segnale. La frazione indica quanti gregari lo vedono. Oltre 520 metri il segnale si perde anche col sereno. Nebbia e pioggia riducono la portata. Attendi che il segnale sia eseguito. Il successivo può sostituirlo.
-
-| Ordine | Risposta |
-|---|---|
-| Allargare | Aumenta la distanza tra velivoli. |
-| Attaccare | Insegue il contatto più vicino e spara a raffiche se la linea è libera. |
-| Coprire | Prende quota e interviene contro minacce entro 340 m dal capo. |
-| Serrare | Riduce la separazione. |
-| Seguire | Riprende la distanza di partenza. |
-
-Un gregario con carburante in riserva, danni gravi o munizioni esaurite può lasciare la formazione. L’avaria motore innesca una discesa. I gregari partecipano alle collisioni e possono essere colpiti dal nemico. I compagni sono esclusi dal tiro amico.
-
-### Rimessa e ordini di pattuglia
-
-Apri **L → Rimessa**. I nove caccia hanno matricola, usura, uscite e lavori propri. Usa **Assegna al capo** per riservare una macchina pronta. Con **Scelta automatica** il capo cerca un caccia del tipo scelto in Hangar, poi il primo disponibile. I gregari ricevono di preferenza lo stesso tipo. Il registro conserva le ultime 60 assegnazioni concluse. I vecchi profili ricevono una dotazione nuova.
-
-- Ogni squadra può dedicare otto ore a una macchina per turno. Prima il motore, poi la cellula e infine il carrello. La priorità prevale sui lavori brevi. Il trasferimento impegna Bellini per un turno e riporta il settore su Locale.
-- Il danno al rientro genera lavori dal turno seguente. Al 40% di usura scatta la revisione. A lavori finiti l’usura si azzera. Dopo una perdita arriva una nuova matricola in quattro turni. **Avanza un turno a terra** permette di riposare e riparare senza vittorie o uscite.
-- In **L → Comando** scegli settore, quota e, quando hai gregari, numero di aerei, disposizione e ordine iniziale. Il totale include il capo. La carta mostra la rotta iniziale e i settori raggiungibili. Controlla in basso i nominativi e le matricole. In volo **Z** cambia ordine.
-- In **Gregari** il morale modifica precisione e prontezza. L’intesa è la media dei legami con gli altri gregari scelti e riduce il ritardo ai segnali. Ogni coppia che rientra guadagna due punti in caso di successo o uno dopo una sconfitta, fino a venti. Un rimpiazzo ricomincia da zero.
-
-Le regole di turno qui descritte riguardano il Comando. Dotazione, soglie, distanze e tempi sono parametri di gioco.
-
-### Allarme e difesa di Selva
-
-Quando **G → Allarme** sostituisce **G → Campo**, puoi partire direttamente dalla pista o già in quota. Per volare con fino a due gregari seleziona **Difesa del campo** prima del decollo. Riserva e Interdizione lasciano il pilota solo durante l’allarme. I comandi **Z** cambiano gli ordini visivi. Usa **A** per la rotta assistita, **Spazio** per il fuoco.
-
-Gli osservatori segnalano da uno a tre velivoli. Se è presente un ricognitore, cerca di fotografare il campo. Puoi impedirne la consegna anche dopo il lampo. Una bomba già sganciata continua la caduta anche dopo la perdita dell’aereo. Per riuscire devi rientrare senza nuovi danni da bombardamento e senza lastre consegnate al nemico.
-
-La sortita consuma un giorno più eventuali cure e riparazioni. Il risultato effettivo sostituisce la risoluzione astratta dell’incursione per quel giorno. Il Diario registra la difesa senza avanzare i sei ordini. Per ricevere un altro allarme occorre concludere una sortita ordinaria. In assenza di mezzi, scorte o bersagli idonei il pulsante resta Campo.
-
-### Formazioni miste e osservatorio
-
-In **G → Campo** oppure **G → Allarme**, scorri fino a **Osservatorio di Selva**. Le incursioni durante gli ordini sono attive inizialmente. Puoi disattivarle per il singolo pilota. La risoluzione giornaliera continua anche con l’opzione disattivata.
-
-Dopo il primo giorno, durante gli ordini sul ponte, sulla colonna, sul pallone e sul campo avversario, gli osservatori possono segnalare una formazione da nord-est o nord-ovest. L’incursione dipende da scorte, disponibilità e informazioni raccolte. Il tuo ordine principale resta attivo. **Z** invia segnali ai gregari e **O** permette di sparare con l’arma frontale durante l’incursione, anche se **Spazio** è assegnato alla ricognizione. Il comando supplementare richiede una tastiera.
-
-A Selva i meccanici e il carretto sono animazioni ambientali. La disponibilità dipende dalle scorte del reparto. I gregari decollano dalla striscia erbosa nelle partenze complete e nelle incursioni durante gli ordini. Le bombe già in caduta vengono risolte anche se il volo si conclude prima dell’impatto. Per gli aerei ancora in volo alla chiusura della sortita contano soltanto gli eventi già avvenuti.
-
-Il primo aereo è un Hansa-Brandenburg C.I con bomba. Un secondo biposto può fotografare un impianto e portare la lastra oltre il settore. L’Aviatik D.I, quando presente, copre i biposti dall’alto. Le informazioni fotografiche durano quattro giorni e aumentano la priorità dell’impianto. Un obiettivo distrutto viene escluso. Danni recenti e stato delle scorte orientano la scelta degli obiettivi. Tempi e priorità sono ipotesi di gioco.
-
-Le due varianti IA sono consultabili con **E** nelle due lingue e nelle tavole 51 e 52 dell’Officina. Dimensioni di riferimento e ruoli provengono dalle schede [Hansa-Brandenburg C.I](https://aircraftinvestigation.info/airplanes/Hansa-Brandenburg_C.I.html) e [Aviatik D.I](https://www.museumofflight.org/Exhibits-and-Events/Aircraft/aviatik-berg-di). Le geometrie derivano dai modelli interni, con modifiche alle proporzioni, agli equipaggiamenti e ai volumi di collisione.
-
-### Reparti avversari e struttura alare
-
-Apri **G → Campo** (oppure **Allarme**) e scegli **Reparti avversari**. La consultazione è facoltativa e rivela anche informazioni che il tuo pilota non avrebbe potuto osservare. Le tre sezioni corrispondono agli hangar del campo avversario. Le denominazioni sono di fantasia.
-
-| Distaccamento | Hangar | Compito abituale |
-| --- | --- | --- |
-| Cembro | Ovest | Bombardamento con Hansa-Brandenburg C.I |
-| Nibbio | Centrale | Ricognizione con C.I e sostituzione del reparto di testa |
-| Lince | Est | Scorta con Aviatik D.I |
-
-Otto posti macchina e undici piloti ruotano indipendentemente. Il numero di velivoli posseduti comprende quelli in officina. Il comandante viene sostituito durante le indisponibilità. Fatica ed esperienza incidono sul comportamento dei piloti. Le perdite di biposti nelle ultime cinque assegnazioni favoriscono l’invio di una scorta. In caso di difficoltà di Cembro può subentrare Nibbio.
-
-Per ogni hangar operativo il reparto ripara una macchina al giorno per un massimo di otto ore. Le consegne di aeroplani richiedono il ponte aperto, scorte e un hangar efficiente. Un aereo perduto viene sostituito dopo almeno quattro giorni, un pilota caduto dopo sei. Il registro conserva le ultime 60 assegnazioni complessive anche dopo i rimpiazzi. I tempi e le probabilità di perdita sono regole di gioco. Le precedenti carriere ricevono una dotazione compatibile con il totale avversario salvato.
-
-I distaccamenti partecipano alle incursioni su Selva. Gli assi documentati conservano le proprie unità e disponibilità. Il registro mostra il loro stato nella carriera. Le normali missioni di caccia conservano la propria selezione di avversari.
-
-Con **E** cerca *Albatros D.III (Oef.) 153* e scegli **Modello 3D → Struttura**. Dalla tavola 51 alla 53 puoi scoprire una semiala, ruotare il mezzo e provare i danni. Longheroni, centine e tiranti sono illustrativi. Le proporzioni di riferimento dell’Albatros derivano dalla tabella delle serie Oeffag in [J. Herris, Albatros Aircraft of WWI, vol. 4](https://flyingmachines.ru/Site2/Arts/Art29083.htm). Si tratta di una variante IA.
-
-### Campo di Selva
-
-Apri **G → Campo**. Prima del volo verifica matricola, integrità delle installazioni e pieno effettivo. Il limite più basso fra disponibilità e capacità delle cisterne determina il carico di benzina. Un minimo del 50% e un distacco esterno quando nessun caccia è disponibile permettono di continuare la carriera. Anche i pluriposto vengono da un reparto esterno.
-
-La carriera condivide piloti e caccia con la Rimessa. Le cinque installazioni di Selva conservano i danni in volo e fra le sortite. Le pattuglie di Comando mantengono sedi e turni propri. In carriera l’officina fornisce da quattro a otto ore per squadra al giorno. Un’ora consuma un ricambio. La pioggia riduce le consegne. I genieri possono recuperare 20 punti su un edificio al giorno al costo di due ricambi.
-
-| Ordine permanente | Effetto giornaliero |
-| --- | --- |
-| Difesa del campo | Fino a due gregari intercettano gli incursori. |
-| Interdizione | Ogni gregario sottrae fino a sei unità di scorte al nemico con una riduzione della copertura difensiva. |
-| Riserva | I piloti riposano e risparmiano benzina. Nessuna intercettazione. |
-
-Un gregario impiega sei unità di carburante. Ogni rimessa sotto il 30% riduce di uno i posti di pattuglia. Le incursioni dipendono da scorte, velivoli disponibili, meteo e hangar avversari. Il ponte chiuso impedisce il rinforzo della forza aerea nemica. I bollettini conservano gli ultimi 60 giorni e distinguono gli equipaggi per nome e matricola. I voli autonomi fuori scena sono risolti a fine giornata, anche durante le cure. Nessuna vittoria automatica viene attribuita al giocatore. Quantità e tempi sono regole di gioco.
-
-### Gregari e rotazione
-
-**L → Gregari** mostra otto posti nel reparto. I piloti e i ritratti in pixel art sono di fantasia. Dal grado di tenente clicca sulle schede per dare precedenza ai preferiti. La stella indica la preferenza e lo sfondo scuro l’assegnazione effettiva. Se superi il limite del grado, l’ultima scelta sostituisce la più vecchia. **Rotazione automatica** cancella le preferenze. I posti liberi vanno ai piloti più riposati e, a parità di fatica, ai più abili. Il trasferimento sposta anche il reparto. Avvia la pattuglia da **Comando**.
-
-- Un turno passa dopo ogni pattuglia conclusa, ogni giorno di carriera o avanzando a terra dalla Rimessa. Abbandonare il volo prima del risultato lascia il registro invariato.
-- Ogni uscita aggiunge da 22 a 56 punti di fatica in funzione della durata e dei colpi sparati. Il riposo ne recupera 42. A 75 punti scatta un turno di riposo. Affaticamento ed esperienza modificano la risposta ai segnali, la manovra e la precisione.
-- Un gregario illeso può cambiare velivolo. Se sopravvive alla perdita della macchina resta in osservazione per due turni. Una ferita con salute sotto il 75% richiede tre turni. Dopo la morte di un gregario il rimpiazzo arriva dopo quattro turni, con statistiche proprie. Se manca personale la pattuglia decolla a ranghi ridotti. Sono tempi di gioco.
-- Il registro conserva le ultime 60 uscite individuali, incluse le vittorie dirette dei gregari. Il risultato è misurato alla conclusione della pattuglia del giocatore.
-
-### Contatti
-
-**L → Contatti** conserva gli ultimi 60 incontri di missione in cui un asso ha acquisito il contatto. Sono indicati impiego, ruolo, tempo del primo contatto, distanza minima dal giocatore, colpi dell’asso, centri del giocatore ed esito. Un abbattimento indicato qui non attribuisce automaticamente una vittoria al pilota.
-
-Carriera e Comando hanno registri di disponibilità distinti. Un asso abbattuto esce dalla relativa serie. Un asso danneggiato può perdere una o due pattuglie successive o tornare disponibile dopo due o tre giorni di campagna. Le riparazioni della propria macchina possono intanto far trascorrere giorni di campagna. Volo libero e Piave alimentano la cronologia senza modificare tali disponibilità. Le sfide del Circolo restano indipendenti. Esporta il Diario per trasferire le registrazioni. I vecchi profili iniziano con i nuovi registri vuoti.
-
-### Criteri e riferimenti
-
-La valle, le soglie di promozione, gli effettivi per grado e i segnali sono convenzioni della simulazione. La [London Gazette del 1917](https://www.thegazette.co.uk/London/issue/30147/supplement/6256/data.pdf) testimonia pattuglie di più macchine nel servizio britannico. La [storia della 91ª](https://musei.difesa.it/allegati/Dalla%20Battaglia%20d%20arresto%20alla%20Vittoria/files/basic-html/page215.html) offre il contesto italiano. Queste testimonianze non fissano una tabella di comando per grado.
-
-Gli aeromobili delle sfide sono varianti semplificate del modello di caccia. Gli abbinamenti attraversano fronti ed epoche. Le biografie nel Circolo e nell’enciclopedia rimandano alle fonti. Per i mezzi sono stati consultati anche i seguenti riferimenti.
-
-- [Baracca e lo SPAD VII](https://www.museobaracca.it/il-museo-2/), [Brumowski e l’Albatros D.III](https://wwi-cookup.com/albatros/diii_oef/build_diii_ca.html), [Banfield e l’A.11](https://flyingmachines.ru/Site2/Crafts/Craft187639.htm).
-- [Boelcke e l’Albatros D.II](https://www.aviationfilm.com/articles/boelcke/index.shtml), [Richthofen e il Dr.I](https://assets.rafmuseum.org.uk/documents/LargePrintGuides/Timeline.pdf#page=30), [Mannock e il S.E.5a](https://www.rafmuseum.org.uk/research/collections/royal-aircraft-factory-se5a/).
-- [Barker e il Camel](https://www.biographi.ca/en/bio/barker_william_george_15E.html), [Little e il Sopwith Triplane](https://wm.awm.gov.au/watch/australian-military-aircraft).
-
-## Prove di carico e cedimenti
-
-In **O → Officina** seleziona uno dei cinque aerei pilotabili e premi **Prova di carico**. Premi di nuovo per cambiare esercizio. La sequenza confronta richiamata dolce, richiamata brusca, ala già lesionata e caduta da 1.800 m. La prova impone un profilo ripetibile, indipendente dal diario. Puoi ruotare il modello. Il pulsante successivo alla quarta prova ripristina la vista ordinaria.
-
-In volo **C** mostra carico in g, pressione dinamica in kPa, parte più sollecitata e indice di fatica massimo. Il 100% accanto alla parte indica il raggiungimento del riferimento di gioco per la resistenza residua. Il tempo di esposizione conta. Una manovra molto brusca può superare la soglia di rottura immediata. In **Y** la regolazione della fatica agisce sull’accumulo. Il diario registra gli estremi e i cedimenti causati dallo stress. La fatica si azzera sul nuovo aereo della sortita successiva.
-
-In picchiata alleggerisci la manovra quando compare l’avviso. Una perdita asimmetrica di pannelli può accentuare il rollio e compromettere gli alettoni. Il modello considera danni, montanti, spinta del vento, pressione dinamica, esposizione al fuoco e carico. Le soglie e la variabilità sono stime di simulazione.
-
-Sullo **SPAD VII** il tasto **0** della fila superiore aziona la pompa manuale. Un serbatoio danneggiato perde carburante e pressione. Una corsa ogni 0,55 s al massimo può ripristinare temporaneamente la pressione. Assegna la funzione a un pulsante in **U**.
-
-Nel pannello **T** controlla le precedenze e gli urti dei soccorsi con le altre unità. I bordi dei crateri possono danneggiare progressivamente il rodiggio dei veicoli in corsa. In Officina la Casa della valle presenta tre configurazioni di cedimento. Una parete già compromessa può cedere anche dopo la fine del bombardamento se ha perso un appoggio adiacente.
-
-## Pallone e osservatore
-
-Apri **O → Pallone frenato → Simula danni** per vedere il lancio. In volo una perdita di gas innesca il recupero al verricello. Se la cesta è integra e la quota lo permette, l’osservatore può lanciarsi. L’apertura del paracadute rallenta la discesa. Il vento sposta il punto di arrivo. La perdita del contatto con le batterie e la distruzione dell’involucro sono eventi distinti. Solo la seconda conclude l’attacco al pallone.
-
-Nelle cinque cabine guarda in basso a destra per gli indicatori del motore. Sul Caproni sono tre. Sono ausili grafici della simulazione e non comandi azionabili.
-
-## Fotografia manuale
-
-Scegli il SAML S.2 con **Z** e il primo o il sesto ordine. In **Y** puoi rendere la fotografia obbligatoria. In aria **F** assegna l’osservatore alla fotocamera e attiva la guida. La postazione posteriore resta senza difesa mentre inquadri. L’obiettivo è il centro del ponte o della colonna. Sul Piave con obbligo fotografico riserva una lastra all’ultimo rilievo.
-
-- **I J K L**, frecce, trascinamento oppure leva per orientare la macchina. **V** ripristina la verticale relativa all’aereo.
-- **D** regola il tempo fra 1/50 e 1/400 di secondo. **G** varia il diaframma da f/4 a f/11. Con cielo sereno prova 1/100 e f/8. Cerca EV vicino allo zero, ali livellate e indicazione LEGGIBILE.
-- **Spazio** espone una lastra. **N** ne inserisce un’altra in 1,35 s. **F** chiude il visore. Hai sei lastre per sortita. Un errore consuma la lastra. La valutazione considera quota, centratura, mosso, luce e foschia. Le lastre di panorama non assegnano l’obiettivo.
-- **D** nel menu o **Lastre** in pausa apre l’album locale delle ultime dodici immagini. Seleziona un positivo per scaricarlo come PNG. L’album è separato dal profilo. Il diario registra i conteggi.
-
-## Armi e inceppamenti
-
-**R** in volo avvia un tentativo di sblocco dell’arma presidiata. Aspetta la fine dell’intervento e ripeti se serve. Il raffreddamento è separato. Gli osservatori IA provano da soli quando la difesa è attiva. In **Y** seleziona No, Variabili o DOS. Il rischio variabile parte dallo 0,115% per tentativo e cresce con calore, pioggia e danni. DOS usa le due soglie di gioco 2/512 e 35/256. L’intervento è più lento per l’arma alta del SAML. Le probabilità in volo sono stime. I guasti sono distinti per arma a bordo del velivolo del giocatore.
-
-## Motori e strumenti
-
-**Y → Motori · registrazioni locali** permette di associare a ogni aereo un campione a regime costante. Scegli il modello, imposta i giri/min della registrazione e poi seleziona un file audio leggibile dal browser da 1 a 30 secondi, massimo 12 MiB. La modifica è immediata. Ripristina sintesi elimina la sostituzione per quel modello. La pagina conserva i dati solo in memoria fino al ricaricamento.
-
-Per impostazione predefinita i cinque profili sono sintetici. Il Caproni ha tre sorgenti distinte. Sui due caccia con motore rotativo, guardando verso il basso, la spia di vetro rende visibile il flusso di lubrificante simulato.
-
-## Suono e musica
-
-In **Y** regola separatamente motore, ambiente, traffico a terra, effetti e musica. Imposta Musica a zero per ascoltare soltanto il volo. **Suono spento** disattiva tutto. Scegli **Cerca uscite MIDI** per abilitare l’elenco delle porte e seleziona quella collegata al tuo MT-32. Il browser può chiedere accesso al dispositivo. La scelta vale per la sessione. Il comando **Salva .mid** esporta il tema anche senza modulo. Nel pacchetto trovi [Selva.mid](Selva.mid) e [crediti, licenze e fonti](CREDITI.md).
-
-## Trasporti
-
-**O** apre l’Officina. Con la freccia sinistra dalla prima scheda raggiungi direttamente l’ultima. **E** consente la ricerca per nome. Scegli **Simula danni** e premi **Caso** per confrontare tre guasti per ciascuna delle 28 unità. Sull’autobotte osserva ruote, motore e cisterna.
-
-In volo **T → Rete** sospende la simulazione. Filtra la linea e seleziona un mezzo per leggere velocità, stato, distanza e integrità. **Ferrovia** e **Sanità** danno precedenza alla prossima richiesta di soccorso. Premi **T** o **Esc** per ripartire.
-
-Le unità seguono cinque percorsi ciclici anche fuori campo. Un guasto può bloccare la linea, rallentare le consegne o produrre un incendio. Il carro munizioni, il convoglio merci e la teleferica riforniscono le batterie amiche. L’autobotte alimenta la riserva dei soccorsi motorizzati. Se la cisterna è perforata perde progressivamente liquido. I depositi trattengono fino a 24 unità di carburante e 96 di munizioni. In carriera entrambe le riserve passano al volo successivo. Il carico utile è una misura astratta. Il rapporto registra anche i danni provocati dal pilota a civili e sanitari.
-
-Una squadra alla volta può prestare soccorso. Il tempo di viaggio dipende da distanza e pioggia. La squadra lascia il percorso e può subire danni in viaggio. In T segui lo schema del tragitto e poi la percentuale di riparazione. Le squadre cercano una via libera tra alberi, case, hangar e crateri. Se una nuova esplosione modifica la strada, ricalcolano il percorso. Per i battelli si fermano sulla sponda occidentale. Gli ostacoli sono approssimati e il traffico ordinario resta su linee prestabilite. Dopo una sortita le squadre vengono riallineate al percorso ordinario. In carriera posizione e integrità passano alla sortita successiva con riparazioni parziali fra i voli. Code, incendi e interventi in corso vengono ricalcolati o azzerati al cambio di missione. Le batterie, la fanteria, il convoglio della missione, la contraerea e i barconi del Piave mantengono le proprie dinamiche.
-
-| Settore | Categorie presenti |
-|---|---|
-| Cielo | Caccia, ricognitori, bombardiere, pallone frenato, dirigibile |
-| Fronte | Artiglieria campale, contraerea, postazione leggera, serventi, fanteria, genio, cavalleria |
-| Persone e animali | Profughi, portaferiti, ciclista, cavalieri, mulo, carri a cavalli e a mano |
-| Strada | Staffetta in moto, automobili, carrozza postale, autobus, autolettiga, autoblindo, trattrice, autobotte, recupero, autocarri civili e militari |
-| Ferrovia e fune | Treno viaggiatori, merci, ospedale, teleferica |
-| Fiume | Barca da pesca, chiatta, motoscafo di servizio, barconi militari |
-
-Per osservare le nuove linee dalla cabina, guarda a ovest della base. Le strade corrono a circa 185 e 206 m, la ferrovia a 472 m e la teleferica a 686 m. Il traffico fluviale segue il corso d’acqua. Posizioni e orari sono di fantasia. L’inventario copre le famiglie previste per questa mappa, senza pretesa di censire tutti i veicoli storici.
-
-## Prima sortita con equipaggio
-
-**Z** apre l’hangar. Scorri fino al **SAML S.2** e scegli la ricognizione sul ponte. F apre il mirino a lastre. Nella modalità facoltativa puoi anche confermare il ponte dal posto pilota con Spazio. In volo libero dalla fase di pista, **X** alterna pilota e osservatore. La guida automatica segue l’ordine mentre presidi l’arma. Punta con frecce o leva, ricentra con **V** e spara a raffiche con **Spazio**. Il rosso segnala un ostacolo della cellula. Le lezioni restano al posto pilota.
-
-Per il **Caproni Ca.3** prova il quarto ordine, **Campo avanzato**, con partenza in volo. Anticipa le virate. **A** attiva la guida. Al segnale SGANCIA premi **B**. **X** passa da pilota a coda, prua e di nuovo pilota. Il trimotore è privo dell’arma fissa del caccia. Puoi assegnare cambio posto e sgancio ai pulsanti del joystick. Il rapporto registra i colpi delle due postazioni e gli sganci.
-
-In **Y → Aiuti visivi** il profilo Standard nasconde il rombo, la freccia fuori campo e la distanza degli altri velivoli, anche nei duelli. Le posizioni degli aerei sulla mappa e i dati sugli avversari nel rapporto sono disattivati separatamente. Per riattivare solo il rombo con distanza e freccia, scegli **Rombo e distanza aerei → Sì → Applica**. Il mirino del pilota e i riferimenti di pista e degli obiettivi terrestri hanno comandi indipendenti. Addestramento abilita i cinque aiuti, Esperto li spegne. Le preferenze si salvano nel browser.
-
-**Y** apre 35 regolazioni, anche a simulazione in pausa durante il volo. Modifica Standard, Addestramento o Esperto e premi **Applica**. Per osservare il bombardamento dalla coda attiva **Sgancio IA in guida**. Difesa IA sorveglia gli avversari in volo. IA aggressiva abilita la prua anche contro il pallone e gli aerei parcheggiati. Fuoco sospeso disattiva il tiro autonomo. La scelta del posto iniziale vale dal volo successivo.
-
-## Hangar · Z
-
-Premi **Z** nel menu oppure seleziona il nome del velivolo in basso a destra. Premi **Scegli** sulla scheda e avvia l’ordine. La scelta resta nel browser e vale per la scuola, la carriera, i sei ordini e il volo rapido. **N → Velivolo** imposta l’aereo per una missione personalizzata. I vecchi piani e registri privi del campo aircraft usano lo SPAD VII. Puoi cambiare aereo prima della sortita, senza vincoli di inventario di squadriglia.
-
-| Aereo | Massa totale | Superficie | Velocità simulata | Salita stimata | Rotazione |
-|---|---:|---:|---:|---:|---:|
-| SPAD VII | 705 kg | 17,85 m² | 197 km/h | 9,6 m/s a 120 km/h | 94 km/h |
-| Nieuport 17 | 580 kg | 15 m² | 159 km/h | 6,4 m/s a 100 km/h | 90 km/h |
-| Hanriot HD.1 | 630 kg | 17,5 m² | 183 km/h | 7,8 m/s a 101 km/h | 86 km/h |
-| SAML S.2 | 1.395 kg | 39 m² | 162 km/h | 5,8 m/s a 113 km/h | 90 km/h |
-| Caproni Ca.3 | 3.000 kg | 95,64 m² | 121 km/h | 2,6 m/s a 94 km/h | 83 km/h |
-
-Le stime della simulazione usano massa a pieno carico, 100 m di quota e aria calma. Il rateo è la potenza in eccesso divisa per il peso. **C** mostra massa corrente e velocità verticale. **R** registra anche il picco istantaneo, che può includere una richiamata. La risposta in rollio indica il tempo per raggiungere il 90% dell’inclinazione richiesta in condizioni ideali.
-
-Lo SPAD privilegia velocità e robustezza. Il Nieuport ha montanti a V, un piano inferiore stretto e la risposta laterale più rapida. L’Hanriot ha diedro superiore e carico alare più basso. Sui rotativi il quadro mostra il calore relativo e i danni ai cilindri riducono la potenza. La singola Vickers e la dotazione di munizioni sono uniformate ai fini del gioco. Le cabine sono interpretazioni, i coefficienti strutturali sono stime e la geometria dei volumi è semplificata.
-
-Le masse, le superfici e le velocità di riferimento provengono dalle schede dell’Aeronautica Militare per [SPAD VII](https://www.aeronautica.difesa.it/2023/10/04/spadvii/), [Nieuport 17](https://www.aeronautica.difesa.it/2023/10/05/nieuport_17_b/) e [Hanriot HD.1](https://www.aeronautica.difesa.it/2023/10/09/hanriot_hd1/). Per l’apertura dell’Hanriot si veda anche la [scheda Hanriot-Macchi](https://www.wardrawings.be/WW1/Files/2-Airplanes/Allies/Italy/1-Fighters/Hanriot-HD1.htm). Le velocità pubblicate dipendono da quota e versione. Il valore storico SPAD di 204 km/h si riferisce a 3.000 m, oltre il limite di quota del gioco.
-
-## Joystick opzionale · U
-
-1. Collega il TCA Sidestick Airbus Edition. Apri **U → Joystick** dal menu o in pausa e premi un pulsante fisico con la finestra attiva. Scegli il dispositivo e spunta **Attiva in volo**.
-2. Il profilo di partenza usa A1 per il rollio, A2 per il beccheggio, A3 per la torsione e A4 invertito per il gas. Con **Rileva** muovi un solo comando per volta. Controlla che tirare la leva produca un valore positivo e che il gas salga da 0 a 100%. Se necessario usa **Inverti**. Se blocchi la torsione puoi mettere il timone su Off e usare Q/E.
-3. Rilascia la leva e premi **Centra leva**. Con **Calibra corsa** percorri i limiti di tutti i comandi e fermati al minimo della manetta prima della zona di inversione. Premi **Termina corsa**. La zona morta iniziale è 6%, la curva 32%. Aumentare la curva addolcisce la risposta vicino al centro.
-4. B1 aziona il grilletto o l'osservazione, B2 ricentra, B3 alterna l'assistenza, B4 pausa e ripresa, B5 danni, B6 mappa, B7 emergenza. Puoi cambiare i pulsanti nella sezione espandibile. **Canc** libera una funzione selezionata. Per il POV usa A5/A6 se disponibili, l'opzione a otto vie per i browser che espongono i valori da −1 a +1 in otto passi, oppure assegna pulsanti alle viste. Disattiva gli assi inutilizzati.
-5. Premi **Salva e chiudi**. Le impostazioni restano nel browser per identificativo del dispositivo. Per prendere la manetta muovila di circa il 2% della corsa. W/S restituiscono il gas alla tastiera finché muovi di nuovo la manetta. Leva e timone fuori zona morta disinseriscono la guida. Lo scollegamento mette in pausa il volo.
-
-Il gioco usa la [Gamepad API](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/getGamepads). Se il browser non espone il dispositivo, verifica il riconoscimento nel sistema operativo e consulta il [supporto Thrustmaster](https://support.thrustmaster.com/en/product/tca-sidestick-airbus-edition-en/). Tutte le missioni restano accessibili senza joystick.
-
-## Piani alari
-
-**T → Ala lesa** avvia una planata di addestramento con cedimento dell'estremità inferiore sinistra. **C** distingue i quattro pannelli e i montanti esterni per lato. **4/6** mostrano le ali, **V** centra. I colpi attraversano il vuoto fra i piani e il cedimento del piano superiore riduce anche l'efficacia dell'alettone. In **R** trovi lo stato finale dei pannelli per le nuove sortite registrate.
-
-## Guardarsi attorno
-
-In volo usa le cifre della tastiera o il tastierino numerico. **2** abbassa lo sguardo sul quadro, **4/6** sulle ali, **1/3** verso la coda, **7/9** sulle diagonali anteriori, **8** verso l’alto, **5** o **V** al centro. Puoi anche trascinare o usare J L I K.
-
-In alto leggi velocità in km/h, quota in metri e giri al minuto. Sotto trovi tempo trascorso nella sortita, pressione relativa dell’olio, bussola, temperatura dell’acqua o calore del rotativo e carburante. La pressione e la temperatura sono stime di gioco. Il quadro combina lancette e letture numeriche. La scelta degli strumenti considera anche la [tavola SPAD VII del manuale di Rise of Flight, p. 88](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/244050/manuals/ROF_Manual_English_133c_rev1.pdf?t=1742807805#page=88), riferimento comparativo di simulazione. La disposizione è originale.
-
-Il pilota ha due volumi per testa e busto. Il carrello ha volumi per ruote, asse e gambe, con integrità comune. L’elica in moto occupa il disco spazzato, da ferma le pale. Proiettili e urti fra biplani usano questi volumi anche in virata. Le parti staccate cessano di intercettare altri colpi.
-
-## Emergenze in volo
-
-**O → Officina → Simula danni → Caso** mostra sei casi su ciascuno dei primi tre modelli. Osserva i pannelli alari, il timone, il carrello, l’elica e il cofano durante il distacco. I pezzi ruotano e cadono con inerzia, resistenza e vento. Le schegge decorative non generano danni secondari.
-
-**C** mostra le condizioni del pilota e degli impianti. Una perdita d’olio può portare al grippaggio. Una semiala danneggiata può ancora sostenere parte del peso, con rollio asimmetrico e minore controllo. In carriera le ferite possono richiedere fino a sette giorni di cura. **La morte chiude il servizio del pilota**. Puoi consultare il diario e iscrivere un nuovo pilota.
-
-**T → Planata** permette di allenarsi senza conseguenze sulla carriera. **H** cerca un corridoio d’emergenza e inserisce la guida. **M** mostra una stima del contatto. Le frecce restituiscono il comando manuale e **A** riattiva l’assistenza. Mantieni le ali livellate e richiama vicino al suolo. Usa **Q/E** per dirigere la corsa. La guida può sbagliare con vento, ostacoli o danni importanti. Un atterraggio fuori campo può salvare il pilota anche se la missione fallisce.
-
-## La battaglia a terra
-
-**N → Piave 1917 → Sud · San Donà → Usa piano → In volo** apre la rotta di circa 29 km con rilievi a Zenson, Fossalta e San Donà. Con **M** la carta mostra rotta e stato delle unità del settore più vicino. Le squadre possono avanzare, sparare, mettersi al riparo o ripiegare. Il conteggio degli effettivi è collettivo. In carriera i danni e le disponibilità di uomini e munizioni si trasferiscono alla sortita successiva con il recupero dei giorni trascorsi.
-
-**O → Officina** presenta alle tavole 14–18 due pezzi campali, due fanterie e il barcone. In volo il fumo della Flak evolve per quasi nove secondi. Il lampo e le scintille si esauriscono molto prima. Le particelle visibili non rappresentano singole schegge balistiche.
-
-Il [bollettino italiano del 13 novembre 1917](https://www.gazzettaufficiale.it/eli/gu/1917/11/14/268/sg/pdf#page=10) riferisce l’uso di barconi a Zenson. I cannoni sono interpretazioni del [75/27 Mod. 1911](https://www.difesa.it/assets/allegati/66307/italiano.pdf) e del [Feldkanone M.5](https://it.wikipedia.org/wiki/B%C3%B6hler_8_cm_Vz._1905). Le postazioni e le consistenze sono ipotetiche. Le schede distinguono le informazioni storiche dai valori della simulazione.
-
-## Il fronte e le rotte estese
-
-- **G → Carta del settore** mostra lo stato della carriera, le scorte e le munizioni di cannoni e mitragliatrice. I carichi dei camion, i danni e i giorni trascorsi in officina modificano le risorse. Un attraversamento interrotto rallenta il rifornimento. Ogni sortita conclusa salva le conseguenze, anche se fallita.
-- Dopo il secondo ordine apri **G → Priorità del rapporto**. Scegli il ponte, la batteria est o nessun intervento. L’artiglieria riceve la richiesta per la prossima sortita. Il meteo influenza la dispersione. Controlla poi la carta del settore. L’orologio avanza durante i voli e a giorni fra le sortite, resta fermo a gioco chiuso.
-- **N → Carta foto → Scala** amplia la pianificazione di Selva. La carta misura 49,152 km per lato. Il limite operativo è ±23 km per asse. **M** passa alla carta estesa quando la rotta o il velivolo escono dal centro. Fuori dalla valle la densità di oggetti interattivi è inferiore.
-- **N → Piave 1917 → Usa piano → In volo** avvia una ricognizione separata. Incontra il ricognitore alleato e osserva il traffico di rifornimento. Sorvola Fagarè e Zenson entro 180 m e a 80–320 m di quota. I rilievi sono automatici. Dopo il secondo rientra alla base. **A** guida il volo, **M** apre la carta, **R** dal menu mostra le tracce. Le conseguenze di questo scenario libero restano nel resoconto del volo, separate dalla carriera di Selva.
-
-Per le operazioni del novembre 1917 si vedano [Ministero della Difesa](https://www.difesa.it/assets/allegati/26625/montello_fagare.pdf#page=38) e [Treccani](https://www.treccani.it/enciclopedia/battaglie-del-piave_%28Dizionario-di-Storia%29/). Nove località sono orientate secondo coordinate geografiche moderne. Alveo, coltivazioni, strade, edifici, pista, reparti e missione sono ricostruzioni schematiche. Il terreno è planimetrico.
-
-## Sala operazioni
-
-- **E** apre l’enciclopedia con 87 schede consultabili in italiano e inglese. Cerca per titolo. Il pulsante Modello 3D apre l’Officina. I due manuali di 87 pagine sono in [italiano](output/pdf/Ali-di-Rame-IT.pdf) e [inglese](output/pdf/Ali-di-Rame-EN.pdf). I comandi e i messaggi di volo restano in italiano.
-- **R** mostra il profilo attivo, le ultime 60 sortite concluse, le classifiche locali e le decorazioni. Scegli un volo e scorri il grafico per leggere i campioni. Ogni curva ha una scala propria. La rotta misura la distanza orizzontale. Il contatore dei colpi ricevuti comprende gli eventi di danno al velivolo. Esporta la traccia CSV o lo storico JSON. Per ripristinare l’intero profilo usa Esporta e Importa del diario. La scuola e i voli annullati non producono tracce.
-- **N** apre l’editor. Configura i sedici campi, con quelli pertinenti all’ordine attivi. Genera dal seme ricostruisce il piano di partenza. Esporta JSON conserva anche le modifiche. I voli personalizzati non assegnano record, gradi o vittorie confermate. La traccia riporta comunque l’esito e il seme.
-- **X** avvia subito un ordine procedurale in volo. Il seme controlla il piano, non garantisce una registrazione identica della partita.
-
-### Scorta al dirigibile
-
-In Editor seleziona **Il corriere**, poi **Scorta → Dirigibile italiano**. Proteggi l’aeronave lungo il passaggio offensivo. Rimani entro 1.250 m e lascia libero il suo asse di volo. C mostra separatamente prua, poppa, motore e stato dello sgancio. La missione è uno scenario immaginario a quota compressa. Il dirigibile è alleato e pilotato dall’IA. Il pallone frenato, invece, osserva per le batterie. La perdita del collegamento peggiora il tiro e la perdita di gas abbassa la quota.
-
-### Carriera e albo
-
-Il pilota comincia come aspirante. Dopo due, quattro e sei ordini riusciti diviene sottotenente, tenente e capitano. I nastri di gioco premiano primo, terzo e sesto ordine. Una sortita completa di carriera riuscita con almeno il 90% di integrità conferisce il distintivo di precisione. Cinque vittorie aeree confermate in voli ordinari o di carriera riusciti conferiscono il distintivo di asso. Le graduatorie confrontano profili locali per vittorie e punti. La graduatoria rivale usa i voli ordinari nella finestra delle ultime 60 registrazioni e le uscite di carriera. Le vecchie carriere recuperano i dati del registro, senza dedurre tracce o vittorie di voli liberi precedenti.
-
-## La carriera nella valle di Selva
-
-Scegli **Diario** o premi **G**. Il primo profilo è già pronto. Con **+ Pilota** puoi aprire una nuova carriera. Il menu a tendina permette di passare tra i piloti. I record dei voli liberi rimangono separati.
-
-La campagna inizia il 24 settembre 1917. Sei ordini collegano la ricognizione del ponte, la colonna, la scorta, il pallone, il duello e il campo avanzato. La carta indica la zona iniziale di ciascun incarico. Il meteo è assegnato dall’ordine. Il pulsante in basso a destra accanto a **In volo** alterna la partenza rapida alla sortita completa. A attiva l'assistente e Spazio esegue l’azione richiesta.
-
-Ogni sortita conclusa compare nel registro. Premi una riga per rileggerne i dettagli. Se l'ordine fallisce, riprovalo. Il ritorno al diario dalla pausa o la chiusura del browser durante il volo annullano il tentativo in corso. Non è previsto il ripristino a metà missione.
-
-| Esito | Punti |
-|---|---:|
-| Obiettivo mancato | −5 |
-| Obiettivo raggiunto ma rientro fallito | 0 |
-| Obiettivo e rientro riusciti | 20 |
-| Bonus per sortita completa riuscita | +5 |
-| Bonus per rientro riuscito con almeno l’80% di integrità | +5 |
-
-Ogni sortita fa avanzare il calendario di un giorno. Le riparazioni ne aggiungono uno sotto l’80% di integrità o due sotto il 50%. Alla ripartenza il velivolo è riparato. Il registro conta come vittorie aeree solo i caccia abbattuti dal giocatore durante la scorta e il duello conclusi con successo. Le tre menzioni dopo il secondo, quarto e sesto ordine sono riconoscimenti narrativi immaginari.
-
-Apri **Carta del settore** nel diario per leggere la situazione alla data successiva. Le lettere A–C individuano le difese, D–F gli hangar e G il punto di ormeggio del pallone. Una croce indica un relitto. I conteggi in basso coprono tutta la valle. Esc o Diario richiude la carta.
-
-Ogni pilota conserva le conseguenze delle sortite concluse, anche fallite. Le postazioni distrutte restano fuori uso per quattro giorni e gli hangar per sette, contando il tempo già trascorso al rientro. Gli impianti danneggiati recuperano dieci punti al giorno, quattro se le scorte scendono sotto 25. Sono tempi scelti per il gioco. Fumo e incendi si spengono tra i voli. Restano gli alberi caduti, le ultime 32 tracce leggere e le ultime 32 tracce maggiori, inclusi i relitti. Il reparto sostituisce un pallone abbattuto se l’ordine richiede di colpirlo. Autocarri e velivoli ripartono ogni volta. Nei vecchi diari privi di dati sul terreno, le strutture iniziano integre e l’ordine del pallone già completato determina la sua assenza.
-
-**Esporta** salva il profilo selezionato come file JSON. **Importa** crea una copia senza sostituire i piloti esistenti. Il salvataggio automatico dipende dalla memoria locale del browser, che può cambiare spostando il file HTML. Esporta il diario prima di cambiare cartella o dispositivo. Se il salvataggio è disabilitato o un’altra scheda ha modificato i dati, il gioco mostra un avviso e permette di esportare il profilo.
-
-## Piloti e pattuglie
-
-Dal menu premi **B** o scegli **Piloti**. La pattuglia rivale comprende sei piloti immaginari. Selezionane uno per Il corriere o Duello sul fiume in volo libero. In carriera la squadriglia tiene conto delle uscite precedenti, aggiorna l’esperienza e rimpiazza gli abbattuti. Le riserve, quando necessarie, usano un profilo semplificato. Nella sezione Assi storici trovi dodici schede con fonti consultabili online. I testi si leggono anche senza rete.
-
-Se attivi i dati degli avversari in Y, con **C** in volo puoi esaminare le decisioni dei rivali, le sortite, i colpi rimasti e il carburante. È un aiuto moderno per capire la simulazione. Un gregario poco esperto rimasto solo può disimpegnarsi. Anche i danni e la scarsità di risorse possono indurre il rientro. Un avversario che lascia il combattimento non vale una vittoria aerea. L’esito appare nel rapporto. Anche le postazioni e l’osservatore hanno munizioni limitate.
-
-### Assi in missione
-
-In **Y → Avversari e danni → Assi in missione** scegli **Mai**, **Occasionali** oppure **Quando compatibili**. Il profilo standard riserva il 12% delle selezioni idonee agli assi. È una scelta di gioco. Visibilità, percorso e condotta determinano il contatto. Il rapporto finale identifica gli assi che hanno acquisito il contatto. Il saluto iniziale è riservato ai duelli. I rombi restano disattivati di serie.
-
-- **Volo libero e Comando**. Scegli Il corriere, Duello sul fiume o una pattuglia. Le missioni senza data della valle simulano il tardo novembre. Una scelta esplicita di avversario nel menu B ha priorità in volo libero. I piani ordinari dell’editor conservano il capopattuglia impostato.
-- **Carriera**. Negli ordini di scorta e caccia Brumowski è disponibile dall’inizio, Linke-Crawford da ottobre, Kiss e Arigi dal 15 novembre. La finestra termina il 30 novembre. Queste date delimitano l’impiego nel gioco. Un asso abbattuto in carriera non rientra in quella campagna. Le statistiche dei sei personaggi di fantasia e l’albo dei duelli restano separati.
-- **Piave**. Nelle ricognizioni dell’editor la Flik 41J può sorvegliare il primo rilievo. Con **Quando compatibili** il seme 1 genera una coppia e il seme 3 un solitario. L’obiettivo resta il rilievo.
-- **Livree**. Il teschio di Brumowski e il falco di Linke-Crawford sono emblemi stilizzati sui fianchi. Il rosso per Brumowski è riservato a novembre e alle sfide. Colori e disegni di Kiss e Arigi sono approssimativi. Il volo in coppia o in copertura è una situazione simulata. I gradi sono resi in italiano.
-
-Fonti aggiuntive per le schede e le livree includono le [fotografie raccolte da J. Herris](https://flyingmachines.ru/Site2/Arts/Art29083.htm), la [Mostra della Grande Guerra di Borgo Valsugana](https://www.mostradiborgo.it/storie/julius-arigi/), il [profilo modellistico di Kiss](https://roden.eu/en/kits/024), il [museo di Le Bourget](https://www.museeairespace.fr/aller-plus-haut/collections/spad-vii/) e il [documento dell’archivio austriaco su Banfield](https://wk1.staatsarchiv.at/luftkrieg/gottfried-baron-banfield/).
-
-## Cedimenti e incendi
-
-In Officina scegli l’aviorimessa o la casa e premi **Simula danni**. Le capriate cedono in successione, mentre la perdita di due pareti provoca il collasso della casa. In volo la nube di polvere accompagna l’impatto e i detriti si disperdono. Le schegge visive non infliggono danni secondari. I tempi e le resistenze sono parametri di gioco.
-
-Un tracciante che danneggia gravemente un serbatoio può innescare un incendio. La pioggia ne riduce la durata. Nel gioco, ridurre il gas accelera lo spegnimento ma costa velocità. Il fuoco aggrava le perdite di carburante e danneggia il motore. Queste regole sono semplificazioni ludiche.
-
-## Tiro e fronte terrestre
-
-La Vickers dello SPAD, il tiro del caccia avversario, la postazione mobile dell’osservatore e la mitragliatrice di terra hanno profili distinti. I proiettili ereditano il moto del tiratore e risentono della gravità e della resistenza dell’aria in presenza di vento. Un colpo ogni quattro lascia una scia visibile e ha una resistenza leggermente maggiore. È una scelta di leggibilità e bilanciamento. Il [quaderno di Harold Gordon Cornell del 1917](https://transcribe.awm.gov.au/transcription/item/awm201922242-10) menziona i traccianti. La proporzione nel nastro e le prestazioni simulate non sono ricostruzioni documentate del munizionamento italiano.
-
-La prima intersezione con un volume valido ferma il colpo. La compartimentazione del velivolo distingue semiali, motore, coda, serbatoio, radiatore, pilota, carrello, elica e circuito dell’olio. I colpi ordinari e traccianti non simulano penetrazione o rimbalzo. Il fuoco amico è limitato. Le schegge della flak e gli urti conservano una ripartizione semplificata dei danni.
-
-Le batterie campali sul terreno producono salve anche lontano dal pilota. Gli impatti possono segnare il terreno, spezzare alberi e danneggiare edifici e mezzi. I pezzi dipendono dalle munizioni, dalle condizioni della squadra e dai danni subiti. I danni ai muri persistono in carriera. I relitti degli autocarri distrutti fuori dal ponte vengono spostati sul ciglio della strada fra due sortite, nei limiti del numero di tracce conservate. La colonna del giorno successivo riceve mezzi nuovi. Assale, cabina e motore influiscono sulla marcia. I danni al cassone deformano il carico e la copertura.
-
-## Officina
-
-Scegli **Simula danni** su uno dei cinquanta modelli e premi **Ripristina** per confrontare la struttura integra. Le anteprime non modificano il diario.
-
-Dal menu premi **O** oppure scegli **Officina**. Trovi cinquanta modelli, comprese le varianti con cassone aperto e centinato. La rotazione parte da sola. Trascina il modello per osservarlo da un'altra angolazione. Con la rotella o i pulsanti − e + puoi avvicinarti ai particolari. Le frecce orizzontali cambiano modello, quelle verticali regolano l'ingrandimento. Spazio ferma o riavvia la rotazione. Esc torna al menu.
-
-I mezzi esposti sono gli stessi della simulazione in assetto integro. La galleria permette di esaminarli a distanza ravvicinata. In missione la quantità di dettagli dipende dalla dimensione sullo schermo. Le sagome, le livree e i colori sono interpretazioni artistiche.
-
-## Scuola e sortita completa
-
-Dal menu premi **T** o scegli **Scuola**. Puoi provare decollo e atterraggio separatamente senza incidere sui record. **A** inserisce o disinserisce l’assistenza. Una correzione manuale ai comandi di volo disinserisce l’assistenza.
-
-Prima di avviare una delle sei missioni, premi **F** o il pulsante **Partenza · in volo** per attivare **Sortita completa**. La scelta vale finché non la cambi o ricarichi il gioco. Partenza rapida e completa condividono il record della stessa missione.
-
-1. **Partenza.** Tieni W o + fino a piena potenza. Usa Q ed E per la direzione. All’avviso di rotazione tieni premuta ↓ per sollevare il muso. Su touch usa ▲. La scuola termina a 45 m. Nella sortita completa sali a 145 m per entrare nella fase operativa.
-2. **Rientro.** Dopo l’obiettivo l’assistenza si attiva e dirige il velivolo a sud del campo. In manuale portati ad almeno 800 m a sud del centro, entro 285 m dall’asse, e vira a nord. L’indicazione FINALE conferma l’ingresso nel circuito di avvicinamento.
-3. **Finale.** Punta a circa 110 km/h. Il rettangolo sul terreno indica il riferimento di contatto. Nel riquadro SENTIERO il cursore alto indica che sei sopra la traiettoria ideale. Correggi con movimenti brevi. Compensa il vento da ovest. Tieni le ali livellate e richiama sotto i 5 m riducendo il gas.
-4. **Contatto e arresto.** Tieni il velivolo sulla striscia fino all’arresto. Un contatto duro può costare otto punti di integrità. Sul rapporto trovi velocità, discesa, scarto laterale e corsa a terra. Per riattaccare in manuale durante una sortita completa dai pieno gas e cabra prima del contatto, con almeno 2 m di margine sopra la quota delle ruote.
-
-La striscia erbosa è larga 70 m. I limiti di questa simulazione sono convenzioni di gioco. Durante la fase iniziale la formazione della missione viene attivata solo al termine della salita. In finale il simulatore aiuta a mantenere una discesa regolare e dopo il contatto riduce la manetta. Lo scorrimento sul terreno e il carrello sono semplificati.
-
-## Il primo passaggio
-
-Seleziona **Il ponte di Selva** e premi Invio. A attiva la guida assistita. Quando compare **OSSERVA**, premi Spazio o tocca AZIONE. Per confermare l'osservazione devi essere entro 320 m dal ponte a 80–320 m di quota con le ali quasi orizzontali. La guida di rientro si inserisce da sola. Per riprendere i comandi usa le frecce o intervieni sulla manetta.
-
-| Comando | Funzione |
-|---|---|
-| 1–6 e Invio | Seleziona e avvia |
-| ← e → | Inclina le ali e vira |
-| ↓ e ↑ | Cabra e picchia |
-| J e L, I e K | Guarda a sinistra e a destra, in alto e in basso |
-| V | Torna a guardare avanti |
-| Q ed E | Timone di direzione a sinistra e destra |
-| W e S | Aumenta e riduci la manetta |
-| Spazio | Conferma l'osservazione o spara |
-| A | Attiva o disattiva la guida assistita |
-| B | Dal menu apre i fascicoli dei piloti |
-| C | Mostra danni e situazione della pattuglia rivale |
-| M | Carta |
-| Esc o P | Pausa |
-
-Trascina sulla scena con mouse o dito per guardarti attorno. Doppio clic o **Centra** riporta lo sguardo avanti. Il mirino scompare guardando di lato. Il tiro resta allineato al muso.
-
-Sul pannello tattile ▲ alza il muso e ▼ lo abbassa. Usa + e − per il motore. C e M lasciano scorrere il tempo. I record vengono salvati se il browser consente la memoria locale.
-
-## Ordini
-
-- **Il corriere** — Resta entro 1.250 m dal ricognitore fino al valico e respingi il caccia rosso.
-- **Duello sul fiume** — Abbatti o costringi al rientro entrambi i caccia. Usa raffiche brevi sotto i 500 m.
-- **Il campo avanzato** — Metti fuori uso i due aerei parcheggiati. Inizia a sparare a circa 300 m. Richiama in tempo per superare i capannoni. Se manchi il secondo aereo, allunga il passaggio prima di tornare sul campo.
-- **Occhi sul fronte** — Interrompi l’osservazione dell’aerostato frenato. Il pallone scende se colpito a sufficienza. Evita la collisione e rientra.
-- **La colonna** — Segui la strada che attraversa il ponte. Con A puoi delegare la rotta. Quando appare l'avviso tieni premuto Spazio o AZIONE per 2,4 secondi. Il binocolo 4× segue automaticamente la colonna e il volo continua. Rilascia per tornare alla visuale normale. Rientra con il rapporto prima di concludere la sortita.
-
-Per osservare la colonna mantieni una quota di 55–230 m con inclinazione inferiore a circa 33°. Il limite di distanza varia da 390 m con tempo asciutto a 320 m nella pioggia più intensa. La mappa e il rapporto danni interrompono l’osservazione. Se perdi il primo passaggio puoi riprovare finché la colonna non esce dal settore. Il binocolo è disponibile nella sesta missione, dove sostituisce il comando di fuoco.
-
-Nella modalità rapida, per concludere il rientro manuale passa entro 170 m dalla base, sotto 100 m di quota e 150 km/h, con le ali quasi pari. Si parte già in volo e si termina in avvicinamento.
-
-## Meteo e difese
-
-Prima della partenza premi **Variabile** per alternare il passaggio di un fronte, il sereno e la pioggia. Il vento sposta gli aerei e il fumo. Le raffiche disturbano il volo, la foschia riduce la visibilità e la copertura influenza l’avvistamento. La carta M indica AA per le batterie e OBS per il pallone. C riporta vento e stato dei comandi.
-
-La contraerea produce scoppi ritardati con fumo scuro, scosse e possibili danni da schegge. A bassa quota si aggiungono le raffiche traccianti. Le postazioni possono essere messe fuori uso nelle missioni armate. L’osservatore del corriere ha un’arma difensiva posteriore. La barra sotto il contatore dei colpi indica il calore della tua mitragliatrice. Il fuoco continuo la blocca temporaneamente. Rilascia Spazio e attendi il raffreddamento.
-
-## Pilotaggio e danni
-
-Una virata stretta aumenta la portanza richiesta. Se l'aereo stalla, allenta la virata, abbassa il muso e dai gas. L'assistenza alleggerisce i comandi in stallo. Le ali danneggiate riducono la superficie utile e causano rollio asimmetrico. I danni ai cavi possono limitare un solo verso di una manovra. Il rapporto distingue le sei direzioni. Una coda lesionata rallenta la risposta in beccheggio. Il motore può perdere potenza, il serbatoio perdere carburante e il radiatore provocare un surriscaldamento progressivo. Riduci la manetta se compare l'avviso dell'acqua.
-
-In volo libero i danni durano una sortita. Gli hangar del campo avversario possono incendiarsi e cedere, lasciando ostacoli più bassi. Gli alberi possono spezzarsi in un urto. Le case conservano il danno su quattro pareti. Dopo il cedimento di due pareti il tetto crolla e il volume di collisione si abbassa. Gli aerei abbattuti lasciano relitti e tracce a terra.
-
-## Criteri storici e limiti
-
-Il caccia iniziale è lo SPAD VII. Per dimensioni, massa a pieno carico di 705 kg e presenza italiana dal marzo 1917 si veda la [scheda dell'Aeronautica Militare](https://www.aeronautica.difesa.it/2023/10/04/spadvii/). Il motore Hispano-Suiza e la singola Vickers sono documentati anche dal [National Museum of the USAF](https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/197407/spad-vii/). Il [Museo Baracca](https://www.museobaracca.it/il-museo-2/) conserva un esemplare italiano.
-
-La valle, le sortite e i reparti sono immaginari. Il cruscotto è interpretato, con indicazioni moderne per facilitare il volo. Il traffico aereo combina tipi generici e varianti ispirate a modelli documentati. La scena usa 480×270 pixel e 256 colori, con modelli poligonali e sprite procedurali. Il menu e i comandi HTML sono separati dalla tavolozza.
-
-La dinamica usa un modello semplificato di virata coordinata, densità, resistenza, spinta e stallo. I coefficienti, la precisione del tiro, i guasti e il numero di colpi sono tarati per il gioco. La mira assistita corregge la direzione alla partenza entro una tolleranza più ampia con la guida automatica. Il colpo prosegue poi senza inseguire il bersaglio. Gli altri piloti usano una dinamica semplificata. Mancano ancora una validazione su prove di volo storiche e un modello delle sospensioni del carrello. La campagna è una sequenza narrativa fissa.
-
-
-Per il ruolo degli aerostati si veda [Air Warfare, 1914–1918 Online](https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/959264/pdf/1914-1918-Online-air_warfare-2018-08-24.pdf#page=2). Gli [atti della Difesa sul 1916](https://www.difesa.it/assets/allegati/43042/atti_2016_1916_evoluzione_geopolitica_conflitto.pdf#page=279) documentano palloni e postazioni nel contesto italiano. Sono riferimenti generali. Non dimostrano lo schieramento delle batterie in questa valle inventata.
-
-I cannoni contraerei e le mitragliatrici a terra sono categorie generiche. Ogni scoppio consuma un colpo e può danneggiare ciascun velivolo vicino una sola volta nella fase iniziale di 0,09 s. Il raggio è di 19 m al centro e 14 m per gli scoppi laterali. Direzione e distanza determinano quali parti colpire e con quale intensità. Il fumo residuo è innocuo. Le nuvole sono disegnate a strati. Vento, raffiche e fronte meteorologico sono funzioni di gioco a tempo compresso. La temperatura dell’arma è un indicatore convenzionale. Il gioco non ricostruisce tutti i mezzi, i materiali e gli armamenti del conflitto.
-
-
-## Autocarri e ponte
-
-La colonna percorre la strada verso est. I mezzi rallentano con la pioggia. Nelle sortite armate possono subire danni e fermarsi, costringendo quelli dietro ad arrestarsi. La colonna riparte da condizioni iniziali a ogni sortita. Il ponte ha cinque campate. Nella missione dell’aerostato, avvicinandoti al ponte ancora integro, vedrai due colpi di artiglieria nel fiume e il cedimento della campata centrale. Anche un aereo abbattuto che precipita sul ponte può aprire un varco. Gli autocarri in arrivo frenano, quelli sulla campata ceduta cadono e quelli oltre il varco proseguono. Il fuoco della mitragliatrice non abbatte il ponte.
-
-In carriera ogni campata richiede sei giorni di lavori, compreso il tempo trascorso fra due voli. La carta del settore indica i varchi in rosso e i giorni fino alla riapertura. Per vedere il cedimento senza modificare la carriera, apri Officina con O, premi sette volte ← dalla prima scheda e scegli **Simula danni**. Puoi ruotare il modello e ripristinarlo.
-
-Gli autocarri sono interpretazioni generiche di mezzi con cassone aperto o centinato. La [Rivista Militare dell'Esercito](https://www.esercito.difesa.it/comunicazione/editoria/Rivista-Militare/archivio/Documents/2002/Rivista%20Militare%202002%20-%20Numero%203.pdf#page=92) documenta l'impiego di autocarri nella Grande Guerra. L'itinerario, la composizione della colonna e la funzione di inseguimento ottico sono scelte di gioco.
-
-
-## Carta fotografica di Selva
-
-Con **N → Carta foto** prepari una variante della ricognizione del ponte. Premi **Esempio** per provare tre passaggi a ovest del fiume. Puoi anche toccare la carta, spostare i punti trascinandoli e riordinarli con le frecce. **Applica** trasferisce il percorso all’editor. Salva il piano con **Esporta JSON** prima di cambiare ordine o rigenerare dal seme. Senza punti si vola direttamente al ponte.
-
-In volo **A** guida verso il primo punto ancora da coprire. **M** mostra i riferimenti numerati. Il rilievo si registra automaticamente entro 180 m in orizzontale, a quota 80–320 m. Puoi anticipare i passaggi o coprire più cerchi insieme. Dopo l’ultimo avvicinati al ponte entro 320 m nella stessa fascia di quota, livella le ali e premi **Spazio**. La guida non tiene conto della fattibilità di tutte le rotte disegnate.
-
-Con **R → Carta** scorri i campioni della sortita. La traccia azzurra mostra il volo, la linea tratteggiata il piano di ricognizione. Per le nuove sortite personalizzate **Modifica piano** recupera i parametri salvati nel profilo.
+Questo repo è nato con un gioco per il browser che portava lo stesso nome. È ancora qui, intero: nel ramo [web-1917](https://github.com/Indr1d-C0ld/Ali-di-Rame/tree/web-1917) e nel tag [v0.1.0](https://github.com/Indr1d-C0ld/Ali-di-Rame/tree/v0.1.0). Il simulatore ne ha preso nome, idee e fonti, non il codice.

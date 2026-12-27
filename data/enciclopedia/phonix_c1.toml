@@ -1,0 +1,87 @@
+titolo = "Phönix C.I"
+occhiello = "RICOGNITORE AUSTRO-UNGARICO, SERIE 121"
+capitolo = "Aerei"
+ordine = 43
+scheda = "aerei/phonix_c1"
+dati = [
+  ["Superficie delle ali", "29,0 m²", "F"],
+  ["Aperture alari", "11,00 e 8,60 m", "F"],
+  ["Lunghezza", "7,52-7,60 m", "F"],
+  ["Peso a vuoto e carico", "820 e 1.240 kg", "F"],
+  ["Autonomia", "da due ore e mezza a quasi quattro", "F"],
+  ["Al fronte il 1° agosto 1918", "16", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "phonix_c1", come = "campo", testo = "Il 121.17 della Flik 28/D a Godega, giugno 1918: ocra e bruno a colpi di spugna, muso e coda più scuri, la stella orlata di bianco." },
+  { tipo = "aereo", che = "phonix_c1", come = "volo", testo = "In volo. Fuori, i montanti fanno una V: un piede solo sull'ala bassa, due teste sotto quella alta." },
+  { tipo = "aereo", che = "phonix_c1", come = "motore", testo = "Sei tromboncini larghi in bocca: silenziano, e di notte nascondono la fiamma. Il tubo a sinistra è la volata dell'unica arma fissa." },
+  { tipo = "aereo", che = "phonix_c1", come = "coda", testo = "Un piano a cuore, un timone a virgola, nessuna deriva. All'osservatore resta libero quasi tutto il cielo dietro." },
+  { tipo = "aereo", che = "phonix_c1", come = "nudo", testo = "Senza pelle: il serbatoio dietro il motore, i due sedili, le ossature di compensato." },
+  { tipo = "danno", che = "phonix_c1", come = "acqua", testo = "Forato il radiatore sopra l'ala." },
+  { tipo = "danno", che = "phonix_c1", come = "fori", testo = "Dopo un attacco da dietro." },
+  { tipo = "cabina", che = "phonix_c1", testo = "L'abitacolo. La disposizione della tavola è una stima: fotografie dell'interno non ne abbiamo trovate.", segni = [[0.342, 0.826, "contagiri"], [0.658, 0.826, "altimetro, km"], [0.5, 0.774, "acqua"], [0.573, 0.856, "orologio"], [0.252, 0.856, "olio"], [0.196, 0.874, "aria"], [0.748, 0.856, "benzina"], [0.802, 0.863, "serbatoio a caduta"], [0.425, 0.85, "otturatore"], [0.5, 0.15, "radiatore"], [0.3, 0.62, "scarichi"]] },
+  { tipo = "cabina", che = "phonix_c1", come = "dietro", testo = "Il posto dell'osservatore: un cerchio di tubo su un collare che fa corpo con la fusoliera." },
+  { tipo = "grafico", che = "salita:phonix_c1", testo = "I tempi di salita degli aerei." },
+]
+vedi = ["ufag_c1", "brandenburg_c1", "hiero_230", "schwarzlose", "osservatore", "fotografia", "paracadute", "duelli", "reparti", "confronto_aerei"]
+fonti = [
+  "Their Flying Machines, Phönix C.I (Grosz, Haddow e Schiemer; Keimel; Kondratiev; Hauke): flyingmachines.ru/Site2/Crafts/Craft25602.htm",
+  "Wikipedia, Phönix C.I: en.wikipedia.org/wiki/Phönix_C.I",
+  "Wikipedia, Austro-Hungarian Aviation Troops: en.wikipedia.org/wiki/Austro-Hungarian_Aviation_Troops",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Fu il concorrente dell'UFAG C.I, con lo stesso motore e un'altra idea: non correre, ma stare su. Ali grandi, comandi tranquilli, una fusoliera robusta. Arrivò al fronte nella primavera del 1918, e non furono mai molti: sedici ai reparti il primo d'agosto, sei il 20 ottobre.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+Va a centosettantacinque all'ora: una quindicina meno dell'UFAG. In basso sale poco meno di lui; oltre i quattromila lo supera, e resta fermo, che è quello che serve a chi fotografa. Non ha capricci: a barra lasciata il muso resta dov'è, e c'è solo da reggere la coppia del motore, come su tutti. In virata è pesante. Un caccia lo raggiunge sempre: ci si difende con l'arma di dietro, non con la fuga.
+"""
+
+[[sezioni]]
+titolo = "I montanti a V"
+testo = """
+Gli esterni partono da un punto solo dell'ala bassa e si aprono verso l'alto. La gamba di fuori regge la parte d'ala che sporge. Se la perde, quel pezzo resta appeso ai suoi longheroni: in volo piano tiene, in una richiamata no. Alla prova statica del marzo 1918 i montanti cedettero, e furono rinforzati.
+"""
+
+[[sezioni]]
+titolo = "Una coda senza deriva"
+testo = """
+Dietro c'è solo il timone. L'osservatore può sparare quasi in ogni direzione senza colpire casa sua; il punto cieco resta sotto la coda.
+"""
+
+[[sezioni]]
+titolo = "Il cerchio"
+testo = """
+Sulle prime dieci macchine era un tubo posato sul dorso. Dalla 121.11 è montato su un collare di compensato, e non si strappa come quello dell'UFAG. Ai lati del collare si aprono tre fori per parte: che servissero di presa per girarlo è una nostra ipotesi.
+"""
+
+[[sezioni]]
+titolo = "Sul fianco destro"
+testo = """
+La bussola sta fuori, in un guscio a goccia; accanto, la fila delle cartucce da segnalazione. Che cosa ci fosse dentro, sulla tavola del pilota, non lo sappiamo.
+"""
+
+[[sezioni]]
+titolo = "Le bombe"
+testo = """
+Di regola quattro da dodici chili. Una rastrelliera per sei sotto ogni ala fu provata nell'agosto 1918.
+"""
+
+[[sezioni]]
+titolo = "Il 121.17"
+testo = """
+È quello di Max Kauer e Arnold Barwig, della Flik 28. Il 19 giugno 1918 dissero d'aver abbattuto uno SPAD sul Montello: poteva essere quello di Francesco Baracca. Le due versioni sono nella voce sui duelli. Kauer ottenne quattro vittorie.
+"""
+
+[[sezioni]]
+titolo = "Che cosa è stimato"
+testo = """
+La tavola del pilota, le tinte esatte, il punto del campo di Godega, i pesi delle singole parti. Fra le fonti la velocità va da 170 a 182 chilometri orari, la tangenza da 5.400 a 6.500 metri. Qui fa i 175; in quota si ferma prima, verso i 4.700, per non farlo salire troppo in fretta in basso.
+"""

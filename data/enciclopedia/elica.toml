@@ -1,0 +1,39 @@
+titolo = "L'elica"
+occhiello = "DUE PALE DI LEGNO A STRATI"
+capitolo = "Motori"
+ordine = 60
+dati = [
+  ["HD.1, D.III", "2,50 m, 2,75 m di diametro", "S"],
+  ["SAML", "2,85 m di diametro", "S"],
+  ["Pale", "due, di legno a strati incollati", "S"],
+  ["Peso", "da 19 kg (HD.1) a 30 kg (C.I)", "S"],
+]
+viste = [
+  { tipo = "aereo", che = "hanriot_hd1", come = "muso", testo = "L'elica dell'Hanriot." },
+  { tipo = "aereo", che = "saml_s2", come = "muso", testo = "Quella del SAML, trentacinque centimetri più larga." },
+]
+vedi = ["sincronizzatore", "suono", "le_rhone_9j"]
+fonti = [
+  "Hubbard e Lassiter, NACA RM L51C27, 1951: digital.library.unt.edu",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Trasforma i cavalli in spinta, e quanto bene ci riesca dipende da quanto l'aereo va già forte. Da ferma le pale lavorano male, quasi stallate: per questo i primi cento metri di decollo sembrano eterni.
+"""
+
+[[sezioni]]
+titolo = "Se si scheggia"
+testo = """
+Due pale uguali si bilanciano. Se una perde un pezzo, il motore comincia a scuotere l'aereo a ogni giro, sempre più forte coi giri. Si sente anche: con le pale uguali certe note si cancellano, con una pala ferita tornano fuori, come un colpo a ogni giro.
+
+Bisogna togliere gas subito. Insistendo, il castello motore si crepa e il motore se ne va.
+"""
+
+[[sezioni]]
+titolo = "Chi la rompe"
+testo = """
+I colpi nemici, le pietre in decollo, un atterraggio sul muso, e le proprie mitragliatrici quando il sincronizzatore sbaglia.
+"""

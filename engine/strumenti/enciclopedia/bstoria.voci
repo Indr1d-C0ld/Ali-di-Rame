@@ -1,0 +1,388 @@
+@@ caporetto | Caporetto e la linea del Piave | AUTUNNO 1917 | Storia | 10
+D: Squadriglie rimaste | 59, con 378 aerei | F
+D: Campi perduti | 22 | F
+V: tempo |  | 24 ott. 1917: attacco fra Plezzo e Tolmino, col gas alle due di notte ¦ 30 ott.: l'ordine di ritirata ¦ 10 nov.: la linea si ferma sul Piave e sul Grappa ¦ 15 nov.: comincia la battaglia del Grappa ¦ 23 dic.: finisce ¦ 26 dic.: battaglia aerea di Istrana | Dodici settimane.
+V: carta | 45.80 12.25 | 90 | La linea su cui il fronte si fermò per undici mesi.
+R: piave grappa natale_1917 solstizio
+F: cap cam
+# 
+Il 24 ottobre 1917 austro-ungarici e tedeschi sfondarono il fronte dell'Isonzo. In due settimane l'esercito italiano arretrò di oltre cento chilometri, fino al Piave.
+# In aria
+L'aviazione perse ventidue campi e tutto quello che non si poté portare via. Restarono cinquantanove squadriglie con 378 aerei. I piloti volavano dalla mattina alla sera per vedere dov'era il nemico, mentre gli autocarri cercavano un prato nuovo dove aspettarli.
+# Il risultato
+La linea nuova era più corta. L'inverno servì a rifare reparti, aerei e fiducia. Gli Hanriot arrivarono in quei mesi.
+
+@@ natale_1917 | La battaglia aerea di Istrana | 26 DICEMBRE 1917 | Storia | 20
+D: Attaccanti perduti | 11 secondo la medaglia, 9 o 6 secondo altri | F
+D: Squadriglie italiane | 70ª, 76ª, 78ª, 81ª, 82ª | F
+D: Reparto britannico | 28 Squadron | F
+V: tempo |  | 25 dic. 1917: incursione britannica su un campo tedesco ¦ 26 dic., mattina: i tedeschi attaccano Istrana ¦ poche ore dopo: una seconda ondata ¦ a sera: da sei a undici attaccanti perduti | Un giorno e mezzo.
+V: campo | Istrana | linea | Il campo.
+V: aereo | hanriot_hd1 | volo | Gli Hanriot si alzarono da soli e in coppia, come riuscivano.
+R: istrana assi_italiani caporetto
+F: istr
+# 
+Dopo un'incursione subita il giorno di Natale, l'aviazione tedesca in Italia decise di rispondere. La mattina dopo mandò i suoi biposto su Istrana, bassi e in gruppo sparso.
+Trovarono i caccia già pronti. Undici aerei non tornarono, dieci DFW e un bimotore AEG, dice la motivazione della medaglia data al gruppo italiano; altri conti si fermano a nove, o a sei. Fu una delle poche vittorie nette in un cielo dove di solito tutto finiva con un pareggio.
+# Un numero da non scrivere
+Sulle perdite italiane e britanniche le fonti non concordano, e qui non le riportiamo.
+
+@@ solstizio | La battaglia del Solstizio | 15-23 GIUGNO 1918 | Storia | 30
+D: Reparti aerei italiani | 65 squadriglie e 9 sezioni | F
+D: Aerei italiani e alleati | 647 o 676, secondo la fonte | F
+D: Aerei perduti | 31 austro-ungarici, 42 italiani | F
+V: tempo |  | 15 giu. 1918: passaggio del Piave; cadono Nervesa e parte del Montello ¦ 18 giu.: il fiume in piena; attacco in massa ai ponti ¦ 19 giu.: muore Francesco Baracca ¦ 20 giu.: ordine di ripiegare ¦ 22-23 giu.: gli ultimi ripassano il fiume | Nove giorni.
+V: foto | passerella_schermata.bmp 0.75 | Imperial War Museum, Q 19079, giugno 1918 · pubblico dominio | Una passerella nascosta con teli e stuoie. La casa accanto non ha più il tetto.
+V: ponte | loro | colpito | I ponti furono bombardati senza sosta.
+V: foto | contraerea_riva.bmp 0.7 | K.u.k. Kriegspressequartier, 16 giugno 1918 · pubblico dominio | 16 giugno: austro-ungarici in riva al Piave, col naso in su.
+V: carta | 45.75 12.36 | 60 | I passaggi: Falzè, Nervesa, Cimadolmo, Candelù, Fagarè, Zenson, San Donà.
+R: linea_mobile passerella montello piave assi_italiani vittorio_veneto
+F: sols piave2 fronte
+# 
+Fu l'ultima grande offensiva austro-ungarica. All'alba del 15 giugno 1918 decine di divisioni attaccarono dagli Altipiani al mare e passarono il Piave in molti punti.
+# Perché fallì
+Le teste di ponte erano piccole e avevano bisogno di tutto. L'artiglieria e gli aerei colpirono i ponti giorno e notte, poi il fiume in piena ne portò via altri. Senza rifornimenti le divisioni sull'altra riva dovettero tornare indietro.
+# Dall'aria
+Per la prima volta su questo fronte l'aviazione fu usata tutta insieme e a bassa quota. Costò cara: chi volava a cento metri sopra i ponti riceveva colpi da entrambe le rive.
+# Le missioni del simulatore
+Quasi tutte sono ambientate fra la primavera e l'estate del 1918, attorno a queste settimane.
+
+@@ vienna | Il volo su Vienna | 9 AGOSTO 1918 | Storia | 40
+D: Partiti | 11 SVA | F
+D: Arrivati su Vienna | 7 (la stessa fonte altrove dice 8) | F
+D: Percorso | circa 1.000 km | F
+D: Durata | dalle 5.30 alle 12.40 | F
+V: tempo |  | ore 5.30: undici SVA decollano da San Pelagio ¦ per strada: tre devono rinunciare e atterrano ¦ un quarto: si ferma per un guasto oltre le linee ¦ ore 9.20 circa: sette SVA e volantini su Vienna ¦ ore 12.40: ritorno a San Pelagio | Sette ore.
+R: san_luca assi_italiani
+F: vien
+# 
+L'87ª squadriglia, con Gabriele D'Annunzio a bordo dell'unico biposto, volò fino alla capitale nemica e tornò. Non lanciò bombe: lanciò volantini.
+Mille chilometri con un motore solo, sopra le Alpi, con le carte sulle ginocchia. Il significato era chiaro: avremmo potuto portare altro.
+# Nel simulatore
+Gli SVA non ci sono ancora.
+
+@@ vittorio_veneto | Vittorio Veneto e l'armistizio | 24 OTTOBRE - 4 NOVEMBRE 1918 | Storia | 50
+V: tempo |  | 24 ott. 1918: comincia l'offensiva ¦ 27 ott.: i ponti sul Piave ¦ 30 ott.: presa di Vittorio ¦ 3 nov.: firma dell'armistizio ¦ 4 nov., ore 15: cessa il fuoco | Dodici giorni.
+V: foto | ponte_piave.bmp 0.9 | Esercito italiano, 27 ottobre 1918 · CC BY 2.5 | Uno dei ponti gettati sul Piave alla fine di ottobre.
+V: carta | 45.90 12.30 | 60 | Dal Piave a Vittorio.
+R: linea_mobile solstizio piave caporetto
+F: vv
+# 
+A un anno esatto da Caporetto gli italiani, con divisioni britanniche e francesi, ripassarono il Piave. Il fiume era ancora alto e i ponti furono di nuovo la cosa più difficile, stavolta dall'altra parte.
+L'armistizio fu firmato il 3 novembre a Villa Giusti e valse dalle tre del pomeriggio del giorno dopo.
+
+@@ assi_italiani | Assi italiani | BARACCA, SCARONI, BARACCHINI, REALI | Storia | 60
+D: Francesco Baracca | 34 vittorie, 91ª squadriglia | F
+D: Silvio Scaroni | 26 vittorie, 76ª, con l'Hanriot | F
+D: Flavio Baracchini | 21 riconosciute su 31, 26ª, 76ª, 81ª | F
+D: Antonio Reali | 11 ufficiali, 79ª | F
+D: Giannino Ancillotto | 11, di cui tre palloni, 80ª e 77ª | F
+V: aereo | hanriot_hd1 | vira | L'Hanriot, l'aereo di Scaroni.
+V: aereo | spad7#cavallino | fianco | Lo SPAD di Baracca: il cavallino a sinistra, il grifone della squadriglia a destra. La forma è nostra, il colore è discusso.
+V: aereo | spad7#teschio | fianco | Lo SPAD di Ruffo di Calabria.
+V: foto | baracca_ruffo.bmp 0.05 | Attilio Prevost, 1917-1918 · CC BY 4.0 | Baracca, primo da sinistra, e accanto a lui Ruffo di Calabria, dietro i resti di un aereo nemico: la scritta è in tedesco.
+V: luogo | 45.823 12.18 | 700 1500 320 | Il versante del Montello dove cadde Baracca.
+R: hanriot_hd1 montello natale_1917 assi_austroungarici duelli ancillotto le_prieur
+F: bar sca bcc rea
+# Francesco Baracca
+Nato a Lugo il 9 maggio 1888, ufficiale di cavalleria. Ottenne trentaquattro vittorie, il numero più alto fra gli italiani, e dal maggio 1917 volò con la 91ª squadriglia. Cadde il 19 giugno 1918 sul Montello mentre mitragliava le trincee. Se lo colpì il fuoco da terra o l'osservatore di un biposto non è mai stato chiarito: le due versioni sono nella voce sui duelli.
+# Silvio Scaroni
+Nato a Brescia il 12 maggio 1893. Con l'Hanriot della 76ª squadriglia ottenne ventisei vittorie, seconde solo a quelle di Baracca. Fu ferito il 12 luglio 1918. Morì a Milano nel 1977.
+# Flavio Baracchini
+Nato a Villafranca in Lunigiana il 28 luglio 1895. Volò con la 26ª, la 76ª e la 81ª squadriglia. Delle trentuno vittorie dichiarate ne furono riconosciute ventuno. Morì nel 1928.
+# Antonio Reali
+Nato a Ozegna il 31 marzo 1891. Con la 79ª squadriglia ne ottenne undici ufficiali. Sul suo aereo era dipinto un fez. Morì a Fano nel 1975.
+# Giannino Ancillotto
+Nato a San Donà di Piave il 15 novembre 1896. Fra il 30 novembre e il 5 dicembre 1917 incendiò tre palloni coi razzi, da un Nieuport 11, e l'ultimo lo attraversò. Ha una voce sua. Morì in un incidente d'automobile nel 1924.
+# I conti
+Una vittoria andava confermata da testimoni a terra o da altri piloti, e dopo la guerra una commissione rivide gli elenchi. I numeri cambiano da un libro all'altro.
+
+@@ assi_austroungarici | Assi austro-ungarici | BRUMOWSKI, ARIGI, FIALA, LINKE-CRAWFORD | Storia | 70
+D: Godwin Brumowski | 35 vittorie, Flik 41/J | F
+D: Julius Arigi | 32 vittorie | F
+D: Benno Fiala von Fernbrugg | 28 vittorie, Flik 51/J | F
+D: Frank Linke-Crawford | 27 vittorie, Flik 60/J | F
+V: aereo | albatros_d3_oef153#brumowski | fianco | L'Albatros rosso di Brumowski, coi teschi.
+V: aereo | aviatik_d1#falco | fianco | L'Aviatik di Linke-Crawford, col falco sui fianchi.
+V: aereo | albatros_d3_oef153#civetta | fianco | La civetta di Franz Gräser.
+V: foto | brumowski.bmp 0.1 | Autore ignoto, 1917-1918 · pubblico dominio | Godwin Brumowski, secondo chi ha pubblicato la foto. Il teschio era la sua insegna.
+V: campo | Ghirano | linea | Ghirano, uno dei campi dei caccia.
+R: albatros_d3_oef153 phonix_d1 reparti motta assi_italiani fronte_vivo duelli
+F: bru ari fia lin
+# Godwin Brumowski
+Nato a Wadowice, in Galizia, nel 1889. Fu il pilota austro-ungarico con più vittorie, trentacinque, e comandò la Flik 41/J. Volava su un Albatros rosso con dei teschi dipinti. Morì nel 1936 a Schiphol, in un incidente.
+# Julius Arigi
+Nato a Tetschen, in Boemia, nel 1895. Trentadue vittorie, cominciate sui biposto; le ultime sette su un Aviatik D.I. Sul Piave rimase poco: dopo l'inverno era in Albania. L'imperatore gli offrì un grado insieme a una scrivania a Vienna; lui chiese invece il caccia migliore, e restò sottufficiale. Morì nel 1981.
+# Benno Fiala von Fernbrugg
+Nato a Vienna nel 1890. Prima osservatore, nel 1915 provò la radio per correggere il tiro dell'artiglieria. Fra le sue ventotto vittorie c'è il dirigibile italiano M.4. Comandò la Flik 51/J. Morì nel 1964.
+# Frank Linke-Crawford
+Nato a Cracovia nel 1893. Dal dicembre 1917 comandò la Flik 60/J. Ventisette vittorie: quelle del 1918 non sull'Albatros, ma sul Phönix D.I e poi, da maggio, su un Aviatik D.I. Portava un falco sui due fianchi. Cadde il 30 luglio 1918 vicino a Valdobbiadene.
+
+@@ duelli | I duelli | GLI SCONTRI VERI E LA SFIDA LIBERA | Storia | 75
+D: Scontri che si possono rivolare | 14, di cui tre contro un pallone | F
+D: Come combatte chi non ha lasciato notizie | ricavato dal carattere | S
+V: aereo | phonix_d1#lettera_g | fianco | Il Phönix di Kurt Gruber, segnato con una G.
+V: luogo | 45.709 12.351 | 900 1800 320 | Pero, presso Breda di Piave: qui cadde Gräser.
+V: aereo | albatros_d3_oef153#numero_7 | fianco | Il 7 di Ferdinand Udvardy.
+V: aereo | sopwith_camel#barker | fianco | Il Camel B6313 di William Barker.
+R: ancillotto phonix_c1 assi_italiani assi_austroungarici fronte_vivo hanriot_hd1 sopwith_camel albatros_d3_oef153 phonix_d1
+F: gras lin udv grub stro sca tic barw jerw kisw birw barac28 phc doss
+# 
+Quattordici scontri documentati fra il novembre 1917 e il luglio 1918, con i nomi, gli aerei e i luoghi che le fonti riportano. Si vola dal posto di quasi tutti quelli che c'erano, da una parte e dall'altra.
+# Come si aprono
+F3 dalla scrivania. Tab passa alla sfida libera. Dall'albo, F3 sfida il pilota che si sta guardando, se il suo aereo c'è.
+# Che cosa è vero
+Il giorno, il luogo, chi c'era e con che aereo vengono dalle fonti. Quota, ora e posizioni quasi mai: ogni pagina dice che cosa abbiamo stimato. Com'era andata si legge solo dopo.
+# Ognuno a modo suo
+Scaroni e Baracchini sparavano solo da vicino. Baracca aspettava in quota e scendeva una volta sola. Barker veniva dal sole. Chi li affronta li trova così; per gli altri il modo di combattere si ricava dal carattere, senza forzarlo.
+# La sfida libera
+Il pilota si incontra solo nei mesi in cui era al fronte e con l'aereo che volava allora. Lo scontro invece è inventato. La guerra dell'albo non ne tiene conto: chi perde qui, domani è ancora al suo campo.
+# Contro i palloni
+I tre attacchi di Ancillotto non sono duelli: di fronte c'è un pallone col suo verricello, due batterie e le mitragliatrici. Si vince se brucia. Se lo tirano giù e un minuto dopo è ancora intero, non ha vinto nessuno. Caccia nemici non ce ne sono, perché nessuna fonte ne parla.
+# L'ultimo volo di Baracca
+Il 19 giugno 1918 Baracca cadde sul Montello. Le versioni sono due. Per gli italiani lo colpì il fuoco da terra, mentre mitragliava: è la più seguita, e Osnago, che era con lui, disse di non aver visto altri aerei. Per gli austro-ungarici fu il Phönix C.I 121.17 della Flik 28: due SPAD a un chilometro, uno che picchia, quindici o venti colpi dell'osservatore Barwig mentre risale, e il fuoco. Lo storico Christopher Shores propende per questa.
+Qui si vola la seconda, perché solo quella è uno scontro in aria. Non vuol dire che sia andata così.
+# Jerrard, e quanti fossero
+Il 30 marzo 1918 Alan Jerrard fu abbattuto su Mansuè e preso. La motivazione della sua Victoria Cross parla di diciannove nemici e di tre distrutti; le carte dell'altra parte, di quattro o poco più. Lui non aveva rivendicato niente. Qui si combatte contro tre, e l'attacco agli hangar non c'è.
+
+@@ carriera | La carriera | DA GREGARIO A COMANDANTE | Storia | 77
+D: Carriere tenute insieme | 6 | C
+D: Obiettivi | 115, ognuno con la sua icona | C
+D: Compagni che si possono guidare | uno, poi quattro, poi cinque | S
+D: Un segnale si vede entro | 850 m | S
+V: uomo | pilota_it | volto | Ci si presenta a un reparto vero, in un giorno vero, da gregario.
+V: campo | S. Luca | linea | Uno dei campi da cui si può cominciare.
+V: aereo | hanriot_hd1 | volo | Chi conta abbastanza dipinge il suo segno sull'aereo.
+R: fronte_vivo reparti assi_italiani assi_austroungarici duelli
+F: doss mod
+# 
+F5, dalla scrivania, apre la carriera. Il comando dà gli ordini; con l'incarico cresce la scelta. Gradi, medaglie, licenze e trasferimenti arrivano con la posta, e tutto resta scritto sul foglio matricolare.
+# I gradi
+Le scale sono quelle dei tre eserciti. Fra truppa e ufficiali c'era un muro: un sergente poteva abbattere venti aerei e restare sottufficiale. Quanto merito serva per ogni grado è invece una stima: allora decideva un comando, non una tabella.
+# Gli incarichi
+Prima si segue. Poi si guida una coppia, poi una pattuglia; se si è ufficiali, il reparto. Il comandante si scrive gli ordini da sé. Chi guida risponde di chi non torna.
+# I segnali
+Non c'era radio fra aerei. Il capo dondolava le ali o faceva segni con la mano, e chi gli volava accanto doveva guardare. In volo G apre la lavagna: un compagno obbedisce se ha visto. In formazione quasi sempre, nella mischia di rado.
+# Le formazioni
+Cuneo, scala, fila, affiancati, rombo. Che i britannici volassero in quattro o sei lo dicono le fonti; le distanze fra un aereo e l'altro no, e sono una stima.
+# Il destino
+Lo si sceglie all'inizio. Quello clemente manda in ospedale chi sarebbe caduto. L'altro chiude il foglio.
+# Il segno personale
+Con cinque vittorie, o una pattuglia, si dipinge un emblema sulla fusoliera, una fascia, il muso. Le insegne nazionali e quelle del reparto restano al loro posto.
+
+@@ reparti | Squadriglie e Flik | COME ERANO ORGANIZZATE LE DUE AVIAZIONI | Storia | 80
+D: Flik attive, al massimo | 77 o 79, di cui 16 o 20 da caccia | F
+D: Piloti per Flik | di solito non più di otto | F
+D: Squadriglie italiane, giugno 1918 | 65, e 9 sezioni | F
+D: D, K, F | divisione, corpo d'armata, lungo raggio | F
+D: J, P, Rb | caccia, foto da monoposto, foto in serie | F
+D: S, G | attacco al suolo, bombardamento | F
+V: campo | Motta di Livenza | linea | Una compagnia austro-ungarica sul suo campo.
+V: foto | squadriglia_91.bmp 0.75 | Autore ignoto, prima del giugno 1918 · pubblico dominio | La 91ª squadriglia. La didascalia nomina fra gli altri Baracca, Ruffo, Piccio, Ranza e Novelli.
+V: campo | S. Luca | linea | Una squadriglia italiana sul suo.
+V: foto | pergine.bmp | K.u.k. Kriegspressequartier, 17 settembre 1917 · pubblico dominio | Un biposto austro-ungarico parte dal campo di Pergine. La lastra era quasi nera.
+R: phonix_d2 motta san_luca brandenburg_c1 brandenburg_c1_notte albatros_d3_oef153 fronte_vivo
+F: kuk sols fronte
+# Italia
+L'unità di base è la squadriglia, indicata con un numero. Più squadriglie formano un gruppo. Non ho trovato una regola che leghi il numero al compito: la 113ª e la 115ª facevano ricognizione, la 78ª e la 91ª caccia.
+# Austria-Ungheria
+L'unità è la Fliegerkompanie, Flik in breve. Dal 1917 una lettera dopo il numero dice il compito: Flik 51/J è una compagnia da caccia, Flik 57/Rb fa fotografie in serie, Flik 69/S attacca al suolo.
+Erano poche e piccole. Una compagnia da caccia doveva avere diciotto aerei e non li ebbe mai; raramente aveva più di otto piloti.
+
+@@ fronte_vivo | L'albo e il fronte che va avanti | LA GUERRA DEGLI ALTRI, OGNI GIORNO | Storia | 85
+D: Reparti seguiti giorno per giorno | 66 | F
+D: Persone nominate dalle fonti | 75 piloti, più i comandanti | F
+D: Persone in un anno di guerra | circa 1.600 | C
+D: Primo e ultimo giorno | 10 novembre 1917, 4 novembre 1918 | F
+D: Si entra in scena a | 7,6 km da chi vola | S
+V: uomo | pilota_it | volto | Ognuno ha un volto, sempre lo stesso. È di fantasia, anche per chi è esistito davvero.
+V: uomo | pilota_au | volto | Dall'altra parte, lo stesso.
+V: campo | S. Luca | linea | Da qui ogni giorno partono anche gli altri.
+R: comandi linea_mobile duello_cannoni rifornimenti reparti assi_italiani assi_austroungarici tempo_piave
+F: kuk fronte doss mod
+# 
+Mentre voi volate, volano anche gli altri. Ogni reparto ha i suoi ordini e il suo tempo: pattuglie, scorte, lastre, tiro, bombe. Se la strada di uno di quei voli passa vicino alla vostra, lo incontrate, con le persone che erano davvero a bordo.
+# E a terra
+Anche i cannoni hanno la loro guerra. Ogni giorno sparano su quello che i loro ricognitori hanno visto, consumano le granate che i carri hanno portato, si spostano se sono scoperti. Quello che colpite o fotografate cambia i giorni dopo.
+Ogni mattina i comandi guardano la carta e decidono che cosa conta: da lì vengono anche i vostri ordini.
+# L'albo
+F4 lo apre da dovunque. Ci sono tutti, alleati e nemici: vittorie, voli, ore, ferite, l'aereo preferito, il foglio matricolare riga per riga. I numeri non sono scritti da nessuna parte: si contano da quello che è successo.
+# Chiedere e vedersi riconoscere
+Una vittoria chiesta non è una vittoria. Serve chi l'ha vista cadere: di qua dalla linea la vedono in tanti, lontano oltre la linea c'è solo la vostra parola.
+# Il carattere
+Sette tratti fanno di ognuno un pilota diverso: mira, mano, coraggio, prudenza, disciplina, occhi, comando. In rosso, nell'albo, c'è quello che dicono le fonti. Il resto è generato, e il foglio lo dichiara.
+# Il destino
+Di serie è aperto: al 10 novembre 1917 c'è chi c'era davvero, poi decide questa guerra. Con F5, dall'albo aperto sulla scrivania, chi è nei libri segue invece il destino che ebbe.
+Vale anche per la linea: in giugno e in ottobre si muove, e a destino aperto non è detto che si muova come allora.
+# Che cosa manca
+Le compagnie tedesche, rimaste in Italia fino al marzo 1918, le squadriglie francesi e gli idrovolanti della marina non ci sono ancora. E molti voli stanno nell'albo ma non nel cielo, perché il loro aereo non ha ancora un modello.
+
+@@ informatori | Gli informatori | CHI STAVA DI LÀ | Storia | 52
+D: De Carlo e Bottecchia, atterrati ad Aviano | notte del 31 maggio 1918 | F
+D: Tandura, col paracadute | notte fra l'8 e il 9 agosto 1918 | F
+D: Paracadutisti, a quanto scendono | circa 5,5 metri al secondo | C
+V: lancio | uomo | notte | Fuori dalla botola, con la luna.
+V: uomo | borghese |  | Vestito da contadino. Se lo prendono così, non è un prigioniero di guerra.
+V: lancio | teli |  | Sei lenzuola su un prato, viste dall'alto: il posto di ognuna nel quadrato vuol dire qualcosa.
+R: piccioni notte paracadute manifestini vittorio_veneto
+F: carlo benn tand secret mod
+# 
+Dopo Caporetto due province intere, e pezzi di altre, erano dall'altra parte con la loro gente. Dal maggio 1918 il servizio informazioni cominciò a mandarci uomini che ci erano nati, e a portarli furono gli aerei.
+# Atterrare in casa d'altri
+Il tenente Camillo De Carlo e il soldato Giovanni Bottecchia furono portati di notte dal capitano Umberto Gelmetti, con un Voisin a cui avevano messo un silenziatore. L'aereo toccò sull'orlo del campo nemico di Aviano. I due lo voltarono spingendo la coda, e ripartì.
+Serviva un'elica dietro, perché davanti la gente scende al buio: SAML e Pomilio furono scartati per questo. Qui il Voisin non c'è ancora, e il suo posto lo prende il SAML.
+# Lanciarsi
+Alessandro Tandura sedeva su una botola, rivolto alla coda. L'osservatore tirò la corda, e la botola si aprì soltanto al secondo strappo. Il pilota era William Barker. Due bombe su una ferrovia diedero al nemico una spiegazione per quel motore.
+# Parlare con le lenzuola
+De Carlo stendeva lenzuola su un prato vicino a Vittorio: contava il posto che occupavano. Un aereo passava a ore fisse, fotografava, e rispondeva con una raffica.
+# Nel simulatore
+Chi arriva di là resta di là per settimane. Finché c'è, i suoi messaggi parlano di cose vere: treni, depositi e accampamenti che potete andare a cercare. Se lo prendono, tacciono.
+Prati, segnali e tempi dell'allarme sono inventati per il gioco. Di informatori austro-ungarici portati in aereo dietro le nostre linee non ho trovato notizie, perciò non ce ne sono.
+
+@@ piccioni | Ceste e piccioni | LA POSTA DEGLI INFORMATORI | Storia | 53
+D: Primi piccioni di De Carlo | 14 giugno 1918 | F
+D: Una cesta scende a | circa 6 metri al secondo | C
+D: Nella cesta | piccioni, matita, carta, viveri, domande | F
+V: lancio | cesta | notte | Una cesta scende vicino alla lanterna.
+V: lancio | cesta |  | La stessa, di giorno.
+R: informatori notte traguardo
+F: carlo benn mod
+# 
+Un informatore senza modo di scrivere a casa non serve a niente. I piccioni tornavano da soli alla loro piccionaia; bisognava però portargliene sempre di nuovi, e di notte.
+Si metteva tutto in una cesta sotto un piccolo paracadute: gli animali, la carta, una matita, da mangiare e un foglio di domande. Chi aspettava faceva luce.
+# Mirare col vento
+Una cesta lasciata da trecento metri sta in aria quasi un minuto. Con quattro metri al secondo di vento si sposta di duecento metri. Si passa sopravvento: dal foro nel pavimento il filo mostra il punto dove cadrà.
+
+@@ manifestini | I manifestini | CARTA DAL CIELO | Storia | 54
+D: Lanciati, con ogni mezzo | circa 60 milioni, 15 maggio - 1° novembre 1918 | F
+D: Un foglio scende a | circa un metro al secondo | C
+D: Un pacco | 2.500 fogli | S
+V: lancio | fogli |  | I pacchi si aprono nel vento dell'elica.
+R: vienna informatori reparti
+F: secret vien pasto mod
+# 
+Nell'esercito austro-ungarico si parlavano una decina di lingue. Dalla primavera del 1918 gli italiani scrissero ai soldati cechi, polacchi, croati e romeni nella loro, per convincerli che quella guerra non era la loro. La carta arrivava con gli aerei o dentro proiettili fatti apposta.
+# Dove finiscono
+Un foglio che scende piano va dove vuole il vento. Da cinquecento metri sta in aria otto minuti, e con un vento di cinque metri al secondo atterra due chilometri e mezzo più in là. O si vola bassi, o si lascia tutto molto prima.
+# Dall'altra parte
+Anche gli austro-ungarici ne lanciavano, in italiano. Un giornale del giugno 1918 racconta di aviatori, di mortai e di mucchi di fogli lasciati di notte fra le due linee. Quanti fossero non l'ho trovato.
+
+@@ fotografie_archivio | Le fotografie d'archivio | DA DOVE VENGONO, DI CHI SONO | Storia | 200
+D: Fotografie | 24 | C
+D: Da dove | Wikimedia Commons, dicembre 2026 | F
+D: Pubblico dominio | 19 | F
+D: Creative Commons | 5 | F
+V: foto | schwarzlose_contraerea.bmp 0.25 | Fortepan / Jankó Attila, 1916 · pubblico dominio | Una delle ventiquattro. Il credito sta sempre sul margine della stampa.
+R: rapporto fotografia macchina_aerea
+F: commons deed
+# 
+Le altre figure di questo libro le disegna il motore del gioco. Queste invece sono vere: le hanno scattate i fotografi degli uffici stampa militari, e altri rimasti senza nome, negli anni della guerra. Fanno eccezione i due motori: uno è disegnato in un annuario del 1921, l'altro sta in un museo.
+# Che cosa abbiamo cambiato
+Si sono tolti i bordi della scansione, si è ridotta la misura, si è passati al bianco e nero e si è tirato il contrasto. Il viraggio in seppia lo fa il gioco. Quelle di Pergine e della passerella schermata erano quasi nere, e le abbiamo schiarite. Quella delle posizioni sul Piave è tagliata: a destra, davanti a un ricovero, c'è qualcosa a terra che potrebbe essere un caduto.
+Quello che si vede non è stato ritoccato.
+# Quanto fidarsi delle didascalie
+Nomi e luoghi sono quelli scritti da chi ha archiviato o pubblicato le foto. Dove non bastano, qui c'è scritto «secondo la didascalia». Le due di Brumowski e quella della 91ª squadriglia vengono da siti che non dicono chi le ha scattate: sono le meno sicure.
+# Aerei e motori
+Hanriot HD.1 caduto sul muso vicino a Caporetto: autore ignoto, 1917. Pubblico dominio.
+Albatros D.III (Oef.) di Brumowski: autore ignoto, dicembre 1917. Pubblico dominio.
+SAML S.2 numero 1534: Archivi nazionali degli Stati Uniti, 165-WW-23A-18, senza data. Pubblico dominio.
+Hansa-Brandenburg C.I costruito dalla Phönix: K.u.k. Kriegspressequartier, Biblioteca nazionale austriaca, 1917. Pubblico dominio.
+Motore Fiat A.12 bis: da «L'Année Aéronautique», Gallica, 1921. Pubblico dominio.
+Motore rotativo Gnome et Rhône, sezionato: Museo nazionale della scienza e della tecnologia Leonardo da Vinci, Milano, motore del 1915. CC BY-SA 4.0.
+# Armi e contraerea
+Schwarzlose 07/12 con lo scudo: Fortepan / Urbán Tamás, 1916. Pubblico dominio.
+Schwarzlose 07/12 puntate in alto: Fortepan / Jankó Attila, 1916. Pubblico dominio.
+Mitraglieri italiani sul Piave: Esercito italiano, 1918. CC BY 2.5.
+Pezzo contraereo austro-ungarico sul Piave: K.u.k. Kriegspressequartier, Biblioteca nazionale austriaca, 20 marzo 1918. Pubblico dominio.
+Contraerea austro-ungarica in riva al Piave: K.u.k. Kriegspressequartier, Biblioteca nazionale austriaca, 16 giugno 1918. Pubblico dominio.
+Avvistatori d'aeroplani a Gradiscutta: K.u.k. Kriegspressequartier, Biblioteca nazionale austriaca, 29 agosto 1917. Pubblico dominio.
+# Mezzi, palloni, ponti
+Colonna di Fiat 18 BL: autore ignoto, 1915-1918. Pubblico dominio.
+Pallone Drachen italiano a Cormons: Esercito italiano, 1917. CC BY 2.5.
+Ponte di barche sul Piave: Esercito italiano, 27 ottobre 1918. CC BY 2.5.
+Passerella schermata sul Piave: Imperial War Museum, Q 19079, giugno 1918. Pubblico dominio.
+# Luoghi
+Posizioni austro-ungariche sul Piave: K.u.k. Kriegspressequartier, Biblioteca nazionale austriaca, 16 giugno 1918. Pubblico dominio.
+Susegana: K.u.k. Kriegspressequartier, Biblioteca nazionale austriaca, 1918. Pubblico dominio.
+L'interno della chiesa di Susegana: K.u.k. Kriegspressequartier, Biblioteca nazionale austriaca, 1918. Pubblico dominio.
+Decollo dal campo di Pergine: K.u.k. Kriegspressequartier, Biblioteca nazionale austriaca, 17 settembre 1917. Pubblico dominio.
+# Uomini
+I piloti della 91ª squadriglia: autore ignoto, prima del giugno 1918. Pubblico dominio.
+Francesco Baracca e Fulco Ruffo di Calabria: Attilio Prevost, 1917-1918. CC BY 4.0.
+Godwin Brumowski accanto al suo Albatros: autore ignoto, 1917-1918. Pubblico dominio.
+Fotografare dall'aeroplano, Kolomea: Kriegsvermessung, Biblioteca nazionale austriaca, 1916. Pubblico dominio.
+# Le licenze
+Pubblico dominio vuol dire che si possono usare liberamente. Le CC BY chiedono di nominare l'autore e di dire che cosa si è cambiato. La CC BY-SA chiede anche di lasciare la stessa licenza a chi la modifica: vale per la foto del motore rotativo, e per la copia ridotta che sta qui.
+
+@@ ancillotto | I tre palloni di Ancillotto | 30 NOVEMBRE, 3 E 5 DICEMBRE 1917 | Storia | 24
+D: Nato | a San Donà di Piave, il 15 novembre 1896 | F
+D: Vittorie | 11, di cui tre palloni | F
+D: Alla 77ª | dal 10 novembre 1917 | F
+D: Medaglia d'oro | marzo 1918 | F
+D: Ora, quota, difese dei tre attacchi | non le dice nessuno | S
+V: pallone | drachen | razzi | I razzi partono sgranati: per più di un secondo bisogna restare fermi sul bersaglio.
+V: pallone | drachen | fuoco | Quando l'idrogeno prende.
+V: aereo | nieuport11 | razzi | Otto tubi, quattro per parte: si contano nella fotografia del suo aereo.
+V: aereo | nieuport11 | volo | Il Nieuport 11, nel novembre 1917 già un vecchio aereo.
+V: carta | 45.73 12.50 | 60 0 | Il fronte sul Piave: Fossalta sulla riva italiana, San Polo e Rustignè di là.
+R: nieuport11 le_prieur drachen assi_italiani duelli caccia_notturna
+F: anci z4 z5 z6
+# 
+Tre settimane dopo la ritirata il fronte era fermo sul Piave, e San Donà, la sua città, era dall'altra parte. Ancillotto aveva ventun anni e quattro vittorie. In sei giorni incendiò tre palloni.
+# I tre attacchi
+Il 30 novembre il pallone di Fossalta, il 3 dicembre quello di San Polo. Il 5 toccò a Rustignè: lanciò i razzi così da vicino che non fece in tempo a scansarsi, e passò nell'involucro in fiamme. Tornò con brandelli di tela addosso all'aereo. Nella stessa settimana ne costrinse altri a scendere.
+# Si possono rivolare
+Stanno nel libro dei duelli, che si apre con F3. Il verricello tira giù il pallone appena vi vede: avete tre minuti, forse meno. Se tocca terra resta un minuto per dargli fuoco lì, sotto le mitragliatrici.
+# Dopo
+Da febbraio 1918 provò la caccia di notte, e in luglio abbatté due Brandenburg. Nel settembre 1919 volò da Roma a Varsavia senza scalo; nel 1921 attraversò le Ande in Perù. Seguì D'Annunzio a Fiume. Morì il 18 ottobre 1924 a Caravaggio, in un incidente d'automobile.
+# Dove le fonti litigano
+Una fonte lo dice ferito il 5 dicembre, un'altra ferito gravemente, la terza parla solo dell'aereo. Il grado è sottotenente o tenente. Una tabella gli dà il Nieuport 11 anche per le vittorie notturne del 1918, e ci sembra poco probabile. Fossalta sta dalla parte italiana: il nome dice il tratto di fronte, il pallone era oltre il fiume.
+
+@@ bollettino | Il bollettino di guerra | LA STESSA GIORNATA, RACCONTATA DUE VOLTE | Storia | 87
+D: Bollettini italiani | uno al giorno; il n. 1268 è del 4 novembre 1918 | F
+D: Firma | Cadorna fino a Caporetto, poi Diaz | F
+D: Piloti nominati dagli italiani | nessuno, nei giorni letti | F
+D: Piloti nominati da Vienna | sì, col grado e il numero della vittoria | F
+D: Arigi, 29 maggio 1918 | la 25ª e la 26ª | F
+D: In un anno di gioco, dichiarati dagli alleati | circa 690, e ne mancavano 365 | C
+V: carta | 45.76 12.36 | 78 0 19180621 | 21 giugno 1918: di questa terra Vienna scriverà che l'ha sgombrata per la piena.
+V: aereo | albatros_d3_oef153 | vira | L'Albatros austriaco, l'aereo di Arigi e di altri che Vienna nominava.
+R: fronte_vivo assi_italiani assi_austroungarici solstizio vittorio_veneto linea_mobile reparti
+F: diag stahl gazv bovit avs doss
+# 
+Ogni giorno, a guerra in corso, i due comandi scrivevano poche righe per chi stava a casa. Si leggevano sui giornali e sui muri. Prima la terra, poi l'aria.
+# Come lo scrivono gli italiani
+Contano i velivoli abbattuti e non dicono da chi. Gli aerei propri che mancano non ci sono. Quando non ne manca nessuno, invece, lo si legge.
+# Come lo scrive Vienna
+Più corto, e il pilota ha un nome: il grado, il cognome, il numero della vittoria. Il 24 giugno 1918 la ritirata dal Montello è colpa della piena e del maltempo.
+# Qui
+All'alba i due comandi raccontano il giorno prima, nell'albo, al foglio Bollettini. Le frasi sono mie, i fatti sono quelli successi nel gioco, anche i vostri. Accanto ci sono i conti veri: quanti ne dichiara uno, quanti ne mancano all'altro.
+# La classifica
+Un foglio dell'albo mette in fila tutti quelli che volano, amici e nemici: vittorie, palloni, ore, voli, scontri, lastre, tiri diretti, bombe. Le frecce dicono chi è salito e chi è sceso in sette giorni. Chi cade resta al suo posto, e gli altri lo passano.
+# Quanto è vero
+Da quale vittoria Vienna facesse il nome non l'ho trovato: qui è dalla decima. I bollettini veri parlano anche di pattuglie e di prigionieri; qui la fanteria non fa niente di simile, e non lo invento.
+
+@@ linea_mobile | La linea che si muove | DAL PIAVE E RITORNO, POI OLTRE | Storia | 55
+D: Teste di ponte presso San Donà, 18 giugno 1918 | circa 20 km per 4 | F
+D: Ordine di ripiegare | 20 giugno 1918 | F
+D: Montello sgombrato | la sera del 21 giugno | F
+D: Vittorio | presa il 30 ottobre 1918 | F
+D: Terreno di qua dal Piave, qui, il 18 giugno | circa 105 km² | C
+V: carta | 45.76 12.36 | 78 0 19180618 | 18 giugno 1918. Il tratteggio rosso è la terra presa dagli austro-ungarici.
+V: carta | 45.92 12.36 | 90 0 19181029 | 29 ottobre 1918. Il tratteggio azzurro è la terra presa dagli alleati.
+V: carta | 45.85 12.55 | 110 0 19181031 | 31 ottobre: la linea corre verso il Tagliamento.
+V: ponte | loro | colpito | Finché reggono le passerelle, chi è di qua mangia e spara.
+R: solstizio vittorio_veneto passerella tempo_piave comandi duello_cannoni fronte_vivo
+F: sol sole solde vvit vv doss
+# 
+Per quasi tutto l'anno la linea è il Piave. In due momenti non lo è più: nove giorni di giugno, quando passano gli austro-ungarici, e gli ultimi nove di guerra, quando passano gli alleati.
+# Giugno
+Il 15 cadono Nervesa e il ciglio del Montello. Il 18 le teste di ponte in basso sono diventate una sola. Quel giorno la piena strappa i ponti, e da lì si torna indietro: due notti dopo arriva l'ordine, il 23 di qua non resta quasi nessuno.
+# Ottobre
+La piena ferma tutti fino alla notte del 26. Poi tre teste di ponte, il 29 la rottura, il 30 Vittorio. Da quel giorno gli austro-ungarici non tengono più una linea: si ritirano.
+# Che cosa cambia, qui
+Sulla carta la terra presa è a tratteggio. Le batterie travolte vengono prese, o si salvano di notte; quelle lontane si portano avanti; i palloni scendono, i reparti lasciano i campi. Chi atterra di là dal fiume, se quella terra è dei suoi, è fra i suoi.
+# Che cosa ci mettete voi
+A destino aperto la testa di ponte di giugno vive di passerelle e di granate. Chi le spezza la accorcia. Chi fa tacere i cannoni italiani la allarga, e può durare settimane. In ottobre si va più in fretta o più piano, ma non si torna indietro.
+# Quanto è vero
+Paesi e date vengono dalle fonti, che su qualche giorno non vanno d'accordo. Le profondità misurate in metri sono in parte mie. La linea cambia una volta al giorno, all'alba: quella vera si muoveva a ogni ora. Non c'è la striscia fra il vecchio e il nuovo Piave, che gli italiani ripresero ai primi di luglio.

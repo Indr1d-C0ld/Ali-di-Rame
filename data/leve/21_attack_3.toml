@@ -1,0 +1,30 @@
+# Logitech Attack 3. Assi e tasti si contano da uno, come sull'apparecchio.
+nome = "Logitech Attack 3"
+nota = "Senza torsione né cappello: la pedaliera sta sui tasti A e D, lo sguardo sui pulsanti della testa."
+pad = false
+provato = false
+sagoma = "leva"
+vibrazione = 0.0
+usb = ["046d:c214"]
+parole = ["attack 3"]
+
+[assi]
+rollio = { da = "asse 1 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+beccheggio = { da = "asse 2 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+manetta = { da = "asse 3 -", zona = 0.03, curva = 0.0, corsa = 1.0 }
+
+[tasti]
+fuoco = ["tasto 1"]
+strumenti = ["tasto 2"]
+sopra = ["tasto 3"]
+sinistra = ["tasto 4"]
+destra = ["tasto 5"]
+vista = ["tasto 6"]
+ginocchio = ["tasto 7"]
+motore = ["tasto 8"]
+bomba = ["tasto 9"]
+taglia = ["tasto 10"]
+rapporto = ["tasto 11"]
+
+[nomi]
+1 = "grilletto"

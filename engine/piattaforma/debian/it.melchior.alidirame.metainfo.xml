@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>it.melchior.alidirame</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>Ali di Rame</name>
+  <summary>WWI flight simulator over the Italian front</summary>
+  <summary xml:lang="it">Simulatore di volo della Grande Guerra sul fronte italiano</summary>
+  <description>
+    <p>Fifteen aircraft of the Italian front, 1917-1918, each built as a tree of parts that weigh, lift, burn and break off. A career inside a war that carries on by itself, historical duels, a mission editor, an encyclopedia and joystick profiles. Offline. The interface is in Italian.</p>
+    <p xml:lang="it">Quindici aerei del fronte italiano, 1917-1918, ognuno fatto di pezzi che pesano, portano, bruciano e si staccano. Una carriera dentro una guerra che va avanti da sola, duelli storici, editor di missioni, enciclopedia e profili per joystick. Senza rete.</p>
+  </description>
+  <launchable type="desktop-id">it.melchior.alidirame.desktop</launchable>
+  <url type="homepage">https://github.com/Indr1d-C0ld/Ali-di-Rame</url>
+  <url type="bugtracker">https://github.com/Indr1d-C0ld/Ali-di-Rame/issues</url>
+  <developer id="io.github.indr1d_c0ld"><name>Indr1d-C0ld</name></developer>
+  <content_rating type="oars-1.1"><content_attribute id="violence-realistic">moderate</content_attribute></content_rating>
+  <screenshots><screenshot type="default"><image>https://raw.githubusercontent.com/Indr1d-C0ld/Ali-di-Rame/v@VERSIONE@/docs/immagini/hanriot_hd1.png</image></screenshot></screenshots>
+  <releases><release version="@VERSIONE@" date="@DATA@"/></releases>
+</component>

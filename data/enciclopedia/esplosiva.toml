@@ -1,0 +1,30 @@
+titolo = "Palla esplosiva"
+occhiello = "UNA CAPSULA NELLA PUNTA"
+capitolo = "Colpi"
+ordine = 50
+viste = [
+  { tipo = "cartuccia", che = "303", come = "esplosiva", testo = "Una piccola carica detonante davanti al piombo." },
+  { tipo = "danno", che = "hanriot_hd1", come = "fori", testo = "La tela non sempre basta a farla scoppiare." },
+]
+vedi = ["ordinaria", "incendiaria"]
+fonti = [
+  "British Military Ammunition, .303 esplosive: sites.google.com/site/britmilammo",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Brock e Pomeroy, britannici, ne fecero due tipi che scoppiavano davvero all'urto. Servivano ad aprire uno strappo nell'involucro dei dirigibili, perché l'idrogeno uscisse e si mescolasse all'aria.
+"""
+
+[[sezioni]]
+titolo = "Che cosa fa"
+testo = """
+Su un longherone o su un cilindro fa un piccolo cratere invece di un foro. Sulla tela tesa può passare senza accorgersene. Va meno a fondo di tutte le altre.
+"""
+
+[[sezioni]]
+titolo = "Dove si trova qui"
+testo = """
+In nessun nastro di partenza: il simulatore la conosce, ma nessuno degli aerei la porta.
+"""

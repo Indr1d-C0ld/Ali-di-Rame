@@ -1,0 +1,263 @@
+# Phönix C.I, serie 121, biposto da ricognizione austro-ungarico. Fonti e misure: docs/ricerca/27_phonix_c1.md
+# [M]: misurato sul disegno in tre viste; la scala torna con aperture, corde, intervallo ed elica stampati
+nome = "Phönix C.I (121)"
+sigla = "PHC"
+nazione = "austria_ungheria"
+
+[storia]
+vmax_kmh = 175.0                          # [F]; le altre fonti dicono 170 e 182
+salita = [[1000.0, 270.0], [2000.0, 645.0], [3000.0, 1235.0], [4000.0, 2090.0], [5000.0, 3300.0]]   # [F]
+tangenza = 5400.0                         # [F]; una fonte dice 6500
+
+[masse]                                   # vuoto 820, carico 1240 kg [F]; la divisione fra i pezzi è [S]
+motore = 330.0                            # Hiero a secco [F]
+elica = 28.0
+cofano = 10.0
+castello = 20.0
+fusoliera = 138.0                         # compensato, alta come un uomo seduto: più robusta di quella dell'UFAG
+ala_superiore = 80.0
+ala_inferiore = 44.0
+montanti = 14.0                           # otto aste, rinforzate dopo la prova statica del 7 marzo 1918 [F]
+cavi = 8.0
+cabane = 8.0
+impennaggi = 22.0
+carrello = 43.0
+pattino = 3.0
+serbatoi = 20.0
+comandi = 16.0
+pilota = 80.0
+osservatore = 80.0
+arma = 19.0
+munizioni = 14.0
+equipaggiamento = 79.0                    # la radio era di serie, come i silenziatori [F]; poi la macchina fotografica e le cartucce. Il peso è quello che manca al carico [C]
+benzina_l = 142.0                         # [F]
+olio_l = 14.0
+acqua_l = 36.0
+
+[limiti]                                  # robusto, dicono tutti [F]; i numeri sono [S]
+rottura_g = 7.4
+rottura_g_negativi = 3.7
+picchiata_rottura_kmh = 375.0
+schiena = 1.10                            # la fusoliera alta di compensato non si spezza come quella dell'UFAG
+
+[leve]                                    # stabile, facile, senza vizi: e meno pronto dell'UFAG [F]
+sforzo = [0.74, 0.84, 0.92]
+prontezza = 0.12
+
+[profilo]
+pendenza = 5.5
+alfa0 = -4.0
+cl_max = 1.38
+cl_min = -0.80
+cd0 = 0.0125
+cd_porta = 0.0                            # [S]
+cm0 = -0.060
+
+[ala_superiore]
+semiapertura = 5.50                       # 11,00 m [F]
+corda = 1.70                              # [F]
+semicentro = 0.59                         # [M]
+montante_y = 2.79                         # la gamba interna della V di Sparmann [M]
+esterno_y = 4.38                          # quella esterna, che va a reggere l'estremità [M]
+x_attacco = 1.15                          # [M]
+z = 0.965
+diedro = 1.0                              # [F]
+incidenza = 2.2                           # [S]
+longheroni = [0.065, 0.54]                # [M]
+alettoni = true                           # solo sopra [M]
+inizio_alettone = 3.66                    # [M]
+corda_alettone = 0.165                    # [M]
+presa_alettone = 1.25                     # [S]: sono stretti, ma stanno in cima a undici metri d'ala
+svaso = 0.41                              # [M]
+fondo_svaso = 0.376                       # 64 cm: il pilota guarda in su [M]
+ellittica = true                          # [M]
+piena = 0.985                             # a tornare con 29,0 m² [F]
+
+[ala_inferiore]
+semiapertura = 4.30                       # 8,60 m [F]
+corda = 1.50                              # [F]
+semicentro = 0.42
+montante_y = 3.10                         # dove le due gambe si toccano [M]
+x_attacco = 0.52                          # scalamento 0,63 [M]
+z = -0.625                                # intervallo 1,59 [F]
+diedro = 1.0
+incidenza = 2.2
+longheroni = [0.07, 0.49]                 # [M]
+alettoni = false
+ellittica = true
+
+[cabane]                                  # [M]
+x_davanti = 1.07
+z_davanti = 0.13
+x_dietro = 0.02
+z_dietro = 0.30
+y = 0.41
+
+[coda]                                    # niente deriva: solo il timone, dietro una fusoliera che finisce a lama [M]
+x_stabilizzatore = -3.80                  # corda media: la punta sta a x_punta
+z_stabilizzatore = 0.83
+semiapertura = 1.28
+corda_stabilizzatore = 1.00
+corda_equilibratore = 0.50
+incidenza = 0.0
+x_punta = -2.84
+x_deriva = -4.52
+altezza = 1.20
+corda_deriva = 0.10
+corda_timone = 0.52
+z_deriva = 0.03
+piena_deriva = 0.60
+
+[fusoliera]
+stile = "phonix_c"
+x_muso = 2.12
+x_abitacolo = 0.385
+x_osservatore = -0.98
+z_osservatore = 0.20
+z_pilota = 0.08                           # i fianchi arrivano a 0,72 [M]
+x_posteriore = -1.50
+x_coda = -3.20
+x_fine = -4.57
+semilarghezza = 0.41
+semialtezza = 0.68
+resistenza_perforata = 0.93
+cerchio_tiene = 0                         # dal 121.11 il cerchio di Priesel fa corpo con la fusoliera: non si strappa, come invece sull'UFAG [F]
+paracadute = 2                            # [S]: come sugli altri biposto del 1918
+sezioni = [                               # [M]
+  [2.20, 0.13, 0.14, -0.18, 2.0],
+  [2.12, 0.20, 0.38, -0.30, 2.1],
+  [1.90, 0.285, 0.43, -0.405, 2.5],
+  [1.41, 0.365, 0.48, -0.57, 3.1],
+  [0.95, 0.40, 0.53, -0.67, 3.5],
+  [0.50, 0.41, 0.67, -0.70, 3.7],
+  [0.22, 0.41, 0.72, -0.69, 3.7],
+  [-0.37, 0.41, 0.70, -0.68, 3.7],
+  [-0.75, 0.40, 0.71, -0.64, 3.7],
+  [-1.28, 0.375, 0.70, -0.60, 3.7],
+  [-1.60, 0.35, 0.72, -0.55, 3.7],
+  [-2.84, 0.19, 0.80, -0.32, 3.6],
+  [-3.60, 0.105, 0.82, -0.17, 3.4],
+  [-4.31, 0.05, 0.83, -0.03, 3.0],
+  [-4.57, 0.022, 0.83, 0.02, 2.8],
+]
+
+[carrello]
+x = 0.716                                 # [M]
+z_asse = -1.317                           # [M]
+semicarreggiata = 0.843                   # [M]
+raggio_ruota = 0.377                      # [M]
+corsa = 0.12
+discesa_rottura = 3.5                     # i puntoni del carrello dei primi cedevano [F]; quanto è [S]
+z_pattino = -0.30                         # [M]
+x_pattino = -4.60
+gamba_davanti = 0.374                     # [M]
+gamba_dietro = -0.966
+
+[motore]
+tipo = "in_linea"
+nome = "Hiero 230 CV"
+cilindri = 6
+cavalli = 230.0                           # [F]
+giri = 1500.0                             # [S]
+inerzia = 6.8
+x = 1.515                                 # [M]
+raggio = 0.36
+lungo = 0.645
+diametro_elica = 2.72                     # [M]
+rende = 0.535                             # [S]: tarata sulla salita, a velocità massima imposta
+tagliafiamma = true                       # silenziatori e parafiamma di serie [F]
+consumo_kg_h = 40.0                       # [C]: due ore e mezzo coi 142 litri
+olio_kg_h = 2.2
+
+[radiatore]                               # la cassetta sul bordo d'attacco, col bocchettone alto [M]
+x = 1.16
+y = 0.0
+z = 1.055
+sx = 0.11
+sy = 0.51
+sz = 0.115
+
+[[serbatoi]]
+nome = "serbatoio principale"             # fra il motore e il pilota [S]
+x = 0.62
+y = 0.0
+z = -0.26
+sx = 0.21
+sy = 0.33
+sz = 0.32
+parte = 0.86
+pressione = true
+
+[[serbatoi]]
+nome = "serbatoio a caduta"               # sul piano centrale, a destra [M]
+x = 0.685
+y = -0.50
+z = 1.06
+sx = 0.355
+sy = 0.105
+sz = 0.05
+parte = 0.14
+fuori = true
+
+[bombe]                                   # una fonte dice da 50 a 100 kg; le rastrelliere, sei per ala, si provarono sul 121.89 nell'agosto 1918 [F]
+nome = "quattro da 12 kg"
+quante = 4
+kg = 12.0
+x = 0.02
+y = 0.0
+z = -0.80
+tipo = "schegge"
+esplosivo = 0.18
+sotto_ali = true
+resistenza = 0.04
+nelle_prestazioni = false
+
+[[carichi]]
+nome = "otto da 12 kg"
+bombe = [[8, 12.0, "schegge", 0.18]]
+
+[[carichi]]
+nome = "dodici da 12 kg"                  # tutte le rastrelliere: 144 kg, e si sente
+bombe = [[12, 12.0, "schegge", 0.18]]
+
+[[carichi]]
+nome = "quattro incendiarie e quattro da 12 kg"
+bombe = [[4, 12.0, "schegge", 0.18], [4, 12.0, "incendiaria", 0.0]]   # [S]
+
+[[armi]]
+nome = "Schwarzlose sincronizzata"        # una sola, a sinistra sotto i cilindri, col tubo di volata nel muso [M]
+colpi = 250                               # [S]
+cadenza = 400.0                           # sincronizzata [R17, R19]
+v0 = 620.0
+massa_g = 15.8
+calibro_mm = 8.2
+frena_km = 1.3                           # palla tonda, più frenata [C]
+si_rovescia = 0.3                        # [S su R9]
+giri_colpo = 4.0                         # un colpo ogni quattro giri d'elica [R17, R19]
+fascia_giri = [1100, 1700]               # fuori di qui il sincronizzatore sbaglia tempo [R17]
+gelo = [-10, -28]
+x = 1.10
+y = 0.29
+z = 0.16
+cartucce = ["ordinaria", "ordinaria", "perforante", "ordinaria", "tracciante", "ordinaria"]   # [S]
+
+[[armi]]
+nome = "Schwarzlose dell'osservatore"    # sul cerchio di Priesel [F]
+colpi = 500
+cadenza = 450.0                           # M7/12 libera: 350–580 secondo la fonte [R5, R17]
+v0 = 620.0
+massa_g = 15.8
+calibro_mm = 8.2
+frena_km = 1.3
+si_rovescia = 0.3
+gelo = [-7, -24]
+x = -0.98
+y = 0.0
+z = 0.90
+cerchio = 0.446                           # [M]
+mobile = true
+caricatore = 250                          # a nastro
+cartucce = ["ordinaria", "ordinaria", "perforante", "ordinaria", "tracciante", "ordinaria"]
+
+[aspetto]
+livrea = "phonix_121"

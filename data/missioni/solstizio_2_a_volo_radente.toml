@@ -1,0 +1,73 @@
+# Una missione di Ali di Rame. I punti sono [latitudine, longitudine, quota in metri]; la prua è in gradi, 0 a nord e 90 a est; l'ora è quella del sole.
+missione = 1
+titolo = "Solstizio 2. A volo radente"
+autore = "Ali di Rame"
+racconto = "17 giugno 1918. I ponti reggono, e di qua dal fiume il nemico ha già piazzato due mitragliatrici: i nostri fanti sono fermi nei fossi e non alzano la testa. Si va bassi, con le mitragliatrici, e si torna ancora più bassi. Oggi piove a tratti: chi sta sopra non vi vede."
+bene = "I fanti sono usciti dai fossi. Per stasera, di qua dal fiume, si è ripreso un argine."
+male = "Le mitragliatrici sono ancora lì, e i fanti nei fossi. Ma il Piave cresce, e quello non lo ferma nessuno."
+poi_bene = "solstizio_3_chi_torna_indietro"
+poi_male = "solstizio_3_chi_torna_indietro"
+data = "1918-06-17"
+ora = 15.00
+tempo = 3
+retrovie = true
+
+[voi]
+aereo = "hanriot_hd1"
+campo = "S. Luca"
+da_terra = false
+punto = [45.680, 12.400, 700]
+prua = 60
+carico = -1
+compagni = 1
+[[voi.rotta]]
+punto = [45.700, 12.472, 350]
+nome = "le mitragliatrici di Fagarè"
+
+[[volo]]
+nome = "Una pattuglia che passa"
+aereo = "albatros_d3_oef153"
+quanti = 2
+bravura = 0.45
+punto = [45.770, 12.560, 1800]
+prua = 230
+fa = "caccia"
+entra = 9.0
+
+[[terra]]
+che = "nido"
+nome = "La mitragliatrice dell'argine"
+nostra = false
+punto = [45.6975, 12.4700]
+prua = 230
+
+[[terra]]
+che = "nido"
+nome = "La mitragliatrice della strada"
+nostra = false
+punto = [45.7015, 12.4660]
+prua = 250
+
+[[scopo]]
+che = "distruggi"
+chi = "La mitragliatrice dell'argine"
+quanti = 1
+
+[[scopo]]
+che = "distruggi"
+chi = "La mitragliatrice della strada"
+quanti = 1
+facoltativo = true
+
+[[scopo]]
+che = "torna"
+
+[[evento]]
+quando = "scopo"
+scopo = 1
+testo = "Una tace. L'altra vi ha visti"
+
+[[evento]]
+quando = "scopo"
+scopo = 2
+testo = "Non spara più nessuno. Via di qui, bassi"

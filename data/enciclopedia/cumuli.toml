@@ -1,0 +1,45 @@
+titolo = "Le nubi"
+occhiello = "NASCONDERSI, E PERDERSI"
+capitolo = "Cielo e terreno"
+ordine = 30
+dati = [
+  ["Quota della base", "125 m per ogni grado fra temperatura e punto di rugiada", "C"],
+  ["Dentro si vede a", "60 m", "S"],
+  ["Vita di un cumulo", "mezz'ora - un'ora", "S"],
+]
+viste = [
+  { tipo = "luogo", che = "45.70 12.45", come = "1500 1900 330 19180621 14", testo = "Cumuli visti da poco più in alto della base." },
+  { tipo = "luogo", che = "45.70 12.45", come = "700 5200 10 19180621 14", testo = "Da sotto si vede la pancia grigia, piatta: è la quota dove l'aria che sale arriva a cento per cento di umidità." },
+]
+vedi = ["temporale", "nebbia", "tiro_contraereo", "duello"]
+fonti = [
+  "W. A. Bishop, Winged Warfare: gutenberg.org/ebooks/75637",
+  "A. Bott, Cavalry of the Clouds: gutenberg.org/ebooks/31211",
+  "S. Walcott, Above the French Lines: gutenberg.org/ebooks/62480",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Il sole scalda i campi, l'aria calda sale a bolle, si raffredda e a una certa quota l'acqua che porta diventa nube. Per questo le basi sono tutte alla stessa altezza, e per questo sotto i cumuli si sale e in mezzo si scende.
+"""
+
+[[sezioni]]
+titolo = "Le stesse per tutti"
+testo = """
+Ogni nube del simulatore ha un posto, una forma e una vita, e cammina col vento. È la stessa che vedi tu, che vede il nemico e che vede la batteria: se ti ci metti dietro, chi ti cerca non ti trova e i cannoni tacciono.
+"""
+
+[[sezioni]]
+titolo = "Dentro"
+testo = """
+I piloti di allora raccontano che nella nube non si vedeva oltre un paio di metri, e che la bussola ruotava e ingannava. Non c'era nessuno strumento per sapere dov'è l'alto. Chi ci restava troppo ne usciva in vite.
+"""
+
+[[sezioni]]
+titolo = "Il sole"
+testo = """
+Si attaccava col sole alle spalle. Entro otto gradi dal sole chi guarda non distingue niente: vale per te, per i piloti nemici e per i loro mitraglieri.
+"""

@@ -1,0 +1,124 @@
+titolo = "Gli aerei a confronto"
+occhiello = "CHI VINCE, E QUANDO"
+capitolo = "Aerei"
+ordine = 50
+dati = [
+  ["Il più veloce", "SPAD S.XIII, 218 km/h a 2.000 m col motore da 220 CV", "F"],
+  ["Il più leggero", "Nieuport 11, 515 kg", "F"],
+  ["Il più potente", "Caproni Ca.3, tre motori da 150 CV", "F"],
+  ["Il più alto", "Aviatik D.I, 6.150 m", "F"],
+  ["Chi porta più bombe", "Caproni Ca.3, 250 kg", "F"],
+  ["CV per tonnellata, HD.1", "182", "C"],
+  ["CV per tonnellata, Nieuport 11", "155", "C"],
+  ["CV per tonnellata, SPAD", "211", "C"],
+  ["CV per tonnellata, SPAD XIII", "234", "C"],
+  ["CV per tonnellata, Camel", "197", "C"],
+  ["CV per tonnellata, D.III", "203", "C"],
+  ["CV per tonnellata, Aviatik", "235", "C"],
+  ["CV per tonnellata, Phönix", "210", "C"],
+  ["CV per tonnellata, Phönix D.II", "222", "C"],
+  ["CV per tonnellata, SAML", "215", "C"],
+  ["CV per tonnellata, C.I", "167", "C"],
+  ["CV per tonnellata, UFAG", "200", "C"],
+  ["CV per tonnellata, Phönix C.I", "185", "C"],
+  ["CV per tonnellata, Caproni", "136", "C"],
+]
+viste = [
+  { tipo = "grafico", che = "velocita", testo = "Velocità massima, dai fogli dei dati." },
+  { tipo = "grafico", che = "salita", testo = "Tempi di salita. Più la curva è ripida, più l'aereo sale." },
+  { tipo = "grafico", che = "quote", testo = "Fin dove arrivano gli aerei, i palloni e i cannoni." },
+]
+vedi = ["nieuport11", "phonix_d2", "hanriot_hd1", "spad7", "spad13", "sopwith_camel", "albatros_d3_oef153", "aviatik_d1", "phonix_d1", "saml_s2", "brandenburg_c1", "ufag_c1", "phonix_c1", "caproni_ca3", "duello"]
+fonti = [
+  "Wikipedia, Hanriot HD.1: en.wikipedia.org/wiki/Hanriot_HD.1",
+  "Their Flying Machines, SPAD S.VII (Davilla; Flight; Sheps; Shavrov): flyingmachines.ru, Craft25466",
+  "Aircraft Investigation, SPAD S.XIII: aircraftinvestigation.info/airplanes/SPAD_S.XIII.html",
+  "Flight, 12 settembre 1918, pp. 1019-1020, The Sopwith Camel, con disegni quotati: brenthugh.com/flightgear",
+  "J. Herris, Albatros Aircraft of WWI, vol. 4: flyingmachines.ru/Site2/Arts/Art29083.htm",
+  "Their Flying Machines, Aviatik (Berg) D.I (Grosz, Haddow e Schiemer; Kondratiev; Keimel): flyingmachines.ru/Site2/Crafts/Craft25502.htm",
+  "Their Flying Machines, Phönix D.I/D.II/D.III (Grosz, Haddow e Schiemer; Kondratiev; Keimel; Hauke): flyingmachines.ru/Site2/Crafts/Craft25510.htm",
+  "Wikipedia, SAML S.2: it.wikipedia.org/wiki/SAML_S.2",
+  "Wikipedia, Hansa-Brandenburg C.I (da Grosz, Haddow e Schiemer): en.wikipedia.org/wiki/Hansa-Brandenburg_C.I",
+  "Their Flying Machines, Caproni Ca.1-Ca.3: flyingmachines.ru/Site2/Crafts/Craft25517.htm",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Nessuno è il migliore in tutto. Il mestiere sta nel portare l'altro a combattere dove si è più forti.
+"""
+
+[[sezioni]]
+titolo = "Hanriot contro Albatros"
+testo = """
+L'Hanriot vira più stretto e perde meno velocità girando. L'Albatros va più forte, picchia meglio e ha il doppio delle armi. Chi vola l'Hanriot cerca il cerchio stretto; chi vola l'Albatros arriva dall'alto, spara una volta e se ne va in salita.
+
+In quaranta duelli simulati fra piloti di uguale bravura, partendo alla stessa quota, l'Hanriot ne ha vinti ventidue e l'Albatros nove; nove non si sono decisi.
+"""
+
+[[sezioni]]
+titolo = "L'Aviatik in mezzo"
+testo = """
+Sale meglio di tutti e due e vola più forte, ma non può richiamare a fondo in velocità finché non arrivano le ali rinforzate, nel luglio 1918. In quaranta duelli simulati contro l'Hanriot, fra piloti uguali e con le ali della prima serie, ne ha vinti otto e persi undici: chi accetta il cerchio stretto dell'Hanriot butta via il suo vantaggio, che è la salita.
+"""
+
+[[sezioni]]
+titolo = "Lo SPAD, che non gira"
+testo = """
+Alla pari e alla stessa quota, in quaranta duelli simulati contro l'Albatros fra piloti uguali, ne ha vinti diciassette e persi sette; sedici non si sono decisi. Partendo cinquecento metri più in alto ne ha vinti cinque e persi nessuno, ma trentacinque sono finiti senza un vincitore: chi picchia, spara e risale rischia poco, e poco conclude se l'altro lo vede arrivare. Contro l'Aviatik, che sale quanto lui e gira meglio, ne ha vinti sette e persi undici.
+"""
+
+[[sezioni]]
+titolo = "Il Phönix, che non si rompe"
+testo = """
+Sempre in quaranta duelli simulati alla pari, contro l'Hanriot ne ha vinti dodici e persi venti: nel cerchio stretto arriva tardi. Contro l'Albatros finisce alla pari, dieci a dieci. Contro lo SPAD ne ha vinti otto e persi tre, ma ventinove non si sono decisi: lo SPAD se ne va quando vuole.
+"""
+
+[[sezioni]]
+titolo = "Il D.II, un Phönix più svelto"
+testo = """
+In quaranta duelli simulati alla pari ne ha vinti tredici e persi sei contro lo SPAD VII, nove e sette contro il D.I suo fratello. Contro l'Hanriot ne ha vinti sei e persi undici, contro il Camel quattro e sedici: nel cerchio stretto resta un Phönix.
+"""
+
+[[sezioni]]
+titolo = "Il Nieuport 11, fuori tempo"
+testo = """
+In quaranta duelli simulati alla pari contro l'Albatros non ne ha vinto nessuno e ne ha persi sei. Gli altri non si sono decisi: gira stretto e si fa mancare, ma per ogni colpo che mette ne prende otto. Si vola per i palloni, non per i caccia.
+"""
+
+[[sezioni]]
+titolo = "Il Camel, che gira e non perdona"
+testo = """
+In quaranta duelli simulati alla pari ne ha vinti ventuno e persi due contro il Phönix, quindici e cinque contro l'Albatros, quindici e otto contro l'Aviatik; gli altri non si sono decisi. Si parte però a milleottocento metri, dove il Camel è ancora a casa sua, e fra piloti che lo sanno tenere: in mano a chi non lo conosceva uccideva da solo.
+"""
+
+[[sezioni]]
+titolo = "Un caccia contro un biposto"
+testo = """
+Il biposto è lento, ma ha gli occhi e un'arma dalla parte della coda. Il posto migliore per attaccarlo è dietro e sotto, dove l'osservatore non arriva a sparare senza colpire la propria coda. Di fianco e alla stessa quota si prende un caricatore intero.
+"""
+
+[[sezioni]]
+titolo = "L'UFAG, che biposto sembra appena"
+testo = """
+Centonovanta all'ora: quanto un caccia. Da dietro, alla stessa quota, l'Hanriot non lo riprende. Va aspettato più in alto e di lato, sulla strada di casa. Più in alto dei quattromila il suo osservatore ha altro da fare che mirare.
+"""
+
+[[sezioni]]
+titolo = "Il Phönix C.I, che sta fermo"
+testo = """
+È l'opposto: si raggiunge quando si vuole. Ma dietro non ha deriva, e chi si mette in coda alla stessa quota, o risale davanti a lui dopo una picchiata, resta a lungo davanti alla canna. Bisogna venire da sotto, e uscire di sotto.
+"""
+
+[[sezioni]]
+titolo = "Un caccia contro un bombardiere"
+testo = """
+Il Caproni è largo come tre caccia affiancati, e non scappa. Ma ha due uomini che sparano, tre motori da fermare e tanta ala da bucare prima che serva a qualcosa. Il posto è lo stesso: dietro, sotto il piano di coda. Conviene scegliere un motore, o i serbatoi dietro i piloti, e restarci.
+"""
+
+[[sezioni]]
+titolo = "I cavalli non bastano"
+testo = """
+Il SAML ha più cavalli per tonnellata dell'Albatros, e resta fra i più lenti: la resistenza del motore scoperto, del radiatore e delle due campate si mangia quasi tutto. È la lezione che nel 1918 avevano imparato tutti.
+"""

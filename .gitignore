@@ -1,8 +1,15 @@
-.DS_Store
-Thumbs.db
-*.log
-*.swp
-.vscode/
-.idea/
-node_modules/
-saves/
+# si ricompila
+engine/build/
+__pycache__/
+# dipendenze da scaricare a parte
+tools/deps/
+# materiale di lavoro che resta in casa
+pre_assets/
+analisi/
+deploy/
+docs/filmati/
+/*.mp4
+/Ali-di-Rame.zip
+/Soccorso-1917-crediti.md
+engine/img/
+*.bmp

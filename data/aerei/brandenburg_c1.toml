@@ -1,0 +1,227 @@
+# Hansa-Brandenburg C.I serie 169, ricognitore austro-ungarico. Fonti: docs/ricerca/05_sortita.md [F45-F48]
+nome = "Hansa-Brandenburg C.I (169)"
+sigla = "BRC"
+nazione = "austria_ungheria"
+
+[storia]
+vmax_kmh = 158.0                          # [F45, F46]
+salita = [[1000.0, 252.0], [2000.0, 570.0], [3000.0, 1010.0], [4000.0, 1680.0]]   # 1000 m [F45], il resto [S]
+tangenza = 5200.0                         # [S]
+
+[masse]                                   # vuoto 820, carico 1320 kg [F46]; la divisione fra i pezzi è [S]
+motore = 366.0
+elica = 30.0
+cofano = 8.0
+castello = 20.0
+fusoliera = 122.0                         # ossatura d'abete, pelle di compensato
+ala_superiore = 72.0
+ala_inferiore = 58.0
+montanti = 18.0
+cavi = 10.0
+cabane = 10.0
+impennaggi = 24.0
+carrello = 42.0
+pattino = 3.0
+serbatoi = 24.0
+comandi = 18.0
+pilota = 80.0
+osservatore = 80.0
+arma = 19.0
+munizioni = 14.0
+equipaggiamento = 20.0
+benzina_l = 170.0
+olio_l = 20.0
+acqua_l = 36.0
+
+[limiti]
+rottura_g = 6.0                           # [S]
+rottura_g_negativi = 3.0
+picchiata_rottura_kmh = 320.0
+
+[profilo]
+pendenza = 5.7
+alfa0 = -4.3
+cl_max = 1.38
+cl_min = -0.80
+cd0 = 0.0135
+cm0 = -0.085
+
+[ala_superiore]
+semiapertura = 6.15                       # [F45]
+corda = 1.82                              # [S], a tornare con 38,4 m² netti
+semicentro = 0.55
+interno_y = 1.70                          # i montanti salgono piegando in dentro: il segno di riconoscimento [F45]
+montante_y = 4.05
+x_attacco = 0.80
+z = 1.06
+diedro = 0.0
+incidenza = 2.4
+longheroni = [0.11, 0.60]
+alettoni = true
+inizio_alettone = 3.40
+corda_alettone = 0.26
+
+[ala_inferiore]
+semiapertura = 5.85                       # [F45]
+corda = 1.74                              # [S]
+semicentro = 0.50
+interno_y = 2.10
+montante_y = 4.50
+x_attacco = 0.62
+z = -0.56
+diedro = 1.6
+incidenza = 2.4
+longheroni = [0.11, 0.60]
+alettoni = false
+
+[coda]
+x_stabilizzatore = -4.85
+z_stabilizzatore = 0.24
+semiapertura = 1.75
+corda_stabilizzatore = 1.20
+corda_equilibratore = 0.55
+incidenza = 0.0
+x_deriva = -4.80
+altezza = 0.88
+corda_deriva = 1.05
+corda_timone = 0.68
+
+[fusoliera]
+stile = "brandenburg"
+x_muso = 2.10
+x_abitacolo = -0.12
+x_osservatore = -1.70
+z_osservatore = 0.20                      # sta ritto all'arma, non seduto in fondo [S]
+x_posteriore = -2.20
+x_coda = -4.10
+x_fine = -5.42
+semilarghezza = 0.47
+semialtezza = 0.56
+resistenza_perforata = 0.92
+sezioni = [
+  [2.28, 0.18, 0.18, -0.22, 2.0],
+  [2.10, 0.32, 0.27, -0.42, 2.3],
+  [1.45, 0.41, 0.32, -0.55, 2.7],
+  [0.75, 0.46, 0.38, -0.59, 3.0],
+  [0.35, 0.47, 0.56, -0.59, 3.0],
+  [-0.12, 0.47, 0.65, -0.58, 3.0],
+  [-1.20, 0.47, 0.65, -0.56, 3.0],
+  [-2.20, 0.42, 0.58, -0.48, 3.0],
+  [-3.20, 0.30, 0.47, -0.33, 3.0],
+  [-4.10, 0.18, 0.37, -0.20, 3.0],
+  [-5.42, 0.025, 0.27, 0.02, 2.4],
+]
+
+[carrello]
+x = 0.62
+z_asse = -1.55
+semicarreggiata = 0.95
+raggio_ruota = 0.40
+corsa = 0.13
+discesa_rottura = 3.8
+z_pattino = -0.86
+
+[motore]
+tipo = "in_linea"
+nome = "Benz Bz.IVa 220 CV"
+cilindri = 6
+cavalli = 220.0                           # [F46]
+giri = 1400.0
+inerzia = 7.5
+x = 1.46
+raggio = 0.38
+lungo = 0.78
+diametro_elica = 2.90                     # [S]
+rende = 0.66                              # [S], perché la salita sia quella storica
+stallo = 0.18
+consumo_kg_h = 50.0
+olio_kg_h = 2.4
+
+[radiatore]                               # il blocco sopra il bordo d'attacco [F47]
+x = 0.72
+y = 0.0
+z = 1.36
+sx = 0.10
+sy = 0.30
+sz = 0.21
+
+[[serbatoi]]
+nome = "serbatoio principale"
+x = 0.30
+y = 0.0
+z = -0.14
+sx = 0.26
+sy = 0.36
+sz = 0.32
+parte = 0.86
+pressione = true
+
+[[serbatoi]]
+nome = "serbatoio a caduta"
+x = -0.05
+y = 0.30
+z = 1.12
+sx = 0.24
+sy = 0.20
+sz = 0.06
+parte = 0.14
+fuori = true
+
+[bombe]
+nome = "sei da 10 kg"
+quante = 6                                # 60 kg [F45]; sei da dieci [S]
+kg = 10.0
+x = 0.10
+y = 0.0
+z = -0.68
+tipo = "schegge"
+esplosivo = 0.18
+
+[[carichi]]
+nome = "cinque da 12 kg"
+bombe = [[5, 12.0, "schegge", 0.18]]      # la bomba più comune [N4]; quante [S]
+
+[[carichi]]
+nome = "tre da 20 kg"
+bombe = [[3, 20.0, "schegge", 0.20]]      # Skoda da 20 kg [N4]; quante [S]
+
+[[carichi]]
+nome = "cinque incendiarie da 12 kg"
+bombe = [[5, 12.0, "incendiaria", 0.0]]   # T.R.B. 12 [N4]; quante [S]
+
+[[armi]]
+nome = "Schwarzlose sincronizzata"        # sul fianco sinistro, davanti al pilota [F45]
+colpi = 250
+cadenza = 400.0                           # sincronizzata [R17, R19]
+v0 = 620.0
+massa_g = 15.8
+calibro_mm = 8.2
+frena_km = 1.3                           # palla tonda, più frenata [C]
+si_rovescia = 0.3                        # [S su R9]
+giri_colpo = 4.0                         # un colpo ogni quattro giri d'elica: 350 a 1.400 giri, 400 al massimo [R17, R19]
+fascia_giri = [1100, 1600]               # fuori di qui il sincronizzatore sbaglia tempo [R17]
+gelo = [-8, -26]
+x = 0.55
+y = 0.30
+z = 0.52
+cartucce = ["ordinaria", "ordinaria", "perforante", "ordinaria", "tracciante", "ordinaria"]   # [S]
+
+[[armi]]
+nome = "Schwarzlose dell'osservatore"    # su un anello di legno a rulli [F48]
+colpi = 500
+cadenza = 450.0                           # M7/12 libera: 350–580 secondo la fonte [R5, R17]
+v0 = 620.0
+massa_g = 15.8
+calibro_mm = 8.2
+frena_km = 1.3                           # palla tonda, più frenata [C]
+si_rovescia = 0.3                        # [S su R9]
+gelo = [-7, -24]                         # sta all'aria, senza il tepore del motore [S]
+x = -1.70
+y = 0.0
+z = 0.74
+mobile = true
+caricatore = 250                          # a nastro
+cartucce = ["ordinaria", "ordinaria", "perforante", "ordinaria", "tracciante", "ordinaria"]
+
+[aspetto]
+livrea = "brandenburg_169"

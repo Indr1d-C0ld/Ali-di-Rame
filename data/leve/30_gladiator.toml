@@ -1,0 +1,31 @@
+# VKB Gladiator. Assi e tasti si contano da uno, come sull'apparecchio.
+nome = "VKB Gladiator"
+nota = "Base con manetta a levetta e torsione."
+pad = false
+provato = false
+sagoma = "leva"
+vibrazione = 0.0
+usb = ["231d:0200", "231d:0201"]
+parole = ["gladiator"]
+
+[assi]
+rollio = { da = "asse 1 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+beccheggio = { da = "asse 2 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+manetta = { da = "asse 3 -", zona = 0.03, curva = 0.0, corsa = 1.0 }
+imbardata = { da = "asse 6 +", zona = 0.08, curva = 0.35, corsa = 1.0 }
+
+[tasti]
+posto = ["tasto 8"]
+fuoco = ["tasto 1"]
+bomba = ["tasto 3"]
+taglia = ["tasto 4"]
+vista = ["tasto 5"]
+ginocchio = ["tasto 6"]
+motore = ["tasto 7"]
+sopra = ["cappello 1 su"]
+strumenti = ["cappello 1 giù"]
+sinistra = ["cappello 1 sinistra"]
+destra = ["cappello 1 destra"]
+
+[nomi]
+1 = "grilletto"

@@ -1,0 +1,62 @@
+titolo = "La carriera"
+occhiello = "DA GREGARIO A COMANDANTE"
+capitolo = "Storia"
+ordine = 77
+dati = [
+  ["Carriere tenute insieme", "6", "C"],
+  ["Obiettivi", "115, ognuno con la sua icona", "C"],
+  ["Compagni che si possono guidare", "uno, poi quattro, poi cinque", "S"],
+  ["Un segnale si vede entro", "850 m", "S"],
+]
+viste = [
+  { tipo = "uomo", che = "pilota_it", come = "volto", testo = "Ci si presenta a un reparto vero, in un giorno vero, da gregario." },
+  { tipo = "campo", che = "S. Luca", come = "linea", testo = "Uno dei campi da cui si può cominciare." },
+  { tipo = "aereo", che = "hanriot_hd1", come = "volo", testo = "Chi conta abbastanza dipinge il suo segno sull'aereo." },
+]
+vedi = ["fronte_vivo", "reparti", "assi_italiani", "assi_austroungarici", "duelli"]
+fonti = [
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+F5, dalla scrivania, apre la carriera. Il comando dà gli ordini; con l'incarico cresce la scelta. Gradi, medaglie, licenze e trasferimenti arrivano con la posta, e tutto resta scritto sul foglio matricolare.
+"""
+
+[[sezioni]]
+titolo = "I gradi"
+testo = """
+Le scale sono quelle dei tre eserciti. Fra truppa e ufficiali c'era un muro: un sergente poteva abbattere venti aerei e restare sottufficiale. Quanto merito serva per ogni grado è invece una stima: allora decideva un comando, non una tabella.
+"""
+
+[[sezioni]]
+titolo = "Gli incarichi"
+testo = """
+Prima si segue. Poi si guida una coppia, poi una pattuglia; se si è ufficiali, il reparto. Il comandante si scrive gli ordini da sé. Chi guida risponde di chi non torna.
+"""
+
+[[sezioni]]
+titolo = "I segnali"
+testo = """
+Non c'era radio fra aerei. Il capo dondolava le ali o faceva segni con la mano, e chi gli volava accanto doveva guardare. In volo G apre la lavagna: un compagno obbedisce se ha visto. In formazione quasi sempre, nella mischia di rado.
+"""
+
+[[sezioni]]
+titolo = "Le formazioni"
+testo = """
+Cuneo, scala, fila, affiancati, rombo. Che i britannici volassero in quattro o sei lo dicono le fonti; le distanze fra un aereo e l'altro no, e sono una stima.
+"""
+
+[[sezioni]]
+titolo = "Il destino"
+testo = """
+Lo si sceglie all'inizio. Quello clemente manda in ospedale chi sarebbe caduto. L'altro chiude il foglio.
+"""
+
+[[sezioni]]
+titolo = "Il segno personale"
+testo = """
+Con cinque vittorie, o una pattuglia, si dipinge un emblema sulla fusoliera, una fascia, il muso. Le insegne nazionali e quelle del reparto restano al loro posto.
+"""

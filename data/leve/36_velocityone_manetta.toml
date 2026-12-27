@@ -1,0 +1,14 @@
+# Turtle Beach VelocityOne, manetta. Assi e tasti si contano da uno, come sull'apparecchio.
+nome = "Turtle Beach VelocityOne, manetta"
+nota = "Solo il gas: si usa insieme alla barra. Se comanda la leva sbagliata, Invio sulla riga del gas e si muove quella giusta."
+pad = false
+provato = false
+sagoma = "manetta"
+vibrazione = 0.0
+usb = ["10f5:7085"]
+parole = ["velocityone throttle"]
+
+[assi]
+manetta = { da = "asse 1 -", zona = 0.03, curva = 0.0, corsa = 1.0 }
+
+[tasti]

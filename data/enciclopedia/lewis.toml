@@ -1,0 +1,39 @@
+titolo = "Lewis"
+occhiello = "LA MITRAGLIATRICE COL TAMBURO"
+capitolo = "Armi"
+ordine = 14
+dati = [
+  ["Calibro", ".303 britannico, 7,7 mm", "F"],
+  ["Tamburo da aereo", "97 colpi", "F"],
+  ["Cadenza", "circa 550 colpi al minuto", "F"],
+  ["Raffreddamento", "ad aria", "F"],
+  ["Cambio del tamburo, qui", "9 s in volo diritto e lento", "S"],
+]
+viste = [
+  { tipo = "aereo", che = "nieuport11", come = "arma", testo = "Sul Nieuport 11, sopra l'ala. Un cavo Bowden porta il grilletto alla barra." },
+  { tipo = "aereo", che = "nieuport11", come = "volo", testo = "La canna passa sopra l'elica: niente sincronizzatore, niente pallottole nelle pale." },
+]
+vedi = ["nieuport11", "vickers", "fiat_revelli", "sincronizzatore", "incendiaria"]
+fonti = [
+  "Wikipedia, Lewis gun: en.wikipedia.org/wiki/Lewis_gun",
+  "Their Flying Machines, Nieuport 11/16, didascalie delle fotografie italiane: flyingmachines.ru/Site2/Arts/Art64646.htm",
+  "Dossier 33 del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Leggera, ad aria, col tamburo piatto sopra la culatta. Non ha nastro da tenere dritto e non ha acqua. Ha però pochi colpi, e quando finiscono tocca al pilota.
+"""
+
+[[sezioni]]
+titolo = "Sull'ala"
+testo = """
+Spara a otturatore aperto: il colpo parte quando vuole lui, e regolarlo sull'elica non riusciva bene. La si mise allora in alto, fuori dal disco. Per ricaricare gira su un perno e scende verso il pilota, che lavora sopra la testa. Se il vento prende il tamburo, lo strappa di mano.
+"""
+
+[[sezioni]]
+titolo = "Come si conta"
+testo = """
+Novantasette colpi sono una decina di secondi. Raffiche corte, dunque, e il tamburo nuovo prima di averne bisogno: non mentre qualcuno vi sta dietro.
+"""

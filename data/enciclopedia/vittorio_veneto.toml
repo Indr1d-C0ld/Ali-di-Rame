@@ -1,0 +1,21 @@
+titolo = "Vittorio Veneto e l'armistizio"
+occhiello = "24 OTTOBRE - 4 NOVEMBRE 1918"
+capitolo = "Storia"
+ordine = 50
+viste = [
+  { tipo = "tempo", come = "24 ott. 1918: comincia l'offensiva | 27 ott.: i ponti sul Piave | 30 ott.: presa di Vittorio | 3 nov.: firma dell'armistizio | 4 nov., ore 15: cessa il fuoco", testo = "Dodici giorni." },
+  { tipo = "foto", che = "ponte_piave.bmp 0.9", come = "Esercito italiano, 27 ottobre 1918 · CC BY 2.5", testo = "Uno dei ponti gettati sul Piave alla fine di ottobre." },
+  { tipo = "carta", che = "45.90 12.30", come = "60", testo = "Dal Piave a Vittorio." },
+]
+vedi = ["linea_mobile", "solstizio", "piave", "caporetto"]
+fonti = [
+  "Wikipedia, Battle of Vittorio Veneto: en.wikipedia.org/wiki/Battle_of_Vittorio_Veneto",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+A un anno esatto da Caporetto gli italiani, con divisioni britanniche e francesi, ripassarono il Piave. Il fiume era ancora alto e i ponti furono di nuovo la cosa più difficile, stavolta dall'altra parte.
+
+L'armistizio fu firmato il 3 novembre a Villa Giusti e valse dalle tre del pomeriggio del giorno dopo.
+"""

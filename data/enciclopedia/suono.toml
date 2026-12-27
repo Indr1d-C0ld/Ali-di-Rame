@@ -1,0 +1,40 @@
+titolo = "Quello che si sente"
+occhiello = "MOTORE, FILI, COLPI"
+capitolo = "Volo e danni"
+ordine = 60
+dati = [
+  ["Scarico, HD.1 in crociera", "110 dB all'orecchio", "C"],
+  ["Fili a 153 km/h", "95 dB, nota di 1.670 Hz", "C"],
+  ["Fili in picchiata a 331 km/h", "113 dB, 3.465 Hz", "C"],
+  ["Uno scoppio a mille metri", "arriva dopo circa 3 secondi", "C"],
+]
+viste = [
+  { tipo = "aereo", che = "hanriot_hd1", come = "moto", testo = "Invio per ingrandire e ascoltare il rotativo." },
+  { tipo = "aereo", che = "albatros_d3_oef153", come = "moto", testo = "Il sei cilindri in linea, per confronto." },
+]
+vedi = ["picchiata", "struttura", "le_rhone_9j", "elica"]
+fonti = [
+  "ISO 9613-1, assorbimento del suono nell'aria: iso.org/standard/17426.html",
+  "Hubbard e Lassiter, NACA RM L51C27, 1951: digital.library.unt.edu",
+  "Selfridge e altri, Creating Real-Time Aeroacoustic Sound Effects, 2018",
+  "Misure di picco delle armi da fuoco: pmc.ncbi.nlm.nih.gov/articles/PMC5634813",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+In questo simulatore non c'è nessuna registrazione. Ogni suono nasce da quello che la fisica ha appena calcolato: i giri del motore, i cilindri vivi, il vento, il tiro di un filo, l'energia di un colpo.
+"""
+
+[[sezioni]]
+titolo = "Da ascoltare"
+testo = """
+Un motore che zoppica ha perso un cilindro. Uno che batte ha finito l'olio. Un fischio che manca è un tirante tagliato. Uno schiocco secco prima dello sparo è una pallottola passata vicino: va più forte del suono e arriva prima lei.
+"""
+
+[[sezioni]]
+titolo = "Ritardo"
+testo = """
+Il suono fa trecentoquaranta metri al secondo, e qualcosa meno al freddo. La nuvoletta di uno scoppio lontano si vede subito e si sente dopo. Gli acuti si perdono per strada: da lontano resta solo il tonfo.
+"""

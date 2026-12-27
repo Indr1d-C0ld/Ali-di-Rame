@@ -1,0 +1,28 @@
+titolo = "Gli avieri"
+occhiello = "CHI METTE IN MOTO E CHI RACCOGLIE"
+capitolo = "Uomini"
+ordine = 100
+viste = [
+  { tipo = "aereo", che = "hanriot_hd1", come = "moto", testo = "Coi tacchi alle ruote, il motore si scalda." },
+  { tipo = "campo", che = "S. Luca", come = "linea", testo = "Aerei in linea davanti alle tende di San Luca." },
+  { tipo = "campo", che = "S. Luca", come = "manica", testo = "La manica a vento: si decolla sempre verso di lei." },
+]
+vedi = ["san_luca", "hanriot_hd1", "liquidi"]
+fonti = [
+  "Il Fronte del Cielo, solstizio, ultima estate, ricognizione: ilfrontedelcielo.it",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Per ogni pilota ci sono diverse persone a terra: motoristi, montatori, armieri, fotografi. Un aereo vola un'ora e poi ne chiede parecchie di lavoro.
+"""
+
+[[sezioni]]
+titolo = "La messa in moto"
+testo = """
+Benzina aperta, contatto tolto, l'elica girata a mano qualche volta per riempire i cilindri. Poi si grida «contatto», si dà un colpo secco e ci si scansa. A volte ne servono tre o quattro, soprattutto col freddo.
+
+I tacchi restano davanti alle ruote finché il motore è caldo. Uno strappo alla corda e l'aereo è libero.
+"""

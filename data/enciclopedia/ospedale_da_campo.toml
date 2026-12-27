@@ -1,0 +1,44 @@
+titolo = "L'ospedale da campo"
+occhiello = "TENDE, BARACCHE E UNA CROCE SUL TETTO"
+capitolo = "Bersagli"
+ordine = 58
+dati = [
+  ["Tenda della Croce Rossa, mod. 1911", "9 × 11 m, 25 letti", "F"],
+  ["Ospedali da campo italiani, ottobre 1917", "174 da cento letti e 46 da duecento", "F"],
+  ["Perduti a Caporetto", "20 e 14", "F"],
+  ["Distanza dalla linea", "da 1,5 a 20 km, secondo la fonte", "F"],
+]
+viste = [
+  { tipo = "retro", che = "ospedale nostra", testo = "Un ospedale italiano: le tende di corsia, l'accettazione, le ambulanze." },
+  { tipo = "retro", che = "ospedale loro", testo = "Un ospedale austro-ungarico." },
+  { tipo = "mezzo", che = "fiat_15ter_sanita", testo = "L'ambulanza Fiat 15 ter." },
+]
+vedi = ["ambulanza", "retrovie", "bombardamento", "piave"]
+fonti = [
+  "Convenzione di Ginevra del 6 luglio 1906, artt. 6, 7 e 18-21; Regolamento dell'Aia del 1907, art. 27",
+  "Dossier 32 del progetto, docs/ricerca, con le fonti di ogni dato",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Dietro il Piave l'ospedale stava spesso in una villa: la chirurgia nelle barchesse, le tende nel parco. La tenda della Croce Rossa aveva la croce al centro del tetto, perché la si vedesse da sopra.
+"""
+
+[[sezioni]]
+titolo = "Dove li abbiamo messi"
+testo = """
+Di tre conosciamo il luogo: Montebelluna, il numero 184; Casella d'Asolo, lo 042; e Conegliano occupata. Gli altri sono in posti stimati. Non si spostano, e chi vola in quella zona impara dove sono.
+"""
+
+[[sezioni]]
+titolo = "Il diritto, e i fatti"
+testo = """
+Si dovevano rispettare, e risparmiare per quanto possibile. Non sempre andò così: il 14 agosto 1917 le bombe presero l'ospedale civile di Venezia, a fine gennaio 1918 un ospedale di Mestre pieno di feriti. Altri stavano a pochi passi da batterie e depositi. Di aviatori processati per questo non abbiamo trovato traccia.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+Colpirne uno costa, comunque sia andata la missione, e il comando scrive. Anche se non l'avete fatto apposta.
+"""

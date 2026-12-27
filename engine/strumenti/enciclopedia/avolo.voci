@@ -1,0 +1,184 @@
+@@ struttura | Legno, tela e fili | PERCHÉ UN AEREO STA INSIEME | Volo e danni | 10
+D: Peso di una pallottola | 11 grammi | F
+D: Tiro di un tirante in volo | alcune centinaia di chili | C
+D: Rottura, HD.1 | 6,8 g, calcolo di un privato | F
+D: Rottura, D.III | 7 g | S
+V: aereo | hanriot_hd1 | nudo | Lo scheletro dell'Hanriot. Virgola e punto passano da un pezzo all'altro.
+V: danno | hanriot_hd1 | tiranti | Tagliati i tiranti di volo di sinistra, si tira la barra. Guardate l'ala.
+V: danno | albatros_d3_oef153 | tiranti | La stessa cosa sull'Albatros.
+R: phonix_d2 nieuport11 picchiata duello penetrazione confronto_aerei
+F: hd1vdv herris mod doss
+# 
+Un biplano è un ponte. Le due ali sono le travi, i montanti le tengono distanti, i fili incrociati fanno il resto: quelli di volo portano l'aereo quando le ali spingono in su, quelli di atterraggio lo reggono quando è a terra.
+# Si aiutano
+Se un filo manca, il carico passa agli altri. In volo tranquillo non succede quasi niente: si sente un fischio in meno e l'ala vibra. In una richiamata quello stesso ammanco può bastare a chiudere la cella.
+Chi è stato colpito deve volare come se l'aereo fosse più vecchio di vent'anni: virate larghe, niente picchiate, niente strappi.
+# L'avviso
+Prima di rompersi il legno scricchiola. Si sente dentro la cabina, sempre più fitto. Significa che si è oltre metà di quello che può portare: si molla la barra subito.
+# Non torna com'era
+Fino a circa due terzi del carico di rottura il legno si piega e poi torna dritto. Oltre, no: resta un po' storto, e un'ala storta fa girare l'aereo da una parte per il resto del volo. Anche i fili si allungano e pendono, e da quel momento portano meno. A terra il montatore può rimettere tutto in squadra; in volo si tiene la barra di lato fino a casa.
+# Dove fa male un foro
+Un longherone non lavora uguale dappertutto. Vicino agli attacchi è al limite, a metà fra un montante e l'altro anche, ma in mezzo ci sono punti in cui quasi riposa. Lo stesso foro toglie un sesto della resistenza da una parte e quasi niente dall'altra.
+# L'umidità
+Legno bagnato, legno più debole. Dopo giorni di pioggia un'ala perde circa l'otto per cento della sua resistenza e scricchiola prima.
+# Un pezzo alla volta
+Nel simulatore ogni aereo è fatto di decine di pezzi tenuti insieme da giunti con una resistenza propria. Quando uno cede il resto continua a volare finché può, e il pezzo che se ne va cade per conto suo.
+
+@@ picchiata | La picchiata | IL LIMITE CHE NON È SCRITTO SUL CRUSCOTTO | Volo e danni | 20
+D: HD.1: strappa la tela a | 377 km/h | C
+D: D.III: vibra a | 371 km/h | C
+D: D.III: perde l'ala bassa a | 378 km/h | C
+D: D.III, longherone all'80 % | 352 e 360 km/h | C
+D: D.III, longherone al 60 % | 330 e 336 km/h | C
+V: danno | albatros_d3_oef153 | picchiata | L'Albatros in picchiata a settanta gradi.
+V: danno | hanriot_hd1 | picchiata | L'Hanriot nella stessa picchiata.
+R: struttura albatros_d3_oef153 suono
+F: d3 herris mod doss
+# 
+La forza dell'aria cresce col quadrato della velocità: al doppio, quattro volte tanto. Un aereo costruito per centottanta chilometri all'ora ne tocca facilmente trecentocinquanta scendendo.
+# Due modi di rompersi
+L'Hanriot ha due longheroni per ala e non si torce: a un certo punto la tela si gonfia, si scuce e si strappa. Resta l'ossatura, resta un po' di portanza, e si può ancora provare ad atterrare.
+L'Albatros ha un longherone solo nell'ala bassa. Lontano da quell'asse l'ala si torce, la torsione aumenta la spinta, la spinta aumenta la torsione. Comincia con una vibrazione. Se la si ignora bastano pochi secondi.
+# Le velocità
+Quelle della tabella vengono dal simulatore, con velocità di rottura stimate. Servono per confrontare i due aerei, non come limiti storici.
+# Ascoltare
+Il fischio dei fili sale con la velocità. Quando diventa un urlo è ora di togliere gas e richiamare piano.
+
+@@ vite | La vite | CADERE GIRANDO | Volo e danni | 30
+V: danno | hanriot_hd1 | vite | Muso su fino allo stallo, tutto piede: la vite. Poi piede contrario e barra avanti.
+V: danno | albatros_d3_oef153 | vite | Con l'Albatros.
+R: struttura picchiata duello
+F: mod
+# 
+Se l'aereo rallenta troppo le ali smettono di portare. Se nello stesso momento il muso sta scivolando di lato, un'ala cede prima dell'altra: l'aereo si rovescia su quella e comincia a girare scendendo, col muso in giù.
+# Uscirne
+Togliere gas. Piede a fondo dalla parte contraria a quella in cui si gira. Barra avanti, poco oltre il centro. Appena smette di girare, piede al centro e richiamare dolcemente. Tirare la barra mentre si gira, che è quello che viene naturale, peggiora le cose.
+Ci vogliono alcune centinaia di metri. Vicino a terra non ci sono.
+# A cosa serve
+Qualcuno la faceva apposta per scappare: un aereo in vite è difficile da colpire e sembra già perduto. Bisogna però uscirne prima dell'altro.
+
+@@ fuoco | Il fuoco | LA PAURA DI TUTTI | Volo e danni | 40
+D: 300 colpi dalla coda | incendi: ordinaria 0, tracciante 6, incendiaria 18 | C
+D: 300 colpi dal fianco | incendi: ordinaria 0, tracciante 2, incendiaria 9 | C
+V: danno | hanriot_hd1 | fuoco | Benzina accesa: il vento porta la fiamma verso la coda.
+V: danno | saml_s2 | fuoco | Sul SAML i serbatoi sono due, e uno sta sotto l'ala.
+R: liquidi incendiaria paracadute atterraggio_emergenza
+F: mod doss
+# 
+Tela verniciata, legno secco, un serbatoio in pressione, uno scarico rovente. Per accendersi ci vuole una perdita e qualcosa che la incontri.
+# Come va
+La benzina che esce si accende dove trova la fiamma, e il vento della corsa la tiene bassa e la spinge indietro. La tela se ne va in pochi secondi, il legno resiste di più. Se brucia il serbatoio davanti, il pilota è sulla strada.
+# Che cosa fare
+Chiudere la benzina, togliere il contatto, scivolare di lato: così le fiamme vanno dalla parte opposta a chi vola. Se la perdita era piccola il fuoco può spegnersi da solo. Poi restano solo la quota e un prato.
+# Il fuoco nel simulatore
+Non è automatico. Dipende dalla cartuccia, da quanta benzina è uscita, dalla velocità. Un serbatoio quasi vuoto è pieno di vapori, uno pieno ha molto da bruciare.
+
+@@ incendi_a_terra | Incendi a terra | IL FUOCO CHE CAMMINA | Volo e danni | 45
+D: Fusto di benzina | circa 175 kg | S
+D: Quanto brucia una pozza | da 35 a 150 secondi | S
+D: Fin dove scalda | da 3,5 a 10 metri, di più sottovento | S
+D: Fusti vuoti | uno su quattro | S
+V: campo | Portobuffolè | colpito | Mezzo minuto dopo le bombe: le tele passano il fuoco l'una all'altra.
+V: retro | deposito loro | arde | Una catasta raggiunta: poi tocca a quelle accanto.
+V: campo | Portobuffolè | dopo | La mattina dopo.
+R: fuoco retrovie incendiaria schegge
+F: doss mod
+# 
+A terra il fuoco non resta dov'è. Passa da un fusto all'altro, dall'autocarro alla tenda, dalla tenda all'hangar, e il vento decide da che parte.
+# I fusti
+Un fusto pieno nel fuoco non scoppia come una granata: il metallo cede e la benzina calda esce tutta insieme. È una palla di fiamma che sale, con poca onda. Un fusto vuoto è pieno di vapori, e prende prima.
+# Il vento
+Piega le fiamme e porta le faville. Chi attacca un deposito dalla parte da cui viene il vento, e accende la prima fila, può lasciar fare al resto. Con la pioggia non funziona quasi mai.
+# Le case
+I muri non bruciano. Bruciano i solai, il tetto, il fieno: prima la fuliggine sulle finestre, poi il tetto bucato, poi le travi cedono. Stalle e rustici prendono più facilmente.
+# Il giorno dopo
+Il nero resta. Case bruciate, tronchi e relitti si ritrovano alla sortita seguente, finché qualcuno non li ripara.
+
+@@ carico | Il carico | OGNI CHILO SI PAGA IN SALITA | Volo e danni | 47
+D: Hanriot, da pieno a mezzo serbatoio | da 606 a 576 kg | C
+D: Fino a 2.000 metri | da 6,4 a 5,9 minuti | C
+D: Tangenza | da 6.501 a 6.856 metri | C
+D: Velocità massima | uno o due km/h di differenza | C
+V: grafico | salita |  | La salita è la prima cosa che il peso porta via.
+V: aereo | hanriot_hd1 | nudo | Benzina e nastri stanno vicino al baricentro, ma non esattamente lì.
+R: struttura fuoco bombe le_prieur
+F: doss mod
+# 
+F6, dagli ordini o dalla carriera, apre il foglio di carico: benzina, nastri, tipo di pallottole, bombe, peso di chi pilota. Accanto c'è quello che la fisica ne ricava, a confronto col carico di regola.
+# Che cosa si guadagna
+Un aereo leggero stacca prima, sale meglio, arriva più in alto e gira più stretto. La velocità in piano quasi non cambia: quella la fanno il motore e la resistenza.
+# Che cosa si paga
+Minuti di volo e colpi da sparare. La rotta è scritta sul foglio: se la benzina non basta, con mezz'ora di riserva, il conto è in rosso. E un serbatoio a mezzo ha sopra la benzina i suoi vapori.
+# Il baricentro
+Il peso che si toglie sposta l'equilibrio. Pochi centimetri indietro e il muso vuole salire, pochi avanti e vuole scendere. Durante il volo cambia ancora, man mano che serbatoi e nastri si vuotano.
+# Che cosa è stimato
+Non abbiamo trovato una fonte che dica quanta scelta avesse davvero un pilota. Le miscele dei nastri sono stime.
+
+@@ atterraggio_emergenza | Atterrare con quello che resta | PRATI, FOSSI E MEZZO CARRELLO | Volo e danni | 50
+D: Il carrello cede a | 4,2 m/s di discesa, HD.1 | S
+D: SAML | 3,6 m/s | S
+V: danno | hanriot_hd1 | pancia | L'Hanriot tocca terra senza carrello.
+V: danno | brandenburg_c1 | pancia | Il Brandenburg fa lo stesso.
+R: fuoco struttura liquidi elica san_luca
+F: mod doss
+# 
+Quasi ogni aereo colpito può ancora atterrare, se chi lo guida accetta presto l'idea.
+# Prima di toccare
+Contatto e benzina chiusi. Controvento, anche a costo di scegliere un prato peggiore. Il più lento possibile, senza cadere: l'ultimo metro si fa tirando piano la barra finché l'aereo non vuole più volare.
+# Senza motore
+La prima cosa è abbassare il muso. Chi cerca di allungare tirando la barra perde velocità, non guadagna strada, e cade d'ala a cento metri da terra. Ogni cento metri di quota valgono sette o ottocento metri di pianura: si sceglie subito un campo che stia dentro quella distanza, e non si cambia idea.
+Attorno al campo si gira finché la quota non è quella giusta, poi si va in finale. Se si è alti si zigzaga, o si scivola d'ala con la barra da una parte e il piede dall'altra. Se si è bassi non c'è rimedio: per questo si arriva sempre un po' alti.
+Nel simulatore lo fanno tutti, i vostri compagni e gli altri. Anche l'automatico, se il motore si ferma, smette di tornare a casa e cerca un prato dalla parte giusta del fronte.
+# Quello che manca
+Senza una ruota si tiene su quell'ala finché c'è velocità, poi l'aereo gira da quella parte. Senza carrello la pancia fa da freno: l'elica si spezza, la fusoliera striscia, di solito ci si alza in piedi. Senza alettoni si vira col piede. Senza equilibratore si sale e si scende col gas.
+# Dove
+Il granoturco frena bene. Un campo arato di traverso rovescia. I filari di viti hanno pali e fili di ferro. La ghiaia del Piave sembra liscia e non lo è.
+
+@@ suono | Quello che si sente | MOTORE, FILI, COLPI | Volo e danni | 60
+D: Scarico, HD.1 in crociera | 110 dB all'orecchio | C
+D: Fili a 153 km/h | 95 dB, nota di 1.670 Hz | C
+D: Fili in picchiata a 331 km/h | 113 dB, 3.465 Hz | C
+D: Uno scoppio a mille metri | arriva dopo circa 3 secondi | C
+V: aereo | hanriot_hd1 | moto | Invio per ingrandire e ascoltare il rotativo.
+V: aereo | albatros_d3_oef153 | moto | Il sei cilindri in linea, per confronto.
+R: picchiata struttura le_rhone_9j elica
+F: iso naca filo sparo doss
+# 
+In questo simulatore non c'è nessuna registrazione. Ogni suono nasce da quello che la fisica ha appena calcolato: i giri del motore, i cilindri vivi, il vento, il tiro di un filo, l'energia di un colpo.
+# Da ascoltare
+Un motore che zoppica ha perso un cilindro. Uno che batte ha finito l'olio. Un fischio che manca è un tirante tagliato. Uno schiocco secco prima dello sparo è una pallottola passata vicino: va più forte del suono e arriva prima lei.
+# Ritardo
+Il suono fa trecentoquaranta metri al secondo, e qualcosa meno al freddo. La nuvoletta di uno scoppio lontano si vede subito e si sente dopo. Gli acuti si perdono per strada: da lontano resta solo il tonfo.
+
+@@ paracadute | Paracadute, sì e no | CHI L'AVEVA E CHI NO | Volo e danni | 70
+D: Osservatori dei palloni | l'avevano, agganciato fuori dalla cesta | F
+D: Lancio di Alessandro Tandura | notte fra l'8 e il 9 agosto 1918 | F
+D: Aviatori tedeschi morti senza combattere | circa 1.450 | F
+D: Morti in combattimento | circa 1.420 | F
+V: pallone | drachen | vela | L'osservatore del pallone scende appeso alla vela.
+V: lancio | uomo |  | Un informatore esce dalla botola di un biposto: la fune fissa sfila la seta.
+V: lancio | tubus |  | Dall'UFAG si salta in due: prima l'osservatore, poi il pilota.
+R: ufag_c1 drachen avorio informatori fuoco atterraggio_emergenza corpo
+F: kite tand bleed benn ufag
+# 
+Chi stava nella cesta di un pallone aveva il paracadute. Era un sacco grande, appeso fuori, che si apriva tirato dal peso di chi saltava. In un abitacolo non ci stava, pesava troppo, e molti comandi pensavano che avrebbe invogliato ad abbandonare l'aereo.
+Per gli equipaggi italiani in linea non ho trovato notizie di paracadute. Nel simulatore non ne hanno.
+# Il Tubus
+Nel 1918 gli austro-ungarici lo ebbero anche in volo. Il Tubus stava ripiegato sul fondo della fusoliera dell'UFAG C.I, e almeno tre uomini gli devono la vita. In missione: Backspace, due volte. La seta vuole un'ottantina di metri per aprirsi; se l'aereo brucia, può bruciare anche lei. Gli equipaggi nemici fanno lo stesso, quando l'aereo non si guida più: non tutti si decidono in tempo.
+# Un salto famoso
+Nella notte fra l'8 e il 9 agosto 1918 il tenente Alessandro Tandura si lanciò oltre le linee, vicino a Vittorio, per raccogliere informazioni. Il paracadute, dunque, in Italia si usava: per far scendere uomini dietro il nemico.
+# Di che cosa si moriva
+Il conto tedesco dice che a uccidere gli aviatori erano, metà e metà, il nemico e tutto il resto: guasti, errori, nebbia, atterraggi. Vale la pena ricordarsene quando la missione è finita e resta solo da tornare.
+
+@@ rapporto | Il rapporto dopo il volo | LA CARTA, LE CARTOLINE, I NUMERI | Volo e danni | 80
+V: carta | 45.76 12.40 | 80 | Sulla carta il rapporto disegna tutto il tragitto.
+V: grafico | salita |  | Quota, velocità e giri si rileggono istante per istante.
+R: duello fotografia corpo
+F: mod doss
+# 
+Finita la missione si torna al tavolo. La carta mostra il volo intero; dove è successo qualcosa c'è una cartolina, scattata in quel momento.
+# Che cosa ci si trova
+Quota, velocità, giri, carico, colpi sparati e ricevuti, pezzi perduti e perché. Ogni caduta ha una causa scritta: il rapporto serve a trovarla.
+# Tenerlo
+S salva il volo e la cartolina nella cartella di chi gioca. Un volo salvato si può riaprire.
+

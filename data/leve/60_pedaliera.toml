@@ -1,0 +1,14 @@
+# Pedaliera. Assi e tasti si contano da uno, come sull'apparecchio.
+nome = "Pedaliera"
+nota = "Ogni pedaliera da simulatore: il timone sta sul terzo asse, i primi due sono i freni, che i nostri aerei non avevano."
+pad = false
+provato = false
+sagoma = "pedaliera"
+vibrazione = 0.0
+usb = ["06a3:0763", "06a3:0764", "044f:b678", "044f:b679", "068e:00f2", "068e:0501"]
+parole = ["pedals", "rudder", "pedaliera", "t-pendular", "crosswind"]
+
+[assi]
+imbardata = { da = "asse 3 +", zona = 0.08, curva = 0.35, corsa = 1.0 }
+
+[tasti]

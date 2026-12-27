@@ -1,0 +1,48 @@
+titolo = "Le nubi degli scoppi"
+occhiello = "PERCHÉ NON CE NE SONO DUE UGUALI"
+capitolo = "Contraerea"
+ordine = 40
+dati = [
+  ["Lampo", "pochi centesimi di secondo", "S"],
+  ["Colpi che non scoppiano", "circa 3 su cento", "S"],
+  ["Scoppi a metà", "circa 8 su cento", "S"],
+  ["Nube visibile", "per qualche minuto, col vento calmo", "C"],
+]
+viste = [
+  { tipo = "scoppio", che = "nero", testo = "Lo stesso tipo di granata, mai la stessa nuvola: la scena ricomincia da sola con un altro scoppio." },
+  { tipo = "scoppio", che = "nero ekrasit bianco ammonal", testo = "Quattro cariche, quattro fumi." },
+  { tipo = "grafico", che = "nube", testo = "Quanto si allarga la nube nel tempo, secondo la carica." },
+]
+vedi = ["granata", "shrapnel", "tiro_contraereo"]
+fonti = [
+  "D. T. Hamilton, Shrapnel Shell Manufacture: gutenberg.org/ebooks/78213",
+  "Notes on Austro-Hungarian Fuzes: bulletpicker.com",
+  "Calcolo della simulazione",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Nel simulatore ogni scoppio nasce da un numero diverso. Decide quanti lobi ha la nube, da che parte si spezza il guscio, quanto fumo resta appeso alle schegge. Il resto lo fa la fisica.
+"""
+
+[[sezioni]]
+titolo = "Come nasce"
+testo = """
+Prima il lampo, che di giorno quasi non si vede. Poi la nuvola calda si gonfia in fretta finché la sua pressione è uguale a quella dell'aria attorno. Conserva un po' della velocità del proietto, quindi si allunga nella direzione in cui andava. Le schegge più grosse tirano fuori fili di fumo.
+"""
+
+[[sezioni]]
+titolo = "Come muore"
+testo = """
+È calda e sale per qualche secondo, rotolando su sé stessa. Poi il vento la porta via tutta intera e la turbolenza la dirada. Dentro una nuvola vera quasi non si distingue; con l'aria umida resta di più.
+
+Un aereo che ci passa in mezzo la taglia: la scia dell'elica e delle ali la apre in due riccioli.
+"""
+
+[[sezioni]]
+titolo = "Che cosa insegna"
+testo = """
+Una fila di nuvolette ferme mostra dove la batteria ha creduto che foste negli ultimi minuti. Se si avvicinano sempre di più, è ora di cambiare qualcosa.
+"""

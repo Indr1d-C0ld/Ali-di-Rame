@@ -1,0 +1,49 @@
+titolo = "Palla ordinaria"
+occhiello = "PIOMBO IN UNA CAMICIA DI METALLO"
+capitolo = "Colpi"
+ordine = 10
+dati = [
+  ["7,7 Vickers", "11,3 g a 744 m/s", "F"],
+  ["8 mm Schwarzlose", "15,8 g a 620 m/s", "S"],
+  ["6,5 Revelli", "10,45 g a 645 m/s", "S"],
+  ["Entra nell'abete", "1,48 m di punta, a bruciapelo", "C"],
+  ["Entra nell'acciaio dolce", "20,7 mm", "C"],
+  ["7,7 dopo 600 m", "428 m/s, più della metà", "C"],
+  ["8 mm dopo 600 m", "304 m/s, meno della metà", "C"],
+  ["7,7 dopo 600 m, a 3.000 metri", "500 m/s", "C"],
+]
+viste = [
+  { tipo = "cartuccia", che = "303", come = "ordinaria", testo = "La 7,7 britannica: bossolo con l'orlo, cordite in fili." },
+  { tipo = "cartuccia", che = "8x50R", come = "ordinaria", testo = "La 8 mm austro-ungarica, corta e grossa." },
+  { tipo = "cartuccia", che = "6,5x52", come = "ordinaria", testo = "La 6,5 italiana, lunga e sottile, col bossolo senza orlo." },
+]
+vedi = ["penetrazione", "perforante", "vickers", "schwarzlose", "fiat_revelli"]
+fonti = [
+  "British Military Ammunition, .303 ordinarie Mk VI-VIIIz: sites.google.com/site/britmilammo",
+  "Field Service Pocket Book, tavola di penetrazione: heritage.christchurchcitylibraries.com",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+La cartuccia di tutti i giorni, la stessa dei fucili. Fa un buco grande come sé stessa, e quasi sempre basta trovarsi nel posto giusto.
+"""
+
+[[sezioni]]
+titolo = "Si ribalta"
+testo = """
+La palla vola di punta perché gira su sé stessa. Quando incontra qualcosa di resistente perde l'equilibrio e continua di traverso: va meno lontano e fa molto più danno. La Mk VII britannica lo faceva facilmente. Per questo il secondo pezzo colpito sta spesso peggio del primo.
+"""
+
+[[sezioni]]
+titolo = "L'aria la frena"
+testo = """
+Ogni calibro a modo suo. La 7,7 britannica ha la punta aguzza e tiene la velocità; la 8 millimetri austro-ungarica ha la punta tonda, parte più lenta e si ferma prima. In alto l'aria è più rada: a tremila metri tutte arrivano più lontano, e la stessa mira fatta in basso porta i colpi troppo alti.
+"""
+
+[[sezioni]]
+titolo = "Che cosa non fa"
+testo = """
+Non accende la benzina. Nelle prove del simulatore, su milleduecento colpi sparati contro un Hanriot da ogni parte, l'ordinaria ha provocato un incendio solo; la tracciante trentasette, l'incendiaria centootto.
+"""

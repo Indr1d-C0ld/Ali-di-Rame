@@ -1,0 +1,38 @@
+titolo = "Shrapnel"
+occhiello = "UN FUCILE CHE SI APRE IN CIELO"
+capitolo = "Contraerea"
+ordine = 20
+dati = [
+  ["Carica", "80 g di polvere nera nel fondello", "F"],
+  ["Pallette", "piombo, circa 11 g ciascuna", "F"],
+  ["Effetto", "un cono in avanti, quasi niente di lato", "F"],
+]
+viste = [
+  { tipo = "proietto", che = "shrapnel", testo = "In sezione: la polvere spinge fuori le pallette in avanti, come da una canna." },
+  { tipo = "scoppio", che = "bianco", testo = "La nuvoletta bianca e tonda della polvere nera." },
+  { tipo = "scoppio", che = "bianco nero", testo = "A confronto con una granata." },
+]
+vedi = ["tiro_contraereo", "granata", "nubi"]
+fonti = [
+  "Wikipedia, Shrapnel shell: en.wikipedia.org/wiki/Shrapnel_shell",
+  "D. T. Hamilton, Shrapnel Shell Manufacture: gutenberg.org/ebooks/78213",
+  "Warfare History, WWI Antiaircraft Weapons: warhistory.org",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Il proietto non si frantuma: è una canna corta che vola. Al momento giusto la spoletta dà fuoco alla polvere nel fondello, e questa caccia fuori dalla bocca trecento pallette di piombo, che proseguono in avanti a rosa.
+"""
+
+[[sezioni]]
+titolo = "Perché in avanti"
+testo = """
+Le pallette partono con la velocità del proietto più quella della polvere. Di lato e indietro non va quasi niente. Uno shrapnel che scoppia cento metri dietro l'aereo è solo fumo; uno che scoppia cinquanta metri davanti e sotto è pericoloso.
+"""
+
+[[sezioni]]
+titolo = "Il fumo"
+testo = """
+La polvere nera fa un fumo bianco, denso, che si gonfia subito in una palla e poi si sfilaccia nel vento. Nelle munizioni russe catturate, usate anche dagli austro-ungarici, fra le pallette c'era qualcosa in più per rendere la nuvola più visibile.
+"""

@@ -1,0 +1,50 @@
+titolo = "Incendi a terra"
+occhiello = "IL FUOCO CHE CAMMINA"
+capitolo = "Volo e danni"
+ordine = 45
+dati = [
+  ["Fusto di benzina", "circa 175 kg", "S"],
+  ["Quanto brucia una pozza", "da 35 a 150 secondi", "S"],
+  ["Fin dove scalda", "da 3,5 a 10 metri, di più sottovento", "S"],
+  ["Fusti vuoti", "uno su quattro", "S"],
+]
+viste = [
+  { tipo = "campo", che = "Portobuffolè", come = "colpito", testo = "Mezzo minuto dopo le bombe: le tele passano il fuoco l'una all'altra." },
+  { tipo = "retro", che = "deposito loro", come = "arde", testo = "Una catasta raggiunta: poi tocca a quelle accanto." },
+  { tipo = "campo", che = "Portobuffolè", come = "dopo", testo = "La mattina dopo." },
+]
+vedi = ["fuoco", "retrovie", "incendiaria", "schegge"]
+fonti = [
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+A terra il fuoco non resta dov'è. Passa da un fusto all'altro, dall'autocarro alla tenda, dalla tenda all'hangar, e il vento decide da che parte.
+"""
+
+[[sezioni]]
+titolo = "I fusti"
+testo = """
+Un fusto pieno nel fuoco non scoppia come una granata: il metallo cede e la benzina calda esce tutta insieme. È una palla di fiamma che sale, con poca onda. Un fusto vuoto è pieno di vapori, e prende prima.
+"""
+
+[[sezioni]]
+titolo = "Il vento"
+testo = """
+Piega le fiamme e porta le faville. Chi attacca un deposito dalla parte da cui viene il vento, e accende la prima fila, può lasciar fare al resto. Con la pioggia non funziona quasi mai.
+"""
+
+[[sezioni]]
+titolo = "Le case"
+testo = """
+I muri non bruciano. Bruciano i solai, il tetto, il fieno: prima la fuliggine sulle finestre, poi il tetto bucato, poi le travi cedono. Stalle e rustici prendono più facilmente.
+"""
+
+[[sezioni]]
+titolo = "Il giorno dopo"
+testo = """
+Il nero resta. Case bruciate, tronchi e relitti si ritrovano alla sortita seguente, finché qualcuno non li ripara.
+"""

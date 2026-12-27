@@ -1,0 +1,45 @@
+titolo = "Sparare fra le pale"
+occhiello = "IL SINCRONIZZATORE"
+capitolo = "Armi"
+ordine = 40
+viste = [
+  { tipo = "aereo", che = "hanriot_hd1", come = "arma", testo = "La Vickers spara in avanti, attraverso il disco dell'elica." },
+  { tipo = "aereo", che = "saml_s2", come = "arma", testo = "Sul SAML il problema si aggira: l'arma sta sopra l'ala." },
+]
+vedi = ["vickers", "schwarzlose", "elica"]
+fonti = [
+  "Wikipedia, Schwarzlose machine gun: en.wikipedia.org/wiki/Schwarzlose_machine_gun",
+  "Wikipedia, Vickers machine gun: en.wikipedia.org/wiki/Vickers_machine_gun",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Un'elica a due pale a milletrecento giri passa davanti alla canna più di quaranta volte al secondo. L'arma non può sparare quando vuole: un comando mosso dal motore le dice quando può farlo.
+"""
+
+[[sezioni]]
+titolo = "Come funziona"
+testo = """
+Una camma sull'albero preme un'asta o un filo, e questo arriva al grilletto. L'arma spara solo se il pilota tiene premuto e la camma dà il permesso. Se fra il permesso e lo sparo passa sempre lo stesso tempo, il colpo cade sempre nello stesso punto del giro, lontano dalle pale.
+"""
+
+[[sezioni]]
+titolo = "Quando non va"
+testo = """
+Se il motore gira molto più piano o molto più in fretta di quanto previsto, quel tempo corrisponde a un altro punto del giro. Le Schwarzlose erano capricciose proprio qui: fuori dalla fascia fra 1.100 e 1.600 giri il tiro non era sicuro. Una pala forata non sempre si spezza, ma comincia a tremare.
+
+Il punto pericoloso è la picchiata: l'aria spinge l'elica, e il contagiri passa il limite anche col gas a metà. Chi conosce la sua arma toglie gas prima di sparare. Nel simulatore i piloti esperti lo fanno, i novellini no.
+"""
+
+[[sezioni]]
+titolo = "La cadenza la fa il motore"
+testo = """
+La camma dà un permesso ogni certo numero di giri. Se il motore rallenta, rallenta anche l'arma: a mezzo gas si sentono i colpi diradarsi.
+"""
+
+[[sezioni]]
+titolo = "Le altre strade"
+testo = """
+Mettere l'arma sopra l'ala, come sul SAML: niente sincronizzatore, ma cambiare caricatore in volo diventa un esercizio da acrobati.
+"""

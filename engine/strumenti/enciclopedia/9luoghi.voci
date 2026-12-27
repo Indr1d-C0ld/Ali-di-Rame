@@ -1,0 +1,96 @@
+@@ piave | Il Piave | IL FIUME DEL FRONTE, 1917-1918 | Luoghi | 10
+D: Linea del fronte | dal 10 novembre 1917 al 24 ottobre 1918 | F
+V: carta | 45.775 12.32 | 68 0 | Il medio corso, da Nervesa a Ponte di Piave.
+V: foto | passerella_schermata.bmp 0.75 | Imperial War Museum, Q 19079, giugno 1918 · pubblico dominio | Una passerella schermata, nel giugno 1918.
+V: luogo | 45.789 12.362 | 1500 2600 0 | Le Grave di Papadopoli e Cimadolmo, guardando a nord.
+V: luogo | 45.645 12.511 | 1200 2200 20 | A Fossalta il fiume si stringe fra gli argini e fa un'ansa.
+R: montello grappa passerella caporetto solstizio vittorio_veneto
+F: cap sols vv doss
+# 
+Sopra Ponte di Piave è largo anche un chilometro: ghiaia, canali che si dividono e si ritrovano, isole coperte di sterpi. Sotto Zenson diventa un fiume solo, stretto fra due argini. Per undici mesi è stato la linea del fronte.
+# Dall'alto
+La ghiaia bianca si vede da trenta chilometri. È la strada più facile per chi si è perso: a ovest italiani, a est austro-ungarici. Il sole la fa brillare, e chi vola basso contro quel fondo si vede bene.
+# La carta
+Le coordinate del simulatore sono state messe a mano, a memoria di carte: possono sbagliare di alcune centinaia di metri.
+
+@@ montello | Il Montello | UNA COLLINA CHE COMANDA LA PIANURA | Luoghi | 20
+D: Presa di Nervesa | 15 giugno 1918 | F
+V: luogo | 45.840 12.16 | 620 4200 330 | Sopra il Montello, guardando verso i monti.
+V: carta | 45.815 12.13 | 40 | Il fiume gli gira attorno da tre parti.
+R: piave solstizio assi_italiani nervesa
+F: sols piave2 bar doss
+# 
+Una gobba lunga dodici chilometri, alta un paio di centinaia di metri sulla pianura. Il Piave la aggira a nord e a est. Da lassù si vede tutto, da Treviso alle Prealpi.
+# Nel simulatore
+Per ora il terreno è piano anche qui: la collina è disegnata, ma chi vola basso non la trova sulla sua strada. Lo stesso vale per i monti, che si vedono all'orizzonte.
+# Giugno 1918
+Il primo giorno della battaglia del Solstizio gli austro-ungarici passarono il fiume e ne presero la parte orientale, con Nervesa. La tennero una settimana. Il 19 giugno, mitragliando le trincee sopra il Montello, cadde Francesco Baracca.
+
+@@ grappa | Il monte Grappa | IL PERNO DEL FRONTE | Luoghi | 30
+D: Quota | 1.775 m | F
+D: Prima battaglia | 15 novembre - 23 dicembre 1917 | F
+V: carta | 45.86 11.85 | 60 | Fra Brenta e Piave: a sinistra l'Altopiano, a destra la valle del Piave.
+V: luogo | 45.80 11.95 | 420 5200 315 | I monti all'orizzonte, visti dalla pianura a nord di Montebelluna.
+R: piave caporetto motta
+F: cap doss
+# 
+Dopo Caporetto la nuova linea seguiva il Piave e poi saliva sul Grappa. Perdere il fiume voleva dire arretrare; perdere il Grappa voleva dire essere presi alle spalle.
+# Volarci attorno
+La cima supera i millesettecento metri: un SAML carico ci mette quasi dieci minuti ad arrivare a quella quota. Nelle valli il vento gira, le nuvole scendono in fretta, e di prati per atterrare non ce ne sono.
+# Nel simulatore
+I monti si vedono all'orizzonte e sulla carta, ma il terreno sotto è ancora piano: le missioni restano nella pianura del Piave.
+
+@@ nervesa | Nervesa e Susegana | PAESI IN PRIMA LINEA | Luoghi | 40
+V: luogo | 45.823 12.203 | 90 260 20 | Nervesa, sulla riva destra: muri senza tetto.
+V: foto | susegana.bmp 0.75 | K.u.k. Kriegspressequartier, 1918 · pubblico dominio | Susegana: di una casa resta un muro. Sul colle, con ogni probabilità, il castello di San Salvatore.
+V: luogo | 45.854 12.250 | 110 300 330 | Susegana, dall'altra parte del fiume.
+V: foto | susegana_chiesa.bmp 0.6 | K.u.k. Kriegspressequartier, 1918 · pubblico dominio | La chiesa di Susegana: il tetto è sfondato, il confessionale è a terra.
+R: montello piave solstizio
+F: sols doss
+# 
+Quasi tutti i paesi a meno di cinque chilometri dal fiume furono distrutti dall'artiglieria dell'una o dell'altra parte. Gli abitanti erano stati mandati via, o scappati, nel novembre 1917.
+# Nel simulatore
+Le case vicino al fronte sono rovine: muri, travi, mucchi di sassi. Sono un buon punto per riconoscere dove si è, e un posto pessimo per atterrare.
+
+@@ san_luca | Campo di San Luca | UN CAMPO NASCOSTO A DIECI CHILOMETRI DAL FRONTE | Luoghi | 50
+D: Reparti da ricognizione | 115ª e 139ª, coi SAML | F
+D: Reparti da caccia | 78ª, con gli Hanriot, e 79ª | F
+D: Tende | una per aereo, tipo Mercandino o Sarzotto | F
+D: Bombardato | il 22 giugno 1918 | F
+V: campo | S. Luca | linea | La linea degli aerei davanti alle tende.
+V: campo | S. Luca | tende | Le tende, una per aereo.
+V: campo | S. Luca | hangar | L'hangar grande di tela, tipo Bessonneau.
+V: campo | S. Luca | alto | Dall'alto: un prato qualunque, se non si sa che cosa guardare.
+R: avieri saml_s2 hanriot_hd1 motta istrana
+F: fronte doss
+# 
+A nord di Treviso, a ridosso del Piave. La ricognizione stava sul lato ovest, i caccia sui lati est e nord-est. Ogni aereo aveva la sua tenda, sparsa fra gli alberi; c'era un solo hangar grande. Vasche d'acqua contro gli incendi e piazzole di cemento per le mitragliatrici.
+# Scoperto
+Per mesi il nemico non lo vide. Se ne accorse ai primi di giugno 1918 e lo bombardò il 22, durante la battaglia del Solstizio.
+# Atterrare
+Guardate la manica a vento e il telo bianco a T. Si arriva sempre controvento, bassi, col motore al minimo. Il prato è lungo ma non infinito, e in fondo ci sono gli alberi.
+
+@@ istrana | Istrana | LA BATTAGLIA DI SANTO STEFANO | Luoghi | 60
+D: Hangar | tipo Centocelle, 36,2 × 25,5 m | F
+D: La battaglia aerea | 25-26 dicembre 1917 | F
+D: Attaccanti perduti | 11: dieci DFW C.V e un AEG G.IV | F
+V: campo | Istrana | linea | Il campo di Istrana.
+V: campo | Istrana | alto | Dall'alto, a ovest di Treviso.
+R: san_luca natale_1917 assi_italiani
+F: istr fronte
+# 
+Campo grande, a ovest di Treviso, usato da squadriglie italiane e britanniche. È ricordato soprattutto per quello che accadde il giorno dopo il Natale del 1917.
+
+@@ motta | Motta di Livenza e Oderzo | I CAMPI DALL'ALTRA PARTE | Luoghi | 70
+D: Altri campi della zona | Portobuffolè, Rivarotta, Mansuè | F
+V: campo | Motta di Livenza | linea | Il campo di Motta, base del Brandenburg.
+V: campo | Ghirano | linea | Ghirano, da dove partono gli Albatros.
+V: campo | Motta di Livenza | alto | Un prato piccolo fra i filari.
+V: carta | 45.82 12.56 | 50 | Portobuffolè, Ghirano, Motta, Oderzo.
+R: brandenburg_c1 albatros_d3_oef153 reparti san_luca
+F: fronte doss
+# 
+Fra Piave e Livenza gli austro-ungarici tennero campi molto piccoli e numerosi, nascosti fra le alberate, sullo stesso principio di San Luca. A nord ne avevano a Feltre, presa nel novembre 1917, e a San Pietro in Campo.
+# Come cambiano
+Le compagnie si spostavano spesso. La posizione dei campi è attendibile; quale reparto ci fosse in un dato giorno, qui, è in parte una stima.
+

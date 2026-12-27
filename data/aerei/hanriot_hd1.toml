@@ -1,0 +1,138 @@
+# Hanriot HD.1, costruzione Macchi. Fonti e conflitti: docs/ricerca/01_primi_due_caccia_e_flak.md
+# [F] fonte, [C] calcolo, [S] stima da verificare. Origine degli assi: x avanti, z in alto, vicino al baricentro.
+nome = "Hanriot HD.1"
+sigla = "HD1"
+nazione = "italia"
+
+[storia]                                  # [F1, F3]: servono alle prove, non alla fisica (tranne vmax, che tara la resistenza)
+vmax_kmh = 184.0
+salita = [[1000.0, 178.0], [2000.0, 363.0], [3000.0, 663.0]]
+tangenza = 6000.0
+
+[masse]                                   # vuoto 407, totale 605 kg [F1]; la divisione fra i pezzi è [S]
+motore = 147.0                            # [F5]
+elica = 19.0                              # [F2]
+cofano = 8.0
+castello = 10.0
+fusoliera = 63.0
+ala_superiore = 41.0
+ala_inferiore = 25.0
+montanti = 10.0
+cavi = 8.0
+cabane = 6.0
+impennaggi = 15.0
+carrello = 30.0
+pattino = 2.0
+serbatoi = 12.0
+comandi = 11.0
+pilota = 80.0
+arma = 16.0
+munizioni = 17.0
+equipaggiamento = 7.0
+benzina_l = 84.0                          # [F2], 71 + 13
+olio_l = 18.0                             # [F2]
+
+[limiti]
+rottura_g = 6.8                           # [F2], calcolo di un privato
+rottura_g_negativi = 3.4                  # [S]
+picchiata_rottura_kmh = 390.0             # [S]; F2 calcola 418 km/h di picchiata massima
+
+[profilo]                                 # profilo sottile e curvo del 1916 [S]
+pendenza = 5.75                           # per radiante, profilo infinito
+alfa0 = -4.0                              # gradi
+cl_max = 1.36
+cl_min = -0.80
+cd0 = 0.013
+cm0 = -0.075
+
+[ala_superiore]
+semiapertura = 4.35                       # [F1]
+corda = 1.33                              # [S] a tornare con 18,2 m²
+semicentro = 0.55
+montante_y = 2.75                         # [S]
+x_attacco = 0.88                          # bordo d'entrata alla mezzeria
+z = 0.98
+diedro = 4.0                              # [S]: «diedro marcato» F1, «piccola V» F3
+incidenza = 0.5
+longheroni = [0.12, 0.62]
+alettoni = true
+inizio_alettone = 2.75
+corda_alettone = 0.26
+
+[ala_inferiore]
+semiapertura = 3.70                       # [S]
+corda = 1.10                              # [S]
+semicentro = 0.34
+montante_y = 2.75
+x_attacco = 0.52
+z = -0.23                                 # interplano 1,21 m [F2]
+diedro = 0.0                              # [F1]
+incidenza = 0.5
+longheroni = [0.13, 0.62]
+alettoni = false
+
+[coda]
+x_stabilizzatore = -3.55
+z_stabilizzatore = 0.22
+semiapertura = 1.35                       # [S]
+corda_stabilizzatore = 0.55
+corda_equilibratore = 0.48
+incidenza = 0.0
+x_deriva = -3.55
+altezza = 0.95
+corda_deriva = 0.42
+corda_timone = 0.60
+
+[fusoliera]
+stile = "tela"                            # traliccio di legno controventato, rivestito in tela
+x_muso = 1.05
+x_abitacolo = -0.20
+x_posteriore = -1.15
+x_coda = -2.70
+x_fine = -4.05
+semilarghezza = 0.40
+semialtezza = 0.44
+resistenza_perforata = 0.85               # quanto regge il traliccio con un corrente tranciato
+
+[carrello]
+x = 0.62
+z_asse = -1.28
+semicarreggiata = 0.78                    # [S]
+raggio_ruota = 0.34
+corsa = 0.12                              # sandow di gomma
+discesa_rottura = 4.2                     # m/s: oltre cede [S]
+z_pattino = -0.62
+
+[motore]
+tipo = "rotativo"
+nome = "Le Rhône 9J"
+cilindri = 9
+cavalli = 110.0                           # 110–120 CV [F1, F4]: col valore basso la salita torna con F3
+giri = 1200.0                             # [S]
+inerzia = 11.5                            # kg·m² di cilindri, carter ed elica insieme [S]
+x = 1.32
+raggio = 0.50                             # diametro 100,5 cm [F5]
+diametro_elica = 2.50                     # [S]; F2 stima 2,36
+consumo_kg_h = 36.0                       # a tutta manetta [S]
+olio_kg_h = 4.9                           # a perdere [F2]
+
+[[armi]]
+nome = "Vickers 7,7"
+colpi = 400                               # [F2, F3]
+cadenza = 500.0
+v0 = 744.0
+massa_g = 11.3
+calibro_mm = 7.9                         # diametro della palla Mk VII
+frena_km = 0.9                           # 1/km al suolo, dal coefficiente balistico 0,467 [C, R2]
+si_rovescia = 1.0                        # nelle prove del 1911 si rovesciò nel 63 % delle ferite [R41]
+giri_colpo = 2.4                         # [S]: 500 colpi a 1.200 giri; col motore al minimo l'arma rallenta con lui
+fascia_giri = [350, 1650]                # [S]
+gelo = [-16, -42]                        # olio inglese anticongelante P.924 [R17]
+x = 0.10
+y = 0.0
+z = 0.605                               # sopra la carenatura, in mezzo, sotto gli occhi del pilota
+sepolta = false
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante", "ordinaria"]   # [S]: i tipi esistevano [F14, F15]. Le incendiarie inglesi erano per dirigibili e palloni [R27]: stanno nel nastro da pallone
+
+[aspetto]
+livrea = "macchi_1918"

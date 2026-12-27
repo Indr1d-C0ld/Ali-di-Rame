@@ -1,0 +1,73 @@
+# Una missione di Ali di Rame. I punti sono [latitudine, longitudine, quota in metri]; la prua è in gradi, 0 a nord e 90 a est; l'ora è quella del sole.
+missione = 1
+titolo = "Solstizio 2. I ponti di Fagarè"
+autore = "Ali di Rame"
+racconto = "16 giugno 1918. Di là dal Piave c'è un'armata, e mangia e spara quello che passa su un ponte di barche. L'artiglieria stavolta vi copre: il fumo dei nostri cannoni vi dirà da che parte guardare. L'osservatore punta, voi tenete diritto."
+bene = "Il ponte è in due pezzi, e la corrente se ne porta via uno."
+male = "Il ponte regge. Lo rifanno di notte più in fretta di quanto lo si rompa di giorno."
+poi_bene = "solstizio_3_chi_torna_indietro"
+poi_male = "solstizio_2_a_volo_radente"
+data = "1918-06-16"
+ora = 9.00
+tempo = 0
+retrovie = true
+
+[voi]
+aereo = "saml_s2"
+campo = "Marcon"
+da_terra = false
+punto = [45.665, 12.405, 900]
+prua = 52
+carico = 0
+compagni = 0
+[[voi.rotta]]
+punto = [45.7034, 12.4767, 700]
+nome = "il ponte di Fagarè"
+
+[[volo]]
+nome = "Hanriot di protezione"
+aereo = "hanriot_hd1"
+quanti = 2
+bravura = 0.60
+punto = [45.666, 12.406, 1300]
+prua = 52
+fa = "scorta"
+di = "voi"
+
+[[volo]]
+nome = "Caccia della Flik 51"
+aereo = "albatros_d3_oef153"
+quanti = 2
+bravura = 0.50
+punto = [45.780, 12.590, 2300]
+prua = 225
+fa = "caccia"
+entra = 4.5
+
+[[terra]]
+che = "ponte"
+nome = "Il ponte di Fagarè"
+nostra = false
+punto = [45.70371, 12.47727]
+altra_riva = [45.70309, 12.47612]
+
+[[terra]]
+che = "contraerea"
+nome = "Contraerea di Ponte di Piave"
+nostra = false
+punto = [45.717, 12.490]
+prua = 225
+quanti = 3
+
+[[scopo]]
+che = "distruggi"
+chi = "Il ponte di Fagarè"
+quanti = 1
+
+[[scopo]]
+che = "torna"
+
+[[evento]]
+quando = "scopo"
+scopo = 1
+testo = "Colpito! Le barche se ne vanno con la corrente"

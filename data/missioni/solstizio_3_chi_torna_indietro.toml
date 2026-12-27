@@ -1,0 +1,57 @@
+# Una missione di Ali di Rame. I punti sono [latitudine, longitudine, quota in metri]; la prua è in gradi, 0 a nord e 90 a est; l'ora è quella del sole.
+missione = 1
+titolo = "Solstizio 3. Chi torna indietro"
+autore = "Ali di Rame"
+racconto = "23 giugno 1918. Il Piave in piena ha fatto quello che i cannoni non bastavano a fare, e stanotte il nemico ha ripassato il fiume. Un pallone è ancora su, dietro Ponte di Piave, a proteggere la ritirata col tiro delle sue batterie. È l'ultimo. Tiratelo giù, e l'offensiva finisce qui."
+bene = "Alle sei di sera sulla riva destra non c'è più nessuno che non sia dei nostri."
+male = "Il pallone è sceso da sé, a sera, coi suoi. La riva destra è libera lo stesso."
+data = "1918-06-23"
+ora = 16.50
+tempo = 4
+retrovie = true
+
+[voi]
+aereo = "hanriot_hd1"
+campo = "S. Luca"
+da_terra = false
+punto = [45.690, 12.390, 1900]
+prua = 65
+carico = -1
+compagni = 2
+razzi = false
+[[voi.rotta]]
+punto = [45.728, 12.515, 1300]
+nome = "il pallone di Ponte di Piave"
+
+[[volo]]
+nome = "La retroguardia"
+aereo = "albatros_d3_oef153"
+quanti = 2
+bravura = 0.55
+punto = [45.790, 12.600, 2500]
+prua = 235
+fa = "caccia"
+entra = 3.0
+
+[[terra]]
+che = "pallone"
+nome = "L'ultimo pallone"
+nostra = false
+punto = [45.728, 12.515]
+quota = 900
+
+[[scopo]]
+che = "distruggi"
+chi = "L'ultimo pallone"
+quanti = 1
+
+[[scopo]]
+che = "abbatti"
+chi = "La retroguardia"
+quanti = 1
+facoltativo = true
+
+[[evento]]
+quando = "scopo"
+scopo = 1
+testo = "Brucia! Da qui si vede la riva: è vuota"

@@ -1,0 +1,49 @@
+titolo = "Quanto entra una palla"
+occhiello = "MATERIALI A CONFRONTO"
+capitolo = "Colpi"
+ordine = 60
+dati = [
+  ["Abete, tabella d'epoca", "1.473 mm", "F"],
+  ["Abete, simulatore", "1.475 mm", "C"],
+  ["Acciaio dolce, tabella", "19 mm", "F"],
+  ["Acciaio dolce, simulatore", "20,7 mm", "C"],
+  ["Corazza, tabella", "11 mm", "F"],
+  ["Corazza, simulatore", "12,1 mm", "C"],
+  ["Terra, tabella", "1.016 mm", "F"],
+  ["Terra, simulatore", "1.239 mm", "C"],
+]
+viste = [
+  { tipo = "grafico", che = "penetrazione", testo = "Calcolato dalla stessa funzione che buca i longheroni durante il gioco. La scala è logaritmica." },
+  { tipo = "danno", che = "saml_s2", come = "fori", testo = "Sessanta colpi su un SAML." },
+]
+vedi = ["ordinaria", "perforante", "struttura"]
+fonti = [
+  "Field Service Pocket Book, tavola di penetrazione: heritage.christchurchcitylibraries.com",
+  "British Military Ammunition, .303 perforanti: sites.google.com/site/britmilammo",
+  "British Military Ammunition, .303 ordinarie Mk VI-VIIIz: sites.google.com/site/britmilammo",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Un manuale tascabile britannico della guerra ha una tabella: quanto entra una palla di fucile in ogni materiale. Il simulatore è tarato su quella.
+"""
+
+[[sezioni]]
+titolo = "Tre cose che contano"
+testo = """
+La velocità, prima di tutto: a 450 metri al secondo, cioè dopo qualche centinaio di metri d'aria, si entra meno della metà. La durezza e il peso di quello che si colpisce. E come arriva la palla: di punta buca, di traverso strappa.
+"""
+
+[[sezioni]]
+titolo = "In volo"
+testo = """
+Conta la velocità relativa. Una palla sparata a un aereo che viene incontro arriva più forte, una sparata a chi scappa arriva più debole. La stessa cartuccia può trapassare il basamento di un motore o fermarcisi dentro.
+"""
+
+[[sezioni]]
+titolo = "Un'ala non ferma niente"
+testo = """
+Un'ala è quasi tutta aria e tela. La palla passa e lascia due buchi. Perché succeda qualcosa deve trovare un longherone largo quattro dita, un tirante di mezzo centimetro, un tubo, un uomo.
+"""

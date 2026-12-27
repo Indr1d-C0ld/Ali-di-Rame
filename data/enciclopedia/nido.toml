@@ -1,0 +1,36 @@
+titolo = "Nido di mitragliatrici"
+occhiello = "LA DIFESA CONTRO GLI AEREI BASSI"
+capitolo = "Bersagli"
+ordine = 40
+dati = [
+  ["Pericoloso sotto", "i 600-700 metri", "S"],
+]
+viste = [
+  { tipo = "nido", che = "loro", testo = "Una Schwarzlose austro-ungarica nella sua buca." },
+  { tipo = "foto", che = "contraerea_riva.bmp 0.7", come = "K.u.k. Kriegspressequartier, 16 giugno 1918 · pubblico dominio", testo = "In riva al Piave, il secondo giorno della battaglia: la mitragliatrice è puntata al cielo, e tutti guardano lì." },
+  { tipo = "nido", che = "nostro", testo = "Una Fiat-Revelli italiana." },
+]
+vedi = ["schwarzlose", "fiat_revelli", "passerella", "drachen"]
+fonti = [
+  "Wikipedia, Schwarzlose machine gun: en.wikipedia.org/wiki/Schwarzlose_machine_gun",
+  "Wikipedia, FIAT-Revelli Mod. 1914: it.wikipedia.org/wiki/FIAT-Revelli_Mod._1914",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Sacchi di terra, un treppiede alto, due o tre uomini. I cannoni non riescono a seguire un aereo basso e veloce; una mitragliatrice sì.
+"""
+
+[[sezioni]]
+titolo = "Riconoscerlo"
+testo = """
+Da lontano non si vede. Si vedono le traccianti: fili di luce che sembrano lenti e poi accelerano. Se restano ferme nel parabrezza e si ingrandiscono, vengono proprio addosso.
+"""
+
+[[sezioni]]
+titolo = "Che cosa fare"
+testo = """
+Non risalire: chi risale rallenta e mostra tutta la pancia. Restare basso, tenere la velocità, mettere in mezzo un argine o una fila di pioppi.
+"""

@@ -1,0 +1,31 @@
+# Logitech (Saitek) X52. Assi e tasti si contano da uno, come sull'apparecchio.
+nome = "Logitech (Saitek) X52"
+nota = "Barra con torsione e manetta separata."
+pad = false
+provato = false
+sagoma = "hotas"
+vibrazione = 0.0
+usb = ["06a3:075c", "06a3:0762", "06a3:0255"]
+parole = ["x52"]
+
+[assi]
+rollio = { da = "asse 1 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+beccheggio = { da = "asse 2 +", zona = 0.04, curva = 0.25, corsa = 1.0 }
+manetta = { da = "asse 3 -", zona = 0.03, curva = 0.0, corsa = 1.0 }
+imbardata = { da = "asse 6 +", zona = 0.08, curva = 0.35, corsa = 1.0 }
+
+[tasti]
+fuoco = ["tasto 1"]
+bomba = ["tasto 2"]
+taglia = ["tasto 3"]
+vista = ["tasto 4"]
+ginocchio = ["tasto 5"]
+motore = ["tasto 7"]
+posto = ["tasto 8"]
+sopra = ["cappello 1 su"]
+strumenti = ["cappello 1 giù"]
+sinistra = ["cappello 1 sinistra"]
+destra = ["cappello 1 destra"]
+
+[nomi]
+1 = "grilletto"

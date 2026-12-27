@@ -1,0 +1,53 @@
+titolo = "Moschetti e pistole"
+occhiello = "QUANDO LA MITRAGLIATRICE TACE"
+capitolo = "Armi"
+ordine = 66
+dati = [
+  ["Moschetto italiano", "Carcano 91, 6,5 mm, sei colpi", "F"],
+  ["Moschetto austro-ungarico", "Mannlicher M 95, 8 mm, cinque colpi", "F"],
+  ["Un colpo mirato", "ogni 1,8 s circa", "S"],
+  ["Un caricatore nuovo", "poco più di 4 s", "S"],
+  ["Cartucce a bordo", "24 o 25", "S"],
+]
+viste = [
+  { tipo = "aereo", che = "saml_s2", come = "moschetto", testo = "L'osservatore del SAML ha finito i nastri: la Fiat è spinta da una parte, resta il 91." },
+  { tipo = "aereo", che = "brandenburg_c1", come = "moschetto", testo = "Lo stesso gesto sul Brandenburg, col Mannlicher a otturatore diritto." },
+]
+vedi = ["osservatore", "fiat_revelli", "schwarzlose", "equipaggio_caproni", "drachen"]
+fonti = [
+  "Il Fronte del Cielo, motivazioni delle medaglie (Liguria, Marche, Venezia, estero): ilfrontedelcielo.it",
+  "armedconflicts.com, Otto Jindra (scritta dagli utenti)",
+  "Dossier 30 del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Una mitragliatrice finisce i nastri, si inceppa, si rompe. A bordo restava il moschetto: un colpo, l'otturatore, un altro colpo, in piedi nel vento.
+"""
+
+[[sezioni]]
+titolo = "È successo"
+testo = """
+Il 3 giugno 1916 un Caproni dell'8ª squadriglia si difese da cinque caccia con la mitragliatrice e coi moschetti di bordo. Il 22 agosto, sulla costa albanese, un osservatore finì le cartucce della mitragliatrice e continuò col moschetto.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+L'osservatore lo imbraccia da solo quando la mitragliatrice non spara più; chi siede al suo posto può anche sceglierlo col tasto Y. Ci vogliono due braccia sane. Colpire è difficile, e un colpo solo di rado basta: serve più che altro a non farsi trovare muti.
+"""
+
+[[sezioni]]
+titolo = "Le pistole"
+testo = """
+Il 9 luglio 1915, su Gorizia, il tenente De Bratti, osservatore di un Nieuport, affrontò due aerei con la sola pistola Mauser, finché non si inceppò. Più tardi, sul Carso e sul Piave, il tenente Baldassari rispose con la pistola a chi mitragliava il suo pallone.
+
+Per il 1917 e il 1918 non abbiamo trovato, su questo fronte, piloti da caccia che sparassero con la pistola a un altro aereo. Per questo qui non c'è.
+"""
+
+[[sezioni]]
+titolo = "E i dirigibili?"
+testo = """
+Erano pieni d'idrogeno, non di elio. Ma sul Piave, nel 1918, non ne abbiamo trovati in missione, e nel simulatore non ce ne sono.
+"""

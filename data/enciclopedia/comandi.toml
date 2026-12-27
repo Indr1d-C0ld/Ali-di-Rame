@@ -1,0 +1,54 @@
+titolo = "Chi decide dove si va"
+occhiello = "OGNI MATTINA, SULLA CARTA"
+capitolo = "Bersagli"
+ordine = 60
+dati = [
+  ["Settori, per parte", "5, dalla foce all'Altopiano", "S"],
+  ["Cose che un comando può volere, qui", "7", "S"],
+  ["Voci certe di un attacco sul Piave", "28 maggio 1918", "F"],
+  ["L'ora esatta", "saputa il 14 giugno 1918", "F"],
+]
+viste = [
+  { tipo = "tempo", come = "marzo e aprile 1918: si notano i preparativi | 28 maggio: il Piave è dato per certo | 4 giugno: sarà a metà mese | 9 giugno: l'artiglieria è quasi tutta al suo posto | 14 giugno: si conosce l'ora | 15 giugno, ore 3: comincia", testo = "Che cosa sapeva il Comando Supremo prima del Solstizio." },
+  { tipo = "retro", che = "batteria loro", testo = "Quello che si cerca sulle lastre." },
+]
+vedi = ["duello_cannoni", "rifornimenti", "fotografia", "osservatore", "solstizio", "fronte_vivo"]
+fonti = [
+  "Ministero della Difesa, The Secret War on the Italian Front 1915-1918, pp. 104-105: musei.difesa.it",
+  "British Artillery, l'elenco delle batterie nemiche: britishartillery.co.uk/p_artyint-cb.htm",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Un ordine di volo comincia da una carta. Sopra ci sono le batterie viste, i depositi trovati, i tratti che nessuno fotografa da giorni. Chi comanda sceglie che cosa conta di più oggi.
+"""
+
+[[sezioni]]
+titolo = "Che cosa può volere un comando, qui"
+testo = """
+Guardare dove non si guarda da troppo. Far tacere le batterie conosciute. Tagliare le granate colpendo i depositi. Liberare il cielo quando mancano troppi equipaggi. Appoggiare chi combatte. Aspettare un attacco. Risparmiare, se granate o piloti sono pochi.
+
+Da questa scelta dipendono il lavoro dei reparti, i bersagli dei cannoni e i vostri ordini. Cambia dalle due parti, con quello che ognuno sa: dei nemici, solo ciò che i suoi hanno visto.
+"""
+
+[[sezioni]]
+titolo = "Che cosa ci mettete voi"
+testo = """
+Le lastre che portate a casa finiscono su quella carta. Un deposito che nessuno conosceva può diventare il bersaglio di domani, e a colpirlo può andare un altro. Se succede, la cronaca dice che era sulle vostre lastre.
+
+Quando sull'ordine c'è scritto in rosso che lo chiede il comando, andate sul bersaglio cerchiato. Le carte dei comandi stanno nell'albo, al foglio Comandi.
+"""
+
+[[sezioni]]
+titolo = "La notte del Solstizio"
+testo = """
+Prigionieri, disertori e telefonate intercettate dissero agli italiani giorno e ora. In qualche settore i loro cannoni aprirono il fuoco per primi. Qui succede dove si conoscono almeno quattro batterie nemiche: dipende da quanto si è fotografato prima.
+"""
+
+[[sezioni]]
+titolo = "Quanto è vero"
+testo = """
+Le date vengono dalle fonti, e così l'uso di tenere un elenco delle batterie nemiche, che ho trovato descritto per gli inglesi. Come pesasse le sue scelte un comando italiano o austro-ungarico non l'ho trovato: i settori, le sette intenzioni e i loro pesi sono miei.
+"""

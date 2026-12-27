@@ -1,0 +1,18 @@
+ALI DI RAME @VERSIONE@ per Linux x86-64
+
+Come si avvia
+  Estrai tutto e avvia ./ali-di-rame da un terminale o dal gestore dei file. Le cartelle
+  data e lib devono restare accanto. Serve glibc 2.38 o più recente: su sistemi più
+  vecchi si compila dai sorgenti.
+
+Il manuale
+  docs/manuale/Ali di Rame - Manuale (italiano).pdf
+
+Dove stanno carriere, missioni, mod e profili di joystick
+  ~/.local/share/melchior/ali-di-rame
+
+In English
+  Run ./ali-di-rame. The game is in Italian only for now; an English quick guide is in
+  docs/manuale/Ali di Rame - Quick guide (English).pdf
+
+Il codice sorgente di questa versione: https://github.com/Indr1d-C0ld/Ali-di-Rame/tree/v@VERSIONE@

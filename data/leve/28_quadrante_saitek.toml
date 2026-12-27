@@ -1,0 +1,14 @@
+# Logitech (Saitek) Throttle Quadrant. Assi e tasti si contano da uno, come sull'apparecchio.
+nome = "Logitech (Saitek) Throttle Quadrant"
+nota = "Tre levette: comanda la prima. Si usa insieme alla barra."
+pad = false
+provato = false
+sagoma = "manetta"
+vibrazione = 0.0
+usb = ["06a3:0c2d"]
+parole = ["pro flight quadrant", "throttle quadrant"]
+
+[assi]
+manetta = { da = "asse 1 -", zona = 0.03, curva = 0.0, corsa = 1.0 }
+
+[tasti]

@@ -1,0 +1,81 @@
+titolo = "Phönix D.I"
+occhiello = "CACCIA AUSTRO-UNGARICO, SERIE 128"
+capitolo = "Aerei"
+ordine = 27
+scheda = "aerei/phonix_d1"
+dati = [
+  ["Superficie delle ali", "25,0 m²", "F"],
+  ["Aperture alari", "9,80 e 9,00 m", "F"],
+  ["Lunghezza", "6,75 m; 6,62 per un'altra fonte", "F"],
+  ["Peso a vuoto e carico", "716 e 951 kg", "F"],
+  ["Costruiti", "120, in tre serie", "F"],
+  ["Al fronte il 1° agosto 1918", "72", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "phonix_d1", come = "campo", testo = "Il 128.12 della Flik 30/J a S. Pietro in Campo, estate 1918: bruno a colpi di spugna, i rovesci chiari." },
+  { tipo = "aereo", che = "phonix_d1", come = "volo", testo = "In volo. Una campata sola, montanti inclinati, il radiatore a cassetta sull'ala." },
+  { tipo = "aereo", che = "phonix_d1", come = "motore", testo = "Sei cilindri scoperti e sei scarichi corti. Dai fianchi del muso escono le due canne: le armi stanno sotto il cofano." },
+  { tipo = "aereo", che = "phonix_d1", come = "coda", testo = "La coda è un gran triangolo che comincia a metà fusoliera. Il timone, tondo, scende fin sotto." },
+  { tipo = "aereo", che = "phonix_d1", come = "nudo", testo = "Senza pelle: longheroni, centine, correnti. Le due armi restano nascoste dal cofano, com'era per il pilota." },
+  { tipo = "danno", che = "phonix_d1", come = "acqua", testo = "Forato il radiatore. In piena aria raffredda bene, e si colpisce bene." },
+  { tipo = "danno", che = "phonix_d1", come = "fori", testo = "Dopo un incontro andato male." },
+  { tipo = "cabina", che = "phonix_d1", testo = "L'abitacolo. Fondo e largo lo era; come fosse la tavola è una stima: fotografie non ne abbiamo trovate.", segni = [[0.5, 0.819, "contagiri"], [0.619, 0.819, "altimetro, km"], [0.392, 0.819, "acqua"], [0.31, 0.844, "orologio"], [0.246, 0.874, "benzina"], [0.703, 0.848, "aria"], [0.756, 0.87, "olio"], [0.804, 0.885, "serbatoio di caduta"], [0.5, 0.383, "mirino ad anello"]] },
+  { tipo = "grafico", che = "salita:phonix_d1", testo = "I tempi di salita degli aerei, dai fogli dei dati." },
+]
+vedi = ["phonix_d2", "hiero_200", "schwarzlose", "pilota_au", "picchiata", "assi_austroungarici", "reparti", "aviatik_d1", "albatros_d3_oef153", "confronto_aerei"]
+fonti = [
+  "Their Flying Machines, Phönix D.I/D.II/D.III (Grosz, Haddow e Schiemer; Kondratiev; Keimel; Hauke): flyingmachines.ru/Site2/Crafts/Craft25510.htm",
+  "Wikipedia, Phönix D.I: en.wikipedia.org/wiki/Phönix_D.I",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+La Phönix di Vienna partì dalla fusoliera del Brandenburg D.I e ne buttò via le ali: quelle nuove, coi montanti inclinati, erano di Sparmann. Arrivò al fronte nei primi mesi del 1918. Non era il più veloce né il più agile. Era quello che non si rompeva.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+Dritto. La Flik 30/J lo giudicò «quasi troppo stabile»: si lascia la barra e torna in linea da solo, ma per inclinarlo bisogna insistere, e la risposta arriva un attimo dopo. Conviene togliere barra prima di quanto sembri giusto, o si oltrepassa.
+
+Sale bene, meno dell'Aviatik. In piano fa centosettantotto all'ora: chi vuole andarsene, da un Phönix se ne va.
+"""
+
+[[sezioni]]
+titolo = "Picchiare senza paura"
+testo = """
+Qui si prende la rivincita. L'Aviatik della prima serie, tirato a fondo in velocità, perde le centine; il Phönix esce dalla stessa richiamata intero. Chi lo insegue in picchiata rischia più di lui.
+"""
+
+[[sezioni]]
+titolo = "Le armi che non si toccano"
+testo = """
+Le due mitragliatrici stanno sotto il cofano, ai lati del motore. Se una si inceppa resta inceppata: la culatta è a un metro dalle mani. Raffiche corte, dunque, e quando ne resta una sola conviene pensarci. Nell'estate del 1918 qualche reparto le spostò più in alto; il nostro è quello di prima.
+"""
+
+[[sezioni]]
+titolo = "Guardare fuori"
+testo = """
+Davanti c'è il motore, sopra c'è l'ala con la sua cassetta. L'incavo dell'ala sopra il pilota aiuta verso l'alto. Per vedere davanti si inclina, e col Phönix ci vuole un momento.
+"""
+
+[[sezioni]]
+titolo = "Chi lo ebbe"
+testo = """
+La Flik 60/J di Frank Linke-Crawford lo volò a Grigno e a Feltre nei primi mesi del 1918, e non ne fu contenta: contro Hanriot, SPAD e Sopwith era lento. In maggio passò all'Aviatik. Altri lo tennero fino all'autunno. Parecchi finirono di scorta alle compagnie da ricognizione, e qualcuno portò una macchina fotografica.
+"""
+
+[[sezioni]]
+titolo = "I colori"
+testo = """
+Il 128.12 fu di Roman Schmidt, della Flik 30/J: stella rossa a tre punte dentro una bianca, ruote bianche e azzurre. Una fonte lo data a giugno, un'altra ad agosto. Le tinte vengono da un profilo moderno e da una fotografia in bianco e nero.
+"""
+
+[[sezioni]]
+titolo = "Dove le fonti litigano"
+testo = """
+Il Phönix del rapporto sulle ali che cedevano e del rifiuto della Flik 43/J è il D.II, non questo. La lunghezza è 6,75 o 6,62 metri, il peso a vuoto 716 o 665 chili. Quando la 30/J ricevette i suoi è una stima.
+"""

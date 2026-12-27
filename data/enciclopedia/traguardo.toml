@@ -1,0 +1,43 @@
+titolo = "Il traguardo per le bombe"
+occhiello = "QUANTO PRIMA"
+capitolo = "Bersagli"
+ordine = 54
+dati = [
+  ["Da 1.500 m", "17 secondi di caduta, 23 gradi", "C"],
+  ["Da 3.000 m", "25 secondi di caduta, 17 gradi", "C"],
+  ["Un secondo di ritardo", "36 metri", "C"],
+  ["Forma del traguardo, qui", "un telaio con due fili", "S"],
+]
+viste = [
+  { tipo = "cabina", che = "brandenburg_c1", come = "traguardo", testo = "Quando il bersaglio passa sotto il filo di traverso si sgancia." },
+  { tipo = "cabina", che = "saml_s2", come = "traguardo", testo = "Lo stesso sul SAML." },
+]
+vedi = ["bombardamento", "bombe", "macchina_aerea", "passerella", "retrovie", "osservatore"]
+fonti = [
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+La bomba lasciata da un aereo va avanti con lui. Chi sgancia sopra il bersaglio lo manca di centinaia di metri. Bisogna lasciarla prima, e quanto prima dipende dalla quota e dalla velocità sul terreno.
+"""
+
+[[sezioni]]
+titolo = "Il filo"
+testo = """
+Il traguardo è un filo teso all'angolo giusto. Con vento contrario il terreno passa più piano e il filo va portato indietro; con vento in coda va avanti. Le frecce su e giù lo spostano.
+"""
+
+[[sezioni]]
+titolo = "Errori"
+testo = """
+Dieci per cento di errore sulla velocità fanno sessanta metri da millecinquecento, quasi novanta da tremila. Per questo una passerella larga due metri si attacca in basso, dove però sparano tutti.
+"""
+
+[[sezioni]]
+titolo = "Quanto è vero"
+testo = """
+Che si mirasse con una tabella o un traguardo tarato su quota e velocità è documentato. Com'era fatto quello di questi due aerei non l'ho trovato: quello che vedete è una ricostruzione.
+"""

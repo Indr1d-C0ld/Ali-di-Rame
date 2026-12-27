@@ -1,0 +1,58 @@
+titolo = "Razzi Le Prieur"
+occhiello = "BACCHETTE DI FUOCO CONTRO I PALLONI"
+capitolo = "Armi"
+ordine = 64
+dati = [
+  ["Su uno SPAD VII", "sei, sui montanti", "F"],
+  ["Sul Nieuport 11 di Ancillotto", "otto, contati in fotografia", "F"],
+  ["Polvere nera", "200 g per razzo", "F"],
+  ["Bacchetta", "circa 3 m", "F"],
+  ["Si tira da", "100-150 m, in picchiata", "F"],
+  ["Spinta", "poco meno di un secondo", "S"],
+  ["Peso di sei razzi coi tubi", "circa 10 kg", "S"],
+]
+viste = [
+  { tipo = "aereo", che = "spad7", come = "razzi", testo = "I tubi legati al montante dello SPAD VII, col filo dell'accensione elettrica." },
+  { tipo = "aereo", che = "nieuport11", come = "razzi", testo = "Sul Nieuport 11: quattro tubi per ogni montante a V." },
+  { tipo = "pallone", che = "drachen", come = "razzi", testo = "L'attacco: i razzi partono uno dopo l'altro, e nessuno va proprio diritto." },
+  { tipo = "pallone", che = "drachen", come = "fuoco", testo = "Quando l'idrogeno prende." },
+]
+vedi = ["ancillotto", "nieuport11", "drachen", "incendiaria", "spad7", "carico", "assi_italiani"]
+fonti = [
+  "Il Fronte del Cielo, motivazioni delle medaglie (Venezia, Vicenza, Emilia): ilfrontedelcielo.it",
+  "Wikipedia, Giannino Ancillotto: it.wikipedia.org/wiki/Giannino_Ancillotto",
+  "Wikipedia, Le Prieur rocket (parte tecnica senza fonti proprie): en.wikipedia.org/wiki/Le_Prieur_rocket",
+  "Dossier 30 del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Un tubo di cartone pieno di polvere nera, una punta di legno con una lama triangolare, una bacchetta lunga quanto una stanza. La lama buca la seta, il fuoco che esce dalla coda accende l'idrogeno.
+"""
+
+[[sezioni]]
+titolo = "Come si usano"
+testo = """
+Si scelgono nel foglio di carico, con l'ordine contro il pallone. Il contatto elettrico li accende tutti insieme, ma ogni miccia ci mette il suo tempo: per più di un secondo bisogna restare fermi sul bersaglio. Poi si tira su, e in fretta.
+
+Sbandano. Oltre i duecento metri è fortuna; sotto i cento c'è il pericolo di finire dentro la fiammata.
+"""
+
+[[sezioni]]
+titolo = "Ancillotto"
+testo = """
+Tra il 30 novembre e il 5 dicembre 1917 Giannino Ancillotto, della 77ª squadriglia, ne incendiò tre: a Fossalta, a San Polo e a Rustignè. Volava su un vecchio Nieuport 11 coi razzi. Il terzo pallone lo attraversò mentre bruciava, e tornò con brandelli dell'involucro addosso all'aereo. Ebbe la medaglia d'oro.
+"""
+
+[[sezioni]]
+titolo = "Quando non andava"
+testo = """
+Il 19 novembre 1917, a Soligo, gli SP.3 della 22ª squadriglia partirono coi razzi contro un pallone, e cinque caccia li fermarono. Anche gli austro-ungarici ne usarono, a Sdraussina nel 1916 e a Petrano nel 1917: palloni colpiti, nessuno in fiamme.
+"""
+
+[[sezioni]]
+titolo = "Che cosa è nostro"
+testo = """
+Che lo SPAD VII ne portasse sei è documentato, ma non per un reparto italiano: averli qui è una scelta del simulatore. Per l'Hanriot non abbiamo trovato prove, e non li porta. Spinta, sbandata e probabilità di accendere sono stime. Nel 1918 le pallottole incendiarie li stavano già sostituendo.
+"""

@@ -1,0 +1,34 @@
+titolo = "Benz Bz.IVa"
+occhiello = "SEI CILINDRI IN LINEA, QUATTRO VALVOLE"
+capitolo = "Motori"
+ordine = 40
+dati = [
+  ["Cilindri", "6 in linea", "F"],
+  ["Alesaggio e corsa", "145 × 190 mm", "F"],
+  ["Cilindrata", "18,8 litri", "F"],
+  ["Potenza", "220-228 CV a 1.400 giri", "F"],
+  ["Peso", "370 kg", "F"],
+  ["Valvole", "quattro per cilindro, ad aste e bilancieri", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "brandenburg_c1", come = "muso", testo = "Il muso del Brandenburg: il radiatore a blocco sta sopra il motore, ritto nel vento." },
+  { tipo = "aereo", che = "brandenburg_c1", come = "moto", testo = "Il Benz si scalda. Invio per sentirlo." },
+  { tipo = "danno", che = "brandenburg_c1", come = "olio", testo = "L'olio che esce sporca fianchi, impennaggi e uomini." },
+]
+vedi = ["brandenburg_c1", "austro_daimler", "liquidi"]
+fonti = [
+  "Wikipedia, Benz Bz.IV: en.wikipedia.org/wiki/Benz_Bz.IV",
+  "Wikipedia, Hansa-Brandenburg C.I (da Grosz, Haddow e Schiemer): en.wikipedia.org/wiki/Hansa-Brandenburg_C.I",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Motore tedesco, montato su molti biposto degli Imperi centrali. Quattro valvole per cilindro, due per l'aria e due per lo scarico, servono a riempire e vuotare in fretta più di tre litri di cilindro.
+"""
+
+[[sezioni]]
+titolo = "Sul Brandenburg"
+testo = """
+La fonte principale gli dà 210 cavalli nella serie 169, un'altra 220: il simulatore usa 220. L'acqua passa per un radiatore a blocco montato sopra il motore, in piena aria: raffredda bene, si vede da lontano, e un colpo lì vuota tutto in fretta.
+"""

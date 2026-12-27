@@ -1,0 +1,14 @@
+# Logitech (Saitek) X-55 e X-56 Rhino, manetta. Assi e tasti si contano da uno, come sull'apparecchio.
+nome = "Logitech X-55 e X-56, manetta"
+nota = "Solo il gas: si usa insieme alla barra. Se comanda la leva sbagliata, Invio sulla riga del gas e si muove quella giusta."
+pad = false
+provato = false
+sagoma = "manetta"
+vibrazione = 0.0
+usb = ["0738:a215", "0738:a221"]
+parole = ["rhino throttle", "x-56 rhino throttle", "x-55 rhino throttle"]
+
+[assi]
+manetta = { da = "asse 1 -", zona = 0.03, curva = 0.0, corsa = 1.0 }
+
+[tasti]
