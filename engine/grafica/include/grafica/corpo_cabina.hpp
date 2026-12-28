@@ -22,7 +22,7 @@ public:
     explicit CorpoInCabina(bool austriaca, bool biposto = false, double y_pilota = 0, bool accanto_al_motore = false, bool inglese = false, bool manopole = false) : austriaca_(austriaca), biposto_(biposto), ai_lati_(accanto_al_motore), inglese_(inglese), manopole_(manopole), accanto_(2 * y_pilota) {}   // y_pilota: i due siedono affiancati, ognuno col suo volantino. Altrimenti il biposto austro-ungarico ha il volante, l'italiano la barra
     // dentro(x, y): quel pixel dello schermo è cabina, e può prendere l'ombra del corpo
     void disegna(Pittore& p, const Velivolo& v, const Mani& m, int dx, int dy, double chiaro, const std::vector<std::uint8_t>& pieno, int margine, int largo, int alto);
-    struct Presa { V3 p, asse{0, 0, 1}, avanti{1, 0, 0}; double r = 0.016, chiusa = 1; int pollice = 0; int dove = 0; };   // il pollice: 0 avvolge, 1 cerca il grilletto
+    struct Presa { V3 p, asse{0, 0, 1}, avanti{1, 0, 0}; double r = 0.016, chiusa = 1; int pollice = 0; int dove = 0; double polso = 3.2, indice = -1; };   // il pollice: 0 avvolge, 1 cerca il grilletto
     // chi sta all'arma sul cerchio: due prese negli assi dell'occhio (x avanti, y sinistra, z alto), dentro la scena
     void disegna(Pittore& p, const Velivolo& v, const Pilota& u, int posto, const std::array<Presa, 2>& dove, double preme);
     // la mano che si pulisce gli occhiali sta davanti al parabrezza: chi dipinge il vetro dopo, poi la rimette
@@ -37,6 +37,8 @@ public:
     struct Macchia { int pixel = 0; double x = 0, y = 0; };
     Macchia macchia(int arto) const;
     double stacco(int lato) const;
+    struct Angoli { double polso = 0, gomito = 0, palmo = 0; };       // rad: quanto è piegato il polso in tutto; l'angolo dentro il gomito; il polso verso il dorso (+) o verso il palmo (−)
+    const Angoli& angoli(int lato) const { return angoli_[static_cast<std::size_t>(lato)]; }
     int triangoli() const { return static_cast<int>(tri_.size()); }
 
     enum class Roba : std::uint8_t { pelle, guanto, panno, gambale, fascia, stivale, impugnatura, ferro, ottone, pomello, scarico, soffietto };
@@ -69,6 +71,7 @@ private:
     std::vector<Tacca> tacche_;
     std::array<Presa, 2> ora_{}, da_{};
     std::array<double, 2> passa_{1, 1};
+    std::array<Angoli, 2> angoli_{};
     double volto_ = 0;
     double visto_ = -1;
     std::vector<std::pair<std::int32_t, std::uint8_t>> davanti_;   // pixel e colore del braccio che sale al viso

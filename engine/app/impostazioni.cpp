@@ -60,6 +60,7 @@ const std::vector<Regola>& Impostazioni::tutte() {
         {"vista.aiuto", G::interfaccia, "elenco dei tasti in volo", "In alto a destra, a ogni volo. In volo si accende e si spegne col suo tasto.", 1, 0, 1, 1, "", NO_SI},
         {"vista.numeri", G::interfaccia, "numeri anche in cabina", "Velocità, quota e giri scritti sullo schermo. Allora non c'erano: gli strumenti bastano, finché sono interi.", 0, 0, 1, 1, "", NO_SI},
         {"vista.cronaca", G::interfaccia, "che cosa succede all'aereo", "Le righe in alto a sinistra: che cosa si è rotto, e quando. Spente, bisogna accorgersene.", 1, 0, 1, 1, "", NO_SI},
+        {"vista.segni", G::interfaccia, "segni degli altri per iscritto", "Un compagno indica, un nemico alza le mani: una riga dice che cosa vuol dire. Spenta, bisogna guardare fuori e capirlo.", 1, 0, 1, 1, "", NO_SI},
         {"vista.cartelli", G::interfaccia, "durata dei cartelli", "Quanto restano sullo schermo le frasi brevi e gli annunci della missione.", 100, 50, 300, 25, " %", {}},
         {"vista.obiettivi", G::interfaccia, "avviso degli obiettivi", "Il foglietto che scende quando se ne raggiunge uno. Spento, si contano lo stesso.", 1, 0, 1, 1, "", NO_SI},
     };

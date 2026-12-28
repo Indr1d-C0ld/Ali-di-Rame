@@ -445,6 +445,17 @@ Chi comanda un reparto dice come lavora, da domani: come sempre, spingere, rispa
 
 Radio non ce n'è. In volo `G` apre la lavagna e un numero dà il segnale: con me, all'attacco, attaccate quello, copritemi, cambiate formazione, a casa. Un compagno obbedisce **se ha visto**: in formazione quasi sempre, nella mischia di rado, oltre gli 850 metri mai.
 
+Il segnale si vede: il braccio sinistro lascia il gas e fa il gesto, le ali dondolano, oppure parte una stella dalla pistola Very. Rossa: attacco. Bianca: con me. Verde: a casa. La vedono anche i nemici, e chi non vi aveva visti può scoprirvi. `7` è un saluto con la mano, anche da gregario (`2`).
+
+Anche gli altri si parlano così. Un compagno indica col braccio dove sono i nemici, il pollice verso il motore vuol dire avaria, i nastri ai montanti dicono chi è il capo. Una riga sullo schermo traduce; si spegne in *impostazioni*, *interfaccia*.
+
+## Come ragionano gli altri
+
+- **Scelgono.** Ognuno conosce le figure che la sua mano gli permette, dalla scivolata al tonneau, e le usa secondo quota, velocità, aereo e carattere. Se sbaglia, si vede.
+- **Si coprono.** Il capo sceglie il nemico più isolato, uno resta in quota, chi vede un compagno in difficoltà può andare a liberarlo. Se il capo cade, un altro prende il comando.
+- **Sanno smettere, o no.** Con un nemico battuto c'è chi lo lascia andare, chi lo segue senza sparare, chi continua. Un compagno appena perduto pesa.
+- **Tentano l'atterraggio di fortuna.** Chi è ferito o ha l'aereo che cede cerca un prato. Può andare male, come a voi.
+
 ![In volo, la lavagna dei segnali](carriera_lavagna.png)
 
 # I duelli
@@ -591,7 +602,7 @@ Sono quelli di serie. Restano fissi `Esc`, `Invio`, le cifre, `F1`, `F2`, `F4`, 
 | `Backspace` due volte | ci si lancia, dove c'è il paracadute |
 | `U` | lampada sugli strumenti |
 | `J` | carta sul ginocchio |
-| `G`, poi 1–6 | segnali alla pattuglia |
+| `G`, poi 1–7 | segnali alla pattuglia |
 | `L`, `P` | si torna a casa; pilota automatico |
 | `,` e `.` | tempo più lento, più svelto |
 | `N`, `H` | numeri; elenco dei tasti |

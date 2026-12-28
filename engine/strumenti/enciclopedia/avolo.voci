@@ -119,7 +119,7 @@ D: Il carrello cede a | 4,2 m/s di discesa, HD.1 | S
 D: SAML | 3,6 m/s | S
 V: danno | hanriot_hd1 | pancia | L'Hanriot tocca terra senza carrello.
 V: danno | brandenburg_c1 | pancia | Il Brandenburg fa lo stesso.
-R: fuoco struttura liquidi elica san_luca
+R: vinti fuoco struttura liquidi elica san_luca
 F: mod doss
 # 
 Quasi ogni aereo colpito può ancora atterrare, se chi lo guida accetta presto l'idea.
@@ -133,6 +133,9 @@ Nel simulatore lo fanno tutti, i vostri compagni e gli altri. Anche l'automatico
 Senza una ruota si tiene su quell'ala finché c'è velocità, poi l'aereo gira da quella parte. Senza carrello la pancia fa da freno: l'elica si spezza, la fusoliera striscia, di solito ci si alza in piedi. Senza alettoni si vira col piede. Senza equilibratore si sale e si scende col gas.
 # Dove
 Il granoturco frena bene. Un campo arato di traverso rovescia. I filari di viti hanno pali e fili di ferro. La ghiaia del Piave sembra liscia e non lo è.
+# L'ultima spiaggia
+Chi è ferito, o sente l'aereo cedere, si chiede se arriverà alle proprie linee. Se la risposta è no, lascia lo scontro e cerca un prato, anche dalla parte sbagliata: vuol dire prigionia. Lo fanno anche i nemici e i vostri compagni.
+Non sempre va bene. Il terreno, il fuoco e le ferite sono per loro quelli che sono per voi, e qualcuno in quel prato ci muore.
 
 @@ suono | Quello che si sente | MOTORE, FILI, COLPI | Volo e danni | 60
 D: Scarico, HD.1 in crociera | 110 dB all'orecchio | C
@@ -183,4 +186,25 @@ Finita la missione si torna al tavolo. La carta mostra il volo intero; dove è s
 Quota, velocità, giri, carico, colpi sparati e ricevuti, pezzi perduti e perché. Ogni caduta ha una causa scritta: il rapporto serve a trovarla.
 # Tenerlo
 S salva il volo e la cartolina nella cartella di chi gioca. Un volo salvato si può riaprire.
+
+@@ acrobazia | Le figure | IMMELMANN, LOOPING, ROVESCIATA | Volo e danni | 35
+D: Looping, velocità d'ingresso | un quarto più del normale | F
+D: Vite, per gli allievi | mai sotto i 600 metri | F
+D: La più difficile | il tonneau | S
+V: danno | hanriot_hd1 | looping | Il looping: si picchia per prendere velocità, poi si tira senza strappare.
+V: danno | spad7 | Immelmann | L'Immelmann del 1918: una salita stretta, e in cima tutto piede.
+V: danno | hanriot_hd1 | rovesciata | La rovesciata: mezzo giro sull'asse, poi giù.
+V: danno | sopwith_camel | tonneau | Il tonneau, col motore acceso.
+V: danno | albatros_d3_oef153 | scivolata | La scivolata: si scende di fianco senza prendere velocità.
+R: vite picchiata struttura duello segnali
+F: z23 z24 z25 z26
+# 
+Le figure si imparavano in alto, una alla volta, e non tutti le imparavano. Cavara racconta che i piloti se le scambiavano come segreti.
+# Quelle che servivano
+L'Immelmann serve contro chi insegue alla stessa altezza: si sale girando, e ci si ritrova dietro di lui e più in alto. La vite è un modo rapido di scendere e di togliersi di mezzo. Con uno in coda, Bishop si rovesciò con mezzo looping e l'altro gli passò sotto.
+La rovesciata cambia direzione in poco spazio e costa quota. Del tonneau il manuale del 1918 insegna i comandi, non l'uso.
+# Un nome cambiato
+Oggi si chiama Immelmann un mezzo looping con mezzo tonneau in cima. Nel manuale del 1918 è una virata in salita, finita col piede.
+# Nel simulatore
+Gli avversari e i compagni le fanno con gli stessi comandi che avete voi, sulla stessa fisica. Ognuno conosce quelle che la sua mano gli permette. Chi ne prova una troppo grande per lui la sbaglia, e si vede.
 

@@ -63,13 +63,16 @@ void Sortita::veste(Volante& k, int persona, int dietro, Scena& z) {
 void Sortita::vesti(Volante& k, const Persona& p, const Persona* o) {
     auto vale = [](const Persona& q, double dote) { return std::clamp(dote * (0.42 + 0.58 * q.esperienza) * (1 - 0.28 * liscio(0.35, 1.0, q.fatica)) * 1.12, 0.04, 0.98); };
     k.a.bravura = p.mano(), k.a.tempra = {vale(p, p.indole.mira), vale(p, p.indole.guida), vale(p, p.indole.occhi), p.indole.coraggio};
-    k.a.prudenza = std::clamp(0.15 + 0.8 * p.indole.prudenza, 0.1, 0.95), k.occhi = k.a.tempra.occhi, k.disciplina = p.indole.disciplina;
+    k.a.prudenza = std::clamp(0.15 + 0.8 * p.indole.prudenza, 0.1, 0.95), k.occhi = k.a.tempra.occhi, k.disciplina = k.a.disciplina = p.indole.disciplina;
     if (k.a.pazienza < 1e8) k.a.pazienza *= 0.65 + 0.7 * p.indole.coraggio;
     k.r.nervi = std::clamp(0.15 + 0.55 * p.indole.coraggio + 0.25 * p.esperienza, 0.1, 0.95);
     if (o) k.m.bravura = 0.8 * vale(*o, o->indole.mira) + 0.1, k.occhi = std::max(k.occhi, 0.9 * vale(*o, o->indole.occhi));
     // la maniera: quello che dicono le fonti, e per gli altri un'ombra del carattere
     k.a.maniera.alto = p.maniera.alto >= 0 ? p.maniera.alto : 0.35 * liscio(0.50, 0.90, p.indole.prudenza);
     k.a.maniera.vicino = p.maniera.vicino >= 0 ? p.maniera.vicino : 0.35 * liscio(0.55, 0.95, p.indole.coraggio);
+    // quanto infierisce su chi è già vinto: lo dicono le fonti di pochissimi; per gli altri il carattere, e una parte che non si spiega [S]
+    const double suo = static_cast<double>((static_cast<unsigned>(p.id) * 2654435761u) >> 16 & 1023u) / 1023.0;
+    k.a.accanimento = p.maniera.accanito >= 0 ? p.maniera.accanito : std::clamp(0.02 + 0.28 * p.indole.coraggio + 0.25 * (1 - p.indole.disciplina) + 0.42 * suo - 0.12 * p.indole.prudenza, 0.0, 0.95);
     k.a.maniera.sole = p.maniera.sole >= 0 ? p.maniera.sole : 0.35 * liscio(0.55, 0.90, p.esperienza);
 }
 

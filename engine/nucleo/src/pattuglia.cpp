@@ -168,7 +168,8 @@ bool Sortita::tiene_il_posto(Scena& z, Volante& k, Velivolo& v) {
     double lascia = 2300 - 1500 * k.disciplina;             // a giudizio suo: chi è indisciplinato parte prima
     if (k.segnale == Segnale::seguitemi) lascia = 420 + 500 * (1 - k.disciplina);
     if (k.segnale == Segnale::attaccate || k.segnale == Segnale::quello) lascia = 6000;
-    if (k.segnale == Segnale::copritemi) {                  // resta su, e scende solo su chi si mette in coda al capo
+    const bool copre = k.segnale == Segnale::copritemi || (k.segnale == Segnale::nessuno && k.parte == Parte::copre);      // l'ha chiesto chi gioca, o tocca a lui (tattica.cpp)
+    if (copre) {                  // resta su, e scende solo su chi si mette in coda al capo
         lascia = 0;
         if (k.preda >= 0 && norma(z.corpi[S(k.preda)].pos - capo.pos) < 520) lascia = 1500;
     }
@@ -178,7 +179,7 @@ bool Sortita::tiene_il_posto(Scena& z, Volante& k, Velivolo& v) {
         return true;
     }
     V3 s = posto_in(schiera_, k.posto);
-    if (k.segnale == Segnale::copritemi) s = V3{-160, s.y * 0.8, 240 + 20.0 * k.posto};
+    if (copre) s = V3{-160, s.y * 0.8, 240 + 20.0 * k.posto};
     v.comandi = segue(z, k, v, capo, s), v.comandi.fuoco = false;
     return true;
 }
@@ -191,6 +192,7 @@ std::string Sortita::segnala(Scena& z, Segnale che, Schiera nuova) {
     if (z.t < muto_) return "";
     if (che == Segnale::nemici) {                           // anche un gregario può battere le ali
         muto_ = z.t + 4;
+        accenna(z, 0, Gesto::ali, 2.7);
         int m = -1;
         double d = 5200;
         for (const auto& k : chi_) {
@@ -231,6 +233,11 @@ std::string Sortita::segnala(Scena& z, Segnale che, Schiera nuova) {
         if (m < 0) return "indicate, ma non c'è nessuno da attaccare";
     }
     ++condotta_.dati;
+    if (che == Segnale::seguitemi || che == Segnale::a_casa) z.spara_stella(io, che == Segnale::a_casa ? 2 : 1);
+    if (che == Segnale::attaccate) accenna(z, 0, Gesto::ali, 2.7);
+    else if (che == Segnale::quello) accenna(z, 0, Gesto::indica, 2.6, unita(z.corpi[S(m)].pos - io.pos));
+    else if (che == Segnale::copritemi) accenna(z, 0, Gesto::alto, 2.6);
+    else accenna(z, 0, Gesto::braccio, 2.6);
     if (che == Segnale::seguitemi) schiera_ = nuova;
     int vivi = 0, visti = 0;
     for (auto& k : chi_) {
@@ -241,6 +248,7 @@ std::string Sortita::segnala(Scena& z, Segnale che, Schiera nuova) {
         const bool mischia = k.preda >= 0 && k.combattuto && norma(z.corpi[S(k.preda)].pos - v.pos) < 700;
         if (d > SI_VEDE || z.caso.uniforme() > (mischia ? 0.12 + 0.38 * k.disciplina : 0.88 + 0.12 * k.disciplina)) continue;
         ++visti, k.segnale = che;
+        if (!mischia) accenna(z, k.corpo, Gesto::ali, 1.4 + 0.5 * z.caso.uniforme());         // ha capito
         if (che == Segnale::quello) k.preda = m, k.indicata = m, k.visto = z.t, k.fino_a = z.t + 40;
         if (che == Segnale::seguitemi || che == Segnale::copritemi) k.indicata = -1;
     }
@@ -250,6 +258,22 @@ std::string Sortita::segnala(Scena& z, Segnale che, Schiera nuova) {
     if (!visti) return che_ + ": non vi ha visto nessuno";
     if (visti == vivi) return che_ + (vivi == 1 ? ": dondola le ali, ha capito" : ": dondolano le ali, hanno capito tutti");
     return che_ + ": hanno capito in " + std::to_string(visti) + " su " + std::to_string(vivi);
+}
+
+std::string Sortita::saluta(Scena& z) {
+    const auto& io = z.corpi[0];
+    accenna(z, 0, Gesto::saluto, 2.6);
+    std::string r = "salutate: nessuno è abbastanza vicino per vedervi";
+    double d = 260;
+    for (const auto& k : chi_) {
+        const auto& v = z.corpi[S(k.corpo)];
+        if (v.lontano || v.a_terra || !v.comandabile() || norma(v.pos - io.pos) >= d || k.a.fa == Avversario::Fa::schiva || k.a.impegnato()) continue;
+        if (!k.nostro && (k.preda == 0 || k.a.fa == Avversario::Fa::spara)) continue;                  // con chi ci sta sparando non ci si saluta
+        d = norma(v.pos - io.pos);
+        accenna(z, k.corpo, Gesto::saluto, 2.8);
+        r = (k.persona >= 0 && fronte ? fronte->persona(k.persona)->cognome() : std::string(k.nostro ? "il compagno" : "l'altro")) + " risponde al saluto";
+    }
+    return r;
 }
 
 // Ogni secondo: chi è al suo posto, chi manca, e se il capo è ancora lì

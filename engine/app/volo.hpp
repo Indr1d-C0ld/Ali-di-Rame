@@ -40,7 +40,7 @@ struct Tasti {                     // ciò che il giocatore tiene premuto
     double mira_x = 0, mira_y = 0; // rad: di quanto il topo ha spostato l'arma dell'osservatore dall'ultimo passo; a sinistra e in alto positivi
 };
 struct Preferenze {                // quello che chi gioca ha scelto nelle impostazioni
-    bool torna_vero = true, aiuto = true, numeri = false, cronaca = true;
+    bool torna_vero = true, aiuto = true, numeri = false, cronaca = true, segni = true;
     int corsa_max = 8, avversario = 1;
     Regole regole;             // il grado di difficoltà (nucleo/grado.hpp)
     double cartelli = 1, barra = 1, ritmo = 1;     // quanto durano le frasi; quanto è svelta la barra coi tasti; la velocità di gioco

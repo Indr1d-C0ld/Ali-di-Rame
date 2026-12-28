@@ -1,0 +1,50 @@
+titolo = "Chi è già vinto"
+occhiello = "FINIRLO, SEGUIRLO, LASCIARLO ANDARE"
+capitolo = "Uomini"
+ordine = 80
+dati = [
+  ["Una regola uguale per tutti", "non risulta", "F"],
+  ["Per accorgersi che è finita", "da mezzo secondo a poco più di uno", "S"],
+]
+viste = [
+  { tipo = "danno", che = "albatros_d3_oef153", come = "resa", testo = "Le mani alzate: da lontano non si vedono." },
+  { tipo = "danno", che = "hanriot_hd1", come = "pancia", testo = "Chi arriva a terra intero, per quel giorno ha finito." },
+]
+vedi = ["duello", "atterraggio_emergenza", "segnali", "assi_italiani", "corpo"]
+fonti = [
+  "O. Boelcke, An Aviator's Field Book, 1917: gutenberg.org/ebooks/30011",
+  "M. von Richthofen, Der rote Kampfflieger, 1917: gutenberg.org/ebooks/24572",
+  "W. A. Bishop, Winged Warfare, 1918: gutenberg.org/ebooks/75637",
+  "Avvenire, 29 dicembre 2023, su Francesco Baracca",
+  "Dossier del progetto, docs/ricerca/50_piloti.md",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Un aereo plana senza motore, o cade avvitandosi, o il pilota alza le mani. Che cosa fa chi gli sta dietro? Dipende da chi è, e da com'è andata fino a quel momento.
+"""
+
+[[sezioni]]
+titolo = "Che cosa scrissero"
+testo = """
+Nel luglio 1915 Boelcke non è sicuro che l'avversario stia cadendo. Quello fa un gesto che sembra una resa, e l'osservatore di Boelcke spara ancora trenta o quaranta colpi.
+
+Richthofen insegue Hawker fino a terra senza smettere di sparare. Un'altra volta costringe a scendere un aereo in fiamme invece di finirlo, per pietà. Più tardi scrive di non conoscere più perdono. È sempre lo stesso uomo.
+
+Bishop segue un nemico in vite perché sospetta un trucco. Però la sua squadriglia si fa un punto d'onore di non abbattere un vecchio biposto innocuo.
+"""
+
+[[sezioni]]
+titolo = "Sul nostro fronte"
+testo = """
+Di Baracca si racconta che parlava coi prigionieri e che volò senza sparare perché gli avversari potessero gettare una corona per i loro caduti. Lo riferisce un articolo recente: gli originali non li abbiamo visti. Di quasi tutti gli altri, su questo, non sappiamo niente.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+C'è chi lascia andare, chi segue giù senza sparare per esserne sicuro, chi continua. Contano il carattere, un compagno appena perduto, una mischia troppo lunga. Vale per nemici e compagni, e con le stesse regole: anche voi potete essere lasciati andare, o no.
+
+Se chi cadeva si riprende, si ricomincia.
+"""

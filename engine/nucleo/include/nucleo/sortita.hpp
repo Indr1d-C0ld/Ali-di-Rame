@@ -131,7 +131,8 @@ public:
 
     Avieri avieri;
     int base = -1;                             // il nostro campo
-    std::string dice;                          // da mostrare una volta
+    std::string dice;
+    bool segni_scritti = true;     // impostazione: i segni degli altri anche per iscritto                          // da mostrare una volta
     std::vector<Fatto> fatti;                  // da scrivere nel registro
     int tappa = 0;                             // la prossima
     bool a_casa = false;                       // la rotta è finita: si torna
@@ -204,6 +205,9 @@ public:
     std::vector<Compagno> compagni(const Scena& z) const;
     std::string segnala(Scena& z, Segnale che, Schiera nuova = Schiera::cuneo);     // quel che si legge: chi ha visto, e chi no
     Schiera schiera() const { return schiera_; }
+    struct Tattica { int attacchi = 0, coperture = 0, esche = 0, soccorsi = 0, raccolte = 0, successioni = 0, rese = 0, ripieghi = 0; };      // quante volte: per il rapporto e per le prove
+    const Tattica& tattica() const { return tattica_; }
+    std::string saluta(Scena& z);              // la mano a chi vola accanto
     const Condotta& condotta() const { return condotta_; }
     int capo_pattuglia() const;                // il corpo di chi ci guida; −1: nessuno, o noi
 
@@ -212,6 +216,7 @@ public:
     int preda() const { return preda_; }
 
 private:
+    enum class Parte : std::uint8_t { libero, copre, esca, soccorre };         // che cosa gli tocca nello scontro (tattica.cpp)
     enum class Ruolo_ : std::uint8_t { caccia, gregario, ricognitore, pattuglia };   // pattuglia: il capo di un volo del giorno; ha la sua rotta, e combatte se gli conviene
     struct Volante {
         int corpo = 0;
@@ -240,6 +245,12 @@ private:
         Segnale segnale = Segnale::nessuno;    // l'ultimo ordine che ha visto
         int indicata = -1;                     // chi gli è stato indicato
         double fino_a = 0;
+        Parte parte = Parte::libero;
+        bool schierata = false, aspetta_esca = false, finito_capo = false, salutato = false;       // di chi comanda: ha dato l'attacco; aspetta che abbocchino
+        double lasciati = 0, riposa = 0;       // riposa: dopo un soccorso, prima di un altro
+        bool arreso = false, ripiegato = false, pianto = false;        // ha alzato le mani; ha scelto di scendere; i suoi l'hanno visto cadere
+        int risparmiato = -1;                  // chi ha lasciato andare
+        int annunciata = -1;                   // il nemico che ha già segnalato
     };
     struct Ondata { double raggio = 5000; V3 dove; int quanti = 1; double bravura = 0.6; bool fatta = false; };
     std::vector<Volante> chi_;
@@ -248,8 +259,15 @@ private:
     bool radunata_ = false;
     Schiera schiera_ = Schiera::cuneo;
     Condotta condotta_;
+    Tattica tattica_;
     double muto_ = -1;                         // un segnale alla volta
     Volante* volante(int corpo);
+    double pensa_ = 0, detto_ = -1e9;
+    void accenna(Scena& z, int corpo, Gesto g, double dura, V3 dove = {1, 0, 0});
+    void dondola(Scena& z) const;
+    bool vivo(const Scena& z, const Volante& k) const;
+    void pensa_squadre(Scena& z);
+    bool fa_la_sua_parte(Scena& z, Volante& k, Velivolo& v);
     bool in_pattuglia(const Volante& k) const;
     int pattuglia_in_volo() const;
     void raduna(Scena& z);
@@ -362,6 +380,7 @@ private:
     bool croce_ = false, croce_mezzo_ = false, croce_casa_ = false;
     void guarda_croci(const Scena& z);
     void dillo(std::string s) { dice = std::move(s); }
+    void traduci(std::string s) { if (segni_scritti) dillo(std::move(s)); }     // un gesto messo in parole: chi vuole se lo legge da sé, guardando fuori
     void osservatore(std::string s) { dice = (aereo_solitario(ordine.aereo) ? "fra voi: «" : "l'osservatore: «") + std::move(s) + "»"; }
     bool ci_vede(const Scena& z) const;        // l'osservatore è in sé e non si è dentro una nube
     void fotografa(Scena& z);

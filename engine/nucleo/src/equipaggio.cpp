@@ -134,7 +134,7 @@ Comandi Ricognitore::comanda(const Velivolo& io, Scena& s, int minaccia) {
     for (const auto& p : io.parti)
         if (p.tipo == Tipo::ala) male += !p.attiva ? 1.0 : 0.3 * (1 - p.giunto.vivo[0] * p.sano);
     if (io.fuoco_massimo() > 0.12) diventa(Fa::spegne);
-    else if (spento) { if (fa != Fa::atterra) diventa(Fa::atterra), vola_.prua = a.prua; }
+    else if (spento || fa == Fa::atterra || (fa != Fa::spegne && ripiego.pensa(io, s, male, nervi, 1 - nervi))) { if (fa != Fa::atterra) diventa(Fa::atterra), vola_.prua = a.prua; }
     else if (fa == Fa::spegne) diventa(Fa::rientra);
     else if (fa == Fa::va && (finito() || male > 0.4 + 0.6 * nervi)) diventa(Fa::rientra);
     Comandi c;
@@ -146,7 +146,7 @@ Comandi Ricognitore::comanda(const Velivolo& io, Scena& s, int minaccia) {
         if (alto < 110) c = vola_.atterra(io, terra), c.benzina = false;
         return suoi(c);
     }
-    if (fa == Fa::atterra) return suoi(vola_.plana(io, s, base));
+    if (fa == Fa::atterra) return c = vola_.plana(io, s, base), ripiego.mano(io, alto, 0.35 + 0.6 * nervi, c), suoi(c);
     // chi lo insegue: prima si dà il tiro all'osservatore, poi si pensa a casa
     const bool addosso = minaccia >= 0 && minaccia < static_cast<int>(s.corpi.size()) && norma(s.corpi[S(minaccia)].pos - io.pos) < 480;
     if (addosso && fa == Fa::va && norma(s.corpi[S(minaccia)].pos - io.pos) < 330) diventa(Fa::scappa);

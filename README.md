@@ -13,16 +13,16 @@ Simulatore di volo della Grande Guerra sul **fronte italiano**, 1917–1918. C++
 
 ## Scaricare e installare
 
-Versione **2.2.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
+Versione **2.3.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
 
 | Sistema | File | Che cosa fare |
 |---|---|---|
-| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-2.2.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
-| Debian 13 e derivate, amd64 | `ali-di-rame_2.2.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
-| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-2.2.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
+| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-2.3.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
+| Debian 13 e derivate, amd64 | `ali-di-rame_2.3.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
+| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-2.3.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
 
 ```bash
-sudo apt install ./ali-di-rame_2.2.0_amd64.deb
+sudo apt install ./ali-di-rame_2.3.0_amd64.deb
 ```
 
 - Bastano tastiera e mouse; joystick e gamepad si configurano con F2. La rete non serve mai.
@@ -89,6 +89,12 @@ sudo apt install ./ali-di-rame_2.2.0_amd64.deb
   ![Il foglio Bollettini dell'albo: il 23 giugno 1918 visto dalle due parti, e accanto i numeri del registro](docs/immagini/albo_bollettini.png)
 - **La carriera** (F5, dalla scrivania): ci si presenta a un reparto vero, in un giorno vero, da gregario. Gradi, medaglie, incarichi, licenze e trasferimenti arrivano con la posta; libretto di volo e statistiche si riempiono da soli. In officina ogni aereo del reparto ha le sue ore, le sue toppe e i suoi giorni di riparazione; chi comanda decide se il reparto spinge, risparmia, resta a terra o addestra i nuovi. Sei carriere, destino clemente o com'era davvero.
 - **La pattuglia**: da gregario si sta al proprio posto dietro al capo; col grado si scelgono compagni e formazione e si comanda in volo con la lavagna dei segnali (G). Un ordine vale se chi vola accanto lo vede.
+- **Piloti che scelgono**: ognuno confronta le mosse che conosce, dalla virata all'Immelmann, secondo mano, esperienza, carattere, aereo e quota. Le figure sono comandi veri sulla fisica vera: chi non è capace le sbaglia. In squadra c'è chi attacca il più isolato, chi copre in alto, chi va a liberare un compagno, e un vice se il capo cade ([dossier 50](docs/ricerca/50_piloti.md)).
+- **Segnali che si vedono**: ali che dondolano, braccia che indicano, stelle Very, i nastri del capo. Li fate anche voi, col vostro braccio.
+- **Chi è già vinto**: c'è chi lo lascia andare, chi lo segue giù senza sparare, chi continua a colpirlo. Viene dalle memorie dei piloti, che su questo non andavano d'accordo.
+- **L'ultima spiaggia**: anche nemici e compagni, feriti o con l'aereo che cede, tentano un atterraggio di fortuna. Il terreno per loro è lo stesso che per voi, e può finire male.
+
+  ![Un compagno indica col braccio teso dove sono i nemici](docs/immagini/gesto_indica.png)
 - **L'aereo personale**: emblema, colore, fascia e muso, per chi ha cinque vittorie o una pattuglia. Il segno compare anche in volo.
 - **124 obiettivi**, ognuno con la sua icona in pixel art e l'avviso in gioco.
 - **I duelli** (F3): quattordici scontri veri del 1917 e 1918, dai tre palloni di Ancillotto all'ultimo volo di Baracca, da rivolare dal posto di quasi tutti quelli che c'erano, da una parte e dall'altra. Ogni pagina dice che cosa viene dalle fonti e che cosa è stimato; com'era andata si legge dopo.
@@ -155,6 +161,7 @@ sudo apt install ./ali-di-rame_2.2.0_amd64.deb
 | ![](docs/immagini/terra_casa.png) Un rustico: prende, si buca, crolla, resta nero | ![](docs/immagini/terra_notte.png) Un fusto che cede, di notte |
 | ![](docs/immagini/carriera_obiettivi.png) Gli obiettivi | ![](docs/immagini/carriera_lavagna.png) In volo, la lavagna dei segnali alla pattuglia |
 | ![](docs/immagini/armi_vampa_notte.png) Un colpo di Vickers nella notte: la vampa accende tutto l'abitacolo | ![](docs/immagini/armi_manovella.png) L'arma è inceppata: la mano è sulla manovella |
+| ![](docs/immagini/gesto_cabina.png) Lo stesso segno, fatto da voi | ![](docs/immagini/figura_looping.png) Un looping, dal libro di bordo |
 | ![](docs/immagini/duelli.png) Gli scontri veri | ![](docs/immagini/sfida.png) La sfida libera |
 | ![](docs/immagini/duello_rapporto.png) Il rapporto: com'è andata, e come andò allora | ![](docs/immagini/insegne.png) I segni personali |
 | ![](docs/immagini/saml_s2.png) SAML S.2 | ![](docs/immagini/brandenburg_c1.png) Hansa-Brandenburg C.I |
@@ -285,7 +292,7 @@ Questi sono i tasti di serie. Si cambiano con F10, foglio Tastiera; fissi restan
 | mouse, dal posto dietro | si punta l'arma, si guarda dal foro; tasto sinistro: fuoco; tasto destro tenuto giù: si guarda altrove |
 | Q E X Z, Maiusc | la testa: sinistra, destra, dietro, in alto; gli strumenti |
 | J | carta sul ginocchio |
-| G, poi 1–6 | in missione: la lavagna dei segnali alla pattuglia |
+| G, poi 1–7 | in missione: la lavagna dei segnali alla pattuglia |
 | L, P | si torna a casa; pilota automatico |
 | virgola e punto | tempo più lento e più svelto |
 | Invio, R | rapporto, da capo |
@@ -414,11 +421,11 @@ engine/build/ali-di-rame --rapporto volo.volo
 | `engine/strumenti/enciclopedia/foto.py <originali> <cartella>` | dalle foto d'archivio alle stampe del libro, coi crediti (vuole Pillow) |
 | `engine/strumenti/enciclopedia/riprendi.py` | il contrario: dalle pagine corrette ai testi `.voci` |
 | `tools/suoni.py <raccolta> data/suoni` | dalle riprese originali ai campioni del gioco (vuole numpy, scipy) |
-| `build/prove` | 502 prove automatiche (`engine/prove.sh`) |
+| `build/prove` | 511 prove automatiche (`engine/prove.sh`) |
 
 ## Quanto è vero
 
-I dati stanno in `data/`, in file TOML che si leggono e si cambiano. Ogni valore porta il segno **[F]** fonte, **[C]** calcolato, **[S]** stima dichiarata. Le fonti sono nei dossier: [aerei e contraerea](docs/ricerca/01_primi_due_caccia_e_flak.md), [mezzi e uomini](docs/ricerca/02_mezzi_di_terra_e_uomini.md), [danno, cabine e teatro](docs/ricerca/03_danno_cabine_rapporto.md), [suono](docs/ricerca/04_suono.md), [sortita](docs/ricerca/05_sortita.md), [balistica e materiali](docs/ricerca/07_balistica_materiali.md), [meteo](docs/ricerca/08_meteo.md), [assi, gradi, tattiche](docs/ricerca/09_assi_gradi_tattiche.md), [altri aerei ed equipaggi](docs/ricerca/10_aerei_equipaggi.md), [reparti](docs/ricerca/11_reparti_ricognizione_bombardamento.md), [il fronte vivo](docs/ricerca/12_fronte_vivo.md), [osservatore, lastre, retrovie](docs/ricerca/13_osservatore_lastre_retrovie.md), [notte e informatori](docs/ricerca/14_notte_informatori.md), [il Caproni](docs/ricerca/15_caproni.md), [Brandenburg notturno](docs/ricerca/16_brandenburg_notturno.md), [Aviatik D.I](docs/ricerca/17_aviatik_d1.md), [UFAG C.I](docs/ricerca/18_ufag_c1.md), [SPAD VII](docs/ricerca/19_spad7.md), [Phönix](docs/ricerca/20_phonix_d1.md), [assi e duelli](docs/ricerca/21_assi_e_duelli.md), [Sopwith Camel](docs/ricerca/22_sopwith_camel.md), [carriera e obiettivi](docs/ricerca/23_carriera_obiettivi.md), [armi e spari](docs/ricerca/24_armi_e_spari.md), [effetti a terra](docs/ricerca/25_effetti_a_terra.md), [carico e peso](docs/ricerca/26_carico_e_peso.md), [Phönix C.I](docs/ricerca/27_phonix_c1.md), [SPAD XIII](docs/ricerca/28_spad13.md), [che cosa manca al fronte](docs/ricerca/29_mezzi_mancanti.md), [armi personali e razzi](docs/ricerca/30_armi_personali_e_razzi.md), [Phönix D.II](docs/ricerca/31_phonix_d2.md), [ambulanze e ospedali](docs/ricerca/32_sanita.md), [Nieuport 11 e Ancillotto](docs/ricerca/33_nieuport11.md), [guerra a terra](docs/ricerca/34_guerra_a_terra.md), [comandi](docs/ricerca/35_comandi.md), [la linea che si muove](docs/ricerca/36_linea_mobile.md), [reparti tedeschi](docs/ricerca/46_reparti_tedeschi.md), [rilievo](docs/ricerca/47_rilievo.md), [passo, spari e lavori in corso](docs/ricerca/48_dopo_il_trailer.md), [crateri](docs/ricerca/49_crateri.md).
+I dati stanno in `data/`, in file TOML che si leggono e si cambiano. Ogni valore porta il segno **[F]** fonte, **[C]** calcolato, **[S]** stima dichiarata. Le fonti sono nei dossier: [aerei e contraerea](docs/ricerca/01_primi_due_caccia_e_flak.md), [mezzi e uomini](docs/ricerca/02_mezzi_di_terra_e_uomini.md), [danno, cabine e teatro](docs/ricerca/03_danno_cabine_rapporto.md), [suono](docs/ricerca/04_suono.md), [sortita](docs/ricerca/05_sortita.md), [balistica e materiali](docs/ricerca/07_balistica_materiali.md), [meteo](docs/ricerca/08_meteo.md), [assi, gradi, tattiche](docs/ricerca/09_assi_gradi_tattiche.md), [altri aerei ed equipaggi](docs/ricerca/10_aerei_equipaggi.md), [reparti](docs/ricerca/11_reparti_ricognizione_bombardamento.md), [il fronte vivo](docs/ricerca/12_fronte_vivo.md), [osservatore, lastre, retrovie](docs/ricerca/13_osservatore_lastre_retrovie.md), [notte e informatori](docs/ricerca/14_notte_informatori.md), [il Caproni](docs/ricerca/15_caproni.md), [Brandenburg notturno](docs/ricerca/16_brandenburg_notturno.md), [Aviatik D.I](docs/ricerca/17_aviatik_d1.md), [UFAG C.I](docs/ricerca/18_ufag_c1.md), [SPAD VII](docs/ricerca/19_spad7.md), [Phönix](docs/ricerca/20_phonix_d1.md), [assi e duelli](docs/ricerca/21_assi_e_duelli.md), [Sopwith Camel](docs/ricerca/22_sopwith_camel.md), [carriera e obiettivi](docs/ricerca/23_carriera_obiettivi.md), [armi e spari](docs/ricerca/24_armi_e_spari.md), [effetti a terra](docs/ricerca/25_effetti_a_terra.md), [carico e peso](docs/ricerca/26_carico_e_peso.md), [Phönix C.I](docs/ricerca/27_phonix_c1.md), [SPAD XIII](docs/ricerca/28_spad13.md), [che cosa manca al fronte](docs/ricerca/29_mezzi_mancanti.md), [armi personali e razzi](docs/ricerca/30_armi_personali_e_razzi.md), [Phönix D.II](docs/ricerca/31_phonix_d2.md), [ambulanze e ospedali](docs/ricerca/32_sanita.md), [Nieuport 11 e Ancillotto](docs/ricerca/33_nieuport11.md), [guerra a terra](docs/ricerca/34_guerra_a_terra.md), [comandi](docs/ricerca/35_comandi.md), [la linea che si muove](docs/ricerca/36_linea_mobile.md), [reparti tedeschi](docs/ricerca/46_reparti_tedeschi.md), [rilievo](docs/ricerca/47_rilievo.md), [passo, spari e lavori in corso](docs/ricerca/48_dopo_il_trailer.md), [crateri](docs/ricerca/49_crateri.md), [piloti, figure e segnali](docs/ricerca/50_piloti.md).
 
 - **Tarati** sui dati storici: velocità massima, carichi di rottura, velocità di picchiata. Coincidono perché li imponiamo.
 - **Controllati**: massa, superficie e tempi di salita, entro il 15 %. Fa eccezione l'Aviatik, che ai primi mille metri arriva venti secondi dopo quello vero.

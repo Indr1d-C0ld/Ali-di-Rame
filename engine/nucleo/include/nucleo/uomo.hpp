@@ -86,6 +86,7 @@ public:
     int mezzo = -1, posto = -1;    // indice nella scena e posto occupato
     Intento da_fuori;              // l'intento che il mezzo gli assegna (ruolo, sedile), mondo
     V3 vel_mezzo;
+    int gesto = 0;                 // la sinistra: 0 chiusa a mezzo su quello che tiene, 1 aperta, 2 l'indice teso, 3 a pugno
     int in_mano = 0;               // 0 niente, 1 granata, 2 granata con la spoletta in mano a chi la gradua
     // --- che cosa vede ---
     V3 guarda;                     // punto da tenere d'occhio

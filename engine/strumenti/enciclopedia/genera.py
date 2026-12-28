@@ -66,6 +66,15 @@ FONTI={
 'z20':'Dossier 32 del progetto, docs/ricerca, con le fonti di ogni dato',
 'z21':'Dossier 31 del progetto, docs/ricerca',
 'z22':'Notes on German Shells, 1918, riportate nel Great War Forum',
+'z23':'H. Barber, Aerobatics, 1918: archive.org',
+'z24':'W. A. Bishop, Winged Warfare, 1918: gutenberg.org/ebooks/75637',
+'z25':'O. Cavara, Voli di guerra, 1918: gutenberg.org/ebooks/57977',
+'z26':'Dossier del progetto, docs/ricerca/50_piloti.md',
+'z27':'P. R. Piccio, Istruzione provvisoria, 6 giugno 1918: ilfrontedelcielo.it',
+'z28':'Dossier del progetto, docs/ricerca/48 e 50',
+'z29':"O. Boelcke, An Aviator's Field Book, 1917: gutenberg.org/ebooks/30011",
+'z30':'M. von Richthofen, Der rote Kampfflieger, 1917: gutenberg.org/ebooks/24572',
+'z31':'Avvenire, 29 dicembre 2023, su Francesco Baracca',
 }
 def q(s): return '"'+s.replace('\\','\\\\').replace('"','\\"')+'"'
 def scrivi(b,out):

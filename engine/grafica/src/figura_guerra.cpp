@@ -344,7 +344,7 @@ void disegna_bersagli(Pittore& p, const std::deque<Pallone>& palloni, const std:
 }
 
 void disegna_bersagli(Pittore& p, const Scena& z) {
-    disegna_bersagli(p, z.palloni, z.ponti, z.nidi, *z.amb.suolo, z.t), disegna_lanci(p, z.lanci, z.fogli, *z.amb.suolo, z.t), disegna_razzi(p, z.razzi, z.t);
+    disegna_bersagli(p, z.palloni, z.ponti, z.nidi, *z.amb.suolo, z.t), disegna_lanci(p, z.lanci, z.fogli, *z.amb.suolo, z.t), disegna_razzi(p, z.razzi, z.t), disegna_stelle(p, z);
     const Vista v{p.tela(), p.occhio(), p.visibile};
     for (const auto& b : z.cadute) {   // le bombe in aria: ogiva, corpo, governali
         const double r = raggio_di_bomba(b.kg), px = v.pix(b.p, 4 * r);
@@ -359,6 +359,31 @@ void disegna_bersagli(Pittore& p, const Scena& z) {
         c.rete(Stoffa::granata, 10, 8, [&](double a, double w) { const double x = 1 - 2 * w, q = r * std::pow(std::max(0.0, 1 - std::pow(std::abs(x), x > 0 ? 2.4 : 2.0)), 0.6); return d * (x * 4.2 * r) + (l * std::cos(2 * PI * a) + u * std::sin(2 * PI * a)) * q; }, 1);
         for (int i = 0; i < 4; ++i) { const V3 e = l * std::cos(i * PI / 2) + u * std::sin(i * PI / 2); c.box(Stoffa::granata, d * (-4.6 * r) + e * (0.8 * r), {1.1 * r, 0.8 * r, 0.06 * r}, 2, d, e, vett(d, e)); }
         p.figura(f, 0, z.t);
+    }
+}
+
+// La stella di una Very: un punto che abbaglia, un alone del suo colore, e il fumo che il vento porta via
+void disegna_stelle(Pittore& p, const Scena& z) {
+    Tela& t = p.tela();
+    const Occhio& o = p.occhio();
+    for (const auto& s : z.stelle) {
+        auto fumo = [&](int i) { return i < s.punti ? s.coda[static_cast<std::size_t>(i)] : s.p; };
+        const int fino = s.eta < Scena::Stella::DURA ? s.punti : s.punti - 1;
+        for (int i = std::max(0, static_cast<int>((s.eta - 4) / 0.28)); i < fino; ++i) p.filo(fumo(i), fumo(i + 1), true, rampa::NUBE.in(10 - std::min(4, static_cast<int>(s.eta - i * 0.28))));
+        const double k = s.arde() * (0.86 + 0.14 * std::sin(s.eta * 41));
+        double x, y, zz;
+        if (k <= 0 || !o.proietta(s.p, x, y, zz) || zz < 0.5) continue;
+        const Rampa& r = s.colore == 0 ? rampa::ROSSO : s.colore == 1 ? rampa::FUOCO : rampa::VERDE;
+        const double cuore = std::clamp(0.10 * o.f / zz, 1.2, 7.0) * k, alone = cuore + std::clamp(0.70 * o.f / zz, 2.8, 16.0) * k * (p.notte() ? 1.5 : 1.0);
+        const int m = static_cast<int>(alone + 1);
+        for (int j = -m; j <= m; ++j)
+            for (int g = -m; g <= m; ++g) {
+                const int a = static_cast<int>(x) + g, b = static_cast<int>(y) + j;
+                const double d = std::hypot(g, j);
+                if (d > alone || a < 0 || b < 0 || a >= t.larghezza() || b >= t.altezza() || zz > static_cast<double>(p.prof(a, b))) continue;
+                if (d <= cuore) t.riga(b)[a] = rampa::VAMPA.in(3);
+                else if (const double e = 1 - (d - cuore) / std::max(0.5, alone - cuore); e > 0.2 + 0.7 * retino(a, b)) t.riga(b)[a] = r.in(static_cast<int>(3 + 4.9 * e));
+            }
     }
 }
 

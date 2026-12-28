@@ -94,7 +94,7 @@ D: Duelli decisi in 5 minuti | 28 su 30 | C
 V: aereo | hanriot_hd1 | vira | In virata stretta l'Hanriot perde meno velocità.
 V: aereo | albatros_d3_oef153 | vira | L'Albatros in virata.
 V: danno | albatros_d3_oef153 | fori | Che cosa lascia una raffica ben messa.
-R: confronto_aerei struttura corpo ordinaria
+R: acrobazia segnali vinti confronto_aerei struttura corpo ordinaria
 F: mod doss
 # 
 Un proiettile impiega un decimo di secondo per fare settanta metri. In quel tempo un aereo ne fa cinque. Chi spara da lontano deve indovinare dove sarà l'altro; chi spara da vicino lo vede.
@@ -104,6 +104,7 @@ Non all'aereo, ma a qualcosa dell'aereo. Il motore si ferma, il pilota si ferisc
 La canna si scalda e la rosa si allarga. Ogni raffica lunga è anche un'occasione in più per un inceppamento. Due secondi bastano.
 # L'altro
 Nel simulatore chi vi combatte ha gli stessi comandi, lo stesso aereo e la stessa fisica, e vede solo quello che vedrebbe un pilota. Un novellino mira male, si stanca presto e torna a casa dopo una passata o due. Un veterano aspetta il sole alle spalle.
+Ognuno sceglie fra le mosse che conosce: virare, chiudersi a forbice, infilarsi in una nube, scappare verso i compagni, o una figura. Il carattere e l'esperienza decidono quale.
 # Chi pesa di più non gira
 In virata stretta l'Hanriot mette in fila l'Albatros quasi sempre. L'Albatros ha un altro modo di combattere: arriva dall'alto e da dietro, spara una raffica sola, e con la velocità che gli resta risale. Non fa mai più di mezzo giro.
 Gli avversari nel simulatore lo sanno e lo fanno, se hanno abbastanza ore di volo. Quando l'altro li ha visti, funziona molto meno: per questo valevano tanto la quota e il sole.

@@ -1,0 +1,49 @@
+titolo = "Le figure"
+occhiello = "IMMELMANN, LOOPING, ROVESCIATA"
+capitolo = "Volo e danni"
+ordine = 35
+dati = [
+  ["Looping, velocità d'ingresso", "un quarto più del normale", "F"],
+  ["Vite, per gli allievi", "mai sotto i 600 metri", "F"],
+  ["La più difficile", "il tonneau", "S"],
+]
+viste = [
+  { tipo = "danno", che = "hanriot_hd1", come = "looping", testo = "Il looping: si picchia per prendere velocità, poi si tira senza strappare." },
+  { tipo = "danno", che = "spad7", come = "Immelmann", testo = "L'Immelmann del 1918: una salita stretta, e in cima tutto piede." },
+  { tipo = "danno", che = "hanriot_hd1", come = "rovesciata", testo = "La rovesciata: mezzo giro sull'asse, poi giù." },
+  { tipo = "danno", che = "sopwith_camel", come = "tonneau", testo = "Il tonneau, col motore acceso." },
+  { tipo = "danno", che = "albatros_d3_oef153", come = "scivolata", testo = "La scivolata: si scende di fianco senza prendere velocità." },
+]
+vedi = ["vite", "picchiata", "struttura", "duello", "segnali"]
+fonti = [
+  "H. Barber, Aerobatics, 1918: archive.org",
+  "W. A. Bishop, Winged Warfare, 1918: gutenberg.org/ebooks/75637",
+  "O. Cavara, Voli di guerra, 1918: gutenberg.org/ebooks/57977",
+  "Dossier del progetto, docs/ricerca/50_piloti.md",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Le figure si imparavano in alto, una alla volta, e non tutti le imparavano. Cavara racconta che i piloti se le scambiavano come segreti.
+"""
+
+[[sezioni]]
+titolo = "Quelle che servivano"
+testo = """
+L'Immelmann serve contro chi insegue alla stessa altezza: si sale girando, e ci si ritrova dietro di lui e più in alto. La vite è un modo rapido di scendere e di togliersi di mezzo. Con uno in coda, Bishop si rovesciò con mezzo looping e l'altro gli passò sotto.
+
+La rovesciata cambia direzione in poco spazio e costa quota. Del tonneau il manuale del 1918 insegna i comandi, non l'uso.
+"""
+
+[[sezioni]]
+titolo = "Un nome cambiato"
+testo = """
+Oggi si chiama Immelmann un mezzo looping con mezzo tonneau in cima. Nel manuale del 1918 è una virata in salita, finita col piede.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+Gli avversari e i compagni le fanno con gli stessi comandi che avete voi, sulla stessa fisica. Ognuno conosce quelle che la sua mano gli permette. Chi ne prova una troppo grande per lui la sbaglia, e si vede.
+"""

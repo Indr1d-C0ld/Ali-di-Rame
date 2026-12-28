@@ -105,11 +105,22 @@ void CorpoInCabina::mano(int l, const Presa& q, double preme) {
     V3 spalla{-0.02, s * 0.185, -0.215};
     const V3 collo{-0.17, 0, spalla.z};
     if (volto_ != 0) spalla = collo + Quat::asse({0, 0, 1}, 0.62 * std::clamp(volto_, -1.5, 1.5)).ruota(spalla - collo) - V3{0, 0, 0.075 * liscio(0.4, 1.4, std::abs(volto_))};       // chi si gira porta indietro la spalla, e allunga il collo sopra il bordo
-    const V3 a = unita(q.asse);
+    V3 a = unita(q.asse);
     const V3 presunto = spalla + V3{0.14, s * 0.07, -0.20};                                  // dove sta il gomito, più o meno: l'avambraccio viene da lì
     V3 t = unita(q.p - presunto) * 0.55 + unita(q.avanti) * 0.45;
     t = unita(t - a * punto(t, a));
-    const V3 n = l == 1 ? vett(t, a) : vett(a, t);
+    V3 n = l == 1 ? vett(t, a) : vett(a, t);
+    if (q.polso < 3) {                 // la mano è libera: il polso si piega quanto si piega un polso, e il resto lo fa il braccio
+        for (int giro = 0; giro < 4; ++giro) {
+            V3 po = q.p - t * 0.090 + n * (q.r + 0.012) - a * 0.004, sp = spalla;
+            if (const double via = norma(po - sp) - 0.505; via > 0) sp += unita(po - sp) * std::min(via, 0.16);
+            const V3 f = unita(po - piega(sp, po, 0.285, 0.245, {-0.25, s * 0.42, -0.85}));
+            const double ang = std::acos(std::clamp(punto(t, f), -1.0, 1.0));
+            if (ang <= q.polso) break;
+            const Quat via = Quat::asse(unita(vett(t, f)), ang - q.polso);
+            t = unita(via.ruota(t)), a = via.ruota(a), a = unita(a - t * punto(a, t)), n = l == 1 ? vett(t, a) : vett(a, t);
+        }
+    }
     const double r = q.r, c = q.chiusa;
     auto in = [&](double x, double y, double z) { return q.p + t * x + n * y + a * z; };
     const V3 polso = in(-0.090, r + 0.012, -0.004);
@@ -117,6 +128,7 @@ void CorpoInCabina::mano(int l, const Presa& q, double preme) {
     V3 fine = polso;
     const V3 gomito = piega(spalla, fine, 0.285, 0.245, {-0.25, s * 0.42, -0.85});
     const V3 e = unita(gomito - polso);
+    angoli_[S(l)] = {std::acos(std::clamp(punto(t, -e), -1.0, 1.0)), std::acos(std::clamp(punto(unita(spalla - gomito), unita(polso - gomito)), -1.0, 1.0)), std::asin(std::clamp(punto(t + e * punto(t, -e), n), -1.0, 1.0))};
     const V3 su_b = unita(V3{0.15, 0, 1} - e * punto(V3{0.15, 0, 1}, e));                    // il di sopra della manica
     {   // la manica, dalla spalla al polso, in un pezzo solo: così il gomito si piega davvero
         Pezzo& m = pezzo(Roba::pelle, l, 104, 52);
@@ -140,7 +152,7 @@ void CorpoInCabina::mano(int l, const Presa& q, double preme) {
     }
     static constexpr double LARGO[4]{0.0310, 0.0104, -0.0106, -0.0312}, LUNGO[4]{0.96, 1.06, 1.00, 0.82}, GROSSO[4]{0.0106, 0.0110, 0.0105, 0.0094}, INDIETRO[4]{0.002, 0.005, 0.002, -0.005};
     for (int k = 0; k < 4; ++k) {      // quattro dita, tre falangi: ognuna chiude un poco a modo suo
-        const double vario = 0.05 * std::sin(k * 2.3 + l), f1 = (60 * c + 6 * (1 - c)) * GRADI * (1 + vario), f2 = (84 * c + 16) * GRADI * 0.88, f3 = (58 * c + 10) * GRADI * 0.88, R = GROSSO[k];
+        const double c = k == 0 && q.indice >= 0 ? q.indice : q.chiusa, vario = 0.05 * std::sin(k * 2.3 + l), f1 = (60 * c + 6 * (1 - c)) * GRADI * (1 + vario), f2 = (84 * c + 16) * GRADI * 0.88, f3 = (58 * c + 10) * GRADI * 0.88, R = GROSSO[k];
         const double z = LARGO[k], z1 = z * (1 - 0.10 * c), l1 = 0.045 * LUNGO[k], l2 = 0.028 * LUNGO[k], l3 = 0.023 * LUNGO[k];
         double x = 0.004 + INDIETRO[k], y = r + 0.0135;
         Pezzo& d = pezzo(Roba::guanto, 2 + l, 30, 16);
@@ -159,7 +171,7 @@ void CorpoInCabina::mano(int l, const Presa& q, double preme) {
     }
     {   // il pollice, che si oppone o cerca il grilletto
         Pezzo& d = pezzo(Roba::guanto, 2 + l, 32, 18);
-        const double o = 1 - c, g = q.pollice == 1 ? 1.0 : 0.0;
+        const double c = std::min(1.0, q.chiusa), o = 1 - c, g = q.pollice == 1 ? 1.0 : 0.0;
         d.giro = 0.08, d.cappa1 = true, d.esp = 2.2;
         const V3 v1 = unita(a * 0.8 - t * 0.6), v2 = unita(a * 0.7 - t * 0.7);
         d.st = {{in(-0.070, r + 0.010, 0.006), 0.0170, 0.0150, v1}, {in(-0.050, r + 0.006, 0.026), 0.0165, 0.0160, v1}, {in(-0.031 - 0.008 * o, r + 0.001 + 0.010 * o, 0.040 + 0.006 * o), 0.0138, 0.0136, v1}};
@@ -481,15 +493,15 @@ void CorpoInCabina::disegna(Pittore& p, const Velivolo& v, const Mani& m, int dx
             Presa q;
             q.p = {0.335, s * 0.105, -0.440}, q.asse = {0.25, -s * 1.0, 0.10}, q.avanti = {1, -s * 0.2, -0.15}, q.r = 0.020, q.chiusa = 0.30, q.dove = 0;   // in grembo: chi è ferito o svenuto
             const Presa barra = due ? corona_mia[S(l)] : Presa{austriaca_ || inglese_ ? anello[S(l)] : cima, volante ? corona_[S(l)] : austriaca_ ? unita(asse + destra * (l == 0 ? 0.10 : -0.10)) : asse, {1, 0, 0}, austriaca_ ? 0.012 : 0.016, 1, ad_anello ? 1 : 0, 1};
-            const Presa gas{pomo, {0, -s, 0.10}, {1, 0, -0.25}, 0.012, 0.86, 0, 2};
-            const Presa pompa{inglese_ ? V3{0.50, -0.288, -0.399 + corsa} : austriaca_ ? V3{0.50, -0.223, -0.390 + corsa} : V3{0.50, 0.288, -0.399 + corsa}, {0, -s, 0}, {1, 0, -0.2}, 0.008, 1, 0, 3};
+            const Presa gas{pomo, {0, -s, 0.10}, {1, 0, -0.25}, 0.012, 0.86, 0, 2, 0.75};
+            const Presa pompa{inglese_ ? V3{0.50, -0.288, -0.399 + corsa} : austriaca_ ? V3{0.50, -0.223, -0.390 + corsa} : V3{0.50, 0.288, -0.399 + corsa}, {0, -s, 0}, {1, 0, -0.2}, 0.008, 1, 0, 3, 0.85};
             // la manovella della Vickers, quando una cartuccia resta di traverso: due strattoni al secondo
             const bool sopra = !v.armi.empty() && v.armi[0].cambio > 0, inceppa = !austriaca_ && !biposto_ && !due && !v.armi.empty() && ((sopra && v.armi[0].si_cambia() && v.armi[0].mani > 0) || (v.armi[0].si_libera() && v.armi[0].mani > 0) || (inglese_ && v.armi.size() > 1 && v.armi[1].si_libera() && v.armi[1].mani > 0));
             const int storta = inceppa && !sopra && !(v.armi[0].si_libera() && v.armi[0].mani > 0) ? 1 : 0;      // quale delle due
             int bloccata = -1;         // l'arma accanto al motore che questa mano sta liberando
             if (ai_lati_) for (std::size_t j = 0; j < v.armi.size(); ++j) if (v.armi[j].si_libera() && v.armi[j].mani > 0 && v.parti[S(v.armi[j].parte)].cg.y * s > 0) bloccata = static_cast<int>(j);
             const V3 pomo_arma = pomello[S(storta)] * (sopra ? 1.0 : 0.52 / std::max(0.30, pomello[S(storta)].x));       // sullo sguardo, a portata di braccio
-            const Presa manovella{pomo_arma, {0, -s, 0.2}, {1, -0.2, 0.1}, 0.010, 1, 0, 5};
+            const Presa manovella{pomo_arma, {0, -s, 0.2}, {1, -0.2, 0.1}, 0.010, 1, 0, 5, 0.85};
             // il dorso del guanto sulle lenti: palmo in fuori, dita verso l'altro occhio, pollice in basso; segue la testa, non la carlinga
             const double lx = CorpoInCabina::strofina(v.sporco.pulisce), ly = 262 + 16 * std::sin(v.sporco.pulisce * 15), vicino = 0.195;
             Presa viso{{vicino, std::clamp((CX + dx - lx) * vicino / FOCALE, -0.22, 0.30), std::clamp((CY + dy - ly) * vicino / FOCALE, -0.30, 0.14)}, {0, -s * 0.64, -0.76}, {0, -s, 0.2}, 0.010, 0.12, 0, 4};
@@ -501,6 +513,17 @@ void CorpoInCabina::disegna(Pittore& p, const Velivolo& v, const Mani& m, int dx
                 else if (inceppa && storta && altra && v.sporco.pulisce <= 0) q = l == 1 ? manovella : barra;      // l'arma di destra si libera con la destra
                 else if (inglese_ && !inceppa && v.comandi.pompa && altra && v.sporco.pulisce <= 0) q = l == 1 ? pompa : barra;      // la pompa sta a destra: la barra passa di mano
                 else q = l == 1 ? barra : !altra ? barra : v.sporco.pulisce > 0 ? viso : inceppa ? manovella : v.comandi.pompa ? pompa : gas;
+                if (l == 0 && altra && !due && v.sporco.pulisce <= 0 && v.cenno.che != Gesto::ali && v.cenno.in_corso(v.tempo) && v.tempo < v.cenno.da + v.cenno.dura - 0.4) {      // il segno a chi vola accanto: la sinistra si alza oltre il bordo
+                    const double t = v.tempo - v.cenno.da;
+                    const V3 w = v.q.inversa(unita(v.cenno.dove));
+                    const V3 verso_ = unita(V3{std::max(w.x, 0.35), std::clamp(w.y, -0.35, 0.55), std::clamp(w.z, 0.05, 0.6)});
+                    q = {{0.40, 0.230, 0.050}, {1, 0, 0}, {0, 0.1, 1}, 0.012, 0.10, 0, 6, 0.45};                        // la mano aperta, alta
+                    if (v.cenno.che == Gesto::indica) q.p = V3{0.08, 0.10, -0.15} + verso_ * 0.50, q.avanti = verso_, q.asse = unita(vett(verso_, V3{0, 0, 1})), q.chiusa = 1.18, q.indice = 0.03, q.polso = 0.35;
+                    else if (v.cenno.che == Gesto::pugno) q.p = {0.44 + 0.05 * std::sin(t * 9), 0.17, 0.015 - 0.05 * std::sin(t * 9)}, q.avanti = {0.6, 0, 0.8}, q.chiusa = 1.2;
+                    else if (v.cenno.che == Gesto::saluto) q.p.y += 0.055 * std::sin(t * 8), q.avanti = unita(V3{0, 0.35 * std::sin(t * 8), 1});
+                    else if (v.cenno.che == Gesto::motore) q.p = {0.50, 0.17, -0.06}, q.avanti = {1, -0.15, -0.1}, q.asse = {0, -0.3, -1}, q.chiusa = 1.2;
+                    else if (v.cenno.che == Gesto::alto) q.p.z += 0.03 * std::sin(t * 5), q.chiusa = 1.18, q.indice = 0.03;
+                }
             }
             Presa& o = ora_[S(l)];
             double& k = passa_[S(l)];
@@ -511,7 +534,7 @@ void CorpoInCabina::disegna(Pittore& p, const Velivolo& v, const Mani& m, int dx
             if (k < 1) {
                 const Presa& d = da_[S(l)];
                 o.p = d.p + (q.p - d.p) * e + V3{-0.050 * arco, 0, 0.018 * arco}, o.asse = unita(d.asse + (q.asse - d.asse) * e + V3{0.001, 0, 0}), o.avanti = unita(d.avanti + (q.avanti - d.avanti) * e);
-                o.r = misto(d.r, q.r, e), o.chiusa = misto(d.chiusa, q.chiusa, e) * (1 - 0.72 * arco), o.pollice = q.pollice;
+                o.r = misto(d.r, q.r, e), o.chiusa = misto(d.chiusa, q.chiusa, e) * (1 - 0.72 * arco), o.pollice = q.pollice, o.polso = misto(std::min(d.polso, 1.1), std::min(q.polso, 1.1), e), o.indice = q.dove == 6 && q.indice >= 0 ? misto(o.chiusa, q.indice, e) : d.indice >= 0 ? misto(d.indice, o.chiusa, e) : -1;
             }
             mano(l, o, preme && q.dove == 1 ? 1.0 : 0.0);
             ora_[S(l)] = o;

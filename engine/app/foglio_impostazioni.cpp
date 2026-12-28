@@ -551,7 +551,7 @@ void FoglioImpostazioni::figura_scritte(Tela& t, Rettangolo r) {     // il quadr
         for (int q = y; q <= y + h; q += si ? 1 : 3) t.pixel(x0 + x, y0 + q, qui ? rosso : ink), t.pixel(x0 + x + w, y0 + q, qui ? rosso : ink);
         testo(t, piccolo_, x0 + x + w / 2, y0 + y + h / 2 - 3, s, qui ? rosso : si ? ink : grigio, Allinea::centro);
     };
-    pezzo("vista.cronaca", 4, 4, 92, 38, "che succede"), pezzo("vista.aiuto", 150, 4, 134, 30, "i tasti"), pezzo("vista.obiettivi", 92, 46, 104, 24, "obiettivi"), pezzo("vista.numeri", 4, 138, 118, 18, "numeri"), pezzo("vista.cartelli", 104, 112, 80, 16, "cartelli");
+    pezzo("vista.cronaca", 4, 4, 92, 38, "che succede"), pezzo("vista.aiuto", 150, 4, 134, 30, "i tasti"), pezzo("vista.obiettivi", 92, 46, 104, 24, "obiettivi"), pezzo("vista.numeri", 4, 138, 118, 18, "numeri"), pezzo("vista.cartelli", 104, 112, 80, 16, "cartelli"), pezzo("vista.segni", 104, 90, 80, 16, "segni");
 }
 
 void FoglioImpostazioni::pagina_mod(Tela& t, Rettangolo r) {

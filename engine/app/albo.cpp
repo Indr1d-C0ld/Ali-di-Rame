@@ -618,6 +618,8 @@ void Albo::matricola(Tela& t, const Persona& p) {
     if (p.maniera.alto > 0.5) modo = "aspetta in quota e scende";
     if (p.maniera.vicino > 0.5) modo += std::string(modo.empty() ? "" : ", ") + "spara solo da vicino";
     if (p.maniera.sole > 0.5) modo += std::string(modo.empty() ? "" : ", ") + "viene dal sole";
+    if (p.maniera.accanito >= 0 && p.maniera.accanito < 0.25) modo += std::string(modo.empty() ? "" : ", ") + "lascia andare chi è vinto";
+    if (p.maniera.accanito > 0.75) modo += std::string(modo.empty() ? "" : ", ") + "spara finché l'altro non è a terra";
     if (!modo.empty()) for (const auto& r : a_capo(piccolo_, "combatte così: " + modo, w0)) testo(t, piccolo_, x0, y, r, ROSSO.in(2)), y += 10;
     if (!p.medaglie.empty()) for (const auto& r : a_capo(piccolo_, p.medaglie, w0)) if (y < FOTO.y + FOTO.h - 6) testo(t, piccolo_, x0, y, r, OCRA.in(2)), y += 10;
     // --- da dove viene

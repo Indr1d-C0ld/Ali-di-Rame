@@ -2203,6 +2203,21 @@ void Pittore::aereo(const Velivolo& v, const Modello& m, const std::vector<int>&
             filo(v.in_mondo(p.giunto.pos + qt.ruota(d + V3{0, -0.15, 0})), v.in_mondo(q.giunto.pos + qt.ruota(d + V3{0, 0.15, 0})));
         }
     }
+    if (v.nastri && !v.a_terra) {      // i nastri di chi comanda, legati ai montanti più esterni [F: Piccio, Bishop]
+        double y = 0;
+        V3 dove;
+        for (const auto& q : v.parti) if (q.attiva && q.tipo == Tipo::montante && std::abs(q.cg.y) > y) y = std::abs(q.cg.y), dove = q.cg;
+        if (y > 1)
+            for (int lato : {-1, 1}) {
+                V3 a{dove.x - 0.05, lato * y, dove.z};
+                const double f = v.tempo * 23 + lato;
+                for (int i = 1; i <= 7; ++i) {
+                    const V3 b{dove.x - 0.05 - 0.16 * i, lato * y + 0.018 * i * std::sin(f - i * 1.1), dove.z - 0.012 * i + 0.014 * i * std::cos(f * 0.8 - i * 1.3)};
+                    for (double g : {0.0, 0.025, 0.05}) filo(v.in_mondo(a + V3{0, 0, g}), v.in_mondo(b + V3{0, 0, g}), true, ROSSO.in(6 + (i & 1)));
+                    a = b;
+                }
+            }
+    }
     // fili: tiranti e rinvii, solo all'esterno
     auto teso = [&](V3 q) { return q + flette(q, q.z > 0.5, x_perno); };
     if (v.razzi && 0.015 * o_.f / std::max(1.0, norma(v.pos - o_.pos)) < 1.6)          // la bacchetta è più sottile di un punto: a triangoli si vedrebbe a pezzi

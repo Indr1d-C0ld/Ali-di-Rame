@@ -157,6 +157,18 @@ public:
     struct Caduta { V3 p, v; double kg; int chi; Ordigno che = Ordigno::schegge; double esplosivo = 0.18; };
     std::vector<Caduta> cadute;        // bombe in aria
     std::vector<Razzo> razzi;          // in volo
+    struct Stella {                    // il colpo di una pistola Very: sale, arde pochi secondi, e lascia un filo di fumo
+        static constexpr double DURA = 5.5;
+        V3 p, v;
+        double eta = 0;
+        int colore = 0, chi = 0;       // 0 rossa, 1 bianca, 2 verde
+        std::array<V3, 14> coda{};
+        int punti = 0;
+        double arde() const { return eta < DURA ? std::min(1.0, 4 * (DURA - eta) / DURA) : 0.0; }
+    };
+    std::vector<Stella> stelle;
+    void spara_stella(const Velivolo& v, int colore);
+    void volano_le_stelle();           // tattica.cpp
     struct Incendio {                  // la termite e il liquido di un'incendiaria, dove è caduta. L'acqua non la spegne, e intanto dà fuoco a quello che ha accanto
         V3 p;
         double r = 1.8, da = 0, dura = 170;

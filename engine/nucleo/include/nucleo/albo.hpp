@@ -30,7 +30,7 @@ struct Indole {                    // da 0 a 1; un pilota medio sta a 0,5
 };
 
 // Come combatte, da 0 a 1; −1: non lo dice nessuna fonte, e allora viene un poco dal carattere
-struct Maniera { double alto = -1, vicino = -1, sole = -1; };     // aspetta in quota e scende; spara da pochi metri; attacca col sole alle spalle
+struct Maniera { double alto = -1, vicino = -1, sole = -1, accanito = -1; };     // aspetta in quota e scende; spara da pochi metri; attacca col sole alle spalle
 
 // I gradi, dal più basso: ogni parte la sua scala
 const std::vector<std::string>& gradi_di(Bandiera p);

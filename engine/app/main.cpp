@@ -514,7 +514,7 @@ static int gioca(int n, char** a, bool& riavvia) try {
         f.aspetto(s), cassa.volume(imp["suono.tutto"] / 100), cassa.famiglie(volumi_di(imp, piano));
         Preferenze q;
         q.torna_vero = imp.si("gioco.torna_vero"), q.corsa_max = 1 << static_cast<int>(imp["gioco.corsa"]), q.avversario = static_cast<int>(imp["gioco.avversario"]), q.ritmo = imp["gioco.velocita"] / 100;
-        q.aiuto = imp.si("vista.aiuto"), q.numeri = imp.si("vista.numeri"), q.cronaca = imp.si("vista.cronaca"), q.cartelli = imp["vista.cartelli"] / 100, q.barra = imp["barra.sveltezza"] / 100;
+        q.aiuto = imp.si("vista.aiuto"), q.numeri = imp.si("vista.numeri"), q.cronaca = imp.si("vista.cronaca"), q.segni = imp.si("vista.segni"), q.cartelli = imp["vista.cartelli"] / 100, q.barra = imp["barra.sveltezza"] / 100;
         q.regole = imp.regole();
         v.preferisce(q), Tastiera::in_uso() = imp.tastiera;
     };

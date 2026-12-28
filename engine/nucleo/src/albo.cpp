@@ -207,7 +207,7 @@ Schieramento Schieramento::carica(const std::string& cartella) {
         if (const auto* d = t["tratti"].as_table())
             for (int i = 0; i < Indole::QUANTI; ++i)
                 if (const auto v = (*d)[TRATTI[S(i)]].value<double>()) q.indole.di(i) = *v, q.detti |= 1u << i;
-        if (const auto* d = t["maniera"].as_table()) q.maniera = {(*d)["alto"].value_or(-1.0), (*d)["vicino"].value_or(-1.0), (*d)["sole"].value_or(-1.0)};
+        if (const auto* d = t["maniera"].as_table()) q.maniera = {(*d)["alto"].value_or(-1.0), (*d)["vicino"].value_or(-1.0), (*d)["sole"].value_or(-1.0), (*d)["accanito"].value_or(-1.0)};
         q.pittura = testo(t, "pittura");
         q.esperienza = std::clamp(0.55 + 0.03 * q.gia, 0.0, 0.95);
         if (q.percorso.empty()) throw std::runtime_error("piloti: " + q.nome + " non ha un reparto");

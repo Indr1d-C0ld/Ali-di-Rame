@@ -300,6 +300,16 @@ struct Comandi {
     bool bombe = false;        // tira la leva: ne cade una
 };
 
+// I segni fra aerei, senza radio: le ali, il braccio, la mano (docs/ricerca/48 §6). Chi li fa li fa davvero: con gli alettoni, o staccando la sinistra dal gas
+enum class Gesto : std::uint8_t { nessuno, ali, braccio, indica, pugno, saluto, motore, alto, resa };
+const char* nome_di(Gesto g);
+struct Segno_ {
+    Gesto che = Gesto::nessuno;
+    double da = -1e9, dura = 0;        // nel tempo dell'aereo
+    V3 dove{1, 0, 0};                  // nel mondo: dove si indica
+    bool in_corso(double adesso) const { return che != Gesto::nessuno && adesso >= da && adesso < da + dura; }
+};
+
 struct Evento {
     double t = 0.0;
     int soggetto = 0;              // numero del velivolo o del rottame
@@ -363,6 +373,8 @@ public:
     bool persiana_a_mano = false;  // le tiene chi gioca; se no ci bada il pilota
     double manettino = 1;             // la leva fine della benzina, dove c'è: 1 tutta aperta, come si parte
     bool manettino_a_mano = false;      // idem: la tiene chi gioca
+    bool nastri = false;               // sventolano ai montanti di chi comanda la pattuglia
+    Segno_ cenno;                      // il segno che si sta facendo
     double manettino_giusto() const { return 0.10 + 0.52 * densita_; }      // quanta ne vuole il motore dov'è: meno aria, meno benzina [S]
     double miscela() const;        // quanto rende con quella che ha: 1 è giusta
     bool via_il_serbatoio = false; // ha tirato la maniglia che lo sgancia

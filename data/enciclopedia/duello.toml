@@ -12,7 +12,7 @@ viste = [
   { tipo = "aereo", che = "albatros_d3_oef153", come = "vira", testo = "L'Albatros in virata." },
   { tipo = "danno", che = "albatros_d3_oef153", come = "fori", testo = "Che cosa lascia una raffica ben messa." },
 ]
-vedi = ["confronto_aerei", "struttura", "corpo", "ordinaria"]
+vedi = ["acrobazia", "segnali", "vinti", "confronto_aerei", "struttura", "corpo", "ordinaria"]
 fonti = [
   "Calcolo della simulazione",
   "Dossier del progetto, docs/ricerca",
@@ -40,6 +40,8 @@ La canna si scalda e la rosa si allarga. Ogni raffica lunga è anche un'occasion
 titolo = "L'altro"
 testo = """
 Nel simulatore chi vi combatte ha gli stessi comandi, lo stesso aereo e la stessa fisica, e vede solo quello che vedrebbe un pilota. Un novellino mira male, si stanca presto e torna a casa dopo una passata o due. Un veterano aspetta il sole alle spalle.
+
+Ognuno sceglie fra le mosse che conosce: virare, chiudersi a forbice, infilarsi in una nube, scappare verso i compagni, o una figura. Il carattere e l'esperienza decidono quale.
 """
 
 [[sezioni]]

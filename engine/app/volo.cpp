@@ -747,6 +747,7 @@ void Volo::avanza(double dt, const Tasti& t) {
             lez_->passo(*z_, sor_->avieri, dt), sor_->dice.clear();
             if (!lez_->dice.empty()) annuncio_ = Tastiera::scrivi(lez_->dice), annuncio_t_ = 4.5 * pref_.cartelli, lez_->dice.clear();
         }
+        sor_->segni_scritti = pref_.segni;
         if (!sor_->dice.empty()) annuncio_ = posto_ ? dal_pilota(sor_->dice, posto_) : sor_->dice, annuncio_t_ = 5.5 * pref_.cartelli, sor_->dice.clear();
         if (corsa_ > 1 && pref_.torna_vero && sor_->pericolo(*z_)) corsa_ = 1, cartello("tempo vero");
     }
@@ -1184,6 +1185,10 @@ void Volo::gesto(int n) {
     if (posto_) return cartello("ai comandi c'è il pilota: T per tornare davanti");
     if (n == 0) n = dito_;
     const bool noi = comanda_lui();
+    if (n == (noi ? 7 : 2)) {
+        annuncio_ = sor_->saluta(*z_), annuncio_t_ = 3.5, dito_ = n, lavagna_t_ = 6;
+        return;
+    }
     if (n < 1 || n > (noi ? 6 : 1)) return;
     static constexpr Segnale CHE[]{Segnale::seguitemi, Segnale::attaccate, Segnale::quello, Segnale::copritemi, Segnale::seguitemi, Segnale::a_casa};
     const std::string r = sor_->segnala(*z_, noi ? CHE[n - 1] : Segnale::nemici, noi && n == 5 ? prossima_schiera() : sor_->schiera());
@@ -1207,6 +1212,7 @@ void Volo::disegna_lavagna(Tela& t, const Pittore& p) {
     if (noi)
         righe = {{"1  con me, " + std::string(nome_di(sor_->schiera())), true}, {"2  all'attacco", true}, {"3  attaccate quello che ho davanti", true}, {"4  copritemi dall'alto", true}, {"5  cambiate: " + std::string(nome_di(prossima_schiera())), true}, {"6  a casa", true}};
     else righe = {{"1  nemici in vista: guardate di là", true}};
+    righe.push_back({noi ? "7  un saluto con la mano" : "2  un saluto con la mano", true});
     static constexpr const char* COME[]{"in formazione", "staccato", "combatte", "torna indietro", "rientrato", "non c'è più", "insegue"};
     const int L = 236, A = 30 + 12 * static_cast<int>(righe.size()) + 12 * static_cast<int>(gente.size()) + 12, X = 14, Y = ALTEZZA_TELA - 52 - A;
     // ardesia nella sua cornice di faggio

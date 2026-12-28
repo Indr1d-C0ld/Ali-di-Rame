@@ -1,0 +1,49 @@
+titolo = "Parlarsi senza radio"
+occhiello = "ALI, BRACCIA, RAZZI, NASTRI"
+capitolo = "Uomini"
+ordine = 75
+dati = [
+  ["Pattuglia", "da tre a cinque aerei, a triangolo", "F"],
+  ["Segno del capo", "nastri lunghi ai montanti o al timone", "F"],
+  ["Un braccio si riconosce", "fino a poche centinaia di metri", "S"],
+]
+viste = [
+  { tipo = "danno", che = "hanriot_hd1", come = "indica", testo = "Il braccio teso: nemici, da quella parte." },
+  { tipo = "danno", che = "hanriot_hd1", come = "dondola", testo = "Il capo dondola le ali. I nastri dicono che è lui." },
+  { tipo = "danno", che = "albatros_d3_oef153", come = "braccio", testo = "Il braccio alzato: attenti a me." },
+  { tipo = "danno", che = "hanriot_hd1", come = "motore", testo = "Il pollice verso il motore: non va, rientro." },
+  { tipo = "danno", che = "albatros_d3_oef153", come = "resa", testo = "Le mani alzate." },
+]
+vedi = ["duello", "vinti", "acrobazia", "carriera"]
+fonti = [
+  "P. R. Piccio, Istruzione provvisoria, 6 giugno 1918: ilfrontedelcielo.it",
+  "O. Cavara, Voli di guerra, 1918: gutenberg.org/ebooks/57977",
+  "W. A. Bishop, Winged Warfare, 1918: gutenberg.org/ebooks/75637",
+  "Dossier del progetto, docs/ricerca/48 e 50",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Fra un caccia e l'altro non c'era radio. Quello che si doveva dire si diceva prima di partire, e in volo si faceva capire con l'aereo, con le mani o con una pistola da segnali.
+"""
+
+[[sezioni]]
+titolo = "Il capo"
+testo = """
+Decide solo lui se attaccare, e sceglie il nemico più staccato dagli altri. Uno dei suoi resta in quota a guardare le spalle. Se il capo cade, un altro prende il suo posto: chi, si è stabilito a terra.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+Le ali dondolano perché si muovono gli alettoni. Il braccio è quello del pilota, che lascia il gas e poi ci torna. Una stella rossa vuol dire attacco, una bianca con me, una verde a casa: le vedono tutti, nemici compresi.
+
+Chi non ha visto non obbedisce. Una riga sullo schermo traduce i gesti dei vicini: si spegne nelle impostazioni, all'interfaccia.
+"""
+
+[[sezioni]]
+titolo = "Che cosa sappiamo"
+testo = """
+Per la caccia italiana le fonti parlano dei nastri del capo. Ali, razzi e braccia li raccontano piloti di altri fronti. Per gli austro-ungarici non abbiamo trovato niente: qui fanno gli stessi segni, ed è una nostra scelta.
+"""

@@ -94,6 +94,7 @@ void prepara_bersagli(Pittore& p, const Scena& z);     // dopo prepara_terra(), 
 void disegna_bersagli(Pittore& p, const Scena& z);     // palloni, passerelle, mitragliatrici, bombe che cadono
 void disegna_bersagli(Pittore& p, const std::deque<Pallone>& palloni, const std::vector<Ponte>& ponti, const std::vector<Nido>& nidi, const Suolo& suolo, double tempo);
 void disegna_pallone(Pittore& p, const Pallone& b, double suolo);
+void disegna_stelle(Pittore& p, const Scena& z);      // i razzi da segnalazione
 void disegna_razzi(Pittore& p, const std::vector<Razzo>& razzi, double tempo);
 void disegna_lanci(Pittore& p, const std::vector<Lancio>& lanci, const std::vector<Manifestini>& fogli, const Suolo& suolo, double tempo);      // paracadute, ceste, manifestini
 void prepara_teli(Pittore& p, const std::vector<Scena::Telo>& teli);         // i segnali di un informatore: prima di paesaggio()

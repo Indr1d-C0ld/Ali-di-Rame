@@ -6,6 +6,7 @@
 #include <string>
 #include <vector>
 
+#include "nucleo/resa.hpp"
 #include "nucleo/scena.hpp"
 
 namespace kots {
@@ -36,6 +37,7 @@ struct Ricognitore {
     bool ripete = false;           // finita la rotta, da capo
     double casa = 0;               // prua per tornare di qua dalle linee
     const Base* base = nullptr;    // se c'è, ci va ad atterrare
+    Ripiego ripiego;
     double nervi = 0.5;            // 0 molla subito, 1 finisce il lavoro
     Fa fa = Fa::va;
     int tappa = 0;

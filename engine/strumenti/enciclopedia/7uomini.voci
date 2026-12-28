@@ -188,3 +188,43 @@ La visita scartava molti. In addestramento si moriva spesso. E capitava che un s
 # Nel gioco
 Dieci lezioni, dal rullaggio al brevetto. L'esame ha la salita a 1.200 metri, la spirale e l'otto; i tre quarti d'ora lassù ve li risparmiamo. I voti in trentesimi sono nostri: le scuole dicevano idoneo o no.
 
+@@ segnali | Parlarsi senza radio | ALI, BRACCIA, RAZZI, NASTRI | Uomini | 75
+D: Pattuglia | da tre a cinque aerei, a triangolo | F
+D: Segno del capo | nastri lunghi ai montanti o al timone | F
+D: Un braccio si riconosce | fino a poche centinaia di metri | S
+V: danno | hanriot_hd1 | indica | Il braccio teso: nemici, da quella parte.
+V: danno | hanriot_hd1 | dondola | Il capo dondola le ali. I nastri dicono che è lui.
+V: danno | albatros_d3_oef153 | braccio | Il braccio alzato: attenti a me.
+V: danno | hanriot_hd1 | motore | Il pollice verso il motore: non va, rientro.
+V: danno | albatros_d3_oef153 | resa | Le mani alzate.
+R: duello vinti acrobazia carriera
+F: z27 z25 z24 z28
+# 
+Fra un caccia e l'altro non c'era radio. Quello che si doveva dire si diceva prima di partire, e in volo si faceva capire con l'aereo, con le mani o con una pistola da segnali.
+# Il capo
+Decide solo lui se attaccare, e sceglie il nemico più staccato dagli altri. Uno dei suoi resta in quota a guardare le spalle. Se il capo cade, un altro prende il suo posto: chi, si è stabilito a terra.
+# Nel simulatore
+Le ali dondolano perché si muovono gli alettoni. Il braccio è quello del pilota, che lascia il gas e poi ci torna. Una stella rossa vuol dire attacco, una bianca con me, una verde a casa: le vedono tutti, nemici compresi.
+Chi non ha visto non obbedisce. Una riga sullo schermo traduce i gesti dei vicini: si spegne nelle impostazioni, all'interfaccia.
+# Che cosa sappiamo
+Per la caccia italiana le fonti parlano dei nastri del capo. Ali, razzi e braccia li raccontano piloti di altri fronti. Per gli austro-ungarici non abbiamo trovato niente: qui fanno gli stessi segni, ed è una nostra scelta.
+
+@@ vinti | Chi è già vinto | FINIRLO, SEGUIRLO, LASCIARLO ANDARE | Uomini | 80
+D: Una regola uguale per tutti | non risulta | F
+D: Per accorgersi che è finita | da mezzo secondo a poco più di uno | S
+V: danno | albatros_d3_oef153 | resa | Le mani alzate: da lontano non si vedono.
+V: danno | hanriot_hd1 | pancia | Chi arriva a terra intero, per quel giorno ha finito.
+R: duello atterraggio_emergenza segnali assi_italiani corpo
+F: z29 z30 z24 z31 z26
+# 
+Un aereo plana senza motore, o cade avvitandosi, o il pilota alza le mani. Che cosa fa chi gli sta dietro? Dipende da chi è, e da com'è andata fino a quel momento.
+# Che cosa scrissero
+Nel luglio 1915 Boelcke non è sicuro che l'avversario stia cadendo. Quello fa un gesto che sembra una resa, e l'osservatore di Boelcke spara ancora trenta o quaranta colpi.
+Richthofen insegue Hawker fino a terra senza smettere di sparare. Un'altra volta costringe a scendere un aereo in fiamme invece di finirlo, per pietà. Più tardi scrive di non conoscere più perdono. È sempre lo stesso uomo.
+Bishop segue un nemico in vite perché sospetta un trucco. Però la sua squadriglia si fa un punto d'onore di non abbattere un vecchio biposto innocuo.
+# Sul nostro fronte
+Di Baracca si racconta che parlava coi prigionieri e che volò senza sparare perché gli avversari potessero gettare una corona per i loro caduti. Lo riferisce un articolo recente: gli originali non li abbiamo visti. Di quasi tutti gli altri, su questo, non sappiamo niente.
+# Nel simulatore
+C'è chi lascia andare, chi segue giù senza sparare per esserne sicuro, chi continua. Contano il carattere, un compagno appena perduto, una mischia troppo lunga. Vale per nemici e compagni, e con le stesse regole: anche voi potete essere lasciati andare, o no.
+Se chi cadeva si riprende, si ricomincia.
+

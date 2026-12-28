@@ -65,6 +65,8 @@ std::string come_combatte(const Persona& p) {
     if (p.maniera.alto > 0.5) piu("aspetta in quota e scende");
     if (p.maniera.vicino > 0.5) piu("spara solo da vicino");
     if (p.maniera.sole > 0.5) piu("viene dal sole");
+    if (p.maniera.accanito >= 0 && p.maniera.accanito < 0.25) piu("lascia andare chi è vinto");
+    if (p.maniera.accanito > 0.75) piu("spara finché l'altro non è a terra");
     static constexpr const char* ALTO[]{"ottimo tiratore", "gran pilota", "molto coraggioso", "prudente", "disciplinato", "occhi buoni", "sa comandare"};
     static constexpr const char* BASSO[]{"tira male", "alla barra è mediocre", "poco ardito", "imprudente", "indisciplinato", "vede poco", "non sa comandare"};
     for (int i = 0; i < Indole::QUANTI; ++i)

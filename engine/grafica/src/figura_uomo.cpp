@@ -182,12 +182,17 @@ struct Sarto {
         const V3 altra = p.s[S(POLSO + (1 - l))];
         V3 palmo = orto(altra - W, z);   // i palmi si guardano
         if (norma(palmo) < 0.02) palmo = orto(p.petto.ruota({0.2, -seg, -0.2}), z);
+        const int come = l == 0 ? u.gesto : 0;
+        if (come == 1) palmo = orto(p.petto.ruota({1, 0.25 * seg, 0}), z);       // chi saluta mostra il palmo
         palmo = unita(palmo);
         const V3 lat = vett(z, palmo);
         const Membro m = Membro::mano;
         const int li = L_BRACCIO + l;
         const V3 o = W - z * (0.012 * k);
         std::vector<Anello> r{{o, palmo, lat, 0.024 * k, 0.029 * k, 0}, {o + z * (0.035 * k), palmo, lat, 0.018 * k, 0.041 * k, 0.035}, {o + z * (0.072 * k) + palmo * (0.004 * k), palmo, lat, 0.017 * k, 0.043 * k, 0.072}, {o + z * (0.098 * k) + palmo * (0.018 * k), unita(palmo - z * 0.5), lat, 0.014 * k, 0.040 * k, 0.105}, {o + z * (0.105 * k) + palmo * (0.042 * k), unita(palmo * 0.3 - z), lat, 0.011 * k, 0.034 * k, 0.135}};
+        if (come == 1) r[3] = {o + z * (0.125 * k) + palmo * (0.005 * k), palmo, lat, 0.012 * k, 0.041 * k, 0.105}, r[4] = {o + z * (0.182 * k) + palmo * (0.010 * k), palmo, lat, 0.008 * k, 0.028 * k, 0.135};
+        if (come >= 2) r[3] = {o + z * (0.100 * k) + palmo * (0.022 * k), unita(palmo - z * 0.6), lat, 0.015 * k, 0.041 * k, 0.105}, r[4] = {o + z * (0.070 * k) + palmo * (0.040 * k), unita(palmo * 0.1 - z), lat, 0.013 * k, 0.038 * k, 0.135};
+        if (come == 2 && d < 2) tubo(o + z * (0.080 * k) + lat * (0.028 * seg * k), o + z * (0.182 * k) + lat * (0.028 * seg * k), 0.011 * k, 0.008 * k, 6, m, u.divisa == Divisa::pilota_it || u.divisa == Divisa::pilota_au ? Stoffa::cuoio : Stoffa::mano, li);
         if (d == 2) r = {r[0], r[2], r[3]};
         manicotto(r, d == 0 ? 10 : 6, m, u.divisa == Divisa::pilota_it || u.divisa == Divisa::pilota_au ? Stoffa::cuoio : Stoffa::mano, li, true, true);
         if (d == 0) {
@@ -416,6 +421,33 @@ Uomo aviatore(const Velivolo& v, V3 guarda, double tempo, int posto) {
         const double s = l == 0 ? 1 : -1;
         if (chi.braccio[S(l)] < 0.3) i.mano[S(l)] = {x + 0.12, y0 + s * 0.20, 0.08};
         i.piede[S(l)] = {x + 0.70 + s * 0.06 * v.comandi.imbardata, y0 + s * 0.12, -0.27}, i.punta[S(l)] = -0.7, i.gomito[S(l)] = {-0.6, s * 0.7, -0.6}, i.ginocchio[S(l)] = {0.4, s * 0.1, 1};
+    }
+    if (posto == 0 && !grande && sta && chi.braccio[0] * chi.mano[0] > 0.3 && v.cenno.che != Gesto::ali && v.cenno.in_corso(v.tempo)) {       // la sinistra lascia il gas
+        const double t = v.tempo - v.cenno.da, k = liscio(0.0, 0.45, t) * liscio(v.cenno.dura, v.cenno.dura - 0.45, t);
+        const V3 spalla{x - 0.02, y0 + 0.19, 0.55}, casa = i.mano[0], verso_ = v.q.inversa(unita(v.cenno.dove));
+        V3 m = casa, gom{-0.3, 1.0, 0.1};
+        switch (v.cenno.che) {
+            case Gesto::braccio: m = spalla + V3{0.04, 0.10, 0.52}; break;
+            case Gesto::indica: m = spalla + unita(V3{std::max(verso_.x, -0.3), std::max(verso_.y, -0.45), std::max(verso_.z, 0.24)}) * 0.53, i.sguardo = unita(V3{std::max(verso_.x, -0.4), verso_.y, verso_.z}); break;
+            case Gesto::pugno: m = spalla + V3{0.22 + 0.16 * std::sin(t * 9), 0.12, 0.34 - 0.10 * std::sin(t * 9)}; break;
+            case Gesto::saluto: m = spalla + V3{0.10, 0.20 + 0.12 * std::sin(t * 8), 0.44}; break;
+            case Gesto::motore: m = spalla + V3{0.38, 0.13, 0.16 - 0.04 * std::sin(t * 6)}; break;
+            case Gesto::resa: m = spalla + V3{0.06, 0.16 + 0.05 * std::sin(t * 4), 0.50}; break;
+            case Gesto::alto: m = spalla + V3{0.0, 0.06, 0.50 + 0.05 * std::sin(t * 5)}; break;
+            default: break;
+        }
+        u.gesto = k < 0.35 ? 0 : v.cenno.che == Gesto::indica || v.cenno.che == Gesto::alto ? 2 : v.cenno.che == Gesto::pugno || v.cenno.che == Gesto::motore ? 3 : 1;
+        // prima su, dentro l'abitacolo, e solo sopra il bordo in fuori: mano e gomito non passano attraverso la fiancata
+        auto porta = [&](std::size_t l, V3 da, V3 a, V3 verso, double q) {
+            const double s = l == 0 ? 1 : -1;
+            const V3 via{x + 0.17, y0 + s * 0.10, 0.92};
+            i.mano[l] = da * ((1 - q) * (1 - q)) + via * (2 * q * (1 - q)) + a * (q * q);
+            const double fuori = liscio(0.86, 1.0, q);
+            i.gomito[l] = V3{-0.75, s * 0.10, -0.65} * (1 - fuori) + V3{verso.x, s * verso.y, verso.z} * fuori;
+        };
+        porta(0, casa, m, gom, k);
+        if (v.cenno.che == Gesto::resa && chi.braccio[1] * chi.mano[1] > 0.3)          // tutte e due, per un momento; poi la destra torna alla barra, o si cade
+            if (const double q = k * liscio(3.9, 3.4, t); q > 0) porta(1, i.mano[1], {x + 0.04, y0 - 0.35 - 0.05 * std::sin(t * 4), 1.05}, gom, q);
     }
     if (const double su = posto ? 0.0 : v.scheda().fusoliera.z_pilota; su != 0) {
         i.bacino.z += su;

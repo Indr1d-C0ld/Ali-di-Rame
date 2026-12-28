@@ -51,6 +51,10 @@ private:
     double fianco_ = 0.8;          // pixel in giù per ogni pixel di lato, dove l'orlo è quello del fianco
     double cima_ = 384, curva_ = 0.00042;   // l'orlo dell'apertura: quanto sta in basso, quanto si alza ai lati
     ArmiDelPilota armi_;
+public:
+    const CorpoInCabina& corpo() const { return corpo_; }
+
+private:
     mutable CorpoInCabina corpo_;  // ricorda dove stavano le mani: per cambiare presa ci mettono il loro tempo
     double v0_ = 740;
     mutable std::vector<std::int32_t> dove_;     // per ogni pixel dello schermo, quale del foglio; −1 nessuno

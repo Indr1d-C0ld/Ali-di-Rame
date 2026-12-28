@@ -270,6 +270,7 @@ void Sortita::metti_nemici(Scena& z, Ondata& o) {
     const double g = (noi ? 0.75 : -2.4) + z.caso.uniforme(-0.55, 0.55);
     const V3 da = centro + V3{std::cos(g), std::sin(g), 0} * z.caso.uniforme(3000, 3500);
     const double quota = std::max(centro.z, 700.0) + z.caso.uniforme(180, 420);
+    int primo = -1;
     std::vector<int> nomi;
     const int tipo = caccia_di(!noi, ordine, static_cast<int>(&o - ondate_.data()));
     if (fronte) nomi = fronte->chiama(!noi, file_di(tipo), o.quanti, da, z.ora(), o.bravura, z.caso);
@@ -277,6 +278,7 @@ void Sortita::metti_nemici(Scena& z, Ondata& o) {
         const V3 p = da + V3{-std::sin(g), std::cos(g), 0} * (90.0 * i) + V3{std::cos(g), std::sin(g), 0} * (70.0 * i);
         metti_volante(z, tipo, {p.x, p.y, quota + 30 * i}, std::atan2(centro.y - p.y, centro.x - p.x), Ruolo_::caccia, std::max(0.15, o.bravura - 0.22 * i));
         auto& k = chi_.back();
+        if (i == 0) primo = k.corpo; else k.capo = primo;         // il più bravo è davanti, e gli altri guardano lui
         k.cerca = centro, k.ha_cerca = true, k.visto = z.t;       // li hanno mandati qui: sanno da che parte guardare, il resto lo fanno gli occhi
         if (S(i) < nomi.size()) veste(k, nomi[S(i)], -1, z);
     }
@@ -303,11 +305,17 @@ int Sortita::cerca_preda(Scena& z, Volante& k) const {
     };
     auto prova = [&](int i, double peso) {
         const auto& c = z.corpi[S(i)];
+        if (i == k.risparmiato && (battuto(c, 400) || norma(c.pos - io.pos) > 700)) return;        // l'ha lasciato andare: se si riprende e gli torna sotto è un'altra cosa
         if (c.lontano || !c.comandabile() || c.a_terra || z.alto(c.pos) < 25 || !nemici(io, c) || (i == k.rifiutata && z.t < k.fino_a && norma(c.pos - io.pos) > 380)) return;
         if (non_vale_la_corsa(c, i)) return;
         const double q = norma(c.pos - io.pos) * peso * (i == k.preda ? 0.65 : 1.0);
         if (q >= d) return;
-        if (avvista(io, c, k.occhi, z)) { if (i == k.preda) k.visto = z.t; }
+        // una stella Very chiama i suoi, e dice anche agli altri dove si è
+        const bool tradito = std::any_of(z.stelle.begin(), z.stelle.end(), [&](const Scena::Stella& w) {
+            const V3 r = w.p - io.pos;
+            return w.chi == c.numero && w.arde() > 0.3 && norma(r) < 2200 + 2800 * k.occhi && punto(unita(r), io.q.ruota({1, 0, 0})) > -0.4 && !(z.amb.meteo && z.meteo.velo(io.pos, w.p) > 0.6);
+        });
+        if (tradito || avvista(io, c, k.occhi, z)) { if (i == k.preda) k.visto = z.t; }
         else if (i != k.preda || z.t - k.visto > 20) return;
         d = q, m = i;
     };
@@ -370,6 +378,8 @@ void Sortita::comanda(Scena& z) {
         if (leva && !leva_giu_) tira_la_leva(z);
         leva_giu_ = leva;
     }
+    pensa_squadre(z);
+    struct Alla_fine { Sortita& s; Scena& z; ~Alla_fine() { s.dondola(z); } } alla_fine{*this, z};
     for (auto& k : chi_) {
         auto& v = z.corpi[S(k.corpo)];
         if (v.lontano) continue;
@@ -377,7 +387,10 @@ void Sortita::comanda(Scena& z) {
         if (v.scheda().grande()) k.m2.passo(v, z);
         if (z.t > k.scelta) {
             const int prima = k.preda;
-            k.preda = cerca_preda(z, k), k.scelta = z.t + 1.0;
+            const bool bada = prima >= 0 && k.a.guarda_la_fine() && !z.corpi[S(prima)].lontano;      // sta ancora guardando come va a finire
+            if (prima >= 0 && !bada && k.a.sentenza != Sentenza::nessuna) k.risparmiato = prima;
+            k.scelta = z.t + (bada ? 0.25 : 1.0);
+            if (!bada) k.preda = cerca_preda(z, k);
             if (k.preda >= 0 && k.preda != prima && k.uscita >= 0 && k.ruolo == Ruolo_::pattuglia && !conviene(z, k, k.preda)) k.rifiutata = k.preda, k.fino_a = z.t + 45, k.preda = -1;
             k.vuoto = k.preda < 0 && !k.ha_cerca ? k.vuoto + 1 : 0;
             if (k.preda >= 0) k.ha_cerca = false;
@@ -388,7 +401,12 @@ void Sortita::comanda(Scena& z) {
                 v.comandi.bombe = v.comandabile() && std::fmod(z.t, 0.9) < 0.45 && piano(caduta(v, *z.amb.suolo), (ordine.meta + ordine.meta_b) * 0.5) < 420;
             continue;
         }
+        if (k.a.impegnato() && v.comandabile()) {           // a mezzo looping non si torna in formazione
+            v.comandi = k.a.comanda(v, z.corpi[S(std::max(0, k.preda))], z), k.al_posto = false;
+            continue;
+        }
         if (k.al_posto = k.posto > 0 && !k.guida && tiene_il_posto(z, k, v); k.al_posto) continue;
+        if (k.posto == 0 && fa_la_sua_parte(z, k, v)) continue;
         if (k.guida && (k.preda < 0 || norma(z.corpi[S(k.preda)].pos - v.pos) > (ordine.compito == Compito::scorta ? 1900 : 4200) || k.aspetta) && k.a.fa != Avversario::Fa::spegne && k.a.fa != Avversario::Fa::atterra && k.a.fa != Avversario::Fa::inerte) {
             guida_il_capo(z, k, v);
             continue;

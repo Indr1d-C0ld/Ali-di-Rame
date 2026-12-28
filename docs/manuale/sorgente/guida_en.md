@@ -52,7 +52,7 @@ These are the defaults. You can change them under `F10`, page *Tastiera*.
 | `F6` `F7` | SPAD: radiator shutters; Camel: mixture |
 | `Backspace` twice | bail out, where there's a parachute |
 | `J` | map |
-| `G`, then 1–6 | signals to your flight |
+| `G`, then 1–7 | signals to your flight |
 | `L`, `P` | fly home; autopilot |
 | `N`, `H` | numbers on screen; key list |
 | `Enter`, `Esc` | flight report; pause |

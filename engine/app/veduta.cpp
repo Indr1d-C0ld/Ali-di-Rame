@@ -12,6 +12,7 @@
 #include "grafica/carta.hpp"
 #include "grafica/rumore.hpp"
 #include "nucleo/clima.hpp"
+#include "nucleo/manovra.hpp"
 #include "lastre.hpp"
 #include "tavolo.hpp"
 #include "volo.hpp"
@@ -812,12 +813,19 @@ void Veduta::danno() {
     if (c == "centine") raggio_ *= 0.66, az_ = 2.5, alza_ = 0.85, ruota_ = 0.03;      // dall'alto: è l'ala di sopra che si apre
     if (c == "cerchio") raggio_ *= 0.62, az_ = 2.3, alza_ = 0.62, ruota_ = 0.03;
     if ((c == "olio" || c == "acqua") && !sc.motore.rotativo) az_ = -0.85, alza_ = 0.34;      // i motori in linea si guardano da davanti: da dietro l'ala li nasconde
+    Acrobazia figura = Acrobazia::nessuna;
+    Gesto gesto = Gesto::nessuno;
+    for (int k = 1; k < FIGURE; ++k) if (c == nome_di(static_cast<Acrobazia>(k)) && c != "vite") figura = static_cast<Acrobazia>(k);
+    static constexpr std::pair<const char*, Gesto> SEGNI[]{{"dondola", Gesto::ali}, {"braccio", Gesto::braccio}, {"indica", Gesto::indica}, {"pugno", Gesto::pugno}, {"saluto", Gesto::saluto}, {"motore", Gesto::motore}, {"resa", Gesto::resa}};
+    for (const auto& [n, g] : SEGNI) if (c == n) gesto = g;
+    if (figura != Acrobazia::nessuna) dura_ = 26;
+    if (gesto != Gesto::nessuno) dura_ = 30, az_ = 1.9, alza_ = 0.20, ruota_ = 0.02, raggio_ *= gesto == Gesto::ali ? 1.0 : 0.42;
     prepara_ = [=, this](Set& s) {
         auto pil = std::make_shared<Automatico>();
-        const double q0 = c == "vite" || c == "picchiata" ? 2600 : 1800;
+        const double q0 = c == "vite" || c == "picchiata" || figura != Acrobazia::nessuna ? 2600 : 1800;
         pil->quota = q0;
         if (c == "pancia") s.z.metti(Velivolo::costruisci(sc, 3), {-150, -2620, 2.6}, 0, 28, 0.03);
-        else s.z.metti(Velivolo::costruisci(sc, 3), {0, -2600, q0}, 0, c == "tiranti" ? 47 : 42);
+        else s.z.metti(Velivolo::costruisci(sc, 3), {0, -2600, q0}, 0, c == "tiranti" ? 47 : figura != Acrobazia::nessuna ? 48 : 42);
         auto tieni = [pil](Scena& z) { z.corpi[0].comandi = pil->comanda(z.corpi[0]); };
         ogni_ = tieni;
         auto& v = s.z.corpi[0];
@@ -864,6 +872,24 @@ void Veduta::danno() {
                 else if (std::abs(x.w.x) > 0.8 && z.t < 22) k.beccheggio = -0.45, k.imbardata = -1, k.manetta = 0.1, k.rollio = 0;   // piede contrario, barra avanti
                 else { x.comandi = pil->comanda(x); return; }
                 x.comandi = k;
+            };
+        } else if (figura != Acrobazia::nessuna) {           // la stessa manovra che fanno gli avversari, con una buona mano
+            s.gira(0.5, ogni_);
+            auto m = std::make_shared<Manovra>();
+            auto fatta = std::make_shared<bool>(false);
+            ogni_ = [=](Scena& z) {
+                auto& x = z.corpi[0];
+                if (!*fatta && z.t > 3) *fatta = true, m->comincia(figura, x, 1, 0.95, 0);
+                x.comandi = m->in_corso() ? m->passo(x, z.alto(x.pos), PASSO) : pil->comanda(x);
+            };
+        } else if (gesto != Gesto::nessuno) {
+            v.nastri = gesto == Gesto::ali;
+            s.gira(0.5, ogni_);
+            ogni_ = [=](Scena& z) {
+                auto& x = z.corpi[0];
+                x.comandi = pil->comanda(x);
+                if (z.t > 2 && !x.cenno.in_corso(x.tempo) && std::fmod(z.t, 6.0) < 0.1) x.cenno = {gesto, x.tempo, 4.0, x.q.ruota(unita(V3{0.80, 0.30, 0.50}))};
+                if (gesto == Gesto::ali && x.cenno.in_corso(x.tempo)) x.comandi.rollio = std::clamp(0.4 * x.comandi.rollio + 0.75 * std::sin(2 * PI * 0.75 * (x.tempo - x.cenno.da)), -1.0, 1.0);
             };
         } else if (c == "centine") {            // giù finché non corre, poi tutta la barra alla pancia: le centine cedono, i longheroni no
             s.gira(0.5, ogni_);

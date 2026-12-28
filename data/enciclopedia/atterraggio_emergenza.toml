@@ -10,7 +10,7 @@ viste = [
   { tipo = "danno", che = "hanriot_hd1", come = "pancia", testo = "L'Hanriot tocca terra senza carrello." },
   { tipo = "danno", che = "brandenburg_c1", come = "pancia", testo = "Il Brandenburg fa lo stesso." },
 ]
-vedi = ["fuoco", "struttura", "liquidi", "elica", "san_luca"]
+vedi = ["vinti", "fuoco", "struttura", "liquidi", "elica", "san_luca"]
 fonti = [
   "Calcolo della simulazione",
   "Dossier del progetto, docs/ricerca",
@@ -48,4 +48,12 @@ Senza una ruota si tiene su quell'ala finché c'è velocità, poi l'aereo gira d
 titolo = "Dove"
 testo = """
 Il granoturco frena bene. Un campo arato di traverso rovescia. I filari di viti hanno pali e fili di ferro. La ghiaia del Piave sembra liscia e non lo è.
+"""
+
+[[sezioni]]
+titolo = "L'ultima spiaggia"
+testo = """
+Chi è ferito, o sente l'aereo cedere, si chiede se arriverà alle proprie linee. Se la risposta è no, lascia lo scontro e cerca un prato, anche dalla parte sbagliata: vuol dire prigionia. Lo fanno anche i nemici e i vostri compagni.
+
+Non sempre va bene. Il terreno, il fuoco e le ferite sono per loro quelli che sono per voi, e qualcuno in quel prato ci muore.
 """

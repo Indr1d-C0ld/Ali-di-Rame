@@ -80,6 +80,7 @@ void Scena::passo() {
         }
     }
     if (!razzi.empty()) volano_i_razzi();
+    if (!stelle.empty()) volano_le_stelle();
     const double rada = 288.15 / (273.15 + meteo.t0);         // aria fredda, aria densa
     for (std::size_t k = 0; k < colpi.size();) {
         auto& c = colpi[k];

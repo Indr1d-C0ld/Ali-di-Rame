@@ -2,7 +2,7 @@
 # vittorie: riconosciute fino al 9 novembre 1917; da lì in poi conta solo quello che succede nella simulazione.
 # totale: quante ne ebbe davvero in tutta la guerra. storia: che cosa gli successe davvero, e quando.
 # tratti: solo quelli che una fonte dice, da 0 a 1 [F, messi in numero: S]. Chi non ne ha li riceve dal numero delle vittorie vere e dal caso, e il profilo lo dichiara.
-# maniera: come combatteva, solo dove una fonte lo dice, da 0 a 1 [F, messi in numero: S]. alto: aspetta in quota e scende. vicino: spara da pochi metri. sole: attacca col sole alle spalle. Per gli altri viene dal carattere
+# maniera: come combatteva, solo dove una fonte lo dice, da 0 a 1 [F, messi in numero: S]. alto: aspetta in quota e scende. vicino: spara da pochi metri. sole: attacca col sole alle spalle. accanito: quanto continua a sparare su chi è già battuto, da 0 (lo lascia andare) a 1 (finché non è a terra); docs/ricerca/50 §4. Per gli altri viene dal carattere
 # pittura: il disegno personale (grafica/src/insegne.cpp); manca a chi volava solo su aerei che non abbiamo ancora
 # storia, quarto campo (facoltativo): che cosa si scrive col destino aperto, quando il perché vero può non essere successo
 #   mira, guida, coraggio (quanto va a cercarsela), prudenza (quando molla), disciplina (resta in formazione), occhi, comando
@@ -22,7 +22,7 @@ insegna = "il cavallino rampante"
 tratti = { comando = 0.8 }
 storia = [["1918-06-19", "caduto", "Cade sul Montello mitragliando a bassa quota."]]
 nota = "Cavalleresco verso i vinti."
-maniera = { alto = 0.75 }
+maniera = { alto = 0.75, accanito = 0.05 }
 pittura = "cavallino"
 [[pilota]]
 nome = "Silvio Scaroni"

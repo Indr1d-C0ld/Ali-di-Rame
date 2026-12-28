@@ -39,6 +39,9 @@ Il gioco si controlla da solo con 486 prove, ma senza finestra, senza altoparlan
 | **Il vento fra i monti**: brezze di valle, sottovento, rotori sulle creste; nebbia che riempie le valli | studiare, fare | medio | media | l'Altopiano diverso ogni ora |
 | Teleferiche, mulattiere, trincee e baracche di montagna | fare | medio | media | bersagli dell'Altopiano |
 | **Fanteria che combatte**: oggi marcia, passa i ponti e va all'assalto; mancano il fuoco, le pattuglie, i prigionieri, le trincee in rilievo | fare | alto | grande | bollettini più veri, appoggio da vicino |
+| **Che cosa fanno davvero le armi ai corpi**: pilota, equipaggi, fanti, serventi, cavalli e muli. Pallottole, schegge, onda d'urto, fiamme e crolli, diversi per arma, munizione, distanza e punto colpito; poi chi urla, chi si trascina, chi soccorre, chi non torna. Realistico, duro quando lo era, mai compiaciuto. Richiesta del 28/12/2026 | studiare, fare | alto | grande | medicina di guerra del 1917-18, balistica delle ferite, ustioni; dopo la 2.3, insieme alla condotta a terra |
+| **Il corpo a strati**, per la voce qui sopra: scheletro, muscoli, organi, vasi, volume e pressione del sangue, respiro, dolore, coscienza; uomini, cavalli e muli. Emorragie, shock, fratture, ustioni, mutilazioni e smembramenti solo dove arma, energia e distanza li causerebbero. Il sangue si comporta da liquido: schizza, cola, impregna, si asciuga, macchia panni, legno, terra e abitacolo. **Un modello solo per tutti**: vale allo stesso modo quando a colpire e a essere colpite sono le unità guidate dal gioco, fra loro, in volo e a terra; la vista a raggi X resta per i colpi nostri. Si parte dal pilota di oggi (`corpo.cpp`). Richiesta del 28/12/2026 | studiare, fare | alto | grande | referti e statistiche di guerra, balistica terminale, fisiologia dell'emorragia; un'impostazione per quanto se ne vede |
+| **La sezione a raggi X**, in un angolo dello schermo come in World of Tanks: il mezzo o il corpo che abbiamo colpito, in trasparenza, con traiettoria, penetrazione, rimbalzo o scoppio, pezzi e organi toccati, danno e ferite. Si accende e si spegne; si rivede nel rapporto. Richiesta del 28/12/2026 | fare | alto | grande | i dati ci sono già per gli aerei (strati attraversati da ogni colpo); per i corpi serve la voce qui sopra |
 | Contraerea della linea anche sui voli degli altri | migliorare | medio | piccola | |
 | Colonne lette sulle lastre; colonne con viveri, acqua, fanteria, feriti | migliorare | medio | media | |
 | Le notizie degli informatori sulla carta dei comandi | fare | medio | piccola | |
@@ -108,8 +111,8 @@ Analisi, fonti e proposte nel [dossier 48](ricerca/48_dopo_il_trailer.md).
 | **Gli uomini camminano sulle punte**: **fatto nella 2.1**, tallone, pianta e punta, marcia e corsa | migliorare | alto | media |
 | **Spari veri**: registrazioni libere, con le varianti di quando colpiscono noi e quando colpiamo un altro: **fatto nella 2.1** | fare | alto | media |
 | **Crateri e danni a terra procedurali**, di bombe e artiglieria: **fatto nella 2.2** ([dossier 49](ricerca/49_crateri.md)) | fare | alto | media |
-| **Piloti che ragionano**: acrobazia secondo abilità, scelta secondo la situazione, tattica di pattuglia | fare | alto | grande |
-| **Gesti visibili dalla cabina**: ali, braccia, razzi, nastri del capo | fare | alto | media |
+| **Piloti che ragionano**: acrobazia secondo abilità, scelta secondo la situazione, tattica di pattuglia, trattamento dei vinti, atterraggi di fortuna di tutti: **fatto nella 2.3** ([dossier 50](ricerca/50_piloti.md)) | fare | alto | grande |
+| **Gesti visibili dalla cabina**: ali, braccia, razzi, nastri del capo: **fatto nella 2.3** | fare | alto | media |
 | **Condotta a terra**: fanteria, batterie, contraerea | studiare, fare | alto | grande |
 | **Inglese completo** e scelta della lingua | fare | alto | grande |
 
@@ -120,6 +123,6 @@ Analisi, fonti e proposte nel [dossier 48](ricerca/48_dopo_il_trailer.md).
 3. **1.2, il fronte si riempie**: Pomilio PE, R.E.8, cavalli e carri, batterie vere. **Fatta.**
 4. **1.3, la battaglia finale**: ponti d'ottobre, fanteria che si muove, campagna di Vittorio Veneto, SVA 5. **Fatta.**
 5. **2.0, le montagne**: il rilievo nella fisica, i reparti dell'Altopiano, i reparti tedeschi. **Fatta.**
-6. **2.1, passo e suoni**; **2.2, crateri**; **2.3, i piloti**; **2.4, la condotta a terra**; **3.0, l'inglese**. **La 2.1 e la 2.2 sono fatte.**
+6. **2.1, passo e suoni**; **2.2, crateri**; **2.3, i piloti**; **2.4, la condotta a terra**; **3.0, l'inglese**. **La 2.1, la 2.2 e la 2.3 sono pubblicate.**
 
 L'inglese conviene cominciarlo presto: ogni testo nuovo scritto nel codice rende più lunga la traduzione.
