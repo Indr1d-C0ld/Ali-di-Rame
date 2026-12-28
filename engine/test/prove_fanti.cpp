@@ -144,3 +144,30 @@ TEST_CASE("fanteria: un attacco va avanti a balzi, un plotone alla volta") {
     CHECK(r.cose[0].pos.x - prima.x == doctest::Approx(104).epsilon(0.27));
     CHECK((fermi > in_corsa && in_corsa > 200 && misti > 200));
 }
+
+TEST_CASE("passo: si posa di tallone, sta in piano, si stacca di punta; il piede a terra non scivola e non affonda") {
+    for (const bool corsa : {false, true}) {
+        const double giro = corsa ? 2.3 : 1.42, aria = corsa ? 0.62 : 0.42, lungo = giro * (1 - aria) / 2;
+        double basso = 1, meno = 1e9, piu = -1e9, salto = 0, prima = -1;
+        for (int k = 0; k < 2000; ++k) {
+            const double f = k / 2000.0;
+            const Rullata q = rulla(f, aria, corsa);
+            auto quota = [&](double a) { return q.z - a * std::sin(q.punta) - 0.085 * std::cos(q.punta); };
+            basso = std::min({basso, quota(-0.060), quota(0.130)});
+            if (q.vola) basso = std::min(basso, quota(0.222));
+            else {                       // il punto che tocca: il tacco finché la punta è su, poi l'attacco delle dita
+                const double a = q.punta < 0 ? -0.060 : 0.130, x = misto(lungo, -lungo, (f - aria) / (1 - aria)) + q.dx;
+                const double tocca = x + a * std::cos(q.punta) - 0.085 * std::sin(q.punta) - a + f * giro;
+                meno = std::min(meno, tocca), piu = std::max(piu, tocca);
+            }
+            if (prima >= 0) salto = std::max(salto, std::abs(q.z - prima));
+            prima = q.z;
+        }
+        CHECK(basso > -1e-6);
+        CHECK(piu - meno < 1e-6);
+        CHECK(salto < 0.004);
+        CHECK(rulla(aria + 1e-6, aria, corsa).punta < -0.05);
+        CHECK(std::abs(rulla(aria + 0.35 * (1 - aria), aria, corsa).punta) < 1e-9);
+        CHECK(rulla(1 - 1e-6, aria, corsa).punta > 0.6);
+    }
+}

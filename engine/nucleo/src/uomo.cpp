@@ -56,6 +56,34 @@ V3 piega(V3 a, V3& c, double l1, double l2, V3 verso) {
     return a + u * x + unita(n) * h;
 }
 
+Rullata rulla(double f, double aria, bool corsa) {
+    constexpr double ALTA = 0.085, TACCO = -0.060, PIANTA = 0.130, CIMA = 0.222;      // la caviglia sopra la suola; tacco, attacco delle dita e punta, dalla caviglia in avanti
+    auto su = [&](double x, double a) { return Rullata{x - x * std::cos(a) + ALTA * std::sin(a), x * std::sin(a) + ALTA * std::cos(a), a, false}; };    // la scarpa gira attorno a un punto che non si muove
+    const double posa = corsa ? -0.08 : -0.32, stacca = corsa ? 1.00 : 0.74;
+    f -= std::floor(f);
+    if (f >= aria) {
+        const double s = (f - aria) / (1 - aria);
+        if (s < 0.16) return su(TACCO, posa * (1 - liscio(0, 0.16, s)));
+        return su(PIANTA, stacca * std::pow(std::clamp((s - 0.48) / 0.52, 0.0, 1.0), 1.7));
+    }
+    const double u = f / aria;
+    const Rullata a = su(PIANTA, stacca), b = su(TACCO, posa);
+    Rullata r;
+    r.vola = true, r.punta = misto(stacca + 0.25 * std::sin(PI * std::min(1.0, u * 5)), posa, liscio(0.10, 0.88, u));
+    r.dx = misto(a.dx, b.dx, u);
+    r.z = misto(a.z, b.z, liscio(0.0, 1.0, u)) + (corsa ? 0.36 : 0.075) * std::sin(PI * std::pow(u, corsa ? 0.75 : 0.8));
+    // né il tacco né la punta strisciano
+    const double basso = r.z - std::max(TACCO * std::sin(r.punta), CIMA * std::sin(r.punta)) - ALTA * std::cos(r.punta), franco = 0.022 * std::sin(PI * u);
+    r.z += std::max(0.0, franco - basso);
+    return r;
+}
+
+double regge(const Misure& m, double alto, V3 anca, const std::array<V3, 2>& cav) {
+    const double L = (m.coscia + m.gamba) * m.k * 0.994;
+    for (const V3& c : cav) alto = std::min(alto, c.z + std::sqrt(std::max(0.04, L * L - (c.x - anca.x) * (c.x - anca.x) - (c.y - anca.y) * (c.y - anca.y))));
+    return alto;
+}
+
 Intento mescola(const Intento& a, const Intento& b, double t) {
     Intento r = b;
     r.bacino = mix(a.bacino, b.bacino, t);
@@ -165,17 +193,18 @@ void Uomo::andatura(Intento& i, double dt, double pav, bool corsa) {
         const double u = f / aria, s = u * u * (3 - 2 * u);
         const V3 meta_p = pos + av * (v * T * ((1 - aria) * 0.5 + aria * (1 - u)) * (1 - 0.4 * male)) + si * (seg * 0.085 * k);
         V3 p = vola ? mix(alzato_[j], meta_p, s) : pianta_[j];
-        p.z = pav + mis.caviglia * k;
-        if (vola) pianta_[j] = {meta_p.x, meta_p.y, p.z}, p.z += (corsa ? 0.24 : 0.09) * std::sin(PI * u) * (1 - 0.6 * male) + (corsa ? 0.16 * std::sin(PI * std::min(1.0, u * 1.6)) : 0.0);
-        if (!vola && norma(V3{p.x - pos.x, p.y - pos.y, 0}) > 0.75 * k) p = pianta_[j] = pos + si * (seg * 0.085 * k), p.z = pav + mis.caviglia * k;
-        // tallone, pianta, punta
-        i.piede[j] = p;
-        i.punta[j] = vola ? misto(corsa ? 1.1 : 0.75, corsa ? -0.05 : -0.32, liscio(0.1, 0.9, u)) : misto(-0.05, corsa ? 0.7 : 0.45, liscio(0.60, 1.0, (f - aria) / (1 - aria)));
-        if (!vola) i.piede[j].z += 0.10 * liscio(0.60, 1.0, (f - aria) / (1 - aria)) * k;
+        if (vola) pianta_[j] = {meta_p.x, meta_p.y, pav};
+        if (!vola && norma(V3{p.x - pos.x, p.y - pos.y, 0}) > 0.75 * k) p = pianta_[j] = pos + si * (seg * 0.085 * k);
+        // tallone, pianta, punta. Chi è ferito a quella gamba posa il piede in piano e lo alza appena; chi è fermo lo tiene a terra
+        const Rullata q = rulla(v > 0.05 || f >= aria ? f : aria + 0.3 * (1 - aria), aria, corsa);
+        const double pieno = (1 - 0.6 * male) * (corsa ? 1.0 : liscio(0.1, 0.9, v));
+        i.piede[j] = V3{p.x, p.y, pav} + av * ((q.dx * pieno - 0.03) * k) + V3{0, 0, misto(mis.caviglia, q.z, pieno) * k};
+        i.punta[j] = q.punta * pieno;
     }
     const double c1 = std::cos(4 * PI * (fase_ - aria / 2)), s1 = std::sin(2 * PI * fase_);
     const double alto = (mis.coscia + mis.gamba + mis.caviglia + 0.02) * k - (corsa ? 0.085 : 0.030);
-    i.bacino = pos + V3{0, 0, pav - pos.z + alto + (corsa ? 0.045 : 0.018) * c1 - 0.06 * zoppo * std::max(0.0, s1) - 0.20 * chino * k} + si * (0.022 * s1);
+    i.bacino = pos + V3{0, 0, pav - pos.z + alto + (corsa ? 0.045 : 0.004) * c1 - 0.06 * zoppo * std::max(0.0, s1) - 0.20 * chino * k} + si * (0.022 * s1);
+    if (!corsa) i.bacino.z = regge(mis, i.bacino.z - 0.02 * k, i.bacino, i.piede) + 0.02 * k;
     i.inclina = (corsa ? 0.26 : 0.05 + 0.03 * v) + 1.05 * chino + (zaino ? 0.10 : 0.0) + 0.10 * zoppo, i.lato = 0.03 * s1 + 0.10 * zoppo * s1, i.torsione = (corsa ? 0.20 : 0.10) * std::cos(2 * PI * fase_ - 0.6);
     // braccia in opposizione alle gambe
     for (int l = 0; l < 2; ++l) {

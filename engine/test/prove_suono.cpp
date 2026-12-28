@@ -430,3 +430,78 @@ TEST_CASE("vista del bersaglio: noi restiamo nel quadro, grandi uguale, a ogni d
         CHECK(f > 25);                                                   // punti per metro: l'aereo, largo otto metri e mezzo, si vede bene
     }
 }
+
+// Chi prova la banca la rimette com'era: le altre prove misurano la fisica nuda
+struct ConBanca {
+    ConBanca() { banca(Banca::leggi({KOTS_DATI "/suoni"}, &guasti)); }
+    ~ConBanca() { banca(nullptr); }
+    std::vector<std::string> guasti;
+};
+
+TEST_CASE("banca: le riprese ci sono, ogni arma ha la sua voce, e un file rotto non ferma niente") {
+    const ConBanca con;
+    CHECK(con.guasti.empty());
+    REQUIRE(banca());
+    const Banca& b = *banca();
+    CHECK(b.quante() >= 90);
+    CHECK(b.boato().size() >= 6);
+    for (auto m : {Pasta::tela, Pasta::legno, Pasta::metallo}) CHECK(b.materia(m).size() >= 6);
+    auto id = [&](const char* n) { const auto* t = b.timbrica(b.arma(n)); return t ? t->id : std::string(); };
+    CHECK(id("Vickers 7,7 sinistra") == "vickers");
+    CHECK(id("Schwarzlose dell'osservatore") == "schwarzlose");
+    CHECK(id("Fiat-Revelli di prua") == "fiat");
+    CHECK(id("Lewis sull'ala") == "lewis");
+    CHECK(id("LMG 08/15 destra") == "spandau");
+    CHECK(id("un'arma mai vista") == "fucile");
+    CHECK_THROWS(Banca::wav(KOTS_DATI "/suoni/armi.toml"));
+    CHECK_THROWS(Banca::wav(KOTS_DATI "/suoni/non_esiste.wav"));
+    CHECK(Banca::leggi({"/cartella/che/non/esiste"})->vuota());
+}
+
+TEST_CASE("banca: due colpi di fila non sono mai uguali, lo stesso colpo si") {
+    const ConBanca con;
+    auto suona = [](std::uint64_t seme) {
+        Sintesi s;
+        s.nudo(true);
+        QuadroSonoro q;
+        Impulso i;
+        i.t = 0.02, i.specie = Specie::bocca, i.p = 50, i.seme = seme, i.arma = static_cast<std::uint8_t>(banca()->arma("Vickers"));
+        q.impulsi.push_back(i), s.ricevi(q);
+        std::vector<float> x(2 * 9600);
+        s.suona(x.data(), 9600);
+        return x;
+    };
+    const auto a = suona(11), b = suona(12), c = suona(11);
+    CHECK(a == c);
+    double cima = 0, scarto = 0, forza = 0;
+    for (std::size_t i = 0; i < a.size(); ++i) cima = std::max(cima, static_cast<double>(std::abs(a[i]))), scarto += static_cast<double>((a[i] - b[i]) * (a[i] - b[i])), forza += static_cast<double>(a[i] * a[i]);
+    CHECK(cima > 25);
+    CHECK(cima < 100);          // il picco resta quello della fisica, dentro un fattore due
+    CHECK(scarto > 0.2 * forza);
+}
+
+TEST_CASE("colpi a segno: li sente chi ha sparato, non gli altri") {
+    auto quanti = [](int tiratore) {
+        Scena z(7);
+        z.metti(Velivolo::costruisci(Scheda::carica(KOTS_DATI "/aerei/hanriot_hd1.toml"), 3), {0, 0, 1500}, 0, 45);
+        z.metti(Velivolo::costruisci(Scheda::carica(KOTS_DATI "/aerei/brandenburg_c1.toml"), 5), {90, 0, 1500}, 0, 45);
+        const int io = z.corpi[0].numero;
+        Ascolto a;
+        int n = 0;
+        for (int k = 0; k < 60; ++k) {
+            if (k < 12) {
+                const V3 m = z.corpi[1].pos;
+                Traccia c;
+                c.c.p = m + V3{-30, 0.3 * (k % 5) - 0.6, 0.1}, c.c.v = z.corpi[1].vel + V3{700, 0, 0}, c.vita = 1, c.tiratore = tiratore ? tiratore : io;
+                z.colpi.push_back(c);
+            }
+            z.avanza(1 / 60.0);
+            Orecchio o;
+            o.pos = z.corpi[0].pos, o.vel = z.corpi[0].vel, o.q = z.corpi[0].q, o.a_bordo = io;
+            for (const auto& i : a.segui(z, o, 1 / 60.0).impulsi) n += i.specie == Specie::segno;
+        }
+        return n;
+    };
+    CHECK(quanti(0) > 3);
+    CHECK(quanti(-3) == 0);
+}

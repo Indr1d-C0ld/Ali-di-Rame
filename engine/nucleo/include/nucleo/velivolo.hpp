@@ -42,6 +42,7 @@ struct Botta {
     V3 p, dir;                   // assi di progetto; verso della corsa
     float forza = 1;
     std::uint32_t seme = 0;
+    int di = -1;                 // il velivolo che ha sparato, se si sa
 };
 
 struct Giunto {
@@ -339,6 +340,7 @@ struct Ambiente {
     Casuale* caso = nullptr;
     Cronaca* cronaca = nullptr;
     const Meteo* meteo = nullptr;  // assente: aria tipo, asciutto, sereno
+    int tira = -1;                 // di chi è il colpo che si sta seguendo
 };
 
 class Velivolo {

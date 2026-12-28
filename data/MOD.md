@@ -68,8 +68,18 @@ Se due mod accese cambiano la stessa cosa ha ragione quella **più in basso** ne
 | `reparti/` | reparti, tipi d'aereo del fronte, piloti veri, nomi per gli altri |
 | `duelli/` | gli scontri, chi c'era, da dove cominciano |
 | `missioni/` | missioni scritte: un file per ognuna, si aggiungono all'elenco di F7 (come si scrivono: `missioni/GUIDA.md`) |
+| `suoni/` | gli spari: file WAV a 16 bit, e `armi.toml` che dice quale arma usa quali |
 | `enciclopedia/` | le voci: un file con lo stesso nome la sostituisce, uno nuovo la aggiunge |
 | `stile/caratteri/` | i caratteri, in formato FNT2 |
+
+**Suoni.** Un WAV con lo stesso nome di uno di serie lo sostituisce, uno nuovo si aggiunge al suo gruppo: `vicino_mosin_08.wav` diventa la nona ripresa di `vicino_mosin`. Uno o due canali, 16 bit, da 8 a 192 kHz; il volume lo decide il gioco. In `suoni/armi.toml` ogni voce sceglie le riprese, l'intonazione, quanto un colpo è diverso dall'altro:
+
+```toml
+# suoni/armi.toml: le Vickers con due registrazioni vostre, vicino_mia_00.wav e vicino_mia_01.wav
+[arma.vickers]
+vicino = ["vicino_mia"]
+intonazione = 1.0
+```
 
 I commenti accanto ai numeri dicono da dove vengono: `[F]` fonte, `[C]` calcolo, `[S]` stima. Nell'enciclopedia un numero cambiato da una mod porta il segno **M**.
 

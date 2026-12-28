@@ -1,6 +1,7 @@
 #include "suono/ascolto.hpp"
 
 #include "suono/aria.hpp"
+#include "suono/banca.hpp"
 
 namespace kots {
 
@@ -69,6 +70,8 @@ double forte(Botta::Che c) {       // Pa a un metro per un colpo di forza 1 [S]
         default: return 65;
     }
 }
+Pasta materia(Botta::Che c) { return c == Botta::Che::legno ? Pasta::legno : c == Botta::Che::tela || c == Botta::Che::stoffa ? Pasta::tela : Pasta::metallo; }
+std::uint8_t arma_di(const std::string& nome) { return banca() ? static_cast<std::uint8_t>(banca()->arma(nome)) : std::uint8_t{0}; }
 }  // namespace
 
 void Ascolto::azzera() { *this = Ascolto{}; }
@@ -311,6 +314,7 @@ void Ascolto::fatti(const Velivolo& v, Memoria& m, double dt) {
             const V3 bocca = v.in_mondo(a.bocca), verso = unita(o_.pos - bocca);
             const double avanti = punto(verso, v.q.ruota({1, 0, 0})), dir = 0.42 + 0.95 * std::pow(0.5 + 0.5 * avanti, 1.3);   // la vampa spinge in avanti: dietro si sente meno [S]
             const std::size_t i = parte(Specie::bocca, quando, a.bocca, BOCCA * dir * std::sqrt(a.massa * a.v0 * a.v0 / (0.0113 * 740 * 740)) * (casa && a.sepolta ? 0.55 : 1.0), 125, 0.3, 0.00038);
+            fronti_[i].arma = arma_di(a.nome), fronti_[i].eco = 0.8 * liscio(45, 3, z_->alto(v.pos));      // in quota attorno a chi spara non c'è niente che risponda
             if (casa && a.sepolta) fronti_[i].chiuso = 2600;
             if (casa) parte(Specie::congegno, quando + 0.012, v.parti[S(a.parte)].cg, a.sepolta ? 26 : 40, a.sepolta ? 1150 : 1620, 0.3);   // Vickers: ginocchiera leggera; Schwarzlose: una massa sola, pesante
         }
@@ -333,6 +337,10 @@ void Ascolto::fatti(const Velivolo& v, Memoria& m, double dt) {
             const auto& p = v.parti[S(b.parte)];
             const double f = nota(v, p, b.che);
             if (r < 700) parte(specie(b.che), b.t, b.p, forte(b.che) * std::sqrt(std::max(0.05f, b.forza)), f, std::clamp(static_cast<double>(b.forza) / 2.5, 0.0, 1.0));
+            if (!casa && o_.a_bordo && b.di == o_.a_bordo && r < 600) {      // l'abbiamo preso noi. Nella realtà il motore copriva quasi tutto: è un aiuto, e ha il suo volume [S]
+                const std::size_t i = parte(Specie::segno, b.t, b.p, 85 * std::sqrt(std::clamp(static_cast<double>(b.forza), 0.3, 1.5)), f, 0.3);
+                fronti_[i].materia = materia(b.che);
+            }
         }
     if (!v.botte.empty()) m.botte = std::max(m.botte, v.botte.back().t);
     // --- cavi: la nota sta nel tiro che avevano
@@ -455,6 +463,7 @@ void Ascolto::terra(double dt) {
         f.t = b.t, f.p = b.p, f.seme = b.seme;
         if (b.vampa && b.kg < 0.01) {        // un fucile
             const double avanti = punto(unita(o_.pos - b.p), b.dir);
+            f.arma = arma_di("fucile"), f.eco = liscio(60, 10, z.alto(b.p));
             f.specie = Specie::bocca, f.uno = 1.05 * BOCCA * (0.42 + 0.95 * std::pow(0.5 + 0.5 * avanti, 1.3)), f.durata = 0.00042;
         } else if (b.vampa) f.specie = Specie::cannone, f.kg = 0.16;   // mezzo chilo di polvere, che spinge soprattutto la granata [S]
         else f.specie = Specie::scoppio, f.kg = b.kg + 0.004 * b.benzina;      // la vampata: un tonfo più grosso di quello che romperebbe
@@ -570,7 +579,7 @@ void Ascolto::arrivi() {
             continue;
         }
         Impulso i;
-        i.t = casa ? f.t : std::min(z_->t, z_->t + manca / c_), i.specie = f.specie, i.f = F(f.f), i.grande = F(f.grande), i.seme = f.seme;
+        i.t = casa ? f.t : std::min(z_->t, z_->t + manca / c_), i.specie = f.specie, i.f = F(f.f), i.grande = F(f.grande), i.seme = f.seme, i.arma = f.arma, i.eco = F(f.eco), i.materia = f.materia, i.addosso = casa;
         double picco = 0, durata = f.durata;
         if (f.kg > 0) {
             const Onda o = scoppio_in_aria(r, f.kg);
@@ -579,7 +588,7 @@ void Ascolto::arrivi() {
             const Onda o = onda_di_testa(f.mach, f.passa_a, f.calibro, 4 * f.calibro, c_, atm_ * 101325);
             picco = o.picco, durata = o.durata;
         } else {
-            picco = f.uno / std::max(0.6, r);
+            picco = f.specie == Specie::segno ? f.uno * std::exp(-r / 230) : f.uno / std::max(0.6, r);
             if (casa && !(f.specie == Specie::bocca)) picco = std::max(picco, f.uno * 0.45);   // il resto passa anche per il legno del sedile [S]
         }
         i.p = F(picco), i.durata = F(durata), i.via = via(f.p, r, f.chiuso);

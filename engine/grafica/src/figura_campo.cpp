@@ -334,16 +334,35 @@ struct Tendaio {                   // assi della cosa: x verso l'ingresso, y a s
             p += o;
         }
     }
+    // Le gambe di una figura semplice, col passo vero: `ciclo` conta le falcate. Rende di quanto è sceso il bacino
+    double gambe(double ciclo, bool cammina, bool corsa, bool steso, Stoffa gambale, int n, int pezzo, int pezzo_giu) {
+        const double giro = corsa ? 2.3 : 1.42, aria = corsa ? 0.62 : 0.42, lungo = giro * (1 - aria) / 2;
+        std::array<V3, 2> cav;
+        std::array<double, 2> giu{};
+        for (int l = 0; l < 2; ++l) {
+            const double seg = l == 0 ? 1 : -1, f = ciclo + 0.5 * l - std::floor(ciclo + 0.5 * l);
+            const Rullata q = cammina ? rulla(f, aria, corsa) : Rullata{};
+            const double x = !cammina ? (steso ? 0.10 : 0.03) * seg : q.vola ? misto(-lungo, lungo, liscio(0, 1, f / aria)) : misto(lungo, -lungo, (f - aria) / (1 - aria));
+            cav[S(l)] = {x + q.dx - (cammina ? 0.03 : 0.0), seg * (steso ? 0.20 : 0.10), q.z}, giu[S(l)] = steso ? 1.1 : q.punta;
+        }
+        const double alto = cammina ? regge(Misure{}, corsa ? 0.83 : 0.88, {}, cav) : 0.89;
+        for (int l = 0; l < 2; ++l) {
+            const V3 anca{0, (l == 0 ? 1 : -1) * 0.095, alto + 0.01};
+            V3 piede = cav[S(l)];
+            const V3 ginocchio = piega(anca, piede, 0.42, 0.405, {1, 0, 0.2}), av{std::cos(giu[S(l)]), 0, -std::sin(giu[S(l)])}, su{std::sin(giu[S(l)]), 0, std::cos(giu[S(l)])};
+            tubo(Stoffa::panno, anca, ginocchio, 0.095, 0.066, n, pezzo), tubo(gambale, ginocchio, piede, 0.062, 0.045, n, pezzo_giu);
+            tubo(Stoffa::finimento, piede - av * 0.055 - su * 0.045, piede + av * 0.095 - su * 0.050, 0.042, 0.040, n, pezzo), tubo(Stoffa::finimento, piede + av * 0.095 - su * 0.050, piede + av * 0.205 - su * 0.058, 0.040, 0.026, n, pezzo);
+        }
+        return alto - 0.89;
+    }
     void in_piedi(V3 o, double giro, double passo_, bool cammina, int fine, int pezzo) {       // chi porta il mulo, chi rimesta la pentola
         const std::size_t da = m.v.size();
         const int n = fine ? 10 : 5, k = fine ? 7 : 4;
         auto uovo = [&](Stoffa st, V3 p, V3 s) { con(st, [&] { m.ellissoide(0, Mat::metallo, p, s, n, k); }, pezzo); };
+        const double cala = gambe(passo_ / (2 * PI), cammina, false, false, Stoffa::panno, n, pezzo + 2, pezzo + 2);
+        const std::size_t busto = m.v.size();
         for (double l : {1.0, -1.0}) {
-            const double a = cammina ? 0.24 * l * std::sin(passo_) : 0.03 * l, su = cammina ? 0.08 * std::max(0.0, l * std::cos(passo_)) : 0;
-            const V3 anca{0, l * 0.095, 0.90}, piede{a, l * 0.11, 0.07 + su}, ginocchio = (anca + piede) * 0.5 + V3{0.05 + su, 0, 0};
-            tubo(Stoffa::panno, anca, ginocchio, 0.095, 0.068, n, pezzo + 2), tubo(Stoffa::panno, ginocchio, piede, 0.066, 0.046, n, pezzo + 2);
-            uovo(Stoffa::finimento, piede + V3{0.055, 0, -0.025}, {0.135, 0.048, 0.050});
-            const V3 spalla{0, l * 0.20, 1.40}, mano = l < 0 || !cammina ? V3{0.34, l * 0.13, 1.16} : V3{0.16 * -std::sin(passo_), l * 0.27, 0.88}, gomito = (spalla + mano) * 0.5 + V3{-0.06, l * 0.05, -0.07};
+            const V3 spalla{0, l * 0.20, 1.40}, mano = l < 0 || !cammina ? V3{0.34, l * 0.13, 1.16} : V3{0.05 - l * 0.16 * std::cos(passo_ - 0.42 * PI), l * 0.27, 0.88}, gomito = (spalla + mano) * 0.5 + V3{-0.06, l * 0.05, -0.07};
             tubo(Stoffa::panno, spalla, gomito, 0.066, 0.054, n, pezzo + 3), tubo(Stoffa::panno, gomito, mano, 0.054, 0.040, n, pezzo + 3), uovo(Stoffa::volto, mano, {0.045, 0.036, 0.045});
         }
         uovo(Stoffa::panno, {0, 0, 1.17}, {0.135, 0.185, 0.33}), uovo(Stoffa::panno, {-0.01, 0, 1.39}, {0.115, 0.215, 0.10}), tubo(Stoffa::volto, {0, 0, 1.45}, {0.01, 0, 1.58}, 0.056, 0.052, n, pezzo), uovo(Stoffa::volto, {0.02, 0, 1.63}, {0.092, 0.078, 0.112});
@@ -351,6 +370,7 @@ struct Tendaio {                   // assi della cosa: x verso l'ingresso, y a s
         if (c.seme >> 20 & 1) tubo(Stoffa::panno, {0.01, 0, 1.69}, {0.01, 0, 1.79}, 0.106, 0.096, n, pezzo + 1), box(Stoffa::finimento, {0.12, 0, 1.70}, {0.05, 0.07, 0.008}, pezzo + 1);
         else if (cammina) uovo(Stoffa::panno, {0, 0, 1.72}, {0.13, 0.115, 0.075}), uovo(Stoffa::panno, {0, 0, 1.695}, {0.155, 0.14, 0.018});
         else tubo(Stoffa::panno, {0, 0, 1.69}, {-0.02, 0, 1.77}, 0.104, 0.080, n, pezzo + 1);            // la bustina
+        for (std::size_t q = busto; q < m.v.size(); ++q) m.v[q].p.z += cala;
         const double s = std::sin(giro), q_ = std::cos(giro);
         for (std::size_t q = da; q < m.v.size(); ++q) { V3 &p = m.v[q].p, &v = m.v[q].n; p = V3{p.x * q_ - p.y * s, p.x * s + p.y * q_, p.z} + o, v = V3{v.x * q_ - v.y * s, v.x * s + v.y * q_, v.z}; }
     }
@@ -360,14 +380,10 @@ struct Tendaio {                   // assi della cosa: x verso l'ingresso, y a s
         const int n = fine ? 9 : 5, k = fine ? 6 : 3;
         const bool loro = c.seme >> 20 & 1;
         auto uovo = [&](Stoffa st, V3 p, V3 s) { con(st, [&] { m.ellissoide(0, Mat::metallo, p, s, n, k); }, pezzo); };
-        const double corsa = c.sparsi ? 1.7 : 1.0, piega = c.sparsi && cammina ? 0.16 : 0.04;
+        const double piega = c.sparsi && cammina ? 0.16 : 0.04, cala = gambe(fase, cammina, c.sparsi, steso, Stoffa::panno, n, pezzo + 2, pezzo + 3);
+        const std::size_t busto = m.v.size();
         for (double l : {1.0, -1.0}) {
-            const double a = cammina ? 0.25 * corsa * l * std::sin(fase) : steso ? 0.10 * l : 0.02 * l, su = cammina ? 0.10 * corsa * std::max(0.0, l * std::cos(fase)) : 0;
-            const V3 anca{0, l * 0.095, 0.90}, piede{a, l * (steso ? 0.20 : 0.105), 0.07 + su}, ginocchio = (anca + piede) * 0.5 + V3{0.04 + 0.8 * su, 0, 0};
-            tubo(Stoffa::panno, anca, ginocchio, 0.095, 0.066, n, pezzo + 2), tubo(Stoffa::panno, ginocchio, piede, 0.060, 0.045, n, pezzo + 3);
-            if (fine) uovo(Stoffa::finimento, piede + V3{0.055, 0, -0.025}, {0.135, 0.048, 0.050});
-            else box(Stoffa::finimento, piede + V3{0.055, 0, -0.025}, {0.13, 0.045, 0.045}, pezzo);
-            const V3 spalla{piega, l * 0.20, 1.40}, mano = steso ? V3{caduto ? 0.10 : 0.16, l * (caduto ? 0.52 : 0.10), caduto ? 1.45 : 1.82} : c.sparsi ? V3{0.34, l * 0.12 + 0.05, l > 0 ? 1.22 : 1.04} : l < 0 ? V3{0.24, -0.19, 1.18} : V3{0.15 * -std::sin(fase), 0.27, 0.88};
+            const V3 spalla{piega, l * 0.20, 1.40}, mano = steso ? V3{caduto ? 0.10 : 0.16, l * (caduto ? 0.52 : 0.10), caduto ? 1.45 : 1.82} : c.sparsi ? V3{0.34, l * 0.12 + 0.05, l > 0 ? 1.22 : 1.04} : l < 0 ? V3{0.24, -0.19, 1.18} : V3{cammina ? 0.05 - 0.17 * std::cos(2 * PI * fase - 0.42 * PI) : 0.02, 0.27, 0.88};
             const V3 gomito = (spalla + mano) * 0.5 + V3{-0.05, l * 0.06, -0.07};
             tubo(Stoffa::panno, spalla, gomito, 0.066, 0.054, n, pezzo + 2), tubo(Stoffa::panno, gomito, mano, 0.054, 0.040, n, pezzo + 2);
             if (fine) uovo(Stoffa::volto, mano, {0.045, 0.036, 0.045});
@@ -388,6 +404,7 @@ struct Tendaio {                   // assi della cosa: x verso l'ingresso, y a s
             tubo(Stoffa::cassa, calcio, mezzo, 0.030, 0.020, fine ? 6 : 4, pezzo + 6), tubo(Stoffa::ferro, mezzo, punta, 0.014, 0.010, fine ? 6 : 4, pezzo + 6);
             if (c.sparsi && !steso) tubo(Stoffa::ferro, punta, punta + unita(punta - calcio) * 0.32, 0.009, 0.003, 4, pezzo + 6);      // la baionetta
         }
+        for (std::size_t q = busto; q < m.v.size(); ++q) m.v[q].p.z += cala;
         const double s = std::sin(giro), q_ = std::cos(giro);
         for (std::size_t q = da; q < m.v.size(); ++q) {
             V3 &p = m.v[q].p, &v = m.v[q].n;
@@ -400,7 +417,7 @@ struct Tendaio {                   // assi della cosa: x verso l'ingresso, y a s
             const bool giu = c.steso(i), morto = c.caduti >> i & 1;
             const double sorte = static_cast<double>(((c.seme >> 3) + static_cast<unsigned>(i) * 37u) & 63u) / 63.0;
             const bool cammina = !giu && c.paura <= 0 && !c.caduti && c.scarto < 0.3;
-            fante(c.fante(i), giu ? 2.4 * (sorte - 0.5) * (morto ? 2.2 : c.sparsi ? 0.25 : 1.0) : 0.10 * (sorte - 0.5), c.fase * 2 * PI / (c.sparsi ? 2.3 : 1.5) + (c.sparsi ? 6.28 * sorte : 0.35 * sorte + (i / 4) * 0.2), cammina, giu, morto, fine, 100 + 10 * i);
+            fante(c.fante(i), giu ? 2.4 * (sorte - 0.5) * (morto ? 2.2 : c.sparsi ? 0.25 : 1.0) : 0.10 * (sorte - 0.5), c.fase / (c.sparsi ? 2.3 : 1.42) + (c.sparsi ? sorte : 0.05 * sorte + (i / 4) * 0.02), cammina, giu, morto, fine, 100 + 10 * i);
         }
     }
     void filare(int fine) {                   // sei bestie legate a una corda fra tre pali, il fieno davanti
@@ -845,14 +862,14 @@ static Uomo fante_da_vicino(const Cosa& c, int n) {
         const double giro = corsa ? 2.3 : 1.42, aria = corsa ? 0.62 : 0.42, lungo = giro * (1 - aria) / 2, passo = c.fase / giro + (corsa ? sorte : 0.05 * sorte + 0.02 * (n / 4));
         for (int l = 0; l < 2; ++l) {
             const double seg = l == 0 ? 1 : -1, f = passo + 0.5 * l - std::floor(passo + 0.5 * l), v = f / aria;
-            const bool vola = cammina && f < aria;
-            const double x = !cammina ? 0.03 * seg : vola ? misto(-lungo, lungo, liscio(0, 1, v)) : misto(lungo, -lungo, (f - aria) / (1 - aria)), su = vola ? (corsa ? 0.30 : 0.11) * std::sin(PI * v) : 0;
-            i.piede[S(l)] = loc({x, seg * 0.085, 0}) + V3{0, 0, u.mis.caviglia * k + su + (cammina && !vola ? 0.10 * liscio(0.6, 1.0, (f - aria) / (1 - aria)) : 0)};
-            i.punta[S(l)] = !cammina ? 0 : vola ? misto(corsa ? 1.0 : 0.7, -0.25, liscio(0.1, 0.9, v)) : misto(-0.05, 0.45, liscio(0.6, 1.0, (f - aria) / (1 - aria)));
+            const Rullata q = cammina ? rulla(f, aria, corsa) : Rullata{};
+            const double x = !cammina ? 0.03 * seg : q.vola ? misto(-lungo, lungo, liscio(0, 1, v)) : misto(lungo, -lungo, (f - aria) / (1 - aria));
+            i.piede[S(l)] = loc({x + q.dx - (cammina ? 0.03 : 0.0), seg * 0.085, q.z}), i.punta[S(l)] = q.punta;
             const double o = cammina ? std::sin(pi2 * (passo + 0.5 * (1 - l)) + 2.6) : 0;
             i.mano[S(l)] = {0.05 + 0.17 * o, seg * 0.25, -0.06}, i.gomito[S(l)] = {-1, seg * 0.35, -0.35};
         }
-        i.bacino = u.pos + V3{0, 0, (u.mis.coscia + u.mis.gamba + u.mis.caviglia + 0.02) * k - (corsa ? 0.09 : 0.045) + (cammina ? 0.018 * std::cos(2 * pi2 * (passo - aria / 2)) : 0)};
+        i.bacino = u.pos + V3{0, 0, (u.mis.coscia + u.mis.gamba + u.mis.caviglia + 0.02) * k - (corsa ? 0.09 : 0.035) + (cammina ? (corsa ? 0.040 : 0.004) * std::cos(2 * pi2 * (passo - aria / 2)) : 0)};
+        if (cammina && !corsa) i.bacino.z = regge(u.mis, i.bacino.z - 0.02 * k, i.bacino, i.piede) + 0.02 * k;
         i.inclina = corsa ? 0.28 : 0.12, i.torsione = cammina ? 0.10 * std::cos(pi2 * passo - 0.6) : 0;
         for (V3& m : i.mano) m = i.bacino + z.ruota(m * k);
         if (corsa) {

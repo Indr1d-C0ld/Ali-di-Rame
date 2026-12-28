@@ -1,0 +1,71 @@
+# Come suona ogni arma. Nessuno ha registrato con mezzi moderni le armi di questo fronte che ci servono, libere da usare:
+# le riprese sono di fucili di calibro simile, alcuni di quell'epoca (CC0, vedi LICENZA.txt), alla cadenza vera di ogni arma. Verosimile, non autentico.
+#
+# nomi         basta che uno stia nel nome dell'arma, com'è scritto in aerei/*.toml; vince il nome più lungo che corrisponde
+# vicino       le riprese asciutte, per chi spara e per chi è in volo: l'inizio del nome dei file
+# largo        le riprese col terreno attorno, per chi spara da terra
+# intonazione  1 = com'è registrata; sotto più grave
+# varia        quanto un colpo è diverso dall'altro
+# cupo         Hz oltre cui il suono si spegne
+# corpo        quanta botta bassa si aggiunge, 0-1
+# forte        1 = quanto dice la fisica
+
+[arma.vickers]           # .303 britannica, rinculo corto: secca e regolare
+nomi = ["Vickers"]
+vicino = ["vicino_mosin", "vicino_m1917"]
+largo = ["largo_mosin", "largo_m1917"]
+intonazione = 1.02
+varia = 0.025
+cupo = 15000
+corpo = 0.35
+forte = 1.0
+
+[arma.schwarzlose]       # 8 x 50R, canna corta e massa a chiusura labile: più grassa, più bassa
+nomi = ["Schwarzlose"]
+vicino = ["vicino_marlin", "vicino_arisaka"]
+largo = ["largo_arisaka"]
+intonazione = 0.88
+varia = 0.035
+cupo = 9500
+corpo = 0.60
+forte = 1.05
+
+[arma.fiat]              # 6,5 x 52: leggera, chiara
+nomi = ["Fiat", "SIA"]
+vicino = ["vicino_sks"]
+largo = ["largo_sks"]
+intonazione = 1.12
+varia = 0.045
+cupo = 16000
+corpo = 0.22
+forte = 0.92
+
+[arma.lewis]             # .303 a gas, senza manicotto sull'aereo
+nomi = ["Lewis"]
+vicino = ["vicino_m1917", "vicino_tikka", "vicino_mosin"]
+largo = ["largo_tikka"]
+intonazione = 0.96
+varia = 0.030
+cupo = 13000
+corpo = 0.45
+forte = 1.0
+
+[arma.spandau]           # LMG 08/15, 7,92 x 57
+nomi = ["LMG", "Parabellum", "MG "]
+vicino = ["vicino_mosin", "vicino_tikka"]
+largo = ["largo_mosin", "largo_tikka"]
+intonazione = 0.93
+varia = 0.025
+cupo = 13500
+corpo = 0.50
+forte = 1.05
+
+[arma.fucile]            # chi non ha una voce sua: i moschetti a bordo e i fucili a terra
+nomi = [""]
+vicino = ["vicino_mosin", "vicino_arisaka", "vicino_m1917"]
+largo = ["largo_mosin", "largo_arisaka", "largo_tikka", "largo_m1917"]
+intonazione = 1.0
+varia = 0.06
+cupo = 16000
+corpo = 0.30
+forte = 1.0

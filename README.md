@@ -6,23 +6,23 @@ Simulatore di volo della Grande Guerra sul **fronte italiano**, 1917–1918. C++
 
 [![Il trailer di Ali di Rame: uno SPAD XIII dietro un Phönix in fiamme](docs/immagini/trailer.png)](https://timrouter.dns.army/scenario12/ali-di-rame/#trailer)
 
-**[Il trailer](https://timrouter.dns.army/scenario12/ali-di-rame/#trailer)**, due minuti e quattordici secondi, girato col motore del gioco. La regia è nostra, compresi luce, posizioni e alcuni incendi. La musica è originale, suonata col soundfont FluidR3 (licenza MIT); motori, spari e scoppi sono quelli del simulatore.
+**[Il trailer](https://timrouter.dns.army/scenario12/ali-di-rame/#trailer)**, due minuti e quattordici secondi, girato col motore del gioco. La regia è nostra, compresi luce, posizioni e alcuni incendi. La musica è originale, suonata col soundfont FluidR3 (licenza MIT); motori, spari e scoppi sono quelli della versione 2.0.0.
 
 ![Hanriot HD.1](docs/immagini/hanriot_hd1.png)
 ![Albatros D.III (Oef.) 153](docs/immagini/albatros_d3.png)
 
 ## Scaricare e installare
 
-Versione **2.0.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
+Versione **2.1.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
 
 | Sistema | File | Che cosa fare |
 |---|---|---|
-| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-2.0.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
-| Debian 13 e derivate, amd64 | `ali-di-rame_2.0.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
-| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-2.0.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
+| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-2.1.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
+| Debian 13 e derivate, amd64 | `ali-di-rame_2.1.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
+| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-2.1.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
 
 ```bash
-sudo apt install ./ali-di-rame_2.0.0_amd64.deb
+sudo apt install ./ali-di-rame_2.1.0_amd64.deb
 ```
 
 - Bastano tastiera e mouse; joystick e gamepad si configurano con F2. La rete non serve mai.
@@ -134,7 +134,7 @@ sudo apt install ./ali-di-rame_2.0.0_amd64.deb
   - Quarantadue comandi da tastiera, tutti riassegnabili; i testi in volo seguono i tasti scelti.
   - La velocità va dal 25 al 200 %: cambia il ritmo, non la fisica. I duelli vinti al rallentatore hanno un tempo a parte.
 - **Mod**: una cartella con gli stessi file del gioco, anche solo con le righe che cambiano. Si creano, si accendono e si ordinano dal gioco, che le prova prima e dice quale riga non va. La guida è in [data/MOD.md](data/MOD.md).
-- **Suono**: nessuna registrazione, tutto calcolato dalla fisica. La granata si vede prima e si sente dopo, la palla schiocca prima dello sparo.
+- **Suono**: motori, fili, vento e fuoco calcolati dalla fisica; spari da riprese vere, una voce per ogni arma, alla sua cadenza. La granata si vede prima e si sente dopo, la palla schiocca prima dello sparo. Un colpo che entra nel nostro aereo suona di tela, legno o metallo; una nostra raffica a segno è un battito sordo, con un volume suo.
 
 | | |
 |---|---|
@@ -226,7 +226,8 @@ sudo apt install ./ali-di-rame_2.0.0_amd64.deb
 | ![](docs/immagini/contraerea.png) Shrapnel e granate | ![](docs/immagini/hanriot_sotto.png) L'Hanriot visto da sotto |
 | ![](docs/immagini/fiat_18bl.png) Fiat 18 BL | ![](docs/immagini/autocannone.png) Autocannone da 75/27 C.K. coi serventi |
 | ![](docs/immagini/m5_8.png) 8 cm M 5/8 M.P. nella piazzola | ![](docs/immagini/uomini.png) Le divise dei due eserciti |
-| ![](docs/immagini/marcia.png) Colonna in marcia | ![](docs/immagini/granata.png) Granata accanto al camion |
+| ![](docs/immagini/marcia.png) Colonna in marcia: tallone, pianta, punta | ![](docs/immagini/corsa.png) Di corsa, col fucile in mano |
+| ![](docs/immagini/granata.png) Granata accanto al camion | ![](docs/immagini/impostazioni_suono.png) Il foglio del suono: otto famiglie, coi colpi a segno a parte |
 
 ![Animazione: serventi, marcia, danni](docs/immagini/a_terra.gif)
 
@@ -409,11 +410,12 @@ engine/build/ali-di-rame --rapporto volo.volo
 | `engine/strumenti/enciclopedia/genera.py` | dai testi `.voci` alle pagine dell'enciclopedia |
 | `engine/strumenti/enciclopedia/foto.py <originali> <cartella>` | dalle foto d'archivio alle stampe del libro, coi crediti (vuole Pillow) |
 | `engine/strumenti/enciclopedia/riprendi.py` | il contrario: dalle pagine corrette ai testi `.voci` |
-| `build/prove` | 486 prove automatiche (`engine/prove.sh`) |
+| `tools/suoni.py <raccolta> data/suoni` | dalle riprese originali ai campioni del gioco (vuole numpy, scipy) |
+| `build/prove` | 490 prove automatiche (`engine/prove.sh`) |
 
 ## Quanto è vero
 
-I dati stanno in `data/`, in file TOML che si leggono e si cambiano. Ogni valore porta il segno **[F]** fonte, **[C]** calcolato, **[S]** stima dichiarata. Le fonti sono nei dossier: [aerei e contraerea](docs/ricerca/01_primi_due_caccia_e_flak.md), [mezzi e uomini](docs/ricerca/02_mezzi_di_terra_e_uomini.md), [danno, cabine e teatro](docs/ricerca/03_danno_cabine_rapporto.md), [suono](docs/ricerca/04_suono.md), [sortita](docs/ricerca/05_sortita.md), [balistica e materiali](docs/ricerca/07_balistica_materiali.md), [meteo](docs/ricerca/08_meteo.md), [assi, gradi, tattiche](docs/ricerca/09_assi_gradi_tattiche.md), [altri aerei ed equipaggi](docs/ricerca/10_aerei_equipaggi.md), [reparti](docs/ricerca/11_reparti_ricognizione_bombardamento.md), [il fronte vivo](docs/ricerca/12_fronte_vivo.md), [osservatore, lastre, retrovie](docs/ricerca/13_osservatore_lastre_retrovie.md), [notte e informatori](docs/ricerca/14_notte_informatori.md), [il Caproni](docs/ricerca/15_caproni.md), [Brandenburg notturno](docs/ricerca/16_brandenburg_notturno.md), [Aviatik D.I](docs/ricerca/17_aviatik_d1.md), [UFAG C.I](docs/ricerca/18_ufag_c1.md), [SPAD VII](docs/ricerca/19_spad7.md), [Phönix](docs/ricerca/20_phonix_d1.md), [assi e duelli](docs/ricerca/21_assi_e_duelli.md), [Sopwith Camel](docs/ricerca/22_sopwith_camel.md), [carriera e obiettivi](docs/ricerca/23_carriera_obiettivi.md), [armi e spari](docs/ricerca/24_armi_e_spari.md), [effetti a terra](docs/ricerca/25_effetti_a_terra.md), [carico e peso](docs/ricerca/26_carico_e_peso.md), [Phönix C.I](docs/ricerca/27_phonix_c1.md), [SPAD XIII](docs/ricerca/28_spad13.md), [che cosa manca al fronte](docs/ricerca/29_mezzi_mancanti.md), [armi personali e razzi](docs/ricerca/30_armi_personali_e_razzi.md), [Phönix D.II](docs/ricerca/31_phonix_d2.md), [ambulanze e ospedali](docs/ricerca/32_sanita.md), [Nieuport 11 e Ancillotto](docs/ricerca/33_nieuport11.md), [guerra a terra](docs/ricerca/34_guerra_a_terra.md), [comandi](docs/ricerca/35_comandi.md), [la linea che si muove](docs/ricerca/36_linea_mobile.md), [reparti tedeschi](docs/ricerca/46_reparti_tedeschi.md), [rilievo](docs/ricerca/47_rilievo.md).
+I dati stanno in `data/`, in file TOML che si leggono e si cambiano. Ogni valore porta il segno **[F]** fonte, **[C]** calcolato, **[S]** stima dichiarata. Le fonti sono nei dossier: [aerei e contraerea](docs/ricerca/01_primi_due_caccia_e_flak.md), [mezzi e uomini](docs/ricerca/02_mezzi_di_terra_e_uomini.md), [danno, cabine e teatro](docs/ricerca/03_danno_cabine_rapporto.md), [suono](docs/ricerca/04_suono.md), [sortita](docs/ricerca/05_sortita.md), [balistica e materiali](docs/ricerca/07_balistica_materiali.md), [meteo](docs/ricerca/08_meteo.md), [assi, gradi, tattiche](docs/ricerca/09_assi_gradi_tattiche.md), [altri aerei ed equipaggi](docs/ricerca/10_aerei_equipaggi.md), [reparti](docs/ricerca/11_reparti_ricognizione_bombardamento.md), [il fronte vivo](docs/ricerca/12_fronte_vivo.md), [osservatore, lastre, retrovie](docs/ricerca/13_osservatore_lastre_retrovie.md), [notte e informatori](docs/ricerca/14_notte_informatori.md), [il Caproni](docs/ricerca/15_caproni.md), [Brandenburg notturno](docs/ricerca/16_brandenburg_notturno.md), [Aviatik D.I](docs/ricerca/17_aviatik_d1.md), [UFAG C.I](docs/ricerca/18_ufag_c1.md), [SPAD VII](docs/ricerca/19_spad7.md), [Phönix](docs/ricerca/20_phonix_d1.md), [assi e duelli](docs/ricerca/21_assi_e_duelli.md), [Sopwith Camel](docs/ricerca/22_sopwith_camel.md), [carriera e obiettivi](docs/ricerca/23_carriera_obiettivi.md), [armi e spari](docs/ricerca/24_armi_e_spari.md), [effetti a terra](docs/ricerca/25_effetti_a_terra.md), [carico e peso](docs/ricerca/26_carico_e_peso.md), [Phönix C.I](docs/ricerca/27_phonix_c1.md), [SPAD XIII](docs/ricerca/28_spad13.md), [che cosa manca al fronte](docs/ricerca/29_mezzi_mancanti.md), [armi personali e razzi](docs/ricerca/30_armi_personali_e_razzi.md), [Phönix D.II](docs/ricerca/31_phonix_d2.md), [ambulanze e ospedali](docs/ricerca/32_sanita.md), [Nieuport 11 e Ancillotto](docs/ricerca/33_nieuport11.md), [guerra a terra](docs/ricerca/34_guerra_a_terra.md), [comandi](docs/ricerca/35_comandi.md), [la linea che si muove](docs/ricerca/36_linea_mobile.md), [reparti tedeschi](docs/ricerca/46_reparti_tedeschi.md), [rilievo](docs/ricerca/47_rilievo.md), [passo, spari e lavori in corso](docs/ricerca/48_dopo_il_trailer.md).
 
 - **Tarati** sui dati storici: velocità massima, carichi di rottura, velocità di picchiata. Coincidono perché li imponiamo.
 - **Controllati**: massa, superficie e tempi di salita, entro il 15 %. Fa eccezione l'Aviatik, che ai primi mille metri arriva venti secondi dopo quello vero.
@@ -454,6 +456,8 @@ I dati stanno in `data/`, in file TOML che si leggono e si cambiano. Ogni valore
 ## Licenza
 
 GPL-3.0 per il programma e i dati. Le fotografie d'archivio in `data/enciclopedia/foto` vengono da Wikimedia Commons e restano con la loro licenza: 19 di pubblico dominio, 3 CC BY 2.5, 1 CC BY 4.0, 1 CC BY-SA 4.0. Autori, date e pagine originali sono in [CREDITI.md](data/enciclopedia/foto/CREDITI.md) e, nel gioco, alla voce «Le fotografie d'archivio».
+
+Gli spari in `data/suoni` vengono dalla [Free Firearm Sound Library](https://archive.org/details/FreeFirearmSoundLibrary) di Still North Media (Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney), CC0 1.0. Sono fucili di quei calibri, non le armi di bordo del 1917-18: verosimili, non autentici. Dettagli in [LICENZA.txt](data/suoni/LICENZA.txt).
 
 [toml++](https://github.com/marzer/tomlplusplus) e [doctest](https://github.com/doctest/doctest) stanno in `engine/terzi` con la loro licenza MIT; SDL3 ha licenza zlib.
 

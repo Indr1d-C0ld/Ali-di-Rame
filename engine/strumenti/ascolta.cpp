@@ -24,13 +24,14 @@ Orecchio in_cabina(const Velivolo& v) {
 }  // namespace
 
 int main(int n, char** a) try {
-    if (n < 3) return std::fputs("ascolta <hanriot|albatros|cilindri|picchiata|planata|spari|colpiti|secco|passaggio|flak|fuoco|bronzine|pala> <uscita.wav> [secondi]\n", stderr), 2;
-    const std::string s = a[1];
+    if (n < 3) return std::fputs("ascolta <hanriot|albatros|cilindri|picchiata|planata|spari[:aereo]|segno|fanteria|cannoni|colpiti|secco|passaggio|flak|fuoco|bronzine|pala> <uscita.wav> [secondi]\n", stderr), 2;
+    const std::string tutto = a[1], s = tutto.substr(0, tutto.find(':')), quale = tutto.find(':') == std::string::npos ? "hanriot_hd1" : tutto.substr(tutto.find(':') + 1);
+    if (!std::getenv("SENZA_CAMPIONI")) banca(Banca::leggi({KOTS_DATI "/suoni"}));
     const double durata = n > 3 ? std::atof(a[3]) : 8;
     const bool alb = s == "albatros" || s == "bronzine";
     Scena z(7);
     z.tempo_che_fa(Meteo::sereno());
-    z.metti(aereo(alb ? "albatros_d3_oef153" : "hanriot_hd1", 3), {0, 0, 1500}, 0, 45);
+    z.metti(aereo(alb ? "albatros_d3_oef153" : quale.c_str(), 3), {0, 0, 1500}, 0, 45);
     Automatico pilota;
     pilota.quota = 1500, pilota.prua = 0;
     std::function<void(double)> succede = [](double) {};
@@ -42,6 +43,19 @@ int main(int n, char** a) try {
     else if (s == "picchiata") pilota.quota = 1500, v.q = Quat::assetto(0, -1.1, 0), v.vel = v.q.ruota({45, 0, 0}), mano = [&](Comandi& c, double) { c = {}, c.manetta = 0.6, c.beccheggio = -0.05; };
     else if (s == "planata") mano = [](Comandi& c, double t) { if (t > 2) c.contatto = false, c.beccheggio = std::min(c.beccheggio, 0.1); };
     else if (s == "spari") mano = [](Comandi& c, double t) { c.fuoco = std::fmod(t, 2.0) > 0.8; };
+    else if (s == "segno") {               // un bersaglio davanti, a novanta metri, che non si muove: la nostra raffica ci entra
+        mano = [](Comandi& c, double t) { c.fuoco = std::fmod(t, 2.0) > 0.8; };
+        z.metti(aereo("brandenburg_c1", 5), {90, 0, 1500}, 0, 45);
+        succede = [&](double) { auto& b = z.corpi[1]; auto& io = z.corpi[0]; b.pos = io.pos + io.q.ruota({90, 0, -0.4}), b.vel = io.vel, b.q = io.q; };
+    }
+    else if (s == "fanteria") {            // un drappello che spara, sentito da terra a quaranta metri
+        orecchio = [&] { Orecchio o; o.pos = {180, 40, 1.7}; return o; };
+        succede = [&](double t) { if (std::fmod(t, 0.31) < 1 / 60.0) z.botti.push_back({z.t, {180 + z.caso.uniforme(-25, 25), 0, 1.4}, 0.003, z.caso.prossimo(), true, {0, -1, 0.3}}); };
+    }
+    else if (s == "cannoni") {             // tre colpi in partenza e tre in arrivo
+        orecchio = [&] { Orecchio o; o.pos = {180, 90, 1.7}; return o; };
+        succede = [&](double t) { if (std::fmod(t, 2.4) < 1 / 60.0) z.botti.push_back({z.t, {180, 0, 1.4}, 0.6, z.caso.prossimo(), true, {0, -1, 0.3}}); if (t > 1.2 && std::fmod(t - 1.2, 2.4) < 1 / 60.0) z.botti.push_back({z.t, {120, -40, 0}, 0.8, z.caso.prossimo(), false, {}}); };
+    }
     else if (s == "colpiti") {             // qualcuno, da dietro, a raffiche
         succede = [&](double t) {
             if (std::fmod(t, 2.0) < 1.0 || std::fmod(t, 0.125) >= 1 / 60.0) return;
@@ -60,6 +74,11 @@ int main(int n, char** a) try {
 
     Ascolto regia;
     Sintesi sintesi;
+    if (const char* solo = std::getenv("SOLO")) {          // le famiglie che si vogliono sentire, per numero: SOLO=27 armi e colpi a segno
+        std::array<float, FAMIGLIE> g{};
+        for (; *solo; ++solo) if (*solo >= '0' && *solo < '0' + static_cast<int>(FAMIGLIE)) g[static_cast<std::size_t>(*solo - '0')] = 1;
+        sintesi.famiglie(g);
+    }
     Onda16 file(a[2]);
     std::vector<float> x(1600);
     double e = 0, piu = 0;

@@ -45,8 +45,10 @@ struct VoceSoffio {
 
 enum class Specie : std::uint8_t {
     bocca, congegno, cannone, scoppio, shrapnel, fronte_sonoro, tela, legno, metallo, liquido, corpo, vetro, schianto, fune, tonfo, zolla, spruzzo, passo, scricchiolio, vampa, scoppiettio, leva, cuore, respiro,
-    carta, timbro, tasto
+    carta, timbro, tasto,
+    segno                          // un nostro colpo che entra in un altro aeroplano
 };
+enum class Pasta : std::uint8_t { tela, legno, metallo };
 struct Impulso {
     double t = 0;                  // quando arriva all'orecchio, tempo del gioco
     Specie specie = Specie::tela;
@@ -56,11 +58,15 @@ struct Impulso {
     float grande = 0.5f;           // 0–1: quanto è grosso l'evento, quante schegge
     std::uint64_t seme = 1;
     Via via;
+    std::uint8_t arma = 0;         // la voce in Banca; 0: non si sa
+    float eco = 0;                 // 0–1: quanto terreno c'è attorno a chi spara
+    bool addosso = false;          // è successo nel nostro aeroplano
+    Pasta materia = Pasta::tela;      // per `segno`: che cosa abbiamo preso
 };
 
 // Le famiglie di suoni che chi gioca può alzare e abbassare. L'orecchio si abitua al rumore vero, com'era: il volume si applica dopo
-enum class Famiglia : std::uint8_t { motori, vento, armi, scoppi, danni, corpo, carte };
-inline constexpr std::size_t FAMIGLIE = 7;
+enum class Famiglia : std::uint8_t { motori, vento, armi, scoppi, danni, corpo, carte, segno };
+inline constexpr std::size_t FAMIGLIE = 8;
 Famiglia famiglia(Timbro t);
 Famiglia famiglia(Specie s);
 

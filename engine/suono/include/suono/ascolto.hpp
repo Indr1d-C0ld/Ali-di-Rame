@@ -42,6 +42,9 @@ private:
         double chiuso = 20000;     // Hz: ciò che la fusoliera attorno lascia passare
         double passa_a = 0;        // onda di testa: quanto passa vicino la palla, e a che Mach
         double mach = 0, calibro = 0.0077;
+        std::uint8_t arma = 0;
+        double eco = 0;
+        Pasta materia = Pasta::tela;
     };
     struct Passato { double t; V3 pos, vel, asse; float giri, forza, mancanza, spinta, potenza; };
     struct Memoria {               // com'era ogni velivolo al quadro prima

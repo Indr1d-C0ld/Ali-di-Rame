@@ -88,7 +88,7 @@ Section: games
 Priority: optional
 Homepage: https://github.com/Indr1d-C0ld/Ali-di-Rame
 Description: simulatore di volo della Grande Guerra sul fronte italiano
- Diciotto aerei del 1917-1918, ognuno fatto di pezzi che pesano, portano,
+ Venti aerei del 1917-1918, ognuno fatto di pezzi che pesano, portano,
  bruciano e si staccano. Una carriera dentro una guerra che va avanti da
  sola, una scuola di volo, quattordici duelli storici, editor di missioni e campagne,
  enciclopedia di bordo, profili per joystick, mod.

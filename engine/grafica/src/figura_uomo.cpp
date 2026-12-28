@@ -159,7 +159,7 @@ struct Sarto {
                 manicotto(r, na, l ? Membro::gamba : Membro::coscia, cuoio ? Stoffa::gambali : Stoffa::fasce, li, true, false);
             }
             {   // scarpone
-                const V3 z = unita(Q - C + unita(C - G) * (0.10 * k * 0.62)), su_ = unita(orto(G - C, z)), y = vett(su_, z);
+                const V3 z = unita(Q - C - unita(C - G) * (0.085 * k * 0.62)), su_ = unita(orto(G - C, z)), y = vett(su_, z);
                 const V3 suola = C - su_ * (0.085 * k);
                 std::vector<Anello> r;
                 for (const auto& [t, alto, largo] : std::vector<std::array<double, 3>>{{-0.072, 0.030, 0.022}, {-0.058, 0.044, 0.034}, {-0.01, 0.062, 0.038}, {0.045, 0.056, 0.038}, {0.10, 0.042, 0.044}, {0.155, 0.035, 0.047}, {0.190, 0.032, 0.045}, {0.212, 0.026, 0.036}, {0.222, 0.016, 0.022}})

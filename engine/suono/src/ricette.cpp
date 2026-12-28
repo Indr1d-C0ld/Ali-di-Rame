@@ -20,6 +20,7 @@ Famiglia famiglia(Specie s) {
         case Specie::bocca: case Specie::congegno: case Specie::fronte_sonoro: return Famiglia::armi;
         case Specie::cannone: case Specie::scoppio: case Specie::shrapnel: case Specie::tonfo: case Specie::zolla: case Specie::spruzzo: return Famiglia::scoppi;
         case Specie::corpo: case Specie::passo: case Specie::cuore: return Famiglia::corpo;
+        case Specie::segno: return Famiglia::segno;
         case Specie::leva: case Specie::carta: case Specie::timbro: case Specie::tasto: return Famiglia::carte;
         default: return Famiglia::danni;
     }
@@ -135,10 +136,60 @@ Ricetta ricetta(const Impulso& i) {
             r.soffio = 0.5f, r.scende = 0.008f, r.basso = 80, r.alto = 1400;
             modi({{fra(98, 108), 0.028f, 0.9f}, {fra(255, 280), 0.018f, 0.4f}, {fra(640, 700), 0.007f, 0.2f}});
             break;
+        case Specie::segno:            // la nostra raffica che entra: sorda, breve, si riconosce dal ritmo
+            r.soffio = 0.5f, r.scende = 0.008f, r.basso = 300, r.alto = 2600;
+            modi({{f, 0.022f, 0.8f}, {2.3f * f, 0.012f, 0.4f}});
+            break;
         case Specie::tasto:            // la macchina per scrivere
             r.soffio = 0.5f, r.scende = 0.003f, r.basso = 1500, r.alto = 9000, r.grani = 1, r.ogni = 0.05f, r.calano = 0.35f;
             modi({{fra(380, 430), 0.010f, 0.5f}, {fra(1900, 2300), 0.006f, 0.5f}, {fra(4300, 5000), 0.004f, 0.35f}});
             break;
+    }
+    return r;
+}
+
+Impasto impasto(const Impulso& i, const Banca* b) {
+    Impasto r;
+    if (!b || b->vuota()) return r;
+    Casuale c(i.seme * 0x9e3779b97f4a7c15u + 17);
+    std::size_t n = 0;
+    auto metti = [&](const std::vector<const Ripresa*>& da, double passo, double forte, double cupo = 20000, double tardi = 0) {
+        if (da.empty() || n >= r.strati.size()) return false;
+        r.strati[n++] = {da[static_cast<std::size_t>(c.uniforme(0, 0.99999) * static_cast<double>(da.size()))], static_cast<float>(passo), static_cast<float>(forte), static_cast<float>(cupo), static_cast<float>(tardi)};
+        return true;
+    };
+    auto storto = [&](double di) { return c.uniforme(1 - di, 1 + di); };
+    const Timbrica* a = b->timbrica(i.arma);
+    if (!a) a = b->timbrica(b->arma("fucile"));
+    static const std::vector<const Ripresa*> niente;
+    const auto& vicino = a ? a->vicino : niente;
+    // un pezzo piccolo suona più acuto di uno grande: le riprese si spostano verso la nota che il pezzo ha davvero, non fino in fondo
+    auto materia = [&](Pasta m, double nota, double forte, double cupo = 20000) {
+        static constexpr double DI[]{190, 260, 700};
+        return metti(b->materia(m), std::clamp(std::pow(nota / DI[static_cast<std::size_t>(m)], 0.7), 0.5, 1.9) * storto(0.05), forte, cupo);
+    };
+    switch (i.specie) {
+        case Specie::bocca: {
+            if (!a) break;
+            const double passo = a->intonazione * storto(a->varia), forte = a->forte * storto(0.10), eco = std::clamp(static_cast<double>(i.eco), 0.0, 1.0);
+            if (eco > 0.6) metti(a->largo, passo, forte, a->cupo);
+            else { metti(vicino, passo, forte, a->cupo); if (eco > 0.05) metti(a->largo, passo, 0.5 * eco * forte, a->cupo); }
+            metti(b->boato(), 1.5 * passo, 1.1 * a->corpo * forte, 420);
+            r.vecchia = 0;
+            break;
+        }
+        // il fronte dell'onda e la pressione restano quelli calcolati; la ripresa dà la grana e la coda
+        case Specie::cannone: if (metti(b->boato(), 0.92 * storto(0.10), 0.85, 6000)) metti(a ? a->largo : niente, 0.55 * storto(0.05), 0.30, 2500), r.vecchia = 0.45f; break;
+        case Specie::scoppio: if (metti(b->boato(), std::clamp(1.10 * std::pow(0.004 / std::max(5e-4, static_cast<double>(i.durata)), 0.25), 0.6, 1.5) * storto(0.12), 0.85, 5000)) r.vecchia = 0.5f; break;
+        case Specie::shrapnel: if (metti(b->boato(), 2.1 * storto(0.12), 0.8, 9000)) r.vecchia = 0.5f; break;
+        // il colpo che ci entra in casa: il materiale, e la botta che arriva per il sedile
+        case Specie::tela: if (materia(Pasta::tela, i.f, 1)) { r.vecchia = 0.25f; if (i.addosso) metti(vicino, 1.45 * storto(0.12), 0.55, 1900); } break;
+        case Specie::legno: if (materia(Pasta::legno, i.f, 1)) { r.vecchia = 0.25f; if (i.addosso) metti(vicino, 1.25 * storto(0.12), 0.65, 1500); } break;
+        case Specie::metallo: if (materia(Pasta::metallo, i.f, 0.9)) { r.vecchia = 0.3f; if (i.addosso) metti(vicino, 1.7 * storto(0.12), 0.7, 4200); } break;
+        case Specie::liquido: if (materia(Pasta::metallo, 0.6 * i.f, 0.5, 2200)) { r.vecchia = 0.9f; if (i.addosso) metti(vicino, 0.9 * storto(0.1), 0.45, 800); } break;
+        case Specie::schianto: if (metti(b->materia(Pasta::legno), 0.55 * storto(0.12), 0.8)) metti(b->materia(Pasta::legno), 0.85 * storto(0.15), 0.6, 20000, 0.018 + 0.03 * i.grande), metti(b->materia(Pasta::legno), 0.7 * storto(0.15), 0.45, 20000, 0.06 + 0.07 * i.grande), r.vecchia = 0.7f; break;
+        case Specie::segno: if (materia(i.materia, 0.7 * i.f, 1, i.materia == Pasta::metallo ? 5200 : 3400)) metti(vicino, 0.8 * storto(0.1), 0.5, 700), r.vecchia = 0; break;
+        default: break;
     }
     return r;
 }

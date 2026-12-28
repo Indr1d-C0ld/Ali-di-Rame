@@ -1,5 +1,5 @@
 #pragma once
-// La sintesi: dai pascal ai campioni. Nessun suono registrato: ogni scoppio di ogni cilindro, ogni filo, ogni scheggia si calcola.
+// La sintesi: dai pascal ai campioni. Motori, fili, vento, fuoco si calcolano; gli spari partono da riprese vere (Banca), quando ci sono.
 // ricevi() la chiama il gioco, suona() la scheda audio, da un altro filo d'esecuzione. Con gli stessi quadri rende sempre gli stessi campioni.
 
 #include <array>
@@ -9,6 +9,7 @@
 #include <mutex>
 #include <vector>
 
+#include "suono/banca.hpp"
 #include "suono/quadro.hpp"
 
 namespace kots {
@@ -28,6 +29,11 @@ struct Ricetta {
     float totale() const;                    // s, oltre i quali tace
 };
 Ricetta ricetta(const Impulso& i);
+
+// Una ripresa messa sopra la ricetta. `vecchia`: quanto resta di ciò che si calcola
+struct Strato { const Ripresa* presa = nullptr; float passo = 1, forte = 1, cupo = 20000, tardi = 0; };
+struct Impasto { std::array<Strato, 3> strati{}; float vecchia = 1; };
+Impasto impasto(const Impulso& i, const Banca* b);
 
 class Sintesi {
 public:
@@ -51,10 +57,11 @@ public:
 private:
     struct Dentro;
     std::unique_ptr<Dentro> d_;
+    std::shared_ptr<const Banca> banca_ = banca();      // finché suona, i campioni non spariscono
     std::mutex porta_;
     std::vector<QuadroSonoro> arrivati_;
     std::atomic<float> volume_{1.0f};
-    std::array<std::atomic<float>, FAMIGLIE> famiglie_{1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f};
+    std::array<std::atomic<float>, FAMIGLIE> famiglie_{1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f};
     std::atomic<float> ritmo_{1.0f};
     std::atomic<bool> nudo_{false};
 };

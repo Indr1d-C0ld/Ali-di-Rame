@@ -23,7 +23,7 @@ namespace fs = std::filesystem;
 
 namespace {
 std::vector<std::string> accese_;
-const char* const CARTELLE[]{"aerei", "mezzi", "teatro", "clima", "reparti", "duelli", "missioni", "enciclopedia", "stile"};      // quelle che una mod può toccare
+const char* const CARTELLE[]{"aerei", "mezzi", "teatro", "clima", "reparti", "duelli", "missioni", "enciclopedia", "stile", "suoni"};      // quelle che una mod può toccare
 const char* const ESEMPIO = "esempio";
 
 toml::table leggi(const std::string& p) { return toml::parse_file(p); }
@@ -170,7 +170,7 @@ void prova(Mod& m, const std::vector<std::string>& sotto) {
             if (f.ends_with(".toml")) Scenario::leggi(m.dove + "/" + f);
             continue;
         }
-        if (!f.ends_with(".toml") || dir == "enciclopedia" || dir == "stile") {        // le voci del libro le legge il libro, e dice lui che cosa non va
+        if (!f.ends_with(".toml") || dir == "enciclopedia" || dir == "stile" || dir == "suoni") {        // le voci del libro le legge il libro, e dice lui che cosa non va
             if (f.ends_with(".toml")) leggi(m.dove + "/" + f);
             continue;
         }

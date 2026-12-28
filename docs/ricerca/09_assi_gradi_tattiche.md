@@ -445,6 +445,8 @@ Giugno 1918, per gruppi d'armate [F WU-forza, **da ricontrollare**: estrazione a
 
 ### 6.1 Formazioni
 
+> Aggiornamento del 28 dicembre 2026: il testo dell'istruzione di Piccio del 6 giugno 1918 è stato trovato. Distanze, vice, scorta e segnali sono nel [dossier 48](48_dopo_il_trailer.md), §5 e §6.
+
 | Chi | Dato | Fonte |
 |---|---|---|
 | Britannici | pattuglie di 4–6; sezioni di tre; Bristol a 3–5; dalla primavera molte pattuglie di tre | F WISE, WHP |

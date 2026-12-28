@@ -1,0 +1,8 @@
+I file vicino_*, largo_* e boato_* vengono dalla «Free Firearm Sound Library» di Still North Media
+(Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney), pubblico dominio: CC0 1.0.
+https://archive.org/details/FreeFirearmSoundLibrary
+Tagliati, ridotti a 48 kHz mono e, i boato_*, rallentati da tools/suoni.py. Non sono armi del 1917-18:
+sono fucili di quei calibri, e fucili da caccia rallentati al posto dei cannoni.
+
+I file tela_*, legno_* e metallo_* li calcola tools/suoni.py: nessuno ha registrato una palla che buca un biplano.
+Seguono la licenza del gioco, GPL-3.0.

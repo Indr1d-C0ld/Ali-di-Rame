@@ -35,6 +35,7 @@ const std::vector<Regola>& Impostazioni::tutte() {
         {"suono.danni", G::audio, "danni e fuoco", "La tela bucata, il legno che cede, il vapore, le fiamme.", 100, 0, 150, 5, " %", {}},
         {"suono.corpo", G::audio, "il corpo", "Passi, colpi addosso, il cuore dopo uno spavento.", 100, 0, 150, 5, " %", {}},
         {"suono.carte", G::audio, "carte, timbri e leve", "Il tavolo del comando, i fogli, la matita, le leve della cabina.", 100, 0, 150, 5, " %", {}},
+        {"suono.segno", G::audio, "colpi a segno", "La nostra raffica che entra in un altro aereo. Il motore vero la copriva quasi tutta: a zero è come allora.", 100, 0, 150, 5, " %", {}},
         {"suono.fuori", G::audio, "si sente anche dietro", "Se il gioco continua a suonare quando si lavora in un'altra finestra.", 0, 0, 1, 1, "", NO_SI},
 
         {"topo.guarda", G::comandi, "il topo gira la testa", "In cabina. Spento, il topo resta libero sullo schermo; dietro l'arma dell'osservatore muove comunque la canna.", 1, 0, 1, 1, "", NO_SI},
@@ -129,7 +130,7 @@ Regole Impostazioni::regole() const {
 }
 
 std::array<float, FAMIGLIE> Impostazioni::volumi() const {
-    static const char* const K[]{"suono.motori", "suono.vento", "suono.armi", "suono.scoppi", "suono.danni", "suono.corpo", "suono.carte"};
+    static const char* const K[]{"suono.motori", "suono.vento", "suono.armi", "suono.scoppi", "suono.danni", "suono.corpo", "suono.carte", "suono.segno"};
     static_assert(std::size(K) == FAMIGLIE);
     std::array<float, FAMIGLIE> r{};
     for (std::size_t i = 0; i < FAMIGLIE; ++i) { const double v = (*this)[K[i]] / 100; r[i] = static_cast<float>(v * v); }     // l'orecchio sente a potenze: metà della corsa deve sembrare metà

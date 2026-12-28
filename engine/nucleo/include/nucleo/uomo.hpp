@@ -39,6 +39,11 @@ struct Intento {
 };
 Intento mescola(const Intento& a, const Intento& b, double t);
 Posa componi(const Intento& i, const Misure& m);
+// Come rulla un piede: si posa di tallone, sta in piano, si stacca di punta. f: il ciclo di quel piede, prima in aria poi a terra.
+// dx, z: dove va la caviglia rispetto al punto calpestato e al suolo, per una statura di 1,68; punta: quanto la suola guarda in giù
+struct Rullata { double dx = 0, z = 0.085, punta = 0; bool vola = false; };
+Rullata rulla(double f, double aria, bool corsa);
+double regge(const Misure& m, double alto, V3 anca, const std::array<V3, 2>& cav);     // la quota delle anche: la gamba più tesa non si allunga, è il corpo che scende
 V3 piega(V3 a, V3& c, double l1, double l2, V3 verso);   // il gomito fra spalla e polso; c si accorcia se è troppo lontano
 
 enum class Divisa : std::uint8_t { fante_it, artigliere_it, autiere_it, pilota_it, fante_au, artigliere_au, pilota_au, borghese };

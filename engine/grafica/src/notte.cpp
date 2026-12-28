@@ -360,15 +360,16 @@ void fascio(Pittore& p, V3 da, V3 verso, double lungo, double cono, const Meteo&
     const V3 a = o.q.inversa(da - o.pos), v = o.q.inversa(unita(verso));
     const double tg = std::tan(cono), torbida = std::clamp(9000 / std::max(2500.0, m.visibile), 0.5, 2.0), inv = 1 / o.f;
     double x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    bool tutto = false;
+    bool tutto = false, davanti = false, dietro = false;
     for (int k = 0; k <= 12; ++k) {
         const double s = lungo * k / 12, r = 1 + s * tg;
         const V3 b = a + v * s;
-        if (b.x < r + 1) { tutto |= b.x > -r; continue; }
+        if (b.x < r + 1) { tutto |= b.x > -r, dietro = true; continue; }
+        davanti = true;
         const double x = o.cx - o.f * b.y / b.x, y = o.cy - o.f * b.z / b.x, q = o.f * r / b.x + 2;
         x0 = std::min(x0, x - q), x1 = std::max(x1, x + q), y0 = std::min(y0, y - q), y1 = std::max(y1, y + q);
     }
-    if (tutto) x0 = y0 = 0, x1 = W - 1, y1 = H - 1;
+    if (tutto || (davanti && dietro)) x0 = y0 = 0, x1 = W - 1, y1 = H - 1;      // attraversa il piano dell'occhio: esce dal quadro chissà dove
     if (x0 > x1) return;
     const int X0 = std::max(0, static_cast<int>(x0)), X1 = std::min(W - 1, static_cast<int>(x1)), Y0 = std::max(0, static_cast<int>(y0)), Y1 = std::min(H - 1, static_cast<int>(y1));
     if (X0 > X1 || Y0 > Y1) return;

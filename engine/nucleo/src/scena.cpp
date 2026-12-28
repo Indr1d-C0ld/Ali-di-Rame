@@ -106,7 +106,9 @@ void Scena::passo() {
             if (corpi[i].numero == c.tiratore || corpi[i].numero == c.passato || norma(corpi[i].pos - c.c.p) > corpi[i].raggio() + corsa + 1) continue;
             // il corpo intero in un colpo solo: la corsa si allunga fino a uscirne, così un proietto non attraversa due volte lo stesso pezzo
             const double lungo = 2 * corpi[i].raggio() + corsa;
+            amb.tira = c.tiratore;
             const auto e = corpi[i].colpisci(c.c, lungo, amb);
+            amb.tira = -1;
             if (e.parti > 0) {
                 if (corpi[i].fermo && !corpi[i].rottame) corpi[i].sveglia();
                 centri.push_back({t, c.tiratore, corpi[i].numero, e.parti, e.energia_ceduta, c.c.p, c.c.arma == Colpo::MOSCHETTO});

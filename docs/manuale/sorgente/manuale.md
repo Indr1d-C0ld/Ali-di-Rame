@@ -538,7 +538,7 @@ Se sul TCA avete spostato la levetta sotto la base, i pulsanti di destra e di si
 `F10` funziona da ogni pagina e anche in volo. Ogni voce ha la sua spiegazione, vale subito e si salva da sé. `R` la rimette di serie; `Maiusc+R` due volte rimette tutto il foglio.
 
 - **Schermo**: in proporzione, stirato o a multipli interi; intero o in finestra; luminosità, contrasto, colore.
-- **Suono**: un volume generale e sette famiglie.
+- **Suono**: un volume generale e otto famiglie. «Colpi a segno» è il battito sordo della vostra raffica che entra in un altro aereo: un aiuto, perché in volo il motore lo copriva. A zero è come allora.
 - **Tastiera**: 42 comandi, tutti da riassegnare.
 - **Gioco**: il grado di difficoltà e le sue sei voci; la velocità va dal 25 al 200 %. Cambia il ritmo, non la fisica. Un duello vinto al rallentatore ha un tempo a parte.
 - **Interfaccia**: aiuti, numeri, avvisi.

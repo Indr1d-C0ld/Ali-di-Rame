@@ -142,11 +142,13 @@ D: Uno scoppio a mille metri | arriva dopo circa 3 secondi | C
 V: aereo | hanriot_hd1 | moto | Invio per ingrandire e ascoltare il rotativo.
 V: aereo | albatros_d3_oef153 | moto | Il sei cilindri in linea, per confronto.
 R: picchiata struttura le_rhone_9j elica
-F: iso naca filo sparo doss
+F: iso naca filo sparo ffsl doss
 # 
-In questo simulatore non c'è nessuna registrazione. Ogni suono nasce da quello che la fisica ha appena calcolato: i giri del motore, i cilindri vivi, il vento, il tiro di un filo, l'energia di un colpo.
+Motori, fili, vento e fuoco nascono da quello che la fisica ha appena calcolato: i giri, i cilindri vivi, il tiro di un filo. Gli spari partono invece da riprese vere di fucili di calibro simile, alcuni di quell'epoca, alla cadenza di ogni arma: verosimili, non autentiche. Quando arrivano, quanto forte e da che parte lo decide ancora la fisica.
 # Da ascoltare
 Un motore che zoppica ha perso un cilindro. Uno che batte ha finito l'olio. Un fischio che manca è un tirante tagliato. Uno schiocco secco prima dello sparo è una pallottola passata vicino: va più forte del suono e arriva prima lei.
+# Colpi presi, colpi dati
+La tela bucata schiaffeggia, il legno si schianta, il metallo suona; se succede nel vostro aereo c'è anche la botta che arriva per il sedile. La vostra raffica che entra in un altro è un battito sordo. In un aereo vero il motore lo copriva quasi sempre: nelle impostazioni ha un volume suo, e a zero è come allora.
 # Ritardo
 Il suono fa trecentoquaranta metri al secondo, e qualcosa meno al freddo. La nuvoletta di uno scoppio lontano si vede subito e si sente dopo. Gli acuti si perdono per strada: da lontano resta solo il tonfo.
 

@@ -2,7 +2,7 @@
 
 Raccolto il 23/12/2026 leggendo le pagine citate. **[F]** fonte, **[C]** calcolo, **[S]** stima dichiarata. Le sigle proseguono quelle del [dossier 03](03_danno_cabine_rapporto.md).
 
-Nel gioco non c'è nemmeno una registrazione. Ogni suono nasce da ciò che la fisica ha appena calcolato: giri, coppia, cilindri vivi, vento, tiro di un cavo, energia di un urto. I livelli sono pascal veri all'orecchio, perciò un suono ne copre un altro perché è più forte, non perché qualcuno ha regolato un volume.
+**Dalla 2.1 gli spari partono da registrazioni vere** (CC0, `data/suoni/`): vedi in fondo. Tutto il resto si calcola: ogni suono nasce da ciò che la fisica ha appena calcolato: giri, coppia, cilindri vivi, vento, tiro di un cavo, energia di un urto. I livelli sono pascal veri all'orecchio, perciò un suono ne copre un altro perché è più forte, non perché qualcuno ha regolato un volume.
 
 ![Spettrogrammi](../immagini/spettri.png)
 
@@ -106,3 +106,15 @@ Nessuno ha ancora ascoltato con un orecchio esperto: i controlli sono formule, l
 - **[F37]** [Formula di Whitham per il picco](https://stacks.cdc.gov/view/cdc/217132/cdc_217132_DS1.pdf); DuMond e altri, [1946](https://authors.library.caltech.edu/46470)
 - **[F38]** [The Sun, Christchurch, 11/12/1916](https://paperspast.natlib.govt.nz/newspapers/SUNCH19161211.2.43)
 - **[F39]** FAA, circolare AC 20-133, letta solo in un estratto
+
+## Dalla 2.1: riprese vere per gli spari
+
+Di chi gioca è il giudizio che gli spari calcolati erano troppo semplici e artificiali. La propagazione resta quella di prima: ritardo, aria, schiocco della palla, orecchio che si abitua. Cambia la sorgente.
+
+- **Da dove**: Free Firearm Sound Library, Still North Media, CC0 1.0, `archive.org/details/FreeFirearmSoundLibrary`. `tools/suoni.py` ne taglia 64 riprese e le porta a 48 kHz mono.
+- **Che armi sono**: Mosin-Nagant, Arisaka, M1917, Marlin 336, SKS, Tikka. Nessuna è un'arma di bordo del 1917-18. L'accostamento è a orecchio e per calibro **[S]**; la cadenza è quella vera di ogni arma.
+- **Cannoni e scoppi**: la fisica dà il fronte dell'onda, un fucile da caccia rallentato 3,4 volte dà la grana **[S]**.
+- **Vicino e largo**: a bordo e in quota la ripresa asciutta, a terra quella con l'eco. Le riprese sono compresse, perciò l'eco è riportata sotto il 22 % del colpo **[S]**.
+- **Colpi presi**: nessuno ha registrato una palla che buca un biplano. Tela, legno e metallo restano calcolati, con molti più modi e schegge di prima; nel nostro aereo si aggiunge la botta nella struttura.
+- **Colpi a segno**: un battito sordo entro seicento metri, solo per chi ha sparato. È un aiuto, non la realtà: il motore lo copriva. Ha un volume suo.
+- **Se la cartella manca** il gioco calcola tutto come prima.

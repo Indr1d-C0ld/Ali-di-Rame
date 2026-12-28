@@ -13,8 +13,10 @@ namespace {
 class ColpoVivo {
 public:
     Famiglia di = Famiglia::danni;
-    ColpoVivo(const Impulso& i, float p, long da) : da_(da), r_(ricetta(i)), p_(p), caso_{static_cast<std::uint32_t>(i.seme * 2654435761u >> 7) | 1u} {
-        fine_ = static_cast<long>(r_.totale() * SR) + 64;
+    ColpoVivo(const Impulso& i, float p, long da, const Banca* banca) : da_(da), r_(ricetta(i)), im(impasto(i, banca)), p_(p), caso_{static_cast<std::uint32_t>(i.seme * 2654435761u >> 7) | 1u} {
+        fine_ = im.vecchia > 0 ? static_cast<long>(r_.totale() * SR) + 64 : 0;
+        for (std::size_t k = 0; k < im.strati.size(); ++k)
+            if (auto& s = im.strati[k]; s.presa) s.passo *= s.presa->passo, kq_[k] = polo(std::min(20000.0f, s.cupo)), dove_[k] = -static_cast<double>(s.tardi * SR * s.passo), fine_ = std::max(fine_, static_cast<long>(s.tardi * SR + static_cast<float>(s.presa->x.size()) / s.passo) + 2);
         Casuale c(i.seme ^ 0x5eedu);
         float t = 0, a = 1;
         for (int k = 0; k < r_.grani && k < 32; ++k) t += r_.ogni * static_cast<float>(-std::log(std::max(0.03, c.uniforme()))), a *= r_.calano, grani_.push_back({static_cast<long>(t * SR), a * static_cast<float>(c.uniforme(0.45, 1.0)), static_cast<float>(c.uniforme(0.85, 1.25))});
@@ -39,7 +41,12 @@ public:
                     if (attivo_[m]) accorda(m, grani_[prossimo_].f);
                 batti(grani_[prossimo_].a), ++prossimo_;
             }
-            float y = 0;
+            float ripresa = 0, y = 0;
+            for (std::size_t k = 0; k < im.strati.size() && im.strati[k].presa; ++k) {
+                const auto& s = im.strati[k];
+                ripresa += s.forte * filtro_[k](leggi(s.presa->x, dove_[k]), kq_[k]), dove_[k] += static_cast<double>(s.passo);
+            }
+            if (im.vecchia <= 0) { x[static_cast<std::size_t>(i)] = p_ * ripresa; continue; }
             const float t = static_cast<float>(n_) * vicino;
             if (r_.onda != 0) {
                 if (r_.a_n) y += t < 1 ? r_.onda * (1 - 2 * t) : 0.0f;
@@ -57,12 +64,19 @@ public:
                 y += r_.soffio * sale_ * scende_ * pari_ * alto_(alto, ka_);
             }
             if (r_.coda != 0) coda_su_ = std::min(1.0f, coda_su_ + 1 / (0.02f * SR)), coda_giu_ *= kd_, y += r_.coda * coda_su_ * coda_giu_ * pari_coda_ * coda_(caso_(), kc_);
-            x[static_cast<std::size_t>(i)] = p_ * y;
+            x[static_cast<std::size_t>(i)] = p_ * (im.vecchia * y + ripresa);
         }
         canale_.passa(x.data(), s, d, n);
     }
 
 private:
+    static float leggi(const std::vector<float>& x, double q) {      // fra un campione e l'altro, la cubica di Hermite
+        if (q < 0) return 0;
+        const std::size_t i = static_cast<std::size_t>(q);
+        if (i + 2 >= x.size()) return 0;
+        const float t = static_cast<float>(q - static_cast<double>(i)), a = i ? x[i - 1] : 0.0f, b = x[i], c = x[i + 1], d = x[i + 2];
+        return b + 0.5f * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a)));
+    }
     void accorda(std::size_t m, float k) {
         const float g = std::exp(-1 / (r_.modi[m].dura * SR)), w = DUEPI * std::min(0.45f * SR, r_.modi[m].f * k) / SR;
         c_[m] = g * std::cos(w), s_[m] = g * std::sin(w), attivo_[m] = true;
@@ -74,6 +88,10 @@ private:
     struct Grano { long n; float a, f; };
     long da_, n_ = 0, fine_ = 0;
     Ricetta r_;
+    Impasto im;
+    std::array<double, 3> dove_{};
+    std::array<float, 3> kq_{};
+    std::array<Passa, 3> filtro_{};
     float p_;
     Rumore caso_;
     std::vector<Grano> grani_;
@@ -160,7 +178,8 @@ struct Sintesi::Dentro {
     }
 
     std::array<std::array<std::array<float, BLOCCO>, 2>, FAMIGLIE> parti_{};
-    std::array<float, FAMIGLIE> di_{1, 1, 1, 1, 1, 1, 1};
+    std::array<float, FAMIGLIE> di_{1, 1, 1, 1, 1, 1, 1, 1};
+    const Banca* banca = nullptr;
     void blocco(bool nudo, float vol, const std::array<float, FAMIGLIE>& vol_di) {
         std::array<float, BLOCCO> s{}, d{};
         for (std::size_t i = 0; i < attesi.size();) {
@@ -176,7 +195,7 @@ struct Sintesi::Dentro {
                 auto poco = std::min_element(colpi.begin(), colpi.end(), [](const ColpoVivo& a, const ColpoVivo& b) { return a.peso() < b.peso(); });
                 if (poco->peso() < sente) colpi.erase(poco);
             }
-            if (colpi.size() < INSIEME) colpi.emplace_back(attesi[i], sente, std::max(da, ora)).di = famiglia(attesi[i].specie);
+            if (colpi.size() < INSIEME) colpi.emplace_back(attesi[i], sente, std::max(da, ora), banca).di = famiglia(attesi[i].specie);
             attesi[i] = attesi.back(), attesi.pop_back(), quando[i] = quando.back(), quando.pop_back();
         }
         for (auto& f : parti_) f[0].fill(0), f[1].fill(0);
@@ -218,6 +237,7 @@ struct Sintesi::Dentro {
 };
 
 Sintesi::Sintesi() : d_(std::make_unique<Dentro>()) {
+    d_->banca = banca_.get();
     MotoreVivo::taratura(VoceMotore::Specie::rotativo, 9), MotoreVivo::taratura(VoceMotore::Specie::linea, 6), MotoreVivo::taratura(VoceMotore::Specie::linea, 8), MotoreVivo::taratura(VoceMotore::Specie::camion, 4);
 }
 Sintesi::~Sintesi() = default;

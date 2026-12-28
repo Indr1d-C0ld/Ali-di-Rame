@@ -80,7 +80,7 @@ void Velivolo::segna(int i, V3 l, const Palla& q_, Segno s, double largo) {
 
 void Velivolo::batti(Botta::Che c, int i, V3 p, V3 dir, double forza, Ambiente& a) {
     if (botte.size() > 400) botte.erase(botte.begin(), botte.begin() + 200);
-    botte.push_back({c, tempo, i, p, dir, F(forza), static_cast<std::uint32_t>(a.caso->prossimo() >> 33)});
+    botte.push_back({c, tempo, i, p, dir, F(forza), static_cast<std::uint32_t>(a.caso->prossimo() >> 33), a.tira});
 }
 
 Velivolo::Esito Velivolo::colpisci(const Colpo& c, double corsa, Ambiente& a) {

@@ -219,8 +219,8 @@ FoglioImpostazioni::Fa FoglioImpostazioni::regola(int d) {
         salva(), rumore(Specie::tasto, 0.3);
         if (foglio_ == suoni) {
             const std::string k = Impostazioni::tutte()[S(v->n)].chiave;
-            static const char* const F[]{"suono.motori", "suono.vento", "suono.armi", "suono.scoppi", "suono.danni", "suono.corpo", "suono.carte"};
-            for (int q = 0; q < 7; ++q) if (k == F[q]) prova_ = q, prova_t_ = 0;
+            static const char* const F[]{"suono.motori", "suono.vento", "suono.armi", "suono.scoppi", "suono.danni", "suono.corpo", "suono.carte", "suono.segno"};
+            for (int q = 0; q < 8; ++q) if (k == F[q]) prova_ = q, prova_t_ = 0;
             if (k == "suono.tutto") prova_ = 0, prova_t_ = 0;
         }
     } else if (v->che == Voce::Che::mod) sposta(v->n, d);
@@ -365,6 +365,7 @@ void FoglioImpostazioni::avanza(double dt) {
         if (f == Famiglia::scoppi && a(0.05)) rumore(Specie::cannone, 40, 90), rumore(Specie::scoppio, 60, 120, 0.7);
         if (f == Famiglia::danni) { if (a(0.05)) rumore(Specie::tela, 14, 380); if (a(0.35)) rumore(Specie::legno, 18, 520); if (a(0.7)) rumore(Specie::metallo, 12, 1400); }
         if (f == Famiglia::corpo) { for (int k = 0; k < 4; ++k) if (a(0.05 + k * 0.38)) rumore(Specie::cuore, 3, 60); }
+        if (f == Famiglia::segno) { for (int k = 0; k < 5; ++k) if (a(0.05 + k * 0.13)) rumore(Specie::segno, 14, k == 3 ? 260 : 190); }
         if (f == Famiglia::carte) { if (a(0.05)) rumore(Specie::carta, 1.0); if (a(0.5)) rumore(Specie::timbro, 1.4); }
         if (prova_t_ > 1.6) prova_ = -1;
     }
@@ -435,13 +436,13 @@ void FoglioImpostazioni::figura_schermo(Tela& t, Rettangolo r) {     // la fines
     for (int y = 0; y < ph && py + y < y0 + h; ++y) for (int x = 0; x < pw && px + x < x0 + w; ++x) t.pixel(px + x, py + y, foto_.at(std::min(287, x * 288 / pw), std::min(161, y * 162 / ph)));
 }
 
-void FoglioImpostazioni::figura_suoni(Tela& t, Rettangolo r) {       // sette canne d'organo: quanto forte esce ogni famiglia
-    static const char* const N[]{"motori", "vento", "armi", "scoppi", "danni", "corpo", "carte"};
-    static const char* const K[]{"suono.motori", "suono.vento", "suono.armi", "suono.scoppi", "suono.danni", "suono.corpo", "suono.carte"};
-    const int base = r.y + r.h - 26, alto = r.h - 50, passo = (r.w - 34) / 7;
+void FoglioImpostazioni::figura_suoni(Tela& t, Rettangolo r) {       // otto canne d'organo: quanto forte esce ogni famiglia
+    static const char* const N[]{"motori", "vento", "armi", "scoppi", "danni", "corpo", "carte", "a segno"};
+    static const char* const K[]{"suono.motori", "suono.vento", "suono.armi", "suono.scoppi", "suono.danni", "suono.corpo", "suono.carte", "suono.segno"};
+    const int base = r.y + r.h - 26, alto = r.h - 50, passo = (r.w - 34) / 8;
     for (int k = 0; k <= 3; ++k) { const int y = base - alto * k / 3; for (int x = r.x + 2; x < r.x + r.w - 2; x += 3) t.pixel(x, y, CUOIO.in(4)); testo(t, piccolo_, r.x + r.w - 2, y - 9, std::to_string(k * 50) + " %", grigio, Allinea::destra); }
     const double tutto = i_["suono.tutto"] / 100;
-    for (int i = 0; i < 7; ++i) {
+    for (int i = 0; i < 8; ++i) {
         const double v = i_[K[i]] / 150, trema = prova_ == i ? 0.03 * std::sin(t_ * 47) : 0;
         const int x = r.x + passo * i + passo / 2 - 9, h = static_cast<int>(alto * std::max(0.0, v + trema)), dentro = static_cast<int>(alto * v * tutto);
         for (int y = base - h; y < base; ++y) for (int q = 0; q < 18; ++q) {

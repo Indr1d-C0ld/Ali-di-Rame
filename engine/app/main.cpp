@@ -485,6 +485,12 @@ static int gioca(int n, char** a, bool& riavvia) try {
     Ordini ufficio(static_cast<int>(std::time(nullptr) / 86400 % 1000) + 1);   // ogni giorno un ordine diverso
     bool al_tavolo = !rap;
     Finestra f(TITOLO);
+    {
+        std::vector<std::string> dove{KOTS_DATI "/suoni"}, guai;      // le riprese degli spari: quelle di serie, poi quelle delle mod accese
+        for (const auto& m : dati::accese()) dove.push_back(m + "/suoni");
+        banca(Banca::leggi(dove, &guai));
+        for (const auto& g : guai) SDL_Log("suoni: %s", g.c_str());
+    }
     Altoparlante cassa;            // si sente ciò che la fisica ha appena fatto
     LeveSdl usb;
     Leve leve(KOTS_DATI "/leve", cartella("leve"));

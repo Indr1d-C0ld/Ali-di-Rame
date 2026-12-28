@@ -82,7 +82,7 @@ Oggi molti voli del fronte non si vedono, perché il loro aereo non ha un modell
 | Altri duelli documentati e altri assi | studiare | medio | media |
 | L'automatico che mitraglia e bombarda meglio: «A volo radente» gli riesce due volte su quattro | migliorare | medio | media |
 | Correzione del tiro fatta da chi gioca, coi segnali veri | fare | medio | media |
-| Regolamenti di promozione, istruzioni di Piccio sulle formazioni, colori veri | studiare | medio | serve un archivio |
+| Regolamenti di promozione, originale con le figure dell'istruzione di Piccio (il testo c'è, dossier 48), colori veri | studiare | medio | serve un archivio |
 | Pistola del pilota: nessuna prova trovata per il 1917–18 su questo fronte | studiare | basso | piccola |
 | Brandelli di pallone addosso all'aereo; la mano sulla Lewis guardando in su | fare | basso | piccola |
 
@@ -99,12 +99,27 @@ Oggi molti voli del fronte non si vedono, perché il loro aereo non ha un modell
 | Pacchetti Flatpak o AppImage per gli altri Linux | studiare | medio | piccola |
 | File molto lunghi da dividere: `app/main.cpp`, `app/volo.cpp`, `app/albo.cpp` | migliorare | basso | media |
 
-## 8. L'ordine che proponiamo
+## 8. Dopo il trailer: le richieste del 28 dicembre 2026
+
+Analisi, fonti e proposte nel [dossier 48](ricerca/48_dopo_il_trailer.md).
+
+| Che cosa | Tipo | Peso | Fatica |
+|---|---|---|---|
+| **Gli uomini camminano sulle punte**: **fatto nella 2.1**, tallone, pianta e punta, marcia e corsa | migliorare | alto | media |
+| **Spari veri**: registrazioni libere, con le varianti di quando colpiscono noi e quando colpiamo un altro: **fatto nella 2.1** | fare | alto | media |
+| **Crateri e danni a terra procedurali**, di bombe e artiglieria | fare | alto | media |
+| **Piloti che ragionano**: acrobazia secondo abilità, scelta secondo la situazione, tattica di pattuglia | fare | alto | grande |
+| **Gesti visibili dalla cabina**: ali, braccia, razzi, nastri del capo | fare | alto | media |
+| **Condotta a terra**: fanteria, batterie, contraerea | studiare, fare | alto | grande |
+| **Inglese completo** e scelta della lingua | fare | alto | grande |
+
+## 9. L'ordine che proponiamo
 
 1. **1.0.x, quello che si trova provando**: Windows vero, TCA Sidestick, schermo, suono, una carriera giocata a mano.
 2. **1.1, l'accoglienza**: pagina del titolo, scuola di volo, difficoltà in gradi. **Fatta**, come 1.4.
 3. **1.2, il fronte si riempie**: Pomilio PE, R.E.8, cavalli e carri, batterie vere. **Fatta.**
 4. **1.3, la battaglia finale**: ponti d'ottobre, fanteria che si muove, campagna di Vittorio Veneto, SVA 5. **Fatta.**
 5. **2.0, le montagne**: il rilievo nella fisica, i reparti dell'Altopiano, i reparti tedeschi. **Fatta.**
+6. **2.1, passo e suoni**; **2.2, crateri**; **2.3, i piloti**; **2.4, la condotta a terra**; **3.0, l'inglese**. **La 2.1 è fatta.**
 
 L'inglese conviene cominciarlo presto: ogni testo nuovo scritto nel codice rende più lunga la traduzione.
