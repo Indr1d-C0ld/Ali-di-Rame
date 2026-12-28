@@ -2,7 +2,11 @@
 
 Simulatore di volo della Grande Guerra sul **fronte italiano**, 1917–1918. C++20 + SDL3, 960 × 540, 256 colori, pixel art calcolata punto per punto. Sotto, ogni aereo e ogni mezzo di terra è un albero di pezzi che pesano, portano, si colpiscono, bruciano e si staccano.
 
-[Scarica](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest) · [Manuale in PDF](docs/manuale/Ali%20di%20Rame%20-%20Manuale%20%28italiano%29.pdf) · [Quick guide in English](docs/manuale/Ali%20di%20Rame%20-%20Quick%20guide%20%28English%29.pdf) · [Missioni](data/missioni/GUIDA.md) · [Mod](data/MOD.md) · [Che cosa manca](#che-cosa-manca)
+[Scarica](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest) · [Trailer](https://timrouter.dns.army/scenario12/ali-di-rame/#trailer) · [Manuale in PDF](docs/manuale/Ali%20di%20Rame%20-%20Manuale%20%28italiano%29.pdf) · [Quick guide in English](docs/manuale/Ali%20di%20Rame%20-%20Quick%20guide%20%28English%29.pdf) · [Missioni](data/missioni/GUIDA.md) · [Mod](data/MOD.md) · [Che cosa manca](#che-cosa-manca)
+
+[![Il trailer di Ali di Rame: uno SPAD XIII dietro un Phönix in fiamme](docs/immagini/trailer.png)](https://timrouter.dns.army/scenario12/ali-di-rame/#trailer)
+
+**[Il trailer](https://timrouter.dns.army/scenario12/ali-di-rame/#trailer)**, due minuti e quattordici secondi, girato col motore del gioco. La regia è nostra, compresi luce, posizioni e alcuni incendi. La musica è originale, suonata col soundfont FluidR3 (licenza MIT); motori, spari e scoppi sono quelli del simulatore.
 
 ![Hanriot HD.1](docs/immagini/hanriot_hd1.png)
 ![Albatros D.III (Oef.) 153](docs/immagini/albatros_d3.png)
@@ -27,6 +31,8 @@ sudo apt install ./ali-di-rame_2.0.0_amd64.deb
 - Per il primo volo c'è il primo capitolo del [manuale](docs/manuale/Ali%20di%20Rame%20-%20Manuale%20%28italiano%29.pdf): si parte dalla pagina del titolo, e in cinque minuti si è in aria.
 
 ## In English
+
+[Watch the trailer](https://timrouter.dns.army/scenario12/ali-di-rame/en.html#trailer) (captions in Italian).
 
 **Ali di Rame** ("Copper Wings") is a free, open-source flight simulator of the Italian front, 1917–1918, written in C++20 and SDL3: 960 × 540, 256 colours, every pixel computed by the program. Twenty aircraft are built from parts that carry weight, produce lift, get hit, burn and break off. Around them runs a war with 82 squadrons, over real mountains, with artillery, supply columns and a moving front line. A title page, a ten-lesson flight school and four difficulty levels ease you in. There's a career, fourteen historical duels, a mission editor, 35 joystick profiles, an encyclopedia and mod support. The game itself is in Italian only for now; the [quick guide](docs/manuale/Ali%20di%20Rame%20-%20Quick%20guide%20%28English%29.pdf) covers the keys and the first flight.
 
