@@ -127,6 +127,7 @@ void Pittore::stendi(const Lavoro& l, const Vede& vede, const Ombra& fa_ombra, c
                 for (int y = y0 + da; y < y0 + a; ++y) {
                     std::uint8_t *gia = scurito_.data() + y * t_.larghezza(), *riga = t_.riga(y);
                     const std::uint16_t* chi = chi_.data() + y * t_.larghezza();
+                    const float* const prof_ = z_.data() + y * t_.larghezza();
                     const V3 r0 = A + B * ((o_.cx - 0.5) / o_.f) + C * ((o_.cy - y - 0.5) / o_.f);
                     const V3 p0 = o_.pos - centro, b = B * (-1 / o_.f);
                     const double i0 = (punto(p0, ix) + rg) * m, id0 = punto(r0, ix) * m * alto, id1 = punto(b, ix) * m * alto, j0 = (punto(p0, iy) + rg) * m, jd0 = punto(r0, iy) * m * alto, jd1 = punto(b, iy) * m * alto;
@@ -135,7 +136,7 @@ void Pittore::stendi(const Lavoro& l, const Vede& vede, const Ombra& fa_ombra, c
                         if (gia[x] || chi[x]) continue;
                         const double giu = -(r0.z + b.z * x);
                         if (giu < 1e-3) continue;
-                        const double k = 1 / giu, fi = i0 + (id0 + id1 * x) * k, fj = j0 + (jd0 + jd1 * x) * k;
+                        const double k = prof_[x] < 9000.f ? static_cast<double>(prof_[x]) / alto : 1 / giu, fi = i0 + (id0 + id1 * x) * k, fj = j0 + (jd0 + jd1 * x) * k;
                         if (!(fi >= 0 && fj >= 0 && fi < OMBRA && fj < OMBRA)) continue;
                         if (static_cast<double>(ombra_[S(static_cast<int>(fj) * OMBRA + static_cast<int>(fi))]) < z0 + (zd0 + zd1 * x) * k) continue;
                         gia[x] = 1, riga[x] = scuro(riga[x], 2);

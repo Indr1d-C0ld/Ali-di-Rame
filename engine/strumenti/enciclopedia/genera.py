@@ -65,6 +65,7 @@ FONTI={
 'z19':"Convenzione di Ginevra del 6 luglio 1906, artt. 6, 7 e 18-21; Regolamento dell'Aia del 1907, art. 27",
 'z20':'Dossier 32 del progetto, docs/ricerca, con le fonti di ogni dato',
 'z21':'Dossier 31 del progetto, docs/ricerca',
+'z22':'Notes on German Shells, 1918, riportate nel Great War Forum',
 }
 def q(s): return '"'+s.replace('\\','\\\\').replace('"','\\"')+'"'
 def scrivi(b,out):

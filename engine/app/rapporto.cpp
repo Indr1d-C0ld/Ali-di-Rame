@@ -75,7 +75,7 @@ Fermo Fermo::di(const Scena& z, const Fumi& fumi, const Registro& r, V3 mira) {
     if (lui) f_.corpi.push_back(z.corpi[S(k)]), f_.lui = 1, f_.chi = r.campioni.empty() ? 0 : r.campioni.back().chi;
     const V3 suo = lui ? z.corpi[S(k)].pos : io;
     auto vicino = [&](V3 p) { return std::min({norma(p - io), norma(p - suo), segno ? norma(p - mira) : 1e18}); };
-    f_.buche = segni_in_vista(z.terreno(), io, 4000);
+    f_.buche = segni_in_vista(z.terreno(), io, 4000, 1e18, &z.crateri);
     std::vector<std::pair<double, std::size_t>> resti;
     for (std::size_t i = 1; i < z.corpi.size(); ++i)
         if (static_cast<int>(i) != k && !z.corpi[i].lontano) resti.push_back({vicino(z.corpi[i].pos) - z.corpi[i].raggio(), i});
@@ -124,6 +124,9 @@ void Rapporto::terreno(Terra t) {
     terra_ = std::move(t);
     std::stable_sort(terra_.cose.begin(), terra_.cose.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
     viva_.vuota(), rasa_ = false, messe_ = 0, foto_.reset(), foto_viva_.vuota();
+    linea_.vuota(), linea_.linea = true;
+    for (const auto& r : terra_.radure) linea_.spiana(r.a, r.b, r.r);
+    for (const auto& r : terra_.retrovie) for (const auto& c : r.cose) linea_.spiana(c.pos, c.pos, std::hypot(c.semi.x, c.semi.y));
 }
 const Campagna* Rapporto::campagna_a(double t) {   // il nastro va avanti e indietro: tornando, le case si rialzano
     if (messe_ > 0 && terra_.cose[messe_ - 1].first > t) viva_.vuota(), rasa_ = false, messe_ = 0;
@@ -645,7 +648,7 @@ void Rapporto::dipingi_lastra(Tela& q, const Lastra& l, const Occhio& o) {
     const bool cielo = r_.cielo(l.t, m);
     p.comincia(o, cielo ? luce_di(m) : V3{0.35, -0.70, 0.62});
     if (cielo) metti_tempo(p, m);
-    p.chiazze = segni_in_vista(terra_.cicatrici, l.p, 5000, l.t);
+    p.chiazze = segni_in_vista(terra_.cicatrici, l.p, 5000, l.t, &linea_);
     prepara_campi(p, basi_), prepara_retrovie(p, foto_retro_);
     paesaggio(p, l.t), p.campagna(&foto_viva_);
     disegna_campi(p, basi_, {}, l.t, foto_campi_), disegna_retrovie(p, foto_retro_, l.t, foto_arredi_);
@@ -810,7 +813,7 @@ void Rapporto::disegna_vivo(Tela& t) {      // l'aereo in quell'istante, coi pez
     }
     p.comincia(o, cielo ? luce_di(m) : V3{0.35, -0.70, 0.62}), p.cielo = nullptr;
     if (cielo) metti_tempo(p, m);
-    p.chiazze = segni_in_vista(terra_.cicatrici, da, 4000, t_);
+    p.chiazze = segni_in_vista(terra_.cicatrici, da, 4000, t_, &linea_);
     if (v.pos.z - quota_vera(v.pos.x, v.pos.y) < 1500) prepara_campi(p, basi_);
     paesaggio(p, t_), firmamento(p, m, t_), p.campagna(campagna_a(t_));
     if (v.pos.z - quota_vera(v.pos.x, v.pos.y) < 1500) disegna_campi(p, basi_, {}, t_, arredi_);

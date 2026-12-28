@@ -1290,6 +1290,14 @@ std::string Fronte::ieri_a_terra(bool breve) const {
     return s;
 }
 
+namespace {
+V3 via_dalla_linea(V3 p) {                             // il verso in cui vola una granata nemica che arriva qui
+    const Teatro& te = Teatro::piave();
+    const double d = te.dal_fronte(p.x, p.y);
+    const V3 v{te.dal_fronte(p.x + 200, p.y) - d, te.dal_fronte(p.x, p.y + 200) - d, 0};
+    return norma(v) > 1 ? unita(v) * (d < 0 ? -1.0 : 1.0) : V3{1, 0, 0};
+}
+}  // namespace
 std::vector<Orma> Fronte::segni(double ora, V3 dove) const {
     std::vector<Orma> r;
     if (const Linea& l = visto_.terra.linea; l.mossa() && norma(dove) > 1) {          // dove si combatte oggi, vicino a dove si va: buche fitte sulla linea, e qualche casolare bruciato
@@ -1301,7 +1309,11 @@ std::vector<Orma> Fronte::segni(double ora, V3 dove) const {
             if (m < 500 || m > Teatro::piave().fronte.n.back().s - 1000 || l.ferma_a(m)) continue;
             const V3 p = l.punto(m, k.uniforme(-420, 420) + k.uniforme(-260, 260));
             Orma o;
-            o.che = i % 23 ? Orma::Che::buca : Orma::Che::rogo, o.giorno = visto_.giorno - 1, o.ora = k.uniforme(4, 20), o.p = {p.x, p.y, 0}, o.r = i % 23 ? k.uniforme(0.8, 2.6) : k.uniforme(4, 9);
+            if (i % 23) {
+                const double a = k.uniforme(0, 2 * PI);
+                o = buca({p.x, p.y, 0}, k.uniforme(0.8, 2.6), k.uniforme() < 0.3 ? Spoletta::ritardo : Spoletta::pronto, V3{std::cos(a), std::sin(a), -k.uniforme(0.3, 1.5)});
+            } else o.che = Orma::Che::rogo, o.p = {p.x, p.y, 0}, o.r = k.uniforme(4, 9);
+            o.giorno = visto_.giorno - 1, o.ora = k.uniforme(4, 20);
             r.push_back(o);
         }
     }
@@ -1310,16 +1322,33 @@ std::vector<Orma> Fronte::segni(double ora, V3 dove) const {
         if (e->nostro || (e->giorno == visto_.giorno && e->ora > ora) || (e->p.x == 0 && e->p.y == 0)) continue;
         Casuale k(static_cast<std::uint64_t>(e->giorno) * 131071 + static_cast<std::uint64_t>(e->ora * 3600) + 5);
         auto metti = [&](Orma::Che che, V3 p, double raggio) { Orma o; o.che = che, o.giorno = e->giorno, o.ora = e->ora, o.p = p, o.r = raggio, r.push_back(o); };
+        auto scava = [&](V3 p, double raggio, Spoletta come, V3 arrivo) { Orma o = buca(p, raggio, come, arrivo); o.giorno = e->giorno, o.ora = e->ora, r.push_back(o); };
         if (e->che == Notizia::Che::abbattuto || e->che == Notizia::Che::contraerea) {
-            metti(Orma::Che::buca, {e->p.x, e->p.y, 0}, k.uniforme(0.7, 1.3));
+            scava({e->p.x, e->p.y, 0}, k.uniforme(0.7, 1.3), Spoletta::schianto, V3{k.uniforme(-1, 1), k.uniforme(-1, 1), -1.5});
             if (e->fuoco) metti(Orma::Che::rogo, {e->p.x, e->p.y, 0}, k.uniforme(2.5, 5));
         } else if (e->che == Notizia::Che::deposito && e->fuoco) {
             for (int i = 0; i < 4; ++i) { const V3 q{e->p.x + k.uniforme(-45, 45), e->p.y + k.uniforme(-45, 45), 0}; metti(Orma::Che::buca, q, k.uniforme(2.2, 4.0)), metti(Orma::Che::rogo, q, k.uniforme(6, 11)); }
         } else if (e->che == Notizia::Che::batteria) {
-            for (int i = 0; i < 14; ++i) metti(Orma::Che::buca, {e->p.x + k.uniforme(-75, 75), e->p.y + k.uniforme(-75, 75), 0}, k.uniforme(0.8, 2.1));
+            // la controbatteria: una rosa lunga nel verso del tiro, e i colpi di aggiustamento prima corti, poi lunghi
+            V3 v = via_dalla_linea(e->p);
+            const double storto = k.uniforme(-0.35, 0.35);
+            v = {v.x * std::cos(storto) - v.y * std::sin(storto), v.x * std::sin(storto) + v.y * std::cos(storto), -k.uniforme(0.35, 0.8)};
+            const bool grossi = k.uniforme() < 0.4;
+            for (int i = 0; i < 30; ++i) {
+                const V3 q = i < 4 ? e->p + V3{v.x, v.y, 0} * ((i % 2 ? 1 : -1) * (150.0 - 25 * i)) + V3{-v.y, v.x, 0} * k.uniforme(-18, 18) : sparsa(e->p, v, 62, k);
+                const double kg = grossi && i % 3 ? 5.5 : 0.75;
+                const bool sotto = kg > 2 && k.uniforme() < 0.45;
+                scava({q.x, q.y, 0}, raggio_buca(kg) * (sotto ? 1.35 : 1), sotto ? Spoletta::ritardo : Spoletta::pronto, v);
+            }
         } else if (e->che == Notizia::Che::bombe) {
             const double una = e->kg > 200 ? 40 : 11;
-            for (int i = 0; i < std::min(9.0, e->kg / una); ++i) metti(Orma::Che::buca, {e->p.x + k.uniforme(-130, 130), e->p.y + k.uniforme(-130, 130), 0}, raggio_buca(una * 0.45));
+            const int n = static_cast<int>(std::min(18.0, e->kg / una));
+            const double r_ = k.uniforme(0, 2 * PI), passo = k.uniforme(24, 42);                    // la striscia: una bomba dopo l'altra lungo la rotta
+            const V3 av{std::cos(r_), std::sin(r_), 0}, di_lato{-av.y, av.x, 0};
+            for (int i = 0; i < n; ++i) {
+                const V3 q = e->p + av * ((i % 9 - 0.5 * (std::min(n, 9) - 1)) * passo + k.uniforme(-6, 6)) + di_lato * (k.uniforme(-7, 7) + (i / 9) * 55.0);
+                scava({q.x, q.y, 0}, raggio_buca(una * 0.45), una > 20 ? Spoletta::ritardo : Spoletta::pronto, V3{av.x * 0.42, av.y * 0.42, -0.9});
+            }
         }
     }
     return r;

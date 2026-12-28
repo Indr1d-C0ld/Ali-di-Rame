@@ -112,7 +112,7 @@ bool Scena::attraversa(Traccia& c, double corsa) {
     return false;
 }
 
-void Scena::granata(V3 p, double kg, double ferro) { botti.push_back({t, p, kg, caso.prossimo(), false, {}, ferro}); }
+void Scena::granata(V3 p, double kg, double ferro, V3 arrivo, bool ritardo) { botti.push_back({t, p, kg, caso.prossimo(), false, {}, ferro, 0, -1, arrivo, ritardo}); }
 
 void Scena::terra() {
     // batterie con i pezzi veri: ordini di puntamento, poi spara chi è pronto
@@ -143,8 +143,7 @@ void Scena::terra() {
             tira_ = -1;
         }      // la benzina non sfonda: scalda, e i vicini cedono uno dopo l'altro
         if (const auto qui = amb.suolo->in(b.p.x, b.p.y); b.p.z - qui.quota < 0.8 && qui.tipo != Terreno::acqua && b.kg > 0.05) {
-            Orma s;
-            s.p = b.p, s.r = raggio_buca(b.kg, b.ferro < 0);
+            const Orma s = buca(b.p, raggio_buca(b.kg, b.ferro < 0) * (b.ritardo ? 1.35 : 1.0), b.ritardo ? Spoletta::ritardo : Spoletta::pronto, b.arrivo);
             if (s.r >= 0.45) segna(s);
             else cicatrizza(s, 1);                       // un buchetto: domani non si trova più
         }

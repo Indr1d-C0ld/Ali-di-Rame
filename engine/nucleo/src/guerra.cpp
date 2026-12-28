@@ -49,6 +49,17 @@ const char* nome_di(Fuoco f) {
     return N[static_cast<std::size_t>(f)];
 }
 double Tiro::volo() const { return piano_(da, su) / (kg > 2 ? 290.0 : 310.0) + 1.5; }
+V3 Tiro::arrivo() const {
+    const double d = piano_(da, su);
+    if (d < 1) return {0, 0, -1};
+    const double a = std::clamp((kg > 2 ? 0.16 : 0.10) + d / 10500, 0.12, 0.95);
+    return V3{(su.x - da.x) / d * std::cos(a), (su.y - da.y) / d * std::cos(a), -std::sin(a)};
+}
+V3 sparsa(V3 centro, V3 verso, double largo, Casuale& k) {       // in gittata si sbaglia due o tre volte più che in direzione [S]
+    const double n = std::hypot(verso.x, verso.y), a = k.uniforme(0, 2 * PI), l = 0.8 * largo * std::sqrt(-std::log(std::max(1e-4, k.uniforme())));
+    const V3 d = n > 1e-6 ? V3{verso.x / n, verso.y / n, 0} : V3{1, 0, 0};
+    return centro + d * (l * std::cos(a) * (n > 1e-6 ? 1.45 : 1.0)) + V3{-d.y, d.x, 0} * (l * std::sin(a) * (n > 1e-6 ? 0.55 : 1.0));
+}
 double Postazione::piena() const { return deposito ? quanti * (nostra ? 1200.0 : 260.0) : nostra ? 260 : 170; }
 const Postazione* Linee::trova(std::int64_t chi) const {
     const auto i = std::lower_bound(v.begin(), v.end(), chi, [](const Postazione& b, std::int64_t c) { return b.chi < c; });

@@ -5,7 +5,7 @@ V: foto | passerella_schermata.bmp 0.75 | Imperial War Museum, Q 19079, giugno 1
 V: luogo | 45.789 12.362 | 1500 2600 0 | Le Grave di Papadopoli e Cimadolmo, guardando a nord.
 V: luogo | 45.645 12.511 | 1200 2200 20 | A Fossalta il fiume si stringe fra gli argini e fa un'ansa.
 R: montello grappa passerella caporetto solstizio vittorio_veneto
-F: cap sols vv doss
+F: cap sol vv doss
 # 
 Sopra Ponte di Piave è largo anche un chilometro: ghiaia, canali che si dividono e si ritrovano, isole coperte di sterpi. Sotto Zenson diventa un fiume solo, stretto fra due argini. Per undici mesi è stato la linea del fronte.
 # Dall'alto
@@ -18,7 +18,7 @@ D: Presa di Nervesa | 15 giugno 1918 | F
 V: luogo | 45.840 12.16 | 620 4200 330 | Sopra il Montello, guardando verso i monti.
 V: carta | 45.815 12.13 | 40 | Il fiume gli gira attorno da tre parti.
 R: piave solstizio assi_italiani nervesa
-F: sols piave2 bar doss
+F: sol sole bar doss
 # 
 Una gobba lunga dodici chilometri, alta un paio di centinaia di metri sulla pianura. Il Piave la aggira a nord e a est. Da lassù si vede tutto, da Treviso alle Prealpi.
 # Nel simulatore
@@ -50,7 +50,7 @@ V: luogo | 45.80 11.55 | 1500 5200 350 | Il bordo meridionale, boschi e pascoli,
 V: luogo | 46.02 11.62 | 900 3200 80 | Dentro la Valsugana. Ai due lati le pareti salgono di oltre mille metri.
 V: campo | Villaverla | linea | Villaverla, il campo dei biposto alleati ai piedi dei monti.
 R: grappa reparti sopwith_camel re8 phonix_d1
-F: srtm sols doss mod
+F: srtm sol doss mod
 # 
 Una terrazza di boschi e prati a mille metri, con la pianura da una parte e una valle profonda dall'altra. Nella primavera del 1918 ci andarono i britannici; il 15 giugno la battaglia del Solstizio cominciò anche lì.
 # Volarci
@@ -66,7 +66,7 @@ V: foto | susegana.bmp 0.75 | K.u.k. Kriegspressequartier, 1918 · pubblico domi
 V: luogo | 45.854 12.250 | 110 300 330 | Susegana, dall'altra parte del fiume.
 V: foto | susegana_chiesa.bmp 0.6 | K.u.k. Kriegspressequartier, 1918 · pubblico dominio | La chiesa di Susegana: il tetto è sfondato, il confessionale è a terra.
 R: montello piave solstizio
-F: sols doss
+F: sol doss
 # 
 Quasi tutti i paesi a meno di cinque chilometri dal fiume furono distrutti dall'artiglieria dell'una o dell'altra parte. Gli abitanti erano stati mandati via, o scappati, nel novembre 1917.
 # Nel simulatore

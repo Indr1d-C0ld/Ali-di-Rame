@@ -55,6 +55,8 @@ Se entrano registrazioni vanno corretti README, manuale e Scenario 12, dove dici
 
 ## 3. Crateri e danni a terra
 
+**Fatto nella 2.2**: com'è andata a finire sta nel [dossier 49](49_crateri.md).
+
 **C'è già**: ogni bomba lascia una buca con raggio legato alla radice cubica della carica; bruciature, macerie, alberi mozzati, case rotte, ponti; tutto si conserva da un volo all'altro.
 
 **Manca [M]**:

@@ -92,6 +92,7 @@ bool foglie(const Cosino& k, V3 d, V3 o, V3 sole, Tocco& q) {   // d: raggio, o:
         case Verde::gelso: q.l += 0.08; break;
         case Verde::vite: q.l += 0.10; break;
         case Verde::bosco: case Verde::siepe: case Verde::tronco: case Verde::abete: break;
+        case Verde::abbattuta: q.l -= 0.03; break;
     }
     // l'autunno comincia: qualche ramo ingiallito, le viti rosse
     if (nudo) {
@@ -186,6 +187,40 @@ void coppi(const Cosino& k, double x, double giu, double luce, Tocco& q) {   // 
     else if (k.mpp < 0.35) q.l += 0.05 * std::sin(x * (2 * PI / 1.2));
     if (giu < 0.16) q.l += 0.12;                                        // il colmo
 }
+// Una casa colpita ma in piedi: brecce nei muri, buchi nel tetto coi travicelli a nudo, e attorno le scheggiature. Tante quante ne dice il danno, sempre al loro posto
+void breccia(const Cosino& k, int faccia, double a, double z, double lungo, double alto, double luce, Tocco& q) {
+    if (k.rotta < 0.05 || k.mpp > 0.9) return;
+    const bool tetto = faccia >= 4;
+    const int quante = 1 + static_cast<int>(k.rotta * 11);
+    double e = 9;
+    const double riga = std::floor(z / 0.14), am = tetto || k.mpp > 0.2 ? a : (std::floor(a / 0.26 + 0.5 * std::fmod(riga, 2.0)) + 0.5) * 0.26, zm = tetto || k.mpp > 0.2 ? z : (riga + 0.5) * 0.14;      // si rompe a mattoni interi
+    for (int i = 0; i < quante; ++i) {
+        const std::uint32_t s = k.seme + 977u * static_cast<std::uint32_t>(i);
+        const double c = grana(i, 1, s);
+        const int sua = i == 1 ? 4 + (k.seme >> 3 & 1) : c < 0.34 ? 0 : c < 0.66 ? 1 : c < 0.83 ? 2 : 3;     // la seconda granata entra quasi sempre dal tetto
+        if (sua != faccia) continue;
+        const double r = (0.55 + 0.9 * grana(i, 2, s)) * (0.7 + 1.2 * k.rotta), a0 = (2 * grana(i, 3, s) - 1) * std::max(0.1, lungo - r), z0 = r * 0.6 + grana(i, 4, s) * std::max(0.1, alto - 1.4 * r);
+        const double x = am - a0, y = (zm - z0) * (tetto ? 1.0 : 0.85 + 0.5 * grana(i, 5, s)) + 0.35 * (grana(i, 6, s) - 0.5) * x, l = std::sqrt(x * x + y * y);
+        if (l > 2.6 * r) continue;
+        e = std::min(e, l / (r * (0.42 + 1.20 * trama(am * 0.95 + (s & 255), zm * 0.95 + 3 * faccia, 874, 2))));
+    }
+    if (e < 1) {                                                        // di là è buio; in basso il mucchio di mattoni caduti dentro
+        q.cotto = false;
+        if (tetto && std::abs(std::remainder(a, 0.62)) < std::max(0.07, 0.7 * k.mpp) && k.mpp < 0.3) q.r = LEGNO, q.l = 0.30 + 0.5 * luce;
+        else q.r = NERO, q.l = 0.10 + 0.16 * e;
+    } else if (e < 1.28) q.r = tetto ? LEGNO : (std::remainder(z, 0.14) > 0 || k.mpp > 0.06) ? CUOIO : TERRA, q.cotto = false, q.l = 0.46 + luce;      // il taglio vivo dei mattoni
+    else {
+        if (e < 2.0) q.l -= 0.12 * (2.0 - e);
+        if (!tetto && k.mpp < 0.12) {                                    // le schegge
+            const int i = static_cast<int>(std::floor(a / 0.42)), j = static_cast<int>(std::floor(z / 0.42)), ii = i + 300 * faccia;
+            if (grana(ii, j, k.seme ^ 875u) < k.rotta * (e < 4 ? 1.5 : 0.7)) {
+                const double t = 0.025 + 0.075 * std::pow(grana(ii, j, k.seme ^ 876u), 2.0), x = a - (i + 0.2 + 0.6 * grana(ii, j, k.seme ^ 877u)) * 0.42, y = z - (j + 0.2 + 0.6 * grana(ii, j, k.seme ^ 878u)) * 0.42, d = std::sqrt(x * x + y * y);
+                if (d < t) q.l -= 0.22;
+                else if (d < 1.9 * t && grana(static_cast<int>(a * 40), static_cast<int>(z * 40), 879) < 0.6) q.l += 0.09;      // l'intonaco saltato attorno
+            }
+        }
+    }
+}
 bool casa(const Cosino& k, V3 d, V3 o, V3 sole, Tocco& q) {   // o.z: l'occhio rispetto a terra
     const double X = k.semi.x, Y = k.semi.y, g = 2 * k.semi.z, colmo = g + Y * FALDA, nz = 1 / std::sqrt(1 + FALDA * FALDA);
     double meglio = q.t, a = 0, z = 0;
@@ -217,10 +252,12 @@ bool casa(const Cosino& k, V3 d, V3 o, V3 sole, Tocco& q) {   // o.z: l'occhio r
         const bool sotto = d.z + v * d.y * FALDA > 0;                   // la gronda vista da sotto
         coppi(k, a, z / nz, sotto ? -0.30 : 0.46 * (std::max(0.0, punto(N, sole)) - 0.62), q);
         if (sotto) q.r = LEGNO;
+        breccia(k, che, a, z / nz, X, Y / nz, 0.2, q);
         return true;
     }
     const double v = che & 1 ? -1 : 1, luce = 0.36 * std::max(0.0, v * (che >= 2 ? sole.x : sole.y));
     intonaco(k, {a, z, che >= 2 ? Y : X, che}, luce, q);
+    breccia(k, che, a, z, che >= 2 ? Y : X, g, luce, q);
     return true;
 }
 double smozzico(const Cosino& k, double a, int faccia) {   // fin dove arriva il muro di una rovina
@@ -454,7 +491,7 @@ void Pittore::campagna(const Campagna* viva, bool ombre) {
         for (const Pianta& p : q.q->piante) {
             const V3 r = p.p - e;
             const double d2 = r.x * r.x + r.y * r.y + r.z * r.z;
-            static constexpr double PORTATA[]{2700, 1500, 900, 620, 340, 540, 800, 620};   // pioppo, tronco, gelso, siepe, vite, bosco, salice, abete
+            static constexpr double PORTATA[]{2700, 1500, 900, 620, 340, 540, 800, 620, 620};   // pioppo, tronco, gelso, siepe, vite, bosco, salice, abete, abbattuta
             const double L = std::min(PORTATA[static_cast<std::size_t>(p.tipo)], lontano);
             if (d2 > L * L) continue;
             const double d = std::sqrt(d2), cresce = p.tipo == Verde::pioppo ? 1.0 : liscio(L, 0.80 * L, d), h = p.h * cresce;
@@ -476,6 +513,7 @@ void Pittore::campagna(const Campagna* viva, bool ombre) {
             switch (p.tipo) {
                 case Verde::pioppo: fusto(0.24, h * 0.2), chioma(h * 0.55, {raggio, raggio, h * 0.45}); break;
                 case Verde::tronco: fusto(p.r, h); break;
+                case Verde::abbattuta: k.c = std::cos(p.verso), k.s = std::sin(p.verso), chioma(p.h * 0.30, {p.r, p.h * 0.55, p.h * 0.42}); break;
                 case Verde::bosco: fusto(0.20, h * 0.5), chioma(h * 0.66, {raggio, raggio, h * 0.36}); break;
                 case Verde::abete: fusto(0.17, h * 0.16), chioma(h * 0.55, {raggio, raggio, h * 0.45}); break;
                 case Verde::gelso: fusto(0.19, h * 0.45), chioma(h * 0.66, {raggio, raggio, h * 0.36}); break;
@@ -571,7 +609,9 @@ void Pittore::campagna(const Campagna* viva, bool ombre) {
                         }
                         const V3 p = f.dentro({X - f.o.x, Y - f.o.y, 0});
                         if (!ripara(f, p, s, [&] { return f.mpp < 0.6 ? trama((e.x + X) * 0.7, (e.y + Y) * 0.7, 891) : 0.5; })) continue;
-                        scurito_[i0 + S(x)] = 1, riga[x] = scuro(riga[x], 2);
+                        const Rampa smossa = riga[x] >= CAMPO.base ? CAMPO : TERRA;
+                        const int bruno = riga[x] - smossa.base;                         // la terra smossa già buia non diventa un buco nero: le zolle si leggono ancora
+                        scurito_[i0 + S(x)] = 1, riga[x] = bruno >= 0 && bruno < 4 ? smossa.in(bruno > 1 ? bruno - 1 : bruno) : scuro(riga[x], 2);
                     }
                 }
             }

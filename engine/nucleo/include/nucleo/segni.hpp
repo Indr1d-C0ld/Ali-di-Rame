@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+#include "nucleo/crateri.hpp"
 #include "nucleo/mate.hpp"
 
 namespace kots {
@@ -22,8 +23,8 @@ struct Orma {
     double ora = 0;                // solare
     V3 p;
     double r = 1;                  // buca, rogo: raggio in metri. casa, arredo: quanto è rotta. albero: quanto resta in piedi, metri
-    double q = 0;                  // casa, arredo: quanto è bruciata. campata: scarto del galleggiante
-    int n = 0;                     // campata: quale; arredo: di che tipo
+    double q = 0;                  // casa, arredo: quanto è bruciata. campata: scarto del galleggiante. buca: verso del colpo, rad
+    int n = 0;                     // campata: quale; arredo: di che tipo; buca: lo scoppio (unità) e quanto era radente (decine, 0–9)
     Quat assetto;                  // relitto, carcassa
     std::string nome, pezzi;       // relitto, carcassa: la scheda, e tre cifre per pezzo
 };
@@ -32,9 +33,11 @@ struct Cicatrice {                 // ciò che si vede per terra
     V3 a, b;
     double r = 1, fresca = 1;
     double nata = 0;               // s della scena; 0: c'era già
+    Cratere forma{};               // cratere
 };
 
 double resta(const Orma& s, int giorno, double ora);      // 1 appena fatto, 0 non c'è più, o non c'è ancora [S]
+Orma buca(V3 p, double r, Spoletta come = Spoletta::pronto, V3 arrivo = {});     // arrivo: la velocità del colpo, o la sua direzione
 double raggio_buca(double kg, bool percussione = true);    // m; la spoletta sensibile scoppia prima di entrare
 
 class Orme {

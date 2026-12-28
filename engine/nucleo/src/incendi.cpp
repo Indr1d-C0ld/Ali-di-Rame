@@ -201,7 +201,7 @@ void Scena::bruciano_le_piante(V3 p, double r) {      // restano i tronchi neri
     std::vector<Orma> nuove;
     campagna.ritocca(p, [&](Quadro& q) {
         for (Pianta& a : q.piante) {
-            if (a.tipo == Verde::tronco || std::hypot(a.p.x - p.x, a.p.y - p.y) > r + 0.5 * a.r || altrove_.uniforme() > 0.12) continue;
+            if (a.tipo == Verde::tronco || a.tipo == Verde::abbattuta || std::hypot(a.p.x - p.x, a.p.y - p.y) > r + 0.5 * a.r || altrove_.uniforme() > 0.12) continue;
             a.tipo = Verde::tronco, a.h = std::max(0.9, 0.5 * a.h), a.r = std::min(0.20, a.r);
             Orma s;
             s.che = Orma::Che::albero, s.p = a.p, s.r = a.h;

@@ -115,6 +115,8 @@ struct Botto {                     // uno scoppio: lo leggono i fumi e la paura
     double ferro = -1;             // kg di metallo che va in schegge; negativo: sei volte e mezzo l'esplosivo, come una granata
     double benzina = 0;            // kg di benzina accesa che si sparge: una palla di fuoco, poi una pozza
     int chi = -1;                  // l'aereo che l'ha sganciata, se si sa
+    V3 arrivo{};                   // la velocità con cui è arrivato; zero: non si sa
+    bool ritardo = false;          // la spoletta l'ha lasciato entrare prima di scoppiare
 };
 
 class Mezzo {

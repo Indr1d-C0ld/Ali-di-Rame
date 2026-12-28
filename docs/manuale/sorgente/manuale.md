@@ -466,7 +466,7 @@ Sessantasei reparti hanno ordini propri ogni giorno, dal 10 novembre 1917 al 4 n
 - **La fanteria** marcia sulle strade e, davanti alla linea, esce dalle trincee. Se passate bassi si butta nei fossi, e arriva tardi.
 - **I ponti d'ottobre** sono tredici, da Pederobba a Revedoli, ognuno con le sue ore: alcuni il cannone li spezza prima di sera.
 - **La linea** si muove in giugno e in ottobre. A destino aperto, la testa di ponte del Solstizio dura finché reggono passerelle e granate.
-- **Il terreno ricorda**: buche, relitti e campi bruciati restano finché qualcuno li ripara.
+- **Il terreno ricorda**: buche, relitti e campi bruciati restano finché qualcuno li ripara. Le buche hanno conca e orlo veri: una ruota dentro, e ci si cappotta. Se il vostro campo è stato bombardato, prima di scendere guardate dov'è la T: gli avieri la spostano sulla striscia ancora sana.
 - **Gli ospedali** hanno la croce sul tetto. Non sono bersagli: chi li colpisce ne risponde.
 
 ## L'albo

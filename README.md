@@ -6,23 +6,23 @@ Simulatore di volo della Grande Guerra sul **fronte italiano**, 1917–1918. C++
 
 [![Il trailer di Ali di Rame: uno SPAD XIII dietro un Phönix in fiamme](docs/immagini/trailer.png)](https://timrouter.dns.army/scenario12/ali-di-rame/#trailer)
 
-**[Il trailer](https://timrouter.dns.army/scenario12/ali-di-rame/#trailer)**, due minuti e quattordici secondi, girato col motore del gioco. La regia è nostra, compresi luce, posizioni e alcuni incendi. La musica è originale, suonata col soundfont FluidR3 (licenza MIT); gli spari sono quelli della versione 2.1.0. Le buche di granata anticipano la prossima versione: nel gioco da scaricare non ci sono ancora.
+**[Il trailer](https://timrouter.dns.army/scenario12/ali-di-rame/#trailer)**, due minuti e quattordici secondi, girato col motore del gioco. La regia è nostra, compresi luce, posizioni e alcuni incendi. La musica è originale, suonata col soundfont FluidR3 (licenza MIT); gli spari sono quelli della versione 2.1.0. Le buche di granata sono quelle della 2.2.0.
 
 ![Hanriot HD.1](docs/immagini/hanriot_hd1.png)
 ![Albatros D.III (Oef.) 153](docs/immagini/albatros_d3.png)
 
 ## Scaricare e installare
 
-Versione **2.1.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
+Versione **2.2.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
 
 | Sistema | File | Che cosa fare |
 |---|---|---|
-| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-2.1.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
-| Debian 13 e derivate, amd64 | `ali-di-rame_2.1.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
-| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-2.1.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
+| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-2.2.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
+| Debian 13 e derivate, amd64 | `ali-di-rame_2.2.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
+| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-2.2.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
 
 ```bash
-sudo apt install ./ali-di-rame_2.1.0_amd64.deb
+sudo apt install ./ali-di-rame_2.2.0_amd64.deb
 ```
 
 - Bastano tastiera e mouse; joystick e gamepad si configurano con F2. La rete non serve mai.
@@ -32,7 +32,7 @@ sudo apt install ./ali-di-rame_2.1.0_amd64.deb
 
 ## In English
 
-[Watch the trailer](https://timrouter.dns.army/scenario12/ali-di-rame/en.html#trailer) (captions in Italian). The shell craters in it are a preview of the next version.
+[Watch the trailer](https://timrouter.dns.army/scenario12/ali-di-rame/en.html#trailer) (captions in Italian).
 
 **Ali di Rame** ("Copper Wings") is a free, open-source flight simulator of the Italian front, 1917–1918, written in C++20 and SDL3: 960 × 540, 256 colours, every pixel computed by the program. Twenty aircraft are built from parts that carry weight, produce lift, get hit, burn and break off. Around them runs a war with 82 squadrons, over real mountains, with artillery, supply columns and a moving front line. A title page, a ten-lesson flight school and four difficulty levels ease you in. There's a career, fourteen historical duels, a mission editor, 35 joystick profiles, an encyclopedia and mod support. The game itself is in Italian only for now; the [quick guide](docs/manuale/Ali%20di%20Rame%20-%20Quick%20guide%20%28English%29.pdf) covers the keys and the first flight.
 
@@ -96,6 +96,7 @@ sudo apt install ./ali-di-rame_2.1.0_amd64.deb
 - **Ognuno combatte a modo suo**: Scaroni spara solo da vicino, Baracca aspetta in quota e scende, Barker viene dal sole. Baracca, Ruffo, Brumowski, Linke-Crawford e altri hanno i loro segni dipinti sull'aereo, anche nel fronte vivo.
 - **Contraerea**: la batteria stima, spara, osserva e corregge. Ogni scoppio nasce da un seme, e nessuno è uguale a un altro.
 - **Il campo ricorda**: buche, relitti, macerie e campi bruciati restano da una sortita all'altra, finché qualcuno li ripara.
+- **Ogni buca è diversa**: carica, spoletta, terreno e angolo di caduta decidono conca, orlo e zolle; vicino al Piave il fondo si allaga. È terreno vero: una ruota dentro e ci si cappotta. Le colonne ci girano attorno, i treni si fermano, gli avieri spostano la T dove il prato è sano. Le case si bucano prima di crollare, gli alberi perdono la chioma.
 - **Il tempo di ogni giorno**: dove i bollettini lo dicono è quello vero, negli altri giorni è quello tipico del mese. Nebbia, fronti, temporali, vento in quota.
 - **I cannoni sparano davvero**: ogni batteria ha i suoi ordini per la giornata e spara su quello che i suoi hanno visto, con le granate che le restano. La vampa, i secondi di volo e lo scoppio appartengono allo stesso colpo. Chi è scoperto trasloca di notte.
 - **Carri, autocarri e treni** portano le munizioni dai depositi ai pezzi, sulle strade della carta e quasi sempre col buio. Un carro colpito ferma chi gli sta dietro, e quello che portava non arriva.
@@ -198,6 +199,8 @@ sudo apt install ./ali-di-rame_2.1.0_amd64.deb
 | ![](docs/immagini/osservatore_arma.png) Dietro, nel SAML: la Fiat-Revelli sull'anello | ![](docs/immagini/osservatore_macchina.png) Il foro nel pavimento e la macchina Lamperti |
 | ![](docs/immagini/osservatore_traguardo.png) Il traguardo per le bombe, sul Brandenburg | ![](docs/immagini/deposito_in_aria.png) Un deposito di munizioni che salta |
 | ![](docs/immagini/lastra_lente.png) Una lastra sotto la lente | ![](docs/immagini/lastre_mosaico.png) Il mosaico della striscia |
+| ![](docs/immagini/crateri.png) Granate su un prato già battuto, con l'acqua sul fondo delle buche | ![](docs/immagini/casa_bucata.png) Una casa colpita, ancora in piedi |
+| ![](docs/immagini/buca_strada.png) Una granata sulla strada: la colonna ci gira attorno | ![](docs/immagini/campo_bombardato.png) La T spostata accanto alla striscia bucata |
 | ![](docs/immagini/piave_dall_alto.png) Il Piave, con le buche della linea | ![](docs/immagini/nebbia.png) 26 dicembre 1917: la nebbia di Santo Stefano |
 | ![](docs/immagini/notte_informatore.png) L'informatore è di là, e saluta chi riparte | ![](docs/immagini/notte_cabina.png) Di notte, col lumino sul cruscotto |
 | ![](docs/immagini/notte_ceste.png) Piccioni per un informatore: il filo segna dove cadrà la cesta | ![](docs/immagini/notte_proiettori.png) I proiettori |
@@ -411,11 +414,11 @@ engine/build/ali-di-rame --rapporto volo.volo
 | `engine/strumenti/enciclopedia/foto.py <originali> <cartella>` | dalle foto d'archivio alle stampe del libro, coi crediti (vuole Pillow) |
 | `engine/strumenti/enciclopedia/riprendi.py` | il contrario: dalle pagine corrette ai testi `.voci` |
 | `tools/suoni.py <raccolta> data/suoni` | dalle riprese originali ai campioni del gioco (vuole numpy, scipy) |
-| `build/prove` | 490 prove automatiche (`engine/prove.sh`) |
+| `build/prove` | 502 prove automatiche (`engine/prove.sh`) |
 
 ## Quanto è vero
 
-I dati stanno in `data/`, in file TOML che si leggono e si cambiano. Ogni valore porta il segno **[F]** fonte, **[C]** calcolato, **[S]** stima dichiarata. Le fonti sono nei dossier: [aerei e contraerea](docs/ricerca/01_primi_due_caccia_e_flak.md), [mezzi e uomini](docs/ricerca/02_mezzi_di_terra_e_uomini.md), [danno, cabine e teatro](docs/ricerca/03_danno_cabine_rapporto.md), [suono](docs/ricerca/04_suono.md), [sortita](docs/ricerca/05_sortita.md), [balistica e materiali](docs/ricerca/07_balistica_materiali.md), [meteo](docs/ricerca/08_meteo.md), [assi, gradi, tattiche](docs/ricerca/09_assi_gradi_tattiche.md), [altri aerei ed equipaggi](docs/ricerca/10_aerei_equipaggi.md), [reparti](docs/ricerca/11_reparti_ricognizione_bombardamento.md), [il fronte vivo](docs/ricerca/12_fronte_vivo.md), [osservatore, lastre, retrovie](docs/ricerca/13_osservatore_lastre_retrovie.md), [notte e informatori](docs/ricerca/14_notte_informatori.md), [il Caproni](docs/ricerca/15_caproni.md), [Brandenburg notturno](docs/ricerca/16_brandenburg_notturno.md), [Aviatik D.I](docs/ricerca/17_aviatik_d1.md), [UFAG C.I](docs/ricerca/18_ufag_c1.md), [SPAD VII](docs/ricerca/19_spad7.md), [Phönix](docs/ricerca/20_phonix_d1.md), [assi e duelli](docs/ricerca/21_assi_e_duelli.md), [Sopwith Camel](docs/ricerca/22_sopwith_camel.md), [carriera e obiettivi](docs/ricerca/23_carriera_obiettivi.md), [armi e spari](docs/ricerca/24_armi_e_spari.md), [effetti a terra](docs/ricerca/25_effetti_a_terra.md), [carico e peso](docs/ricerca/26_carico_e_peso.md), [Phönix C.I](docs/ricerca/27_phonix_c1.md), [SPAD XIII](docs/ricerca/28_spad13.md), [che cosa manca al fronte](docs/ricerca/29_mezzi_mancanti.md), [armi personali e razzi](docs/ricerca/30_armi_personali_e_razzi.md), [Phönix D.II](docs/ricerca/31_phonix_d2.md), [ambulanze e ospedali](docs/ricerca/32_sanita.md), [Nieuport 11 e Ancillotto](docs/ricerca/33_nieuport11.md), [guerra a terra](docs/ricerca/34_guerra_a_terra.md), [comandi](docs/ricerca/35_comandi.md), [la linea che si muove](docs/ricerca/36_linea_mobile.md), [reparti tedeschi](docs/ricerca/46_reparti_tedeschi.md), [rilievo](docs/ricerca/47_rilievo.md), [passo, spari e lavori in corso](docs/ricerca/48_dopo_il_trailer.md).
+I dati stanno in `data/`, in file TOML che si leggono e si cambiano. Ogni valore porta il segno **[F]** fonte, **[C]** calcolato, **[S]** stima dichiarata. Le fonti sono nei dossier: [aerei e contraerea](docs/ricerca/01_primi_due_caccia_e_flak.md), [mezzi e uomini](docs/ricerca/02_mezzi_di_terra_e_uomini.md), [danno, cabine e teatro](docs/ricerca/03_danno_cabine_rapporto.md), [suono](docs/ricerca/04_suono.md), [sortita](docs/ricerca/05_sortita.md), [balistica e materiali](docs/ricerca/07_balistica_materiali.md), [meteo](docs/ricerca/08_meteo.md), [assi, gradi, tattiche](docs/ricerca/09_assi_gradi_tattiche.md), [altri aerei ed equipaggi](docs/ricerca/10_aerei_equipaggi.md), [reparti](docs/ricerca/11_reparti_ricognizione_bombardamento.md), [il fronte vivo](docs/ricerca/12_fronte_vivo.md), [osservatore, lastre, retrovie](docs/ricerca/13_osservatore_lastre_retrovie.md), [notte e informatori](docs/ricerca/14_notte_informatori.md), [il Caproni](docs/ricerca/15_caproni.md), [Brandenburg notturno](docs/ricerca/16_brandenburg_notturno.md), [Aviatik D.I](docs/ricerca/17_aviatik_d1.md), [UFAG C.I](docs/ricerca/18_ufag_c1.md), [SPAD VII](docs/ricerca/19_spad7.md), [Phönix](docs/ricerca/20_phonix_d1.md), [assi e duelli](docs/ricerca/21_assi_e_duelli.md), [Sopwith Camel](docs/ricerca/22_sopwith_camel.md), [carriera e obiettivi](docs/ricerca/23_carriera_obiettivi.md), [armi e spari](docs/ricerca/24_armi_e_spari.md), [effetti a terra](docs/ricerca/25_effetti_a_terra.md), [carico e peso](docs/ricerca/26_carico_e_peso.md), [Phönix C.I](docs/ricerca/27_phonix_c1.md), [SPAD XIII](docs/ricerca/28_spad13.md), [che cosa manca al fronte](docs/ricerca/29_mezzi_mancanti.md), [armi personali e razzi](docs/ricerca/30_armi_personali_e_razzi.md), [Phönix D.II](docs/ricerca/31_phonix_d2.md), [ambulanze e ospedali](docs/ricerca/32_sanita.md), [Nieuport 11 e Ancillotto](docs/ricerca/33_nieuport11.md), [guerra a terra](docs/ricerca/34_guerra_a_terra.md), [comandi](docs/ricerca/35_comandi.md), [la linea che si muove](docs/ricerca/36_linea_mobile.md), [reparti tedeschi](docs/ricerca/46_reparti_tedeschi.md), [rilievo](docs/ricerca/47_rilievo.md), [passo, spari e lavori in corso](docs/ricerca/48_dopo_il_trailer.md), [crateri](docs/ricerca/49_crateri.md).
 
 - **Tarati** sui dati storici: velocità massima, carichi di rottura, velocità di picchiata. Coincidono perché li imponiamo.
 - **Controllati**: massa, superficie e tempi di salita, entro il 15 %. Fa eccezione l'Aviatik, che ai primi mille metri arriva venti secondi dopo quello vero.

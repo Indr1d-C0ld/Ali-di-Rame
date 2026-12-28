@@ -4,7 +4,9 @@ capitolo = "Cielo e terreno"
 ordine = 60
 dati = [
   ["Raggio di una buca", "0,85 m per la radice cubica dei chili di esplosivo", "S"],
+  ["Granata da 15 cm con ritardo, in argilla", "4 m di larghezza, 1,8 di profondità", "F"],
   ["Buca su un campo di volo", "meno di un giorno", "S"],
+  ["Binario saltato", "un giorno o poco più", "S"],
   ["Rottame vicino alla linea", "da uno a due mesi", "S"],
   ["Rottame altrove", "da uno a cinque giorni", "S"],
   ["Hangar bruciato", "da una a due settimane", "S"],
@@ -17,6 +19,7 @@ viste = [
 vedi = ["bombe", "passerella", "fiume_livelli", "rapporto"]
 fonti = [
   "Dossier del progetto, docs/ricerca",
+  "Notes on German Shells, 1918, riportate nel Great War Forum",
   "Calcolo della simulazione",
 ]
 
@@ -24,6 +27,13 @@ fonti = [
 titolo = ""
 testo = """
 Quello che fai resta. Le buche, la terra bruciata, gli aerei caduti, le case crollate e gli alberi mozzati si ritrovano alla sortita dopo, dove li hai lasciati e coi pezzi che avevano.
+"""
+
+[[sezioni]]
+titolo = "Nessuna uguale all'altra"
+testo = """
+Una buca dipende dalla carica, dalla spoletta, dal terreno e da come il colpo è arrivato. Nell'argilla è un imbuto ripido con la corona di zolle; nella ghiaia frana e resta larga e bassa; sulla roccia è poco più di un graffio. Il colpo radente scava un solco e butta la terra in avanti. Vicino al Piave l'acqua è a poca profondità, e il fondo si allaga.
+Chi ci finisce dentro con una ruota si cappotta. Per questo dopo un bombardamento gli avieri spostano la T dove il prato è ancora sano: guardala prima di scendere, anche se sei partito da lì. Le colonne ci girano attorno, i treni si fermano. A un fante, invece, una buca vecchia può salvare la vita.
 """
 
 [[sezioni]]
@@ -35,6 +45,7 @@ Ognuno ha la sua durata. Sul campo di volo gli avieri riempiono le buche in poch
 [[sezioni]]
 titolo = "Le case no"
 testo = """
+Prima di crollare una casa si buca: brecce nei muri, il tetto aperto coi travicelli a nudo, le schegge nell'intonaco. Un albero colpito perde la chioma, che cade dalla parte opposta allo scoppio.
 Una casa crollata e un albero mozzato restano così fino alla fine della guerra.
 """
 

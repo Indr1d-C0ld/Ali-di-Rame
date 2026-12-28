@@ -30,6 +30,15 @@ double valore(char c) { return std::clamp(c - '0', 0, 9) / 9.0; }
 bool sano_a_terra(const Velivolo& v) { return !v.rottame && v.pezzi_attivi() + 3 > static_cast<int>(v.parti.size()) && v.fuoco_massimo() < 0.05; }
 }  // namespace
 
+Orma buca(V3 p, double r, Spoletta come, V3 arrivo) {
+    Orma s;
+    s.che = Orma::Che::buca, s.p = p, s.r = r, s.n = static_cast<int>(come);
+    if (const double v = norma(arrivo); v > 1e-6) {
+        const double giu = std::clamp(-arrivo.z / v, 0.0, 1.0);          // il seno dell'angolo di caduta: sotto i venti gradi la buca è un solco, sopra i sessanta è tonda
+        s.q = std::fmod(std::atan2(arrivo.y, arrivo.x) + 2 * PI, 2 * PI), s.n += 10 * static_cast<int>(std::lround(9 * liscio(0.87, 0.30, giu)));
+    }
+    return s;
+}
 double raggio_buca(double kg, bool percussione) { return (percussione ? 0.85 : 0.55) * std::cbrt(kg); }
 
 double resta(const Orma& s, int giorno, double ora) {
@@ -45,6 +54,7 @@ double resta(const Orma& s, int giorno, double ora) {
         case Orma::Che::buca: {
             if (campo) return entro(0.25 + 0.35 * s.r * (0.6 + 0.8 * sorte(s, 1)));  // gli avieri con la pala: su quel prato si deve atterrare
             if (q.strada < 4 + s.r) return entro(0.8 + 0.7 * s.r);
+            if (q.ferro < 4 + s.r) return entro(0.5 + 0.4 * s.r);                    // i ferrovieri del genio: prima dei treni della notte, se possono
             if (q.fiume < 0) return piena(s.giorno, giorno) ? 0 : 1;
             if (linea < 900) return std::max(0.55, 1 - d / 400);
             for (int n = s.giorno + 10 + static_cast<int>(25 * sorte(s, 2)); n <= giorno; ++n)                  // l'aratura di primavera, quella d'autunno
@@ -131,7 +141,30 @@ void Scena::segna(Orma s) {
 void Scena::cicatrizza(const Orma& s, double fresca) {
     using C = Cicatrice::Che;
     const V3 p{s.p.x, s.p.y, 0};
-    if (s.che == Orma::Che::buca) cicatrici.push_back({C::cratere, p, p, s.r * (0.7 + 0.3 * fresca), fresca, t});
+    if (s.che == Orma::Che::buca) {
+        const Terreno qui = amb.suolo->in(p.x, p.y).tipo;
+        const Letto letto = carta ? letto_di(p.x, p.y) : qui == Terreno::ghiaia ? Letto::ghiaia : qui == Terreno::prato ? Letto::prato : Letto::terra;
+        Cratere c = cratere(p, s.r, letto, static_cast<Spoletta>(std::clamp(s.n % 10, 0, 2)), s.q, std::clamp(s.n / 10, 0, 9) / 9.0);
+        const bool gia = fresca < 1;
+        invecchia(c, fresca);
+        if (carta) c.acqua = -falda(p.x, p.y);
+        if (gia && letto != Letto::ghiaia && letto != Letto::roccia) c.acqua = std::max(c.acqua, -c.fondo * (1 - 0.40 * liscio(0.35, 0.95, meteo.fango)) - 0.02);      // la pioggia di ieri ristagna; in quella appena fatta non ce n'è ancora
+        // dove si rulla e dove c'è una macchina ferma gli avieri sono passati per primi: la buca è già colma, resta la toppa
+        const bool colma = gia && (std::any_of(basi.begin(), basi.end(), [&](const Base& b) { return std::abs(b.u(p)) < 380 && std::abs(b.v(p)) < 58; }) ||
+                                   std::any_of(corpi.begin(), corpi.end(), [&](const Velivolo& v) { return alto(v.pos) < 6 && piano(v.pos, p) < c.portata() + 6; }));
+        if (colma) c.fondo = 0.02, c.orlo = 0.02, c.acqua = -99;
+        else {
+            crateri.metti(c);
+            if (!gia)
+                for (Base& b : basi)
+                    if (std::abs(b.u(p)) < 300 && std::abs(b.v(p)) < 80) {
+                        const double prima = b.sposta;
+                        b.cerca_il_sano(crateri);
+                        if (b.sposta != prima) cronaca.scrivi(5002, "gli avieri spostano la T: la striscia di prima ha delle buche");
+                    }
+        }
+        cicatrici.push_back({C::cratere, p, p, c.r, fresca, t, c});
+    }
     if (s.che == Orma::Che::rogo) cicatrici.push_back({C::bruciata, p, p, s.r, fresca, t});
 }
 void Scena::macerie(const Cosa& c) {                   // dall'alto, dove la casa in rilievo non si disegna più
@@ -141,7 +174,7 @@ void Scena::macerie(const Cosa& c) {                   // dall'alto, dove la cas
 std::vector<Cicatrice> Scena::terreno() const {
     std::vector<Cicatrice> r = cicatrici;
     for (const auto& c : roghi) r.push_back({Cicatrice::Che::bruciata, c.p, c.p, c.r, 1, c.nato});
-    for (const auto& c : buche) if (c.lavoro > 2.5e4) r.push_back({Cicatrice::Che::cratere, c.p, c.p, c.r(), 1, c.nata});
+    for (const auto& c : buche) if (c.lavoro > 2.5e4) r.push_back({Cicatrice::Che::cratere, c.p, c.p, c.r(), 1, c.nata, cratere(c.p, c.r(), Letto::terra, Spoletta::schianto)});
     return r;
 }
 
@@ -209,6 +242,7 @@ void ritocca(Campagna& campagna, const Orma& s, const std::function<void(const C
         if (s.che == Orma::Che::casa) {
             for (Cosa& c : q.case_) {
                 if (piano(c.pos, s.p) > 0.3 || c.tipo != Arredo::casa) continue;
+                if (s.r < 0.45 && s.q < 0.3) { c.rotta = std::max(c.rotta, s.r); continue; }      // bucata, ma in piedi
                 c.tipo = Arredo::rudere, c.rotta = std::max(c.rotta, s.r), c.bruciato = std::max(c.bruciato, s.q);
                 if (crolla) crolla(c);
             }
@@ -272,7 +306,7 @@ std::vector<Orma> raccogli(const Scena& z) {
         r.push_back(std::move(s));
         return r.back();
     };
-    for (const auto& b : z.buche) if (b.lavoro > 2.5e4) nuovo(Orma::Che::buca, b.p).r = b.r();
+    for (const auto& b : z.buche) if (b.lavoro > 2.5e4) { Orma& s = nuovo(Orma::Che::buca, b.p); s.r = b.r(), s.n = static_cast<int>(Spoletta::schianto); }
     for (const auto& b : z.roghi) if (b.r > 0.8) nuovo(Orma::Che::rogo, b.p).r = b.r;
     for (std::size_t i = 0; i < z.corpi.size(); ++i) {
         const auto& v = z.corpi[i];

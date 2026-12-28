@@ -321,13 +321,21 @@ void Scena::marcia(double dt) {
         if (!r.montata) {
             if (d > (m.fanti ? 5000 : 7000) || (arrivata && m.avanti > tutta + 900 * m.vel)) continue;
             r.monta(Teatro::piave(), campagna);
+            for (const auto& c : r.cose) crateri.spiana(c.pos, c.pos, std::hypot(c.semi.x, c.semi.y));
         } else if (d > (m.fanti ? 6500 : 9500) && !r.arde && r.fuori() == r.gia && !r.uomini_a_terra()) {      // lontana e intera: si smonta, e la si ritrova dove sarà
             r.montata = false, r.cose.clear(), r.dietro.clear(), r.di_lato.clear();
             continue;
         }
         const bool guasto = r.fuori() > 0;
-        if (!arrivata && !(m.treno && guasto)) m.avanti += m.vel * dt;
+        double corsa = m.vel;
+        if (m.treno && crateri.quanti()) {                // un binario saltato: il macchinista frena, e aspetta il genio
+            double g0 = 0;
+            const V3 a = dove(std::min(m.avanti, tutta), g0), u{std::cos(g0), std::sin(g0), 0};
+            if (const Cratere* c = crateri.davanti(a, u, 110, 0.9, 0.6)) corsa *= std::clamp(((c->p.x - a.x) * u.x + (c->p.y - a.y) * u.y - c->r - 12) / 80, 0.0, 1.0);
+        }
+        if (!arrivata && !(m.treno && guasto)) m.avanti += corsa * dt;
         if (m.treno && guasto) continue;
+        if (!m.treno && r.di_lato.size() != r.cose.size()) r.di_lato.assign(r.cose.size(), 0.0);
         if (m.sparsi) {                                   // a balzi: di corsa per ventisei metri, poi giù, mentre si alza chi sta accanto [S]
             for (std::size_t i = 0; i < r.cose.size(); ++i) {
                 auto& c = r.cose[i];
@@ -373,6 +381,20 @@ void Scena::marcia(double dt) {
                 if (!sul) c.pos += V3{std::sin(c.prua), -std::cos(c.prua), 0} * 1.3;
                 c.pos.z = sul ? sul->a.z + sul->piano : terra(c.pos) - (m.ponte && Teatro::piave().terreno(c.pos.x, c.pos.y) == Terreno::acqua ? 0.55 : 0.0);      // sulle tavole; negli altri rami, a guado
             } else if (!m.treno) c.pos += V3{std::sin(c.prua), -std::cos(c.prua), 0} * (1.3 + 1.5 * c.scarto);      // tengono la destra; chi ha paura scarta verso il fosso
+            if (!m.treno && !sul && crateri.quanti()) {          // la strada è bucata: ci si gira attorno passando sul campo, piano, uno per volta
+                const V3 u{std::cos(p0), std::sin(p0), 0}, qui_ = c.pos;
+                double scansa = 0;
+                if (const Cratere* q = crateri.davanti(qui_ - u * 5.5, u, 13, 1.3, 0.55)) {
+                    const double centro = (q->p.y - qui_.y) * u.x - (q->p.x - qui_.x) * u.y, largo = 1.2 * q->r * q->lungo + (fanti ? 1.4 : 1.2), da_qua = centro - largo, di_la = centro + largo;
+                    scansa = std::abs(da_qua) < std::abs(di_la) + 0.8 ? da_qua : di_la;      // tengono la destra
+                }
+                double& ora_ = r.di_lato[i];
+                ora_ += std::clamp(scansa - ora_, -0.55 * m.vel * dt, 0.55 * m.vel * dt);
+                if (std::abs(scansa - ora_) > 0.1 && !arrivata) r.dietro[i] += (m.motori ? 0.6 + 0.3 * std::clamp(meteo.fango, 0.0, 1.0) : 0.6) * m.vel * dt;      // un autocarro fuori dalla massicciata, col fango, arranca
+                c.pos += V3{-u.y, u.x, 0} * ora_;
+                if (std::abs(scansa - ora_) > 0.1) c.prua += std::clamp(scansa - ora_, -0.35, 0.35);
+                if (fanti) c.pos.z = terra(c.pos);
+            }
             if (!fanti) c.pos.z = sul ? std::max(terra(c.pos), sul->a.z + sul->piano) : terra(c.pos);
             c.prua -= 0.32 * c.scarto;
             c.fase += std::min(1.0, std::hypot(c.pos.x - prima.x, c.pos.y - prima.y));
@@ -422,8 +444,7 @@ void Scena::spara_gli_ordini() {
                 }
         }
         if (parte && lontano(o.su) < 9000) {
-            const double g = altrove_.uniforme(0, 2 * PI), l = o.largo * std::sqrt(-std::log(std::max(1e-4, altrove_.uniforme()))) * 0.8;
-            in_arrivo.push_back({t + o.volo(), o.su + V3{l * std::cos(g), l * std::sin(g), 0}, o.kg});
+            in_arrivo.push_back({t + o.volo(), sparsa(o.su, o.arrivo(), o.largo, altrove_), o.kg, o.arrivo(), o.kg > 2 && altrove_.uniforme() < 0.45});
         }
     }
     std::erase_if(aperti_, [&](const Fuoco_& f) { return f.fatti >= ordini[f.quale].colpi || ordini[f.quale].fine() + 0.02 < adesso; });
@@ -431,7 +452,7 @@ void Scena::spara_gli_ordini() {
         if (in_arrivo[i].t > t) { ++i; continue; }
         const Arrivo a = in_arrivo[i];
         in_arrivo[i] = in_arrivo.back(), in_arrivo.pop_back();
-        if (std::hypot(a.p.x - qui.x, a.p.y - qui.y) < 9500) granata({a.p.x, a.p.y, amb.suolo->in(a.p.x, a.p.y).quota}, a.kg), ++cadute_vicine;
+        if (std::hypot(a.p.x - qui.x, a.p.y - qui.y) < 9500) granata({a.p.x, a.p.y, amb.suolo->in(a.p.x, a.p.y).quota}, a.kg, -1, a.v, a.ritardo), ++cadute_vicine;
     }
 }
 
@@ -448,6 +469,7 @@ void Scena::retro(double dt) {
         if (!r.montata) {
             if (una) continue;
             una = true, r.monta(Teatro::piave(), campagna);
+            for (const auto& c : r.cose) crateri.spiana(c.pos, c.pos, std::hypot(c.semi.x, c.semi.y));
         }
         if (r.tipo != Retro::batteria || r.finta || !ordini.empty()) continue;
         if (r.spara_a < 0) r.spara_a = t + altrove_.uniforme(4, 420);
@@ -536,7 +558,9 @@ void Scena::scoppio_sulle_cose(V3 p, double kg) {
                 if (lontana > c.raggio() + 12 * std::cbrt(kg)) continue;
                 for (int i = 0; i < Cosa::FANTI; ++i) {
                     const double r_ = std::max(0.5, norma(c.mondo(c.fante(i)) - V3{p.x, p.y, 0})) / std::cbrt(kg);      // schegge: chi è steso ne prende un terzo [S]
-                    if (!(c.caduti >> i & 1) && altrove_.uniforme() < std::min(1.0, 5.5 / (r_ * r_)) * (c.steso(i) ? 0.35 : 1.0)) c.cade(i);
+                    const V3 q = c.mondo(c.fante(i));
+                    const bool conca = r_ > 1.5 && crateri.dentro(q.x, q.y);                              // chi è in una buca vecchia ha la terra fra sé e lo scoppio
+                    if (!(c.caduti >> i & 1) && altrove_.uniforme() < std::min(1.0, 5.5 / (r_ * r_)) * (c.steso(i) ? 0.35 : 1.0) * (conca ? 0.3 : 1.0)) c.cade(i);
                 }
                 continue;
             }
@@ -560,6 +584,7 @@ void Scena::scoppio_sulle_cose(V3 p, double kg) {
     });
     if (!carta || kg < 0.3) return;
     std::vector<V3> da_accendere;
+    std::vector<Pianta> abbattute;
     const double lontano = 3.2 * std::cbrt(kg);     // oltre, i vetri rotti non si contano
     for (int j = Campagna::quadro(p.y - lontano - 12); j <= Campagna::quadro(p.y + lontano + 12); ++j)
         for (int i = Campagna::quadro(p.x - lontano - 12); i <= Campagna::quadro(p.x + lontano + 12); ++i) {
@@ -573,18 +598,30 @@ void Scena::scoppio_sulle_cose(V3 p, double kg) {
                     c.tipo = Arredo::rudere, c.rotta = std::min(c.rotta, 0.9), macerie(c), cronaca.scrivi(5001, "una casa crolla sotto le bombe", Evento::Peso::grave);
                     Orma s;
                     s.che = Orma::Che::casa, s.p = c.pos, s.r = c.rotta, segna(s);
+                } else if (c.tipo == Arredo::casa && static_cast<int>(c.rotta * 11) > static_cast<int>(prima * 11)) {      // bucata ma in piedi: anche una breccia si ritrova
+                    Orma s;
+                    s.che = Orma::Che::casa, s.p = c.pos, s.r = c.rotta, segna(s);
                 }
                 if (c.rotta - intera > 0.10 && c.fuoco <= 0 && altrove_.uniforme() < (c.foggia == Cosa::Foggia::stalla || c.foggia == Cosa::Foggia::rustico ? 0.32 : 0.14)) da_accendere.push_back(c.pos);      // la stufa rovesciata, il fieno, le travi
             }
             for (Pianta& a : q.piante) {
                 const double d = std::hypot(p.x - a.p.x, p.y - a.p.y);
-                if (d < 1.1 * std::cbrt(kg) + 0.4 * a.r && a.tipo != Verde::tronco) {
+                if (d < 1.1 * std::cbrt(kg) + 0.4 * a.r && a.tipo != Verde::tronco && a.tipo != Verde::abbattuta) {
+                    const double alto_ = a.h, chioma = a.r;
+                    const Verde era = a.tipo;
                     a.tipo = Verde::tronco, a.h = std::min(a.h * 0.35, 0.8 + 3.0 * caso.uniforme()), a.r = std::min(0.24, a.r);
+                    if (era != Verde::siepe && era != Verde::vite && alto_ > 3.5 && abbattute.size() < 200) {      // la chioma cade dalla parte opposta allo scoppio; domani sarà già legna
+                        Pianta b = a;
+                        const double g = std::atan2(a.p.y - p.y, a.p.x - p.x) + altrove_.uniforme(-0.5, 0.5), l = 0.5 * (alto_ - a.h);
+                        b.tipo = Verde::abbattuta, b.verso = g, b.r = l, b.h = std::min(1.7 * chioma, 0.45 * alto_), b.p.x += std::cos(g) * (l + 0.3), b.p.y += std::sin(g) * (l + 0.3), b.p.z = terra(b.p.x, b.p.y);
+                        abbattute.push_back(b);
+                    }
                     Orma s;
                     s.che = Orma::Che::albero, s.p = a.p, s.r = a.h, segna(s);
                 }
             }
         }
+    for (const Pianta& b : abbattute) campagna.in(Campagna::quadro(b.p.x), Campagna::quadro(b.p.y)).piante.push_back(b);
     for (V3 q : da_accendere) accendi_casa(q, 0.08);
 }
 bool Scena::colpo_in_campagna(V3 p) const {         // un muro ferma la pallottola; un tronco anche, le foglie no
@@ -595,7 +632,7 @@ bool Scena::colpo_in_campagna(V3 p) const {         // un muro ferma la pallotto
         if (r.z < 2 * c.semi.z * (c.tipo == Arredo::rudere ? 0.6 : 1.0) && std::abs(punto(r, c.asse())) < c.semi.x && std::abs(punto(r, c.fianco())) < c.semi.y) return true;
     }
     for (const Pianta& a : q->piante)
-        if (a.tipo != Verde::siepe && a.tipo != Verde::vite && p.z - a.p.z < a.h * 0.6 && (p.x - a.p.x) * (p.x - a.p.x) + (p.y - a.p.y) * (p.y - a.p.y) < 0.05) return true;
+        if (a.tipo != Verde::siepe && a.tipo != Verde::vite && a.tipo != Verde::abbattuta && p.z - a.p.z < a.h * 0.6 && (p.x - a.p.x) * (p.x - a.p.x) + (p.y - a.p.y) * (p.y - a.p.y) < 0.05) return true;
     return false;
 }
 bool Scena::colpo_sulle_cose(const Colpo& c, double corsa) {   // una pallottola che attraversa tende e fusti

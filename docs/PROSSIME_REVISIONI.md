@@ -107,7 +107,7 @@ Analisi, fonti e proposte nel [dossier 48](ricerca/48_dopo_il_trailer.md).
 |---|---|---|---|
 | **Gli uomini camminano sulle punte**: **fatto nella 2.1**, tallone, pianta e punta, marcia e corsa | migliorare | alto | media |
 | **Spari veri**: registrazioni libere, con le varianti di quando colpiscono noi e quando colpiamo un altro: **fatto nella 2.1** | fare | alto | media |
-| **Crateri e danni a terra procedurali**, di bombe e artiglieria | fare | alto | media |
+| **Crateri e danni a terra procedurali**, di bombe e artiglieria: **fatto nella 2.2** ([dossier 49](ricerca/49_crateri.md)) | fare | alto | media |
 | **Piloti che ragionano**: acrobazia secondo abilità, scelta secondo la situazione, tattica di pattuglia | fare | alto | grande |
 | **Gesti visibili dalla cabina**: ali, braccia, razzi, nastri del capo | fare | alto | media |
 | **Condotta a terra**: fanteria, batterie, contraerea | studiare, fare | alto | grande |
@@ -120,6 +120,6 @@ Analisi, fonti e proposte nel [dossier 48](ricerca/48_dopo_il_trailer.md).
 3. **1.2, il fronte si riempie**: Pomilio PE, R.E.8, cavalli e carri, batterie vere. **Fatta.**
 4. **1.3, la battaglia finale**: ponti d'ottobre, fanteria che si muove, campagna di Vittorio Veneto, SVA 5. **Fatta.**
 5. **2.0, le montagne**: il rilievo nella fisica, i reparti dell'Altopiano, i reparti tedeschi. **Fatta.**
-6. **2.1, passo e suoni**; **2.2, crateri**; **2.3, i piloti**; **2.4, la condotta a terra**; **3.0, l'inglese**. **La 2.1 è fatta.**
+6. **2.1, passo e suoni**; **2.2, crateri**; **2.3, i piloti**; **2.4, la condotta a terra**; **3.0, l'inglese**. **La 2.1 e la 2.2 sono fatte.**
 
 L'inglese conviene cominciarlo presto: ogni testo nuovo scritto nel codice rende più lunga la traduzione.

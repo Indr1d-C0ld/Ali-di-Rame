@@ -1,6 +1,7 @@
 // Che cosa cresce e che cosa sta in piedi in ogni quadro di campagna. [S] Le misure delle piante e dei fabbricati sono stime; le strade, i paesi e i boschi vengono dalla carta.
 
 #include "nucleo/campagna.hpp"
+#include "nucleo/crateri.hpp"
 
 #include <tuple>
 #include <utility>
@@ -241,6 +242,7 @@ Quadro Campagna::genera(int i, int j, bool minuti) {
         if (versante(X, Y) == Versante::prato && q.fiume > 40 && q.strada > 14 && q.ferro > 20 && q.campo < 0 && !in_paese(q, X, Y) && campo > SGOMBRO && posa(o) && quota_vera(X, Y) - o.pos.z < 1.6) r.case_.push_back(o);
     }
     auto pianta = [&](Verde t, double X, double Y, double raggio, double alta, double verso) {
+        if (in_buca_di_linea(X, Y)) return;            // dov'è caduta una granata l'albero non c'è più
         r.piante.push_back({{X, Y, quota_vera(X, Y)}, raggio, alta, verso, t, static_cast<std::uint32_t>(caso_di(X, Y, 850) * 65535)});
     };
     // --- pioppi cipressini lungo le strade maestre, uno ogni undici metri per lato; al fronte, tronchi
@@ -404,6 +406,7 @@ void ostacoli(const Pianta& p, std::vector<Ostacolo>& r) {   // [S] tronchi e ra
         case Verde::gelso: box(p.h * 0.3, {0.16, 0.16, p.h * 0.3}, 2.4e4, 1), box(p.h * 0.65, {p.r * 0.75, p.r * 0.75, p.h * 0.28}, 2.4e3, 0.25); break;
         case Verde::salice: box(p.h * 0.5, {p.r * 0.7, p.r * 0.7, p.h * 0.42}, 2.0e3, 0.2); break;
         case Verde::siepe: box(p.h / 2, {p.r, 0.7, p.h / 2}, 1.8e3, 0.2); break;
+        case Verde::abbattuta: box(p.h * 0.35, {p.r, p.h * 0.4, p.h * 0.35}, 6.0e3, 0.35); break;
         case Verde::vite: break;   // il terreno a vigna le conta già sotto le ruote (nucleo/suolo.cpp)
     }
 }

@@ -73,9 +73,9 @@ void Scena::passo() {
         const V3 dove{b.p.x, b.p.y, q};
         const Caduta c = b;
         cadute.erase(cadute.begin() + static_cast<std::ptrdiff_t>(k));
-        if (c.che != Ordigno::incendiaria) granata(dove, c.esplosivo * c.kg, (0.96 - c.esplosivo) * c.kg), botti.back().chi = c.chi;           // una bomba a schegge è quasi tutta ghisa: la Cooper aveva il 17–19 % di esplosivo [R43]; una mina il doppio
+        if (c.che != Ordigno::incendiaria) granata(dove, c.esplosivo * c.kg, (0.96 - c.esplosivo) * c.kg, c.v, c.che == Ordigno::mina), botti.back().chi = c.chi;           // una bomba a schegge è quasi tutta ghisa: la Cooper aveva il 17–19 % di esplosivo [R43]; una mina il doppio
         else {                                         // una carica piccola apre l'involucro; il resto brucia
-            granata(dove, 0.05, 0.05 * c.kg), botti.back().chi = c.chi;
+            granata(dove, 0.05, 0.05 * c.kg, c.v), botti.back().chi = c.chi;
             if (amb.suolo->in(dove.x, dove.y).tipo != Terreno::acqua) incendi.push_back({dove, 1.2 + 0.05 * c.kg, t, 110 + 5.0 * std::min(20.0, c.kg), static_cast<int>(incendi.size()) + 1, caso.prossimo()});
         }
     }

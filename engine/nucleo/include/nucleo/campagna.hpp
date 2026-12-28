@@ -53,7 +53,7 @@ struct Borgo {                     // un paese: isolati di 52×38 m con dieci lo
     void in_isolato(double X, double Y, double& su, double& sv) const;
 };
 
-enum class Verde : std::uint8_t { pioppo, tronco, gelso, siepe, vite, bosco, salice, abete };
+enum class Verde : std::uint8_t { pioppo, tronco, gelso, siepe, vite, bosco, salice, abete, abbattuta };      // abbattuta: una chioma a terra, r è la mezza lunghezza e verso dove è caduta
 struct Pianta {
     V3 p;                          // il piede
     double r = 1, h = 2, verso = 0;   // raggio della chioma, altezza, direzione della siepe o del filare

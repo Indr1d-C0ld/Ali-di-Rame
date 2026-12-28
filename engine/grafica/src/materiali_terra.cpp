@@ -1039,24 +1039,31 @@ void prepara_terra(Pittore& p, const Scena& z) {
     for (const auto& s : z.strade) p.chiazze.push_back({Chiazza::Tipo::strada, s.a, s.b, s.mezza});
     for (const auto& m : z.mezzi)
         if (m.scheda().fisso) p.chiazze.push_back({Chiazza::Tipo::battuta, m.pos, m.pos, m.scheda().misure.raggio_piazzola + 1.1});
-    for (const auto& c : segni_in_vista(z.terreno(), o, p.visibile)) p.chiazze.push_back(c);
+    for (const auto& c : segni_in_vista(z.terreno(), o, p.visibile, 1e18, &z.crateri)) p.chiazze.push_back(c);
 }
 
-std::vector<Chiazza> segni_in_vista(const std::vector<Cicatrice>& segni, V3 o, double lontano, double fino) {
-    constexpr std::size_t QUANTI = 140;
-    std::vector<std::pair<double, Chiazza>> t;
-    auto uno = [&](Chiazza::Tipo tipo, V3 a, V3 b, double r, double fresca) {
+std::vector<Chiazza> segni_in_vista(const std::vector<Cicatrice>& segni, V3 o, double lontano, double fino, const Crateri* linea) {
+    constexpr std::size_t QUANTI = 320;
+    struct Una { double grande; int quando; Chiazza c; };
+    std::vector<Una> t;
+    auto uno = [&](Chiazza::Tipo tipo, V3 a, V3 b, double r, double fresca, const Cratere& forma) {
         a.z = b.z = 0;
         const double d = std::max(1.0, norma((a + b) * 0.5 - o)), grande = (r + 0.5 * norma(b - a)) / d;
-        if (d < lontano && grande > 6e-4) t.push_back({grande, {tipo, a, b, r, fresca}});      // sotto mezzo pixel non c'è niente da vedere
+        if (d < lontano && grande > 6e-4) t.push_back({grande, static_cast<int>(t.size()), {tipo, a, b, r, fresca, forma}});      // sotto mezzo pixel non c'è niente da vedere
     };
     using T = Chiazza::Tipo;
-    for (const auto& c : segni) if (c.nata <= fino) uno(c.che == Cicatrice::Che::cratere ? T::cratere : c.che == Cicatrice::Che::bruciata ? T::bruciata : T::macerie, c.a, c.b, c.r, c.fresca);
-    std::sort(t.begin(), t.end(), [](const auto& a, const auto& b) { return a.first > b.first; });
+    if (linea && o.z - quota_vera(o.x, o.y) < 260) {
+        std::vector<Cratere> di_linea;
+        linea->vicine(o, 150, di_linea);
+        for (const auto& c : di_linea) if (c.r * 614 > 9 * norma(c.p - o)) uno(T::cratere, c.p, c.p, c.r, 0.6, c);      // le altre bastano dipinte
+    }
+    for (const auto& c : segni) if (c.nata <= fino) uno(c.che == Cicatrice::Che::cratere ? T::cratere : c.che == Cicatrice::Che::bruciata ? T::bruciata : T::macerie, c.a, c.b, c.r, c.fresca, c.forma);
+    std::sort(t.begin(), t.end(), [](const Una& a, const Una& b) { return a.grande > b.grande; });
     if (t.size() > QUANTI) t.resize(QUANTI);
+    std::sort(t.begin(), t.end(), [](const Una& a, const Una& b) { return a.quando < b.quando; });      // una buca dentro l'altra: l'ordine è quello dei colpi
     std::vector<Chiazza> r;
     for (int giro = 0; giro < 2; ++giro)                   // prima la cenere, poi le buche: chi viene dopo sta sopra
-        for (const auto& [g, c] : t) if ((c.tipo == T::bruciata) == (giro == 0)) r.push_back(c);
+        for (const auto& [g, q, c] : t) if ((c.tipo == T::bruciata) == (giro == 0)) r.push_back(c);
     return r;
 }
 

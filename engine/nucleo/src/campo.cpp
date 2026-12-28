@@ -1,5 +1,6 @@
 // La pianta dei campi, e l'urto fra scatole orientate.
 
+#include "nucleo/crateri.hpp"
 #include "nucleo/campo.hpp"
 
 #include "nucleo/casuale.hpp"
@@ -180,8 +181,21 @@ V3 Base::aspetto(int i) const {
     const V3 p = partenza();
     return mondo(u(p) + (traverso ? 45 : 0) + 2.2 * i * (traverso ? 1 : verso), std::min(v(p) + 80, 124.0) + 1.1 * (i % 2));
 }
+void Base::cerca_il_sano(const Crateri& buche) {
+    if (traverso) return;
+    double meglio = 1e18, dove = sposta;
+    for (const double s : {0.0, 14.0, -12.0, 28.0, 42.0}) {
+        double n = 0.02 * std::abs(s) + (s == sposta ? 0.0 : 0.3);               // non si sposta per niente
+        for (const auto& c : buche.tutti()) {
+            const double a = u(c.p) * verso, l = std::abs(v(c.p) - (-38 + s));      // la striscia di Automatico::rientra: ventidue metri di fianco alla T
+            if (c.fondo > 0.12 && a > -260 && a < 260 && l < c.r * c.lungo + 6) n += c.fondo * (l < c.r + 2 ? 3 : 1) * (a < 60 ? 2 : 1);      // le prime centinaia di metri sono le più veloci
+        }
+        if (n < meglio) meglio = n, dove = s;
+    }
+    sposta = dove;
+}
 V3 Base::t() const {
-    if (!traverso) return mondo(-150.0 * verso, -60);
+    if (!traverso) return mondo(-150.0 * verso, -60 + sposta);
     const V3 av{std::cos(contro), std::sin(contro), 0}, p = partenza() + av * 60 + V3{av.y, -av.x, 0} * 60;
     return mondo(u(p), std::min(v(p), 55.0));                                       // chi scende sopra gli hangar tocca più in là
 }

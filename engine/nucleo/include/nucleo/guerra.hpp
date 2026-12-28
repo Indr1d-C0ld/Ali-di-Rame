@@ -30,8 +30,11 @@ struct Tiro {                          // un ordine di fuoco
     double largo = 60;                 // m: quanto si sparpagliano
     double kg = 0.75;                  // esplosivo
     double volo() const;               // s: dalla vampa allo scoppio
+    V3 arrivo() const;                 // da che parte e con che pendenza arriva: più è lontana, più cade dritta [C]
     double fine() const { return ora + minuti / 60; }
 };
+
+V3 sparsa(V3 centro, V3 verso, double largo, Casuale& k);        // dove cade un colpo: la rosa di un pezzo è lunga nel verso del tiro e stretta di lato
 
 struct Postazione {                    // una batteria o un deposito, coi suoi conti
     std::int64_t chi = 0;

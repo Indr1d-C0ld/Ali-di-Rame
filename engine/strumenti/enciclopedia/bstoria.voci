@@ -39,7 +39,7 @@ V: ponte | loro | colpito | I ponti furono bombardati senza sosta.
 V: foto | contraerea_riva.bmp 0.7 | K.u.k. Kriegspressequartier, 16 giugno 1918 · pubblico dominio | 16 giugno: austro-ungarici in riva al Piave, col naso in su.
 V: carta | 45.75 12.36 | 60 | I passaggi: Falzè, Nervesa, Cimadolmo, Candelù, Fagarè, Zenson, San Donà.
 R: linea_mobile passerella montello piave assi_italiani vittorio_veneto
-F: sols piave2 fronte
+F: sol sole fronte
 # 
 Fu l'ultima grande offensiva austro-ungarica. All'alba del 15 giugno 1918 decine di divisioni attaccarono dagli Altipiani al mare e passarono il Piave in molti punti.
 # Perché fallì
@@ -199,7 +199,7 @@ V: foto | squadriglia_91.bmp 0.75 | Autore ignoto, prima del giugno 1918 · pubb
 V: campo | S. Luca | linea | Una squadriglia italiana sul suo.
 V: foto | pergine.bmp | K.u.k. Kriegspressequartier, 17 settembre 1917 · pubblico dominio | Un biposto austro-ungarico parte dal campo di Pergine. La lastra era quasi nera.
 R: phonix_d2 motta san_luca brandenburg_c1 brandenburg_c1_notte albatros_d3_oef153 fronte_vivo
-F: kuk sols fronte
+F: kuk sol fronte
 # Italia
 L'unità di base è la squadriglia, indicata con un numero. Più squadriglie formano un gruppo. Non ho trovato una regola che leghi il numero al compito: la 113ª e la 115ª facevano ricognizione, la 78ª e la 91ª caccia.
 # Austria-Ungheria
@@ -427,3 +427,4 @@ La Jasta 39 fu la più fortunata: la comandava August Raben, e fra i suoi c'eran
 Di alcuni reparti si conosce il numero e poco altro. Nel gioco le Abteilungen 14, 39, (A) 219 e (A) 232 hanno un campo scelto da noi, e così il gruppo da bombardamento: sono stime. I nomi delle fonti ci sono; gli altri uomini sono inventati, e il loro foglio lo dice.
 # Nel simulatore
 Volano, combattono e contano nell'albo dal primo giorno fino a marzo. I bombardieri AEG del gruppo 4 si leggono nell'albo ma non si vedono in cielo: non hanno ancora un modello.
+

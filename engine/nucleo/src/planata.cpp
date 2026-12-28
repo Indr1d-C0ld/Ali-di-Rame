@@ -40,6 +40,8 @@ static double vale(Scena& s, V3 p, V3 av, double mezzo, bool noi, V3 w) {
             for (const auto& q : c.piante) pesa(q.p, q.tipo == Verde::siepe ? 0.8 : 0.7 * q.r, q.h);
             for (const auto& q : c.case_) pesa(q.pos, std::hypot(q.semi.x, q.semi.y), 2 * q.semi.z + 2);
         }
+    for (double u = -mezzo; u < mezzo; u += 5)          // le buche: una ruota dentro, e si cappotta
+        for (const double l : {-0.9, 0.9}) if (const V3 q = p + av * u + si * l; s.crateri.dentro(q.x, q.y)) dentro += u < 0.3 * mezzo ? 2.2 : 1.2;
     return n - std::min(dentro, 14.0) - std::min(davanti, 12.0);
 }
 

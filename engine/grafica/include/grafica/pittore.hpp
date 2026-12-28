@@ -7,6 +7,7 @@
 #include "grafica/modello.hpp"
 #include "grafica/tavolozza.hpp"
 #include "grafica/tela.hpp"
+#include "nucleo/crateri.hpp"
 #include "nucleo/contraerea.hpp"
 #include "nucleo/mezzo.hpp"
 #include "nucleo/scena.hpp"
@@ -78,6 +79,7 @@ struct Chiazza {                   // il terreno cambiato dalla scena: strade, t
     V3 a, b;                       // un segmento con attorno il raggio
     double r = 1;
     double fresca = 1;             // col tempo l'erba torna
+    Cratere forma{};               // cratere: la conca vera, la stessa in cui cade una ruota
 };
 
 class Pittore {

@@ -66,6 +66,7 @@ struct Base {
     double quota = 0;              // del prato, che è in piano
     int verso = 1;                 // +1: si decolla e si atterra lungo la prua del campo; −1: al contrario
     bool traverso = false;         // vento forte di fianco: il prato è largo, e si corre dritti contro il vento
+    double sposta = 0;             // m di fianco: dopo un bombardamento la T si porta dove il prato è ancora sano
     double contro = 0;             // rad nel mondo, la corsa quando è di traverso
     static std::vector<Cosa> pianta(const Teatro::Campo& c);
     static Base apri(const Teatro::Campo& c);
@@ -78,6 +79,7 @@ struct Base {
     V3 partenza() const;                                            // dove si mette in moto
     V3 aspetto(int i) const;                                        // dove gli avieri si fanno da parte
     V3 linea(int i) const;                                          // il posto dell'i-esimo aereo parcheggiato, davanti alle tende
+    void cerca_il_sano(const class Crateri& buche);                 // sceglie la striscia con meno buche per chi atterra
     V3 t() const;                                                   // la T di teli bianchi
     std::vector<V3> fuochi() const;                                 // di notte: i bidoni accesi, una fila lungo la corsa e tre di traverso in fondo
     bool accesi = false;           // qualcuno dei loro è in volo, o sta per partire

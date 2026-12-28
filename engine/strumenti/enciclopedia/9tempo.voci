@@ -73,7 +73,7 @@ D: Corrente, in piena | 16 km/h | F
 V: luogo | 45.789 12.362 | 1200 3400 0 19180607 12 | Giugno 1918, in magra.
 V: luogo | 45.789 12.362 | 1200 3400 0 19181018 12 | 18 ottobre 1918, tre metri e ottanta all'idrometro di Zenson.
 R: piave solstizio vittorio_veneto passerella segni
-F: zens gazz piave2 doss
+F: zens gazz sole doss
 # 
 Il fiume cambiava la guerra più dei generali. Nella prima settimana di giugno del 1918 si passava a piedi; il 18, in mezzo alla battaglia, la piena portò via quasi tutti i ponti austro-ungarici e lasciò le truppe sulla riva sbagliata.
 # I numeri
@@ -83,7 +83,9 @@ Una piena oltre un metro e venti spiana le buche nella ghiaia e si porta via i r
 
 @@ segni | Quel che resta sul terreno | BUCHE, ROTTAMI, CASE | Cielo e terreno | 60
 D: Raggio di una buca | 0,85 m per la radice cubica dei chili di esplosivo | S
+D: Granata da 15 cm con ritardo, in argilla | 4 m di larghezza, 1,8 di profondità | F
 D: Buca su un campo di volo | meno di un giorno | S
+D: Binario saltato | un giorno o poco più | S
 D: Rottame vicino alla linea | da uno a due mesi | S
 D: Rottame altrove | da uno a cinque giorni | S
 D: Hangar bruciato | da una a due settimane | S
@@ -91,12 +93,16 @@ D: Campata di un ponte | da una a tre notti | S
 V: campo | Portobuffolè | colpito | Mezzo minuto dopo le bombe: le tele bruciano.
 V: campo | Portobuffolè | dopo | La mattina dopo: le tele a terra, le buche fresche che gli avieri non hanno ancora riempito.
 R: bombe passerella fiume_livelli rapporto
-F: doss mod
+F: doss z22 mod
 # 
 Quello che fai resta. Le buche, la terra bruciata, gli aerei caduti, le case crollate e gli alberi mozzati si ritrovano alla sortita dopo, dove li hai lasciati e coi pezzi che avevano.
+# Nessuna uguale all'altra
+Una buca dipende dalla carica, dalla spoletta, dal terreno e da come il colpo è arrivato. Nell'argilla è un imbuto ripido con la corona di zolle; nella ghiaia frana e resta larga e bassa; sulla roccia è poco più di un graffio. Il colpo radente scava un solco e butta la terra in avanti. Vicino al Piave l'acqua è a poca profondità, e il fondo si allaga.
+Chi ci finisce dentro con una ruota si cappotta. Per questo dopo un bombardamento gli avieri spostano la T dove il prato è ancora sano: guardala prima di scendere, anche se sei partito da lì. Le colonne ci girano attorno, i treni si fermano. A un fante, invece, una buca vecchia può salvare la vita.
 # E poi passa
 Ognuno ha la sua durata. Sul campo di volo gli avieri riempiono le buche in poche ore, perché ci si deve atterrare. Le strade si riparano in un paio di giorni. Fra le trincee nessuno va a prendere niente. Nei campi l'erba ricopre la cenere quando cresce, e l'aratro di primavera e d'autunno cancella il resto.
 # Le case no
+Prima di crollare una casa si buca: brecce nei muri, il tetto aperto coi travicelli a nudo, le schegge nell'intonaco. Un albero colpito perde la chioma, che cade dalla parte opposta allo scoppio.
 Una casa crollata e un albero mozzato restano così fino alla fine della guerra.
 # Quando si scrive
 I segni si scrivono quando una sortita è finita. Chi la ricomincia da capo prima della fine non lascia traccia.

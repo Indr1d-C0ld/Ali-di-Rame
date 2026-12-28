@@ -113,6 +113,57 @@ double chioma(double X, double Y) {                                             
     return l;
 }
 
+// Una buca: la luce viene dalla pendenza vera della conca; la materia da che cosa si è scavato, da quanto tempo, e da quanto si è lontani dal centro
+bool dipingi_cratere(const Cratere& f, double fresca, double X, double Y, double mpp, V3 sole, double diretta, double n, double n2, double n3, Rampa& ra, double& luce, double& folta) {
+    const double s = f.distanza(X, Y);
+    if (s > Cratere::FIN_DOVE) return false;
+    const bool pietra = f.letto == Letto::ghiaia || f.letto == Letto::roccia, colma = f.fondo < 0.05;
+    const double h = f.altezza(s, X, Y);
+    if (!colma && h < f.acqua && s < 1) {                          // l'acqua sul fondo: torbida, col cielo dentro
+const double torba = 0.66 + 0.8 * n + 0.45 * n2;            // la terra che galleggia, e in mezzo uno specchio di cielo
+        ra = torba > 0.62 ? ACQUA : f.letto == Letto::ghiaia ? CAMPO : TERRA, folta = 0, luce = ra.base == ACQUA.base ? 0.10 + 0.22 * diretta * (torba - 0.5) : 0.34 + 0.10 * n2 - 0.06 * liscio(0, 0.5, f.acqua - h);
+        return true;
+    }
+    if (s > 1.08) {                                              // la corona: zolle sempre più rade, a raggi
+        const double x = X - f.p.x, y = Y - f.p.y, d = std::max(0.05, std::sqrt(x * x + y * y));
+        const double raggio = trama(x / d * 3.1 + (f.seme & 255u), y / d * 3.1 + ((f.seme >> 8) & 255u), 811), resta = (Cratere::FIN_DOVE - s) / (Cratere::FIN_DOVE - 1.08);
+        const double zolla = 0.5 + n2 + 0.35 * n + 0.45 * n3;
+        if (zolla < 1.02 - resta * (0.35 + 0.95 * raggio) * (0.35 + 0.65 * fresca)) return false;
+    } else if (fresca < 1 && s > 0.75 && n2 + 0.6 * n + 0.5 > 0.25 + 1.1 * fresca) return false;      // sull'orlo l'erba torna per prima
+    // la pendenza, per differenze
+    double cade = 0;
+    if (s < 1.6) {
+        const double e = std::max(0.05, 0.7 * mpp), px = (h - f.altezza(f.distanza(X + e, Y), X + e, Y)) / e, py = (h - f.altezza(f.distanza(X, Y + e), X, Y + e)) / e;
+        cade = (px * sole.x + py * sole.y + sole.z) / std::sqrt(px * px + py * py + 1) - sole.z;
+    }
+    double ombra = 0;
+    if (s < 1.05 && mpp < 0.35 && diretta > 0.2 && sole.z > 0.05) {      // l'orlo dalla parte del sole copre il fondo
+        const double o_ = std::max(0.05, std::sqrt(sole.x * sole.x + sole.y * sole.y)), sale = sole.z / o_, ux = sole.x / o_, uy = sole.y / o_;
+        for (int k = 1; k <= 6 && ombra < 1 && h + f.r * 0.30 * k * sale < 1.6 * f.orlo; ++k) {
+            const double t = f.r * 0.30 * k, a = X + ux * t, b = Y + uy * t;
+            ombra = std::max(ombra, std::min(1.0, (f.altezza(f.distanza(a, b), a, b) - h - t * sale) / (0.10 * f.r)));
+        }
+    }
+    const double giu = std::clamp(-h / std::max(0.2, f.fondo), 0.0, 1.0);
+    double base = 0.40;
+    switch (f.letto) {
+        case Letto::ghiaia: ra = n3 + 0.4 * n2 > 0.17 ? GRIGIOVERDE : CAMPO, base = 0.62 - 0.10 * giu; break;
+        case Letto::roccia: ra = n3 + 0.5 * n2 > 0.05 ? NUBE : GRIGIOVERDE, base = 0.56 - 0.12 * giu; break;
+        case Letto::strada: ra = s > 0.75 && n3 + 0.6 * n2 > 0.35 - 0.4 * std::min(s, 1.6) + 0.3 ? CAMPO : TERRA, base = ra.base == CAMPO.base ? 0.52 : 0.40; break;
+        default: {                                               // la cotica rovesciata, la terra bruna, sotto l'argilla più chiara
+            const bool argilla = giu > 0.45 + 0.5 * n && f.fondo > 0.8;
+            ra = argilla ? CAMPO : TERRA, base = argilla ? 0.36 : 0.42;
+            if (s > 1.0 && f.letto != Letto::terra && n3 + 0.5 * n2 > 0.16) ra = PRATO, base = 0.34;
+        }
+    }
+    folta = 0;
+    luce = base + 0.80 * (0.35 + 0.65 * diretta) * cade - 0.20 * diretta * ombra - 0.10 * giu * giu + 0.24 * n2 + 0.26 * n3 + 0.12 * n;
+    luce = std::max(luce, 0.27 + 0.20 * n2 + 0.22 * n3 + 0.12 * (1 - giu));      // anche in ombra il cielo rischiara
+    if (pietra && n3 > 0.20) luce += 0.14;
+    if (fresca > 0.97 && !colma && s < 0.55 && n2 > -0.05 + 0.4 * s) luce -= 0.13;      // il nero dello scoppio dura qualche ora
+    return true;
+}
+
 Zolla suolo(double X, double Y, double mpp) {
     const Teatro& te = Teatro::piave();
     const Teatro::Qui q = te.qui(X, Y);
@@ -156,20 +207,13 @@ Zolla suolo(double X, double Y, double mpp) {
         if (d > 54 && d < 470 && mpp < 6 && std::abs(std::remainder(lungo_ + 9 * std::sin(d / 11), 390)) < std::max(0.9, 0.3 * mpp)) return Zolla{TERRA, 0.24};
         const double folti = 0.62 * std::exp(-std::max(0.0, d) / 520);
         if (mpp < 5 && folti > 0.02) {
-            // un cratere può sporgere dalla sua casella: si guardano anche le otto vicine, e vince quello in cui si è più dentro
-            const int ci = static_cast<int>(std::floor(X / 17)), cj = static_cast<int>(std::floor(Y / 17));
-            double e = 9, r = 1, dx = 0, dy = 0, c = 1;
-            for (int b = cj - 1; b <= cj + 1; ++b)
-                for (int a = ci - 1; a <= ci + 1; ++a) {
-                    const double k = grana(a, b, 233);
-                    if (k >= folti) continue;
-                    const double r_ = (1.6 + 5.0 * grana(a, b, 234)) * std::sqrt(std::min(1.0, (folti - k) / 0.04));   // dove si diradano sono anche più piccoli: nessuno resta tagliato a metà
-                    const double x_ = X - (a * 17 + 4 + 9 * grana(a, b, 235)), y_ = Y - (b * 17 + 4 + 9 * grana(a, b, 236));
-                    if (r_ < 0.4 || std::max(std::abs(x_), std::abs(y_)) > 1.9 * r_) continue;
-                    if (const double e_ = std::sqrt(x_ * x_ + y_ * y_) / r_; e_ < e) e = e_, r = r_, dx = x_, dy = y_, c = k;
-                }
-            if (e < 1) return Zolla{e < 0.40 && c < folti * 0.14 ? ACQUA : TERRA, e < 0.40 && c < folti * 0.14 ? 0.26 : 0.34 + 0.26 * (dy - dx) / r + 0.16 * (trama(X * 1.3, Y * 1.3, 242, 2) - 0.5)};
-            if (e < 1.18 + 0.7 * trama(X / 2.2, Y / 2.2, 237)) return Zolla{CAMPO, 0.50 + 0.22 * trama(X / 2, Y / 2, 237)};
+            const Cratere* f[9];
+            Rampa ra = CAMPO;
+            double luce = 0.5, folta = 0;
+            bool si = false;
+            const double n1 = trama(X / 2.2, Y / 2.2, 237) - 0.5, n2 = trama(X / 0.8, Y / 0.8, 242, 2) - 0.5, n3 = mpp < 0.5 ? grana(static_cast<int>(std::floor(X / 0.12)), static_cast<int>(std::floor(Y / 0.12)), 243) - 0.5 : 0.0;
+            for (int k = 0, n = buche_di_linea(X, Y, f); k < n; ++k) si |= dipingi_cratere(*f[k], 0.6, X, Y, mpp, V3{-0.45, 0.45, 0.77}, 0.6, n1, n2, n3, ra, luce, folta);
+            if (si) return Zolla{ra, luce};
         }
         if (trama(X / 75, Y / 75, 238, mpp < 6 ? 4 : 2) < 0.28 + 0.42 * folti) return Zolla{trama(X / 20, Y / 20, 239) > 0.55 ? TERRA : CAMPO, 0.42 + 0.22 * trama(X / 9, Y / 9, 240, 2)};   // la terra rivoltata
     }
@@ -298,7 +342,7 @@ struct Casellario {
     double x0 = 0, y0 = 0, lato = 64;
     int nx = 0, ny = 0;
     std::vector<int> da, chi;
-    static double tocca(const Chiazza& c) { return std::max(c.r * 1.5, c.r + (c.tipo == Chiazza::Tipo::macerie ? 2.0 : 0.0)); }
+    static double tocca(const Chiazza& c) { return c.tipo == Chiazza::Tipo::cratere ? c.forma.portata() : std::max(c.r * 1.5, c.r + (c.tipo == Chiazza::Tipo::macerie ? 2.0 : 0.0)); }
     explicit Casellario(const std::vector<Pennellata>& s) : q(s) {
         if (q.size() < 12) return;              // poche: si guardano tutte
         double x1 = -1e18, y1 = -1e18;
@@ -355,7 +399,7 @@ struct Casellario {
         return n;
     }
 };
-void modifica(const Pennellata& q_, double X, double Y, double mpp, V3 sole, double bordo_, Rampa& ra, double& luce, double& folta) {
+void modifica(const Pennellata& q_, double X, double Y, double mpp, V3 sole, double diretta, double bordo_, Rampa& ra, double& luce, double& folta) {
     const Chiazza& c = *q_.c;
     if (c.tipo == Chiazza::Tipo::telo) {   // teli bianchi stesi e fermati coi picchetti: angoli vivi
         const double x = X - c.a.x, y = Y - c.a.y, t_ = x * q_.ux + y * q_.uy, l = q_.ux * y - q_.uy * x;
@@ -365,7 +409,7 @@ void modifica(const Pennellata& q_, double X, double Y, double mpp, V3 sole, dou
         return;
     }
     const double d = q_.scarto(X, Y);
-    if (d > (c.tipo == Chiazza::Tipo::cratere ? 1.92 * c.r : c.tipo == Chiazza::Tipo::macerie ? c.r + 2.7 : c.r + 1.0)) return;   // fuori anche nel caso più largo
+    if (d > (c.tipo == Chiazza::Tipo::cratere ? c.forma.portata() : c.tipo == Chiazza::Tipo::macerie ? c.r + 2.7 : c.r + 1.0)) return;   // fuori anche nel caso più largo
     const double n = bordo_ - 0.5, n2 = mpp < 0.08 ? trama_fitta(X * 5, Y * 5, 78) - 0.5 : 0.0, n3 = mpp < 0.02 ? trama_fitta(X * 31, Y * 31, 79) - 0.5 : 0.0;
     if (c.tipo == Chiazza::Tipo::strada) {
         const double bordo = c.r + 0.9 * n;
@@ -390,13 +434,7 @@ void modifica(const Pennellata& q_, double X, double Y, double mpp, V3 sole, dou
         if (fuori > 2.6) return;
         const bool muro = fuori < 0 && fuori > -std::max(0.6, 0.6 * mpp);
         ra = muro ? CAMPO : k > 0.60 ? CUOIO : k > 0.47 ? CAMPO : TERRA, folta = 0, luce = (muro ? 0.66 : k > 0.60 ? 0.46 : k > 0.47 ? 0.56 : 0.34) + 0.26 * n + 0.24 * n2 + 0.25 * n3;
-    } else {   // cratere: la conca prende luce dal lato opposto al sole, l'orlo dal lato del sole
-        const double q = d / c.r + 0.35 * n + 0.16 * n2;
-        if (q > 1.65 || (c.fresca < 1 && n2 + 0.6 * n + 0.5 > 0.15 + 1.2 * c.fresca - 0.25 * q)) return;                 // sull'orlo l'erba torna per prima
-        const double dx = (X - c.a.x) / std::max(0.05, d), dy = (Y - c.a.y) / std::max(0.05, d), v = dx * sole.x + dy * sole.y, conca = q < 1 ? -std::sin(PI * std::min(1.0, q)) : std::sin(PI * (q - 1) / 0.65);
-        if (q > 1.25 && n2 + n3 < 0.05) return;                                                    // zolle sparse
-        ra = TERRA, folta = 0, luce = 0.34 - 0.10 * liscio(0.7, 0.0, q) + 0.42 * v * conca + 0.26 * n2 + 0.24 * n3;
-    }
+    } else dipingi_cratere(c.forma, c.fresca, X, Y, mpp, sole, diretta, n, n2, n3, ra, luce, folta);
 }
 struct Vista_t {                       // il punto di terra sotto un pixel
     double X, Y, lungo, mpp;
@@ -518,6 +556,7 @@ void paesaggio(Pittore& p, double) {
             }
         });
     const int bx = (W + 7) / 8, by = (H + 7) / 8;
+    const Rilievo& ri = Rilievo::piave();
     static std::vector<signed char> livelli;
     livelli.assign(static_cast<std::size_t>(bx * by), 127);
     if (!monti.niente)
@@ -567,6 +606,73 @@ void paesaggio(Pittore& p, double) {
         for (int k = da; k < a; ++k) dipingi_tessera(*nuove[static_cast<std::size_t>(k)]);
     });
     if (te.t.size() > 9000) std::erase_if(te.t, [&](const auto& e) { return te.quadro - e.second->usata > 120; });
+    // --- le buche vicine hanno una conca vera: per ogni quadretto dello schermo, quali il raggio può incontrare
+    static std::vector<std::array<std::int16_t, 24>> conche;
+    static std::vector<std::uint8_t> quante_conche;
+    bool conca = false;
+    for (std::size_t k = 0; k < p.chiazze.size() && o.pos.z < 900; ++k) {
+        const Chiazza& c = p.chiazze[k];
+        if (c.tipo != Chiazza::Tipo::cratere || c.forma.fondo < 0.10) continue;
+        const Cratere& f = c.forma;
+        const double q = 0.76 * f.portata(), lungo = norma(V3{f.p.x, f.p.y, 0} - o.pos), pix = f.r * o.f / std::max(0.5, lungo);
+        if (pix < 9 || ri.quota(f.p.x, f.p.y) > 3) continue;
+        double x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+        bool addosso = false, tutto_dietro = true;
+        for (int i = 0; i < 8; ++i) {
+            const V3 l = o.q.inversa(V3{f.p.x + (i & 1 ? q : -q), f.p.y + (i & 2 ? q : -q), i & 4 ? f.orlo * 1.7 : -f.fondo} - o.pos);
+            if (l.x > 0.2) tutto_dietro = false; else { addosso = true; continue; }
+            const double x = o.cx - l.y / l.x * o.f, y = o.cy - l.z / l.x * o.f;
+            x0 = std::min(x0, x), x1 = std::max(x1, x), y0 = std::min(y0, y), y1 = std::max(y1, y);
+        }
+        if (tutto_dietro) continue;
+        if (addosso) x0 = y0 = 0, x1 = W - 1, y1 = H - 1;
+        const int i0 = std::max(0, static_cast<int>(std::floor(std::clamp(x0, -9.0, 1e4) / 8))), i1 = std::min(bx - 1, static_cast<int>(std::floor(std::clamp(x1, -9.0, 1e4) / 8))), j0 = std::max(0, static_cast<int>(std::floor(std::clamp(y0, -9.0, 1e4) / 8))), j1 = std::min(by - 1, static_cast<int>(std::floor(std::clamp(y1, -9.0, 1e4) / 8)));
+        if (i0 > i1 || j0 > j1) continue;
+        if (!conca) conca = true, conche.resize(static_cast<std::size_t>(bx * by)), quante_conche.assign(static_cast<std::size_t>(bx * by), 0);
+        for (int j = j0; j <= j1; ++j)
+            for (int i = i0; i <= i1; ++i) if (auto& n = quante_conche[static_cast<std::size_t>(j * bx + i)]; n < 24) conche[static_cast<std::size_t>(j * bx + i)][n++] = static_cast<std::int16_t>(k);
+    }
+    // dove il raggio tocca la terra smossa: k lungo il raggio, z la quota; falso se tocca il piano di sempre
+    auto scava = [&](int x, int y, V3 d, double& k, double& z) {
+        const std::size_t b = static_cast<std::size_t>((y / 8) * bx + x / 8);
+        const int n = quante_conche[b];
+        const Cratere* f[24];
+        int m = 0;
+        double t0 = 1e18, t1 = -1e18, su = 0, giu = 0;
+        const double dd = d.x * d.x + d.y * d.y;
+        for (int i = 0; i < n; ++i) {
+            const Cratere& c = p.chiazze[static_cast<std::size_t>(conche[b][static_cast<std::size_t>(i)])].forma;
+            const double q = 0.76 * c.portata(), ex = c.p.x - o.pos.x, ey = c.p.y - o.pos.y, B_ = ex * d.x + ey * d.y, D = B_ * B_ - dd * (ex * ex + ey * ey - q * q);
+            if (D <= 0) continue;
+            const double w = std::sqrt(D);
+            f[m++] = &c, t0 = std::min(t0, (B_ - w) / dd), t1 = std::max(t1, (B_ + w) / dd), su = std::max(su, c.orlo * 1.8), giu += c.fondo;
+        }
+        if (!m) return false;
+        t0 = std::max({t0, 0.05, (o.pos.z - su) / -d.z}), t1 = std::min(t1, (o.pos.z + giu) / -d.z);
+        if (t1 <= t0) return false;
+        auto alta = [&](double q) {
+            const double X = o.pos.x + d.x * q, Y = o.pos.y + d.y * q;
+            double h = 0;
+            for (int i = 0; i < m; ++i) {
+                const double s = f[i]->distanza(X, Y);
+                if (s < Cratere::FIN_DOVE) { h = sovrapponi(h, *f[i], s, X, Y); if (s < 1.2) h = std::max(h, f[i]->acqua); }
+            }
+            return h;
+        };
+        if (o.pos.z + d.z * t0 < alta(t0) - 0.02) return false;
+        // si avanza di quanto la pendenza della terra permette: vicino al ciglio a passi corti, in aria a passi lunghi
+        const double piano = std::sqrt(dd), svelto = 1 / (piano * 0.75 - d.z), minimo = std::max(0.03, 0.4 * t0 / o.f) / std::sqrt(dd + d.z * d.z);
+        double prima = t0, qui_ = t0;
+        for (int i = 0; i < 120 && qui_ < t1; ++i) {
+            const double manca = o.pos.z + d.z * qui_ - alta(qui_);
+            if (manca > 0) { prima = qui_, qui_ = std::min(t1, qui_ + std::max(minimo, manca * svelto)); if (qui_ < t1 || o.pos.z + d.z * t1 > alta(t1)) continue; }
+            double a = prima, c = qui_;
+            for (int g = 0; g < 6 && (c - a) * o.f > 0.7 * a; ++g) { const double e = 0.5 * (a + c); (o.pos.z + d.z * e > alta(e) ? a : c) = e; }
+            k = 0.5 * (a + c), z = o.pos.z + d.z * k;
+            return std::abs(z) > 0.004;
+        }
+        return false;
+    };
     const V3 sole = p.sole();
     constexpr int B8 = 8;
     const bool specchia = oggi && !soffitto && p.diretta > 0.05;
@@ -579,7 +685,6 @@ void paesaggio(Pittore& p, double) {
         const double piede = media(quota, 0);
         for (std::size_t k = 0; k < aria.size(); ++k) aria[k] = static_cast<float>(media(quota, 8.0 * static_cast<double>(k)) / piede / scala_);
     }
-    const Rilievo& ri = Rilievo::piave();
     const double forza_sole = (0.30 + 0.70 * std::clamp(p.diretta, 0.0, 1.0)) * (notte ? 0.5 : 1.0);
     a_fette(H, 12, [&](int y0, int y1) {
         const Tessera* ultima = nullptr;
@@ -680,7 +785,10 @@ void paesaggio(Pittore& p, double) {
                             r[x] = p.foschia(notte ? GRIGIOAZZURRO.in(3) : MONTE.in(10), 15);
                             continue;
                         }
-                        const double k = quota / -d.z, Xm = o.pos.x + d.x * k, Ym = o.pos.y + d.y * k;
+                        double k = quota / -d.z, alza = 0;
+                        const bool presso = conca && quante_conche[static_cast<std::size_t>((y / 8) * bx + x / 8)], smosso = presso && scava(x, y, d, k, alza);
+                        if (presso) p.prof(x, y) = static_cast<float>(k + 0.05 / -d.z);        // il ciglio copre chi sta nella conca
+                        const double Xm = o.pos.x + d.x * k, Ym = o.pos.y + d.y * k;
                         // da vicino il punto della tessera è più grande del pixel: il retino ne sfrangia i bordi invece di lasciare quadretti
                         const double X = Xm * im + (retino(x, y + 1) - 0.5) * sfr, Y = Ym * im + (retino(x + 3, y + 2) - 0.5) * sfr;
                         const int xi = static_cast<int>(X) - (X < 0), yi = static_cast<int>(Y) - (Y < 0);
@@ -699,7 +807,7 @@ void paesaggio(Pittore& p, double) {
                             const Zolla z = suolo(Xm, Ym, m);
                             ra = z.r, luce = z.l;
                         }
-                        const Lento len = steso ? Lento::misto(n_0, n_1, (x - xb) * 0.125) : fitto || quante ? Lento::in(Xm, Ym, vm.mpp, erba > 0.02, quante > 0) : Lento{};
+                        const Lento len = steso && !smosso ? Lento::misto(n_0, n_1, (x - xb) * 0.125) : fitto || quante || smosso ? Lento::in(Xm, Ym, vm.mpp, erba > 0.02, quante > 0 || presso) : Lento{};
                         if (fitto && ra.base != ACQUA.base) luce += vicino(Xm, Ym, vm.mpp, kv, len);
                         if (specchia && ra.base == ACQUA.base) {       // l'acqua ferma dei fiumi: la striscia di sole o di luna, spezzata dalle increspature. Di notte è la strada di chi vola
                             const V3 f_{d.x / l + 0.05 * (trama(Xm / 1.7, Ym / 1.1, 446) - 0.5), d.y / l + 0.05 * (trama(Xm / 1.3, Ym / 1.9, 447) - 0.5), -d.z / l};
@@ -708,11 +816,15 @@ void paesaggio(Pittore& p, double) {
                         }
                         if (ombre) luce -= 0.17 * ombre->in(Xm + 70 * (retino(x + 1, y + 2) - 0.5), Ym + 70 * (retino(x + 2, y) - 0.5));   // l'ombra delle nubi cammina sui campi
                         double folta = ra.base == PRATO.base ? 1.0 : ra.base == CAMPO.base ? 0.32 : 0.0;
-                        for (int c = 0; c < quante; ++c) modifica(*sotto[c], Xm, Ym, vm.mpp, sole, len.bordo, ra, luce, folta);
+                        for (int c = 0; c < quante; ++c) if (!presso || sotto[c]->c->tipo != Chiazza::Tipo::cratere || sotto[c]->c->forma.fondo < 0.10) modifica(*sotto[c], Xm, Ym, vm.mpp, sole, p.diretta, len.bordo, ra, luce, folta);
+                        if (presso) {                             // le conche di questo quadretto: il raggio può averle toccate lontano da dove tocca il piano
+                            const std::size_t b = static_cast<std::size_t>((y / 8) * bx + x / 8);
+                            for (int c = 0; c < quante_conche[b]; ++c) modifica(segni[static_cast<std::size_t>(conche[b][static_cast<std::size_t>(c)])], Xm, Ym, vm.mpp, sole, p.diretta, len.bordo, ra, luce, folta);
+                        }
                         if (erba > 0.02 && folta > 0.02) {   // i fili d'erba: fette di prato una sopra l'altra, dalla cima al suolo
                             const double alta = 0.150 * folta * erba * (0.45 + 0.85 * len.altezza), giu = 1 / -d.z;
                             for (int s = fette - 1; s >= 0; --s) {
-                                const double h = alta * (s + 0.5) / fette, ks = (quota - h) * giu, piega = 0.35 * h * h / 0.15;
+                                const double h = alta * (s + 0.5) / fette, ks = (quota - alza - h) * giu, piega = 0.35 * h * h / 0.15;
                                 const double xe = (o.pos.x + d.x * ks - piega) * icella, ye = (o.pos.y + d.y * ks + 0.4 * piega) * icella;
                                 const int ix = static_cast<int>(std::floor(xe)), iy = static_cast<int>(std::floor(ye));
                                 const double g = grana(ix, iy, 66);
@@ -767,7 +879,7 @@ void paesaggio(Pittore& p, double) {
                 if (fitto && ra.base != ACQUA.base) luce += vicino(P.x, P.y, mpp, 1 - liscio(0.04, 0.25, mpp), len);
                 if (ombre) luce -= 0.17 * ombre->in(P.x + 70 * (retino(x + 1, y + 2) - 0.5), P.y + 70 * (retino(x + 2, y) - 0.5));
                 double folta = ra.base == PRATO.base ? 1.0 : ra.base == CAMPO.base ? 0.32 : 0.0;
-                for (int c = 0; c < quante; ++c) modifica(*sotto[c], P.x, P.y, mpp, sole, len.bordo, ra, luce, folta);
+                for (int c = 0; c < quante; ++c) modifica(*sotto[c], P.x, P.y, mpp, sole, p.diretta, len.bordo, ra, luce, folta);
                 if (erba > 0.02 && folta > 0.02) {       // i fili d'erba, dove il versante è quasi piano: gli stessi della pianura
                     const double alta = 0.150 * folta * erba * (0.45 + 0.85 * len.altezza), piano_ = o.pos.z - P.z, giu = 1 / std::max(1e-3, -d.z), icella = 1 / (0.013 * (mpp * 1.05 <= 0.013 ? 1 : mpp * 1.05 <= 0.026 ? 2 : 4));
                     const int fette = std::clamp(static_cast<int>(0.13 * erba / mpp), 2, 6);

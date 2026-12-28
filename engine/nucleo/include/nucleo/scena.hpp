@@ -63,13 +63,15 @@ class Scena {
 public:
     Linea linea;                                   // dove si combatte: il fiume, o più in là (nucleo/linea.hpp)
     explicit Scena(std::uint64_t seme = 1, Terreno terra = Terreno::prato) : suolo(terra), caso(seme) {
-        amb.suolo = &suolo, amb.caso = &caso, amb.cronaca = &cronaca;
+        scavato.sotto = &suolo, scavato.buche = &crateri, amb.suolo = &scavato, amb.caso = &caso, amb.cronaca = &cronaca;
     }
     Scena(const Scena&) = delete;
     Scena& operator=(const Scena&) = delete;
 
     Suolo suolo;                                   // quello di prova, piatto: sulla carta conta amb.suolo
-    double terra(double x, double y) const { return carta ? quota_vera(x, y) : amb.suolo->in(x, y).quota; }
+    Crateri crateri;                               // le buche: conca e orlo, per le ruote e per i piedi
+    SuoloScavato scavato;                          // quello che tutti toccano: il suolo, con le sue buche
+    double terra(double x, double y) const { return carta ? quota_vera(x, y) + crateri.quota(x, y) : amb.suolo->in(x, y).quota; }
     double terra(V3 p) const { return terra(p.x, p.y); }
     double alto(V3 p) const { return p.z - terra(p.x, p.y); }       // sopra quello che c'è sotto
     V3 giu(V3 p) const { return {p.x, p.y, terra(p.x, p.y)}; }
@@ -80,7 +82,7 @@ public:
     // Gli ordini di fuoco della giornata e chi è in marcia: chi vola ne vede quello che gli sta attorno
     void guerra(const std::vector<Tiro>& ordini, const std::vector<Convoglio>& convogli);
     std::vector<Tiro> ordini;          // di oggi, in ordine di ora; vuoto: le batterie sparano a caso
-    struct Arrivo { double t; V3 p; double kg; };
+    struct Arrivo { double t; V3 p; double kg; V3 v{}; bool ritardo = false; };
     std::vector<Arrivo> in_arrivo;     // granate in aria
     std::vector<V3> colpiti_da_te;     // dove i colpi e le bombe di chi gioca hanno preso qualcosa, un punto ogni quaranta metri
     void da_te(V3 p) { if (!corpi.empty() && tira_ == corpi[0].numero && std::none_of(colpiti_da_te.begin(), colpiti_da_te.end(), [&](V3 q) { return std::hypot(q.x - p.x, q.y - p.y) < 40; })) colpiti_da_te.push_back(p); }
@@ -95,9 +97,9 @@ public:
     Campagna campagna;                 // case e piante attorno a chi vola basso: solo sulla carta, un quadro alla volta
     struct Radura { V3 a, b; double r = 0; };
     std::vector<Radura> radure;    // dove si è sgombrato: chi rifà la campagna da capo deve saperlo
-    void sgombra(V3 a, V3 b, double r) { campagna.sgombra(a, b, r), radure.push_back({a, b, r}); }
+    void sgombra(V3 a, V3 b, double r) { campagna.sgombra(a, b, r), radure.push_back({a, b, r}), crateri.spiana(a, b, r); }
     void ambienta(const Teatro& te) {
-        carta = std::make_unique<SuoloTeatro>(te), amb.suolo = carta.get(), basi.clear(), campagna.vuota();
+        carta = std::make_unique<SuoloTeatro>(te), scavato.sotto = carta.get(), basi.clear(), campagna.vuota(), crateri.vuota(), crateri.linea = true;
         for (const auto& c : te.campi) basi.push_back(Base::apri(c)), basi.back().volta(meteo);
     }   // sotto le ruote c'è quello che si vede: ghiaia, acqua, vigne, trincee
     Casuale caso;
@@ -189,7 +191,7 @@ public:
     int metti_pallone(Pallone p);
     int metti_ponte(Ponte p);
     int metti_nido(V3 dove, bool nostro, double prua, std::uint64_t seme);
-    void granata(V3 dove, double kg, double ferro = -1);  // uno scoppio a terra: onda e schegge vere
+    void granata(V3 p, double kg, double ferro = -1, V3 arrivo = {}, bool ritardo = false);  // uno scoppio a terra: onda e schegge vere
     void passo();
     void avanza(double secondi, const std::function<void(Scena&)>& comanda = {});
 

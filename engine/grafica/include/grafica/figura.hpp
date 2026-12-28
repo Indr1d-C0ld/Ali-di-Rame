@@ -80,7 +80,7 @@ struct Arredi {
 };
 void metti_cosa(Figura& f, const Cosa& c, int fine, V3 vento, double tempo);
 struct Chiazza;
-std::vector<Chiazza> segni_in_vista(const std::vector<Cicatrice>& c, V3 occhio, double lontano, double fino = 1e18);   // buche, bruciature, macerie: le più grandi da qui
+std::vector<Chiazza> segni_in_vista(const std::vector<Cicatrice>& c, V3 occhio, double lontano, double fino = 1e18, const Crateri* linea = nullptr);   // buche, bruciature, macerie: le più grandi da qui
 void prepara_campi(Pittore& p, const Scena& z);   // le T di teli: prima di paesaggio()
 void prepara_campi(Pittore& p, const std::vector<Base>& basi);
 void disegna_campi(Pittore& p, const Scena& z, Arredi& a);

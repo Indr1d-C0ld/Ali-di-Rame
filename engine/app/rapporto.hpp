@@ -107,6 +107,7 @@ private:
     std::vector<Base> basi_;
     Arredi arredi_;
     Terra terra_;
+    Crateri linea_;                // le buche della linea, meno quelle colmate
     Campagna viva_;                // coi danni delle prime «messe_» cose
     std::size_t messe_ = 0;
     const Campagna* campagna_a(double t);
