@@ -50,6 +50,7 @@ These are the defaults. You can change them under `F10`, page *Tastiera*.
 | `T` | change seat (two-seaters, Caproni) |
 | `C` | in the rear seat: camera or bombsight |
 | `F6` `F7` | SPAD: radiator shutters; Camel: mixture |
+| `F9` | X-ray view of your own hits |
 | `Backspace` twice | bail out, where there's a parachute |
 | `J` | map |
 | `G`, then 1–7 | signals to your flight |

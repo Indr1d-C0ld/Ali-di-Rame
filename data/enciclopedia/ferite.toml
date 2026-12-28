@@ -1,0 +1,53 @@
+titolo = "Che cosa fanno le armi"
+occhiello = "PALLOTTOLE, SCHEGGE, SCOPPIO"
+capitolo = "Uomini"
+ordine = 91
+dati = [
+  ["Ferite curate dai britannici: granate e bombarde", "58,5 %", "F"],
+  ["Pallottole", "39,0 %", "F"],
+  ["Bombe e bombe a mano", "2,2 %", "F"],
+  ["Baionetta", "0,3 %", "F"],
+  ["Sangue di un uomo", "circa cinque litri", "F"],
+  ["Si perdono i sensi", "oltre il 40 % di sangue perduto", "F"],
+]
+viste = [
+  { tipo = "uomo", che = "fante_it", testo = "Ossa, organi e vasi stanno dove stanno: conta dove passa il colpo." },
+]
+vedi = ["corpo", "condotta_a_terra", "ordinaria", "schegge", "bestie", "rapporto"]
+fonti = [
+  "M. L. Fackler, Wounding patterns of military rifle bullets, 1989: archive.org",
+  "Storia ufficiale britannica, 212.659 ferite: greatwarforum.org",
+  "Classi di emorragia: litfl.com",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Una pallottola non toglie punti: attraversa. Qui ogni corpo ha scheletro, organi, vasi e muscoli, e ogni colpo fa quello che trova sulla sua strada. Vale per chi vola e per chi sta a terra, colpito da voi o da altri.
+"""
+
+[[sezioni]]
+titolo = "Pallottole"
+testo = """
+Le pallottole a punta tonda, come quella italiana da 6,5, passano dritte: spesso il foro è piccolo e ci si salva, anche con un polmone preso. Quelle a punta aguzza si rovesciano prima, e aprono di più. Un osso o una grossa arteria cambiano tutto.
+"""
+
+[[sezioni]]
+titolo = "Schegge e scoppio"
+testo = """
+Più di metà delle ferite di quella guerra venne dalle granate. Una scheggia è irregolare, strappa e porta dentro stoffa e terra. Vicino allo scoppio l'aria basta a rompere i timpani e, più vicino ancora, i polmoni. Solo lì, o con una scheggia grossa, si perde un arto.
+"""
+
+[[sezioni]]
+titolo = "Il sangue"
+testo = """
+Esce secondo il vaso e la pressione, inzuppa il panno, gocciola, fa pozza, poi scurisce. Se è ferito chi sta in abitacolo, il vento lo tira all'indietro sulla fiancata. Un laccio stretto in tempo salva chi ha un'arteria aperta in un braccio o in una gamba.
+"""
+
+[[sezioni]]
+titolo = "La sezione a raggi X"
+testo = """
+Quando colpite, in un angolo appare il bersaglio in trasparenza, con la strada del colpo e quello che ha toccato. F9 la accende e la spegne. Nel rapporto si rivedono tutte. Nelle impostazioni si sceglie anche quanto si vede delle ferite.
+"""

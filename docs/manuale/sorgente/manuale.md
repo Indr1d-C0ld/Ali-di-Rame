@@ -87,7 +87,7 @@ Le note sotto il modulo spiegano il compito. Se una frase in rosso dice che lo c
 
 | Tasto | Pagina |
 |---|---|
-| `F1` | l'enciclopedia: 133 voci, con figure girate dal motore del gioco e fotografie d'archivio |
+| `F1` | l'enciclopedia: 143 voci, con figure girate dal motore del gioco e fotografie d'archivio |
 | `F2` | joystick e gamepad |
 | `F3` | i duelli storici e la sfida libera |
 | `F4` | l'albo: piloti, reparti, classifica, cronaca, bollettini, comandi |
@@ -213,7 +213,7 @@ Nessun aereo è il migliore in tutto. L'Hanriot e il Camel cercano il cerchio st
 
 Contro un biposto il posto giusto è **dietro e sotto**, dove l'osservatore non può sparare senza colpire la propria coda. Il Phönix C.I non ha deriva: lì bisogna restare proprio sotto.
 
-Gli avversari hanno la stessa fisica e gli stessi comandi vostri, e vedono solo quello che vedrebbe un pilota. Un novellino spara da lontano e torna presto a casa. Un asso aspetta col sole alle spalle.
+Gli avversari hanno la stessa fisica e gli stessi comandi vostri, e vedono solo quello che vedrebbe un pilota. Un novellino spara da lontano e torna presto a casa. Chi ha esperienza arriva dal sole o da dietro una nube: guardatevi da quella parte. Le stesse nubi nascondono anche voi, ma uno straccio bucato no. Un asso aspetta col sole alle spalle.
 
 ## La contraerea
 
@@ -234,6 +234,12 @@ In alto a sinistra si legge che cosa è successo, ma lo si capisce anche senza: 
 | Pala d'elica | l'aereo trema tutto | motore al minimo, o spento |
 | Fuoco | sale verso l'abitacolo | contatto chiuso, scivolate d'ala per tenere lontane le fiamme, a terra subito |
 | Voi | un braccio ferito tira meno la barra; perdendo sangue si perde la vista | a casa, o al primo campo dei vostri |
+
+## Uomini e bestie
+
+Ogni corpo ha ossa, organi e vasi: conta dove passa il colpo. Chi ha un'arteria aperta ha pochi minuti, se nessuno gli stringe un laccio. A terra i compagni soccorrono, i portaferiti vengono con la barella, la colonna riparte coi vuoti nelle file. Un cavallo con una zampa spezzata non si rialza.
+
+Quando colpite, in un angolo appare il bersaglio in trasparenza, con la strada del colpo e quello che ha toccato. `F9` accende e spegne la sezione; nel rapporto si rivedono tutte.
 
 ## A motore fermo
 
@@ -552,7 +558,7 @@ Se sul TCA avete spostato la levetta sotto la base, i pulsanti di destra e di si
 - **Suono**: un volume generale e otto famiglie. «Colpi a segno» è il battito sordo della vostra raffica che entra in un altro aereo: un aiuto, perché in volo il motore lo copriva. A zero è come allora.
 - **Tastiera**: 42 comandi, tutti da riassegnare.
 - **Gioco**: il grado di difficoltà e le sue sei voci; la velocità va dal 25 al 200 %. Cambia il ritmo, non la fisica. Un duello vinto al rallentatore ha un tempo a parte.
-- **Interfaccia**: aiuti, numeri, avvisi.
+- **Interfaccia**: aiuti, numeri, avvisi, la sezione a raggi X e quanto si vede delle ferite: niente sangue, solo il sangue, tutto. Cambia quello che si vede, non quello che succede.
 
 ![Lo schermo, e la tastiera](impostazioni_schermo.png,impostazioni_tastiera.png)
 
@@ -605,6 +611,7 @@ Sono quelli di serie. Restano fissi `Esc`, `Invio`, le cifre, `F1`, `F2`, `F4`, 
 | `G`, poi 1–7 | segnali alla pattuglia |
 | `L`, `P` | si torna a casa; pilota automatico |
 | `,` e `.` | tempo più lento, più svelto |
+| `F9` | sezione a raggi X |
 | `N`, `H` | numeri; elenco dei tasti |
 | `Invio`, `R` | rapporto; da capo, dove si può |
 | `Esc`, `Pausa` | pausa |

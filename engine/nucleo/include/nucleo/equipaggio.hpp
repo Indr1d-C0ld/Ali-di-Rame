@@ -48,7 +48,12 @@ struct Ricognitore {
 
 private:
     Automatico vola_;
-    double prima_ = -1, cambia_ = 0, lato_ = 1;
+    double prima_ = -1, cambia_ = 0, lato_ = 1, cerca_ = 0;
+    V3 nube_;
+    bool coperto_ = false;         // ha una nube in cui infilarsi
+
+public:
+    int nelle_nubi = 0;            // quante volte ci si è rifugiato
 };
 
 }  // namespace kots

@@ -92,7 +92,8 @@ void Scena::passo() {
         if (interra && v > 120 && (palla || (c.c.tipo == Munizione::scheggia && c.c.massa > 0.0015 && altrove_.uniforme() < 0.15))) {      // le palle tutte; delle schegge piccole, quelle che si notano
             const auto qui = amb.suolo->in(c.c.p.x, c.c.p.y);
             const V3 dove{c.c.p.x, c.c.p.y, qui.quota};
-            impatti.push_back({t, dove, palla ? caso.prossimo() : altrove_.prossimo(), qui.tipo == Terreno::acqua ? Impatto::Su::acqua : qui.tipo == Terreno::ghiaia ? Impatto::Su::pietra : Impatto::Su::terra, c.c.v, c.c.tipo == Munizione::scheggia});
+            impatti.push_back({t, dove, palla ? caso.prossimo() : altrove_.prossimo(), qui.tipo == Terreno::acqua ? Impatto::Su::acqua : qui.tipo == Terreno::ghiaia ? Impatto::Su::pietra : Impatto::Su::terra, c.c.v, c.c.tipo == Munizione::scheggia, bagnato(dove.x, dove.y)});
+            if (impatti.back().sotto.che == Bagnato::Che::pozza) impatti.back().p.z = impatti.back().sotto.pelo;
             // di striscio non entra: salta via storta, più lenta. L'acqua e i sassi la rimandano più della terra smossa
             const double di_taglio = -c.c.v.z / v, limite = qui.tipo == Terreno::acqua ? 0.12 : qui.tipo == Terreno::ghiaia ? 0.24 : qui.tipo == Terreno::arato ? 0.10 : 0.16;
             if (palla && c.c.tipo != Munizione::scheggia && c.rimbalzi < 2 && v > 220 && di_taglio > 0 && di_taglio < limite && altrove_.uniforme() < 0.65 * (1 - di_taglio / limite) + 0.1) {
@@ -108,7 +109,10 @@ void Scena::passo() {
             // il corpo intero in un colpo solo: la corsa si allunga fino a uscirne, così un proietto non attraversa due volte lo stesso pezzo
             const double lungo = 2 * corpi[i].raggio() + corsa;
             amb.tira = c.tiratore;
+            const bool nostro = raggi.osserva >= 0 && (c.tiratore == raggi.osserva || c.di == raggi.osserva);
+            const auto prima = nostro ? Raggi::guarda(corpi[i]) : Raggi::Prima{};
             const auto e = corpi[i].colpisci(c.c, lungo, amb);
+            if (nostro && e.parti > 0) raggi.colpo(t, corpi[i], c.c, prima);
             amb.tira = -1;
             if (e.parti > 0) {
                 if (corpi[i].fermo && !corpi[i].rottame) corpi[i].sveglia();
@@ -119,7 +123,7 @@ void Scena::passo() {
             }
         }
         if (!via && !(mezzi.empty() && uomini.empty())) via = attraversa(c, corsa);
-        if (!via && sopra < 9 && !basi.empty()) tira_ = c.tiratore, via = colpo_sulle_cose(c.c, corsa), tira_ = -1, prende(su_);
+        if (!via && sopra < 9 && !basi.empty()) tira_ = c.tiratore, di_ = c.di, via = colpo_sulle_cose(c.c, corsa), tira_ = di_ = -1, prende(su_);
         if (!via && carta && sopra < 35) { via = colpo_in_campagna(c.c.p); if (via) prende(Impatto::Su::pietra); }
         for (auto& p : palloni)
             if (!via && !p.giu && norma(p.pos - c.c.p) < 24) p.colpisci(c.c, corsa, c.tiratore, amb);   // la seta non ferma niente: si passa
@@ -139,6 +143,7 @@ void Scena::passo() {
         b.cadute.clear();
     }
     if (!mezzi.empty() || !uomini.empty() || letti_ < botti.size()) terra();
+    if (!uomini.empty()) condotta(PASSO);
     if (passi_++ % 8 == 0) {
         constexpr double DT = 8 * PASSO;
         for (auto& p : palloni) {
@@ -153,6 +158,7 @@ void Scena::passo() {
         if (!case_accese.empty()) ardono_le_case(DT);
         if (!incendi.empty()) cammina_il_fuoco(DT);
         if (passi_ % 240 == 1) contagio(0.5);
+        if (passi_ % 240 == 1 && !raggi.lastre.empty()) raggi.segui(t, corpi, uomini);
         if (!incendi.empty()) incendiarie(DT);
         for (auto& c : corpi) if (c.faretti && !c.a_terra && (c.acceso_faretto(0) || c.acceso_faretto(1))) c.in_luce = 0.3; else if (c.in_luce > 0) c.in_luce -= DT;     // chi accende le luci lo vedono tutti
         for (auto& f : fari) f.passo(DT, t, corpi, rombi, meteo);

@@ -15,6 +15,8 @@
 #include "nucleo/fari.hpp"
 #include "nucleo/lanci.hpp"
 #include "nucleo/mezzo.hpp"
+#include "nucleo/raggi.hpp"
+#include "nucleo/sangue.hpp"
 #include "nucleo/guerra.hpp"
 #include "nucleo/retrovie.hpp"
 #include "nucleo/teatro.hpp"
@@ -31,6 +33,7 @@ struct Traccia {               // un proiettile in volo, per chi disegna
     int tiratore = 0;
     int uomo = -1;             // l'ultimo attraversato: a cavallo di due passi non si conta due volte
     int passato = 0;           // il velivolo già attraversato
+    int di = -1;               // una scheggia: l'aereo che ha sganciato la bomba
     int rimbalzi = 0;          // sull'acqua, sul greto, sulla terra dura
 };
 
@@ -48,6 +51,7 @@ struct Impatto {               // un colpo in terra: lo sbuffo di polvere, e chi
     enum class Su : std::uint8_t { terra, acqua, pietra, legno, ferro, tela } su = Su::terra;
     V3 v;                      // con che velocità arrivava
     bool scheggia = false;
+    Bagnato sotto{};
 };
 struct Strada {                // una strada bianca della scena: da un capo all'altro, larga il doppio di mezza
     V3 a, b;
@@ -141,6 +145,10 @@ public:
     std::vector<Sparo> spari;          // i colpi degli aerei, in ordine di tempo
     std::vector<Botto> botti;          // scoppi e vampe di bocca, in ordine di tempo: chi disegna li legge
     std::vector<Impatto> impatti;
+    struct Barella { int chi = -1, capo = -1, coda = -1, tappa = 0; double tempo = 0, quota = 0.10, prua = 0, fatti = 0; V3 p; };      // tappa: 0 arrivano, 1 lo alzano, 2 camminano, 3 lo posano
+    std::vector<Barella> barelle;
+    Sangue sangue;                     // per terra e per aria
+    void sanguina(double dt);          // terra.cpp
     struct Buca { V3 p; double lavoro; int chi; double nata = 0; double r() const { return 0.35 * std::cbrt(lavoro / 2e4); } };
     std::vector<Buca> buche;           // dove un aereo è entrato nella terra
     struct Rogo { V3 p; double r; int chi; double nato = 0; };
@@ -190,6 +198,7 @@ public:
     double t = 0;
     struct Centro { double t; int tiratore, colpito, parti; double energia; V3 p; bool moschetto = false; };   // chi ha preso chi
     std::vector<Centro> centri;
+    Raggi raggi;                       // le radiografie di chi si osserva
     bool a_caccia = true;              // chi sta a terra teme gli aerei nemici; falso: li ignora
 
     int metti(Velivolo v, V3 pos, double prua, double velocita, double beccheggio = 0);
@@ -203,6 +212,7 @@ public:
     int metti_pallone(Pallone p);
     int metti_ponte(Ponte p);
     int metti_nido(V3 dove, bool nostro, double prua, std::uint64_t seme);
+    Bagnato bagnato(double x, double y) const;                   // asciutto, fango, pozza o acqua, adesso
     void granata(V3 p, double kg, double ferro = -1, V3 arrivo = {}, bool ritardo = false);  // uno scoppio a terra: onda e schegge vere
     void passo();
     void avanza(double secondi, const std::function<void(Scena&)>& comanda = {});
@@ -231,7 +241,23 @@ private:
     Casuale altrove_{4711};            // i dadi di chi non c'entra con la missione
     void brucia_la_terra(double dt);   // segni.cpp
     void scoppio_sulle_cose(V3 p, double kg);
-    bool colpo_sulle_cose(const Colpo& c, double corsa);
+    bool colpo_sulle_cose(Colpo& c, double corsa);
+    int dal_plotone(Cosa& c, int i);                                 // l'uomo che ne nasce, o −1
+    bool ferisce_uno(std::size_t chi, Colpo& c, double corsa);
+    void spruzza(const Uomo& u, std::size_t da, V3 dir);
+    void scoppio_su_uno(std::size_t chi, V3 p, double kg, bool in_piedi);
+    bool ferisce_bestia(Cosa& o, Colpo& c, double corsa);
+    void scoppio_sulle_bestie(Cosa& c, V3 p, double kg);
+    void curano(Cosa& c, double dt);
+    // condotta.cpp
+    V3 alle_retrovie(V3 p, bool ital) const;
+    void fucileria(const Cosa& c, bool ital, double dt);
+    Cosa* plotone_di(const Uomo& u);
+    int chiama_un_compagno(const Uomo& f);
+    void condotta(double dt);
+    double condotta_ = 0;
+    bool nostro() const { return raggi.osserva >= 0 && (tira_ == raggi.osserva || di_ == raggi.osserva); }
+    int di_ = -1, staccati_ = 0;
     bool colpo_in_campagna(V3 p) const;
     void sulla_croce(V3 p, bool mezzo, bool bomba);
     int tira_ = -1;                            // chi ha sparato o sganciato quello che si sta contando

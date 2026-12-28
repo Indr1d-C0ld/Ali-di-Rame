@@ -10,7 +10,7 @@ viste = [
   { tipo = "uomo", che = "pilota_it", testo = "Nel simulatore ogni parte è un corpo a sé, con il suo peso e il suo compito." },
   { tipo = "cabina", che = "hanriot_hd1", testo = "Quello che vede chi è a bordo." },
 ]
-vedi = ["pilota_it", "pilota_au", "osservatore", "paracadute", "duello"]
+vedi = ["ferite", "pilota_it", "pilota_au", "osservatore", "paracadute", "duello"]
 fonti = [
   "Calcolo della simulazione",
   "Dossier del progetto, docs/ricerca",

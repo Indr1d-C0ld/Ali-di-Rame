@@ -1,0 +1,44 @@
+titolo = "Sotto le raffiche"
+occhiello = "CHE COSA FA CHI STA A TERRA"
+capitolo = "Uomini"
+ordine = 92
+dati = [
+  ["Portaferiti di un battaglione britannico", "16, fino a 32 in azione", "F"],
+  ["Feriti che vanno indietro da soli", "quattro su dieci", "F"],
+  ["Il plotone spara in aria, qui", "sotto i 480 metri", "S"],
+  ["Barelle in giro insieme, qui", "al massimo quattro", "S"],
+]
+viste = [
+  { tipo = "uomo", che = "fante_au", testo = "Ogni uomo ha i suoi nervi: c'è chi mira e chi scappa." },
+]
+vedi = ["ferite", "colonna", "fante_it", "fante_au", "ospedale_da_campo", "ambulanza"]
+fonti = [
+  "Portaferiti neozelandesi: nzetc.victoria.ac.nz",
+  "Posto di medicazione reggimentale: kumc.edu",
+  "Difesa contro gli aerei bassi: greatwarforum.org, smallarmsreview.com",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Un plotone mitragliato lascia la strada e si stende. Qualcuno spara in aria: contro un aereo basso si contava su fucili e mitragliatrici, più per il morale che per l'effetto.
+"""
+
+[[sezioni]]
+titolo = "I feriti"
+testo = """
+Appena si può, un compagno si alza, preme sulla ferita, stringe il laccio. Chi cammina va da solo verso le retrovie. Per gli altri arrivano in due con la barella: caricano, camminano piano, posano se l'aereo torna.
+"""
+
+[[sezioni]]
+titolo = "La colonna"
+testo = """
+Passato il pericolo i sani tornano al loro posto e la colonna riparte, con i vuoti nelle file. Se le perdite sono troppe resta dov'è.
+"""
+
+[[sezioni]]
+titolo = "Ai pezzi"
+testo = """
+Se le pallottole battono la piazzola, i serventi stanno giù e il cannone tace per qualche secondo. Non serve colpirli per farli smettere, ma dopo ricominciano.
+"""

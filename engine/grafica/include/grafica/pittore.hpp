@@ -75,7 +75,7 @@ struct Lavoro {                    // una figura da stendere: posizioni di proge
 struct Figura;
 
 struct Chiazza {                   // il terreno cambiato dalla scena: strade, terra battuta, crateri
-    enum class Tipo : std::uint8_t { strada, battuta, cratere, telo, bruciata, macerie } tipo = Tipo::battuta;
+    enum class Tipo : std::uint8_t { strada, battuta, cratere, telo, bruciata, macerie, sangue } tipo = Tipo::battuta;
     V3 a, b;                       // un segmento con attorno il raggio
     double r = 1;
     double fresca = 1;             // col tempo l'erba torna
@@ -146,7 +146,7 @@ private:
 void paesaggio(Pittore& p, double tempo);
 
 // Fumi, fiamme, vapori, scoppi: ogni sbuffo nasce da un seme
-enum class Fumo : std::uint8_t { nero, grigio, bianco, benzina, fiamma, scoppio_nero, scoppio_bianco, lampo, terra, tela, polvere, vampa, scheggia, scintilla, olio, goccia, bossolo, cordite, bossolo_ottone, maglia };
+enum class Fumo : std::uint8_t { spuma, torbida, melma, nero, grigio, bianco, benzina, fiamma, scoppio_nero, scoppio_bianco, lampo, terra, tela, polvere, vampa, scheggia, scintilla, olio, goccia, bossolo, cordite, bossolo_ottone, maglia, sangue };
 struct Sbuffo {
     V3 p, v;
     double eta = 0, vita = 1, r0 = 0.2, r1 = 1.0, denso = 1.0;
@@ -180,8 +180,15 @@ struct Nuvola {
     bool svanita() const;
     void disegna(Pittore& p) const;
 };
+struct Specchio {                  // quello che resta sull'acqua: i cerchi che si allargano, la schiuma che si disfa
+    V3 p;
+    double eta = 0, vita = 4, passo = 0.25, corre = 0.6, forza = 1, schiuma = 0, largo = 1e9;      // passo: m fra un cerchio e l'altro; schiuma: raggio
+    std::uint32_t seme = 0;
+    bool torbida = false;
+};
 class Fumi {
 public:
+    std::vector<Specchio> specchi;
     explicit Fumi(std::uint64_t seme = 1) : caso_(seme) {}
     std::vector<Sbuffo> s;
     std::vector<Nuvola> nuvole;
@@ -196,13 +203,18 @@ public:
     void incendiaria(V3 p, double r, double forza, double dt);       // la composizione di una bomba, dove è caduta
     void botta(const Velivolo& v, const Botta& b);   // che cosa schizza da un colpo
     void botto(const Botto& b, Terreno su = Terreno::prato, double neve = 0);        // scoppio a terra o vampa di bocca
+    void schizzo(const Schizzo& q);                    // sangue
     void zolla(V3 p, std::uint64_t seme);   // una pallottola nel terreno
     void avanza(double dt, V3 vento, const Meteo* m = nullptr);   // vento: quello che soffia qui; col meteo ogni nube prende quello della sua quota
     void disegna(Pittore& p) const;
+    void sull_acqua(Pittore& p) const;                 // i cerchi e la schiuma: prima degli sbuffi
     static void pioggia(Pittore& p, double mm_ora, V3 vento_relativo, double tempo, bool neve = false);   // vento: velocità della goccia vista da chi guarda
     static void nube(Pittore& p, double tempo);   // dentro una nuvola
 
 private:
+    void colonna(const Botto& b, Casuale& c);         // uno scoppio nell'acqua
+    void pantano(const Botto& b, Casuale& c);         // uno scoppio nel fango
+    void cerchio(Specchio q) { if (specchi.size() > 360) specchi.erase(specchi.begin()); specchi.push_back(q); }
     Casuale caso_;
     struct Terra { double lavoro = 0, vampata = 0; };
     std::map<int, Terra> terra_;       // di ogni aereo: quanta terra ha già smosso, e se bruciava

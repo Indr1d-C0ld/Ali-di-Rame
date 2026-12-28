@@ -95,6 +95,14 @@ Meteo puro(Tempo t, const Giornata& g, double h, double T) {
             break;
         case Tempo::fohn: td -= 8, m.nubi = 0.12, m.visibile = 65000, rugoso = 0.27, termiche(0.4); break;
     }
+    {                                                        // che nubi fa quel giorno [S]: le specie vengono dal tipo di tempo, le proporzioni dal giorno
+        static constexpr double DI[9][5]{/* slancio, stesura, stracci, alte, pecorelle */ {0.10, 0.60, 0.25, 0.15, 0.3}, {0.12, 0.08, 0.15, 0.22, 0.3}, {0.08, 0.12, 0.45, 0.10, 0.1}, {0.42, 0.18, 0.12, 0.18, 0.5}, {0.62, 0.06, 0.10, 0.25, 0.4},
+            {0.85, 0.12, 0.14, 0.35, 0.6}, {0.45, 0.45, 0.35, 0.5, 0.5}, {0.25, 0.50, 0.45, 0.4, 0.4}, {0.08, 0.45, 0.25, 0.45, 0.2}};
+        const auto& d = DI[static_cast<std::size_t>(t)];
+        auto attorno = [&](double x, int k, double di) { return std::clamp(x + di * (caso(g.n, k) - 0.5), 0.0, 1.0); };
+        m.slancio = attorno(d[0], 41, 0.40), m.stesura = attorno(d[1], 42, 0.40), m.stracci = attorno(d[2], 43, 0.16);
+        m.alte = std::clamp(attorno(d[3], 44, 0.6) * (0.5 + nuvole(h * 0.35 + g.n * 1.7, 4.4, 317, 2)), 0.0, 1.0), m.alte_a = attorno(d[4], 45, 1.0);
+    }
     m.umido = std::clamp(es(td) / es(T), 0.12, 1.0), m.foschia = std::clamp(1.15 * std::max(m.zi, 125 * (g.tx - td) * 0.8), 700.0, 2100.0);
     if (m.nubi <= 0.8) m.base = std::clamp(125 * (misto(T, g.tx, 0.75) - td), 420.0, 2600.0) + (t == Tempo::sereno ? 250 : 0);   // all'alba restano le nubi di ieri: non stanno sull'erba
     if (m.nebbia_cima > 0) m.umido = 1;
@@ -105,7 +113,7 @@ Meteo puro(Tempo t, const Giornata& g, double h, double T) {
 Meteo mescola(const Meteo& a, const Meteo& b, double k) {
     Meteo m = k < 0.5 ? a : b;
     auto x = [&](double Meteo::*c) { m.*c = misto(a.*c, b.*c, k); };
-    for (auto c : {&Meteo::t0, &Meteo::umido, &Meteo::pioggia, &Meteo::nubi, &Meteo::raffica, &Meteo::p0, &Meteo::inversione, &Meteo::termica, &Meteo::zi, &Meteo::foschia}) x(c);
+    for (auto c : {&Meteo::t0, &Meteo::umido, &Meteo::pioggia, &Meteo::nubi, &Meteo::raffica, &Meteo::p0, &Meteo::inversione, &Meteo::termica, &Meteo::zi, &Meteo::foschia, &Meteo::slancio, &Meteo::stesura, &Meteo::stracci, &Meteo::alte, &Meteo::alte_a}) x(c);
     m.visibile = std::exp(misto(std::log(a.visibile), std::log(b.visibile), k)), m.vento = a.vento * (1 - k) + b.vento * k;
     m.nebbia_cima = misto(a.nebbia_cima, b.nebbia_cima, k), m.nebbia_vis = std::max(a.nebbia_cima > 0 ? a.nebbia_vis : 0.0, b.nebbia_cima > 0 ? b.nebbia_vis : 0.0) + 1;
     // un soffitto che si rompe non sale: si buca. La base resta quella dello strato finché è uno strato
@@ -292,6 +300,11 @@ Meteo Clima::alle(int n, double h) const {
     }
     m.cumuli = true, m.seme = static_cast<std::uint32_t>(n), m.ora = h, m.anno = n % 365, m.neve = g.neve, m.neve_da = neve_sui_monti(n % 365, g.neve), m.fango = g.fango;
     m.nevica = m.t0 < 1.5 && m.pioggia > 0;
+    if (m.nubi <= 0.8) {                                     // la pioggia si annuncia: prima i cirri, poi il velo (dossier 08)
+        auto bagna = [](Tempo t) { return t == Tempo::pioggia || t == Tempo::bora_scura || t == Tempo::temporale; };
+        if (bagna(g.dopo) && !bagna(g.tipo)) m.alte = std::max(m.alte, 0.85 * liscio(g.cambia - 9, g.cambia - 1, h));
+        else if (bagna(domani.tipo) && !bagna(g.dopo)) m.alte = std::max(m.alte, 0.75 * liscio(9, 22, h));
+    }
     m.visibile *= 1 - 0.5 * liscio(0, 0.8, m.pioggia) * liscio(2.2, 1.2, m.t0);          // i fiocchi nascondono più delle gocce
     if (m.nevica) m.neve += 0.9 * g.mm * std::clamp(h / 24, 0.0, 1.0);
     else if (m.pioggia > 0) m.fango = std::min(1.0, m.fango + 0.02 * m.pioggia * h / 4);

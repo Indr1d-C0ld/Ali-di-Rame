@@ -259,7 +259,7 @@ TEST_CASE("colpi presi: ogni materiale ha la sua voce, e nessun colpo tace") {
             z.colpi.push_back(k);
         }
         z.avanza(DT, [&](Scena& q) { q.corpi[0].comandi = p.comanda(q.corpi[0]); });
-        for (const auto& b : z.corpi[0].botte) botte += b.t > visto;
+        for (const auto& b : z.corpi[0].botte) botte += b.t > visto && b.che != Botta::Che::sangue;
         if (!z.corpi[0].botte.empty()) visto = std::max(visto, z.corpi[0].botte.back().t);
         for (const auto& q : x.segui(z, in_cabina(z.corpi[0]), DT).impulsi)
             if (q.specie == Specie::tela || q.specie == Specie::legno || q.specie == Specie::metallo || q.specie == Specie::liquido || q.specie == Specie::corpo) sentite.insert(q.specie), ++suoni;
@@ -446,6 +446,7 @@ TEST_CASE("banca: le riprese ci sono, ogni arma ha la sua voce, e un file rotto 
     CHECK(b.quante() >= 90);
     CHECK(b.boato().size() >= 6);
     for (auto m : {Pasta::tela, Pasta::legno, Pasta::metallo}) CHECK(b.materia(m).size() >= 6);
+    for (std::size_t k = 0; k < Banca::FATTI.size(); ++k) CHECK(b.fatto(static_cast<Banca::Fatto>(k)).size() >= 4);
     auto id = [&](const char* n) { const auto* t = b.timbrica(b.arma(n)); return t ? t->id : std::string(); };
     CHECK(id("Vickers 7,7 sinistra") == "vickers");
     CHECK(id("Schwarzlose dell'osservatore") == "schwarzlose");
@@ -504,4 +505,59 @@ TEST_CASE("colpi a segno: li sente chi ha sparato, non gli altri") {
     };
     CHECK(quanti(0) > 3);
     CHECK(quanti(-3) == 0);
+}
+
+TEST_CASE("colpi e schianti: quando le riprese ci sono, di calcolato resta poco o niente") {
+    const ConBanca con;
+    for (const Specie s : {Specie::tela, Specie::legno, Specie::metallo, Specie::segno, Specie::schianto, Specie::strappo, Specie::tonfo, Specie::zolla, Specie::spruzzo, Specie::scricchiolio})
+        for (const float g : {0.05f, 0.5f, 1.0f}) {
+            CAPTURE(static_cast<int>(s));
+            CAPTURE(g);
+            Impulso i;
+            i.specie = s, i.grande = g, i.p = 20, i.seme = 77, i.t = 0.02;
+            const Impasto m = impasto(i, banca().get());
+            CHECK(m.strati[0].presa);
+            CHECK(m.vecchia <= 0.25f);
+            Sintesi x;                      // suona, resta nella misura della fisica e poi finisce
+            x.nudo(true);
+            QuadroSonoro q;
+            q.impulsi.push_back(i), x.ricevi(q);
+            std::vector<float> y(2 * 4800);
+            float cima = 0;
+            for (int k = 0; k < 60; ++k) { x.suona(y.data(), 4800); for (float w : y) cima = std::max(cima, std::abs(w)); }
+            CHECK(cima > 5);
+            CHECK(cima < 60);
+            CHECK(x.voci() == 0);
+        }
+}
+
+TEST_CASE("colpi in acqua: schizzano, e il sangue sulla carlinga non fa rumore") {
+    auto sente = [](bool acqua, bool bomba) {
+        Scena z(7);
+        Ascolto a;
+        Orecchio o;
+        o.pos = {0, 0, 1.7};
+        a.segui(z, o, DT);
+        const Bagnato su{acqua ? Bagnato::Che::acqua : Bagnato::Che::asciutto, acqua ? 2.0 : 0.0, 0, 1e9, 0};
+        if (bomba) { Botto b; b.t = z.t, b.p = {30, 0, 0}, b.kg = 2, b.seme = 5, b.su = su; z.botti.push_back(b); }
+        else { Impatto i; i.t = z.t, i.p = {20, 0, 0}, i.seme = 5, i.sotto = su; z.impatti.push_back(i); }
+        std::set<Specie> r;
+        for (int k = 0; k < 30; ++k) { z.t += DT; for (const auto& i : a.segui(z, o, DT).impulsi) r.insert(i.specie); }
+        return r;
+    };
+    CHECK(sente(true, false).contains(Specie::spruzzo));
+    CHECK_FALSE(sente(true, false).contains(Specie::zolla));
+    CHECK(sente(false, false).contains(Specie::zolla));
+    CHECK(sente(true, true).contains(Specie::spruzzo));
+    CHECK(sente(true, true).contains(Specie::scoppio));
+    CHECK_FALSE(sente(false, true).contains(Specie::spruzzo));
+    Scena z(7);
+    z.metti(aereo("hanriot_hd1"), {0, 0, 1500}, 0, 45);
+    Ascolto a;
+    a.segui(z, in_cabina(z.corpi[0]), DT);
+    Botta b;
+    b.t = z.t + 0.001, b.parte = z.corpi[0].id.abitacolo, b.che = Botta::Che::sangue;
+    z.corpi[0].botte.push_back(b);
+    z.t += DT;
+    for (const auto& i : a.segui(z, in_cabina(z.corpi[0]), DT).impulsi) CHECK(i.specie != Specie::liquido);
 }

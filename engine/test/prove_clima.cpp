@@ -90,8 +90,10 @@ TEST_CASE("dietro una nube non si vede: ne' chi vola, ne' chi punta") {
     m.presso({0, 0, 0}, 9000, q);
     REQUIRE(q.size() > 8);
     int dentro = 0;
+    q.erase(std::remove_if(q.begin(), q.end(), [](const Cumulo& c) { return c.sfatta > 0.3 || c.r < 150; }), q.end());      // gli stracci e quelle che si sciolgono si bucano
+    REQUIRE(q.size() > 8);
     for (const auto& c : q) {
-        const V3 cuore = c.pos + V3{0, 0, 0.3 * c.r};
+        const V3 cuore = c.pos + V3{0, 0, 0.4 * std::min(c.h, 0.75 * c.r)};
         dentro += m.dentro_nube(cuore);
         const V3 a = cuore + V3{-1.6 * c.r - 60, 0, 0}, b = cuore + V3{1.6 * c.r + 60, 0, 0};
         CHECK(m.velo(a, b) > 1);
@@ -180,4 +182,27 @@ TEST_CASE("chi arriva dal sole non si vede, di lato si'") {
     CHECK(m.abbaglio(m.sole * -1) == 0);
     m.nubi = 0.95;
     CHECK(m.abbaglio(m.sole) == 0);
+}
+
+TEST_CASE("le nubi non si somigliano: specie, misura e altezza cambiano da una all'altra e da un giorno all'altro") {
+    std::array<int, 6> tutte{};
+    int torri_afa = 0, piatte_sereno = 0, sereno = 0;
+    for (int n = giorno_di(1918, 6, 1); n < giorno_di(1918, 9, 1); ++n) {
+        const Meteo m = Clima::piave().alle(n, 14);
+        std::vector<Cumulo> q, r;
+        m.presso({0, 0, 0}, 15000, q), m.presso({0, 0, 0}, 15000, r);
+        REQUIRE(q.size() == r.size());
+        for (std::size_t i = 0; i < q.size(); ++i) {
+            const Cumulo& c = q[i];
+            CHECK(c.h == r[i].h);                      // stesso giorno, stessa ora: le stesse nubi
+            CHECK(c.quanti <= Cumulo::LOBI);
+            CHECK(c.h < 2790);
+            ++tutte[static_cast<std::size_t>(c.specie)];
+            if (m.nome == std::string("sereno")) ++sereno, piatte_sereno += c.specie <= Cumulo::Specie::tondo;
+            if (m.slancio > 0.7) torri_afa += c.specie == Cumulo::Specie::torreggiante;
+        }
+    }
+    for (int k = 0; k < 5; ++k) CHECK(tutte[static_cast<std::size_t>(k)] > 100);
+    CHECK(torri_afa > 100);
+    CHECK(piatte_sereno > 0.7 * sereno);
 }

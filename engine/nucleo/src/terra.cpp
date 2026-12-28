@@ -1,5 +1,6 @@
 // La scena a terra: mezzi in marcia, pezzi che sparano, uomini che marciano, si buttano a terra, sparano, soccorrono. E gli scoppi, con le loro schegge.
 
+#include "nucleo/anatomia.hpp"
 #include "nucleo/scena.hpp"
 
 namespace kots {
@@ -90,19 +91,35 @@ bool Scena::attraversa(Traccia& c, double corsa) {
     if (voci.empty()) return false;
     std::stable_sort(voci.begin(), voci.end(), [](const Voce& a, const Voce& b) { return a.t < b.t; });
     const V3 p0 = c.c.p;
+    const bool nostro = raggi.osserva >= 0 && (c.tiratore == raggi.osserva || c.di == raggi.osserva);
+    struct Scrive {                // quello che un mezzo ha preso si scrive in fondo, tutto insieme: una strada sola
+        Scena& z; const Traccia& c; int chi = -1; std::vector<Attraversato> via; Colpo arriva;
+        void posa() { if (chi >= 0) z.raggi.colpo(z.t, z.mezzi[S(chi)], arriva, via); chi = -1, via.clear(); }
+        ~Scrive() { posa(); }
+    } scrive{*this, c, -1, {}, {}};
     for (const auto& w : voci) {
         const double v = norma(c.c.v), E = 0.5 * c.c.massa * v * v;
         if (E < 25) return true;
         if (w.mezzo >= 0) {
             if (c.passato != -1000 - w.mezzo && mezzi[S(w.mezzo)].scheda().sanita()) tira_ = c.tiratore, sulla_croce(mezzi[S(w.mezzo)].pos, true, false), tira_ = -1, c.passato = -1000 - w.mezzo;      // una volta sola, quante assi buchi
             if (c.c.massa > 0.005) impatti.push_back({t, p0 + d * w.t, altrove_.prossimo(), Impatto::Su::ferro, c.c.v, c.c.tipo == Munizione::scheggia});
-            const double resta = E - mezzi[S(w.mezzo)].trapassa(w.k, p0, d, c.c, E, amb);
+            const double spesa = mezzi[S(w.mezzo)].trapassa(w.k, p0, d, c.c, E, amb), resta = E - spesa;
+            if (nostro) {
+                const auto& m = mezzi[S(w.mezzo)];
+                if (scrive.chi != w.mezzo) scrive.posa(), scrive.chi = w.mezzo, scrive.arriva = c.c;
+                const Sede sd = m.sede(w.k.i);
+                if (scrive.via.size() < 40) scrive.via.push_back({w.k.i, sd.dentro(p0 + d * w.k.t0), sd.dentro(p0 + d * w.k.t1), static_cast<float>(spesa), resta < 25 ? Sorte::conficca : Sorte::passa, false});
+            }
             if (resta < 25) return true;
             c.c.v = unita(c.c.v) * std::sqrt(2 * resta / c.c.massa);
         } else {
             auto& u = uomini[S(w.uomo)];
             Colpo k = c.c;
+            const std::size_t ferite = u.corpo.lesioni.size();
+            const bool vivo = u.corpo.vivo;
             if (u.colpisci(k, corsa + 2.0, amb) > 0) {   // tutto il corpo in una volta
+                if (nostro) raggi.colpo(t, u, c.c, ferite, vivo);
+                spruzza(u, ferite, dir);
                 c.uomo = w.uomo;
                 c.c.v = k.v;
                 if (norma(c.c.v) < 60) return true;
@@ -112,7 +129,36 @@ bool Scena::attraversa(Traccia& c, double corsa) {
     return false;
 }
 
-void Scena::granata(V3 p, double kg, double ferro, V3 arrivo, bool ritardo) { botti.push_back({t, p, kg, caso.prossimo(), false, {}, ferro, 0, -1, arrivo, ritardo}); }
+Bagnato Scena::bagnato(double x, double y) const {
+    using C = Bagnato::Che;
+    Bagnato b;
+    const auto qui = amb.suolo->in(x, y);
+    b.che = C::asciutto, b.pelo = qui.quota;
+    const bool gela = meteo.t0 < -1;
+    // il letto: ghiaia e strada non fanno fango; la terra lavorata più del prato
+    const double beve = qui.tipo == Terreno::ghiaia ? 0.0 : qui.tipo == Terreno::prato ? 0.75 : 1.0;
+    b.fango = gela ? 0.0 : beve * std::clamp(meteo.fango, 0.0, 1.0);
+    if (qui.tipo == Terreno::acqua) {
+        b.che = C::acqua, b.fondo = 1.2, b.fango = 0.4;
+        if (carta) {                                    // un fiume di ghiaia è basso ai bordi e scava nel filo della corrente; la laguna ha un metro d'acqua e il fondo di fango [S]
+            const auto q = Teatro::piave().qui(x, y);
+            if (q.area >= 0) b.fondo = Teatro::piave().acque[S(q.area)].laguna ? 0.9 : 3.0, b.fango = 0.9;
+            else b.fondo = 0.25 + 1.75 * std::clamp(1.1 - Teatro::canale(q), 0.0, 1.0), b.fango = 0.15;
+        }
+        return b;
+    }
+    bool pozza = false;
+    const Cratere* c = nullptr;
+    const double h = crateri.quota(x, y, &pozza, &c);
+    if (pozza && c && !gela) return b.che = C::pozza, b.fondo = c->acqua - h, b.largo = c->r, b.pelo = qui.quota + b.fondo, b.fango = std::max(b.fango, 0.8), b;
+    if (carta && !gela && beve > 0) b.fango = std::max(b.fango, 0.65 * beve * liscio(1.9, 1.0, falda(x, y)));        // vicino all'argine la terra è molle anche col bel tempo
+    if (b.fango > 0.30 && meteo.neve < 2) b.che = C::fango;
+    return b;
+}
+void Scena::granata(V3 p, double kg, double ferro, V3 arrivo, bool ritardo) {
+    const Bagnato su = p.z - amb.suolo->in(p.x, p.y).quota < 1.5 ? bagnato(p.x, p.y) : Bagnato{Bagnato::Che::asciutto, 0, 0, 1e9, p.z};
+    botti.push_back({t, p, kg, caso.prossimo(), false, {}, ferro, 0, -1, arrivo, ritardo, su});
+}
 
 void Scena::terra() {
     // batterie con i pezzi veri: ordini di puntamento, poi spara chi è pronto
@@ -122,6 +168,9 @@ void Scena::terra() {
             m.art.segue = b.ordine.valido || m.art.segue;
             if (b.ordine.valido) m.punta(b.ordine.dir);
             V3 bocca, dir;
+            for (std::size_t q = impatti.size() > 40 ? impatti.size() - 40 : 0; q < impatti.size(); ++q)      // le pallottole battono la piazzola: ci si butta dietro i sacchi, chi più chi meno
+                if (t - impatti[q].t < 1.5 * PASSO && norma(impatti[q].p - m.pos) < 7) m.tregua = std::max(m.tregua, 1.8 + 0.6 * (k % 6));
+            if ((m.tregua = std::max(0.0, m.tregua - PASSO)) > 0) continue;
             if (b.ordine.valido && m.spara(amb, botti, bocca, dir)) {
                 const int mi = m.trova(Organo::mirino);
                 b.partito(bocca, dir, m.intero(mi) && m.pezzi[S(mi)].sano > 0.1 ? 1.0 : 3.0);
@@ -151,14 +200,15 @@ void Scena::terra() {
             if (norma(m.pos - b.p) < 45 * std::cbrt(b.kg) + m.raggio()) m.pressione(b.p, b.kg, amb, botti);
         for (auto& u : uomini) {
             const double d = norma(u.centro() - b.p);
-            if (d < 60 * std::cbrt(b.kg)) u.onda(b.p, sovrapressione(d, b.kg), amb), u.paura = std::max(u.paura, 1 - d / 80), u.allarme = std::max(u.allarme, 6.0);
+            if (d < 60 * std::cbrt(b.kg)) u.onda(b.p, sovrapressione(d, b.kg), b.kg, amb), u.paura = std::max(u.paura, 1 - d / 80), u.allarme = std::max(u.allarme, 6.0);
         }
         for (auto& v : corpi)
             if (norma(v.pos - b.p) < std::max(40.0, 16 * std::cbrt(b.kg))) v.pressione(b.p, b.kg, amb);
         // Schegge: migliaia, leste, che l'aria ferma presto. Quante lo dice il metallo, non l'esplosivo: più è grosso il corpo, più grossi i pezzi [C, R39]
         Casuale c(b.seme);
         const double ferro = b.ferro >= 0 ? b.ferro : std::min(40.0, 6.5 * b.kg), media = 0.0035 * std::cbrt(std::max(0.5, ferro) / 8);
-        const int n = std::clamp(static_cast<int>(ferro / (media + 0.0008)), 40, 3000);
+        const double sotto = b.su.soffoca(b.kg, b.ritardo);          // quello che l'acqua e il fango si tengono: poche schegge, e quasi tutte in alto
+        const int n = std::clamp(static_cast<int>(ferro * (1 - sotto) / (media + 0.0008)), 40, 3000);
         struct Tondo { V3 p; double r; };                       // chi può incontrarle
         static thread_local std::vector<Tondo> chi;
         chi.clear();
@@ -169,7 +219,7 @@ void Scena::terra() {
         // uno scoppio lontano da tutti lo si vede e basta: le schegge che non incontrano nessuno non si contano
         if (chi.empty() && !corpi.empty() && std::none_of(corpi.begin(), corpi.end(), [&](const Velivolo& v) { return !v.lontano && norma(v.pos - b.p) < 1500; })) continue;
         for (int i = 0; i < n; ++i) {
-            const double z = c.uniforme(-0.25, 1), f = c.uniforme(0, 2 * PI), r = std::sqrt(std::max(0.0, 1 - z * z));
+            const double z = c.uniforme(-0.25 + 0.9 * sotto, 1), f = c.uniforme(0, 2 * PI), r = std::sqrt(std::max(0.0, 1 - z * z));
             const V3 d{r * std::cos(f), r * std::sin(f), z};
             const double lesta = c.uniforme(300, 900), pesa = 0.0008 - media * std::log(std::max(1e-4, c.uniforme()));
             if (i >= 220 && std::none_of(chi.begin(), chi.end(), [&](const Tondo& q) {   // le prime battono la campagna; delle altre si seguono solo quelle che vanno verso qualcuno
@@ -178,7 +228,7 @@ void Scena::terra() {
                 })) continue;
             Traccia s;
             s.c.p = b.p + d * 0.15 + V3{0, 0, 0.12}, s.c.v = d * lesta;
-            s.c.massa = pesa, s.c.k = frena_scheggia(pesa), s.c.calibro = std::cbrt(s.c.massa / 7800 * 1.9), s.c.tipo = Munizione::scheggia, s.vita = 0.6, s.tiratore = -1;
+            s.c.massa = pesa, s.c.k = frena_scheggia(pesa), s.c.calibro = std::cbrt(s.c.massa / 7800 * 1.9), s.c.tipo = Munizione::scheggia, s.vita = 0.6, s.tiratore = -1, s.di = b.chi;
             colpi.push_back(s);
         }
     }
@@ -209,6 +259,7 @@ void Scena::terra() {
         m.servizio(uomini, dt, occhio_a[im], paura);
     }
     for (auto& u : uomini) u.passo(dt, amb, per_terra(u.caduto ? u.posa.s[BACINO] : u.pos));
+    sanguina(dt);
     for (auto& u : uomini)
         for (const auto& m : mezzi)   // le fiamme scottano
             for (std::size_t i = 0; i < m.pezzi.size(); ++i)
@@ -219,6 +270,33 @@ void Scena::terra() {
                         cronaca.scrivi(u.numero, u.chi() + ": morto, le ustioni", Evento::Peso::fine);
                     }
                 }
+}
+
+// Quello che il panno non tiene va per terra: gocce in fila se si cammina, una pozza se si resta lì. Un'arteria aperta zampilla a ogni battito
+void Scena::sanguina(double dt) {
+    for (auto& u : uomini) {
+        const int k = peggiore(u.corpo);
+        if (k < 0) continue;
+        double fuori = 0;
+        for (const auto& l : u.corpo.lesioni) fuori += static_cast<double>(l.versati);
+        const V3 p = u.ferita_dove(k);
+        const std::uint32_t seme = static_cast<std::uint32_t>(u.seme * 97 + static_cast<std::uint64_t>(t * 20));
+        if (u.mezzo < 0) {
+            const double cola = std::max(0.0, fuori - 0.05) * liscio(0.03, 0.40, fuori) - u.versato, goccia = u.a_terra() ? 0.004 : 0.0015;
+            if (cola > goccia) {
+                const V3 g{p.x + 0.04 * std::sin(seme * 0.7), p.y + 0.04 * std::cos(seme * 1.3), 0};
+                sangue.versa({g.x, g.y, terra(g.x, g.y)}, cola, t, seme), u.versato += cola;
+            }
+        }
+        const Lesione& l = u.corpo.lesioni[S(k)];
+        if (!u.corpo.vivo || l.legata || l.flusso < 0.0015f || !arteriosa(l) || u.cura > 2) continue;       // premuta, non zampilla più
+        u.battito += dt * u.corpo.polso() / 60;
+        if (u.battito < 1) continue;
+        u.battito -= 1;
+        const double spinta = pressione(u.corpo) * std::exp(-0.08 * (u.corpo.orologio - l.quando));      // il panno e il grumo la smorzano presto [S]
+        const V3 via = unita(p - (u.telaio(l.membro, l.lato).c) + V3{0, 0, 0.02});
+        if (spinta > 0.12) sangue.schizza({t, p, u.vel + via * (2.3 * spinta) + V3{0, 0, 0.5 * spinta}, static_cast<float>(perde(u.corpo, l) * 60 / std::max(40.0, u.corpo.polso())), false, seme});
+    }
 }
 
 // Dieci volte al secondo ognuno guarda, ha paura, decide
@@ -256,6 +334,7 @@ void Scena::pensa() {
         if (dist < 900) u.guarda = mi.v->pos, u.interesse = 1;
         if (dist < 420 + static_cast<double>(u.seme % 160)) u.allarme = std::max(u.allarme, 5.0 + static_cast<double>(u.seme % 40) * 0.1), u.paura = std::max(u.paura, 0.45 + 0.4 * liscio(350, 80, dist));
         u.allarme = std::max(0.0, u.allarme - DT);
+        if (u.compito == Compito_t::barella || u.fare == Fare::portato) continue;
         if (u.mezzo >= 0) {   // dal camion si salta giù
             auto& m = mezzi[S(u.mezzo)];
             const Ruolo ru = m.posti[S(u.posto)].ruolo;
@@ -275,7 +354,8 @@ void Scena::pensa() {
             continue;
         }
         if (u.fare == Fare::salta) continue;
-        if (u.allarme > 0 && u.soccorso < 0) {   // fuori dalla strada, a terra; qualcuno spara
+        if (u.allarme > 0 && !u.riparato && u.nervi() > 0.12 && u.nervi() < 0.17 && u.paura > 0.4 && u.fare == Fare::fermo) { u.ha_meta = false; continue; }      // c'è chi resta impalato finché la paura non cala
+        if (u.allarme > 0 && u.soccorso < 0 && u.fare != Fare::supino) {   // fuori dalla strada, a terra; qualcuno spara
             if (!u.riparato) {
                 V3 asse{1, 0, 0};
                 if (u.drappello >= 0) asse = unita(drappelli[S(u.drappello)].a - drappelli[S(u.drappello)].da);
@@ -284,13 +364,13 @@ void Scena::pensa() {
                     for (const auto& m : mezzi)
                         if (norma(m.pos - u.pos) < 9) asse = m.q.ruota({1, 0, 0}), lato = punto(u.pos - m.pos, V3{-asse.y, asse.x, 0}) > 0 ? 1 : -1;
                 Casuale c(u.seme * 131 + static_cast<std::uint64_t>(t));
-                u.riparo = u.pos + V3{-asse.y, asse.x, 0} * (lato * c.uniforme(5, 13)) + asse * c.uniforme(-3, 3), u.riparo.z = terra(u.riparo);
+                u.riparo = u.pos + V3{-asse.y, asse.x, 0} * (lato * c.uniforme(5, 13) * (u.nervi() < 0.12 ? 3.5 : 1.0)) + asse * c.uniforme(-3, 3), u.riparo.z = terra(u.riparo);
                 u.meta = u.riparo, u.ha_meta = true, u.passo_voluto = c.uniforme(3.6, 4.8), u.riparato = true;
                 if (u.fare == Fare::a_terra || u.fare == Fare::spara) u.imposta(Fare::fermo, 0.5);
                 if (dist < 170) u.ha_meta = false;   // troppo tardi per correre: giù dove si è
             }
-            if (!u.ha_meta && u.fare != Fare::ferito && u.fare != Fare::striscia) {
-                const bool spara = u.ha_fucile && u.seme % 3 == 0 && dist < 520 && u.mani() > 0.6 && u.paura < 0.97;
+            if (!u.ha_meta && u.fare != Fare::ferito && u.fare != Fare::striscia && u.fare != Fare::supino) {
+                const bool spara = u.ha_fucile && u.nervi() > 0.62 && dist < 520 && u.mani() > 0.6 && u.paura < 0.97;
                 u.imposta(spara ? Fare::spara : Fare::a_terra, spara ? 0.6 : 0.45);
                 if (spara && u.attesa_colpo <= 0 && dist < 420 && u.posa.fucile) {
                     const bool it = italiana(u.divisa);
@@ -307,22 +387,24 @@ void Scena::pensa() {
             continue;
         }
         u.riparato = false;
+        if (u.compito == Compito_t::medicazione) { if (u.fare == Fare::a_terra || u.fare == Fare::spara) u.imposta(Fare::fermo, 0.9); continue; }
         if (u.soccorso >= 0) {   // medica finché serve
+            uomini[S(u.soccorso)].assistito = u.fare == Fare::soccorre;
             auto& f = uomini[S(u.soccorso)];
             const V3 c = f.centro();
             if (!f.corpo.vivo || (f.corpo.emorragia < 4e-4 && u.fare == Fare::soccorre)) {
-                f.fascia = std::max(f.fascia, 2.0), u.soccorso = -1, u.imposta(Fare::fermo, 0.6);
+                f.fascia = std::max(f.fascia, 2.0), f.assistito = false, u.soccorso = -1, u.imposta(Fare::fermo, 0.6);
             } else if (std::hypot(c.x - u.pos.x, c.y - u.pos.y) > 0.75) u.meta = c, u.ha_meta = u.fare != Fare::soccorre, u.passo_voluto = 3.0, u.imposta(Fare::fermo, 0.4);
-            else u.ha_meta = false, u.guarda = c, u.interesse = 1, u.prua = std::atan2(c.y - u.pos.y, c.x - u.pos.x), u.imposta(Fare::soccorre, 0.6), f.fascia = 7;
+            else u.ha_meta = false, u.guarda = f.corpo.lesioni.empty() ? c : f.ferita_dove(std::max(0, peggiore(f.corpo))), u.interesse = 1, u.prua = std::atan2(c.y - u.pos.y, c.x - u.pos.x), u.imposta(Fare::soccorre, 0.6), f.fascia = std::max(f.fascia, f.cura > 25 ? 7.0 : 3.0);
             continue;
         }
-        if (u.fare == Fare::ferito || u.fare == Fare::striscia) continue;
+        if (u.fare == Fare::ferito || u.fare == Fare::striscia || u.fare == Fare::supino) continue;
         if (u.cammina_bene() && u.mani() > 0.6) {   // qualcuno vicino sanguina e nessuno se ne occupa?
             double best = 32;
             int chi = -1;
             for (std::size_t j = 0; j < uomini.size(); ++j) {
                 const auto& f = uomini[j];
-                if (j == i || !f.corpo.vivo || f.corpo.emorragia < 8e-4 || f.mezzo >= 0 || italiana(f.divisa) != italiana(u.divisa) || (f.abile() && f.cammina_bene())) continue;
+                if (j == i || !f.corpo.vivo || f.corpo.emorragia < 8e-4 || f.mezzo >= 0 || f.fare == Fare::portato || italiana(f.divisa) != italiana(u.divisa) || (f.abile() && f.cammina_bene())) continue;
                 bool gia = false;
                 for (const auto& o : uomini) gia |= o.soccorso == static_cast<int>(j);
                 if (const double d = norma(f.centro() - u.pos); !gia && d < best) best = d, chi = static_cast<int>(j);

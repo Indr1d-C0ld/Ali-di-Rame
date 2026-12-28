@@ -24,9 +24,9 @@ Orecchio in_cabina(const Velivolo& v) {
 }  // namespace
 
 int main(int n, char** a) try {
-    if (n < 3) return std::fputs("ascolta <hanriot|albatros|cilindri|picchiata|planata|spari[:aereo]|segno|fanteria|cannoni|colpiti|secco|passaggio|flak|fuoco|bronzine|pala> <uscita.wav> [secondi]\n", stderr), 2;
+    if (n < 3) return std::fputs("ascolta <hanriot|albatros|cilindri|picchiata|planata|spari[:aereo]|segno|fanteria|cannoni|colpiti|secco|passaggio|flak|fuoco|bronzine|pala|ala|fortuna[:aereo]|acqua> <uscita.wav> [secondi]\n", stderr), 2;
     const std::string tutto = a[1], s = tutto.substr(0, tutto.find(':')), quale = tutto.find(':') == std::string::npos ? "hanriot_hd1" : tutto.substr(tutto.find(':') + 1);
-    if (!std::getenv("SENZA_CAMPIONI")) banca(Banca::leggi({KOTS_DATI "/suoni"}));
+    if (!std::getenv("SENZA_CAMPIONI")) { const char* dove = std::getenv("SUONI"); banca(Banca::leggi({dove ? dove : KOTS_DATI "/suoni"})); }
     const double durata = n > 3 ? std::atof(a[3]) : 8;
     const bool alb = s == "albatros" || s == "bronzine";
     Scena z(7);
@@ -70,6 +70,25 @@ int main(int n, char** a) try {
     else if (s == "fuoco") succede = [&](double t) { if (una(t, 1.5)) v.serbatoi[0].buchi.push_back({0.3, 9e-5}), v.incendia(v.serbatoi[0].parte, 0.4); };
     else if (s == "bronzine") succede = [&](double t) { if (una(t, 1)) v.motore.usura = 0.5; if (una(t, 4)) v.motore.usura = 0.83; if (una(t, 5)) v.motore.usura = 0.995; };
     else if (s == "pala") succede = [&](double t) { std::vector<Velivolo> via; if (una(t, 2)) v.spezza(v.id.pala[0], z.amb, via, "colpito"); for (auto& r : via) z.corpi.push_back(std::move(r)); };
+    else if (s == "ala") succede = [&](double t) {          // un'ala che se ne va a pezzi
+        std::vector<Velivolo> via;
+        int k = 0;
+        for (std::size_t i = 0; i < v.parti.size(); ++i) if (v.parti[i].tipo == Tipo::ala && v.parti[i].attiva && una(t, 1.5 + 1.2 * k++)) { v.spezza(static_cast<int>(i), z.amb, via, "colpita"); break; }
+        for (auto& x : via) z.corpi.push_back(std::move(x));
+    };
+    else if (s == "fortuna") {             // motore spento, troppo svelto e un'ala bassa: tocca, si trascina e si smonta. Si ascolta da sessanta metri
+        v.pos = {0, 0, 14}, v.q = Quat::assetto(0.22, -0.10, 0), v.vel = v.q.ruota({38, 0, 0});
+        mano = [](Comandi& c, double) { c = {}, c.contatto = false; };
+        orecchio = [&] { Orecchio o; o.pos = {90, 40, 1.7}; return o; };
+    }
+    else if (s == "acqua") {               // una raffica nel fiume, poi una bomba da dodici chili [la scena mette l'acqua dove cadono]
+        orecchio = [&] { Orecchio o; o.pos = {180, 45, 1.7}; return o; };
+        succede = [&](double t) {
+            const Bagnato fiume{Bagnato::Che::acqua, 1.5, 0.3, 1e9, 0};
+            if (t > 0.5 && t < 1.6 && std::fmod(t, 0.12) < 1 / 60.0) { Impatto i; i.t = z.t, i.p = {180 + 6 * t, 0, 0}, i.seme = z.caso.prossimo(), i.su = Impatto::Su::acqua, i.sotto = fiume; z.impatti.push_back(i); }
+            if (una(t, 3)) { Botto b; b.t = z.t, b.p = {190, -60, 0}, b.kg = 4, b.seme = z.caso.prossimo(), b.su = fiume; z.botti.push_back(b); }
+        };
+    }
     else if (s != "hanriot" && s != "albatros") return std::fputs("scena sconosciuta\n", stderr), 2;
 
     Ascolto regia;

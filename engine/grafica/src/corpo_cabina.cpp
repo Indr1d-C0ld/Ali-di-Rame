@@ -1,3 +1,6 @@
+#include "nucleo/anatomia.hpp"
+#include "nucleo/uomo.hpp"
+#include "grafica/figura.hpp"
 #include "grafica/corpo_cabina.hpp"
 
 #include <algorithm>
@@ -571,6 +574,9 @@ void CorpoInCabina::disegna(Pittore& p, const Velivolo& v, const Mani& m, int dx
         for (std::size_t k = suoi; k < pezzi_.size(); ++k)
             for (auto& a : pezzi_[k].st) a.c.y -= accanto_;
     }
+    if (u.persi && ferite_viste >= 2)              // una mano che non c'è più non si disegna: resta la manica
+        for (int l = 0; l < 2; ++l)
+            if (perduto(u, Membro::mano, l ? -1 : 1)) std::erase_if(pezzi_, [&](const Pezzo& q) { return q.arto == 2 + l; });
     V3 sole = v.q.inversa(p.sole());
     if (volto_ != 0) {                 // chi si volta vede anche il proprio petto; poi tutto gira attorno agli occhi
         if (u.presente) {
@@ -598,22 +604,27 @@ void CorpoInCabina::disegna(Pittore& p, const Velivolo& v, const Pilota& u, int 
     dipingi(p, v, u, p.occhio().q.inversa(p.sole()), dx, dy, p.diretta, nullptr, 0, 0, 0);
 }
 
-void CorpoInCabina::ferite_di(const Velivolo& v, const Pilota& u, int posto) {
-    for (const auto& c : v.parti) {   // ferite: dove il corpo è stato colpito il panno è bucato, e attorno si allarga la macchia
-        if (c.tipo != Tipo::corpo || c.posto != posto || c.fori.empty()) continue;
-        const double esce = std::min(3.0, 5.0 - u.sangue);
-        for (const auto& f : c.fori) {
-            const double w = 0.5 + 0.3 * static_cast<double>(f.w), g = 0.05 + 0.13 * static_cast<double>(f.v), r = 0.013 + 0.011 * esce;
-            switch (c.membro) {
-                case Membro::braccio: tacche_.push_back({c.lato, 0.10 + 0.17 * w, g, r, true}); break;
-                case Membro::avambraccio: tacche_.push_back({c.lato, 0.30 + 0.12 * w, g, r, true}); break;
-                case Membro::mano: tacche_.push_back({2 + c.lato, 0.030 + 0.03 * w, g, 0.7 * r, true}); break;
-                case Membro::coscia: tacche_.push_back({4 + c.lato, 0.16 + 0.16 * w, g, 1.25 * r, true}); break;
-                case Membro::gamba: tacche_.push_back({6 + c.lato, 0.05 + 0.12 * w, g, r, true}); break;
-                default: break;
-            }
+void CorpoInCabina::ferite_di(const Velivolo&, const Pilota& u, int) {
+    if (ferite_viste == 0) return;
+    int n = 0;
+    double grembo = 0;
+    for (const auto& m : macchie_di(u)) {        // dove il corpo è stato colpito il panno è bucato, e attorno si allarga la macchia
+        // il punto lungo l'arto è quello vero; attorno si tiene dalla parte che chi guarda può vedere
+        const double g = 0.05 + 0.13 * trama(m.giro * 3 + n, m.t * 7, 353), r = std::clamp(m.r, 0.008, 0.075);
+        const int l = m.lato < 0 ? 1 : 0;
+        const bool foro = ++n < 9;
+        switch (m.membro) {
+            case Membro::braccio: tacche_.push_back({l, 0.02 + 0.26 * m.t, g, r, foro}); break;
+            case Membro::avambraccio: tacche_.push_back({l, 0.30 + 0.20 * m.t, g, r, foro}); break;
+            case Membro::mano: tacche_.push_back({2 + l, 0.030 + 0.03 * m.t, g, std::min(0.05, r), foro}); break;
+            case Membro::coscia: tacche_.push_back({4 + l, 0.10 + 0.30 * m.t, g, r, foro}); break;
+            case Membro::gamba: tacche_.push_back({6 + l, 0.05 + 0.18 * m.t, g, std::min(r, 0.045), foro}); break;
+            case Membro::testa: case Membro::collo: case Membro::torace: case Membro::addome: grembo += r; break;
+            default: break;
         }
     }
+    if (grembo > 0.06)                           // dal viso e dal petto cola in grembo
+        for (int l = 0; l < 2; ++l) tacche_.push_back({4 + l, 0.10 + 0.04 * l, l ? 0.20 : 0.05, std::min(0.10, 0.5 * grembo), false});
 }
 
 void CorpoInCabina::dipingi(Pittore& p, const Velivolo& v, const Pilota& u, V3 sole, int dx, int dy, double chiaro, const std::vector<std::uint8_t>* pieno, int margine, int largo, int alto) {
@@ -777,8 +788,8 @@ void CorpoInCabina::dipingi(Pittore& p, const Velivolo& v, const Pilota& u, V3 s
                         if (w.arto != q.arto || (q.arto % 20 >= 2 && q.arto % 20 < 4 && !q.pieghe)) continue;
                         // la macchia cola lungo l'arto, sfrangiata; il panno intriso è quasi nero, il rosso si indovina
                         const double du = uu - w.u, dg = std::remainder(g - w.g, 1.0) * q.giro, d = std::hypot(du * (du > 0 ? 0.50 : 1.15), dg), bordo = w.r * (0.25 + 1.45 * trama(uu * 26 + w.u * 90, g * q.giro * 34, 341));
-                        if (d < 0.0036) r = NERO, alb = -0.40, lucido = stretto = 0, tondo = 0.3;
-                        else if (d < 0.0068 && trama(uu * 190, g * q.giro * 190, 343) > 0.50) r = q.roba == Roba::panno ? TELA : CUOIO, alb = -0.02;   // qualche brandello di fodera
+                        if (w.foro && d < 0.0036) r = NERO, alb = -0.40, lucido = stretto = 0, tondo = 0.3;
+                        else if (w.foro && d < 0.0068 && trama(uu * 190, g * q.giro * 190, 343) > 0.50) r = q.roba == Roba::panno ? TELA : CUOIO, alb = -0.02;   // qualche brandello di fodera
                         else if (d < bordo) {
                             scuro_ = 0.5, filo = 0, lucido = 0, stretto = 0.12, alb = -0.06 + 0.05 * grano;
                             if (retino(x, y) < 0.42 + 0.25 * trama(uu * 60, g * q.giro * 60, 347)) r = ROSSO;

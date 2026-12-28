@@ -46,6 +46,7 @@ constexpr Tastiera::Riga RIGHE[]{
     {"aiuto", "elenco dei tasti", "si accende e si spegne", 4, lettera('h'), 'h'},
     {"da_capo", "si ricomincia", "la stessa sortita dall'inizio, dove si può", 4, lettera('r'), 'r'},
     {"pausa", "pausa", "ferma il volo; lo fa anche Esc", 4, 72, 0},
+    {"raggi", "sezione a raggi X", "che cosa hanno attraversato i vostri colpi: si accende e si spegne", 4, 66, '^'},
     {"tempo", "cambia il tempo", "sereno, nuvole, pioggia, neve", 5, lettera('m'), 'm'},
     {"avversario", "cambia avversario", "da nessuno all'asso", 5, lettera('b'), 'b'},
     {"dal_campo", "si parte dal campo", "davanti alle tende, a motore spento", 5, lettera('f'), 'f'},

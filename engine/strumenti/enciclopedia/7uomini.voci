@@ -143,7 +143,7 @@ D: Parti del corpo | testa, collo, torace, addome, braccia, gambe | C
 D: Sangue | circa cinque litri | F
 V: uomo | pilota_it |  | Nel simulatore ogni parte è un corpo a sé, con il suo peso e il suo compito.
 V: cabina | hanriot_hd1 |  | Quello che vede chi è a bordo.
-R: pilota_it pilota_au osservatore paracadute duello
+R: ferite pilota_it pilota_au osservatore paracadute duello
 F: mod doss
 # 
 Nessuno qui ha punti vita. Un colpo entra in una parte precisa, con una certa energia, e fa quello che può fare lì.
@@ -227,4 +227,42 @@ Di Baracca si racconta che parlava coi prigionieri e che volò senza sparare per
 # Nel simulatore
 C'è chi lascia andare, chi segue giù senza sparare per esserne sicuro, chi continua. Contano il carattere, un compagno appena perduto, una mischia troppo lunga. Vale per nemici e compagni, e con le stesse regole: anche voi potete essere lasciati andare, o no.
 Se chi cadeva si riprende, si ricomincia.
+
+@@ condotta_a_terra | Sotto le raffiche | CHE COSA FA CHI STA A TERRA | Uomini | 92
+D: Portaferiti di un battaglione britannico | 16, fino a 32 in azione | F
+D: Feriti che vanno indietro da soli | quattro su dieci | F
+D: Il plotone spara in aria, qui | sotto i 480 metri | S
+D: Barelle in giro insieme, qui | al massimo quattro | S
+V: uomo | fante_au |  | Ogni uomo ha i suoi nervi: c'è chi mira e chi scappa.
+R: ferite colonna fante_it fante_au ospedale_da_campo ambulanza
+F: z32 z33 z34 doss
+# 
+Un plotone mitragliato lascia la strada e si stende. Qualcuno spara in aria: contro un aereo basso si contava su fucili e mitragliatrici, più per il morale che per l'effetto.
+# I feriti
+Appena si può, un compagno si alza, preme sulla ferita, stringe il laccio. Chi cammina va da solo verso le retrovie. Per gli altri arrivano in due con la barella: caricano, camminano piano, posano se l'aereo torna.
+# La colonna
+Passato il pericolo i sani tornano al loro posto e la colonna riparte, con i vuoti nelle file. Se le perdite sono troppe resta dov'è.
+# Ai pezzi
+Se le pallottole battono la piazzola, i serventi stanno giù e il cannone tace per qualche secondo. Non serve colpirli per farli smettere, ma dopo ricominciano.
+
+@@ ferite | Che cosa fanno le armi | PALLOTTOLE, SCHEGGE, SCOPPIO | Uomini | 91
+D: Ferite curate dai britannici: granate e bombarde | 58,5 % | F
+D: Pallottole | 39,0 % | F
+D: Bombe e bombe a mano | 2,2 % | F
+D: Baionetta | 0,3 % | F
+D: Sangue di un uomo | circa cinque litri | F
+D: Si perdono i sensi | oltre il 40 % di sangue perduto | F
+V: uomo | fante_it |  | Ossa, organi e vasi stanno dove stanno: conta dove passa il colpo.
+R: corpo condotta_a_terra ordinaria schegge bestie rapporto
+F: z35 z36 z37 doss mod
+# 
+Una pallottola non toglie punti: attraversa. Qui ogni corpo ha scheletro, organi, vasi e muscoli, e ogni colpo fa quello che trova sulla sua strada. Vale per chi vola e per chi sta a terra, colpito da voi o da altri.
+# Pallottole
+Le pallottole a punta tonda, come quella italiana da 6,5, passano dritte: spesso il foro è piccolo e ci si salva, anche con un polmone preso. Quelle a punta aguzza si rovesciano prima, e aprono di più. Un osso o una grossa arteria cambiano tutto.
+# Schegge e scoppio
+Più di metà delle ferite di quella guerra venne dalle granate. Una scheggia è irregolare, strappa e porta dentro stoffa e terra. Vicino allo scoppio l'aria basta a rompere i timpani e, più vicino ancora, i polmoni. Solo lì, o con una scheggia grossa, si perde un arto.
+# Il sangue
+Esce secondo il vaso e la pressione, inzuppa il panno, gocciola, fa pozza, poi scurisce. Se è ferito chi sta in abitacolo, il vento lo tira all'indietro sulla fiancata. Un laccio stretto in tempo salva chi ha un'arteria aperta in un braccio o in una gamba.
+# La sezione a raggi X
+Quando colpite, in un angolo appare il bersaglio in trasparenza, con la strada del colpo e quello che ha toccato. F9 la accende e la spegne. Nel rapporto si rivedono tutte. Nelle impostazioni si sceglie anche quanto si vede delle ferite.
 

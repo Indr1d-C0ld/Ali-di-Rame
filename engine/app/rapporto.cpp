@@ -277,6 +277,13 @@ void Rapporto::premi(Tasto k) {
             case Tasto::foglio: case Tasto::pausa: foto_->chiudi(); break;
             default: break;
         }
+    if (k == Tasto::raggi && !raggi_.empty()) {    // la pagina, poi un ferito dopo l'altro
+        const int qui = r_.missione.c_e() ? 4 : 3, quanti = static_cast<int>(raggi_[S(lastra_)].corpi.size());
+        if (foglio_ != qui) foglio_ = qui, scegli_lastra(lastra_);
+        else if (quanti > 1) ferito_ = (ferito_ + 1) % quanti, lastra_da_ = vero_;
+        return;
+    }
+    if (pagina() == 3 && (k == Tasto::avanti || k == Tasto::indietro)) return scegli_lastra(lastra_ + (k == Tasto::avanti ? 1 : -1));
     switch (k) {
         case Tasto::pausa:
             if (t_ >= r_.da() + r_.durata() - 1e-3) vai(r_.da()), scelto_ = -1, moto_ = true;
@@ -305,8 +312,28 @@ void Rapporto::premi(Tasto k) {
         case Tasto::lontano: vicino_ = std::max(vicino_ - 1, -1), inquadra(); break;
         case Tasto::capo: scelto_ = -1, vai(r_.da()); break;
         case Tasto::fine: scelto_ = -1, vai(r_.da() + r_.durata()); break;
-        case Tasto::lastre: break;
+        case Tasto::lastre: case Tasto::raggi: break;
     }
+}
+
+void Rapporto::raggi(std::vector<Radiografia> x, std::map<std::string, Sagoma> s, SezioneX::Quanto q) {
+    if (q == SezioneX::Quanto::macchine) std::erase_if(x, [](const Radiografia& r) { return r.che >= Radiografia::Che::uomo; });
+    raggi_ = std::move(x), sagome_ = std::move(s), quanto_ = q, lastra_ = 0;
+}
+void Rapporto::scegli_lastra(int k) {
+    if (raggi_.empty()) return;
+    lastra_ = std::clamp(k, 0, static_cast<int>(raggi_.size()) - 1), ferito_ = 0, lastra_da_ = vero_, scelto_ = -1, moto_ = false;
+    vai(raggi_[S(lastra_)].ultimo), rumore(Specie::carta, 0.25);
+}
+// Sul tavolo luminoso: la macchina a sinistra, chi c'era dentro a destra
+void Rapporto::disegna_raggi(Tela& t) {
+    const auto& x = raggi_[S(lastra_)];
+    const double eta = vero_ - lastra_da_;
+    const bool corpo = quanto_ == SezioneX::Quanto::tutto && !x.corpi.empty(), macchina = x.che < Radiografia::Che::uomo && sagome_.contains(x.nome);
+    ombra(t, LUCE, 4, 4), t.rettangolo_pieno(LUCE.x, LUCE.y, LUCE.w, LUCE.h, NERO.in(1));
+    const int lui = !corpo ? 0 : macchina ? 236 : 330, sua = LUCE.w - 8 - (lui ? lui + 6 : 0);
+    if (macchina) sezione_.disegna(t, {LUCE.x + 4, LUCE.y + 4, sua, LUCE.h - 8}, x, &sagome_.at(x.nome), pal_, quanto_, eta);
+    if (corpo) sezione_corpo_.disegna(t, {macchina ? LUCE.x + LUCE.w - 4 - lui : LUCE.x + (LUCE.w - lui) / 2, LUCE.y + 4, lui, LUCE.h - 8}, x, nullptr, pal_, quanto_, eta, std::min(ferito_, static_cast<int>(x.corpi.size()) - 1));
 }
 
 int Rapporto::provino_largo() const { return r_.missione.lastre.size() > 12 ? 30 : 42; }
@@ -337,6 +364,12 @@ void Rapporto::clicca(int x, int y) {
     if (pagina() == 2 && in(FOGLIO)) {                        // l'album
         const int prima = std::max(0, std::min(static_cast<int>(r_.momenti.size()) - 11, scelto_ - 5)), k = prima + (y - FOGLIO.y - 26) / 20;
         if (y >= FOGLIO.y + 26 && k < static_cast<int>(r_.momenti.size())) scelto_ = k, cartolina_da_ = vero_, vai(r_.momenti[S(k)].t - 2.0);
+        return;
+    }
+    if (pagina() == 3) {
+        const int prima = std::max(0, std::min(static_cast<int>(raggi_.size()) - 11, lastra_ - 5)), k = prima + (y - FOGLIO.y - 26) / 20;
+        if (in(FOGLIO) && y >= FOGLIO.y + 26 && k < static_cast<int>(raggi_.size())) scegli_lastra(k);
+        else if (in(LUCE)) premi(Tasto::raggi);
         return;
     }
     for (const auto& q : riquadri_)
@@ -837,7 +870,7 @@ void Rapporto::disegna_vivo(Tela& t) {      // l'aereo in quell'istante, coi pez
 void Rapporto::disegna_foglio(Tela& t) {
     const auto& s = r_.somma;
     const std::uint8_t ink = NERO.in(1), grigio = CUOIO.in(2);
-    static const char* const LINGUE[]{"Missione", "Rapporto", "Telemetria", "Momenti"};
+    static const char* const LINGUE[]{"Missione", "Rapporto", "Telemetria", "Momenti", "Raggi X"};
     const int quanti = fogli(), foglio = pagina();
     for (int k = 0; k < quanti; ++k) {   // le linguette
         const int x = FOGLIO.x + k * FOGLIO.w / quanti, w = FOGLIO.w / quanti;
@@ -846,7 +879,7 @@ void Rapporto::disegna_foglio(Tela& t) {
                 for (int i = x + 1; i < x + w - 1; ++i) t.pixel(i, y, tono(TELA, 0.62, i, y));
         t.linea_verticale(x + w - 1, FOGLIO.y + 1, FOGLIO.y + 16, grigio);
         if (k != foglio_) t.linea_orizzontale(x, x + w - 1, FOGLIO.y + 16, grigio);
-        testo(t, piccolo_, x + w / 2, FOGLIO.y + 5, LINGUE[k + 4 - quanti], k == foglio_ ? ink : grigio, Allinea::centro);
+        testo(t, piccolo_, x + w / 2, FOGLIO.y + 5, LINGUE[k + (r_.missione.c_e() ? 0 : 1)], k == foglio_ ? ink : grigio, Allinea::centro);
     }
     const int x0 = FOGLIO.x + 10, x1 = FOGLIO.x + FOGLIO.w - 10;
     int y = FOGLIO.y + 24;
@@ -930,6 +963,17 @@ void Rapporto::disegna_foglio(Tela& t) {
             t.linea_verticale(qui, base - alto - 1, base, ROSSO.in(4));
             y += H;
         }
+    } else if (foglio == 3) {          // i colpi a segno, uno per riga: chi, quando, e il guaio peggiore
+        const int n = static_cast<int>(raggi_.size()), prima = std::max(0, std::min(n - 11, lastra_ - 5));
+        y += 2;
+        for (int k = prima; k < std::min(n, prima + 11); ++k, y += 20) {
+            const auto& x = raggi_[S(k)];
+            const bool questa = k == lastra_, corpo_solo = x.che >= Radiografia::Che::uomo;
+            if (questa) t.rettangolo_pieno(x0 - 5, y - 3, x1 - x0 + 10, 19, TELA.in(7));
+            const auto q = SezioneX::righe(x, corpo_solo && quanto_ == SezioneX::Quanto::tutto ? 0 : -1);
+            testo(t, piccolo_, x0, y - 1, taglia(piccolo_, x.nome, 190), ink), testo(t, piccolo_, x1, y - 1, r_.ora(x.t), grigio, Allinea::destra);
+            testo(t, piccolo_, x0, y + 8, taglia(piccolo_, (x.colpi == 1 ? "un colpo" : std::to_string(x.colpi) + " colpi") + (q.empty() ? "" : ": " + q.front()), x1 - x0), std::any_of(x.corpi.begin(), x.corpi.end(), [](const Radiografia::Corpo& w) { return w.morto; }) ? ROSSO.in(2) : grigio);
+        }
     } else {
         const int n = static_cast<int>(r_.momenti.size()), prima = std::max(0, std::min(n - 11, scelto_ - 5));
         y += 2;
@@ -996,6 +1040,10 @@ void Rapporto::disegna(Tela& t) {
     for (int y = CARTA.y + CARTA.h - 27; y < CARTA.y + CARTA.h - 6; ++y) std::memcpy(t.riga(y) + CARTA.x + 6, carta_.riga(y) + CARTA.x + 6, 118);   // la scala resta leggibile
     if (sul_tavolo()) {
         disegna_vivo(t), disegna_foglio(t), disegna_tempo(t), foto_->disegna(t, LUCE, medio_, piccolo_, macchina_);
+        return;
+    }
+    if (pagina() == 3) {
+        disegna_vivo(t), disegna_foglio(t), disegna_tempo(t), disegna_raggi(t);
         return;
     }
     disegna_riquadri(t), disegna_vivo(t), disegna_foglio(t), disegna_tempo(t), disegna_cartolina(t);

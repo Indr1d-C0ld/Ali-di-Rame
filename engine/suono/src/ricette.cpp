@@ -93,6 +93,9 @@ Ricetta ricetta(const Impulso& i) {
             r.grani = 8 + static_cast<int>(16 * g), r.ogni = 0.022f, r.calano = 0.90f;
             modi({{f, 0.055f, 0.8f}, {2.76f * f, 0.030f, 0.6f}, {5.40f * f, 0.016f, 0.5f}, {fra(700, 1100), 0.012f, 0.5f}, {fra(1700, 2600), 0.008f, 0.4f}});
             break;
+        case Specie::strappo:          // un lembo di tela che si apre lungo le cuciture
+            r.soffio = 0.7f, r.sale = 0.01f, r.scende = 0.12f + 0.15f * g, r.basso = 900, r.alto = 7000, r.grani = 10, r.ogni = 0.02f, r.calano = 0.9f;
+            break;
         case Specie::fune:             // il cavo teso che si strappa: la frusta, e la nota che muore
             r.onda = 0.5f, r.durata = 0.0003f, r.soffio = 0.45f, r.scende = 0.010f, r.basso = 1800, r.alto = 12000;
             modi({{f, 0.24f, 0.40f}, {2.003f * f, 0.17f, 0.40f}, {3.01f * f, 0.12f, 0.35f}, {4.03f * f, 0.09f, 0.30f}, {6.09f * f, 0.05f, 0.25f}, {9.2f * f, 0.03f, 0.2f}});
@@ -168,6 +171,8 @@ Impasto impasto(const Impulso& i, const Banca* b) {
         static constexpr double DI[]{190, 260, 700};
         return metti(b->materia(m), std::clamp(std::pow(nota / DI[static_cast<std::size_t>(m)], 0.7), 0.5, 1.9) * storto(0.05), forte, cupo);
     };
+    using Fatto = Banca::Fatto;
+    const double grande = std::clamp(static_cast<double>(i.grande), 0.0, 1.0);
     switch (i.specie) {
         case Specie::bocca: {
             if (!a) break;
@@ -182,13 +187,39 @@ Impasto impasto(const Impulso& i, const Banca* b) {
         case Specie::cannone: if (metti(b->boato(), 0.92 * storto(0.10), 0.85, 6000)) metti(a ? a->largo : niente, 0.55 * storto(0.05), 0.30, 2500), r.vecchia = 0.45f; break;
         case Specie::scoppio: if (metti(b->boato(), std::clamp(1.10 * std::pow(0.004 / std::max(5e-4, static_cast<double>(i.durata)), 0.25), 0.6, 1.5) * storto(0.12), 0.85, 5000)) r.vecchia = 0.5f; break;
         case Specie::shrapnel: if (metti(b->boato(), 2.1 * storto(0.12), 0.8, 9000)) r.vecchia = 0.5f; break;
-        // il colpo che ci entra in casa: il materiale, e la botta che arriva per il sedile
-        case Specie::tela: if (materia(Pasta::tela, i.f, 1)) { r.vecchia = 0.25f; if (i.addosso) metti(vicino, 1.45 * storto(0.12), 0.55, 1900); } break;
-        case Specie::legno: if (materia(Pasta::legno, i.f, 1)) { r.vecchia = 0.25f; if (i.addosso) metti(vicino, 1.25 * storto(0.12), 0.65, 1500); } break;
-        case Specie::metallo: if (materia(Pasta::metallo, i.f, 0.9)) { r.vecchia = 0.3f; if (i.addosso) metti(vicino, 1.7 * storto(0.12), 0.7, 4200); } break;
-        case Specie::liquido: if (materia(Pasta::metallo, 0.6 * i.f, 0.5, 2200)) { r.vecchia = 0.9f; if (i.addosso) metti(vicino, 0.9 * storto(0.1), 0.45, 800); } break;
-        case Specie::schianto: if (metti(b->materia(Pasta::legno), 0.55 * storto(0.12), 0.8)) metti(b->materia(Pasta::legno), 0.85 * storto(0.15), 0.6, 20000, 0.018 + 0.03 * i.grande), metti(b->materia(Pasta::legno), 0.7 * storto(0.15), 0.45, 20000, 0.06 + 0.07 * i.grande), r.vecchia = 0.7f; break;
-        case Specie::segno: if (materia(i.materia, 0.7 * i.f, 1, i.materia == Pasta::metallo ? 5200 : 3400)) metti(vicino, 0.8 * storto(0.1), 0.5, 700), r.vecchia = 0; break;
+        // il colpo che ci entra in casa: il materiale, e la botta che arriva per il sedile. Di calcolato non resta niente: si sentiva
+        case Specie::tela: if (materia(Pasta::tela, i.f, 1)) { r.vecchia = 0; if (i.addosso) metti(vicino, 1.45 * storto(0.12), 0.45, 1500); } break;
+        case Specie::legno: if (materia(Pasta::legno, i.f, 1)) { r.vecchia = 0; if (i.addosso) metti(vicino, 1.25 * storto(0.12), 0.50, 1200); } break;
+        case Specie::metallo: if (materia(Pasta::metallo, i.f, 0.95)) { r.vecchia = 0; if (i.addosso) metti(vicino, 1.7 * storto(0.12), 0.55, 3000); } break;
+        case Specie::liquido: if (materia(Pasta::metallo, 0.6 * i.f, 0.7, 2600)) { r.vecchia = metti(b->fatto(Fatto::goccia), 0.7 * storto(0.12), 0.5, 2500, 0.02) ? 0.0f : 0.9f; if (i.addosso) metti(vicino, 0.9 * storto(0.1), 0.45, 800); } break;
+        case Specie::segno: if (materia(i.materia, 0.7 * i.f, 1, i.materia == Pasta::metallo ? 5200 : 3800)) metti(vicino, 0.8 * storto(0.1), 0.45, 700), r.vecchia = 0; break;
+        // i pezzi che cedono: grandi, più bassi e più lunghi
+        case Specie::schianto:
+            if (metti(b->fatto(Fatto::schianto), (1.25 - 0.45 * grande) * storto(0.10), 1.25)) {
+                r.vecchia = 0;
+                metti(b->materia(Pasta::legno), 0.7 * storto(0.12), 0.45, 20000, 0.03 + 0.08 * grande * storto(0.5));
+                if (grande > 0.4) metti(b->fatto(Fatto::schianto), 0.85 * storto(0.15), 0.55 * grande, 20000, 0.12 + 0.20 * grande * storto(0.4));
+            }
+            break;
+        case Specie::strappo: if (metti(b->fatto(Fatto::strappo), (1.15 - 0.3 * grande) * storto(0.10), 1)) r.vecchia = 0; break;
+        case Specie::fune: if (metti(b->fatto(Fatto::rametto), 1.5 * storto(0.15), 0.8)) metti(b->materia(Pasta::metallo), 1.4 * storto(0.15), 0.35), r.vecchia = 0.45f; break;      // la nota del cavo resta calcolata: dipende dal tiro
+        case Specie::scricchiolio: if (metti(b->fatto(Fatto::rametto), 0.8 * storto(0.2), 1)) metti(b->fatto(Fatto::rametto), 0.65 * storto(0.2), 0.6, 20000, c.uniforme(0.03, 0.12)), r.vecchia = 0; break;
+        // la terra e l'acqua
+        case Specie::tonfo:
+            if (metti(b->fatto(Fatto::tonfo), (1.2 - 0.45 * grande) * storto(0.08), 1.4)) {
+                r.vecchia = 0.25f;                      // il fondo che si sente nella schiena resta quello della fisica
+                if (grande > 0.30) metti(b->fatto(Fatto::schianto), storto(0.15), 0.75 * grande, 20000, c.uniforme(0.02, 0.07));
+                if (grande > 0.45) metti(b->fatto(Fatto::lamiera), 0.85 * storto(0.15), 0.55 * grande, 9000, c.uniforme(0.06, 0.18));
+                if (grande > 0.55) metti(b->fatto(Fatto::strappo), 0.9 * storto(0.12), 0.45 * grande, 20000, c.uniforme(0.10, 0.25));
+            }
+            break;
+        case Specie::zolla: if (metti(b->fatto(Fatto::terra), storto(0.18), 1)) r.vecchia = 0.15f; break;
+        case Specie::spruzzo:
+            if (metti(b->fatto(i.grande < 0.2f ? Fatto::goccia : Fatto::acqua), (1.2 - 0.45 * grande) * storto(0.12), 1)) {
+                r.vecchia = i.grande < 0.2f ? 0.0f : 0.15f;
+                if (grande > 0.6) metti(b->fatto(Fatto::acqua), 0.65 * storto(0.1), 0.6, 4000, 0.15);
+            }
+            break;
         default: break;
     }
     return r;

@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Prepara data/suoni/ dalla «Free Firearm Sound Library» (Still North Media, CC0 1.0).
+"""Prepara data/suoni/ da due raccolte CC0: la «Free Firearm Sound Library» (Still North Media) e BigSoundBank (Joseph Sardin).
 
-    python3 tools/suoni.py "tools/deps/spari/originale/Prepared SFX Library" data/suoni
+    python3 tools/suoni.py "tools/deps/spari/originale/Prepared SFX Library" tools/deps/colpi data/suoni
 
 vicino_*  il colpo da pochi metri, asciutto: Mosin-Nagant, Arisaka, Marlin, SKS, Tikka, M1917
 largo_*   lo stesso colpo di lato, con l'aria e gli alberi attorno
 boato_*   fucili a canna liscia, molto rallentati: la grana di un cannone e di uno scoppio. Non sono cannoni veri
-tela_*, legno_*, metallo_*  una palla che entra: calcolati, con decine di modi e di schegge. Nessuno li ha registrati
+tela_*, legno_*, metallo_*, terra_*, goccia_*             una palla che entra
+strappo_*, schianto_*, lamiera_*, tonfo_*, rametto_*, acqua_*   pezzi che cedono, atterraggi di fortuna, scoppi nell'acqua
+
+Nessuno ha registrato palle in un biplano, né biplani che cadono: sono stoffa strappata, asce, rami, latta, lamiere, una sedia, un tuffo.
+Le riprese di BigSoundBank si scaricano a mano (il sito non vuole che lo faccia un programma): i numeri sono in LICENZA.txt.
 """
 import sys
 from pathlib import Path
@@ -91,48 +95,115 @@ def registrati(radice, dove, lista, nome, dura, sfuma, lento=1.0):
     return tutti
 
 
-def impatto(c, materia):
-    """Una palla che entra, a una nota di riferimento; il gioco la sposta secondo il pezzo colpito."""
-    n = int(SR * dict(tela=0.16, legno=0.30, metallo=0.42)[materia])
-    t = np.arange(n) / SR
-    y = np.zeros(n)
-    rumore = lambda a, b, dura, da=0.0: np.where(t >= da, np.exp(-(t - da).clip(0) / dura), 0) * signal.sosfilt(signal.butter(2, [a, b], "band", fs=SR, output="sos"), c.normal(size=n)) * np.sqrt(8000 / (b - a))
-    def modi(f0, rapporti, dura, forza, da=0.0, piega=0.0):
-        for r in rapporti:
-            f, d = f0 * r * c.uniform(0.985, 1.015), dura / r ** 0.75 * c.uniform(0.7, 1.3)
-            if f < 16000:
-                u = (t - da).clip(0)
-                y[:] += np.where(t >= da, forza * c.uniform(0.4, 1.0) / r ** 0.35 * np.exp(-u / d) * np.sin(2 * np.pi * f * (u + piega * d * (1 - np.exp(-u / d))) + c.uniform(0, 6.3)), 0)
-    if materia == "tela":            # il tamburo teso cede in un punto: schiaffo, nota che cala, il lembo che sbatte
-        y += 1.1 * rumore(900, 7000, c.uniform(0.0025, 0.0045))
-        modi(190, [1, 1.59, 2.14, 2.30, 2.65, 2.92, 3.16, 3.5, 4.06, 4.6, 5.13], 0.030, 0.40, piega=0.25)
-        for k in range(c.integers(3, 7)):
-            y += c.uniform(0.10, 0.28) * 0.75 ** k * rumore(1200, 5200, 0.0022, 0.012 + 0.016 * k + c.uniform(0, 0.006))
-    elif materia == "legno":         # la fibra si apre: uno schianto, poi tanti piccoli
-        y += 0.9 * rumore(1200, 9000, 0.0028)
-        modi(260, [1, 2.76, 5.40, 8.93, 13.3, 1.45, 3.7, 6.6], 0.026, 0.55)
-        for _ in range(c.integers(9, 20)):
-            da = 0.004 + c.exponential(0.030)
-            y += c.uniform(0.08, 0.42) * np.exp(-da / 0.07) * rumore(c.uniform(700, 2500), c.uniform(4500, 12000), c.uniform(0.0006, 0.0022), da)
-            modi(c.uniform(700, 2600), [1, 2.7], 0.005, 0.16 * np.exp(-da / 0.06), da)
-    else:                            # la lamiera e la ghisa: tante note che battono fra loro, e un attimo di stridio
-        y += 0.8 * rumore(2500, 14000, 0.0016)
-        modi(700, [1, 1.013, 1.52, 2.09, 2.83, 2.87, 3.6, 4.3, 5.42, 5.47, 6.8, 7.9, 9.4, 11.2, 13.6, 16.1], 0.075, 0.30)
-        y += 0.22 * rumore(3500, 9500, c.uniform(0.012, 0.03), 0.001)
-    y[-int(0.03 * SR):] *= np.linspace(1, 0, int(0.03 * SR))
+# --- i colpi a segno, le rotture e gli schianti: BigSoundBank, CC0. (numero, secondo) di ogni attacco
+STRAPPI = [(13, t) for t in (0.13, 0.52, 0.85, 1.88, 2.26, 2.58, 6.84)]
+RAMETTI = [(1300, 0.18), (1299, 3.74), (1299, 1.13), (1299, 0.25), (1299, 1.98), (1299, 3.96), (1299, 2.78), (1300, 0.90), (1300, 0.47), (1299, 1.63)]
+CEPPO = [(705, t) for t in (5.73, 7.46, 9.24, 10.97, 12.68, 14.47, 16.19, 17.93, 19.71, 21.53, 23.37)]
+ASCIA = [(536, t) for t in (0.16, 2.42, 4.71, 7.01, 9.07, 11.22, 13.43, 15.59, 17.62)]
+CHIODO = [(5, t) for t in (2.83, 3.39, 3.99, 4.62, 5.24, 5.88, 6.50, 7.16, 8.45, 9.08, 9.71)]
+PALA = [(1084, t) for t in (0.19, 3.24, 6.94, 10.40, 13.76, 17.18, 23.64)]
+LATTA = [(246, 0.01), (246, 0.45), (246, 0.67), (246, 0.84)]
+LAMIERE = [(1776, 0.07), (1771, 0.06), (1774, 0.12), (235, 0.01), (1776, 0.30), (1774, 0.38)]
+SEDIA = [(516, t) for t in (0.48, 4.12, 4.31, 8.56, 8.76, 12.66, 17.27, 21.69, 26.30)]
+ALBERO = [(2750, t) for t in (18.70, 18.85, 19.02, 19.38)]
+
+
+class Colpi:
+    """Le riprese scaricate in tools/deps/colpi: un pezzo alla volta, dal suo attacco."""
+
+    def __init__(self, dove):
+        self.dove, self.lette = Path(dove), {}
+
+    def intera(self, n):
+        if n not in self.lette:
+            f, = self.dove.glob(f"*(ID {n:04d})*.wav")
+            sr, x = wavfile.read(f)
+            x = x.astype(np.float64)
+            x = x if x.ndim == 1 else x.mean(1)
+            x = signal.resample_poly(x / np.abs(x).max(), SR // 300, sr // 300)
+            self.lette[n] = signal.sosfiltfilt(signal.butter(2, 40, "high", fs=SR, output="sos"), x)
+        return self.lette[n]
+
+    def pezzo(self, dove, dura, lento=1.0, sotto=None, sopra=None, sfuma=0.6, attacco=True):
+        """dura: secondi dopo il rallentamento. sotto, sopra: Hz, tiene solo quello che sta sotto o sopra."""
+        x = self.intera(dove[0])
+        a = int(dove[1] * SR)
+        if attacco:
+            da = max(0, a - int(0.04 * SR))
+            qui = np.abs(x[da:a + int(0.05 * SR)])
+            a = da + int(np.nonzero(qui > 0.22 * qui.max())[0][0])
+        prima = int(0.0008 * SR) if attacco else int(0.012 * SR)
+        a = max(0, a - prima)
+        y = x[a:a + int(dura / lento * SR)].copy()
+        y[:prima] *= np.linspace(0, 1, prima)
+        if lento != 1:
+            y = signal.resample_poly(y, int(round(lento * 100)), 100)
+        if sotto:
+            y = signal.sosfilt(signal.butter(2, sotto, "low", fs=SR, output="sos"), y)
+        if sopra:
+            y = signal.sosfilt(signal.butter(2, sopra, "high", fs=SR, output="sos"), y)
+        n = int(sfuma * len(y))
+        y[-n:] *= (0.5 + 0.5 * np.cos(np.linspace(0, np.pi, n))) ** 1.5
+        return y / np.abs(y).max()
+
+
+def somma(*strati):
+    """(suono, quanto, dopo quanti secondi)"""
+    y = np.zeros(max(len(x) + int(t * SR) for x, _, t in strati))
+    for x, g, t in strati:
+        k = int(t * SR)
+        y[k:k + len(x)] += g * x
     return y
 
 
+def materiali(q, dove):
+    c = np.random.default_rng(1918)
+    fra = c.uniform
+    di = lambda lista, k: lista[k % len(lista)]
+    conta = {}
+
+    def fuori(nome, y):
+        k = conta[nome] = conta.get(nome, -1) + 1
+        scrivi(dove, f"{nome}_{k:02d}", y)
+
+    for k in range(12):         # la tela tesa e verniciata: lo schiocco, lo strappo, il vuoto dell'ala dietro
+        fuori("tela", somma((q.pezzo(di(RAMETTI, k), 0.035, fra(0.8, 1.1)), 0.75, 0), (q.pezzo(di(STRAPPI, k), fra(0.10, 0.17), fra(0.75, 0.95)), 0.80, 0.001),
+                            (q.pezzo(di(CEPPO, k), 0.11, fra(1.2, 1.6), sotto=700), 0.55, 0)))
+    for k in range(14):         # il longherone, la centina: una botta nel legno e le schegge
+        botta = di(CEPPO, k // 2) if k % 2 else di(ASCIA, k // 2)
+        fuori("legno", somma((q.pezzo(botta, 0.24, fra(0.7, 0.9)), 1.0, 0), (q.pezzo(di(RAMETTI, k), 0.09, fra(0.9, 1.3)), 0.75, fra(0.001, 0.004)),
+                             (q.pezzo(di(RAMETTI, k + 3), 0.10, fra(0.8, 1.1)), 0.35, fra(0.03, 0.08))))
+    for k in range(14):         # cofani, serbatoi, blocco motore: latta, ferro battuto
+        base = [di(LATTA, k // 3), di(PALA, k // 3), di(LAMIERE[:3], k // 3)][k % 3]       # la barra di ferro no: suona come una campana
+        fuori("metallo", somma((q.pezzo(base, fra(0.24, 0.36), fra(0.75, 0.95), sfuma=0.85), 1.0, 0), (q.pezzo(di(CHIODO, k), 0.05, 0.8), 0.7, 0)))
+    for k, t in enumerate((3.20, 4.05, 4.75, 5.25, 7.20, 7.90, 8.45)):      # un lembo che si apre
+        fuori("strappo", somma((q.pezzo(di(STRAPPI, k), 0.16, 1.1), 0.9, 0), (q.pezzo((13, t), fra(0.55, 0.95), fra(1.0, 1.35), attacco=False, sfuma=0.4), 0.85, 0.02)))
+    for k in range(10):         # il legno grosso che cede: rami rallentati, un albero che va giù
+        fuori("schianto", somma((q.pezzo(di(ASCIA, k), 0.32, fra(1.3, 1.8)), 0.8, 0), (q.pezzo(di(RAMETTI, k), 0.30, fra(2.0, 2.8)), 0.9, 0.002),
+                                (q.pezzo(di(ALBERO, k), fra(0.6, 0.9), fra(0.8, 1.1), sopra=150), 0.6, 0.015), (q.pezzo(di(RAMETTI, k + 4), 0.25, fra(1.6, 2.4)), 0.65, fra(0.07, 0.16)),
+                                (q.pezzo(di(RAMETTI, k + 7), 0.20, fra(1.3, 2.0)), 0.45, fra(0.2, 0.42))))
+    for k in range(8):          # ferro e lamiera che cadono e si piegano
+        fuori("lamiera", q.pezzo(di(LAMIERE, k), fra(0.8, 1.2), fra(1.15, 1.6), sfuma=0.8))
+    for k in range(8):          # la cellula che batte in terra: un telaio di legno
+        fuori("tonfo", somma((q.pezzo(di(SEDIA, k), 0.75, fra(1.5, 2.0), sfuma=0.7), 1.0, 0), (q.pezzo(di(CEPPO, k), 0.3, fra(2.2, 2.8), sotto=500), 0.6, 0)))
+    for k in range(8):          # una palla nella terra: un colpo sordo, briciole
+        fuori("terra", somma((q.pezzo(di(SEDIA, k), 0.10, fra(0.8, 1.1), sotto=1300), 1.0, 0), (q.pezzo(di(STRAPPI, k), 0.06, 0.9, sotto=3500), 0.35, 0.004)))
+    for k, (t, dura, lento) in enumerate(((0.13, 0.30, 0.8), (0.40, 0.32, 0.8), (0.13, 0.24, 0.6), (0.40, 0.26, 0.6), (1.60, 0.28, 0.7), (1.17, 0.26, 0.7))):
+        fuori("goccia", q.pezzo((1520, t), dura, lento, sfuma=0.8))         # lo zampillo di una palla
+    for k, (t, dura, lento) in enumerate(((0.13, 2.6, 1.0), (0.13, 3.0, 1.3), (0.40, 2.6, 1.15), (0.40, 3.0, 1.45))):
+        fuori("acqua", q.pezzo((1520, t), dura, lento, sfuma=0.6))          # la colonna che si alza e ricade
+    for k in range(10):         # il legno sotto sforzo
+        fuori("rametto", q.pezzo(di(RAMETTI, k), 0.07, fra(1.2, 1.9), sfuma=0.8))
+    return conta
+
+
 def main():
-    radice, dove = Path(sys.argv[1]), Path(sys.argv[2])
+    radice, dove = Path(sys.argv[1]), Path(sys.argv[3])
     dove.mkdir(parents=True, exist_ok=True)
     print("vicino", registrati(radice, dove, VICINI, "vicino", 0.42, 0.25))
     print("largo", registrati(radice, dove, LARGHI, "largo", 1.15, 0.75))
     print("boato", registrati(radice, dove, BOATI, "boato", 1.9, 1.2, 3.4))
-    c = np.random.default_rng(1917)
-    for m in ("tela", "legno", "metallo"):
-        for k in range(10):
-            scrivi(dove, f"{m}_{k:02d}", impatto(c, m))
+    print(materiali(Colpi(sys.argv[2]), dove))
 
 
 main()

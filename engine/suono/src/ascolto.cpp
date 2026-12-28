@@ -333,7 +333,7 @@ void Ascolto::fatti(const Velivolo& v, Memoria& m, double dt) {
     }
     // --- colpi presi: la botta dice che materiale, il pezzo dice che nota
     for (const auto& b : v.botte)
-        if (b.t > m.botte && b.parte >= 0) {
+        if (b.t > m.botte && b.parte >= 0 && b.che != Botta::Che::sangue) {      // il sangue macchia, non suona
             const auto& p = v.parti[S(b.parte)];
             const double f = nota(v, p, b.che);
             if (r < 700) parte(specie(b.che), b.t, b.p, forte(b.che) * std::sqrt(std::max(0.05f, b.forza)), f, std::clamp(static_cast<double>(b.forza) / 2.5, 0.0, 1.0));
@@ -359,19 +359,24 @@ void Ascolto::fatti(const Velivolo& v, Memoria& m, double dt) {
         }
         m.cavi[k] = c.integro;
     }
-    // --- pezzi che se ne vanno: il più grosso fa il rumore, gli altri lo seguono
-    int primo = -1;
-    double pesa = 0;
+    // --- pezzi che se ne vanno: il più grosso apre, altri due lo seguono; ognuno suona di quello che è
+    std::vector<int> persi;
     for (std::size_t k = 0; k < v.parti.size(); ++k) {
-        if (m.parti[k] && !v.parti[k].attiva && v.parti[k].massa > pesa) pesa = v.parti[k].massa, primo = static_cast<int>(k);
+        if (m.parti[k] && !v.parti[k].attiva) persi.push_back(static_cast<int>(k));
         m.parti[k] = v.parti[k].attiva;
     }
-    if (primo >= 0 && r < 2500) {
-        const auto& p = v.parti[S(primo)];
-        const double g = std::clamp(pesa / 14, 0.12, 1.0);
-        const bool ferro = p.tipo == Tipo::gamba || p.tipo == Tipo::asse || p.tipo == Tipo::ruota || p.tipo == Tipo::motore || p.tipo == Tipo::cofano || p.tipo == Tipo::radiatore;
-        parte(Specie::schianto, t, p.giunto.pos, 260 * std::sqrt(g) + 60, nota(v, p, Botta::Che::legno), g);
-        if (ferro) parte(Specie::metallo, t + 0.004, p.giunto.pos, 180 * std::sqrt(g), nota(v, p, Botta::Che::metallo) * 0.6, g);
+    if (!persi.empty() && r < 2500) {
+        const std::size_t n = std::min<std::size_t>(3, persi.size());
+        std::partial_sort(persi.begin(), persi.begin() + static_cast<std::ptrdiff_t>(n), persi.end(), [&](int a, int b) { return v.parti[S(a)].massa > v.parti[S(b)].massa; });
+        for (std::size_t j = 0; j < n; ++j) {
+            const auto& p = v.parti[S(persi[j])];
+            const double g = std::clamp(p.massa / 14, 0.12, 1.0), meno = j ? 0.65 / static_cast<double>(j) : 1.0, quando = j ? t + 0.09 * static_cast<double>(j) * caso_.uniforme(0.6, 1.6) : t;
+            const bool ferro = p.tipo == Tipo::gamba || p.tipo == Tipo::asse || p.tipo == Tipo::ruota || p.tipo == Tipo::motore || p.tipo == Tipo::cofano || p.tipo == Tipo::radiatore || p.tipo == Tipo::mozzo || p.tipo == Tipo::serbatoio || p.tipo == Tipo::arma;
+            const bool vestito = p.tipo == Tipo::ala || p.tipo == Tipo::alettone || p.tipo == Tipo::stabilizzatore || p.tipo == Tipo::equilibratore || p.tipo == Tipo::deriva || p.tipo == Tipo::timone || p.tipo == Tipo::fusoliera;
+            parte(Specie::schianto, quando, p.giunto.pos, meno * (260 * std::sqrt(g) + 60), nota(v, p, Botta::Che::legno), g);
+            if (ferro) parte(Specie::metallo, quando + 0.004, p.giunto.pos, meno * 180 * std::sqrt(g), nota(v, p, Botta::Che::metallo) * 0.6, g);
+            if (vestito && p.tela > 0.05) parte(Specie::strappo, quando + 0.03, p.giunto.pos, meno * 150 * std::sqrt(g * p.tela), 300, g);
+        }
     }
     for (std::size_t k = 0; k < v.quadro_rotto.size(); ++k) {
         if (v.quadro_rotto[k] && !m.quadro[k] && r < 60) parte(Specie::vetro, t, v.id.abitacolo >= 0 ? v.parti[S(v.id.abitacolo)].cg + V3{0.55, 0, 0.3} : V3{}, 45, 3000, 0.5);
@@ -402,6 +407,18 @@ void Ascolto::fatti(const Velivolo& v, Memoria& m, double dt) {
                 parte(v.toccato == Terreno::acqua ? Specie::spruzzo : Specie::tonfo, t, qui, uno, 60, g), m.urto = t;
                 if (E > 9000 && v.toccato == Terreno::vigneto) parte(Specie::schianto, t + 0.03, qui, 0.6 * uno, 240, g);
             }
+        }
+    }
+    // la cellula che si trascina si smonta: listelli, lamiere, tela che si impiglia. Più svelta va e più lavoro fa, più sono fitti [S]
+    if (v.a_terra && r < 700 && m.potenza_terra > 900 && v.toccato != Terreno::acqua) {
+        const double corre = std::hypot(v.vel.x, v.vel.y), w = std::min(1.0, std::sqrt(m.potenza_terra / 60000));
+        if (corre > 1.5 && caso_.uniforme() < dt * (2 + 9 * w)) {
+            const double a = caso_.uniforme(), g = caso_.uniforme(0.05, 0.15 + 0.35 * w);
+            const V3 qui = v.in_progetto(v.dove_terra);
+            if (a < 0.55) parte(Specie::legno, t, qui, 60 * w, caso_.uniforme(120, 420), g);
+            else if (a < 0.75) parte(Specie::metallo, t, qui, 55 * w, caso_.uniforme(300, 800), g);
+            else if (a < 0.92) parte(Specie::strappo, t, qui, 50 * w, 300, g);
+            else parte(Specie::schianto, t, qui, 90 * w, 240, g);
         }
     }
     m.lavoro = v.lavoro_terra, m.scavo = v.scavo, m.a_terra = v.a_terra;
@@ -468,6 +485,12 @@ void Ascolto::terra(double dt) {
         } else if (b.vampa) f.specie = Specie::cannone, f.kg = 0.16;   // mezzo chilo di polvere, che spinge soprattutto la granata [S]
         else f.specie = Specie::scoppio, f.kg = b.kg + 0.004 * b.benzina;      // la vampata: un tonfo più grosso di quello che romperebbe
         lancia(f);
+        if (!b.vampa && b.su.liquido()) {    // la colonna che si alza, e poi ricade [S]
+            const double kg = std::max(0.02, b.kg);
+            Fronte q;
+            q.t = b.t + 0.05, q.p = b.p, q.specie = Specie::spruzzo, q.uno = 90 * std::cbrt(kg) * liscio(0.05, 0.8, b.su.fondo), q.grande = std::clamp(0.35 + 0.25 * std::log10(kg / 0.1), 0.25, 1.0), q.seme = caso_.prossimo();
+            if (q.uno > 1) lancia(q);
+        }
     }
     int quale = 0;
     for (const auto& r : z.razzi) {          // un sibilo ruvido che si allontana; alla partenza, uno schiocco di fiamma
@@ -490,7 +513,8 @@ void Ascolto::terra(double dt) {
         const auto& i = z.impatti[impatti_];
         if (norma(i.p - o_.pos) > 160 || i.scheggia) continue;
         Fronte f;
-        f.t = i.t, f.p = i.p, f.specie = Specie::zolla, f.uno = 40, f.seme = i.seme;
+        f.t = i.t, f.p = i.p, f.specie = Specie::zolla, f.uno = 40, f.grande = 0.1, f.seme = i.seme;
+        if (i.sotto.liquido() || i.su == Impatto::Su::acqua) f.specie = Specie::spruzzo, f.uno = 30;
         lancia(f);
     }
     int k = 0;

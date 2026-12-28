@@ -77,6 +77,7 @@ void Velivolo::scotta(Pilota& u, const char* chi, double davanti, double qui, do
     u.ustioni += dt * (0.020 * davanti + 0.075 * qui);
     u.dolore = std::min(1.0, u.dolore + dt * 0.3 * (qui + 0.4 * davanti));
     if (prima < 0.2 && u.ustioni >= 0.2 && a.cronaca) a.cronaca->scrivi(numero, std::string(chi) + " è ustionato", Evento::Peso::grave);
+    if (qui > 0.35) u.trachea = std::max(0.1, u.trachea - dt * 0.022 * qui);      // chi sta nelle fiamme le respira
     if (u.ustioni > 0.35)
         for (auto& m : u.mano) m = std::min(m, std::max(0.0, 1.3 - 1.6 * u.ustioni));
     if (u.ustioni >= 1) {

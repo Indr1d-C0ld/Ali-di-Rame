@@ -55,7 +55,7 @@ public:
     void vicine(V3 o, double lontano, std::vector<Cratere>& fuori) const;      // quelle della linea, attorno a chi guarda
     std::size_t quanti() const { return tutti_.size(); }
     const std::vector<Cratere>& tutti() const { return tutti_; }
-    double quota(double x, double y, bool* bagnato = nullptr) const;     // m da aggiungere al suolo
+    double quota(double x, double y, bool* bagnato = nullptr, const Cratere** quale = nullptr) const;     // m da aggiungere al suolo
     V3 pendenza(double x, double y) const;           // la normale
     bool dentro(double x, double y) const;           // in una conca, o sull'orlo
     const Cratere* davanti(V3 a, V3 u, double lungo, double largo, double minimo) const;     // il primo che ingombra una striscia di strada

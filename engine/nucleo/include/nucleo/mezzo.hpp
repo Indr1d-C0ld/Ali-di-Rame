@@ -117,6 +117,7 @@ struct Botto {                     // uno scoppio: lo leggono i fumi e la paura
     int chi = -1;                  // l'aereo che l'ha sganciata, se si sa
     V3 arrivo{};                   // la velocità con cui è arrivato; zero: non si sa
     bool ritardo = false;          // la spoletta l'ha lasciato entrare prima di scoppiare
+    Bagnato su{};                  // dove è caduto, com'era prima che scoppiasse
 };
 
 class Mezzo {
@@ -135,6 +136,7 @@ public:
     bool carburante = false;       // o fusti di benzina, sei
     bool munizioni = false;        // il cassone porta casse di granate
     // --- marcia ---
+    double tregua = 0;             // di un pezzo: per quanti secondi i serventi stanno giù
     double velocita_voluta = 0, sterzo_voluto = 0, sterzo = 0;
     int marcia = 1;
     bool acceso = true, martinetti = false;

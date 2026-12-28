@@ -112,6 +112,7 @@ std::shared_ptr<const Banca> Banca::leggi(const std::vector<std::string>& cartel
         else b->armi_.push_back(std::move(t));
     }
     b->boato_ = b->gruppo("boato_"), b->materie_ = {b->gruppo("tela_"), b->gruppo("legno_"), b->gruppo("metallo_")};
+    for (std::size_t k = 0; k < FATTI.size(); ++k) b->fatti_[k] = b->gruppo(FATTI[k]);
     return b;
 }
 

@@ -428,6 +428,7 @@ void Sortita::comanda(Scena& z) {
                 const auto& p = z.corpi[S(k.preda)];
                 const V3 r = p.pos + p.vel * std::min(12.0, d / 90) - v.pos;
                 k.p.prua = std::atan2(r.y, r.x), k.p.quota = p.pos.z + std::min(220.0, d * 0.10) * (1 + 1.6 * k.a.maniera.alto), k.p.velocita = 60;
+                if (k.a.apposta(v, p, z)) k.p.prua = std::atan2(k.a.posta.y - v.pos.y, k.a.posta.x - v.pos.x), k.p.quota = k.a.posta.z;
             } else if (k.ruolo == Ruolo_::pattuglia) {
                 in_rotta(z, k, v);
                 continue;
@@ -554,6 +555,13 @@ void Sortita::fotografa(Scena& z) {
         if (z.t - avviso_ > 9) avviso_ = z.t, aereo_solitario(ordine.aereo) ? dillo(basso ? "troppo basso per le lastre: su" : "ali in piano, o le lastre vengono mosse") : osservatore(basso ? "siamo troppo bassi, sali!" : "tienila in piano, viene mossa!");
         return;
     }
+    // una nube che entra nel quadro: si aspetta che passi, finché la striscia lo permette [S]
+    int sgombri = 0;
+    for (int k = 0; k < 9; ++k) {
+        const V3 giu = z.giu(v.pos + (d * (k / 3 - 1) + l * (k % 3 - 1)) * (0.18 * z.alto(v.pos)));
+        sgombri += z.meteo.nube_fra(v.pos, giu) < 6;
+    }
+    if (sgombri < 6) return;
     prese_[S(i)] = true, sveglia_ = z.t + 2.2;
     Lastra nuova;                               // la scatta lui, al momento buono
     if (!macchina.scatta(nuova, v, z.meteo, z.t, z.terra(v.pos.x, v.pos.y))) return;

@@ -69,15 +69,8 @@ Avversario::Mossa Avversario::scegli(const Velivolo& io, const Velivolo& lui, Sc
         voto(Mossa::tonneau, 0.05 + (l < 140 && chiude > 6 ? 0.45 : 0.0));
         // una nube a portata è il rifugio di chi sta perdendo: si guarda attorno, non attraverso
         if (s.amb.meteo && (male > 0.3 || prudenza > 0.45 || gira < -0.1)) {
-            double meglio = 1e9;
-            const V3 o = unita(V3{io.vel.x, io.vel.y, 1e-6});
-            for (int k = -3; k <= 3; ++k)
-                for (double d : {350.0, 700.0, 1100.0}) {
-                    const double a = k * 0.5, c = std::cos(a), z = std::sin(a);
-                    const V3 p = io.pos + V3{o.x * c - o.y * z, o.x * z + o.y * c, 0} * d + V3{0, 0, d * 0.10};
-                    if (d + 200 * std::abs(a) < meglio && s.meteo.velo(p, p + V3{60, 0, 0}) > 0.8) meglio = d + 200 * std::abs(a), rifugio_ = p;
-                }
-            if (meglio < 1e8) voto(Mossa::nube, 0.50 + 0.35 * prudenza + 0.5 * std::min(1.0, male) - meglio / 1800);
+            if (V3 q; s.meteo.rifugio(io.pos, io.vel, 1500, q))
+                rifugio_ = q, voto(Mossa::nube, 0.50 + 0.35 * prudenza + 0.25 * maniera.nubi + 0.5 * std::min(1.0, male) - norma(q - io.pos) / 1800);
         }
         if (ha_amici) voto(Mossa::amici, 0.28 + 0.35 * prudenza + 0.35 * std::min(1.0, male) + (l > 150 ? 0.10 : -0.10) - norma(amici - io.pos) / 5000);
     } else {                           // ci è passato dietro: come ci si volta?

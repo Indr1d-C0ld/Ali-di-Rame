@@ -6,6 +6,7 @@
 #include <string>
 
 #include "grafica/spari.hpp"
+#include "grafica/raggi.hpp"
 #include "grafica/arma_vicina.hpp"
 #include "grafica/cabina.hpp"
 #include "grafica/macchina_vicina.hpp"
@@ -41,6 +42,7 @@ struct Tasti {                     // ciò che il giocatore tiene premuto
 };
 struct Preferenze {                // quello che chi gioca ha scelto nelle impostazioni
     bool torna_vero = true, aiuto = true, numeri = false, cronaca = true, segni = true;
+    int raggi = 2;             // la sezione dei nostri colpi: 0 mai, 1 le macchine, 2 anche i corpi
     int corsa_max = 8, avversario = 1;
     Regole regole;             // il grado di difficoltà (nucleo/grado.hpp)
     double cartelli = 1, barra = 1, ritmo = 1;     // quanto durano le frasi; quanto è svelta la barra coi tasti; la velocità di gioco
@@ -99,6 +101,8 @@ public:
     bool all_arma() const { return posto_ > 0 && vista_ == 2; }     // il topo muove la mitragliatrice
     const PostoDietro* posto_dietro() const { return dietro_visto_.empty() ? nullptr : &dietro_visto_.begin()->second; }
     void aiuto() { aiuto_ = !aiuto_; }
+    void raggi();                  // la sezione a raggi X dei nostri colpi: si accende e si spegne
+    static std::map<std::string, Sagoma> sagome(const Scena& z);        // com'è fatto ognuno di quelli che si sono colpiti
     double mira_giro() const { return mira_giro_; }                // rad: dov'è puntata l'arma dell'osservatore
     double mira_alzo() const { return mira_alzo_; }
     int posto() const { return posto_; }
@@ -141,8 +145,12 @@ private:
     std::vector<std::size_t> visti_;
     Automatico pilota_, altro_;
     Parco parco_;
-    std::size_t botti_ = 0, impatti_ = 0, spari_letti_ = 0;
+    std::size_t botti_ = 0, impatti_ = 0, spari_letti_ = 0, schizzi_ = 0;
     Spari spari_;                      // vampe, scie, lampi negli occhi
+    bool raggi_su_ = true;
+    SezioneX sezione_, sezione_corpo_;
+    std::map<std::string, Sagoma> sagome_;
+    void sezioni(Tela& t, int y);
     Cabina& cabina(const Velivolo& v);
     std::map<int, double> botte_;  // fino a quando si sono viste le botte di ciascuno
     struct Sito { int pezzo = -1, camion = -1, drappello = -1; V3 dove; } siti_[2];   // 0 nostro, 1 loro

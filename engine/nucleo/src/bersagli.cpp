@@ -274,18 +274,23 @@ void Scena::marcia(double dt) {
                 if (c.tipo == Arredo::piazzola) c.rinculo = std::max(0.0, c.rinculo - dt / (c.pezzo == Pezzo::c149_35 ? 3.2 : 0.9)), c.paura = std::max(0.0, c.paura - dt);
                 if (c.tipo == Arredo::plotone) {
                     c.paura = std::max(0.0, c.paura - dt);
+                    if (c.via & ~c.caduti)                   // chi si è staccato dalla fila e poi è stato preso davvero
+                        for (const auto& u : uomini)
+                            if (u.staccato && u.seme / 16 == c.seme && (!u.corpo.vivo || !u.corpo.lesioni.empty()) && !(c.caduti >> (u.seme % 16) & 1)) c.cade(static_cast<int>(u.seme % 16));
                     if (!c.a_piedi()) continue;
+                    if (c.paura > 0) fucileria(c, r.nostra, dt);
                     for (const auto& v : corpi) {            // solo chi viene loro addosso basso, e non è dei loro
                         if (v.lontano || v.a_terra || alto(v.pos) > 140 || e_italiana(v.scheda().nazione) == r.nostra) continue;
                         const V3 l = c.pos - v.pos;
                         const double d = std::hypot(l.x, l.y);
                         if (d < 420 && punto(l, v.vel) > 0.75 * d * norma(v.vel) && altrove_.uniforme() < dt * 1.1) c.paura = std::max(c.paura, altrove_.uniforme(10, 24));
                     }
-                    if (!c.sparsi) c.scarto += std::clamp(((c.paura > 0 || c.caduti) && alto(c.pos) < 0.3 ? 1.0 : 0.0) - c.scarto, -0.30 * dt, 1.3 * dt);      // sul ponte non c'è dove buttarsi
+                    if (!c.sparsi) c.scarto += std::clamp(((c.paura > 0 || c.inchiodato()) && alto(c.pos) < 0.3 ? 1.0 : 0.0) - c.scarto, -0.30 * dt, 1.3 * dt);      // sul ponte non c'è dove buttarsi
                     continue;
                 }
                 if (!c.bestie()) continue;
                 c.paura = std::max(0.0, c.paura - dt);
+                if (!c.ferite.empty()) curano(c, dt);
                 if (c.rotta > 0.6) continue;
                 for (const auto& v : corpi) {                // un motore che arriva basso
                     if (v.lontano || v.a_terra || alto(v.pos) > 70) continue;
@@ -339,16 +344,16 @@ void Scena::marcia(double dt) {
         if (m.sparsi) {                                   // a balzi: di corsa per ventisei metri, poi giù, mentre si alza chi sta accanto [S]
             for (std::size_t i = 0; i < r.cose.size(); ++i) {
                 auto& c = r.cose[i];
-                if (c.caduti && c.scarto >= 1) continue;
+                if (c.inchiodato() && c.scarto >= 1) continue;
                 const double giro = 26, corre = 9, mio = m.avanti + 7.3 * static_cast<double>(i % 4) + 13.0 * static_cast<double>(i / 4), dentro = std::fmod(mio, giro);
-                if ((c.paura > 0 || c.caduti) && !arrivata) r.dietro[i] += m.vel * dt;
+                if ((c.paura > 0 || c.inchiodato()) && !arrivata) r.dietro[i] += m.vel * dt;
                 double prua = 0;
                 const double s = std::min(tutta, mio - dentro + std::min(dentro / corre, 1.0) * giro - (mio - m.avanti)) - r.dietro[i];
                 const V3 prima = c.pos;
                 const V3 q = dove(s, prua);
                 c.prua = prua, c.pos = giu(q + c.fianco() * r.di_lato[i]);
                 const double fatti = std::hypot(c.pos.x - prima.x, c.pos.y - prima.y);
-                const bool su = c.paura <= 0 && !c.caduti && !arrivata && dentro < corre;
+                const bool su = c.paura <= 0 && !c.inchiodato() && !arrivata && dentro < corre;
                 c.fase += std::min(1.0, fatti), c.scarto += std::clamp((su ? 0.0 : 1.0) - c.scarto, -2.0 * dt, 2.0 * dt);
             }
             continue;
@@ -356,7 +361,7 @@ void Scena::marcia(double dt) {
         double avanti = 1e18, spazio = 0;                 // di chi precede, se è fermo per sempre
         for (std::size_t i = 0; i < r.cose.size(); ++i) {
             auto& c = r.cose[i];
-            const bool fanti = c.tipo == Arredo::plotone, rotta = fanti ? c.caduti != 0 : c.rotta > 0.6 || c.bruciato > 0.4 || c.fuoco > 0.35;      // chi ha dei caduti si ferma lì
+            const bool fanti = c.tipo == Arredo::plotone, rotta = fanti ? c.inchiodato() : c.rotta > 0.6 || c.bruciato > 0.4 || c.fuoco > 0.35;      // chi ha dei caduti si ferma lì
             const Ponte* sul = nullptr;                   // un ponte sotto i piedi, o la campata che manca due passi più in là
             bool manca = false;
             if (m.ponte)
@@ -560,7 +565,11 @@ void Scena::scoppio_sulle_cose(V3 p, double kg) {
                     const double r_ = std::max(0.5, norma(c.mondo(c.fante(i)) - V3{p.x, p.y, 0})) / std::cbrt(kg);      // schegge: chi è steso ne prende un terzo [S]
                     const V3 q = c.mondo(c.fante(i));
                     const bool conca = r_ > 1.5 && crateri.dentro(q.x, q.y);                              // chi è in una buca vecchia ha la terra fra sé e lo scoppio
-                    if (!(c.caduti >> i & 1) && altrove_.uniforme() < std::min(1.0, 5.5 / (r_ * r_)) * (c.steso(i) ? 0.35 : 1.0) * (conca ? 0.3 : 1.0)) c.cade(i);
+                    if (!((c.caduti | c.via) >> i & 1) && altrove_.uniforme() < std::min(1.0, 5.5 / (r_ * r_)) * (c.steso(i) ? 0.35 : 1.0) * (conca ? 0.3 : 1.0)) {
+                        const bool dentro = !c.steso(i);
+                        if (const int chi = dal_plotone(c, i); chi >= 0) scoppio_su_uno(S(chi), p, kg, dentro);
+                        c.cade(i);
+                    }
                 }
                 continue;
             }
@@ -572,9 +581,10 @@ void Scena::scoppio_sulle_cose(V3 p, double kg) {
             if (c.tipo == Arredo::piazzola && kg > 0.25 && std::hypot(p.x - c.pos.x, p.y - c.pos.y) < 22 + 26 * std::cbrt(kg)) c.paura = std::max(c.paura, altrove_.uniforme(25, 60));      // giù nei ricoveri
             const double d = std::max(0.8, norma(V3{p.x - c.pos.x, p.y - c.pos.y, 0}) - 0.7 * std::max(c.semi.x, c.semi.y));
             const double danno = 5.5 * std::pow(kg, 2.0 / 3) / (d * d) * (c.tipo == Arredo::hangar ? 0.35 : c.tipo == Arredo::baracca ? 0.6 : c.tipo == Arredo::piazzola || c.tipo == Arredo::fossa || c.tipo == Arredo::ricovero ? 0.30 : c.tipo == Arredo::vagone ? 0.45 : c.tipo == Arredo::locomotiva ? 0.15 : c.tipo == Arredo::villa || c.tipo == Arredo::barchessa ? 0.05 : c.tipo == Arredo::autolettiga ? 0.7 : c.tipo == Arredo::mucchio ? 0.34 : 1.0), prima = c.rotta;
+            if (c.bestie()) scoppio_sulle_bestie(c, p, kg);
             if (danno < 0.04) continue;
             if (c.croce && !croce_) croce_ = true, sulla_croce(c.pos, false, true);          // una bomba conta una volta, quante tende prenda
-            c.rotta = std::min(1.0, c.rotta + danno);
+            if (!c.bestie() || d < 2.5 * std::cbrt(kg)) c.rotta = std::min(1.0, c.rotta + danno);
             if (c.tipo == Arredo::piazzola || c.tipo == Arredo::fossa || c.tipo == Arredo::ricovero) continue;        // terra e sacchi non bruciano
             if (c.fuoco <= 0 && caso.uniforme() < std::min(0.9, danno) * (c.tipo == Arredo::fusto ? 0.9 : 0.35)) c.fuoco = 0.2, ancora = true;
             if (c.tipo == Arredo::fusto && c.rotta >= 1) { c.rotta = 0.95, scoppia_fusto(c), ancora = true; continue; }      // squarciato: la benzina è già per aria
@@ -635,7 +645,7 @@ bool Scena::colpo_in_campagna(V3 p) const {         // un muro ferma la pallotto
         if (a.tipo != Verde::siepe && a.tipo != Verde::vite && a.tipo != Verde::abbattuta && p.z - a.p.z < a.h * 0.6 && (p.x - a.p.x) * (p.x - a.p.x) + (p.y - a.p.y) * (p.y - a.p.y) < 0.05) return true;
     return false;
 }
-bool Scena::colpo_sulle_cose(const Colpo& c, double corsa) {   // una pallottola che attraversa tende e fusti
+bool Scena::colpo_sulle_cose(Colpo& c, double corsa) {   // una pallottola che attraversa tende e fusti
     bool ferma = false, preso = false;
     gruppi(c.p, 420, [&](std::vector<Cosa>& gruppo, bool& ancora) {
         for (auto& o : gruppo) {
@@ -645,11 +655,18 @@ bool Scena::colpo_sulle_cose(const Colpo& c, double corsa) {   // una pallottola
                 if (std::hypot(q.x, q.y) > o.raggio() + 4) continue;
                 const double x = punto(q, o.asse()), y = punto(q, o.fianco());
                 for (int i = 0; i < Cosa::FANTI; ++i) {
-                    if (o.caduti >> i & 1) continue;
+                    if ((o.caduti | o.via) >> i & 1) continue;
                     const V3 u = o.fante(i);
                     const bool giu = o.steso(i);
                     if (q.z > (giu ? 0.35 : 1.75) || std::abs(y - u.y) > 0.28 || std::abs(x - u.x) > std::max(giu ? 0.85 : 0.28, corsa * 0.5)) continue;
                     if (!o.caduti) cronaca.scrivi(5001, "la fanteria si butta a terra sotto le raffiche", Evento::Peso::grave);
+                    if (const int chi = dal_plotone(o, i); chi >= 0) {            // da vicino la pallottola incontra un corpo vero: può anche passargli accanto
+                        const V3 dir = unita(c.v);
+                        o.paura = std::max(o.paura, caso.uniforme(25, 50)), da_te(o.pos), preso = true, su_ = Impatto::Su::terra;
+                        if (!ferisce_uno(S(chi), c, corsa + 0.6)) return;
+                        o.cade(i), ferma = norma(c.v) < 90, c.v = ferma ? dir : c.v;
+                        return;
+                    }
                     o.cade(i);
                     o.paura = std::max(o.paura, caso.uniforme(25, 50)), preso = ferma = true, su_ = Impatto::Su::terra, da_te(o.pos);
                     return;
@@ -675,13 +692,17 @@ bool Scena::colpo_sulle_cose(const Colpo& c, double corsa) {   // una pallottola
                 ancora = ferma = true;
                 return;
             }
+            if (o.bestie()) {                                    // quale, e dove: lo dice la traiettoria. Chi non prende la bestia prende il carro
+                o.paura = std::max(o.paura, 30.0);
+                if (ferisce_bestia(o, c, corsa)) { su_ = Impatto::Su::terra, ferma = norma(c.v) < 90; return; }
+                if (o.tipo != Arredo::traino || x > 0.8) { preso = false; return; }
+            }
             if (o.tipo == Arredo::traino || o.tipo == Arredo::autocarro) {        // una pariglia ferita non tira più; di un autocarro si buca il radiatore
                 const bool intero = o.rotta <= 0.6;
-                o.rotta = std::min(0.9, o.rotta + (o.tipo == Arredo::traino ? (x > 0 ? 0.24 : 0.03) : (x > o.semi.x * 0.4 ? 0.16 : 0.05)));
+                o.rotta = std::min(o.tipo == Arredo::traino ? std::max(o.rotta, 0.65) : 0.9, o.rotta + (o.tipo == Arredo::traino ? 0.03 : (x > o.semi.x * 0.4 ? 0.16 : 0.05)));
                 if (intero && o.rotta > 0.6) cronaca.scrivi(5001, o.tipo == Arredo::traino ? "un carro resta fermo sulla strada" : "un autocarro si ferma", Evento::Peso::grave);
             }
             if (o.tipo == Arredo::piazzola) o.paura = std::max(o.paura, 20.0);
-            if (o.tipo == Arredo::filare || o.tipo == Arredo::soma) { o.rotta = std::min(0.95, o.rotta + (o.tipo == Arredo::filare ? 0.05 : 0.45)), o.paura = std::max(o.paura, 30.0); return; }
             if (o.tipo == Arredo::piazzola || o.tipo == Arredo::fossa || o.tipo == Arredo::ricovero || o.tipo == Arredo::locomotiva) { ferma = o.tipo == Arredo::locomotiva || r.z < 0.9; return; }
             if (o.fuoco <= 0 && caso.uniforme() < 0.0035 * arde * (meteo.pioggia > 0 ? 0.3 : 1.0) * (o.tipo == Arredo::vagone ? 0.5 : 1.0))
                 o.fuoco = 0.06, ancora = true, cronaca.scrivi(5001, o.tipo == Arredo::hangar ? "un hangar prende fuoco" : o.tipo == Arredo::mucchio ? "una catasta di munizioni prende fuoco" : o.tipo == Arredo::carro ? "un carro prende fuoco" : o.tipo == Arredo::vagone ? "un vagone prende fuoco" : o.tipo == Arredo::baracca ? "una baracca prende fuoco" : "una tenda prende fuoco", Evento::Peso::grave);
@@ -689,6 +710,154 @@ bool Scena::colpo_sulle_cose(const Colpo& c, double corsa) {   // una pallottola
         }
     });
     return ferma;
+}
+
+// ---------------------------------------------------------------- corpi veri
+
+// Un soldato della fila diventa un uomo intero: da lì in poi cade, sanguina, si trascina e chiama come tutti. Solo se qualcuno può vederlo, e finché non sono troppi
+int Scena::dal_plotone(Cosa& c, int i) {
+    if (corpi.empty() || staccati_ >= 56 || norma(c.pos - corpi[0].pos) > 1800) return -1;
+    const bool loro = c.seme >> 20 & 1, giu = c.steso(i);
+    Uomo u(loro ? Divisa::fante_au : Divisa::fante_it, static_cast<std::uint64_t>(c.seme) * 16 + static_cast<std::uint64_t>(i));
+    u.zaino = !c.sparsi, u.ha_fucile = true, u.polvere = 0.35 + 0.02 * i;
+    const double sorte = static_cast<double>(((c.seme >> 3) + static_cast<unsigned>(i) * 37u) & 63u) / 63.0, prua = c.prua + (giu ? 2.4 * (sorte - 0.5) * (c.sparsi ? 0.25 : 1.0) : 0.0);
+    if (!giu && c.paura <= 0 && !c.caduti) u.vel = c.asse() * (c.sparsi ? 3.4 : 1.2);
+    u.fare = giu ? Fare::a_terra : Fare::fermo, u.al_nido = false;
+    const int k = metti_uomo(std::move(u), c.mondo(c.fante(i)), prua);
+    uomini[S(k)].allarme = 8, uomini[S(k)].paura = 0.8, uomini[S(k)].staccato = true;
+    c.via = static_cast<std::uint16_t>(c.via | 1u << i), ++staccati_;
+    return k;
+}
+
+bool Scena::ferisce_uno(std::size_t chi, Colpo& c, double corsa) {
+    auto& u = uomini[chi];
+    const Colpo arriva = c;
+    const std::size_t ferite = u.corpo.lesioni.size();
+    const bool vivo = u.corpo.vivo;
+    if (u.colpisci(c, corsa, amb) <= 0) return false;
+    if (nostro()) raggi.colpo(t, u, arriva, ferite, vivo);
+    spruzza(u, ferite, unita(arriva.v));
+    return true;
+}
+void Scena::spruzza(const Uomo& u, std::size_t da, V3 dir) {
+    for (std::size_t q = da; q < u.corpo.lesioni.size(); ++q)
+        if (const auto& l = u.corpo.lesioni[q]; !l.striscio) sangue.schizza({t, u.ferita_dove(static_cast<int>(q)), dir * (l.passa ? 5.0 : -1.6), std::clamp(l.ceduta / 500, 0.2f, 2.0f), true, static_cast<std::uint32_t>(altrove_.prossimo() >> 33)});
+}
+
+namespace {
+Colpo scheggia_da(V3 p, V3 a, double kg, Casuale& k) {      // una scheggia presa a caso fra quelle che arrivano fin lì: le piccole l'aria le ha già fermate
+    const double r = std::max(0.4, norma(a - p)), media = 0.0035 * std::cbrt(std::max(0.5, 6.5 * kg) / 8);
+    Colpo c;
+    for (int n = 0; n < 12; ++n) {
+        c.massa = 0.0008 - media * std::log(std::max(1e-4, k.uniforme())), c.k = frena_scheggia(c.massa);
+        const double v = k.uniforme(300, 900) * std::exp(-c.k * r);
+        c.v = unita(a - p) * v;
+        if (0.5 * c.massa * v * v > 60) break;
+    }
+    c.calibro = std::cbrt(c.massa / 7800 * 1.9), c.tipo = Munizione::scheggia;
+    return c;
+}
+}  // namespace
+
+void Scena::scoppio_su_uno(std::size_t chi, V3 p, double kg, bool in_piedi) {
+    const double d = std::max(0.5, norma(uomini[chi].centro() - p)), pezzi = 2200 * std::pow(kg, 2.0 / 3) * 0.5 / (4 * PI * d * d) * (in_piedi ? 0.55 : 0.2);
+    uomini[chi].onda(p, sovrapressione(d, kg), kg, amb);
+    for (int i = 0, n = std::clamp(static_cast<int>(pezzi + altrove_.uniforme()), 1, 7), prove = 0; i < n && prove < 24; ++prove) {
+        const auto& s = uomini[chi].posa.s;
+        const V3 a = s[S(static_cast<int>(altrove_.uniforme(0, SNODI - 0.01)))] + V3{altrove_.uniforme(-0.06, 0.06), altrove_.uniforme(-0.06, 0.06), altrove_.uniforme(-0.06, 0.06)};
+        Colpo c = scheggia_da(p, a, kg, altrove_);
+        const V3 dir = unita(c.v);
+        c.p = a - dir * std::min(1.5, 0.9 * norma(a - p));
+        i += ferisce_uno(chi, c, 2.6);
+    }
+}
+
+bool Scena::ferisce_bestia(Cosa& o, Colpo& c, double corsa) {
+    const auto posti = o.postazioni();
+    const V3 l{punto(c.p - o.pos, o.asse()), punto(c.p - o.pos, o.fianco()), c.p.z - o.pos.z}, v = unita(c.v), d{punto(v, o.asse()), punto(v, o.fianco()), v.z};
+    int chi = -1;
+    double prima = 1e9;
+    Palla presa;
+    auto entra = [&](std::size_t i, const Bestia& b, Palla& q) {
+        const double s = std::sin(-posti[i].giro), k = std::cos(-posti[i].giro), g = posti[i].mulo ? 1 / 0.93 : 1.0;
+        auto gira = [&](V3 x) { return V3{x.x * k - x.y * s, x.x * s + x.y * k, x.z}; };
+        const V3 p0 = rialzata(gira(l - d * 1.5 - posti[i].p) * g, b), p1 = rialzata(gira(l + d * 3.0 - posti[i].p) * g, b);
+        q.p = p0, q.dir = unita(p1 - p0);
+        double via = 1e9, x, y;
+        for (const auto& f : corpo_bestia()) if (taglia(f, f.c, q.p, q.dir, c.calibro / 2, x, y) && y > 0) via = std::min(via, x);
+        return via;
+    };
+    const Bestia sana;
+    for (std::size_t i = 0; i < posti.size(); ++i) {
+        Palla q;
+        if (const double via = entra(i, o.ferite.empty() ? sana : o.ferite[i], q); via >= 1.5 && via < std::min(prima, 1.5 + corsa)) prima = via, chi = static_cast<int>(i), presa = q;
+    }
+    if (chi < 0) return false;
+    o.prepara_bestie();
+    Bestia& b = o.ferite[S(chi)];
+    presa.massa = c.massa, presa.calibro = c.calibro, presa.tipo = c.tipo, presa.sbanda = c.sbanda, presa.v = norma(c.v);
+    std::string che;
+    const bool era = b.vivo;
+    if (!trafiggi(b, presa, altrove_, che)) return false;
+    if (era) cronaca.scrivi(5001, std::string(b.mulo ? "un mulo" : "un cavallo") + " ferito: " + che, Evento::Peso::danno);
+    if (nostro()) raggi.colpo(t, o, chi, c, b.lesioni.empty() ? Lesione{} : b.lesioni.back(), era);
+    sangue.schizza({t, c.p, v * (presa.v > 5 ? 5.0 : -1.6), 1.2f, true, static_cast<std::uint32_t>(altrove_.prossimo() >> 33)});
+    c.v = v * presa.v;
+    return true;
+}
+
+void Scena::scoppio_sulle_bestie(Cosa& c, V3 p, double kg) {
+    const auto posti = c.postazioni();
+    for (const auto& q : posti) {
+        const V3 centro = c.mondo(q.p + V3{0, 0, 1.0});
+        const double d = std::max(0.6, norma(centro - p)), pezzi = 2200 * std::pow(kg, 2.0 / 3) * 1.4 / (4 * PI * d * d) * 0.5;
+        if (d > 14 * std::cbrt(kg)) continue;
+        for (int i = 0, n = std::min(9, static_cast<int>(pezzi + altrove_.uniforme())); i < n; ++i) {
+            const V3 a = centro + V3{altrove_.uniforme(-0.7, 0.7), altrove_.uniforme(-0.5, 0.5), altrove_.uniforme(-0.8, 0.4)};
+            Colpo k = scheggia_da(p, a, kg, altrove_);
+            k.p = a - unita(k.v) * 1.5;
+            ferisce_bestia(c, k, 3.0);
+        }
+        if (c.ferite.empty()) continue;
+        Bestia& b = c.ferite[static_cast<std::size_t>(&q - posti.data())];
+        if (const double pr = sovrapressione(d, kg); pr > 220 && b.vivo) b.vivo = pr < 500, b.polmone[0] *= 0.4, b.polmone[1] *= 0.4, b.emorragia += 0.02, b.causa = b.vivo ? "" : "lo scoppio", ++b.stato;
+    }
+}
+
+// Le bestie ferite: sanguinano, cadono, si dibattono. Un carro con una bestia a terra non va da nessuna parte
+void Scena::curano(Cosa& c, double dt) {
+    const auto posti = c.postazioni();
+    int giu = 0, vive_ = 0;
+    for (std::size_t i = 0; i < c.ferite.size(); ++i) {
+        Bestia& b = c.ferite[i];
+        const Passo_b e = vive(b, dt);
+        if (e == Passo_b::cade && b.vivo) cronaca.scrivi(5001, std::string(b.mulo ? "un mulo" : "un cavallo") + " cade", Evento::Peso::danno);
+        if (e == Passo_b::muore) cronaca.scrivi(5001, std::string(b.mulo ? "un mulo" : "un cavallo") + " morto: " + b.causa, Evento::Peso::danno);
+        if (b.vivo && b.giu && b.caduta >= 1 && b.rotta() && b.eta > 75 + 9.0 * static_cast<double>((c.seme >> 5) % 11)) {      // una gamba rotta non si cura: il conducente lo finisce [C]
+            b.vivo = false, b.coscienza = 0, b.causa = "abbattuto dal conducente", ++b.stato;
+            const V3 q = c.mondo(posti[i].p + V3{1.0, 0, 0.7});
+            botti.push_back({t, q, 0.003, altrove_.prossimo(), true, V3{0, 0, -1}});
+            cronaca.scrivi(5001, b.mulo ? "il conducente abbatte un mulo con la gamba spezzata" : "il conducente abbatte un cavallo con la gamba spezzata", Evento::Peso::nota);
+        }
+        giu += b.giu, vive_ += b.vivo && !b.giu;
+        double fuori = 0;
+        int k = -1;
+        float q_ = 0;
+        for (std::size_t j = 0; j < b.lesioni.size(); ++j) { fuori += static_cast<double>(b.lesioni[j].versati); if (b.lesioni[j].flusso > q_) q_ = b.lesioni[j].flusso, k = static_cast<int>(j); }
+        const double cola = fuori * liscio(0.05, 1.0, fuori) - b.versato;            // il pelo tiene poco
+        if (k < 0 || cola < 0.02) continue;
+        V3 l = sdraiata(b.lesioni[S(k)].da, b);
+        const double s = std::sin(posti[i].giro), g = std::cos(posti[i].giro);
+        l = V3{l.x * g - l.y * s, l.x * s + l.y * g, l.z} * (b.mulo ? 0.93 : 1.0) + posti[i].p;
+        const V3 w = c.mondo(l);
+        sangue.versa({w.x, w.y, terra(w.x, w.y)}, cola, t, static_cast<std::uint32_t>(altrove_.prossimo() >> 33)), b.versato += cola;
+    }
+    if (c.tipo == Arredo::filare) c.rotta = std::max(c.rotta, giu / 6.0 * 0.95);
+    else if (giu && c.rotta <= 0.6) {
+        c.rotta = 0.65;
+        if (c.tipo == Arredo::traino) cronaca.scrivi(5001, "un carro resta fermo sulla strada", Evento::Peso::grave);
+    }
+    (void)vive_;
 }
 
 }  // namespace kots

@@ -32,7 +32,8 @@ Ricetta ricetta(const Impulso& i);
 
 // Una ripresa messa sopra la ricetta. `vecchia`: quanto resta di ciò che si calcola
 struct Strato { const Ripresa* presa = nullptr; float passo = 1, forte = 1, cupo = 20000, tardi = 0; };
-struct Impasto { std::array<Strato, 3> strati{}; float vecchia = 1; };
+inline constexpr std::size_t STRATI = 5;
+struct Impasto { std::array<Strato, STRATI> strati{}; float vecchia = 1; };
 Impasto impasto(const Impulso& i, const Banca* b);
 
 class Sintesi {

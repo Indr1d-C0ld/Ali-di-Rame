@@ -162,6 +162,14 @@ Comandi Ricognitore::comanda(const Velivolo& io, Scena& s, int minaccia) {
         const double via = base ? std::atan2(base->campo->y - io.pos.y, base->campo->x - io.pos.x) : casa;
         if (addosso && s.t > cambia_) cambia_ = s.t + s.caso.uniforme(2.2, 4.5), lato_ = -lato_;
         vola_.prua = via + (addosso ? 0.55 * lato_ : 0.0), vola_.quota = std::max(terra + 320.0, io.pos.z - 90), vola_.velocita = 1.02 * io.scheda().storia.vmax_kmh / 3.6;
+        // una nube a portata vale più di qualunque virata: ci si butta dentro, e se dall'altra parte ce n'è un'altra si passa di nube in nube
+        if (s.amb.meteo && addosso && s.t > cerca_) {
+            const bool prima = coperto_;
+            cerca_ = s.t + 4, coperto_ = s.meteo.rifugio(io.pos, io.vel, 1400, nube_) && nube_.z > terra + 250;
+            if (coperto_ && !prima) ++nelle_nubi;
+        }
+        if (coperto_ && (!addosso || norma(nube_ - io.pos) < 120)) coperto_ = false;
+        if (coperto_) vola_.prua = std::atan2(nube_.y - io.pos.y, nube_.x - io.pos.x), vola_.quota = nube_.z;
     }
     c = vola_.comanda(io);
     if (std::abs(a.rollio) > 0.85) c.rollio = std::clamp(-a.rollio * 1.6 - io.w.x * 0.5, -1.0, 1.0);

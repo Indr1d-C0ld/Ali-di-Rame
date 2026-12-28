@@ -1,8 +1,13 @@
-I file vicino_*, largo_* e boato_* vengono dalla «Free Firearm Sound Library» di Still North Media
-(Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney), pubblico dominio: CC0 1.0.
-https://archive.org/details/FreeFirearmSoundLibrary
-Tagliati, ridotti a 48 kHz mono e, i boato_*, rallentati da tools/suoni.py. Non sono armi del 1917-18:
-sono fucili di quei calibri, e fucili da caccia rallentati al posto dei cannoni.
+Tutte le riprese di questa cartella sono di pubblico dominio, CC0 1.0. Le ha tagliate, mescolate e portate a 48 kHz mono tools/suoni.py.
 
-I file tela_*, legno_* e metallo_* li calcola tools/suoni.py: nessuno ha registrato una palla che buca un biplano.
-Seguono la licenza del gioco, GPL-3.0.
+1. vicino_*, largo_*, boato_*: «Free Firearm Sound Library» di Still North Media
+(Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney).
+https://archive.org/details/FreeFirearmSoundLibrary
+Non sono armi del 1917-18: sono fucili di quei calibri, e fucili da caccia rallentati al posto dei cannoni.
+
+2. tela_*, legno_*, metallo_*, terra_*, goccia_*, strappo_*, schianto_*, lamiera_*, tonfo_*, rametto_*, acqua_*:
+BigSoundBank di Joseph Sardin, https://bigsoundbank.com (la pagina di ogni suono è https://bigsoundbank.com/s<numero>.html)
+0013 Cloth, 1299 e 1300 Broken twigs, 0705 Ax on log, 0536 Ax on Wood, 2750 Chainsaw and falling tree,
+0516 Wooden chair falling on carpet, 0005 Nail and Hammer, 1776 Fall 2 sheet steel bars, 1771 e 1774 Falling sheet steel bar,
+0235 Iron bar falls, 0246 Tin can, 1084 Shot of shovel, 1520 Splash big.
+Nessuno ha registrato una palla che buca un biplano, né un biplano che si sfascia: sono materiali simili, messi insieme.

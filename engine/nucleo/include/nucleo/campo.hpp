@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+#include "nucleo/bestia.hpp"
 #include "nucleo/meteo.hpp"
 #include "nucleo/teatro.hpp"
 #include "nucleo/urti.hpp"
@@ -44,15 +45,20 @@ struct Cosa {
     V3 mondo(V3 l) const { return pos + asse() * l.x + fianco() * l.y + V3{0, 0, l.z}; }
     // --- un plotone: sedici uomini, in quattro file o sparsi. Le stesse posizioni per chi li disegna e per chi ci spara
     bool sparsi = false;
-    std::uint16_t caduti = 0, di_colpo = 0;      // di_colpo: presi in piedi, restano dov'erano nella fila
+    std::uint16_t caduti = 0, via = 0, di_colpo = 0;      // di_colpo: presi in piedi, restano dov'erano nella fila
     static constexpr int FANTI = 16;
     V3 fante(int i) const;         // l'i-esimo, negli assi della cosa
     bool steso(int i) const { return (caduti >> i & 1) || scarto > 0.5; }
     void cade(int i) { caduti = static_cast<std::uint16_t>(caduti | 1u << i); if (scarto < 0.5) di_colpo = static_cast<std::uint16_t>(di_colpo | 1u << i); rotta = 1 - a_piedi() / static_cast<double>(FANTI); }
+    bool inchiodato() const { return (caduti & ~via) != 0 || std::popcount(caduti) > 4; }      // ha i suoi per terra, o ne ha persi troppi: non riparte
     int a_piedi() const { return FANTI - std::popcount(caduti); }
     double raggio() const { return norma(semi) + 0.2; }
     V3 dove_spara() const { const PezzoDiLinea& b = bocca_di(pezzo); return asse() * std::cos(b.alzo) + V3{0, 0, std::sin(b.alzo)}; }
     V3 volata() const { const PezzoDiLinea& b = bocca_di(pezzo); return pos + V3{0, 0, b.giunto} + dove_spara() * b.lunga; }
+    // --- dal mucchio ai singoli: chi è colpito da vicino diventa un uomo intero della scena (`via`: non si disegna più qui); le bestie ferite hanno un corpo loro
+    std::vector<Bestia> ferite;    // tante quante postazioni(), alla prima ferita
+    std::vector<Posto_b> postazioni() const;
+    void prepara_bestie();
     bool bestie() const { return tipo == Arredo::traino || tipo == Arredo::filare || tipo == Arredo::soma; }
 };
 std::vector<Scatola> pareti(const Cosa& c);      // contro che cosa si urta: un hangar è cavo e aperto davanti

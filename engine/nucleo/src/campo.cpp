@@ -44,6 +44,32 @@ V3 Cosa::fante(int i) const {
     return {1.95 - 1.30 * riga + 0.22 * dado(1) + fuga * 0.5 * dado(3), (fila - 1.5) * 0.66 + 0.10 * dado(2) + fuga * ((fila < 2 ? -0.55 : 0.55) + 0.7 * dado(4)), 0};
 }
 
+// Le bestie di un carro, di un filare, di una salmeria: lo stesso posto per chi le disegna e per chi ci spara
+std::vector<Posto_b> Cosa::postazioni() const {
+    std::vector<Posto_b> r;
+    if (tipo == Arredo::traino) r = {{{1.75, 0.47, 0}, 0, false}, {{1.75, -0.47, 0}, 0, false}};
+    if (tipo == Arredo::soma) r = {{{-0.15, 0.02, 0}, 0, true}};
+    if (tipo == Arredo::filare)
+        for (int i = 0; i < 6; ++i) {
+            const std::uint32_t d = (seme >> 3) * (2 * static_cast<std::uint32_t>(i) + 3) + static_cast<std::uint32_t>(i) * 977;
+            r.push_back({{-4.35 + 1.74 * i, -0.62 - (paura > 0 ? 0.35 : 0.0) - 0.05 * (d % 4), 0}, PI / 2 + 0.05 * (static_cast<int>(d % 5) - 2), d % 10 < (seme >> 20 & 1 ? 2u : 4u)});
+        }
+    return r;
+}
+void Cosa::prepara_bestie() {
+    if (!ferite.empty()) return;
+    const auto p = postazioni();
+    const int giu = tipo == Arredo::filare ? static_cast<int>(std::floor(rotta * 6 + 0.01)) : rotta > 0.68 ? static_cast<int>(p.size()) : 0;       // quelle che erano già a terra restano a terra
+    for (std::size_t i = 0; i < p.size(); ++i) {
+        Bestia b;
+        b.mulo = p[i].mulo, b.fianco = tipo == Arredo::filare ? -1 : p[i].p.y > 0 ? 1 : -1;
+        if (b.mulo) b.sangue = b.pieno = 30;
+        const int posto = tipo == Arredo::filare ? (static_cast<int>(i) * 5 + static_cast<int>(seme % 6)) % 6 : static_cast<int>(i);
+        if (posto < giu) b.vivo = false, b.giu = true, b.caduta = 1, b.coscienza = 0;
+        ferite.push_back(b);
+    }
+}
+
 double tenuta(Arredo a) {   // [S] abete, tela e corde: cedono prima di un longherone di fusoliera, dopo una centina
     switch (a) {
         case Arredo::hangar: return 2.2e4;

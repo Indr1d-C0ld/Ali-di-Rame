@@ -241,3 +241,75 @@ TEST_CASE("piloti: le braccia si piegano come braccia, in ogni segno e per tutto
             CHECK(sporge < -0.05);
         }
 }
+
+TEST_CASE("piloti: chi ha esperienza arriva dal sole, chi non ne ha va dritto") {
+    int appostati = 0, visti_dritti = 0, visti_dal_sole = 0;
+    for (int i = 0; i < 8; ++i)
+        for (const bool esperto : {false, true}) {
+            Scena s(static_cast<std::uint64_t>(40 + i));
+            s.ambienta(Teatro::piave());
+            const int g = giorno_di(1918, 6, 21);
+            s.orologio = {g, 8.5, true}, s.tempo_che_fa(Clima::piave().alle(g, 8.5));
+            const double a = i * PI / 4;
+            s.metti(Velivolo::costruisci(leggi("hanriot_hd1"), 5), {2400 * std::cos(a), 2400 * std::sin(a), 3500}, a + PI, 46);
+            s.metti(Velivolo::costruisci(leggi("albatros_d3_oef153"), 9), {0, 0, 2800}, 0.4, 42);
+            Avversario x;
+            x.bravura = 0.8, x.maniera.sole = esperto ? 0.8 : 0.0;
+            Automatico p;
+            p.prua = 0.4, p.quota = 2800, p.velocita = 42;
+            double abbaglia = 0;
+            while (s.t < 110 && s.corpi[0].comandabile() && norma(s.corpi[0].pos - s.corpi[1].pos) > 320) {
+                s.corpi[0].comandi = x.comanda(s.corpi[0], s.corpi[1], s), s.corpi[1].comandi = p.comanda(s.corpi[1]);
+                if (norma(s.corpi[0].pos - s.corpi[1].pos) < 1500) abbaglia = std::max(abbaglia, s.meteo.abbaglio(unita(s.corpi[0].pos - s.corpi[1].pos)));
+                s.passo();
+            }
+            if (esperto) appostati += x.agguati[1] > 0, visti_dal_sole += abbaglia > 0.5;
+            else {
+                CHECK(x.agguati[1] == 0);
+                visti_dritti += abbaglia > 0.5;
+            }
+        }
+    CAPTURE(appostati);
+    CAPTURE(visti_dritti);
+    CAPTURE(visti_dal_sole);
+    CHECK(appostati >= 4);
+    CHECK(visti_dal_sole >= visti_dritti + 3);
+}
+
+TEST_CASE("piloti: una nube a portata e un rifugio, per la caccia e per il ricognitore") {
+    Scena s(4);
+    s.ambienta(Teatro::piave());
+    const int g = giorno_di(1918, 6, 21);
+    s.orologio = {g, 14, true}, s.tempo_che_fa(Clima::piave().alle(g, 14));
+    std::vector<Cumulo> q;
+    s.meteo.presso({0, 0, 0}, 8000, q);
+    int trovati = 0, dentro = 0;
+    for (const auto& c : q) {
+        if (c.r < 350 || c.sfatta > 0.2) continue;
+        V3 dove;
+        if (!s.meteo.rifugio(c.pos + V3{-900, 0, 0.4 * c.h}, {40, 0, 0}, 1500, dove)) continue;
+        ++trovati, dentro += s.meteo.dentro_nube(dove);
+    }
+    CAPTURE(trovati);
+    CAPTURE(dentro);
+    CHECK(trovati > 5);
+    CHECK(dentro >= 0.8 * trovati);
+    // il ricognitore attaccato
+    REQUIRE(!q.empty());
+    const Cumulo c = *std::max_element(q.begin(), q.end(), [](const Cumulo& a, const Cumulo& b) { return a.h * (a.sfatta < 0.2) < b.h * (b.sfatta < 0.2); });
+    s.metti(Velivolo::costruisci(leggi("sva5"), 5), c.pos + V3{-c.r - 700, 0, 0.35 * c.h}, 0, 48);
+    s.metti(Velivolo::costruisci(leggi("albatros_d3_oef153"), 9), s.corpi[0].pos + V3{-250, 0, 20}, 0, 48);
+    Ricognitore r;
+    r.tappe = {s.corpi[0].pos + V3{0, 20000, 0}};
+    Automatico p;
+    p.prua = 0, p.quota = s.corpi[0].pos.z, p.velocita = 48;
+    bool sparito = false;
+    while (s.t < 60 && !sparito) {
+        p.prua = std::atan2(s.corpi[0].pos.y - s.corpi[1].pos.y, s.corpi[0].pos.x - s.corpi[1].pos.x);
+        s.corpi[0].comandi = r.comanda(s.corpi[0], s, 1), s.corpi[1].comandi = p.comanda(s.corpi[1]);
+        s.passo();
+        sparito = s.meteo.dentro_nube(s.corpi[0].pos) && s.meteo.velo(s.corpi[1].pos, s.corpi[0].pos) > 0.8;
+    }
+    CHECK(r.nelle_nubi > 0);
+    CHECK(sparito);
+}

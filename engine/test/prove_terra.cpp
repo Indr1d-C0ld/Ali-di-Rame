@@ -142,7 +142,7 @@ TEST_CASE("una raffica sul camion carico ferisce uomini diversi e tocca parti di
     t.c.p = p + V3{0, -20.6, 0}, t.c.v = {0, 600, 0}, t.vita = 1;
     s.colpi.push_back(t), s.avanza(0.3);
     int torace = 0;
-    for (const auto& m : s.uomini[0].macchie) torace += m.membro == Membro::torace;
+    for (const auto& l : s.uomini[0].corpo.lesioni) torace += l.membro == Membro::torace;      // le macchie possono essere due: entra ed esce
     CHECK(torace == 1);
 }
 

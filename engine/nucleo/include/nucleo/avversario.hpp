@@ -20,7 +20,7 @@ struct Avversario {
     double prudenza = 0.5;             // quando molla
     // chi ha un nome non è bravo o scarso in tutto: c'è chi spara benissimo e vola così così. −1: come la bravura
     struct Tempra { double mira = -1, guida = -1, occhi = -1, coraggio = -1; } tempra;
-    struct { double alto = 0, vicino = 0, sole = 0; } maniera;      // come gli piace combattere (nucleo/albo.hpp)
+    struct { double alto = 0, vicino = 0, sole = 0, nubi = 0; } maniera;      // come gli piace combattere (nucleo/albo.hpp)
     double pazienza = 1e9;             // s di mischia: poi, se non è in vantaggio, si sgancia. Lontano da casa la benzina e il fiato finiscono
     double mischia = 0;                // s passati a girarsi attorno
     double casa = 0.0;                 // prua per tornare di qua dalle linee
@@ -36,6 +36,11 @@ struct Avversario {
     V3 amici;
     // --- quello che si fa di chi è già battuto, e di sé quando non si può più combattere (resa.cpp)
     double accanimento = 0.35;         // 0 lascia andare chi è vinto, 1 non smette finché non lo vede a pezzi
+    // --- arrivare senza farsi vedere: dal sole, o da dietro una nube
+    enum class Agguato : std::uint8_t { no, sole, nube } agguato = Agguato::no;
+    std::array<std::uint16_t, 3> agguati{};
+    V3 posta;                          // il punto da cui si scenderà
+    bool apposta(const Velivolo& io, const Velivolo& lui, Scena& s);       // vero: non si va dritti su di lui, si va alla posta
     double rancore = 0;                // sale quando cade uno dei suoi; passa piano
     Sentenza sentenza = Sentenza::nessuna;
     std::array<std::uint16_t, 4> sentenze{};
@@ -62,6 +67,7 @@ private:
     struct Visto { double t; V3 p, v; double rollio; };
     std::deque<Visto> memoria_;
     V3 stima_p_, stima_v_, errore_, linea_;   // linea_: quanto gira la congiungente, rad/s
+    double posta_da_ = -1e9, posta_poi_ = 0;  // da quando ci si apposta, e quando ci si ripensa
     double scansa_ = 0;                       // si sta evitando qualcuno: per quanto ancora
     bool tira_ = true;                        // tirando la barra, o mollandola
     double allo_scoperto_ = 0, forza_ = 0;   // contro un biposto: da quanto è nel tiro dell'osservatore, e quanto ancora attacca comunque

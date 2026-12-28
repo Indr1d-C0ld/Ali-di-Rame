@@ -2,6 +2,7 @@
 #include <mutex>
 #include <string>
 
+#include "grafica/figura.hpp"
 #include "grafica/cabina.hpp"
 #include "grafica/modello.hpp"
 
@@ -680,6 +681,22 @@ void Cabina::tavola(Pittore& p, const Velivolo& v, const Mani& mani, int dx, int
     plastica(p, f, luce);
     for (int k = 0; k < std::min(2, static_cast<int>(v.armi.size())); ++k)
         if (const auto& w = v.armi[S(k)]; !w.mobile) corpo_.pomello[S(k)] = armi_.manovella(v, k, w.inceppata && w.mani > 0 ? std::abs(std::sin(v.tempo * 6)) : 0.0);
+    if (ferite_viste > 0 && !v.pilota.lesioni.empty()) {      // il sangue di chi vola, schizzato e gocciolato sul quadro: scende un poco, poi secca
+        double tanto = 0;
+        for (const auto& l : v.pilota.lesioni) tanto += static_cast<double>(l.versati) * (l.membro <= Membro::avambraccio || l.membro == Membro::mano ? 1.0 : 0.25);
+        const int quante = static_cast<int>(std::min(70.0, 90 * tanto));
+        for (int k = 0; k < quante; ++k) {
+            const double qa = grana(k, v.numero, 701), qb = grana(k, v.numero, 702), qc = grana(k, v.numero, 703), R = 0.8 + 2.6 * qc * qc * qc;
+            const int x0 = CX + static_cast<int>(620 * (qa - 0.5) * (0.4 + qb)), y0 = 420 + static_cast<int>(230 * qb), cola = qc > 0.72 ? static_cast<int>(26 * (qc - 0.7) * 3 * qa) : 0;
+            for (int j = -4; j <= cola + 4; ++j)
+                for (int i = -4; i <= 4; ++i) {
+                    const double d = std::hypot(i, j > 0 ? std::max(0, j - cola) : j), r = j > 0 && j < cola ? 0.55 * R : R;
+                    const int X = x0 + i + dx, Y = y0 + j + dy, px = x0 + i + mx_, py = y0 + j;
+                    if (d > r || X < 0 || Y < 0 || X >= W || Y >= H || px < 0 || px >= cw_ || py < 0 || py >= CH || !pieno_[S(py * cw_ + px)]) continue;
+                    t.pixel(X, Y, tono(ROSSO, (i + j < 0 && R > 2 ? 0.26 : 0.15) * (0.7 + 0.6 * chiaro), X, Y));
+                }
+        }
+    }
     if (!senza_corpo_) corpo_.disegna(p, v, mani, dx, dy, chiaro, pieno_, mx_, cw_, CH);   // barra, manette, pedaliera e chi le tiene: tutto in tre dimensioni
 }
 

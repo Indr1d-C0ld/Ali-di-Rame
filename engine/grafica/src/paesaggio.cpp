@@ -427,6 +427,11 @@ void modifica(const Pennellata& q_, double X, double Y, double mpp, V3 sole, dou
         if (q > 1.05 || n2 + 0.5 * n + 0.5 > c.fresca * 1.35 - 0.25 * q * (1 - c.fresca)) return;
         const bool cenere = q < 0.55 && c.fresca > 0.7 && n2 > 0.12;
         ra = cenere ? GRIGIOAZZURRO : TERRA, folta = q > 0.85 ? 0.25 : 0.0, luce = cenere ? 0.46 + 0.3 * n3 : 0.07 + 0.16 * liscio(0.6, 1.05, q) + 0.14 * n2 + 0.10 * n3 + 0.12 * (1 - c.fresca);
+    } else if (c.tipo == Chiazza::Tipo::sangue) {     // orlo frastagliato; fresco è scuro e lucido, poi vira al bruno e la terra se lo beve
+        const double q = d / c.r + 0.7 * n + 0.8 * n2 + 0.25 * n3;
+        if (q > 1 || (q > 0.8 && c.fresca < 0.4)) return;
+        ra = c.fresca > 0.35 ? ROSSO : CUOIO, folta = q > 0.75 ? 0.5 * folta : 0.0;
+        luce = c.fresca > 0.35 ? 0.10 + 0.20 * c.fresca + 0.12 * liscio(0.7, 1.0, q) + (n3 > 0.24 && c.fresca > 0.8 ? 0.25 : 0.0) : 0.10 + 0.10 * n2;
     } else if (c.tipo == Chiazza::Tipo::macerie) {    // la pianta della casa: calcinacci dentro, coppi rotti anche fuori. L'asse va da testata a testata
         const double x = X - c.a.x, y = Y - c.a.y, fuori = std::max(std::abs(x * q_.ux + y * q_.uy - q_.lungo / 2) - q_.lungo / 2, std::abs(q_.ux * y - q_.uy * x) - c.r);
         const double k = trama_fitta(X * 2.3, Y * 2.3, 80);
@@ -685,6 +690,39 @@ void paesaggio(Pittore& p, double) {
         const double piede = media(quota, 0);
         for (std::size_t k = 0; k < aria.size(); ++k) aria[k] = static_cast<float>(media(quota, 8.0 * static_cast<double>(k)) / piede / scala_);
     }
+    // le nubi alte: fili di cirro che il vento a ottomila metri pettina, o pecorelle a quattromila. Non nascondono nessuno: sono cielo
+    const bool in_alto = oggi && oggi->cumuli && oggi->alte > 0.04 && !soffitto;
+    V3 pettine{1, 0, 0};
+    double corre = 0;
+    if (in_alto) {
+        const V3 w = oggi->vento_a(6000);
+        const double g = std::atan2(w.y, w.x) - 0.35 + 0.9 * (grana(static_cast<int>(oggi->seme), 5, 441) - 0.5);
+        pettine = {std::cos(g), std::sin(g), 0}, corre = oggi->ora * 3600 * (9 + 1.2 * std::hypot(w.x, w.y));
+    }
+    auto alte = [&, quanto = in_alto ? oggi->alte : 0.0, pecore = in_alto ? oggi->alte_a : 0.0, s = in_alto ? oggi->seme % 53u : 0u](V3 d, double ld, double l, double caldo) {
+        double al = 0;
+        auto piano = [&](double quota_, double svelto, double& x, double& y) {
+            const double k = (quota_ - o.pos.z) / d.z, X = o.pos.x + d.x * k, Y = o.pos.y + d.y * k;
+            x = X * pettine.x + Y * pettine.y - corre * svelto, y = -X * pettine.y + Y * pettine.x;
+            return liscio(0.035, 0.14, d.z / ld);          // verso l'orizzonte si perdono nella foschia
+        };
+        if (pecore < 0.75) {
+            double x, y;
+            const double via = piano(8200, 1, x, y), piega = 2600 * (trama(x / 21000, y / 17000, 451 + s) - 0.5);
+            const double banchi = liscio(0.66 - 0.42 * quanto, 0.86 - 0.34 * quanto, trama(x / 26000, y / 15000, 452 + s));
+            const double fili = banchi <= 0 ? 0.0 : 0.55 * trama(x / 15000, (y + piega) / 1500, 453 + s) + 0.45 * trama(x / 6000, (y + 1.6 * piega) / 420, 454 + s);
+            al = via * banchi * (0.20 * quanto + 0.85 * liscio(0.40, 0.74, fili)) * (1 - 0.6 * pecore);
+        }
+        if (pecore > 0.35 && o.pos.z < 3900) {
+            double x, y;
+            const double via = piano(4300, 0.6, x, y), banchi = liscio(0.70 - 0.40 * quanto, 0.84 - 0.36 * quanto, trama(x / 11000, y / 8000, 455 + s));
+            if (banchi > 0) {
+                const double k = 0.6 * trama(x / 900, y / 640, 456 + s) + 0.4 * trama(x / 3400, y / 420, 457 + s);
+                al = std::max(al, via * banchi * liscio(0.40, 0.60, k) * liscio(0.35, 0.6, pecore));
+            }
+        }
+        return al * (notte ? 0.10 + 0.20 * oggi->lunare() : (0.97 - 0.10 * caldo - l) * 0.80);
+    };
     const double forza_sole = (0.30 + 0.70 * std::clamp(p.diretta, 0.0, 1.0)) * (notte ? 0.5 : 1.0);
     a_fette(H, 12, [&](int y0, int y1) {
         const Tessera* ultima = nullptr;
@@ -713,6 +751,7 @@ void paesaggio(Pittore& p, double) {
                         if (a < 0.0088 && !notte) { r[x] = VAMPA.in(tramonta > 0.6 ? 1 : 3); return; }
                         if (a < 1.2) l += static_cast<double>(alone[static_cast<std::size_t>(a * (512 / 1.2))]);
                     }
+                    if (in_alto && d.z > 0.035 * ld) l += alte(d, ld, l, tramonta * (0.5 + 0.5 * c));
                     l -= 0.10 * tramonta * (1 - c);     // la parte opposta è già notte
                     if (torbido > 0) l = misto(l, 0.92, 0.6 * torbido * liscio(0.55, 0.0, d.z / ld));
                 }
@@ -804,8 +843,8 @@ void paesaggio(Pittore& p, double) {
                             ra = MATERIE[q.rampa], luce = 0.5 + q.luce * 0.01;
                             if (notte && q.rampa == 5) ra = CAMPO;
                         } else {   // la tessera non c'è (capita ai bordi): il punto si calcola sul momento
-                            const Zolla z = suolo(Xm, Ym, m);
-                            ra = z.r, luce = z.l;
+                            const Zolla z = suolo((xi + 0.5) * m, (yi + 0.5) * m, m);      // la stessa zolla che avrebbe la tessera
+                            ra = z.r, luce = 0.5 + std::clamp(static_cast<int>(std::lround((z.l - 0.5) * 100)), -127, 127) * 0.01;
                         }
                         const Lento len = steso && !smosso ? Lento::misto(n_0, n_1, (x - xb) * 0.125) : fitto || quante || smosso ? Lento::in(Xm, Ym, vm.mpp, erba > 0.02, quante > 0 || presso) : Lento{};
                         if (fitto && ra.base != ACQUA.base) luce += vicino(Xm, Ym, vm.mpp, kv, len);

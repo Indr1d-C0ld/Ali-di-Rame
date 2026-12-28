@@ -130,6 +130,55 @@ void Avversario::picchia(const Velivolo& io, V3 davanti, double l, double dt, Co
     }
 }
 
+// Prima di attaccare, da lontano: vale la pena di fare un giro più lungo per non essere visti? Si guarda dov'è il sole e che nubi ci sono, non attraverso.
+// Il sole chiede quota: se per averlo alle spalle bisognerebbe arrampicarsi troppo, si lascia stare
+bool Avversario::apposta(const Velivolo& io, const Velivolo& lui, Scena& s) {
+    if (!s.amb.meteo || (maniera.sole <= 0 && maniera.nubi <= 0)) return false;
+    const bool nuovo = memoria_.empty() || s.t - visto_l_ > 15;
+    const V3 p = nuovo ? lui.pos : stima_p_, v = nuovo ? lui.vel : stima_v_, r = p - io.pos;
+    const double l = norma(r);
+    auto lascia = [&](double fra) { agguato = Agguato::no, posta_poi_ = s.t + fra; return false; };
+    const bool scoperto = l < 1100 && punto(unita(v), unita(-r)) > 0.88;       // ci viene incontro: la sorpresa è finita
+    if (l < 480 || l > 5000 || scoperto || mischia > 25) return agguato == Agguato::no ? false : lascia(30);
+    const V3 sole = unita(s.meteo.sole);
+    auto dal_sole = [&](V3 q, V3& dove) {                                       // fin dove si riesce a mettersi fra lui e il sole
+        if (sole.z < 0.06 || s.meteo.coperto() || s.meteo.buio() > 0.3) return false;
+        const double sale = io.pos.z - q.z + 0.07 * norma(V3{r.x, r.y, 0}), fino = std::min(1300.0, sale / sole.z);
+        return fino > 450 && (dove = q + sole * std::clamp(punto(io.pos - q, sole), 450.0, fino), true);      // il punto più comodo di quella linea
+    };
+    if (agguato != Agguato::no) {
+        if (s.t - posta_da_ > 100) return lascia(45);
+        if (agguato == Agguato::sole) {
+            if (s.meteo.abbaglio(unita(io.pos - p)) > 0.55 || !dal_sole(p + v * std::min(20.0, norma(posta - io.pos) / 50), posta)) return lascia(40);      // ci siamo: giù
+        }
+        if (agguato == Agguato::nube && norma(posta - io.pos) < 220) return lascia(40);
+        return true;
+    }
+    if (s.t < posta_poi_ || l < 750) return false;
+    posta_poi_ = s.t + 5;
+    double meglio = 0.12;
+    if (V3 q; maniera.sole > 0 && s.meteo.abbaglio(unita(io.pos - p)) < 0.4 && dal_sole(p + v * std::min(25.0, l / 50), q)) {
+        const double giro = norma(q - io.pos) + norma(p + v * 15 - q) - l;
+        if (const double vale = maniera.sole - giro / 3200; vale > meglio) meglio = vale, agguato = Agguato::sole, posta = q;
+    }
+    if (maniera.nubi > 0 && !s.meteo.coperto()) {
+        std::vector<Cumulo> q;
+        s.meteo.presso(p + r * -0.3, 0.5 * l + 500, q);
+        for (const auto& c : q) {
+            if (c.r < 240 || c.h < 180 || c.sfatta > 0.4) continue;
+            const double z = std::clamp(io.pos.z, c.pos.z + 0.3 * c.h, c.pos.z + 1.05 * c.h);
+            const V3 cuore{c.pos.x, c.pos.y, z}, fra = p + v * (norma(cuore - io.pos) / 48);          // dove sarà lui quando saremo là
+            const V3 via = unita(V3{cuore.x - fra.x, cuore.y - fra.y, 1e-6}), dove = cuore + via * (1.15 * c.r);
+            const double esce = norma(cuore - fra) - c.r, giro = norma(dove - io.pos) + norma(fra - dove) - l;
+            if (esce < 120 || esce > 900 || z < fra.z - 60 || z - io.pos.z > 0.07 * norma(dove - io.pos) + 20) continue;       // si sbuca vicino, e non da sotto
+            if (const double vale = maniera.nubi - giro / 2600 - esce / 4000; vale > meglio) meglio = vale, agguato = Agguato::nube, posta = dove;
+        }
+    }
+    if (agguato == Agguato::no) return false;
+    posta_da_ = s.t, ++agguati[static_cast<std::size_t>(agguato)];
+    return true;
+}
+
 Comandi Avversario::comanda(const Velivolo& io, const Velivolo& lui, Scena& s) {
     const double dt = prima_ < 0 ? PASSO : std::max(1e-4, s.t - prima_);
     prima_ = s.t, da += dt, passo_ = dt;
@@ -153,7 +202,7 @@ Comandi Avversario::comanda(const Velivolo& io, const Velivolo& lui, Scena& s) {
     const double ritardo = 0.55 - 0.16 * (occhi() + guida());
     while (memoria_.size() > 1 && memoria_[1].t < s.t - ritardo) memoria_.pop_front();
     if (!memoria_.empty()) stima_p_ = memoria_.front().p + memoria_.front().v * (s.t - memoria_.front().t), stima_v_ = memoria_.front().v;
-    const bool sa = s.t - visto_l_ < 6.0;
+    const bool sa = s.t - visto_l_ < (agguato == Agguato::nube ? 16.0 : 6.0);        // chi si è nascosto dietro una nube tiene a mente dov'era
     const V3 r = stima_p_ - io.pos, avanti = io.q.ruota({1, 0, 0});
     const double l = norma(r);
     const double roll_ = std::atan2(io.q.ruota({0, 1, 0}).z, io.q.ruota({0, 0, 1}).z);
@@ -292,7 +341,7 @@ Comandi Avversario::comanda(const Velivolo& io, const Velivolo& lui, Scena& s) {
             // e chi ha una sua maniera ci mette la sua: più in alto, o dalla parte del sole
             const V3 sole_ = maniera.sole > 0 && s.amb.meteo && s.meteo.sole.z > 0.05 && l > 500 ? s.meteo.sole * (maniera.sole * std::min(700.0, 0.5 * l)) : V3{};
             const V3 dietro = sole_ + V3{0, 0, maniera.alto * std::min(320.0, 0.30 * (l - 420))} + (biposto && alto > 320 ? r - suo * std::min(320.0, 0.45 * l) + V3{0, 0, -std::min(90.0, 0.10 * l + 20)} : r - suo * std::min(160.0, 0.25 * l) + V3{0, 0, std::min(120.0, 0.18 * l) * (0.3 + bravura)});
-            punta(io, dietro, 0.7, c, false);
+            punta(io, apposta(io, lui, s) ? posta - io.pos : dietro, 0.7, c, false);
         } else {
             if (fa != Fa::spara) diventa(Fa::insegue);
             const double chiude = -punto(stima_v_ - io.vel, unita(r));

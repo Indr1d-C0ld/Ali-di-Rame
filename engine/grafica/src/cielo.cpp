@@ -119,13 +119,26 @@ void cumuli(Pittore& p, const Meteo& m, double tempo) {
             const int y0 = fetta * FETTA, y1 = std::min(H, y0 + FETTA);
             for (const auto& a : nubi) {
                 if (a.y1 < y0 || a.y0 >= y1) continue;
+                // sedici pixel per dodici alla volta: quasi tutto il riquadro di una nube è cielo, e lo si salta senza contare un raggio per volta
+                constexpr int BL = 16;
+                static thread_local std::vector<Vicini> blocchi;
+                const int b0 = a.x0 / BL, b1 = std::min(a.x1 + 2, W + 1) / BL;
+                blocchi.assign(S(b1 - b0 + 1), {});
+                bool niente = true;
+                for (int b = b0; b <= b1; ++b) {
+                    const V3 v = A + B * ((o.cx - b * BL - 0.5 * BL) * inv) + C * ((o.cy - y0 - 0.5 * FETTA) * inv);
+                    niente &= !(blocchi[S(b - b0)] = attorno(a, unita(v), static_cast<float>(13.5 * inv))).n;
+                }
+                if (niente) continue;
                 auto guarda = [&](int x, int y, float fondo) {        // cammina fino alla nube, e la illumina
                     Punto r;
+                    const Vicini& solo = blocchi[S(std::clamp(x / BL, b0, b1) - b0)];
+                    if (!solo.n) return r;
                     const V3 v = A + B * ((o.cx - x - 0.5) * inv) + C * ((o.cy - y - 0.5) * inv);
                     const double lungo = std::sqrt(punto(v, v));
                     const V3 d = v * (1 / lungo);
                     fondo *= static_cast<float>(lungo);
-                    const Raggio q_ = scegli(a, d);
+                    const Raggio q_ = scegli(a, d, &solo);
                     if (!q_.n || q_.da >= fondo) return r;
                     const auto dx = static_cast<float>(d.x), dy = static_cast<float>(d.y), dz = static_cast<float>(d.z), px = static_cast<float>(inv / lungo);
                     float s = q_.da;
@@ -145,21 +158,26 @@ void cumuli(Pittore& p, const Meteo& m, double tempo) {
                         s += std::max(e * 0.72f, 1.6f * grana_);
                     }
                     if (passo == 40 && s < fine_) preso = true, dove = s;   // di striscio non si finisce mai: ci siamo addosso
-                    const float morbido = std::max(1.3f * px * dove, a.cupa ? 30.0f : 9.0f);           // l'orlo sfuma: qualche metro di brandelli
+                    const float morbido = std::max(1.3f * px * dove, a.cupa ? 30.0f : 9.0f + 0.35f * a.sfatta * a.gobbe);           // l'orlo sfuma: qualche metro di brandelli
                     r.al = preso ? 1.0f : std::max(0.0f, 1 - meglio / morbido);
                     if (r.al <= 0) return r;
                     r.t = dove;
                     const float x_ = dx * dove, y_ = dy * dove, z_ = dz * dove;
                     float n = 0;
                     const float e0 = scorza(a, q_, x_, y_, z_, minuto, &n);
-                    Raggio tutti;                                    // verso il sole possono contare anche i lobi che il raggio non tocca
-                    for (int j = 0; j < a.n; ++j) tutti.chi[tutti.n++] = j;
                     const float h1 = std::max(0.22f * a.gobbe, 2.5f * px * dove), h2 = 1.5f * a.gobbe + 0.30f * a.lega;
+                    Raggio tutti;                                    // verso il sole possono contare anche i lobi che il raggio non tocca: ma solo quelli lì attorno
+                    const float xm = x_ + 0.5f * sx * h2, ym = y_ + 0.5f * sy * h2, zm = z_ + 0.5f * sz * h2, giro = 0.5f * h2 + a.lega + 0.7f * a.gobbe;
+                    for (int j = 0; j < a.n; ++j) {
+                        const float u = xm - a.x[j], v_ = ym - a.y[j], w = zm - a.z[j], R = a.r[j] + giro;
+                        if (u * u + v_ * v_ + w * w < R * R) tutti.chi[tutti.n++] = j;
+                    }
+                    if (!tutti.n) tutti = q_;
                     const float l1 = std::clamp((scorza(a, tutti, x_ + sx * h1, y_ + sy * h1, z_ + sz * h1, minuto) - e0) / h1, -1.0f, 1.0f);
                     const float l2 = std::clamp((scorza(a, tutti, x_ + sx * h2, y_ + sy * h2, z_ + sz * h2, false) - e0) / h2, -1.0f, 1.0f);
                     const float su = std::clamp((z_ - a.base) / a.alto, 0.0f, 1.0f);
                     float l = 0.47f + 0.21f * l1 + 0.23f * l2 + 0.62f * n + 0.16f * (su - 0.4f);
-                    if (a.cupa) l -= 0.30f * (1 - su) * (1 - su);
+                    l -= (a.cupa ? 0.30f : 0.20f * a.peso) * (1 - su) * (1 - su);
                     const float contro = dx * sx + dy * sy + dz * sz;
                     if (contro > 0.80f) l += (contro - 0.80f) * (preso ? 0.35f : 2.0f) * (1 - 0.6f * std::abs(l2));             // controluce s'accende l'orlo
                     l -= static_cast<float>(0.10 * copre + 0.10 * basso) * (1 - 0.5f * su);
@@ -186,7 +204,7 @@ void cumuli(Pittore& p, const Meteo& m, double tempo) {
                         const float amin = std::min({a0.al, a1.al, a2.al, a3.al}), amax = std::max({a0.al, a1.al, a2.al, a3.al}), tmin = std::min({a0.t, a1.t, a2.t, a3.t}), tmax = std::max({a0.t, a1.t, a2.t, a3.t});
                         if (amin >= 0 && amax <= 0) continue;
                         if (!(x & 1) && !(y & 1) && a0.al >= 0) h = a0;
-                        else if (amin >= 1 && tmax - tmin < 0.02f * tmin + 6) h = {0.25f * (a0.t + a1.t + a2.t + a3.t), 0.25f * (a0.l + a1.l + a2.l + a3.l), 1};
+                        else if (amin > 0 && amax - amin < 0.4f && tmax - tmin < 0.02f * tmin + 6) h = {0.25f * (a0.t + a1.t + a2.t + a3.t), 0.25f * (a0.l + a1.l + a2.l + a3.l), 0.25f * (a0.al + a1.al + a2.al + a3.al)};
                         else h = guarda(x, y, 1e9f);
                         if (h.al <= 0) continue;
                         const double fx = (o.cx - x - 0.5) * inv, fy = (o.cy - y - 0.5) * inv, lungo = std::sqrt(1 + fx * fx + fy * fy), t0 = static_cast<double>(h.t) / lungo;

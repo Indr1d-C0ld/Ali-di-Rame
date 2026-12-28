@@ -127,8 +127,8 @@ double Fronte::si_vola(const Meteo& m, Impiego i) {
 
 // Quanto si combatte: la battaglia d'arresto, il solstizio, Vittorio Veneto; e gli aerei austro-ungarici che a ottobre non ci sono quasi più (29 pronti il 26 ottobre [F])
 double Fronte::battaglia(int g, bool alleati) {
-    struct Tratto { int da; double noi, loro; };
-    static const std::vector<Tratto> T{{giorno_di(1917, 11, 10), 1.35, 1.35}, {giorno_di(1917, 12, 28), 0.85, 0.85}, {giorno_di(1918, 1, 27), 1.05, 0.95}, {giorno_di(1918, 2, 5), 0.75, 0.75}, {giorno_di(1918, 3, 10), 0.85, 0.85},
+    struct Pezzo_ { int da; double noi, loro; };
+    static const std::vector<Pezzo_> T{{giorno_di(1917, 11, 10), 1.35, 1.35}, {giorno_di(1917, 12, 28), 0.85, 0.85}, {giorno_di(1918, 1, 27), 1.05, 0.95}, {giorno_di(1918, 2, 5), 0.75, 0.75}, {giorno_di(1918, 3, 10), 0.85, 0.85},
         {giorno_di(1918, 5, 1), 1.05, 1.05}, {giorno_di(1918, 6, 10), 1.25, 1.25}, {giorno_di(1918, 6, 15), 2.6, 2.3}, {giorno_di(1918, 6, 25), 1.5, 1.1}, {giorno_di(1918, 7, 8), 1.0, 0.85}, {giorno_di(1918, 9, 1), 0.9, 0.62},
         {giorno_di(1918, 10, 1), 0.8, 0.42}, {giorno_di(1918, 10, 24), 2.4, 0.55}, {giorno_di(1918, 11, 2), 1.8, 0.15}};
     double r = 1;

@@ -14,9 +14,11 @@ constexpr double FORO_TIPO = 6.4e-5;        // m²: il foro pulito di una 7,7
 constexpr double POMPA_MOTORE = 1.0e-4, POMPA_MANO = 1.6e-4;   // m³/s d'aria libera [S]: bastano per il consumo, non per un foro
 }  // namespace
 
+// un occhio perso toglie la distanza e metà del campo
 double Velivolo::vista() const {
+    const auto& o = uomo(chi_guida()).occhio;
     const double vetro = std::min(1.0, sporco.vetro_olio + 0.35 * sporco.vetro_acqua), lenti = std::min(1.0, sporco.lenti_olio + 0.45 * sporco.lenti_acqua);
-    return std::clamp((1 - 0.45 * vetro) * (1 - 0.92 * lenti) * (sporco.pulisce > 0 ? 0.35 : 1.0), 0.02, 1.0);
+    return std::clamp((1 - 0.45 * vetro) * (1 - 0.92 * lenti) * (sporco.pulisce > 0 ? 0.35 : 1.0) * (0.15 + 0.60 * std::max(o[0], o[1]) + 0.25 * std::min(o[0], o[1])), 0.02, 1.0);
 }
 
 void Velivolo::impianti(double dt, Ambiente& a) {

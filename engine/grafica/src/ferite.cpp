@@ -102,6 +102,34 @@ void unto(double k, V3 P, V3 N, double mpp, double bagnato, Tinta& c) {
     if (bagnato > 0.05) c.alb -= 0.13 * bagnato, c.lucido = std::max(c.lucido, 0.40 * bagnato), c.passa *= 1 - 0.5 * bagnato;
 }
 
+// Dal bordo dell'abitacolo il vento lo tira all'indietro in fili; da fermi scende dritto. Fresco è rosso scuro e lucido, in un quarto d'ora è bruno [S sui tempi]
+void sangue_fuori(const Velivolo& v, V3 P, V3 N, double mpp, Tinta& c) {
+    const auto& s = v.scheda();
+    for (int k = 0; k < Velivolo::POSTI; ++k) {
+        const Pilota& u = v.uomo(k);
+        if (!u.presente || u.colato < 0.002) continue;
+        double x = s.fusoliera.x_abitacolo - 0.30, y = (k ? -1 : 1) * s.fusoliera.y_pilota;
+        if (k == 1 && s.fusoliera.x_osservatore != 0) x = s.fusoliera.x_osservatore - 0.25, y = 0;
+        for (const auto& q : s.uomini) if (q.posto == k) x = q.x - 0.25, y = 0;
+        const double tanto = std::sqrt(u.colato), dietro = x - P.x, w = u.nel_vento, giro = std::abs(N.z) > 0.7 ? P.y : P.z * (P.y > 0 ? 1.0 : -1.0) + 0.6 * P.y;
+        const auto se = static_cast<std::uint32_t>(701 + 13 * k + v.numero % 97);
+        const double lato = s.fusoliera.y_pilota > 0.05 && P.y * y < 0 ? 0.5 : 1.0;                   // due affiancati: soprattutto dalla sua parte
+        // nel vento: fili lunghi, che si assottigliano; più in basso ne arriva poco
+        const double lungo = 0.35 + 5.0 * tanto, alto = liscio(-0.45, 0.35, N.z + 0.10), via = dietro < 0 ? liscio(-0.14, 0.03, dietro) : 1 - 0.45 * liscio(0.0, 0.5 * lungo, dietro) - 0.55 * liscio(0.4 * lungo, lungo, dietro);
+        const double filo = 0.55 * trama(giro * 30, P.x * 0.40, se, 2) + 0.45 * trama(giro * 85, P.x * 0.9, se + 1, 2);
+        double q = w * lato * via * alto * std::min(0.80, 0.25 + 0.75 * tanto) - (1.02 - filo) * 0.80;
+        // da fermi: scende dal bordo
+        const double giu = 0.55 * trama(P.x * 30, giro * 0.6, se + 2, 2) + 0.45 * trama(P.x * 85, giro * 1.2, se + 3, 2), scende = 1 - liscio(0.05, 0.10 + 1.1 * tanto, 0.42 - P.z);
+        q = std::max(q, (1 - w) * lato * (1 - liscio(0.20, 0.55, std::abs(dietro - 0.1))) * scende * std::min(0.80, 0.25 + 0.75 * tanto) - (1.02 - giu) * 0.80);
+        // le gocce staccate, attorno
+        if (mpp < 0.02 && dietro > -0.35 && dietro < lungo * 1.2 && trama(P.x * 26, giro * 70, se + 4) > 0.985 - 0.09 * tanto * alto * lato) q = std::max(q, 0.10);
+        if (q <= 0) continue;
+        const double secco = liscio(240, 1000, v.tempo - u.colato_t), pieno = liscio(0.0, 0.10, q) * (1 - 0.6 * std::clamp(v.bagnato, 0.0, 1.0));      // la pioggia lo lava
+        if (pieno > 0.45) c.r = secco > 0.6 ? CUOIO : ROSSO, c.alb = (secco > 0.6 ? -0.34 : -0.42) + 0.08 * (trama(giro * 60, P.x * 5, se + 5, 2) - 0.5), c.lucido = 0.5 * (1 - secco);
+        else c.alb -= 0.24 * pieno;
+    }
+}
+
 double Flessione::alza(V3 p, bool sopra) const {
     const std::size_t k = p.y > 0 ? 0 : 1, w = sopra ? 0 : 1;
     const double y = std::abs(p.y);

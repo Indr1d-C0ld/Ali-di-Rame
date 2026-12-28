@@ -19,6 +19,7 @@ fonti = [
   "Selfridge e altri, Creating Real-Time Aeroacoustic Sound Effects, 2018",
   "Misure di picco delle armi da fuoco: pmc.ncbi.nlm.nih.gov/articles/PMC5634813",
   "Free Firearm Sound Library, Still North Media, CC0: archive.org/details/FreeFirearmSoundLibrary",
+  "BigSoundBank, Joseph Sardin, CC0: bigsoundbank.com",
   "Dossier del progetto, docs/ricerca",
 ]
 
@@ -37,7 +38,7 @@ Un motore che zoppica ha perso un cilindro. Uno che batte ha finito l'olio. Un f
 [[sezioni]]
 titolo = "Colpi presi, colpi dati"
 testo = """
-La tela bucata schiaffeggia, il legno si schianta, il metallo suona; se succede nel vostro aereo c'è anche la botta che arriva per il sedile. La vostra raffica che entra in un altro è un battito sordo. In un aereo vero il motore lo copriva quasi sempre: nelle impostazioni ha un volume suo, e a zero è come allora.
+Sono riprese vere di stoffa strappata, asce, rami e lamiere: nessuno ha registrato un biplano colpito. La tela bucata schiaffeggia, il legno si schianta, il metallo suona; se succede nel vostro aereo c'è anche la botta che arriva per il sedile. La vostra raffica che entra in un altro è un battito sordo. In un aereo vero il motore lo copriva quasi sempre: nelle impostazioni ha un volume suo, e a zero è come allora.
 """
 
 [[sezioni]]

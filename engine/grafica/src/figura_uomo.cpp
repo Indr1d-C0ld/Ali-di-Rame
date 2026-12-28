@@ -1,5 +1,6 @@
 // Un uomo, dal cranio alle suole: ogni membro è un manicotto che segue le ossa. Coordinate di disegno: u lungo il membro (m), v attorno (rad, 0 davanti).
 
+#include "nucleo/anatomia.hpp"
 #include "grafica/figura.hpp"
 
 namespace kots {
@@ -98,6 +99,22 @@ struct Sarto {
         return r;
     }
 
+    // Un arto perduto finisce lì: il panno strappato, e sotto il moncone. Niente di più [S]
+    void moncone(std::vector<Anello>& r, double a_, int lati, Membro m, int linea) {
+        std::size_t n = 0;
+        while (n < r.size() && r[n].u < a_) ++n;
+        if (n == 0 || n >= r.size()) return;
+        const Anello &p = r[n - 1], &q = r[n];
+        const double w = (a_ - p.u) / std::max(1e-6, q.u - p.u);
+        Anello o{mix(p.c, q.c, w), p.x, p.y, misto(p.a, q.a, w), misto(p.b, q.b, w), a_};
+        const V3 z = unita(q.c - p.c);
+        r.resize(n), r.push_back(o);
+        Anello b = o, c = o;
+        b.a *= 0.88, b.b *= 0.88, c.a *= 0.62, c.b *= 0.62, c.c += z * (0.022 * k), b.c += z * (0.006 * k);
+        manicotto({b, c}, lati, m, Stoffa::sangue, linea, false, true);
+    }
+    bool manca(Membro m, int l) const { return ferite_viste >= 2 && u.corpo.persi && perduto(u.corpo, m, l ? -1 : 1); }
+
     void uomo() {
         const Posa& p = u.posa;
         const bool it = italiana(u.divisa), vola = u.divisa == Divisa::pilota_it || u.divisa == Divisa::pilota_au;
@@ -137,8 +154,13 @@ struct Sarto {
             const double g = vola ? 1.18 : 1.0;
             std::vector<std::array<double, 3>> su{{-0.20, 0.018, 0.017}, {-0.17, 0.036 * g, 0.033 * g}, {-0.11, 0.053 * g, 0.048 * g}, {-0.03, 0.064 * g, 0.057 * g}, {0.06, 0.067 * g, 0.060 * g}, {0.28, 0.062 * g, 0.056 * g}, {0.62, 0.054 * g, 0.051 * g}, {0.92, 0.052 * g, 0.049 * g}}, giu{{0.08, 0.052 * g, 0.049 * g}, {0.35, 0.051 * g, 0.048 * g}, {0.70, 0.043 * g, 0.042 * g}, {0.94, 0.040 * g, 0.039 * g}};
             if (d == 2) su = {{-0.12, 0.040, 0.038}, {0.0, 0.058, 0.055}, {0.90, 0.052, 0.050}}, giu = {{0.95, 0.042, 0.040}};
-            manicotto(arto(A, E, W, xp, su, giu), na, l ? Membro::avambraccio : Membro::braccio, Stoffa::manica, L_BRACCIO + l, true, true);   // spalla tonda e chiusa: a braccio alzato si vede da dietro
-            mano(W, unita(W - E), l, seg);
+            auto manica = arto(A, E, W, xp, su, giu);
+            const double l1 = norma(E - A), l2 = norma(W - E);
+            if (manca(Membro::braccio, l)) moncone(manica, 0.42 * l1, na, Membro::braccio, L_BRACCIO + l);
+            else if (manca(Membro::avambraccio, l)) moncone(manica, l1 + 0.30 * l2, na, Membro::avambraccio, L_BRACCIO + l);
+            else if (manca(Membro::mano, l)) moncone(manica, l1 + 0.90 * l2, na, Membro::mano, L_BRACCIO + l);
+            manicotto(manica, na, l ? Membro::avambraccio : Membro::braccio, Stoffa::manica, L_BRACCIO + l, true, true);   // spalla tonda e chiusa: a braccio alzato si vede da dietro
+            if (!manca(Membro::mano, l)) mano(W, unita(W - E), l, seg);
         }
         // ---- gambe
         for (int l = 0; l < 2; ++l) {
@@ -148,17 +170,22 @@ struct Sarto {
             std::vector<std::array<double, 3>> su{{-0.06, 0.070, 0.070}, {0.06, 0.092, 0.088}, {0.35, 0.094, 0.088}, {0.70, 0.084, 0.080}, {0.93, 0.069, 0.067}}, giu{{0.07, 0.066, 0.064}, {0.16, 0.058, 0.057}, {0.20, 0.050, 0.050}};
             if (d == 2) su = {{0.0, 0.088, 0.085}, {0.92, 0.068, 0.066}}, giu = {{0.18, 0.054, 0.053}};
             // davanti è dalla parte del ginocchio: l'arto piega all'indietro
-            manicotto(arto(A, G, C, -av, su, giu), na + 1, l ? Membro::gamba : Membro::coscia, Stoffa::calzoni, li, true, true);
-            {   // fasce mollettiere, o gambali per chi guida e chi vola
+            auto calzone = arto(A, G, C, -av, su, giu);
+            const bool senza_coscia = manca(Membro::coscia, l), senza_gamba = manca(Membro::gamba, l), senza_piede = manca(Membro::piede, l);
+            if (senza_coscia) moncone(calzone, 0.45 * norma(G - A), na, Membro::coscia, li);
+            manicotto(calzone, na + 1, l ? Membro::gamba : Membro::coscia, Stoffa::calzoni, li, true, true);
+            if (!senza_coscia) {   // fasce mollettiere, o gambali per chi guida e chi vola
                 const V3 z = unita(C - G), x = unita(orto(av, z)), y = vett(z, x);
                 const double L = norma(C - G);
                 std::vector<Anello> r;
                 for (const auto& [t, a, dietro] : std::vector<std::array<double, 3>>{{0.12, 0.054, 0.0}, {0.30, 0.059, 0.010}, {0.50, 0.055, 0.008}, {0.75, 0.044, 0.002}, {0.98, 0.041, 0.0}})
                     if (d < 2 || t == 0.12 || t == 0.30 || t == 0.98) r.push_back({G + z * (L * t) - x * (dietro * k), x, y, a * k, a * 0.94 * k, L * t});
+                if (senza_gamba) moncone(r, 0.36 * L, na, Membro::gamba, li);
+                else if (senza_piede) moncone(r, 0.90 * L, na, Membro::piede, li);
                 const bool cuoio = vola || u.divisa == Divisa::autiere_it;
                 manicotto(r, na, l ? Membro::gamba : Membro::coscia, cuoio ? Stoffa::gambali : Stoffa::fasce, li, true, false);
             }
-            {   // scarpone
+            if (!senza_piede) {   // scarpone
                 const V3 z = unita(Q - C - unita(C - G) * (0.085 * k * 0.62)), su_ = unita(orto(G - C, z)), y = vett(su_, z);
                 const V3 suola = C - su_ * (0.085 * k);
                 std::vector<Anello> r;
@@ -166,6 +193,14 @@ struct Sarto {
                     if (d == 0 || t == -0.058 || t == 0.045 || t == 0.155 || t == 0.212) r.push_back({suola + z * (t * k) + su_ * (alto * k), su_, y, alto * k, largo * k, t});
                 manicotto(r, d == 0 ? 10 : 6, Membro::piede, Stoffa::scarpa, li, true, true, 2.6);
             }
+        }
+        if (u.fare == Fare::portato) {      // la barella: due stanghe di frassino, la tela, i quattro piedini
+            const V3 x{std::cos(u.prua), std::sin(u.prua), 0}, y{-x.y, x.x, 0}, z{0, 0, 1}, o = u.pos;
+            for (int l : {1, -1}) {
+                tubo(o - x * 1.20 + y * (0.27 * l), o + x * 1.20 + y * (0.27 * l), 0.019, 0.019, d == 0 ? 8 : 5, Membro::nessuno, Stoffa::fucile_legno, L_ARMA);
+                if (d < 2) for (double w : {-0.80, 0.80}) tubo(o + x * w + y * (0.27 * l), o + x * w + y * (0.27 * l) - z * 0.11, 0.012, 0.012, 5, Membro::nessuno, Stoffa::fucile_ferro, L_ARMA);
+            }
+            rete(8, 6, Membro::nessuno, Stoffa::barella, L_ARMA, [&](double a, double b) { return o + x * (1.84 * a - 0.92) + y * (0.54 * b - 0.27) - z * (0.055 * std::sin(PI * b)); }, [&](double a, double b) { return V3{a, b, 0}; });
         }
         if (con_testa) testa(p, T, P, zp, it, vola);
         carico(p, B, P, xb, yb, zb, xp, yp, zp, it, vola);
@@ -296,6 +331,7 @@ struct Sarto {
     }
 
     void carico(const Posa& p, V3 B, V3 P, V3 xb, V3 yb, V3 zb, V3 xp, V3 yp, V3 zp, bool it, bool vola) {
+        if (u.fare == Fare::portato) return;      // lo zaino resta per terra
         if (vola || d == 2) {
             if (d == 2 && u.zaino) scatola(P - xp * (0.20 * k) - zp * (0.14 * k), xp, yp, zp, V3{0.07, 0.15, 0.17} * k, Membro::torace, Stoffa::zaino, L_CARICO);
             return;
@@ -454,9 +490,7 @@ Uomo aviatore(const Velivolo& v, V3 guarda, double tempo, int posto) {
         for (int l = 0; l < 2; ++l) i.mano[S(l)].z += su, i.piede[S(l)].z += su;
     }
     u.posa = componi(i, u.mis), u.tempo = tempo;
-    for (const auto& p : v.parti)
-        if (p.tipo == Tipo::corpo && p.posto == posto)
-            for (const auto& f : p.fori) u.macchie.push_back({p.membro, p.lato, {}, 0.5 + 0.3 * static_cast<double>(f.w), 0.4 * static_cast<double>(f.v), 0.045 + 0.02 * std::min(3.0, 5.0 - chi.sangue), 0.1});
+    u.macchie = macchie_di(chi);
     return u;
 }
 
@@ -512,9 +546,7 @@ Uomo osservatore(const Velivolo& v, double tempo, int posto) {
         }
     }
     u.posa = componi(i, u.mis), u.tempo = tempo;
-    for (const auto& p : v.parti)
-        if (p.tipo == Tipo::corpo && p.posto == posto)
-            for (const auto& f : p.fori) u.macchie.push_back({p.membro, p.lato, {}, 0.5 + 0.3 * static_cast<double>(f.w), 0.4 * static_cast<double>(f.v), 0.045 + 0.02 * std::min(3.0, 5.0 - chi.sangue), 0.1});
+    u.macchie = macchie_di(chi);
     return u;
 }
 

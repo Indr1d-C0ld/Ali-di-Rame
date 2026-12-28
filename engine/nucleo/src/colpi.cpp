@@ -3,7 +3,7 @@
 
 #include <algorithm>
 
-#include "nucleo/velivolo.hpp"
+#include "nucleo/anatomia.hpp"
 
 namespace kots {
 
@@ -97,7 +97,9 @@ Velivolo::Esito Velivolo::colpisci(const Colpo& c, double corsa, Ambiente& a) {
     }
     if (a.meteo) gradi_ = a.meteo->gradi(pos.z), umido_ = piove_ > 0.1 || nube_ ? 1.0 : a.meteo->umido;
     const double E0 = b.energia();
+    strada.clear();
     percorri(b, corsa, a, es, 0, -1);
+    if (!strada.empty()) strada.push_back({-1, strada.back().a, b.v > 25 ? b.p : strada.back().a, 0, Sorte::passa, false});
     es.energia_ceduta = E0 - b.energia();
     if (b.v > 25) es.esce = true, es.p = in_mondo(b.p), es.v = vel + q.ruota(b.dir * b.v);
     return es;
@@ -222,7 +224,12 @@ void Velivolo::percorri(Palla& b, double corsa, Ambiente& a, Esito& es, int grad
         b.p = p.cg + (guscio(p.tipo) ? e0 + dir0 * 1e-4 : e1);
         corsa -= prima * (guscio(p.tipo) ? presto : fine) + 1e-4;
         ++es.parti;
-        if (!incontra(chi, b, e0, e1, n, a, es, grado)) --es.parti;
+        const bool preso_ = incontra(chi, b, e0, e1, n, a, es, grado);
+        if (!preso_) --es.parti;
+        else if (strada.size() < 64) {
+            const bool gira = punto(dir0, b.dir) < 0.80, ferma = b.energia() < 15;
+            strada.push_back({chi, p.cg + e0, guscio(p.tipo) ? p.cg + e0 : p.cg + e1, F(E - b.energia()), ferma ? Sorte::conficca : gira ? Sorte::rimbalza : Sorte::passa, grado > 0});
+        }
         // il metallo rotto fa schegge: corrono avanti, a ventaglio, e colpiscono chi sta dietro
         const bool duro = p.tipo == Tipo::motore || p.tipo == Tipo::arma || p.tipo == Tipo::mozzo;
         if (duro && grado == 0 && E - b.energia() > 450) {
@@ -458,13 +465,10 @@ bool Velivolo::incontra(int i, Palla& b, V3 e0, V3 e1, V3 n, Ambiente& a, Esito&
             return true;
         case Tipo::ruota: strato(Materia::gomma, 0.012, n), p.sano = std::max(0.3, p.sano - 0.25), segna(i, a0, b, Segno::foro), scrivi("forata la " + p.nome); return true;
         case Tipo::sedile: strato(Materia::alluminio, 0.0010, n), segna(i, a0, b, Segno::foro); return true;
-        case Tipo::corpo: {        // panno e cuoio, poi carne; un colpo su tre trova anche l'osso
-            const double E = b.energia();
-            strato(Materia::cuoio, 0.003, n);
-            if (caso.uniforme() < (p.membro == Membro::testa ? 1.0 : 0.34)) strato(Materia::osso, p.membro == Membro::testa ? 0.007 : 0.012, n);
-            strato(Materia::carne, spessore * std::max(0.1, std::abs(punto(b.dir, n))), n);
-            const double cede = E - b.energia();
-            ferita(i, std::max(cede, 45.0), a), segna(i, a0, b, Segno::foro), batti(Botta::Che::stoffa, i, p.cg + e0, dir, 0.6, a);
+        case Tipo::corpo: {        // che cosa trova dentro lo dice l'anatomia
+            const double J = trafitto(i, b, p.cg + e0, a);
+            if (J < 0) return false;                    // fra un braccio e il fianco c'è aria
+            segna(i, a0, b, Segno::foro), batti(Botta::Che::stoffa, i, p.cg + e0, dir, 0.6, a), batti(Botta::Che::sangue, i, p.cg + e0, dir, std::clamp(J / 500, 0.3, 2.0), a);
             return true;
         }
     }
@@ -605,6 +609,15 @@ void Velivolo::scoppia_serbatoio(std::size_t k, Ambiente& a) {
 void Velivolo::pressione(V3 centro, double kg, Ambiente& a) {
     const double w3 = std::cbrt(kg);
     bool detto = false;
+    for (std::size_t k = 0; k < id.toraci.size(); ++k) {       // chi è a bordo lo scoppio lo sente nel petto, come chi sta a terra
+        Pilota& u = uomo(static_cast<int>(k));
+        if ((k && id.toraci[k] < 0) || !u.presente || !u.vivo || !a.caso) continue;
+        const double kpa = sovrapressione(std::max(0.15, norma(in_mondo(parti[S(id.toraci[k])].cg) - centro)), kg);
+        const char* fine = kpa > 34 ? scoppio_addosso(u, kpa, kg, *a.caso) : nullptr;
+        if (!fine) continue;
+        u.vivo = false, u.coscienza = 0, u.causa = fine;
+        if (a.cronaca) a.cronaca->scrivi(numero, std::string(nome_uomo(static_cast<int>(k))) + " è morto: " + fine, Evento::Peso::fine);
+    }
     for (auto& p : parti) {
         if (!p.attiva || p.interna) continue;
         const V3 r = in_mondo(p.cg) - centro;

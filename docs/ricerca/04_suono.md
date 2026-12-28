@@ -2,7 +2,7 @@
 
 Raccolto il 23/12/2026 leggendo le pagine citate. **[F]** fonte, **[C]** calcolo, **[S]** stima dichiarata. Le sigle proseguono quelle del [dossier 03](03_danno_cabine_rapporto.md).
 
-**Dalla 2.1 gli spari partono da registrazioni vere** (CC0, `data/suoni/`): vedi in fondo. Tutto il resto si calcola: ogni suono nasce da ciò che la fisica ha appena calcolato: giri, coppia, cilindri vivi, vento, tiro di un cavo, energia di un urto. I livelli sono pascal veri all'orecchio, perciò un suono ne copre un altro perché è più forte, non perché qualcuno ha regolato un volume.
+**Dalla 2.1 gli spari, e dalla 2.4 colpi a segno, rotture, schianti e schizzi, partono da registrazioni vere** (CC0, `data/suoni/`): vedi in fondo. Tutto il resto si calcola: ogni suono nasce da ciò che la fisica ha appena calcolato: giri, coppia, cilindri vivi, vento, tiro di un cavo, energia di un urto. I livelli sono pascal veri all'orecchio, perciò un suono ne copre un altro perché è più forte, non perché qualcuno ha regolato un volume.
 
 ![Spettrogrammi](../immagini/spettri.png)
 
@@ -118,3 +118,16 @@ Di chi gioca è il giudizio che gli spari calcolati erano troppo semplici e arti
 - **Colpi presi**: nessuno ha registrato una palla che buca un biplano. Tela, legno e metallo restano calcolati, con molti più modi e schegge di prima; nel nostro aereo si aggiunge la botta nella struttura.
 - **Colpi a segno**: un battito sordo entro seicento metri, solo per chi ha sparato. È un aiuto, non la realtà: il motore lo copriva. Ha un volume suo.
 - **Se la cartella manca** il gioco calcola tutto come prima.
+
+## Dalla 2.4: riprese vere anche per colpi, rotture e schianti
+
+Chi gioca li trovava finti e sintetici. Quello che si è scritto sopra sui colpi presi vale fino alla 2.3.
+
+- **Da dove**: quindici riprese di [BigSoundBank](https://bigsoundbank.com), Joseph Sardin, CC0 1.0. I numeri sono in `data/suoni/LICENZA.txt`. Il sito chiede che i file non li scarichi un programma: vanno presi a mano e messi in `tools/deps/colpi`.
+- **Che cosa sono**: stoffa strappata, asce nel legno, rami spezzati, un albero che cade, chiodi battuti, latta, lamiere, una pala di ferro, una sedia che cade, un tuffo. **Nessuna è una palla in un biplano**: non ne abbiamo trovate di libere. `tools/suoni.py` ne ricava 101 campioni, mescolandone due o più quasi sempre **[S]**.
+- **Colpi**: tela, legno e metallo non hanno più niente di calcolato. La nota si sposta ancora con la misura del pezzo.
+- **Pezzi che se ne vanno**: suonano i tre più pesanti, uno dietro l'altro. Il legno si schianta, un'ala o un timone si strappano, carrello e cofano suonano di ferro.
+- **Atterraggi di fortuna**: la botta è un telaio di legno che cade; più è forte, più ci si aggiungono legno, lamiera e tela. Finché il relitto striscia perde pezzi, tanto più fitti quanto più lavoro fa la terra **[S]**. Vale per tutti gli aerei.
+- **Acqua**: zampilli per le pallottole; per le bombe la colonna che si alza e ricade, dopo lo scoppio.
+- **Restano calcolati**: la nota di un cavo che si spezza, il vetro, il fuoco, il fruscio continuo del relitto sulla terra, una parte bassa dell'urto.
+- **Corretto**: le macchie di sangue sulla carlinga suonavano come un serbatoio bucato.

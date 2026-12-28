@@ -3,6 +3,7 @@
 #include <array>
 #include <functional>
 
+#include "nucleo/sangue.hpp"
 #include "grafica/figura.hpp"
 #include "grafica/pittore.hpp"
 #include "grafica/rumore.hpp"
@@ -284,9 +285,19 @@ struct Tendaio {                   // assi della cosa: x verso l'ingresso, y a s
     }
     // Un cavallo da tiro al passo: quattro tempi, un piede dopo l'altro. Misure di un mesolinfatico da artiglieria: un metro e cinquantacinque al garrese [S]
     // Un mulo è più piccolo, con le orecchie lunghe, la criniera corta e la coda magra
-    struct Posa { double collo = 0, testa = 0, giro = 0; bool fermo = false, mulo = false, bardato = true; };      // collo, testa: quanto calano, in radianti
+    struct Posa { double collo = 0, testa = 0, giro = 0; bool fermo = false, mulo = false, bardato = true; const Bestia* ferita = nullptr; };      // collo, testa: quanto calano, in radianti
+    bool sub_ = false;
     void cavallo(V3 o, double passo_, bool a_terra, int fine, int pezzo) { cavallo(o, passo_, a_terra, fine, pezzo, Posa{}); }
     void cavallo(V3 o, double passo_, bool a_terra, int fine, int pezzo, const Posa& z) {
+        if (z.ferita && z.ferita->giu && !sub_) {        // a terra: chi è vivo alza il collo e scalcia, a tratti, sempre meno
+            const Bestia& b = *z.ferita;
+            const double forza = b.vivo ? liscio(0.3, 0.9, b.coscienza) : 0.0;
+            const bool scalcia = forza > 0.05 && !b.paralisi && std::sin(b.eta * 0.5) > 0;
+            Posa w = z;
+            w.fermo = !scalcia, w.collo = -0.30 * forza * std::max(0.0, std::sin(b.eta * 0.9)), w.testa = -0.15 * forza;
+            sub_ = true, cavallo(o, scalcia ? b.eta * 2.6 : 0.0, a_terra, fine, pezzo, w), sub_ = false;
+            return;
+        }
         const std::size_t da = m.v.size();
         const int n = fine ? 12 : 6, k = fine ? 8 : 4;
         auto uovo = [&](Stoffa st, V3 p, V3 s, int w = 0) { con(st, [&] { m.ellissoide(0, Mat::metallo, p, s, n, k); }, pezzo + w); };
@@ -326,9 +337,32 @@ struct Tendaio {                   // assi della cosa: x verso l'ingresso, y a s
             con(Stoffa::finimento, [&] { m.griglia(0, Mat::metallo, 18, 1, [&](double u, double w) { const double a = 2 * PI * u; return V3{0.12 + 0.09 * w, 0.302 * std::cos(a), 1.16 + 0.343 * std::sin(a)}; }); }, pezzo + 6);
             for (double l : {1.0, -1.0}) trave(Stoffa::finimento, {0.60, l * 0.27, 1.12}, {-1.25, l * 0.30, 0.78}, 0.035, pezzo + 7), trave(Stoffa::finimento, T({1.05, l * 0.115, 1.72 + ann}), T({1.30, l * 0.075, 1.44 + ann}), 0.022, pezzo + 7);
         }
+        if (z.ferita && fine && ferite_viste > 0) for (const auto& l : z.ferita->lesioni) {        // il sangue sul mantello: dove è entrato il colpo, e dove cola
+            const double R = std::min(0.20, 0.018 + 1.3 * inzuppa(l));
+            auto sulla_pelle = [&](V3 q) {                 // il punto più vicino della forma che c'è lì
+                V3 meglio = q;
+                double via = 1e9;
+                for (const auto& f : corpo_bestia()) {
+                    const V3 e{(q.x - f.c.x) / f.r.x, (q.y - f.c.y) / f.r.y, f.lungo ? 0.0 : (q.z - f.c.z) / f.r.z};
+                    const double k_ = std::max(1e-3, norma(e));
+                    V3 s = f.c + V3{e.x * f.r.x, e.y * f.r.y, e.z * f.r.z} * (1.02 / k_);
+                    if (f.lungo) s.z = std::clamp(q.z, f.c.z - f.r.z, f.c.z + f.r.z);
+                    if (const double d = norma(s - q); d < via) via = d, meglio = s;
+                }
+                return meglio;
+            };
+            for (int faccia = 0; faccia < (l.passa ? 2 : 1); ++faccia) {
+                const V3 c_ = faccia ? l.a : l.da;
+                con(Stoffa::sangue, [&] { m.griglia(0, Mat::metallo, 12, 2, [&](double u, double w) {
+                    const double g = 2 * PI * u, r = R * w * (0.75 + 0.5 * rumore(u * 6 + static_cast<double>(l.r) * 900, w * 2, 431)), cola = std::sin(g) < -0.6 ? 1.9 : 1.0;
+                    return sulla_pelle(c_ + V3{r * std::cos(g), 0, r * cola * std::sin(g)});
+                }); }, pezzo + 8);
+            }
+        }
         for (std::size_t q = da; q < m.v.size(); ++q) {
             V3& p = m.v[q].p;
-            if (a_terra) p = V3{p.x, 0.95 * (p.z - 0.55) * (o.y > 0 ? 1.0 : -1.0), 0.28 + (o.y > 0 ? -0.9 : 0.9) * p.y * 0.8}, p.z = std::max(0.03, p.z);     // caduto sul fianco
+            if (z.ferita) p = sdraiata(p, *z.ferita);
+            else if (a_terra) p = V3{p.x, 0.95 * (p.z - 0.55) * (o.y > 0 ? 1.0 : -1.0), 0.28 + (o.y > 0 ? -0.9 : 0.9) * p.y * 0.8}, p.z = std::max(0.03, p.z);     // caduto sul fianco
             if (z.mulo) p = p * 0.93;
             if (z.giro != 0) { const double s = std::sin(z.giro), k_ = std::cos(z.giro); V3& n_ = m.v[q].n; p = V3{p.x * k_ - p.y * s, p.x * s + p.y * k_, p.z}, n_ = V3{n_.x * k_ - n_.y * s, n_.x * s + n_.y * k_, n_.z}; }
             p += o;
@@ -414,6 +448,7 @@ struct Tendaio {                   // assi della cosa: x verso l'ingresso, y a s
     }
     void plotone(int fine) {
         for (int i = 0; i < Cosa::FANTI; ++i) {
+            if (c.via >> i & 1) continue;            // ormai è un uomo intero, e si disegna con gli altri
             const bool giu = c.steso(i), morto = c.caduti >> i & 1;
             const double sorte = static_cast<double>(((c.seme >> 3) + static_cast<unsigned>(i) * 37u) & 63u) / 63.0;
             const bool cammina = !giu && c.paura <= 0 && !c.caduti && c.scarto < 0.3;
@@ -434,7 +469,8 @@ struct Tendaio {                   // assi della cosa: x verso l'ingresso, y a s
             else if (d % 3 == 0) z.collo = 1.62, z.testa = 0.10;                  // mangia
             else z.collo = 0.10 * (d % 5), z.testa = 0.08 * (d % 4);
             const V3 o{-4.35 + 1.74 * i, -0.62 - (paura ? 0.35 : 0.0) - 0.05 * (d % 4), 0};
-            const bool caduto = (i * 5 + static_cast<int>(c.seme % 6)) % n < giu;
+            const bool caduto = c.ferite.empty() ? (i * 5 + static_cast<int>(c.seme % 6)) % n < giu : c.ferite[S(i)].giu;
+            if (!c.ferite.empty()) z.ferita = &c.ferite[S(i)];
             cavallo(o, 0.7 * i, caduto, fine, 40 + 10 * i, z);
             if (fine && !caduto && z.collo < 1) trave(Stoffa::finimento, {o.x, 1.05, 1.12}, {o.x, 0.30 - (paura ? 0.25 : 0.0), 1.42 - 0.30 * z.collo}, 0.016, 3);      // la capezza alla corda
         }
@@ -444,6 +480,7 @@ struct Tendaio {                   // assi della cosa: x verso l'ingresso, y a s
         const bool a_terra = c.rotta > 0.6;
         Posa z;
         z.mulo = true, z.bardato = false, z.collo = c.paura > 0 ? -0.35 : 0.22, z.testa = c.paura > 0 ? -0.35 : 0.0;
+        if (!c.ferite.empty()) z.ferita = c.ferite.data();
         cavallo({-0.15, 0.02, 0}, g, a_terra, fine, 40, z);
         if (!a_terra) {
             const int che = static_cast<int>(c.seme % 3);      // casse di cartucce, barilotti d'acqua, sacchi di pane
@@ -494,12 +531,16 @@ struct Tendaio {                   // assi della cosa: x verso l'ingresso, y a s
         }
     }
     void traino(int fine) {                   // la pariglia e il suo carro di granate, in marcia
-        const bool a_terra = c.rotta > 0.6;
+        const bool a_terra = c.rotta > 0.68;
         const double g = c.fase * 2 * PI / 1.55;
         const std::size_t da = m.v.size();
         carro(fine, true);
         for (std::size_t q = da; q < m.v.size(); ++q) m.v[q].p.x -= 1.55;
-        for (double l : {1.0, -1.0}) cavallo({1.75, l * 0.47, 0}, g + (l > 0 ? 0 : 2.2), a_terra && (c.seme % 3 || l > 0), fine, l > 0 ? 40 : 50, c.paura > 0 ? Posa{-0.30, -0.35} : Posa{});
+        for (double l : {1.0, -1.0}) {
+            Posa z = c.paura > 0 ? Posa{-0.30, -0.35} : Posa{};
+            if (!c.ferite.empty()) z.ferita = &c.ferite[l > 0 ? 0 : 1];
+            cavallo({1.75, l * 0.47, 0}, g + (l > 0 ? 0 : 2.2), a_terra && (c.seme % 3 || l > 0), fine, l > 0 ? 40 : 50, z);
+        }
         if (c.rotta < 0.75) {
             uomo_seduto({-0.21, 0.10, 1.40}, fine, 60);        // sulla panca, davanti al telone
             if (fine) for (double l : {1.0, -1.0}) trave(Stoffa::finimento, {0.19, l * 0.06, 1.67}, {2.70, l * 0.47, 1.62}, 0.018, 64);
@@ -900,6 +941,7 @@ static void omini(Pittore& p, const Cosa& c, double alto) {
         if (alto < 0.9 && (i * 7 + static_cast<int>(c.seme % 5)) % 10 >= alto * 11) continue;      // più lontani di un punto: se ne vede una parte
         const Rampa& panno = loro && i % 3 == 0 ? rampa::GRIGIOAZZURRO : rampa::GRIGIOVERDE;      // fra gli austro-ungarici l'azzurro vecchio e il verde nuovo si mescolano
         const V3 m = c.mondo(c.fante(i));
+        if (c.via >> i & 1) continue;
         const bool giu = c.steso(i);
         int x = 0, y = 0, x1 = 0, y1 = 0;
         double d = 0, d1 = 0;
@@ -958,6 +1000,7 @@ void disegna_retrovie(Pittore& p, const std::vector<Retrovia>& r, double tempo, 
                 continue;
             } else if (c.tipo == Arredo::plotone && alto > (a.soldati.size() < 40 ? 40 : 110)) {
                 for (int n = 0; n < Cosa::FANTI; ++n) {
+                    if (c.via >> n & 1) continue;
                     const V3 q_ = c.mondo(c.fante(n)), v_ = o.q.inversa(q_ - o.pos);
                     if (v_.x < 0.2 || std::abs(v_.y) - 1.2 > v_.x * 1.2 * largo_di(o, t)) continue;
                     a.soldati.push_back(std::make_unique<Uomo>(fante_da_vicino(c, n)));
@@ -990,8 +1033,10 @@ void disegna_retrovie(Pittore& p, const std::vector<Retrovia>& r, double tempo, 
             }
             auto& g = a.pronte[b][i];
             const int fine = px > 30 && c.tipo != Arredo::plotone ? 1 : 0;
-            if (!g.f || g.fine != fine || std::abs(g.rotta - c.rotta - c.bruciato * 0.3) > 0.02 || g.f->chi[0].cosa != &c || std::abs(g.prua - c.prua) > 0.004 || (c.tipo == Arredo::plotone && (std::abs(g.fase - c.fase) > 0.09 || g.scarto != c.scarto)) || (fine && c.bestie() && (std::abs(g.fase - c.fase) > (c.tipo == Arredo::filare ? 1e9 : 0.05) || g.paura != (c.paura > 0))) || (fine && c.tipo == Arredo::piazzola && (g.paura != (c.paura > 0) || std::abs(g.fase - c.rinculo) > 0.02))) {
-                g.f = std::make_unique<Figura>(c.pos), g.f->raggio = c.raggio() + 0.9, g.fine = fine, g.rotta = c.rotta + c.bruciato * 0.3, g.prua = c.prua, g.fase = c.tipo == Arredo::piazzola ? c.rinculo : c.fase, g.paura = c.paura > 0, g.scarto = c.scarto;
+            int bestie = 0;                       // qualcuna ferita: la figura cambia con lei
+            for (const auto& f : c.ferite) bestie += f.stato + (fine && f.vivo && f.giu ? static_cast<int>(f.eta * 12) : fine && f.emorragia > 0 ? static_cast<int>(f.eta / 4) : 0);
+            if (!g.f || g.fine != fine || g.bestie != bestie || std::abs(g.rotta - c.rotta - c.bruciato * 0.3) > 0.02 || g.f->chi[0].cosa != &c || std::abs(g.prua - c.prua) > 0.004 || (c.tipo == Arredo::plotone && (std::abs(g.fase - c.fase) > 0.09 || g.scarto != c.scarto)) || (fine && c.bestie() && (std::abs(g.fase - c.fase) > (c.tipo == Arredo::filare ? 1e9 : 0.05) || g.paura != (c.paura > 0))) || (fine && c.tipo == Arredo::piazzola && (g.paura != (c.paura > 0) || std::abs(g.fase - c.rinculo) > 0.02))) {
+                g.f = std::make_unique<Figura>(c.pos), g.f->raggio = c.raggio() + 0.9, g.bestie = bestie, g.fine = fine, g.rotta = c.rotta + c.bruciato * 0.3, g.prua = c.prua, g.fase = c.tipo == Arredo::piazzola ? c.rinculo : c.fase, g.paura = c.paura > 0, g.scarto = c.scarto;
                 if (c.tipo == Arredo::plotone) lavori.push_back([f = g.f.get(), &c, fine, tempo] { metti_cosa(*f, c, fine, {}, tempo); });
                 else metti_cosa(*g.f, c, fine, {}, tempo);
             }

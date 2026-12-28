@@ -36,7 +36,7 @@ struct Foro {
 };
 // Un colpo appena arrivato, per chi disegna: che cosa schizza via, e da dove
 struct Botta {
-    enum class Che : std::uint8_t { tela, legno, metallo, olio, benzina, acqua, stoffa } che = Che::tela;
+    enum class Che : std::uint8_t { tela, legno, metallo, olio, benzina, acqua, stoffa, sangue } che = Che::tela;
     double t = 0;
     int parte = -1;
     V3 p, dir;                   // assi di progetto; verso della corsa
@@ -253,9 +253,32 @@ struct Sporco {
     double guanto = 0;                            // il guanto stesso si unge: ogni volta pulisce meno
 };
 
+// Una ferita, com'è: da dove entra a dove si ferma, e che cosa ha trovato. La leggono il disegno, i raggi X e il rapporto
+struct Lesione {
+    Membro membro = Membro::nessuno;
+    int lato = 0;
+    V3 da, a;                      // m, assi del membro (anatomia.hpp); il lato destro è specchiato
+    float r = 0.004f, ceduta = 0;  // mezzo foro, m; J
+    std::uint64_t presi = 0;       // organi, per indice
+    Munizione tipo = Munizione::ordinaria;
+    bool passa = false, striscio = false;
+    double quando = 0;
+    float flusso = 0, versati = 0;     // l/s a ferita aperta; litri usciti di qui (sangue.hpp)
+    bool legata = false, moncone = false;
+};
+
+// La strada di un colpo dentro un bersaglio, pezzo per pezzo: la legge la sezione a raggi X
+struct Attraversato {
+    int parte = -1;                // pezzo dell'aereo o del mezzo; −1: aria
+    V3 da, a;                      // assi di progetto; per un uomo, dal suo centro nel mondo
+    float J = 0;                   // ceduti lì
+    Sorte sorte = Sorte::passa;
+    bool scheggia = false;         // non il colpo: un pezzo di metallo che ha staccato
+};
+
 struct Pilota {
     bool presente = true;
-    double sangue = 5.0;           // litri
+    double sangue = 5.0, pieno = 5.0;   // litri; quanti ne ha da sano
     double emorragia = 0.0;        // litri/s
     double coscienza = 1.0;        // 0: svenuto
     double dolore = 0.0;
@@ -265,6 +288,21 @@ struct Pilota {
     std::string causa;
     double urto = 0.0, urto_max = 0.0;   // g sentiti
     double fatica = 0.0;           // secondi di accelerazione alta accumulati
+    // --- dentro (anatomia.cpp)
+    double pompa = 1.0;            // il cuore
+    std::array<double, 2> polmone{1, 1};
+    double trachea = 1.0, timpani = 1.0;
+    std::array<double, 2> occhio{1, 1};
+    double svenuto = 0.0;          // secondi in cui non può riaversi
+    bool paralisi = false, ventre = false;     // le gambe non rispondono; bucato l'intestino: non uccide oggi
+    std::uint32_t persi = 0;       // arti che non ci sono più: perduto()
+    std::vector<Lesione> lesioni;
+    double orologio = 0;           // da quanto vive: data le ferite
+    double colato = 0, nel_vento = 1, colato_t = 0;      // litri usciti dall'abitacolo sulla fiancata; quanto li tirava il vento, 0–1; Velivolo::tempo dell'ultima goccia
+    double premuta = 0;            // da quanti secondi qualcuno preme o fascia
+    void annota(Lesione l) { if (lesioni.size() < 24) l.quando = orologio, lesioni.push_back(l); }
+    double respiro() const { return trachea * (0.15 + 0.425 * (polmone[0] + polmone[1])); }     // quanta aria passa, 0–1
+    double polso() const;          // battiti al minuto: sale col sangue che manca, poi crolla
     double forza_braccia() const;
     double forza_gamba(int lato) const;
     std::array<double, 2> braccio{1, 1}, mano{1, 1}, gamba{1, 1}, piede{1, 1};   // 0 sinistra, 1 destra
@@ -604,6 +642,7 @@ private:
     double fase_ = 0.0;                  // angolo dell'elica
     double q_limite_ = 1e9;              // pressione dinamica alla velocità di rottura
 public:
+    std::vector<Attraversato> strada;    // dell'ultimo colpo: la legge chi fa le radiografie
     double fase_elica() const { return fase_; }
 
 private:
@@ -650,6 +689,7 @@ private:
     double legno_ = 1.0;                 // resistenza del legno con l'umidità della stagione: 1 al dodici per cento
     bool sciolto(const Parte& p) const { return p.genitore < 0 || !parti[static_cast<std::size_t>(p.genitore)].attiva; }
     void ferita(int parte, double energia, Ambiente& a);
+    double trafitto(int parte, Palla& b, V3 entra, Ambiente& a);      // J ceduti; negativo: è passato accanto
     std::string soggetto() const;
 };
 

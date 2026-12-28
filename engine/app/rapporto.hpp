@@ -13,6 +13,7 @@
 #include "grafica/carta.hpp"
 #include "grafica/figura.hpp"
 #include "grafica/pittore.hpp"
+#include "grafica/raggi.hpp"
 #include "lastre.hpp"
 #include "nucleo/registro.hpp"
 #include "suono/quadro.hpp"
@@ -53,9 +54,10 @@ struct Terra {                     // il terreno di quella giornata: quello che 
 
 class Rapporto {
 public:
-    enum class Tasto { pausa, avanti, indietro, veloce, lento, foglio, vicino, lontano, capo, fine, lastre };
+    enum class Tasto { pausa, avanti, indietro, veloce, lento, foglio, vicino, lontano, capo, fine, lastre, raggi };
     Rapporto(Registro r, std::vector<Fermo> f, const Tavolozza& pal);
     void terreno(Terra t);         // senza, la campagna del replay è intatta
+    void raggi(std::vector<Radiografia> x, std::map<std::string, Sagoma> s, SezioneX::Quanto q);      // le sezioni dei nostri colpi a segno: una pagina in più
     void premi(Tasto k);
     void clicca(int x, int y);
     void avanza(double dt);
@@ -66,8 +68,8 @@ public:
     bool in_moto() const { return moto_; }
     double passo() const;
     int foglio() const { return foglio_; }
-    int fogli() const { return r_.missione.c_e() ? 4 : 3; }
-    int pagina() const { return foglio_ - (fogli() - 3); }           // −1 la missione, 0 il rapporto, 1 la telemetria, 2 i momenti
+    int fogli() const { return (r_.missione.c_e() ? 4 : 3) + (raggi_.empty() ? 0 : 1); }
+    int pagina() const { return foglio_ - (r_.missione.c_e() ? 1 : 0); }           // −1 la missione, 0 il rapporto, 1 la telemetria, 2 i momenti, 3 i raggi X
     const Registro& registro() const { return r_; }
     const QuadroSonoro& suono() const { return suono_; }   // il tavolo: carta, timbro, matita, e il fronte lontano
     const Tela& cartolina(int k);  // dipinta la prima volta che serve
@@ -90,6 +92,14 @@ private:
     bool carta_ok_ = false;
     std::vector<Riquadro> riquadri_;
     std::map<int, Tela> cartoline_;
+    std::vector<Radiografia> raggi_;
+    std::map<std::string, Sagoma> sagome_;
+    SezioneX::Quanto quanto_ = SezioneX::Quanto::tutto;
+    SezioneX sezione_, sezione_corpo_;
+    int lastra_ = 0, ferito_ = 0;                  // quale si guarda, e quale dei suoi
+    double lastra_da_ = 0;
+    void scegli_lastra(int k);
+    void disegna_raggi(Tela& t);
     std::unique_ptr<TavoloLastre> foto_;           // le lastre sul tavolo dell'interprete: nullo finché non servono
     std::vector<Retrovia> foto_retro_;
     Campagna foto_viva_;

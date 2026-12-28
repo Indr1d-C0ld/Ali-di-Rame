@@ -24,6 +24,7 @@
 #include <utility>
 #include <vector>
 
+#include "grafica/figura.hpp"
 #include "albo.hpp"
 #include "carico.hpp"
 #include "carriera.hpp"
@@ -76,6 +77,7 @@ static void premi(Volo& v, char c) {
     if (c == '\b') v.si_lancia();
     if (c == '(' || c == ')') v.persiane(c == ')' ? 1 : -1);
     if (c == '&') v.butta_serbatoio();
+    if (c == '^') v.raggi();
 }
 // La stessa funzione, dal pulsante di una leva
 static char lettera(Funzione f) {
@@ -127,6 +129,7 @@ static void premi(Rapporto& r, char c) {   // le stesse sigle della riga di coma
     if (c == '<') r.premi(T::lento);
     if (c == '.') r.avanza(1.0);
     if (c == 'l') r.premi(T::lastre);
+    if (c == 'x') r.premi(T::raggi);
     if (c == 'c') r.clicca(200, 170);       // dove cade il dito sul tavolo
 }
 static void premi(Enciclopedia& e, char c) {   // le stesse sigle della riga di comando
@@ -514,7 +517,8 @@ static int gioca(int n, char** a, bool& riavvia) try {
         f.aspetto(s), cassa.volume(imp["suono.tutto"] / 100), cassa.famiglie(volumi_di(imp, piano));
         Preferenze q;
         q.torna_vero = imp.si("gioco.torna_vero"), q.corsa_max = 1 << static_cast<int>(imp["gioco.corsa"]), q.avversario = static_cast<int>(imp["gioco.avversario"]), q.ritmo = imp["gioco.velocita"] / 100;
-        q.aiuto = imp.si("vista.aiuto"), q.numeri = imp.si("vista.numeri"), q.cronaca = imp.si("vista.cronaca"), q.segni = imp.si("vista.segni"), q.cartelli = imp["vista.cartelli"] / 100, q.barra = imp["barra.sveltezza"] / 100;
+        q.aiuto = imp.si("vista.aiuto"), q.numeri = imp.si("vista.numeri"), q.cronaca = imp.si("vista.cronaca"), q.segni = imp.si("vista.segni"), q.raggi = static_cast<int>(imp["vista.raggi"]), q.cartelli = imp["vista.cartelli"] / 100, q.barra = imp["barra.sveltezza"] / 100;
+        ferite_viste = static_cast<int>(imp["vista.ferite"]);
         q.regole = imp.regole();
         v.preferisce(q), Tastiera::in_uso() = imp.tastiera;
     };
@@ -1167,6 +1171,7 @@ static int gioca(int n, char** a, bool& riavvia) try {
                 else if (k == SDLK_HOME) rap->premi(T::capo);
                 else if (k == SDLK_END) rap->premi(T::fine);
                 else if (k == SDLK_L) rap->premi(T::lastre);
+                else if (k == SDLK_X || k == SDLK_F9) rap->premi(T::raggi);
                 else if (k == SDLK_PLUS || k == SDLK_KP_PLUS || k == SDLK_EQUALS) rap->premi(T::vicino);
                 else if (k == SDLK_MINUS || k == SDLK_KP_MINUS) rap->premi(T::lontano);
                 else if (k == SDLK_S) {

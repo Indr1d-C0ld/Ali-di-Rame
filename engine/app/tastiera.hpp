@@ -13,7 +13,7 @@ enum class Comando {
     destra, sinistra, tira, spingi, piede_sinistro, piede_destro, piu_gas, meno_gas, fuoco, bomba, taglia,                     // si tengono
     guarda_sinistra, guarda_destra, dietro, sopra, strumenti,
     raddrizza, vista, posto, china, un_motore, motore, persiane_chiudi, persiane_apri, serbatoio, lampada, fari, paracadute,    // si premono
-    ginocchio, gesti, automatico, rientro, svelto, lento, numeri, aiuto, da_capo, pausa,
+    ginocchio, gesti, automatico, rientro, svelto, lento, numeri, aiuto, da_capo, pausa, raggi,
     tempo, avversario, dal_campo, altro_aereo,
     QUANTI
 };

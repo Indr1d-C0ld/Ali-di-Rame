@@ -1,3 +1,5 @@
+#include "nucleo/anatomia.hpp"
+#include "nucleo/sangue.hpp"
 #include "nucleo/uomo.hpp"
 
 namespace kots {
@@ -139,7 +141,7 @@ Uomo::Uomo(Divisa d, std::uint64_t s) : divisa(d), seme(s) {
     baffi = c.uniforme() < 0.55, carnagione = c.uniforme(-0.10, 0.10), polvere = c.uniforme(0.15, 0.55);
     fase_ = c.uniforme(), tempo = c.uniforme(0, 20), attesa_colpo = c.uniforme(1.0, 5.0);
     ha_fucile = d == Divisa::fante_it || d == Divisa::fante_au;
-    corpo.sangue = 5.0 * mis.k * mis.k;
+    corpo.pieno = corpo.sangue = 5.0 * mis.k * mis.k;
 }
 
 std::string Uomo::chi() const {
@@ -220,7 +222,7 @@ Intento Uomo::desidera(double dt, double pav) {
     const double k = mis.k, r = tempo + static_cast<double>(seme % 97);
     const V3 av{std::cos(prua), std::sin(prua), 0}, si{-av.y, av.x, 0};
     const Quat z = giro_z(prua);
-    auto loc = [&](V3 p) { return V3{pos.x, pos.y, pav} + z.ruota(p * k); };
+    auto loc = [&](V3 p) { return V3{pos.x, pos.y, fare == Fare::portato ? pos.z : pav} + z.ruota(p * k); };
     i.prua = prua;
     const V3 occhi = posa.s[TESTA];
     const double giro_testa = 0.5 * std::sin(r * 0.43) + 0.25 * std::sin(r * 1.13);
@@ -291,6 +293,25 @@ Intento Uomo::desidera(double dt, double pav) {
             i.mano[0] = loc({0.16, 0.22, 0.12}), i.mano[1] = loc({0.20, -0.10, 0.28});
             break;
         }
+        case Fare::supino: {   // chi è preso al ventre o al petto: sulla schiena, le ginocchia su, le mani lì. Più perde sangue, meno si muove
+            const double vita = liscio(0.3, 0.9, corpo.coscienza), o = std::sin(r * 0.9) * vita, rotto0 = corpo.gamba[0] < 0.2, rotto1 = corpo.gamba[1] < 0.2;
+            i.reclina = -1.46, i.inclina = 0.02 + 0.05 * vita * corpo.dolore * std::sin(r * 1.3), i.lato = 0.10 * o, i.bacino = loc({0, 0, 0.13 + 1.4 * fiato});
+            i.piede[0] = loc({rotto0 ? 0.80 : 0.50 + 0.05 * o, 0.15, 0.09}), i.piede[1] = loc({rotto1 ? 0.80 : 0.62 - 0.08 * std::sin(r * 0.6) * vita, -0.16, 0.09});
+            i.ginocchio[0] = {0.2, rotto0 ? 0.9 : 0.15, 1}, i.ginocchio[1] = {0.2, rotto1 ? -0.9 : -0.15, 1}, i.punta[0] = rotto0 ? -1.2 : -0.1, i.punta[1] = rotto1 ? -1.2 : -0.1;
+            i.mano[0] = loc({-0.10, 0.10, 0.30}), i.mano[1] = loc({-0.12, -0.10, 0.30}), i.gomito[0] = {0.2, 1, -0.3}, i.gomito[1] = {0.2, -1, -0.3};
+            i.sguardo = unita(z.ruota({-0.15 + 0.10 * o, 0.45 * std::sin(r * 0.55) * vita, 1}));
+            break;
+        }
+        case Fare::portato: {  // sulla tela, i piedi avanti; ballonzola col passo di chi lo porta
+            i.reclina = -1.50, i.inclina = 0.03, i.bacino = loc({0, 0.006 * std::sin(r * 5.6), 0.12 + 0.004 * std::sin(r * 11.2) + fiato});
+            for (int l = 0; l < 2; ++l) {
+                const double seg = l == 0 ? 1 : -1;
+                i.piede[S(l)] = loc({0.84, seg * 0.12, 0.10}), i.ginocchio[S(l)] = {0.2, seg * 0.4, 1}, i.punta[S(l)] = -1.2;
+                i.mano[S(l)] = loc({-0.02, seg * 0.12, 0.30}), i.gomito[S(l)] = {0.2, seg, -0.2};
+            }
+            i.sguardo = unita(z.ruota({-0.1, 0.35 * std::sin(r * 0.4), 1}));
+            break;
+        }
         case Fare::ruolo: case Fare::siede: i = da_fuori; break;
         case Fare::salta: {
             const double u = std::clamp(salto_t_ / salto_T_, 0.0, 1.0), giu = liscio(0.75, 1.0, u), suo = static_cast<double>(seme % 11) / 10 - 0.5, alza = std::sin(PI * u);   // `suo`: nessuno salta come il vicino
@@ -339,16 +360,22 @@ Intento Uomo::desidera(double dt, double pav) {
 void Uomo::passo(double dt, Ambiente& a, double pav) {
     tempo += dt, ciclo_colpo += dt / 2.2, attesa_colpo -= dt;
     paura = std::max(0.0, paura - dt * 0.06), interesse = std::max(0.0, interesse - dt * 0.25), scossa_ = std::max(0.0, scossa_ - dt * 2.5);
-    for (auto& m : macchie) m.r += (m.meta - m.r) * std::min(1.0, dt * 0.10);
+    if (!corpo.lesioni.empty() && (macchie.size() < corpo.lesioni.size() || static_cast<int>(tempo * 3) != static_cast<int>((tempo - dt) * 3))) macchie = macchie_di(corpo);
     if (corpo.vivo) {
         const auto e = dissangua(corpo, dt, misto(0.6, 1.0, corpo.ossigeno) * (1 - 0.25 * corpo.dolore), fascia);
         if (e == Esito_f::muore) {
-            corpo.vivo = false, corpo.coscienza = 0, corpo.causa = "dissanguato";
-            if (a.cronaca) a.cronaca->scrivi(numero, chi() + ": morto dissanguato", Evento::Peso::fine);
+            corpo.vivo = false, corpo.coscienza = 0;
+            if (a.cronaca) a.cronaca->scrivi(numero, chi() + ": morto, " + corpo.causa, Evento::Peso::fine);
         }
         corpo.dolore = std::max(0.0, corpo.dolore - dt * 0.01);
+        si_cura(dt, a);
+    } else if ((morto_da += dt) < 90 && corpo.emorragia > 0) {       // il cuore è fermo: quello che esce ancora, esce per peso
+        const double esce = std::min(corpo.sangue, 0.12 * corpo.emorragia * dt * (1 - morto_da / 90));
+        corpo.sangue -= esce;
+        if (const int k = peggiore(corpo); k >= 0) corpo.lesioni[S(k)].versati += static_cast<float>(esce);
     }
-    if (!caduto && (!corpo.vivo || corpo.coscienza <= 0.25) && fare != Fare::siede) cadi({});
+    if (!caduto && (!corpo.vivo || corpo.coscienza <= 0.25) && fare != Fare::siede && fare != Fare::portato) cadi({});
+    if (caduto && fermo_a_terra && corpo.vivo && corpo.coscienza > 0.5) rinviene();
     if (caduto) {
         if (!fermo_a_terra)
             for (int g = 0; g < 2; ++g) ossa(dt / 2, pav);
@@ -356,7 +383,12 @@ void Uomo::passo(double dt, Ambiente& a, double pav) {
         return;
     }
     // le gambe non reggono: si va giù, e semmai si striscia
-    if ((fare == Fare::cammina || fare == Fare::corre || fare == Fare::fermo || fare == Fare::spara) && !cammina_bene() && std::min(corpo.gamba[0], corpo.gamba[1]) < 0.35) imposta(ha_meta && paura > 0.3 ? Fare::striscia : Fare::ferito, 0.7);
+    if (const bool ritto = fare == Fare::cammina || fare == Fare::corre || fare == Fare::fermo || fare == Fare::spara; ritto || fare == Fare::a_terra || fare == Fare::ferito) {
+        const bool dentro = corpo.ventre || corpo.pompa < 0.9 || corpo.respiro() < 0.75;
+        if (corpo.persi && ritto) return void(imposta(corpo.gamba[0] < 0.3 || corpo.gamba[1] < 0.3 ? Fare::supino : Fare::ferito, 0.7));      // chi perde un arto va giù, e si tiene quello che resta
+        if (stadio(corpo) >= 3 || corpo.paralisi || (dentro && corpo.dolore > 0.35)) imposta(Fare::supino, 0.8);
+        else if (ritto && !cammina_bene() && std::min(corpo.gamba[0], corpo.gamba[1]) < 0.35) imposta(ha_meta && paura > 0.3 ? Fare::striscia : Fare::ferito, 0.7);
+    }
     if (fare == Fare::salta) {
         salto_t_ += dt;
         const double u = std::clamp(salto_t_ / salto_T_, 0.0, 1.0);
@@ -379,6 +411,7 @@ void Uomo::passo(double dt, Ambiente& a, double pav) {
         vel += dv * std::min(1.0, dt * 5), pos += vel * dt, pos.z = pav;
     } else vel = fare == Fare::ruolo || fare == Fare::siede ? vel_mezzo : V3{};
     Intento i = desidera(dt, pav);
+    if (corpo.vivo && !corpo.lesioni.empty() && fare != Fare::ruolo && fare != Fare::siede) tiene_la_ferita(i, 1);
     if (cambio_ < 1 && avviato_) {
         cambio_ = std::min(1.0, cambio_ + dt / durata_);
         Intento p = prima_;
@@ -392,10 +425,116 @@ void Uomo::passo(double dt, Ambiente& a, double pav) {
     }
     avviato_ = true;
     if (scossa_ > 0) i.inclina += 0.45 * scossa_ * punto(scossa_dir_, {std::cos(prua), std::sin(prua), 0}), i.lato -= 0.35 * scossa_ * punto(scossa_dir_, {-std::sin(prua), std::cos(prua), 0}), i.bacino.z -= 0.05 * scossa_;
+    if (porta)                                             // le mani stanno sulle stanghe
+        for (std::size_t l = 0; l < 2; ++l) i.mano[l] = stanghe[l], i.gomito[l] = {-0.4, l ? -0.5 : 0.5, -0.8}, i.fucile = false;
     adesso_ = i;
     for (std::size_t k = 0; k < SNODI; ++k) vecchio_[k] = posa.s[k];
     posa = componi(i, mis);
     if (fare == Fare::ruolo || fare == Fare::siede) pos = {posa.s[BACINO].x, posa.s[BACINO].y, pav}, prua = i.prua;
+}
+
+V3 Uomo::ferita_dove(int k) const {
+    const Lesione& l = corpo.lesioni[S(k)];
+    const AssiMembro t = telaio(l.membro, l.lato);
+    const V3 s = sagoma(l.membro);
+    const double y = l.membro >= Membro::braccio && l.lato < 0 ? -l.da.y : l.da.y;
+    return t.c + t.ax * (l.da.x / s.x * t.semi.x) + t.ay * (y / s.y * t.semi.y) + t.az * (l.da.z / s.z * t.semi.z);
+}
+
+// Si preme dove esce il sangue; dopo un po' si trova il pacchetto di medicazione; un laccio lo sa mettere chi l'ha visto fare [S sui tempi]
+void Uomo::si_cura(double dt, Ambiente& a) {
+    const int k = peggiore(corpo);
+    if (k < 0 || corpo.emorragia < 3e-4) return;
+    const Lesione& l = corpo.lesioni[S(k)];
+    const int l_su = l.membro >= Membro::braccio && l.membro <= Membro::mano ? (l.lato > 0 ? 1 : 0) : -1;      // con quale mano: quella sana
+    const double mano = l_su >= 0 ? corpo.braccio[S(l_su)] * corpo.mano[S(l_su)] : std::max(corpo.braccio[0] * corpo.mano[0], corpo.braccio[1] * corpo.mano[1]);
+    const bool puo = corpo.coscienza > 0.5 && mano > 0.4 && !caduto && fare != Fare::corre && fare != Fare::spara && fare != Fare::ruolo && fare != Fare::soccorre && fare != Fare::striscia;
+    cura = puo || assistito ? cura + dt : std::max(0.0, cura - dt);
+    if (!puo && !assistito) return;
+    const double pacchetto = 22 + static_cast<double>(seme % 17), laccio = assistito ? 9 : 14 + static_cast<double>(seme % 11);
+    fascia = std::max(fascia, cura > pacchetto ? 5.0 : cura > 2 ? 2.2 : 1.0);
+    if (cura > laccio && !l.legata && arteriosa(l) && l.membro >= Membro::braccio && (assistito || seme % 5 < 2) && lega(corpo, k) && a.cronaca)
+        a.cronaca->scrivi(numero, chi() + (assistito ? ": un compagno gli stringe il laccio" : ": si stringe la cinghia sopra la ferita"), Evento::Peso::nota);
+}
+
+// Ha ripreso i sensi: da come è caduto torna un uomo che si muove, sulla schiena o bocconi
+void Uomo::rinviene() {
+    const V3 b = posa.s[BACINO], p = posa.s[PETTO], su = unita(V3{p.x - b.x, p.y - b.y, 1e-6}), av = posa.petto.ruota({1, 0, 0});
+    const bool schiena = av.z > 0;
+    caduto = fermo_a_terra = false, vel = {}, pos = {b.x, b.y, pos.z}, prua = std::atan2(su.y, su.x) + (schiena ? PI : 0.0), scossa_ = 0;
+    adesso_ = {}, adesso_.bacino = b, adesso_.prua = prua, adesso_.reclina = schiena ? -1.46 : 1.46, adesso_.sguardo = posa.testa.ruota({1, 0, 0});
+    for (std::size_t l = 0; l < 2; ++l) {
+        adesso_.mano[l] = posa.s[POLSO + l], adesso_.piede[l] = posa.s[CAVIGLIA + l];
+        adesso_.punta[l] = schiena ? -1.2 : 1.35, adesso_.ginocchio[l] = {0.2, l ? -0.6 : 0.6, schiena ? 1.0 : -0.5};
+    }
+    adesso_.fucile = false, ha_fucile = false, avviato_ = true;
+    fare = Fare::cade, imposta(schiena || !cammina_bene() ? Fare::supino : Fare::a_terra, 1.6);
+}
+
+void Uomo::caricato() {
+    if (caduto) rinviene();
+    imposta(Fare::portato, 1.6);
+}
+
+// Le mani vanno alla ferita; un braccio rotto lo regge l'altro. Chi è solo ogni tanto alza un braccio e chiama
+void Uomo::tiene_la_ferita(Intento& i, double quanto) {
+    const int k = peggiore(corpo);
+    const double r = tempo + static_cast<double>(seme % 97), trema = 0.007 * liscio(4.6, 3.6, corpo.sangue) + 0.004 * corpo.dolore;
+    const bool a_terra_ = fare == Fare::ferito || fare == Fare::supino, in_piedi = fare == Fare::cammina || fare == Fare::fermo;
+    if (!a_terra_ && !in_piedi) return;
+    const Quat z = giro_z(i.prua);
+    std::array<double, 2> buona{corpo.braccio[0] * corpo.mano[0], corpo.braccio[1] * corpo.mano[1]};
+    for (std::size_t l = 0; l < 2; ++l)
+        if (buona[l] < 0.35 && !perduto(corpo, Membro::braccio, l ? -1 : 1)) {        // abbandonato: in grembo, o contro il ventre
+            const double seg = l ? -1 : 1;
+            const V3 m = fare == Fare::supino ? z.ruota({0.06, seg * 0.34, -0.06}) : z.ruota(V3{0.17, seg * 0.07, in_piedi ? 0.17 : 0.10} * mis.k);
+            i.mano[l] = i.bacino + m, i.gomito[l] = fare == Fare::supino ? V3{0, seg, 0.1} : V3{-0.5, seg * 0.6, -1};
+            if (l == 1) i.fucile = i.fucile && fare != Fare::fermo;
+        }
+    if (k < 0 || corpo.emorragia < 1.5e-4) return;
+    const Lesione& l = corpo.lesioni[S(k)];
+    const V3 dove = ferita_dove(k);
+    const bool braccio = l.membro >= Membro::braccio && l.membro <= Membro::mano, lontana = l.membro == Membro::piede || (l.membro == Membro::gamba && fare == Fare::supino);
+    if (lontana || norma(dove - posa.s[PETTO]) > 0.95) return;
+    const double fiacca = quanto * liscio(0.25, 0.55, corpo.coscienza), chiama = !assistito && a_terra_ && paura < 0.5 && corpo.coscienza > 0.55 && stadio(corpo) < 4 ? liscio(0.90, 0.97, std::sin(r * 0.52)) : 0.0;
+    bool prima = true;
+    for (std::size_t m = 0; m < 2; ++m) {
+        if (buona[m] < 0.35 || (braccio && (m == 0) == (l.lato > 0))) continue;
+        if (in_piedi && (!prima || (m == 1 && i.fucile && !braccio))) continue;       // chi cammina ne usa una
+        const double seg = m ? -1 : 1;
+        const V3 q = dove + V3{trema * std::sin(r * 47 + 2 * static_cast<double>(m)), trema * std::sin(r * 53), 0.03} + z.ruota({0, braccio ? 0.0 : 0.035 * seg, 0});
+        i.mano[m] = i.mano[m] + (q - i.mano[m]) * fiacca;
+        if (chiama > 0 && prima) i.mano[m] = i.mano[m] + (posa.s[PETTO] + z.ruota({0.12, seg * 0.20, 0.46 + 0.05 * std::sin(r * 5)}) - i.mano[m]) * chiama;
+        prima = false;
+    }
+}
+
+std::vector<Macchia> macchie_di(const Pilota& u) {
+    std::vector<Macchia> r;
+    for (const auto& l : u.lesioni) {
+        if (l.r <= 0 && !l.moncone) continue;                 // rotto dentro: fuori non si vede
+        const V3 s = sagoma(l.membro);
+        const double largo = inzuppa(l), eta = u.orologio - l.quando, specchio = l.membro >= Membro::braccio && l.lato < 0 ? -1 : 1;
+        auto una = [&](V3 p, double k) {
+            Macchia m;
+            m.membro = l.membro, m.lato = l.lato, m.dove = p, m.eta = eta;
+            m.t = std::clamp(0.5 + (l.membro == Membro::addome ? 0.5 : -0.5) * p.z / s.z, 0.0, 1.0), m.giro = std::atan2(p.y * specchio, p.x), m.r = m.meta = std::max(static_cast<double>(l.r) + 0.004, largo * k);
+            r.push_back(m);
+        };
+        if (l.moncone) {                                      // il panno strappato è zuppo tutt'attorno
+            const bool polso = l.membro == Membro::mano, cav = l.membro == Membro::piede;
+            una({}, 1.0);
+            auto& m = r.back();
+            m.membro = polso ? Membro::avambraccio : cav ? Membro::gamba : l.membro;
+            m.t = polso || cav ? 0.86 : l.membro == Membro::avambraccio ? 0.26 : l.membro == Membro::gamba ? 0.32 : 0.40, m.r = std::max(0.075, m.r);
+            if (r.size() > 13) break;
+            continue;
+        }
+        una(l.da, l.passa ? 0.72 : 1.0);
+        if (l.passa) una(l.a, 1.0);
+        if (r.size() > 13) break;
+    }
+    return r;
 }
 
 void Uomo::cadi(V3 spinta) {
@@ -459,7 +598,10 @@ void Uomo::ossa(double dt, double pav) {
     if (posa.fucile) {   // l'arma sfugge e cade
         const double terra = pav + 0.05;
         posa.arma_p.z = std::max(terra, posa.arma_p.z - dt * 2.4 * (1 - tono_));
-        posa.arma_dir = unita(mix(posa.arma_dir, V3{posa.arma_dir.x + 1e-3, posa.arma_dir.y, 0}, std::min(1.0, dt * 4)));
+        const double suo = static_cast<double>(seme * 2654435761u % 6283u) / 1000;      // ognuno la perde a modo suo: cade da una parte, e gira
+        const V3 via{std::cos(suo), std::sin(suo), 0};
+        if (posa.arma_p.z > terra + 0.01) posa.arma_p += via * (0.7 * dt * (1 - tono_)), posa.arma_dir = unita(posa.arma_dir + via * (3.0 * dt));
+        posa.arma_dir = unita(mix(posa.arma_dir, V3{posa.arma_dir.x + 0.05 * via.x, posa.arma_dir.y + 0.05 * via.y, 0}, std::min(1.0, dt * 4)));
     }
     quieto_ = moto < 0.12 ? quieto_ + dt : 0;
     if (quieto_ > 0.8) fermo_a_terra = true;
@@ -526,20 +668,15 @@ int Uomo::colpisci(Colpo& c, double corsa, Ambiente& a) {
             }
             E -= regge;
         }
-        b.v = std::sqrt(2 * E / b.massa);
-        attraversa(b, Materia::cuoio, 0.003, dir, *a.caso);
-        if (a.caso->uniforme() < (k.s->membro == Membro::testa ? 1.0 : 0.34)) attraversa(b, Materia::osso, k.s->membro == Membro::testa ? 0.007 : 0.012, b.dir, *a.caso);
-        attraversa(b, Materia::carne, k.spesso, b.dir, *a.caso);
-        const double cede = std::max(std::min(E, 45.0), E - b.energia());
-        E -= cede, ++n;
+        b.v = std::sqrt(2 * E / b.massa), b.p = c.p;
+        const Trafitto t = trafiggi(corpo, k.s->membro, k.s->lato, telaio(k.s->membro, k.s->lato), b, *a.caso);
+        if (!t.preso) continue;
+        const double cede = t.ceduta;
+        E = b.energia(), ++n;
         const bool era = corpo.vivo;
-        const char* fine = ferisci(corpo, k.s->membro, k.s->lato, cede, *a.caso);
-        const V3 sc = posa.petto.inversa(k.scarto);
-        const double giro = std::atan2(sc.y, sc.x);   // attorno al busto, 0 davanti
-        if (macchie.size() < 12) macchie.push_back({k.s->membro, k.s->lato, k.scarto, k.lungo, giro, 0.015, 0.045 + 0.05 * std::min(1.0, cede / 500)});
+        const char* fine = t.fine;
         paura = 1, scossa_ = 1, scossa_dir_ = dir;
-        static const char* const NOMI[]{"", "testa", "collo", "torace", "addome", "braccio", "avambraccio", "mano", "coscia", "gamba", "piede"};
-        if (era && a.cronaca) a.cronaca->scrivi(numero, chi() + ": " + gravita(cede) + ", " + NOMI[static_cast<int>(k.s->membro)], Evento::Peso::danno);
+        if (era && a.cronaca && (corpo.lesioni.size() <= 1 || corpo.lesioni.back().quando - corpo.lesioni.front().quando > 5)) a.cronaca->scrivi(numero, chi() + ": " + (t.striscio ? "ferita leggera" : gravita(cede)) + ", " + racconta(t, k.s->membro, k.s->lato), Evento::Peso::danno);
         if (fine && era) {
             corpo.vivo = false, corpo.coscienza = 0, corpo.causa = fine;
             if (a.cronaca) a.cronaca->scrivi(numero, chi() + ": morto, " + fine, Evento::Peso::fine);
@@ -550,17 +687,43 @@ int Uomo::colpisci(Colpo& c, double corsa, Ambiente& a) {
     return n;
 }
 
-void Uomo::onda(V3 centro_s, double kpa, Ambiente& a) {
+// Gli assi del membro adesso: davanti, a sinistra, verso il tronco
+AssiMembro Uomo::telaio(Membro m, int lato) const {
+    const double k = mis.k;
+    const V3 s = sagoma(m) * k, su = posa.petto.ruota({0, 0, 1}), giu = posa.bacino.ruota({0, 0, 1});
+    auto tronco = [&](const Quat& q, V3 c) { return AssiMembro{c, q.ruota({1, 0, 0}), q.ruota({0, 1, 0}), q.ruota({0, 0, 1}), s}; };
+    auto arto = [&](int da, int a, V3 davanti) {
+        const V3 p = posa.s[S(da)], q = posa.s[S(a)], z = unita(p - q), y0 = vett(z, davanti), y = norma(y0) > 0.05 ? unita(y0) : unita(vett(z, V3{0.3, 0.2, 1}));
+        return AssiMembro{(p + q) * 0.5, vett(y, z), y, z, {s.x, s.y, std::max(0.02, 0.5 * norma(p - q) + 0.02 * k)}};
+    };
+    const int d = lato < 0 ? 1 : 0;
+    const V3 av = posa.bacino.ruota({1, 0, 0}), ap = posa.petto.ruota({1, 0, 0});
+    switch (m) {
+        case Membro::testa: return tronco(posa.testa, posa.s[TESTA]);
+        case Membro::collo: return tronco(posa.petto, posa.s[PETTO] + su * (0.065 * k));
+        case Membro::addome: return tronco(posa.bacino, posa.s[BACINO] + giu * (0.07 * k));
+        case Membro::braccio: return arto(SPALLA + d, GOMITO + d, ap);
+        case Membro::avambraccio: return arto(GOMITO + d, POLSO + d, ap);
+        case Membro::mano: {
+            const V3 z = unita(posa.s[S(GOMITO + d)] - posa.s[S(POLSO + d)]), y = unita(vett(z, ap + V3{0, 0, 1e-3}));
+            return {posa.s[S(POLSO + d)] - z * (0.06 * k), vett(y, z), y, z, s};
+        }
+        case Membro::coscia: return arto(ANCA + d, GINOCCHIO + d, av);
+        case Membro::gamba: return arto(GINOCCHIO + d, CAVIGLIA + d, av);
+        case Membro::piede: return arto(CAVIGLIA + d, PUNTA + d, V3{0, 0, 1});
+        default: return tronco(posa.petto, posa.s[PETTO] - su * (0.15 * k));
+    }
+}
+
+void Uomo::onda(V3 centro_s, double kpa, double kg, Ambiente& a) {
     if (kpa < 6) return;
     paura = 1;
     const V3 d = unita(centro() - centro_s + V3{0, 0, 0.6});
-    if (kpa > 25 && corpo.vivo) {   // timpani, polmoni
-        corpo.coscienza = std::min(corpo.coscienza, kpa > 60 ? 0.05 : 0.35), corpo.ossigeno = std::max(0.3, corpo.ossigeno - liscio(60, 300, kpa) * 0.6), corpo.emorragia += 0.02 * liscio(80, 350, kpa);
-        if (kpa > 380) {
-            corpo.vivo = false, corpo.coscienza = 0, corpo.causa = "lo scoppio";
-            if (a.cronaca) a.cronaca->scrivi(numero, chi() + ": morto, lo scoppio", Evento::Peso::fine);
+    if (corpo.vivo)
+        if (const char* fine = scoppio_addosso(corpo, kpa, kg, *a.caso)) {
+            corpo.vivo = false, corpo.coscienza = 0, corpo.causa = fine;
+            if (a.cronaca) a.cronaca->scrivi(numero, chi() + ": morto, " + fine, Evento::Peso::fine);
         }
-    }
     if (kpa > 14 && !caduto && fare != Fare::siede) cadi(d * std::min(9.0, kpa * 0.05));
 }
 

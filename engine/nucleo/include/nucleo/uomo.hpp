@@ -54,10 +54,15 @@ struct Macchia {                   // sangue o terra sul panno: segmento, posto 
     int lato = 0;
     V3 dove;                       // scarto dall'asse del segmento, assi del mondo al momento del colpo
     double t = 0.5, giro = 0, r = 0.02, meta = 0.06;
+    double eta = 0;                // s: il sangue scurisce
 };
+std::vector<Macchia> macchie_di(const Pilota& u);      // dalle ferite al panno: dove entra, e più larga dove esce
 
-enum class Fare : std::uint8_t { fermo, cammina, corre, a_terra, striscia, spara, ruolo, siede, soccorre, ferito, salta, cade };
+enum class Fare : std::uint8_t { fermo, cammina, corre, a_terra, striscia, spara, ruolo, siede, soccorre, ferito, salta, cade, supino, portato };
+enum class Compito_t : std::uint8_t { niente, barella, medicazione, fila };      // regge una barella; va da solo a farsi medicare; torna al suo posto nella colonna
+//      // supino: sulla schiena, ginocchia su, le mani sulla ferita
 
+struct AssiMembro;
 class Uomo {
 public:
     Uomo() = default;
@@ -95,6 +100,17 @@ public:
     double attesa_colpo = 3, ciclo_colpo = 1;   // tiro col fucile
     double scesa = -1;             // quanto manca al salto dal mezzo; negativo: non ci pensa
     double fascia = 1;             // quanto la ferita è fasciata
+    bool assistito = false;        // qualcuno è chino su di lui
+    double cura = 0;               // secondi di mani sulla ferita, sue o di chi soccorre
+    double versato = 0, battito = 0, morto_da = 0;       // sangue già finito per terra, litri; fase del polso; s
+    bool staccato = false;         // viene da un plotone
+    // --- condotta.cpp
+    Compito_t compito = Compito_t::niente;
+    bool porta = false, sgombrato = false;      // ha in mano le stanghe; è già stato portato indietro, o non serve più
+    std::array<V3, 2> stanghe{};     // dove stanno le stanghe, mondo
+    V3 partenza;
+    double nervi() const { return static_cast<double>((seme * 2654435761ull >> 9) % 1000) / 999; }      // 0 si perde, 1 non batte ciglio
+    void caricato();               // da terra alla barella
     bool al_nido = false;          // serve una mitragliatrice: non scappa e non marcia
 
     // --- reparto ---
@@ -114,11 +130,14 @@ public:
     void cadi(V3 spinta);          // le ossa cedono: da qui decide il peso
     int colpisci(Colpo& c, double corsa, Ambiente& a);   // membri toccati; il colpo esce rallentato, oltre il corpo
     bool sfiora(const Colpo& c, double corsa, double& t) const;   // passa per il corpo? dove
-    void onda(V3 centro, double kpa, Ambiente& a);
+    void onda(V3 centro, double kpa, double kg, Ambiente& a);
+    AssiMembro telaio(Membro m, int lato) const;
     bool abile() const { return corpo.vivo && corpo.coscienza > 0.3 && !caduto; }
     bool cammina_bene() const { return std::min(corpo.gamba[0] * corpo.piede[0], corpo.gamba[1] * corpo.piede[1]) > 0.45; }
     double mani() const { return std::max(corpo.braccio[0] * corpo.mano[0], corpo.braccio[1] * corpo.mano[1]) * 0.6 + std::min(corpo.braccio[0] * corpo.mano[0], corpo.braccio[1] * corpo.mano[1]) * 0.4; }
     std::string chi() const;
+    V3 ferita_dove(int lesione) const;        // nel mondo, all'entrata
+    bool a_terra() const { return caduto || fare == Fare::ferito || fare == Fare::supino || fare == Fare::striscia; }
     V3 centro() const { return posa.s[BACINO] * 0.5 + posa.s[PETTO] * 0.5; }
 
 private:
@@ -133,6 +152,9 @@ private:
     std::array<V3, SNODI> vecchio_{};
     double tono_ = 0, quieto_ = 0;
     Intento desidera(double dt, double pavimento);
+    void si_cura(double dt, Ambiente& a);
+    void rinviene();
+    void tiene_la_ferita(Intento& i, double quanto);
     void andatura(Intento& i, double dt, double pavimento, bool corsa);
     void ossa(double dt, double pavimento);
 };

@@ -199,7 +199,7 @@ void Scena::volano_i_razzi() {
         if (!via) if (const auto q = amb.suolo->in(r.p.x, r.p.y); punta.z < q.quota) {
             via = true;
             const V3 dove{punta.x, punta.y, q.quota};
-            impatti.push_back({t, dove, r.seme, q.tipo == Terreno::acqua ? Impatto::Su::acqua : Impatto::Su::terra, r.v, false});
+            impatti.push_back({t, dove, r.seme, q.tipo == Terreno::acqua ? Impatto::Su::acqua : Impatto::Su::terra, r.v, false, bagnato(dove.x, dove.y)});
             if (q.tipo != Terreno::acqua && r.arde() > 0.3) accendi_erba(dove, 0.8 * r.arde()), accendi_casa(dove, 0.06);
         }
         if (!via && punta.z < 9 && !basi.empty()) {

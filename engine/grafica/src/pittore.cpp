@@ -1,3 +1,4 @@
+#include "grafica/figura.hpp"
 #include "grafica/pittore.hpp"
 
 #include "fili.hpp"
@@ -2088,6 +2089,8 @@ void Pittore::aereo(const Velivolo& v, const Modello& m, const std::vector<int>&
     std::vector<const Arma*> ribalta(v.parti.size(), nullptr);      // la Lewis sull'ala, mentre chi pilota le cambia il tamburo
     for (const auto& a : v.armi) if (a.cambio > 0 && a.mani > 0 && !a.inceppata) ribalta[S(a.parte)] = &a, a.nastro >= 0 ? void(ribalta[S(a.nastro)] = &a) : void();
     const Flessione flette(v);
+    bool sanguinano = false;
+    for (int k = 0; k < Velivolo::POSTI && ferite_viste > 0; ++k) sanguinano |= v.uomo(k).presente && v.uomo(k).colato >= 0.002;
     const bool sporca = v.olio_addosso > 0.004 || v.bagnato > 0.05;
     const double x_perno = v.scheda().inferiore.x_attacco - v.scheda().inferiore.corda * (v.scheda().inferiore.longheroni.empty() ? 0.3 : v.scheda().inferiore.longheroni[0]);
     for (const auto& t : m.t) {
@@ -2172,6 +2175,7 @@ void Pittore::aereo(const Velivolo& v, const Modello& m, const std::vector<int>&
                 }
             }
             if (sporca) unto(v.olio_addosso > 0.004 ? v.bagna_d_olio(f.P) : 0.0, f.P, f.N, f.mpp, v.bagnato, c_);
+            if (sanguinano && !f.dentro && t.mat == Mat::fusoliera) sangue_fuori(v, f.P, f.N, f.mpp, c_);
             if (!f.dentro && !ferite(p, t.mat, f.P, f.mpp, v.tempo, compensato, c_)) return false;
             if (f.dentro && a_bordo && t.mat == Mat::fusoliera && P.x > occhio_.x - 0.9) fianco_da_dentro(P - occhio_, !macchi, v.scheda().biposto() || come == Livrea::camel || come == Livrea::aviatik, c_);
             else if (f.dentro) {

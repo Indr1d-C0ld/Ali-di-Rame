@@ -131,8 +131,8 @@ namespace guerra {
 // Nella battaglia del Solstizio l'artiglieria italiana sparò circa tre milioni e mezzo di colpi, trecentocinquantamila al giorno, con settemila pezzi: cinquanta a testa [F].
 // Di là le munizioni erano poche e l'offensiva poteva solo essere breve [F]. Gli altri mesi sono una proporzione nostra [S]
 double razione(int g, bool nostra) {
-    struct Tratto { int da; double noi, loro; };
-    static const std::vector<Tratto> T{{giorno_di(1917, 11, 10), 16, 20}, {giorno_di(1917, 12, 28), 5, 4}, {giorno_di(1918, 1, 27), 7, 5}, {giorno_di(1918, 2, 5), 4, 3}, {giorno_di(1918, 5, 1), 6, 4}, {giorno_di(1918, 6, 10), 10, 6},
+    struct Pezzo_ { int da; double noi, loro; };
+    static const std::vector<Pezzo_> T{{giorno_di(1917, 11, 10), 16, 20}, {giorno_di(1917, 12, 28), 5, 4}, {giorno_di(1918, 1, 27), 7, 5}, {giorno_di(1918, 2, 5), 4, 3}, {giorno_di(1918, 5, 1), 6, 4}, {giorno_di(1918, 6, 10), 10, 6},
         {giorno_di(1918, 6, 15), 60, 60}, {giorno_di(1918, 6, 18), 50, 45}, {giorno_di(1918, 6, 24), 20, 10}, {giorno_di(1918, 7, 8), 7, 4}, {giorno_di(1918, 10, 1), 6, 3}, {giorno_di(1918, 10, 24), 55, 32}, {giorno_di(1918, 10, 30), 25, 6}, {giorno_di(1918, 11, 2), 8, 1}};
     double r = 5;
     for (const auto& t : T) if (g >= t.da) r = nostra ? t.noi : t.loro;

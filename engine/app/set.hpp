@@ -33,7 +33,7 @@ struct Set {
     Arredi arredi, retrovie;
     Avieri avieri;
     Spari spari;
-    std::size_t botti = 0, impatti = 0, letti = 0;
+    std::size_t botti = 0, impatti = 0, letti = 0, schizzi = 0;
     std::map<int, double> botte;
     std::vector<std::size_t> visti;
     explicit Set(std::uint64_t seme, Terreno t = Terreno::prato) : z(seme, t) {}
@@ -57,6 +57,8 @@ struct Set {
                 for (const auto& c : z.corpi) if (c.numero == z.spari[letti].chi && !c.rottame) { spari.parte(z.spari[letti], c, fumi, nullptr, false, z.notte()); break; }
             spari.avanza(z.colpi, z.corpi.empty() ? V3{} : z.corpi[0].pos, z.t, 1 / 60.0);
             for (; botti < z.botti.size(); ++botti) { const Botto& q = z.botti[botti]; fumi.botto(q, z.amb.suolo->in(q.p.x, q.p.y).tipo, z.meteo.neve); }
+            for (std::size_t q = z.sangue.schizzi.size() - std::min(z.sangue.usciti - schizzi, z.sangue.schizzi.size()); q < z.sangue.schizzi.size(); ++q) fumi.schizzo(z.sangue.schizzi[q]);
+            schizzi = z.sangue.usciti;
             for (; impatti < z.impatti.size(); ++impatti) fumi.impatto(z.impatti[impatti], z.meteo);
             for (const auto& m : z.mezzi) fumi.emetti(m, 1 / 60.0);
             for (const auto& b : z.palloni) fumi.emetti(b, 1 / 60.0);

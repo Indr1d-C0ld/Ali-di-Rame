@@ -17,13 +17,18 @@ struct Cella {                     // un temporale: nasce, matura, si scioglie, 
     V3 pos;                        // adesso
     double raggio = 4000, forza = 0;   // m; 0–1 secondo l'età
 };
-struct Cumulo {                    // una nube bianca: la base piatta, sopra i cavolfiori
+struct Cumulo {                    // una nube, una per una: di che specie è, quanto è vecchia, e i mucchi d'aria di cui è fatta
+    enum class Specie : std::uint8_t { straccio, piatto, tondo, torreggiante, banco, temporale } specie = Specie::tondo;
     struct Lobo { V3 c; double r; double piatto = 1; };   // piatto: quante volte è più largo che alto
     V3 pos;                        // il centro della base
     double r = 400, h = 500;       // m
     std::uint32_t seme = 0;
     int quanti = 0;
-    std::array<Lobo, 16> lobi;     // coordinate del mondo
+    static constexpr int LOBI = 24;
+    std::array<Lobo, LOBI> lobi;   // coordinate del mondo
+    double gobbe = 0, lega = 0;    // m: quanto sporgono i cavolfiori, quanto i mucchi si fondono
+    double sfatta = 0;             // 0–1: quanto si sta sciogliendo. Prima i bordi, poi la base
+    double tira = 1;               // quanta aria le sale sotto
     bool dentro(V3 p, double margine = 0) const;
     double corda(V3 a, V3 u, double l) const;      // m di nube lungo un raggio (u un versore, l metri)
 };
@@ -49,6 +54,8 @@ struct Meteo {
     double fango = 0;              // 0–1: quanto è inzuppato il prato
     double umido_legno = -1;       // l'umidità media del giorno, quella che il legno sente; −1: la stessa dell'aria
     bool nevica = false;
+    double slancio = 0.40, stesura = 0.20, stracci = 0.15;     // 0–1, il carattere del giorno: nubi che crescono in alto, che si stendono a banchi, che il vento straccia
+    double alte = 0, alte_a = 0;   // 0–1: quanto cielo coprono le nubi alte; 0 fili di cirro … 1 pecorelle
     bool cumuli = false;           // le nubi sparse stanno davvero in cielo, una per una
     std::uint32_t seme = 1;
     double ora = 12;               // solare dell'Europa centrale
@@ -97,6 +104,8 @@ struct Meteo {
     double cima() const { return base + 700; }
     bool dentro_nube(double h) const { return coperto() && h > base && h < cima(); }
     bool dentro_nube(V3 p) const;                       // lo strato, o un cumulo
+    // La nube più comoda in cui sparire: abbastanza grande, non più lontana di `fino`, e a una quota che un aereo raggiunge strada facendo. Falso: non ce n'è
+    bool rifugio(V3 p, V3 verso, double fino, V3& dove) const;
     void presso(V3 p, double r, std::vector<Cumulo>& q) const;   // i cumuli entro r (in pianta)
     const Cumulo& torre(int k) const;                   // il cumulonembo sopra la cella k: tronco, fianchi, incudine
     double rovescio(V3 p) const;                        // 0–1: quanto si è sotto un temporale

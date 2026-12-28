@@ -1,4 +1,7 @@
 #pragma once
+#include <algorithm>
+#include <cstdint>
+#include <cmath>
 // Il suolo visto dalla fisica: quota, normale e natura del terreno. Piano semplice per le prove; il terreno del Piave verrà dopo, stessa interfaccia.
 
 #include <functional>
@@ -27,6 +30,20 @@ private:
 };
 
 // Attrito di una ruota che gira, di traverso, e di una parte che striscia; quanto affonda (m di cedimento prima di reggere tutto il peso)
+// Che cosa c'è dove un colpo cade: da qui dipende che cosa schizza, quanto lontano, e quante schegge ne escono
+struct Bagnato {
+    enum class Che : std::uint8_t { ignoto, asciutto, fango, pozza, acqua } che = Che::ignoto;
+    double fondo = 0;              // m d'acqua
+    double fango = 0;              // 0–1: quanto è molle la terra, o il letto sotto l'acqua
+    double largo = 1e9;            // m: raggio della pozza
+    double pelo = 0;               // quota della superficie
+    bool liquido() const { return che == Che::pozza || che == Che::acqua; }
+    // Quanta parte delle schegge resta sotto [S]: l'acqua le ferma in poche decine di centimetri, il fango ne inghiotte una parte; se la spoletta ritarda, di più
+    double soffoca(double kg, bool ritardo) const {
+        const double g = kg > 0.001 ? std::cbrt(kg) : 0.1, sotto = std::min(1.0, fondo / (0.7 * g));
+        return liquido() ? std::min(0.92, (ritardo ? 0.92 : 0.60) * sotto + 0.25 * fango * (1 - sotto)) : std::min(0.70, (ritardo ? 0.70 : 0.38) * fango);
+    }
+};
 struct Attrito {
     double rotola, traverso, striscia, affonda;
 };

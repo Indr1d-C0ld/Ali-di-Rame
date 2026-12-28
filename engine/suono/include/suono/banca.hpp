@@ -1,7 +1,8 @@
 #pragma once
-// La banca dei campioni: riprese vere di spari, e impatti già calcolati. Sta in data/suoni/, le mod ne aggiungono e ne sostituiscono.
+// La banca dei campioni: riprese vere di spari, di colpi, di rotture e d'acqua. Sta in data/suoni/, le mod ne aggiungono e ne sostituiscono.
 // Si carica una volta, prima di accendere l'altoparlante. Se non c'è, Sintesi calcola tutto come faceva prima.
 
+#include <array>
 #include <cstdint>
 #include <map>
 #include <memory>
@@ -33,11 +34,17 @@ public:
     const std::vector<const Ripresa*>& boato() const { return boato_; }
     const std::vector<const Ripresa*>& materia(Pasta m) const { return materie_[static_cast<std::size_t>(m)]; }
 
+    // le altre riprese, per che cosa succede: `strappo_`, `schianto_`, `lamiera_`, `tonfo_`, `terra_`, `goccia_`, `acqua_`, `rametto_`
+    enum class Fatto : std::uint8_t { strappo, schianto, lamiera, tonfo, terra, goccia, acqua, rametto };
+    static constexpr std::array<const char*, 8> FATTI{"strappo_", "schianto_", "lamiera_", "tonfo_", "terra_", "goccia_", "acqua_", "rametto_"};
+    const std::vector<const Ripresa*>& fatto(Fatto f) const { return fatti_[static_cast<std::size_t>(f)]; }
+
 private:
     std::map<std::string, Ripresa> prese_;                      // per nome di file: l'indirizzo non cambia
     std::vector<Timbrica> armi_;
     std::vector<const Ripresa*> boato_;
     std::array<std::vector<const Ripresa*>, 3> materie_;
+    std::array<std::vector<const Ripresa*>, FATTI.size()> fatti_;
 };
 
 const std::shared_ptr<const Banca>& banca();                  // quella in uso; può mancare

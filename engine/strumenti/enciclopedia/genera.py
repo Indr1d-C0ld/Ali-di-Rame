@@ -75,6 +75,13 @@ FONTI={
 'z29':"O. Boelcke, An Aviator's Field Book, 1917: gutenberg.org/ebooks/30011",
 'z30':'M. von Richthofen, Der rote Kampfflieger, 1917: gutenberg.org/ebooks/24572',
 'z31':'Avvenire, 29 dicembre 2023, su Francesco Baracca',
+'z32':'Portaferiti neozelandesi: nzetc.victoria.ac.nz',
+'z33':'Posto di medicazione reggimentale: kumc.edu',
+'z34':'Difesa contro gli aerei bassi: greatwarforum.org, smallarmsreview.com',
+'z35':'M. L. Fackler, Wounding patterns of military rifle bullets, 1989: archive.org',
+'z36':'Storia ufficiale britannica, 212.659 ferite: greatwarforum.org',
+'z37':'Classi di emorragia: litfl.com',
+'z38':'BigSoundBank, Joseph Sardin, CC0: bigsoundbank.com',
 }
 def q(s): return '"'+s.replace('\\','\\\\').replace('"','\\"')+'"'
 def scrivi(b,out):

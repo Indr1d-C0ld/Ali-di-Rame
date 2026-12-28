@@ -177,13 +177,13 @@ void Crateri::vicine(V3 o, double lontano, std::vector<Cratere>& fuori) const {
         }
 }
 
-double Crateri::quota(double x, double y, bool* bagnato) const {
+double Crateri::quota(double x, double y, bool* bagnato, const Cratere** quale) const {
     double h = 0;
     auto una = [&](const Cratere& c) {
         const double s = c.distanza(x, y);
         if (s >= Cratere::FIN_DOVE) return;
         h = sovrapponi(h, c, s, x, y);
-        if (bagnato && s < 1.35) *bagnato = h < c.acqua;
+        if (bagnato && s < 1.35) { *bagnato = h < c.acqua; if (quale && *bagnato) *quale = &c; }
     };
     const Cratere* f[9];
     for (int i = 0, n = di_linea(x, y, f); i < n; ++i) una(*f[i]);

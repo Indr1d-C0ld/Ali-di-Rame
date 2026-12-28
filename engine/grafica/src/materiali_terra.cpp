@@ -311,11 +311,15 @@ Tinta tinta_uomo(const Punto& q, const Uomo& o) {
         case Stoffa::fucile_legno: t.r = LEGNO, t.alb = -0.15 + 0.16 * (trama(u * 5, v * 6 + u * 2, 237) - 0.5), t.lucido = 0.45; break;
         case Stoffa::fucile_ferro: t.r = METALLO, t.alb = -0.32, t.lucido = 0.85; break;
         case Stoffa::binocolo: t.r = NERO, t.alb = 0.12, t.lucido = 0.7; break;
+        case Stoffa::sangue: t.r = ROSSO, t.alb = -0.62 + 0.14 * (trama(u * 70 + se, v * 5, 247) - 0.5), t.lucido = 0.10, t.punta = 12; break;
+        case Stoffa::barella: t.r = TELA, t.alb = -0.16 + 0.10 * (trama(u * 14 + se, v * 6, 249) - 0.5) - (std::abs(v - 0.5) > 0.45 ? 0.12 : 0.0); break;
         case Stoffa::spallina: panno(0.08), t.alb += vicino ? 0.10 * std::sin(u * 380) : 0.0; break;
         default: t.r = METALLO;
     }
     // sangue: la macchia si allarga nel panno e cola
-    for (const auto& m : o.macchie) {
+    // attorno a un arto: dove è entrato, e da lì in giù; solo una macchia grande gli gira attorno
+    auto su_arto = [&](double lungo, double giro, double raggio) { return std::hypot(lungo * (lungo > 0 ? 0.62 : 1.1), std::remainder(v - giro, 2 * PI) * raggio); };
+    if (ferite_viste > 0) for (const auto& m : o.macchie) {
         double d = 1e9;
         const int lato = q.contorno == 201 || q.contorno == 203 ? 1 : q.contorno == 202 || q.contorno == 204 ? -1 : 0;
         const double h1 = 0.285 * o.mis.k, h2 = 0.42 * o.mis.k;
@@ -327,17 +331,21 @@ Tinta tinta_uomo(const Punto& q, const Uomo& o) {
                     if (u < h && u > h - 3.5 * m.r) d = std::min(d, std::abs(dv + 0.01 * std::sin(u * 60)) + 0.55 * m.r);
                 }
                 break;
-            case Membro::braccio: if (q.s == Stoffa::manica && lato == m.lato) d = std::abs(u - h1 * m.t) * 0.9; break;
-            case Membro::avambraccio: if (q.s == Stoffa::manica && lato == m.lato) d = std::abs(u - h1 - 0.245 * o.mis.k * m.t) * 0.9; break;
+            case Membro::braccio: if (q.s == Stoffa::manica && lato == m.lato) d = su_arto(u - h1 * m.t, m.giro, 0.050); break;
+            case Membro::avambraccio: if (q.s == Stoffa::manica && lato == m.lato) d = su_arto(u - h1 - 0.245 * o.mis.k * m.t, m.giro, 0.042); break;
             case Membro::mano: if (q.s == Stoffa::mano && lato == m.lato) d = 0.03; break;
-            case Membro::coscia: if (q.s == Stoffa::calzoni && lato == m.lato) d = std::abs(u - h2 * m.t) * 0.9; break;
-            case Membro::gamba: if ((q.s == Stoffa::fasce || q.s == Stoffa::gambali) && lato == m.lato) d = std::abs(u - 0.405 * o.mis.k * m.t); break;
+            case Membro::coscia: if (q.s == Stoffa::calzoni && lato == m.lato) d = su_arto(u - h2 * m.t, m.giro, 0.072); break;
+            case Membro::gamba: if ((q.s == Stoffa::fasce || q.s == Stoffa::gambali) && lato == m.lato) d = su_arto(u - 0.405 * o.mis.k * m.t, m.giro, 0.048); break;
             case Membro::piede: if (q.s == Stoffa::scarpa && lato == m.lato) d = 0.04; break;
             case Membro::testa: if (q.s == Stoffa::viso) d = std::hypot((u - 0.7) * 0.08, (v - 0.35) * 0.05); break;
             case Membro::collo: if (q.s == Stoffa::collo || (q.s == Stoffa::giubba && u > 0.50)) d = 0.04; break;
             case Membro::nessuno: break;
         }
-        if (d < 1e8 && d + 0.055 * (trama(u * 17 + se, v * 3.2, 239) - 0.5) < m.r) t.r = ROSSO, t.alb = -0.27 - 0.10 * liscio(0.6, 1.0, 1 - d / std::max(0.01, m.r)), t.lucido = 0.25, t.punta = 12;
+        if (d < 1e8 && d + 0.055 * (trama(u * 17 + se, v * 3.2, 239) - 0.5) < m.r) {      // bagnato al centro, l'orlo già secco; in un quarto d'ora il panno è rigido e bruno
+            const double dentro = 1 - std::max(0.0, d) / std::max(0.01, m.r), secco = liscio(200, 1100, m.eta) * (1 - 0.35 * dentro), grana_ = 0.10 * (trama(u * 90, v * 14, 243) - 0.5);
+            if (secco > 0.55 || (dentro < 0.12 && trama(u * 60, v * 9, 245) > 0.5)) t.r = CUOIO, t.alb = -0.34 + grana_, t.lucido = 0;
+            else t.r = ROSSO, t.alb = -0.36 - 0.12 * dentro + grana_, t.lucido = 0.45 * dentro * (1 - secco), t.punta = 14;
+        }
     }
     if (o.corpo.ustioni > 0.15 && trama(u * 8 + se, v * 1.6, 241) < 0.25 + 0.6 * o.corpo.ustioni) t.r = NERO, t.alb = 0.06, t.lucido = 0;
     return t;
@@ -834,6 +842,7 @@ Tinta tinta_cosa(const Punto& q, const Cosa& c) {
             if (g1 < 0.30) t.alb -= 0.10;
             break;
         }
+        case Stoffa::sangue: t.r = ROSSO, t.alb = -0.44 + 0.08 * (trama(P.x * 60, P.z * 60 + P.y * 31, 247) - 0.5), t.lucido = 0.35; break;
         case Stoffa::mantello: {       // baio, morello, sauro, grigio pomellato: ogni pariglia i suoi, e i due non sempre uguali
             const bool mulo = q.contorno >= 250;
             const auto chi = static_cast<std::uint32_t>(std::max(0, (q.contorno - (mulo ? 260 : 60)) / 10));      // quale bestia del gruppo
@@ -1040,6 +1049,8 @@ void prepara_terra(Pittore& p, const Scena& z) {
     for (const auto& m : z.mezzi)
         if (m.scheda().fisso) p.chiazze.push_back({Chiazza::Tipo::battuta, m.pos, m.pos, m.scheda().misure.raggio_piazzola + 1.1});
     for (const auto& c : segni_in_vista(z.terreno(), o, p.visibile, 1e18, &z.crateri)) p.chiazze.push_back(c);
+    if (ferite_viste > 0) for (const auto& q : z.sangue.pozze)
+        if (const double r = q.raggio(), d = norma(q.p - o); r > 5e-4 * d && d < 400) p.chiazze.push_back({Chiazza::Tipo::sangue, {q.p.x, q.p.y, 0}, {q.p.x, q.p.y, 0}, r, std::exp(-(z.t - q.nata) / 700)});
 }
 
 std::vector<Chiazza> segni_in_vista(const std::vector<Cicatrice>& segni, V3 o, double lontano, double fino, const Crateri* linea) {

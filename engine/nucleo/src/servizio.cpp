@@ -238,6 +238,7 @@ void Mezzo::servizio(std::vector<Uomo>& uomini, double dt, V3 bersaglio, bool mi
         (void)gz;
         if (u.paura > 0.6 && !attende) cp.i.inclina += 0.25 * (u.paura - 0.6), cp.i.bacino.z -= 0.10 * (u.paura - 0.6);
         u.imposta(Fare::ruolo, 0.6), u.da_fuori = cp.i;
+        if (tregua > 0) u.da_fuori.bacino.z -= 0.34, u.da_fuori.inclina += 0.75, u.da_fuori.sguardo = unita(u.da_fuori.sguardo + V3{0, 0, -1.2});
     }
     (void)dt;
 }

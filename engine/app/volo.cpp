@@ -23,7 +23,7 @@ Volo::Volo(int aereo) : grande_(Carattere::carica(KOTS_DATI "/stile/caratteri/go
 
 void Volo::ricomincia(int aereo, bool campo) {
     sor_.reset();
-    aereo_ = aereo, campo_ = campo, vista_ = campo ? vista_ : std::min(vista_, 3), botti_ = impatti_ = spari_letti_ = 0, spari_ = {}, raffica_ = 0;
+    aereo_ = aereo, campo_ = campo, vista_ = campo ? vista_ : std::min(vista_, 3), botti_ = impatti_ = spari_letti_ = schizzi_ = 0, spari_ = {}, raffica_ = 0;
     parco_ = {}, siti_[0] = siti_[1] = {};
     z_ = std::make_unique<Scena>(static_cast<std::uint64_t>(17 + aereo));
     z_->ambienta(Teatro::piave());
@@ -97,6 +97,7 @@ void Volo::comincia() {
     posto_ = 0, tocco_fino_ = -1, colpi_dietro_ = -1, dietro_visto_.clear(), giu_visto_.clear(), giu_ = false, sgancio_ = 0;
     botte_.clear(), cabine_.clear();
     reg_.apri(*z_), fermi_.clear(), buone_ = 0;
+    z_->raggi.osserva = z_->corpi[0].numero;
     if (sor_) reg_.inizio_ora = sor_->ordine.ora, reg_.giorno = sor_->ordine.giorno, reg_.tempo = sor_->ordine.tempo, reg_.solare = sor_->ordine.solare();
     if (obiettivi_) obiettivi_->comincia();
     fotografa();
@@ -119,7 +120,7 @@ Regole::Mano Volo::mano() const { return lez_ && (lez_->tema == Lezione::Tema::s
 
 void Volo::sortita(const Ordine& o) {
     if (lez_) aiuto_ = aiuto_era_, lez_.reset();
-    aereo_ = o.aereo, campo_ = dal_campo_ = false, duello_ = 0, vista_ = std::min(vista_, 3), botti_ = impatti_ = spari_letti_ = 0, spari_ = {}, raffica_ = 0;
+    aereo_ = o.aereo, campo_ = dal_campo_ = false, duello_ = 0, vista_ = std::min(vista_, 3), botti_ = impatti_ = spari_letti_ = schizzi_ = 0, spari_ = {}, raffica_ = 0;
     parco_ = {}, siti_[0] = siti_[1] = {}, avieri_ = {}, arredi_ = {}, base_ = -1, rientra_ = tagliato_ = auto_ = false;
     fumi_ = std::make_unique<Fumi>(5), visti_.clear();
     sor_ = std::make_unique<Sortita>(o), scritte_ = false;
@@ -241,6 +242,7 @@ std::unique_ptr<Rapporto> Volo::rapporto() const {
         for (const auto& x : z_->retrovie)
             if (std::any_of(sor_->lastre.begin(), sor_->lastre.end(), [&](const Lastra& l) { return std::hypot(l.p.x - x.p.x, l.p.y - x.p.y) < 0.8 * l.alta() + 900; })) te.retrovie.push_back(x);
     rap->terreno(std::move(te));
+    if (pref_.raggi > 0 && !z_->raggi.lastre.empty()) rap->raggi(z_->raggi.lastre, sagome(*z_), pref_.raggi > 1 ? SezioneX::Quanto::tutto : SezioneX::Quanto::macchine);
     return rap;
 }
 
@@ -771,6 +773,7 @@ void Volo::avanza(double dt, const Tasti& t) {
         spari_.parte(s, *chi, *fumi_, &b, vicina, z_->notte());
     }
     spari_.avanza(z_->colpi, mio().pos, z_->t, dt);
+    { const auto& q = z_->sangue; for (std::size_t i = q.schizzi.size() - std::min(q.usciti - schizzi_, q.schizzi.size()); i < q.schizzi.size(); ++i) fumi_->schizzo(q.schizzi[i]); schizzi_ = q.usciti; }
     for (; botti_ < z_->botti.size(); ++botti_) { const Botto& q = z_->botti[botti_]; fumi_->botto(q, z_->amb.suolo->in(q.p.x, q.p.y).tipo, z_->meteo.neve); }
     for (; impatti_ < z_->impatti.size(); ++impatti_) fumi_->impatto(z_->impatti[impatti_], z_->meteo);
     for (const auto& m : z_->mezzi) fumi_->emetti(m, dt);
@@ -1133,6 +1136,7 @@ void Volo::strumenti(Tela& t) {
         std::snprintf(r, sizeof r, "%6.1f s  %s%s", miei[i]->t, chi == v.numero || (v.origine && chi == v.origine) || chi == 0 || chi > 1000 ? "" : "(altro) ", miei[i]->testo.c_str());
         piccolo_.disegna(t, 14, y, r, miei[i]->peso == Evento::Peso::fine ? 4 : miei[i]->peso == Evento::Peso::grave ? 5 : 1, Allinea::sinistra, 0);
     }
+    int sotto = 14;                // la prima riga libera in alto a destra
     if (cartello_t_ > 0) piccolo_.disegna(t, LARGHEZZA_TELA / 2, ALTEZZA_TELA - (vista_ != 2 || numeri_ ? 38 : 14), cartello_, 1, Allinea::centro, 0);
     if (aiuto_) {
         const char* const terra[]{"{vista}: vista    {gesti}: solo cielo    {automatico}: automatico    {altro_aereo}: altro aereo    {da_capo}: ricomincia", "danni a ciò che si guarda  1 raffica  2 incendio  3 granata a 6 m  4 ruota o volantino", "5 granata a 2 m  6 radiatore o freno  7 telone o mirino  8 un uomo  9 munizioni    {aiuto}: nasconde    F11: schermo intero"};
@@ -1167,6 +1171,45 @@ void Volo::strumenti(Tela& t) {
         if (!posto_ && !a_terra() && v.razzi_su()) piccolo_.disegna(t, LARGHEZZA_TELA - 14, y, Tastiera::scrivi("{bomba}: contatto ai razzi, a duecento metri dal pallone; poi mira ferma per un secondo e mezzo"), 1, Allinea::destra, 0), y += 11;
         if (!posto_ && !a_terra() && v.scheda().miscela.c_e) piccolo_.disegna(t, LARGHEZZA_TELA - 14, y, Tastiera::scrivi("{persiane_chiudi} {persiane_apri}: miscela più povera, più ricca    in fondo alla corsa torna al pilota"), 1, Allinea::destra, 0);
         if (!posto_ && !a_terra() && v.scheda().persiane.ci_sono) piccolo_.disegna(t, LARGHEZZA_TELA - 14, y, Tastiera::scrivi("{persiane_chiudi} {persiane_apri}: chiude e apre le persiane del radiatore    {serbatoio} due volte: via il serbatoio principale"), 1, Allinea::destra, 0);
+        sotto = y + 6;
+    }
+    sezioni(t, sotto);
+}
+
+// ---------------------------------------------------------------- la sezione a raggi X
+// Quello che i nostri colpi hanno attraversato. Solo i nostri: di quello che fanno gli altri si vede l'effetto, come allora
+
+std::map<std::string, Sagoma> Volo::sagome(const Scena& z) {
+    std::map<std::string, Sagoma> r;
+    for (const auto& x : z.raggi.lastre) {
+        if (x.che >= Radiografia::Che::uomo || r.contains(x.nome)) continue;
+        for (const auto& c : z.corpi)
+            if (x.che == Radiografia::Che::aereo && c.scheda().nome == x.nome) { r.emplace(x.nome, Sagoma::di(Velivolo::costruisci(c.scheda()))); break; }
+        for (const auto& m : z.mezzi)
+            if (x.che == Radiografia::Che::mezzo && m.scheda().nome == x.nome) { r.emplace(x.nome, Sagoma::di(Mezzo::costruisci(m.scheda()))); break; }
+    }
+    return r;
+}
+
+void Volo::raggi() {
+    if (!pref_.raggi) return cartello("la sezione a raggi X è spenta nelle impostazioni");
+    raggi_su_ = !raggi_su_, cartello(raggi_su_ ? "sezione a raggi X dei nostri colpi" : "niente sezione a raggi X");
+}
+
+void Volo::sezioni(Tela& t, int y) {
+    if (!raggi_su_ || !pref_.raggi || a_terra() || z_->raggi.lastre.empty()) return;
+    const Radiografia& x = z_->raggi.lastre.back();
+    const double da = z_->t - x.ultimo;
+    if (da > 6.5 * pref_.cartelli) return;
+    if (x.che < Radiografia::Che::uomo && !sagome_.contains(x.nome)) for (auto& [n, s] : sagome(*z_)) sagome_.try_emplace(n, std::move(s));
+    const auto s = sagome_.find(x.nome);
+    const auto quanto = pref_.raggi > 1 ? SezioneX::Quanto::tutto : SezioneX::Quanto::macchine;
+    int destra = LARGHEZZA_TELA - 14;
+    if (s != sagome_.end() && x.che < Radiografia::Che::uomo) destra -= 224, sezione_.disegna(t, {destra, y, 224, 138}, x, &s->second, pal_, quanto, da), destra -= 6;
+    if (quanto == SezioneX::Quanto::tutto && !x.corpi.empty()) {          // di chi è stato preso, quello che sta peggio
+        int k = 0;
+        for (std::size_t i = 1; i < x.corpi.size(); ++i) if (x.corpi[i].morto > x.corpi[S(k)].morto || (x.corpi[i].morto == x.corpi[S(k)].morto && x.corpi[i].emorragia > x.corpi[S(k)].emorragia)) k = static_cast<int>(i);
+        sezione_corpo_.disegna(t, {destra - 138, y, 138, 152}, x, nullptr, pal_, quanto, da, k);
     }
 }
 

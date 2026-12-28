@@ -61,6 +61,8 @@ const std::vector<Regola>& Impostazioni::tutte() {
         {"vista.numeri", G::interfaccia, "numeri anche in cabina", "Velocità, quota e giri scritti sullo schermo. Allora non c'erano: gli strumenti bastano, finché sono interi.", 0, 0, 1, 1, "", NO_SI},
         {"vista.cronaca", G::interfaccia, "che cosa succede all'aereo", "Le righe in alto a sinistra: che cosa si è rotto, e quando. Spente, bisogna accorgersene.", 1, 0, 1, 1, "", NO_SI},
         {"vista.segni", G::interfaccia, "segni degli altri per iscritto", "Un compagno indica, un nemico alza le mani: una riga dice che cosa vuol dire. Spenta, bisogna guardare fuori e capirlo.", 1, 0, 1, 1, "", NO_SI},
+        {"vista.raggi", G::interfaccia, "sezione a raggi X dei vostri colpi", "Quando colpite, in un angolo il bersaglio in trasparenza: la strada del colpo, i pezzi e gli organi che ha preso. Si rivede nel rapporto. In volo si spegne col suo tasto.", 2, 0, 2, 1, "", {"mai", "solo le macchine", "le macchine e i corpi"}},
+        {"vista.ferite", G::interfaccia, "quanto si vede delle ferite", "Il sangue sul panno, per terra e in cabina, e gli arti perduti. Cambia solo quello che si vede: ferite, soccorsi e conseguenze restano gli stessi.", 2, 0, 2, 1, "", {"niente sangue", "solo il sangue", "tutto"}},
         {"vista.cartelli", G::interfaccia, "durata dei cartelli", "Quanto restano sullo schermo le frasi brevi e gli annunci della missione.", 100, 50, 300, 25, " %", {}},
         {"vista.obiettivi", G::interfaccia, "avviso degli obiettivi", "Il foglietto che scende quando se ne raggiunge uno. Spento, si contano lo stesso.", 1, 0, 1, 1, "", NO_SI},
     };

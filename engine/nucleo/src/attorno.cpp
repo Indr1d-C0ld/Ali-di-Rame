@@ -73,7 +73,8 @@ void Sortita::vesti(Volante& k, const Persona& p, const Persona* o) {
     // quanto infierisce su chi è già vinto: lo dicono le fonti di pochissimi; per gli altri il carattere, e una parte che non si spiega [S]
     const double suo = static_cast<double>((static_cast<unsigned>(p.id) * 2654435761u) >> 16 & 1023u) / 1023.0;
     k.a.accanimento = p.maniera.accanito >= 0 ? p.maniera.accanito : std::clamp(0.02 + 0.28 * p.indole.coraggio + 0.25 * (1 - p.indole.disciplina) + 0.42 * suo - 0.12 * p.indole.prudenza, 0.0, 0.95);
-    k.a.maniera.sole = p.maniera.sole >= 0 ? p.maniera.sole : 0.35 * liscio(0.55, 0.90, p.esperienza);
+    k.a.maniera.sole = p.maniera.sole >= 0 ? p.maniera.sole : 0.75 * liscio(0.40, 0.90, p.esperienza);         // «col sole alle spalle» stava in tutte le istruzioni: chi ha esperienza lo fa [F la regola, S quanto]
+    k.a.maniera.nubi = std::clamp(0.70 * liscio(0.35, 0.85, p.esperienza) * (0.6 + 0.6 * p.indole.prudenza), 0.0, 0.9);
 }
 
 // Attaccare o lasciar perdere: quanti sono, chi sta più in alto, che cosa si era venuti a fare, e che tipo è chi comanda

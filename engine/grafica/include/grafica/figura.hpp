@@ -12,8 +12,10 @@
 
 namespace kots {
 
+inline int ferite_viste = 2;          // quanto si vede delle ferite: 0 niente sangue, 1 il sangue sul panno, 2 anche gli arti perduti. Le conseguenze sono le stesse
+
 enum class Stoffa : std::uint8_t {
-    niente,
+    niente, sangue, barella,
     // uomini
     giubba, manica, calzoni, fasce, gambali, scarpa, mano, viso, collo, capelli, elmetto, cresta, berretto, visiera, casco_volo, occhiali, sciarpa, cuoio, zaino, coperta, borraccia, tascapane, fucile_legno, fucile_ferro, binocolo, spallina, cinghia,
     // mezzi
@@ -73,7 +75,7 @@ void disegna_terra(Pittore& p, const std::deque<Mezzo>& mezzi, const std::vector
 
 // I campi di volo: hangar e tende stanno fermi, quindi si costruiscono una volta sola
 struct Arredi {
-    struct Pronta { std::unique_ptr<Figura> f; int fine = 0; double rotta = 0, prua = 0, fase = 0, scarto = 0; bool paura = false; };
+    struct Pronta { std::unique_ptr<Figura> f; int fine = 0, bestie = 0; double rotta = 0, prua = 0, fase = 0, scarto = 0; bool paura = false; };
     std::vector<std::vector<Pronta>> pronte;
     std::vector<std::unique_ptr<Uomo>> soldati;           // i plotoni visti da vicino, un quadro alla volta
     std::vector<std::unique_ptr<Figura>> loro;

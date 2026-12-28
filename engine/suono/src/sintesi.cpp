@@ -43,8 +43,8 @@ public:
             }
             float ripresa = 0, y = 0;
             for (std::size_t k = 0; k < im.strati.size() && im.strati[k].presa; ++k) {
-                const auto& s = im.strati[k];
-                ripresa += s.forte * filtro_[k](leggi(s.presa->x, dove_[k]), kq_[k]), dove_[k] += static_cast<double>(s.passo);
+                const auto& q = im.strati[k];
+                ripresa += q.forte * filtro_[k](leggi(q.presa->x, dove_[k]), kq_[k]), dove_[k] += static_cast<double>(q.passo);
             }
             if (im.vecchia <= 0) { x[static_cast<std::size_t>(i)] = p_ * ripresa; continue; }
             const float t = static_cast<float>(n_) * vicino;
@@ -89,9 +89,9 @@ private:
     long da_, n_ = 0, fine_ = 0;
     Ricetta r_;
     Impasto im;
-    std::array<double, 3> dove_{};
-    std::array<float, 3> kq_{};
-    std::array<Passa, 3> filtro_{};
+    std::array<double, STRATI> dove_{};
+    std::array<float, STRATI> kq_{};
+    std::array<Passa, STRATI> filtro_{};
     float p_;
     Rumore caso_;
     std::vector<Grano> grani_;

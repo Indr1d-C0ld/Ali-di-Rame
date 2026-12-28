@@ -44,7 +44,7 @@ struct VoceSoffio {
 };
 
 enum class Specie : std::uint8_t {
-    bocca, congegno, cannone, scoppio, shrapnel, fronte_sonoro, tela, legno, metallo, liquido, corpo, vetro, schianto, fune, tonfo, zolla, spruzzo, passo, scricchiolio, vampa, scoppiettio, leva, cuore, respiro,
+    bocca, congegno, cannone, scoppio, shrapnel, fronte_sonoro, tela, legno, metallo, liquido, corpo, vetro, schianto, strappo, fune, tonfo, zolla, spruzzo, passo, scricchiolio, vampa, scoppiettio, leva, cuore, respiro,
     carta, timbro, tasto,
     segno                          // un nostro colpo che entra in un altro aeroplano
 };

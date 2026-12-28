@@ -45,9 +45,8 @@ Bozzi::Bozzi() : d_(static_cast<std::size_t>(L) * L * L) {
 
 Nube_ Nube_::vista(const Cumulo& n, V3 da) {
     Nube_ k;
-    const double grande = n.r;
-    k.cupa = n.h > 1500, k.base = static_cast<float>(n.pos.z - da.z), k.alto = static_cast<float>(std::max(140.0, n.h));
-    k.lega = static_cast<float>((k.cupa ? 0.20 : 0.30) * grande), k.gobbe = static_cast<float>(std::min(k.cupa ? 420.0 : 130.0, (k.cupa ? 0.20 : 0.26) * grande));
+    k.cupa = n.specie == Cumulo::Specie::temporale, k.sfatta = static_cast<float>(n.sfatta), k.peso = static_cast<float>(std::clamp((n.h - 250) / 1700, 0.0, 1.0)), k.base = static_cast<float>(n.pos.z - da.z), k.alto = static_cast<float>(std::max(140.0, n.h));
+    k.lega = static_cast<float>(std::max(1.0, n.lega)), k.gobbe = static_cast<float>(std::max(1.0, n.gobbe));
     k.s1 = 1 / (k.gobbe * 7.5f), k.s2 = 1 / 150.0f;
     // il disegno dei cavolfiori sta attaccato alla nube, e cammina con lei
     const auto se = [&](int giro) { return static_cast<float>(n.seme >> giro & 255u) / 256.0f; };
@@ -61,10 +60,21 @@ Nube_ Nube_::vista(const Cumulo& n, V3 da) {
     return k;
 }
 
-Raggio scegli(const Nube_& k, V3 d) {          // d: un versore
+Vicini attorno(const Nube_& k, V3 d, float largo) {
+    Vicini q;
+    const float dx = static_cast<float>(d.x), dy = static_cast<float>(d.y), dz = static_cast<float>(d.z), m = k.gobbe * 0.62f + k.lega * 0.30f;
+    for (int i = 0; i < k.n; ++i) {                // un lobo schiacciato sta dentro la sua sfera: si prende quella
+        const float t = std::max(0.0f, k.x[i] * dx + k.y[i] * dy + k.z[i] * dz), a = k.x[i] - dx * t, b = k.y[i] - dy * t, c = k.z[i] - dz * t;
+        const float R = k.r[i] + m + 1 + largo * std::sqrt(k.x[i] * k.x[i] + k.y[i] * k.y[i] + k.z[i] * k.z[i]);
+        if (a * a + b * b + c * c <= R * R) q.chi[q.n++] = i;
+    }
+    return q;
+}
+Raggio scegli(const Nube_& k, V3 d, const Vicini* solo) {          // d: un versore
     Raggio q;
     const float dx = static_cast<float>(d.x), dy = static_cast<float>(d.y), dz = static_cast<float>(d.z), m = k.gobbe * 0.62f + k.lega * 0.30f;
-    for (int i = 0; i < k.n; ++i) {
+    for (int n = 0, quanti = solo ? solo->n : k.n; n < quanti; ++n) {
+        const int i = solo ? solo->chi[n] : n;
         const float g = k.piatto[i], ez = dz * g, cz = k.z[i] * g, R = k.r[i] + m;                            // un lobo piatto è una sfera in un mondo più alto
         const float aa = dx * dx + dy * dy + ez * ez, b = k.x[i] * dx + k.y[i] * dy + cz * ez, c = k.x[i] * k.x[i] + k.y[i] * k.y[i] + cz * cz - R * R, disc = b * b - aa * c;
         if (disc <= 0) continue;
@@ -79,7 +89,9 @@ float scorza(const Nube_& k, const Raggio& q, float x, float y, float z, bool fi
     float d = 1e9f;
     for (int j = 0; j < q.n; ++j) {
         const int i = q.chi[j];
-        const float g = k.piatto[i], a = x - k.x[i], b = y - k.y[i], c = (z - k.z[i]) * g, e = std::sqrt(a * a + b * b + c * c) - k.r[i];
+        const float g = k.piatto[i], a = x - k.x[i], b = y - k.y[i], c = (z - k.z[i]) * g, l = std::sqrt(a * a + b * b + c * c);
+        float e = l - k.r[i];
+        if (g > 1 && e > 0) e /= std::sqrt(1 + (g * g - 1) * c * c / (l * l));         // schiacciata: la distanza vera, non quella del mondo stirato
         const float h = std::max(0.0f, k.lega - std::abs(d - e)) / k.lega;
         d = std::min(d, e) - h * h * k.lega * 0.25f;
     }
@@ -87,9 +99,9 @@ float scorza(const Nube_& k, const Raggio& q, float x, float y, float z, bool fi
     const float n1 = boz(x * k.s1 + k.sx, y * k.s1 + k.sy, z * k.s1 * 1.1f + k.sz) - Bozzi::MEDIO;
     float n2 = 0;
     if (fine) n2 = boz(x * k.s2 + k.sy, y * k.s2 + k.sz, z * k.s2 + k.sx) - Bozzi::MEDIO;
-    d -= k.gobbe * (n1 * 1.5f + n2 * 0.34f);
+    d -= k.gobbe * (n1 * (1.5f + 1.1f * k.sfatta) + n2 * (0.34f + 0.5f * k.sfatta) - 0.62f * k.sfatta);        // chi si scioglie perde i bordi e si buca
     if (rilievo) *rilievo = n1 + 0.45f * n2;
-    const float sotto = k.base + k.gobbe * 0.5f * n1 - z, o = 0.35f * k.lega, h = std::max(0.0f, o - std::abs(d - sotto)) / o;    // la base: quasi piana, lo spigolo tondo
+    const float sotto = k.base + k.gobbe * (0.5f + 1.3f * k.sfatta) * n1 - z, o = 0.35f * k.lega, h = std::max(0.0f, o - std::abs(d - sotto)) / o;    // la base: quasi piana, lo spigolo tondo
     return std::max(d, sotto) + h * h * o * 0.25f;
 }
 

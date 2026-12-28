@@ -13,16 +13,16 @@ Simulatore di volo della Grande Guerra sul **fronte italiano**, 1917–1918. C++
 
 ## Scaricare e installare
 
-Versione **2.3.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
+Versione **2.4.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
 
 | Sistema | File | Che cosa fare |
 |---|---|---|
-| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-2.3.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
-| Debian 13 e derivate, amd64 | `ali-di-rame_2.3.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
-| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-2.3.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
+| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-2.4.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
+| Debian 13 e derivate, amd64 | `ali-di-rame_2.4.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
+| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-2.4.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
 
 ```bash
-sudo apt install ./ali-di-rame_2.3.0_amd64.deb
+sudo apt install ./ali-di-rame_2.4.0_amd64.deb
 ```
 
 - Bastano tastiera e mouse; joystick e gamepad si configurano con F2. La rete non serve mai.
@@ -64,6 +64,8 @@ sudo apt install ./ali-di-rame_2.3.0_amd64.deb
 - **Il biposto ha due persone**, e ci si può sedere al posto dell'una o dell'altra (T). Dietro si gira l'anello, si spara con la Revelli o la Schwarzlose, si cambia caricatore o nastro. Dal foro nel pavimento (C) si lavora con la macchina fotografica e col traguardo per le bombe. Chi non siete voi continua a fare il suo mestiere.
 - **Il Caproni ha tre motori e quattro uomini**: si governano le manette insieme o una alla volta (Y), si passa dal volante alla mitragliatrice di prua e a quella di poppa. Con un motore fermo si torna a casa, più bassi; se il pilota è ferito il volante lo prende il secondo.
 - **Fotografare è un lavoro**: ventiquattro lastre 13 × 18, diaframma, tempo fra uno scatto e l'altro, rotta dritta e livellata. Il foro è una finestra sul terreno vero, e la nube che copre la lastra è la stessa che si vede in cielo.
+- **Nubi una diversa dall'altra**: stracci, cumuli piatti, tondi, torri, banchi e cirri, secondo il tempo di quel giorno; nascono, crescono e si sciolgono. Chi ha esperienza le usa: arriva dal sole o da dietro una nube, e ci si rifugia quando è inseguito.
+- **Ogni colpo secondo dove cade**: zampilli e cerchi sull'acqua, colonne bianche nel fiume, melma scura nel fango, polvere solo sull'asciutto. L'acqua e il fango si tengono parte delle schegge.
 - **Le armi viste da chi spara**: Vickers, Schwarzlose e Fiat-Revelli sono modelli in tre dimensioni, coi coperchi, le viti e la manovella che batte. Le cartucce nel nastro sono quelle che partiranno, con la punta rossa per le traccianti.
 - **Gli spari**: la palla ordinaria non si vede. La tracciante di giorno è un punto con un filo di fumo, di notte una striscia di fuoco finché brucia. La vampa di notte rischiara l'abitacolo e abbaglia; bossoli e maglie cadono dal fianco.
 - **Il pilota visto dal suo posto**: braccia, mani, ginocchia e piedi muovono barra, manetta e pedali.
@@ -120,6 +122,9 @@ sudo apt install ./ali-di-rame_2.3.0_amd64.deb
 - **Le retrovie**: batterie, accampamenti, depositi di munizioni, parchi di carri, treni. Alcune sono sotto le reti, altre sono finte. Un deposito colpito salta una catasta dopo l'altra, e il giorno dopo c'è ancora il buco.
 - **Gli ospedali da campo**: ville, tende con la croce sul tetto, ambulanze. Tre stanno dov'erano davvero. Non sono bersagli: chi li colpisce ne risponde.
 - **Il fuoco cammina**: fusti di benzina, autocarri cisterna, tende, hangar, case ed erba secca si accendono l'uno dall'altro, e il vento decide da che parte. Un tetto brucia, si buca e crolla; il giorno dopo c'è il rudere nero.
+- **Corpi a strati**: scheletro, organi, vasi e muscoli per piloti, equipaggi, fanti, serventi, cavalli e muli. Conta dove passa il colpo, con quale munizione e da quanto lontano. Il sangue si perde secondo il vaso e la pressione, inzuppa il panno, fa pozza, scurisce; quello di chi è ferito in abitacolo il vento lo tira sulla fiancata. Vale per tutti, anche per chi è guidato dal gioco.
+- **La sezione a raggi X** (F9): in un angolo il bersaglio in trasparenza, la strada del nostro colpo, i pezzi e gli organi toccati. Si rivede tutto nel rapporto. Quanto si vede delle ferite si sceglie nelle impostazioni, anche niente.
+- **Sotto le raffiche**: il plotone si stende e spara in aria, un compagno stringe il laccio, chi cammina va indietro da solo, per gli altri arriva la barella. Poi la colonna riparte, coi vuoti nelle file. I serventi battuti dalle pallottole stanno giù, e il pezzo tace.
 - **Ogni colpo a terra lascia il suo segno**: terra, acqua, pietra, legno e ferro rispondono in modo diverso, e una palla radente rimbalza.
 - **La notte**: il cielo di quella data, con luna, pianeti e stelle vere, e la Nova dell'Aquila del giugno 1918. Proiettori che ascoltano prima di accendersi, fuochi sul campo per chi torna.
 - **A terra**: quattro mezzi (Fiat 18 BL, ambulanza Fiat 15 ter, autocannone da 75/27 C.K., pezzo da 8 cm M 5/8 M.P.), palloni, ponti, nidi di mitragliatrici, uomini dei due eserciti con corpo articolato.
@@ -132,7 +137,7 @@ sudo apt install ./ali-di-rame_2.3.0_amd64.deb
 **Sul tavolo**
 - **Le lastre sul tavolo**: tornati a casa si guardano a una a una con la lente, si contano le piazzole e si monta il mosaico. Il comando sa solo quello che si legge lì sopra.
 - **Rapporto di volo**: replay sulla carta del Piave, telemetrie, riquadri sui fatti notevoli e una cartolina per ciascuno.
-- **Enciclopedia** (F1): 138 voci con figure girate dal motore del gioco, dati e fonti. Ci sono anche 24 immagini d'archivio, quasi tutte degli anni di guerra, stampate in seppia nella tavolozza del gioco: si ingrandiscono, si avvicinano e portano il credito sul margine.
+- **Enciclopedia** (F1): 143 voci con figure girate dal motore del gioco, dati e fonti. Ci sono anche 24 immagini d'archivio, quasi tutte degli anni di guerra, stampate in seppia nella tavolozza del gioco: si ingrandiscono, si avvicinano e portano il credito sul margine.
 - **Editor di missioni** (F7, dalla scrivania): sulla carta del Piave si posano voli, batterie, ponti, palloni e depositi, si scrivono scopi ed eventi, si prova in volo e si torna alla carta. Ogni missione è un file che si salva, si esporta e si importa anche trascinandolo. Più missioni si legano in una campagna, con strade diverse se si riesce o si fallisce. Quattordici vengono col gioco: quattro formano la campagna «Solstizio», sei la campagna «Vittorio Veneto». La guida è in [data/missioni/GUIDA.md](data/missioni/GUIDA.md).
 - **Joystick e gamepad** (F2): 35 profili per joystick, manette, pedaliere e gamepad, fra cui il Thrustmaster TCA Sidestick Airbus Edition col suo quadrante; e poi Logitech, Saitek, VKB, VIRPIL, WinWing, Turtle Beach, CH. Se ne fanno di propri, con un nome: si copiano, si importano, si esportano, e una guida assegna i comandi uno alla volta. Ogni asse si calibra e si ritocca.
 - **Impostazioni** (F10, da ogni pagina e in volo): schermo, suono, comandi, tastiera, gioco, interfaccia. Ogni voce ha la sua spiegazione e una figura che mostra che cosa cambia. Vale subito, si salva da sé e con R torna di serie.
@@ -141,7 +146,7 @@ sudo apt install ./ali-di-rame_2.3.0_amd64.deb
   - Quarantadue comandi da tastiera, tutti riassegnabili; i testi in volo seguono i tasti scelti.
   - La velocità va dal 25 al 200 %: cambia il ritmo, non la fisica. I duelli vinti al rallentatore hanno un tempo a parte.
 - **Mod**: una cartella con gli stessi file del gioco, anche solo con le righe che cambiano. Si creano, si accendono e si ordinano dal gioco, che le prova prima e dice quale riga non va. La guida è in [data/MOD.md](data/MOD.md).
-- **Suono**: motori, fili, vento e fuoco calcolati dalla fisica; spari da riprese vere, una voce per ogni arma, alla sua cadenza. La granata si vede prima e si sente dopo, la palla schiocca prima dello sparo. Un colpo che entra nel nostro aereo suona di tela, legno o metallo; una nostra raffica a segno è un battito sordo, con un volume suo.
+- **Suono**: motori, fili, vento e fuoco calcolati dalla fisica; spari, colpi a segno, rotture e schianti da riprese vere, una voce per ogni arma, alla sua cadenza. La granata si vede prima e si sente dopo, la palla schiocca prima dello sparo. Un colpo che entra nel nostro aereo suona di tela, legno o metallo; un'ala che cede si schianta e si strappa, un atterraggio di fortuna perde listelli e lamiere finché il relitto non si ferma, un colpo nell'acqua schizza; una nostra raffica a segno è un battito sordo, con un volume suo.
 
 | | |
 |---|---|
@@ -206,6 +211,9 @@ sudo apt install ./ali-di-rame_2.3.0_amd64.deb
 | ![](docs/immagini/osservatore_arma.png) Dietro, nel SAML: la Fiat-Revelli sull'anello | ![](docs/immagini/osservatore_macchina.png) Il foro nel pavimento e la macchina Lamperti |
 | ![](docs/immagini/osservatore_traguardo.png) Il traguardo per le bombe, sul Brandenburg | ![](docs/immagini/deposito_in_aria.png) Un deposito di munizioni che salta |
 | ![](docs/immagini/lastra_lente.png) Una lastra sotto la lente | ![](docs/immagini/lastre_mosaico.png) Il mosaico della striscia |
+| ![](docs/immagini/raggi_volo.png) La sezione a raggi X: dove è passato il nostro colpo | ![](docs/immagini/raggi_rapporto.png) La stessa, da rivedere nel rapporto |
+| ![](docs/immagini/soccorso.png) Dopo una raffica: un compagno soccorre un ferito | ![](docs/immagini/nubi_specie.png) Torri, tondi, piatti: le nubi di una giornata |
+| ![](docs/immagini/bomba_acqua.png) Una bomba nel Piave | ![](docs/immagini/raffica_acqua.png) Una raffica nell'acqua |
 | ![](docs/immagini/crateri.png) Granate su un prato già battuto, con l'acqua sul fondo delle buche | ![](docs/immagini/casa_bucata.png) Una casa colpita, ancora in piedi |
 | ![](docs/immagini/buca_strada.png) Una granata sulla strada: la colonna ci gira attorno | ![](docs/immagini/campo_bombardato.png) La T spostata accanto alla striscia bucata |
 | ![](docs/immagini/piave_dall_alto.png) Il Piave, con le buche della linea | ![](docs/immagini/nebbia.png) 26 dicembre 1917: la nebbia di Santo Stefano |
@@ -297,6 +305,7 @@ Questi sono i tasti di serie. Si cambiano con F10, foglio Tastiera; fissi restan
 | virgola e punto | tempo più lento e più svelto |
 | Invio, R | rapporto, da capo |
 | Esc, Pausa | la pausa, da cui si va a impostazioni, joystick, libro, albo, rapporto, ordini |
+| F9 | la sezione a raggi X dei nostri colpi, accesa o spenta |
 | + e −, 0 | volume, muto |
 | N, H | numeri sì o no, aiuto sì o no |
 | F1, F2, F4, F10, F11 | enciclopedia, joystick e gamepad, albo, impostazioni, schermo intero |
@@ -394,6 +403,7 @@ G, dalla scrivania, apre il **volo libero**, che serve a provare: 1–9 rompono 
 | + e − | carta più vicina, più lontana |
 | Tab | foglio: rapporto, telemetria, momenti |
 | L | le lastre: una alla volta con la lente, poi il mosaico |
+| X, F9 | la pagina a raggi X, poi un ferito dopo l'altro |
 | S | salva il volo e la cartolina |
 | mouse | si clicca su riquadri, linea del tempo e fogli |
 
@@ -420,8 +430,8 @@ engine/build/ali-di-rame --rapporto volo.volo
 | `engine/strumenti/enciclopedia/genera.py` | dai testi `.voci` alle pagine dell'enciclopedia |
 | `engine/strumenti/enciclopedia/foto.py <originali> <cartella>` | dalle foto d'archivio alle stampe del libro, coi crediti (vuole Pillow) |
 | `engine/strumenti/enciclopedia/riprendi.py` | il contrario: dalle pagine corrette ai testi `.voci` |
-| `tools/suoni.py <raccolta> data/suoni` | dalle riprese originali ai campioni del gioco (vuole numpy, scipy) |
-| `build/prove` | 511 prove automatiche (`engine/prove.sh`) |
+| `tools/suoni.py <spari> <colpi> data/suoni` | dalle riprese originali ai campioni del gioco (vuole numpy, scipy) |
+| `build/prove` | 525 prove automatiche (`engine/prove.sh`) |
 
 ## Quanto è vero
 
@@ -457,6 +467,7 @@ I dati stanno in `data/`, in file TOML che si leggono e si cambiano. Ogni valore
 - **Carico**: quanta scelta avesse davvero un pilota non lo dice nessuna fonte trovata; le miscele dei nastri e la corsa di decollo sono stime.
 - **Razzi**: che lo SPAD VII ne portasse sei è documentato, ma non per un reparto italiano. Sul Nieuport 11 di Ancillotto se ne contano otto in fotografia. Spinta, sbandata e probabilità di accendere sono stime.
 - **Moschetto**: cadenza, dispersione e cartucce a bordo sono stime. La pistola del pilota non c'è: per il 1917-18, su questo fronte, non ne abbiamo trovato prove.
+- **Corpi e feriti**: flussi di sangue, tempi di morte e quote di chi soccorre sono stime; gli ordini italiani e austro-ungarici per le colonne sotto attacco aereo non li abbiamo trovati. Le grida non ci sono, gli arti perduti non restano per terra, infezioni e gas non sono simulati ([dossier 51](docs/ricerca/51_corpi_e_condotta_a_terra.md)).
 - **Incendi a terra**: i ritmi del fuoco sono stime.
 - **Mod**: cambiano gli aerei che ci sono, non ne aggiungono di nuovi. Valgono dopo un riavvio del gioco.
 - **Joystick**: nessun profilo è stato provato sull'apparecchio vero; l'ordine degli assi è confermato da fonti solo per il TCA Sidestick.
@@ -467,7 +478,7 @@ I dati stanno in `data/`, in file TOML che si leggono e si cambiano. Ogni valore
 
 GPL-3.0 per il programma e i dati. Le fotografie d'archivio in `data/enciclopedia/foto` vengono da Wikimedia Commons e restano con la loro licenza: 19 di pubblico dominio, 3 CC BY 2.5, 1 CC BY 4.0, 1 CC BY-SA 4.0. Autori, date e pagine originali sono in [CREDITI.md](data/enciclopedia/foto/CREDITI.md) e, nel gioco, alla voce «Le fotografie d'archivio».
 
-Gli spari in `data/suoni` vengono dalla [Free Firearm Sound Library](https://archive.org/details/FreeFirearmSoundLibrary) di Still North Media (Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney), CC0 1.0. Sono fucili di quei calibri, non le armi di bordo del 1917-18: verosimili, non autentici. Dettagli in [LICENZA.txt](data/suoni/LICENZA.txt).
+Gli spari in `data/suoni` vengono dalla [Free Firearm Sound Library](https://archive.org/details/FreeFirearmSoundLibrary) di Still North Media (Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney), CC0 1.0. Sono fucili di quei calibri, non le armi di bordo del 1917-18: verosimili, non autentici. Colpi a segno, rotture, schianti e schizzi vengono da riprese di [BigSoundBank](https://bigsoundbank.com) di Joseph Sardin, CC0 anche queste: stoffa strappata, asce, rami, lamiere, una sedia che cade, un tuffo. Nessuno ha registrato un biplano colpito. Dettagli in [LICENZA.txt](data/suoni/LICENZA.txt).
 
 [toml++](https://github.com/marzer/tomlplusplus) e [doctest](https://github.com/doctest/doctest) stanno in `engine/terzi` con la loro licenza MIT; SDL3 ha licenza zlib.
 

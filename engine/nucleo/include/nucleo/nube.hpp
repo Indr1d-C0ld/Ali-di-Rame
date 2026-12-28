@@ -44,6 +44,7 @@ struct Nube_ {                     // una nube come la vede chi sta in un punto:
     float x[MAX], y[MAX], z[MAX], r[MAX], piatto[MAX];
     int n = 0;
     float base = 0, alto = 500, lega = 100, gobbe = 60, sx = 0, sy = 0, sz = 0, s1 = 0.001f, s2 = 0.006f;     // lega: quanto i lobi si fondono; gobbe: quanto sporgono i cavolfiori
+    float sfatta = 0, peso = 0;    // quanto si scioglie; quanto è spessa, e quindi scura di sotto
     float vicino = 0;
     int x0 = 0, x1 = 0, y0 = 0, y1 = 0;
     bool cupa = false;
@@ -53,7 +54,9 @@ struct Raggio {                    // i lobi che un raggio può toccare
     int chi[Nube_::MAX], n = 0;
     float da = 1e9f, a = 0;
 };
-Raggio scegli(const Nube_& k, V3 d);                              // d: un versore
+struct Vicini { int chi[Nube_::MAX], n = 0; };                    // i lobi che contano per un gruppo di raggi
+Vicini attorno(const Nube_& k, V3 d, float largo);                // largo: rad, quanto si scostano dal raggio di mezzo
+Raggio scegli(const Nube_& k, V3 d, const Vicini* solo = nullptr);                              // d: un versore
 float scorza(const Nube_& k, const Raggio& q, float x, float y, float z, bool fine, float* rilievo = nullptr);   // distanza dalla superficie, circa; negativa dentro
 
 }  // namespace kots
