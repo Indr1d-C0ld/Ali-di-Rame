@@ -25,7 +25,7 @@ public:
     static V3 occhio(const Velivolo& v);
 
 private:
-    enum class Tipo : std::uint8_t { vickers, schwarzlose, revelli };
+    enum class Tipo : std::uint8_t { vickers, schwarzlose, revelli, spandau };
     struct Posto { Tipo tipo = Tipo::vickers; V3 da; int nastro = -1; bool lunga = false; };      // da: dal baricentro del pezzo all'origine del disegno; nastro: da che lato entra; lunga: la maniglia Hyland
     std::vector<Modello> m_;
     std::vector<Posto> q_;

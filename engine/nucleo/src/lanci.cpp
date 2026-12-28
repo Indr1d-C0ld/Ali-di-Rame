@@ -20,16 +20,16 @@ void Lancio::passo(double dt, const Meteo& m, const Suolo& s) {
     eta += dt;
     if (a_terra()) { giu_da += dt; return; }
     const Seta& q = SETA[static_cast<std::size_t>(che)];
-    const V3 w = v - m.vento_a(std::max(2.0, p.z));
+    const V3 tira = m.vento_a(std::max(2.0, p.z - s.in(p.x, p.y).quota)), w = v - tira;
     const double k = 0.0036 + (q.scende > 0 ? G0 / (q.scende * q.scende) * aperta() * aperta() : 0.0);      // la bocca si allarga piano, poi tutta insieme
-    v += (w * (-std::min(k * norma(w), 0.5 / dt)) + V3{0, 0, -G0}) * dt, p += v * dt, aria = v - m.vento_a(std::max(2.0, p.z)), prua += 0.25 * std::sin(eta * 0.4) * dt;
+    v += (w * (-std::min(k * norma(w), 0.5 / dt)) + V3{0, 0, -G0}) * dt, p += v * dt, aria = v - tira, prua += 0.25 * std::sin(eta * 0.4) * dt;
     if (const double t = s.in(p.x, p.y).quota; p.z <= t) botta = -v.z, p.z = t, v = {}, giu_da = 0;
 }
 
 void Manifestini::passo(double dt, const Meteo& m, const Suolo& s) {
     eta += dt;
     if (giu_da >= 0) { giu_da += dt; return; }
-    const V3 w = m.vento_a(std::max(2.0, p.z));
+    const V3 w = m.vento_a(std::max(2.0, p.z - s.in(p.x, p.y).quota));
     const double corre = std::hypot(w.x, w.y);
     p += V3{w.x, w.y, -CADE_UN_FOGLIO} * dt;
     largo += 3.4 / largo * dt;                         // la turbolenza li sparge come fumo: 2Kt, con K di 3,4 m²/s [S]

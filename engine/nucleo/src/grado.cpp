@@ -25,7 +25,7 @@ const char* Regole::nome(int n) {
 
 void Mano::aiuta(Comandi& c, const Velivolo& v, Regole::Mano quanto, double dt) {
     avviso = 0;
-    if (quanto == Regole::Mano::nessuna || v.a_terra || v.pos.z < 4) { libera_ = false, integ_ = 0; return; }
+    if (quanto == Regole::Mano::nessuna || v.a_terra || v.pos.z - quota_vera(v.pos.x, v.pos.y) < 4) { libera_ = false, integ_ = 0; return; }
     const Assetto a = assetto_di(v.q);
     // il piede: tiene il naso nel vento, finché chi gioca non ha un'idea sua
     if (std::abs(c.imbardata) < 0.05) c.imbardata = std::clamp(v.w.z * 0.4 - v.beta * 2.4, -0.7, 0.7);

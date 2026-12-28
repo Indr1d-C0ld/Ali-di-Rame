@@ -61,7 +61,7 @@ std::vector<Bocca> scarichi_di(const Velivolo& v) {
     } else if (s.fusoliera.stile == "aviatik") b.push_back({{x0 - 0.11, -0.080 - 0.085 - 0.150, 0.68 - 0.11 + 0.13}, unita(V3{-0.70, -0.60, 0.38}), 0.058, 0});
     else if (s.fusoliera.stile == "saml") b.push_back({{x0 - 0.50, -0.084 - 0.085 - 0.27, 0.70 - 0.11 - 0.03}, unita(V3{-0.93, -0.36, 0}), 0.060, 0});
     else if (s.biposto()) {            // il camino, sopra l'ala; col tagliafiamma i buchi sono tutt'attorno, e la fiamma resta dentro
-        const double passo = (x1 - x0) / (d.cilindri - 1), xc = x0 + 1.5 * passo, ys = -(0.080 + 0.085);
+        const double passo = (x1 - x0) / (d.cilindri - 1), xc = x0 + (s.fusoliera.stile == "dfw" ? 3.2 : 1.5) * passo, ys = -(0.080 + 0.085);
         b.push_back({{xc - (s.tagliafiamma ? 0.15 : 0.12), ys - (s.tagliafiamma ? 0.046 : 0.05), s.tagliafiamma ? 1.66 : 1.50}, unita(V3{-0.22, 0, 1}), 0.058, 0});
     } else b.push_back({{0.35, -0.40, 0.40}, unita(V3{-0.96, -0.28, 0}), 0.055, 0});
     return b;

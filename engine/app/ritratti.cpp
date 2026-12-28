@@ -35,7 +35,7 @@ Tela ritratto(const Persona& p, int giorno, int w, int h, const Tavolozza& pal, 
         s.modelli.emplace(v.numero, modelli.at(m));
         s.z.corpi.push_back(std::move(v));
     }
-    Uomo u(p.parte == Bandiera::austriaca ? Divisa::pilota_au : Divisa::pilota_it, seme);
+    Uomo u(alleata(p.parte) ? Divisa::pilota_it : Divisa::pilota_au, seme);
     u.elmetto = false, u.occhiali_su = true;
     s.z.metti_uomo(u, O, az * k.uniforme(0.2, 1.2)), s.gira(0.15);
     Tela t(w, h);
@@ -75,7 +75,7 @@ Tela foto_aereo(int aereo, const std::string& pittura, int giorno, int w, int h,
 }
 
 std::string nome_aereo(int tipo) {
-    static const char* const N[]{"Hanriot HD.1", "Albatros D.III", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik D.I", "UFAG C.I", "SPAD VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5"};
+    static const char* const N[]{"Hanriot HD.1", "Albatros D.III", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik D.I", "UFAG C.I", "SPAD VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5", "Albatros D.V", "DFW C.V"};
     static_assert(std::size(N) == AEREI_IN_VOLO);
     static_assert(std::size(N) == AEREI_IN_VOLO);
     return tipo < 0 || tipo >= AEREI_IN_VOLO ? "nessun aereo" : N[tipo];

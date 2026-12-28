@@ -74,6 +74,10 @@ double apertura(const Scheda& s, double x, double y) {
         const double q = (x - xp + 0.03) / 0.25, d = q > 0 ? 5.0 : 2.2, a = std::pow(std::pow(std::abs(q), d) + std::pow(std::abs(y) / 0.31, d), 1 / d);
         return std::min(a, std::hypot((x - f.x_osservatore) / 0.37, y / 0.345));
     }
+    if (f.stile == "dfw") {            // un ovale per il pilota sotto l'ala, e dietro il tondo del cerchio [S]
+        const double a = std::hypot((x - xp) / 0.42, y / 0.29), b = std::hypot(x - f.x_osservatore, y) / 0.40;
+        return std::min(a, b);
+    }
     if (f.stile == "sva") {            // stretta davanti, contro il parabrezza, e larga alle spalle: una pera [fotografia]
         const double q = (x - xp - 0.03) / 0.30, w = misto(0.265, 0.175, liscio(-0.35, 1.0, q));
         return std::pow(std::pow(std::abs(q), 2.6) + std::pow(std::abs(y) / w, 2.6), 1 / 2.6);

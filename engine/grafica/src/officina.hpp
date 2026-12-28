@@ -88,6 +88,7 @@ struct Officina {
 
 // Le armi intere, negli assi loro: x lungo la canna. a_mano: con impugnature, forcella, mirino e caricatore; senza: quella fissa, che spara col filo
 void fai_revelli(Modello& m, double mirino, bool a_mano);
+void fai_parabellum(Modello& m, double R);
 void fai_schwarzlose(Modello& m, double mirino, bool a_mano);
 
 }  // namespace kots::officina

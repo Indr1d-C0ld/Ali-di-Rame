@@ -40,7 +40,7 @@ Allestimento corretto(Allestimento a, const Scheda& s, int giorno) {
     if (std::none_of(s.armi.begin(), s.armi.end(), [](const SchedaArma& w) { return w.mobile; })) a.dietro = 100;
     if (std::all_of(s.armi.begin(), s.armi.end(), [](const SchedaArma& w) { return w.mobile; })) a.nastri = 100;
     a.razzi = a.razzi > 0 ? s.razzi.quanti : 0;
-    if (!ammesso(a.miscela, giorno, s.nazione == "austria_ungheria")) a.miscela = Allestimento::Nastro::regola;
+    if (!ammesso(a.miscela, giorno, !e_italiana(s.nazione))) a.miscela = Allestimento::Nastro::regola;
     return a;
 }
 
@@ -60,7 +60,7 @@ void allestisci(Velivolo& v, const Allestimento& a) {
             for (auto* t : ordine) t->kg = std::min(resta, t->capienza), resta -= t->kg;
         }
     }
-    const auto miscela = nastro(a.miscela, s.nazione == "austria_ungheria");
+    const auto miscela = nastro(a.miscela, !e_italiana(s.nazione));
     for (auto& w : v.armi) {
         const int k = w.mobile ? a.dietro : a.nastri;
         w.colpi = static_cast<int>(std::lround(w.colpi * k / 100.0));

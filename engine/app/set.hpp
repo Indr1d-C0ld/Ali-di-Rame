@@ -82,7 +82,7 @@ struct Set {
             for (const auto& c : z.corpi) {
                 const int chi = c.origine ? c.origine : c.numero;
                 if (!modelli.contains(chi)) modelli.emplace(chi, Modello::costruisci(Velivolo::costruisci(c.scheda())));
-                if (giro == 0) p.ombra_a_terra(c, modelli.at(chi), z.suolo.in(c.pos.x, c.pos.y).quota);
+                if (giro == 0) p.ombra_a_terra(c, modelli.at(chi), z.terra(c.pos));
                 else {
                     p.aereo(c, modelli.at(chi));
                     const V3 altro = z.corpi.size() > 1 && &c == &z.corpi[0] ? z.corpi[1].pos - c.pos : c.q.ruota({1, 0, 0});
@@ -102,7 +102,7 @@ struct Set {
             for (const auto& q : z.fari) if (q.luce > 0.02) fascio(p, q.pos + V3{0, 0, 1.6}, q.verso, q.portata * 1.5, q.cono, z.meteo);
         }
         if (z.meteo.cumuli) cumuli(p, z.meteo, z.t);
-        spari.scie(p, z.meteo.vento_a(o.pos.z), z.t), spari.traccianti(p, z.colpi, {});
+        spari.scie(p, z.meteo.vento_a(z.alto(o.pos)), z.t), spari.traccianti(p, z.colpi, {});
         fumi.disegna(p), spari.vampe(p, z.corpi, z.t);
         if (z.meteo.cumuli) aria(p, z.meteo, z.t);
     }

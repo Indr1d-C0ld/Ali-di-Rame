@@ -1,0 +1,64 @@
+titolo = "Albatros D.V"
+occhiello = "CACCIA TEDESCO"
+capitolo = "Aerei"
+ordine = 21
+scheda = "aerei/albatros_d5"
+dati = [
+  ["Aperture, sopra e sotto", "9,00 e 8,73 m", "F"],
+  ["Superficie delle ali", "20,86 m²", "F"],
+  ["Peso a vuoto e carico", "680 e 915 kg", "F"],
+  ["Motore", "Mercedes D.III, 160 CV di targa", "F"],
+  ["Velocità", "170 km/h", "F"],
+  ["A 3.000 metri", "in 14 min 30 s", "F"],
+  ["Tangenza", "5.700 m", "F"],
+  ["In Italia", "dall'autunno 1917 al marzo 1918", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "albatros_d5", come = "campo", testo = "Un D.V sul campo di San Fior, inverno 1917." },
+  { tipo = "aereo", che = "albatros_d5", come = "volo", testo = "In volo. La fusoliera è un guscio ovale di compensato; quella del D.III ha i fianchi piatti." },
+  { tipo = "aereo", che = "albatros_d3_oef153", come = "volo", testo = "Il D.III della Oeffag, per confronto: muso più tondo e fianchi diritti." },
+  { tipo = "aereo", che = "albatros_d5", come = "coda", testo = "Il timone è tondo, e la deriva di sotto finisce con un taglio obliquo." },
+  { tipo = "aereo", che = "albatros_d5", come = "nudo", testo = "Senza pelle. L'ala di sotto ha un longherone solo, messo troppo indietro." },
+  { tipo = "danno", che = "albatros_d5", come = "fori", testo = "Dopo un incontro andato male." },
+  { tipo = "cabina", che = "albatros_d5", testo = "L'abitacolo. Le due mitragliatrici hanno il calcio a portata di mano." },
+  { tipo = "grafico", che = "salita:albatros_d5", testo = "I tempi di salita degli aerei, dai fogli dei dati." },
+]
+vedi = ["reparti_tedeschi", "mercedes_d3", "albatros_d3_oef153", "struttura", "natale_1917", "confronto_aerei"]
+fonti = [
+  "J. Herris, Albatros Aircraft of WWI, vol. 4: flyingmachines.ru/Site2/Arts/Art29083.htm",
+  "Their Flying Machines, Albatros D.V/D.Va (Thetford e Gray; Green; Davilla): flyingmachines.ru/Site2/Crafts/Craft25475.htm",
+  "Wikipedia, Albatros D.V: en.wikipedia.org/wiki/Albatros_D.V",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Lo portarono in Italia le tre squadriglie da caccia tedesche venute per Caporetto. È parente stretto del D.III austro-ungarico, e chi lo guarda da lontano li confonde. Ma l'Oeffag aveva irrobustito il suo; questo no.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+Stabile, un po' pesante di mano, con due armi che sparano dritte dove guarda il muso. Sale meno bene dell'Oeffag, perché ha una trentina di cavalli in meno. Contro un Camel non si gira: si arriva dall'alto e si riparte.
+"""
+
+[[sezioni]]
+titolo = "L'ala che vibra"
+testo = """
+Sui cavalletti l'ala reggeva più che abbastanza, eppure in picchiata si staccava. Il longherone sta troppo indietro: oltre una certa velocità l'ala di sotto comincia a torcersi avanti e indietro. Ai piloti dissero di non picchiare troppo.
+
+Nel simulatore trema dai 290 chilometri l'ora: è un avviso. Se rallentate smette. Oltre i 330 bastano pochi secondi, e l'ala se ne va. Le velocità sono una stima, il difetto no.
+"""
+
+[[sezioni]]
+titolo = "I segni"
+testo = """
+Si racconta che alla Jasta 39 un corvo dipinto sulla fusoliera fosse il segno del reparto: bianco per il comandante August Raben, che in tedesco vuol dire corvi, nero per gli altri. Le fonti sono deboli, e lo stesso vale per le strisce di Josef Loeser e per la testa di diavolo di Boldt.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+Si vola fino al 24 marzo 1918, nelle sortite libere e nei duelli. Non c'è una carriera tedesca: quattro mesi sono pochi, e di quei reparti sappiamo troppo poco.
+"""

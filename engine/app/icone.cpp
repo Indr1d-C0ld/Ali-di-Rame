@@ -67,6 +67,8 @@ Forma forma_di(int a) {
         case 12: return {0.82, 0.170, 0.00, 0.19, 0.55, -0.60, 0.110, 0.29, 1, false};
         case 11: return {0.94, 0.155, 0.05, 0.19, 0.62, -0.62, 0.095, 0.30, 1, false};
         case 14: return {0.82, 0.165, 0.03, 0.105, 0.56, -0.60, 0.110, 0.29, 1, false};      // l'ala bassa è larga la metà dell'altra
+        case 18: return {0.80, 0.150, 0.02, 0.17, 0.62, -0.60, 0.115, 0.27, 1, false};      // il guscio tondo
+        case 19: return {0.94, 0.165, 0.00, 0.20, 0.60, -0.62, 0.095, 0.33, 1, false};      // l'ala grande, il piano di coda a cuore
         case 17: return {0.84, 0.155, 0.00, 0.14, 0.66, -0.62, 0.085, 0.27, 1, false};      // lungo e sottile
         default: return {0.80, 0.160, 0.00, 0.26, 0.50, -0.54, 0.110, 0.25, 1, false};
     }
@@ -75,8 +77,8 @@ void aereo(Pennello& b, int quale) {
     const Q q = gira(b.p, 0.62);                    // sale verso destra
     const Forma f = forma_di(quale);
     const bool nostro = aereo_nostro(quale);
-    const Rampa tela = quale == 1 ? COMPENSATO : quale == 5 ? NERO : quale == 6 ? CUOIO : quale == 9 || quale == 11 ? OCRA : quale == 10 ? OLIVA : quale == 12 ? CUOIO : quale == 13 ? VERDE : quale == 14 ? OCRA : nostro ? (quale == 4 ? TELA : VERDE) : TELA;
-    const double lu = quale == 5 ? 0.40 : quale == 6 ? 0.55 : quale == 10 ? 0.55 : quale == 12 ? 0.50 : quale == 0 || quale == 8 ? 0.62 : 0.74;
+    const Rampa tela = quale == 1 ? COMPENSATO : quale == 5 ? NERO : quale == 6 ? CUOIO : quale == 9 || quale == 11 ? OCRA : quale == 10 ? OLIVA : quale == 12 ? CUOIO : quale == 13 ? VERDE : quale == 14 ? OCRA : quale == 18 ? COMPENSATO : quale == 19 ? OLIVA : nostro ? (quale == 4 ? TELA : VERDE) : TELA;
+    const double lu = quale == 5 ? 0.40 : quale == 6 ? 0.55 : quale == 10 ? 0.55 : quale == 12 ? 0.50 : quale == 19 ? 0.55 : quale == 0 || quale == 8 ? 0.62 : 0.74;
     if (f.doppia) for (int s : {1, -1}) b.figura(cassa(q, s * 0.26, -0.10, 0.055, 0.46, 0.03), tela, lu - 0.1);
     if (quale == 11) b.figura(asta(q, 0, f.coda - 0.02, 0, f.coda + 0.22, 0.20 * std::sqrt(std::clamp((f.coda + 0.36 - q.y) / 0.40, 0.0, 1.0))), tela, lu);      // il cuore del piano di coda
     b.figura(cassa(q, 0, f.coda + 0.05, f.stab, 0.075, 0.05), tela, lu);

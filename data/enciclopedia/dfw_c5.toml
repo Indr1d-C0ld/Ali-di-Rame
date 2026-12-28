@@ -1,0 +1,61 @@
+titolo = "DFW C.V"
+occhiello = "BIPOSTO TEDESCO"
+capitolo = "Aerei"
+ordine = 39
+scheda = "aerei/dfw_c5"
+dati = [
+  ["Aperture, sopra e sotto", "13,27 e 12,80 m", "F"],
+  ["Superficie delle ali", "41,5 m²", "F"],
+  ["Peso a vuoto e carico", "990 e 1.470 kg", "F"],
+  ["Motore", "Benz Bz.IV, 220 CV", "F"],
+  ["Velocità a 1.000 metri", "155 km/h", "F"],
+  ["A 5.000 metri", "in 40 min", "F"],
+  ["Bombe", "fino a 100 kg", "F"],
+  ["In Italia", "dall'autunno 1917 al marzo 1918", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "dfw_c5", come = "campo", testo = "Il DFW della Flieger-Abteilung (A) 204 a Motta di Livenza." },
+  { tipo = "aereo", che = "dfw_c5", come = "volo", testo = "In volo. Il bordo d'uscita delle ali è un filo teso fra le centine, e la tela lo tira a smerli." },
+  { tipo = "aereo", che = "dfw_c5", come = "muso", testo = "Lo scarico sale davanti all'ala, il radiatore sta sul bordo d'attacco." },
+  { tipo = "aereo", che = "dfw_c5", come = "coda", testo = "La fusoliera è tutta di compensato e si chiude in coda come una lama." },
+  { tipo = "aereo", che = "dfw_c5", come = "nudo", testo = "Senza pelle: il motore, i due serbatoi, le bombe." },
+  { tipo = "danno", che = "dfw_c5", come = "fori", testo = "Dopo un attacco da dietro." },
+  { tipo = "cabina", che = "dfw_c5", testo = "L'abitacolo, col volante al posto della barra. La disposizione degli strumenti è in parte una stima." },
+  { tipo = "grafico", che = "salita:dfw_c5", testo = "I tempi di salita degli aerei." },
+]
+vedi = ["reparti_tedeschi", "benz_bz4", "brandenburg_c1", "natale_1917", "fotografia", "re8"]
+fonti = [
+  "Their Flying Machines, DFW C.V (Thetford e Gray; Stroud; Herris; Cowin; Flight 1917): flyingmachines.ru/Site2/Crafts/Craft25583.htm",
+  "J. Herris, DFW Aircraft of WWI: flyingmachines.ru/Site2/Arts/Art29077.htm",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Il biposto tedesco più costruito della guerra: quasi quattromila esemplari, da più fabbriche. Il nostro viene dall'Aviatik di Lipsia, e la targhetta sul cruscotto lo dice. Fa di tutto: fotografie, tiro d'artiglieria, bombe.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+Docile e maneggevole: su questo le fonti sono tutte d'accordo. Il 12 dicembre 1917 James McCudden, uno dei migliori cacciatori britannici, ne inseguì uno da quattromila metri fin quasi a terra e dovette lasciarlo andare. Non sottovalutatelo perché è grosso.
+"""
+
+[[sezioni]]
+titolo = "L'artiglio"
+testo = """
+In mezzo all'asse delle ruote c'è un uncino che si pianta nell'erba quando il pilota tira una leva. È uno dei pochissimi freni del tempo: nel simulatore dimezza la corsa. Per usarlo basta fare quello che si fa sempre: motore al minimo, coda giù e barra al petto.
+"""
+
+[[sezioni]]
+titolo = "Le armi"
+testo = """
+Una mitragliatrice fissa per il pilota, a destra del motore. Una Parabellum su un anello per l'osservatore, col nastro arrotolato in un tamburo da duecentocinquanta colpi.
+"""
+
+[[sezioni]]
+titolo = "Contro chi"
+testo = """
+Il 7 novembre 1917 Baracca e Parvis ne abbatterono uno della (A) 204; i resti del cruscotto sono a Lugo. Il 26 dicembre i DFW andarono su Istrana, bassi e senza scorta vicina, e molti non tornarono.
+"""

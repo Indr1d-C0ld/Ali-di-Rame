@@ -425,6 +425,7 @@ D: CV per tonnellata, SPAD XIII | 234 | C
 D: CV per tonnellata, Camel | 197 | C
 D: CV per tonnellata, D.III | 203 | C
 D: CV per tonnellata, Aviatik | 235 | C
+D: CV per tonnellata, D.V tedesco | 190 | C
 D: CV per tonnellata, Phönix | 210 | C
 D: CV per tonnellata, Phönix D.II | 222 | C
 D: CV per tonnellata, SAML | 215 | C
@@ -432,13 +433,14 @@ D: CV per tonnellata, Pomilio PE | 169 | C
 D: CV per tonnellata, R.E.8 | 123 | C
 D: CV per tonnellata, SVA 5 | 195 | C
 D: CV per tonnellata, C.I | 167 | C
+D: CV per tonnellata, DFW C.V | 150 | C
 D: CV per tonnellata, UFAG | 200 | C
 D: CV per tonnellata, Phönix C.I | 185 | C
 D: CV per tonnellata, Caproni | 136 | C
 V: grafico | velocita |  | Velocità massima, dai fogli dei dati.
 V: grafico | salita |  | Tempi di salita. Più la curva è ripida, più l'aereo sale.
 V: grafico | quote |  | Fin dove arrivano gli aerei, i palloni e i cannoni.
-R: nieuport11 pomilio_pe re8 sva5 phonix_d2 hanriot_hd1 spad7 spad13 sopwith_camel albatros_d3_oef153 aviatik_d1 phonix_d1 saml_s2 brandenburg_c1 ufag_c1 phonix_c1 caproni_ca3 duello
+R: nieuport11 pomilio_pe re8 sva5 albatros_d5 dfw_c5 phonix_d2 hanriot_hd1 spad7 spad13 sopwith_camel albatros_d3_oef153 aviatik_d1 phonix_d1 saml_s2 brandenburg_c1 ufag_c1 phonix_c1 caproni_ca3 duello
 F: hd1 spad sp13ai cam18 herris avi phx saml brc capr mod
 # 
 Nessuno è il migliore in tutto. Il mestiere sta nel portare l'altro a combattere dove si è più forti.
@@ -629,3 +631,64 @@ I serbatoi stanno dietro il motore. In un atterraggio finito male il motore arre
 La Vickers del pilota sta sul fianco sinistro e spara attraverso l'elica. L'osservatore ha una Lewis che gira tutto intorno. È lui la vera difesa: tenete il nemico dove la Lewis arriva.
 # In Italia
 Il 34 Squadron fu a Istrana dal 28 novembre 1917, a Villaverla dal marzo 1918, a San Luca dall'ottobre. Il 12 gennaio 1918 un aereo del 42, l'A.4445, fu catturato. Il 31 ottobre 1918 in Italia ce n'erano quarantanove.
+
+@@ albatros_d5 | Albatros D.V | CACCIA TEDESCO | Aerei | 21 | aerei/albatros_d5
+D: Aperture, sopra e sotto | 9,00 e 8,73 m | F
+D: Superficie delle ali | 20,86 m² | F
+D: Peso a vuoto e carico | 680 e 915 kg | F
+D: Motore | Mercedes D.III, 160 CV di targa | F
+D: Velocità | 170 km/h | F
+D: A 3.000 metri | in 14 min 30 s | F
+D: Tangenza | 5.700 m | F
+D: In Italia | dall'autunno 1917 al marzo 1918 | F
+V: aereo | albatros_d5 | campo | Un D.V sul campo di San Fior, inverno 1917.
+V: aereo | albatros_d5 | volo | In volo. La fusoliera è un guscio ovale di compensato; quella del D.III ha i fianchi piatti.
+V: aereo | albatros_d3_oef153 | volo | Il D.III della Oeffag, per confronto: muso più tondo e fianchi diritti.
+V: aereo | albatros_d5 | coda | Il timone è tondo, e la deriva di sotto finisce con un taglio obliquo.
+V: aereo | albatros_d5 | nudo | Senza pelle. L'ala di sotto ha un longherone solo, messo troppo indietro.
+V: danno | albatros_d5 | fori | Dopo un incontro andato male.
+V: cabina | albatros_d5 |  | L'abitacolo. Le due mitragliatrici hanno il calcio a portata di mano.
+V: grafico | salita:albatros_d5 |  | I tempi di salita degli aerei, dai fogli dei dati.
+R: reparti_tedeschi mercedes_d3 albatros_d3_oef153 struttura natale_1917 confronto_aerei
+F: herris alb5 alb5w mod
+# 
+Lo portarono in Italia le tre squadriglie da caccia tedesche venute per Caporetto. È parente stretto del D.III austro-ungarico, e chi lo guarda da lontano li confonde. Ma l'Oeffag aveva irrobustito il suo; questo no.
+# Come vola
+Stabile, un po' pesante di mano, con due armi che sparano dritte dove guarda il muso. Sale meno bene dell'Oeffag, perché ha una trentina di cavalli in meno. Contro un Camel non si gira: si arriva dall'alto e si riparte.
+# L'ala che vibra
+Sui cavalletti l'ala reggeva più che abbastanza, eppure in picchiata si staccava. Il longherone sta troppo indietro: oltre una certa velocità l'ala di sotto comincia a torcersi avanti e indietro. Ai piloti dissero di non picchiare troppo.
+Nel simulatore trema dai 290 chilometri l'ora: è un avviso. Se rallentate smette. Oltre i 330 bastano pochi secondi, e l'ala se ne va. Le velocità sono una stima, il difetto no.
+# I segni
+Si racconta che alla Jasta 39 un corvo dipinto sulla fusoliera fosse il segno del reparto: bianco per il comandante August Raben, che in tedesco vuol dire corvi, nero per gli altri. Le fonti sono deboli, e lo stesso vale per le strisce di Josef Loeser e per la testa di diavolo di Boldt.
+# Nel simulatore
+Si vola fino al 24 marzo 1918, nelle sortite libere e nei duelli. Non c'è una carriera tedesca: quattro mesi sono pochi, e di quei reparti sappiamo troppo poco.
+
+@@ dfw_c5 | DFW C.V | BIPOSTO TEDESCO | Aerei | 39 | aerei/dfw_c5
+D: Aperture, sopra e sotto | 13,27 e 12,80 m | F
+D: Superficie delle ali | 41,5 m² | F
+D: Peso a vuoto e carico | 990 e 1.470 kg | F
+D: Motore | Benz Bz.IV, 220 CV | F
+D: Velocità a 1.000 metri | 155 km/h | F
+D: A 5.000 metri | in 40 min | F
+D: Bombe | fino a 100 kg | F
+D: In Italia | dall'autunno 1917 al marzo 1918 | F
+V: aereo | dfw_c5 | campo | Il DFW della Flieger-Abteilung (A) 204 a Motta di Livenza.
+V: aereo | dfw_c5 | volo | In volo. Il bordo d'uscita delle ali è un filo teso fra le centine, e la tela lo tira a smerli.
+V: aereo | dfw_c5 | muso | Lo scarico sale davanti all'ala, il radiatore sta sul bordo d'attacco.
+V: aereo | dfw_c5 | coda | La fusoliera è tutta di compensato e si chiude in coda come una lama.
+V: aereo | dfw_c5 | nudo | Senza pelle: il motore, i due serbatoi, le bombe.
+V: danno | dfw_c5 | fori | Dopo un attacco da dietro.
+V: cabina | dfw_c5 |  | L'abitacolo, col volante al posto della barra. La disposizione degli strumenti è in parte una stima.
+V: grafico | salita:dfw_c5 |  | I tempi di salita degli aerei.
+R: reparti_tedeschi benz_bz4 brandenburg_c1 natale_1917 fotografia re8
+F: dfw dfwh mod
+# 
+Il biposto tedesco più costruito della guerra: quasi quattromila esemplari, da più fabbriche. Il nostro viene dall'Aviatik di Lipsia, e la targhetta sul cruscotto lo dice. Fa di tutto: fotografie, tiro d'artiglieria, bombe.
+# Come vola
+Docile e maneggevole: su questo le fonti sono tutte d'accordo. Il 12 dicembre 1917 James McCudden, uno dei migliori cacciatori britannici, ne inseguì uno da quattromila metri fin quasi a terra e dovette lasciarlo andare. Non sottovalutatelo perché è grosso.
+# L'artiglio
+In mezzo all'asse delle ruote c'è un uncino che si pianta nell'erba quando il pilota tira una leva. È uno dei pochissimi freni del tempo: nel simulatore dimezza la corsa. Per usarlo basta fare quello che si fa sempre: motore al minimo, coda giù e barra al petto.
+# Le armi
+Una mitragliatrice fissa per il pilota, a destra del motore. Una Parabellum su un anello per l'osservatore, col nastro arrotolato in un tamburo da duecentocinquanta colpi.
+# Contro chi
+Il 7 novembre 1917 Baracca e Parvis ne abbatterono uno della (A) 204; i resti del cruscotto sono a Lugo. Il 26 dicembre i DFW andarono su Istrana, bassi e senza scorta vicina, e molti non tornarono.

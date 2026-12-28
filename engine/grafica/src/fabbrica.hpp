@@ -133,6 +133,7 @@ struct Fabbrica {
     bool pomilio() const { return s.fusoliera.stile == "pomilio"; }
     bool re8() const { return s.fusoliera.stile == "re8"; }
     bool sva() const { return s.fusoliera.stile == "sva"; }
+    bool dfw() const { return s.fusoliera.stile == "dfw"; }
     double cuneo(double x) const { return std::clamp((-1.55 - x) / 1.35, 0.0, 1.0); }                   // SVA: quanto la sezione è già un triangolo con la punta in giù [M]
     double corrente(double x) const { return misto(0.31, 0.045, std::clamp((-1.55 - x) / 3.4, 0.0, 1.0)); }      // a che quota corre il corrente alto
     double spalla(double x, double z) const {        // sopra il corrente alto il cofano del Pomilio si stringe: due spalle spioventi, e in cima una gobba tonda [M]
@@ -154,6 +155,9 @@ struct Fabbrica {
     void minuzie_re8();
     void scarff(int k, V3 o);
     void vickers_di_fianco(int k, V3 c);
+    void coda_dfw();               // modello_dfw.cpp
+    void minuzie_dfw();
+    void parabellum(int k, V3 o, V3 x, V3 z);
     void coda_sva();               // modello_sva.cpp
     void minuzie_sva();
     void coda_pomilio();           // modello_pomilio.cpp
@@ -224,7 +228,7 @@ struct Fabbrica {
         m.scatola(a.trova("seggiolino"), Mat::legno, {xa - 0.54, 0, -0.12 + zp}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {0.20, 0.18, 0.012});
         for (double x : {xa - 0.68, xa - 0.40}) m.tubo(a.id.fus + 1, Mat::legno, {x, -w * 0.94, -0.145 + zp}, {x, w * 0.94, -0.145 + zp}, 0.014, 0.014, 6, false);   // i traversi che portano il sedile
         const double zv = s.z_vetro();
-        if (!nieuport() && !pomilio() && !re8() && !sva()) m.griglia(a.id.fus, Mat::vetro, 4, 2, [&](double u, double k) { return V3{f.x_abitacolo + 0.02 - 0.10 * k, (u - 0.5) * 0.34, zv + 0.20 * k}; });
+        if (!nieuport() && !pomilio() && !re8() && !sva() && !dfw()) m.griglia(a.id.fus, Mat::vetro, 4, 2, [&](double u, double k) { return V3{f.x_abitacolo + 0.02 - 0.10 * k, (u - 0.5) * 0.34, zv + 0.20 * k}; });
         if (s.biposto()) {
             const double xo = f.x_osservatore, zo = f.z_osservatore;
             const int sed = a.trova("seggiolino dell'osservatore");
@@ -332,7 +336,7 @@ struct Fabbrica {
             m.tubo(mo, Mat::radiatore, {x0 - 0.02, ys - 0.012, zs - 0.01}, {x0 - 0.24, ys - 0.17, zs - 0.03}, 0.056, 0.058, 10), m.tubo(mo, Mat::radiatore, {x0 - 0.24, ys - 0.17, zs - 0.03}, {x0 - 0.50, ys - 0.27, zs - 0.03}, 0.058, 0.060, 10, false);
         } else {                       // il camino, che porta il fumo sopra l'ala
             m.tubo(mo, Mat::radiatore, {x1 + 0.08, ys, zs}, {x0 - 0.02, ys, zs}, 0.046, 0.046, 10);
-            const double xc = x0 + 1.5 * passo;
+            const double xc = x0 + (dfw() ? 3.2 : 1.5) * passo;      // sul DFW passa davanti al radiatore
             m.tubo(mo, Mat::radiatore, {xc, ys, zs}, {xc - 0.03, ys - 0.03, 1.02}, 0.050, 0.054, 10), m.tubo(mo, Mat::radiatore, {xc - 0.03, ys - 0.03, 1.02}, {xc - 0.12, ys - 0.05, 1.50}, 0.054, 0.058, 10, false);
             if (d_tagliafiamma()) {    // una scatola di lamiera forata in cima, col suo coperchio
                 m.tubo(mo, Mat::radiatore, {xc - 0.10, ys - 0.046, 1.36}, {xc - 0.10, ys - 0.046, 1.39}, 0.060, 0.104, 14), m.tubo(mo, Mat::radiatore, {xc - 0.10, ys - 0.046, 1.39}, {xc - 0.15, ys - 0.056, 1.66}, 0.104, 0.104, 14);
@@ -402,6 +406,18 @@ struct Fabbrica {
         if (!a_mano) return;
         for (int l : {1, -1}) m.tubo(k, Mat::legno, P(-0.37, l * 0.050, 0.005), P(-0.37, l * 0.050, 0.105), 0.016, 0.016, 7), m.tubo(k, Mat::arma, P(-0.31, l * 0.030, 0.055), P(-0.37, l * 0.050, 0.055), 0.010, 0.010, 5);
         m.tubo(k, Mat::metallo, P(-0.02, 0, 0.005), P(-0.02, 0, -0.085), 0.016, 0.020, 8);                      // il perno a forcella
+    }
+
+    // La LMG 08/15 vista da fuori, coi due scivoli del nastro che scendono nel dorso. Stessi assi del disegno da vicino (arma_pilota.cpp)
+    void spandau_fuori(int k, V3 c) {
+        const V3 o = c + V3{0.10, 0, 0}, X{1, 0, 0}, Y{0, 1, 0}, Z{0, 0, 1};
+        m.scatola(k, Mat::arma, o + V3{-0.285, 0, -0.020}, X, Y, Z, {0.210, 0.032, 0.078}), m.scatola(k, Mat::arma, o + V3{-0.330, 0.042, -0.010}, X, Y, Z, {0.112, 0.010, 0.022});
+        m.tubo(k, Mat::arma, o - X * 0.250, o - X * 0.098, 0.036, 0.036, 8);
+        m.tubo(k, Mat::arma, o - X * 0.075, o + X * 0.515, 0.046, 0.046, 14), m.tubo(k, Mat::arma, o + X * 0.515, o + X * 0.545, 0.046, 0.018, 14), m.tubo(k, Mat::arma, o + X * 0.538, o + X * 0.600, 0.013, 0.015, 8);
+        for (double x : {0.04, 0.16, 0.28, 0.40}) m.tubo(k, Mat::metallo, o + X * x, o + X * (x + 0.010), 0.0475, 0.0475, 14);      // i ponti fra una feritoia e l'altra
+        for (int l : {1, -1}) m.scatola(k, Mat::metallo, o + V3{-0.178, l * 0.088, -0.040}, X, unita(V3{0, l * 0.75, -0.66}), unita(V3{0, l * 0.66, 0.75}), {0.042, 0.055, 0.007});
+        m.tubo(k, Mat::metallo, o + V3{-0.305, -0.032, 0.012}, o + V3{-0.305, -0.050, 0.012}, 0.013, 0.013, 8), m.tubo(k, Mat::metallo, o + V3{-0.305, -0.046, 0.012}, o + V3{-0.380, -0.046, 0.022}, 0.007, 0.007, 6);
+        for (double x : {-0.03, -0.42}) for (int l : {1, -1}) m.tubo(k, Mat::metallo, o + V3{x, l * 0.03, -0.05}, entra(o + V3{x, l * 0.05, -0.12}, {0, 0, -1}), 0.009, 0.009, 6);
     }
 
     void motore() {
@@ -498,6 +514,7 @@ struct Fabbrica {
         if (pomilio()) return coda_pomilio();
         if (re8()) return coda_re8();
         if (sva()) return coda_sva();
+        if (dfw()) return coda_dfw();
         const auto& c = s.coda;
         const bool largo = c.corda_stabilizzatore > 0.8;
         const double x0 = c.x_stabilizzatore + c.corda_stabilizzatore / 2, xc = c.x_stabilizzatore - c.corda_stabilizzatore / 2, b = c.semiapertura;
@@ -523,8 +540,9 @@ struct Fabbrica {
                 return V3{misto(le, xt, u), l * 0.022 * std::sin(PI * std::clamp(0.1 + u * 0.5, 0.0, 1.0)), z};
             }, l < 0);
             m.griglia(t, Mat::timone, 6, 12, [&](double u, double k) {
-                const double g = k * 2 - 1, z = 0.12 + H * 0.53 + H * 0.60 * g, fuori = std::sqrt(std::max(0.0, 1 - g * g * 0.96));
-                const double av = z > 0.10 + H * 0.90 ? 0.10 * fuori : 0.0;
+                const bool d5 = s.fusoliera.tondo;      // sul D.V il timone è mezzo cerchio, a filo della deriva
+                const double g = k * 2 - 1, z = d5 ? 0.08 + H * 0.47 * (1 + g) : 0.12 + H * 0.53 + H * 0.60 * g, fuori = std::sqrt(std::max(0.0, 1 - g * g * 0.96));
+                const double av = !d5 && z > 0.10 + H * 0.90 ? 0.10 * fuori : 0.0;
                 return V3{xt - 0.012 + av - (c.corda_timone * fuori + av) * u, l * 0.018 * (1 - u), z};
             }, l > 0);
         }
@@ -534,9 +552,10 @@ struct Fabbrica {
         const V3 terra{xf + 0.13, 0, zp};
         if (s.fusoliera.stile == "compensato") {   // pinna ventrale di compensato, e il pattino di frassino imperniato al suo piede [F25]
             const double xa_ = xf + 1.20, xb_ = xf + 0.16, fondo = -0.50;
+            const bool sbieco = s.fusoliera.tondo;      // sul D.V il bordo di dietro risale a quarantacinque gradi [F, dossier 46]
             for (int l : {1, -1})
                 m.griglia(a.id.fus + 3, Mat::fusoliera, 10, 5, [&](double u, double k) {
-                    const double x = misto(xa_, xb_, u), piede = misto(sotto(xa_, 0), fondo, std::pow(std::min(1.0, u * 1.5), 0.8)), z = misto(sotto(x, 0) + 0.05, std::min(piede, sotto(x, 0)), k);
+                    const double x = misto(xa_, xb_, u), piede = std::max(misto(sotto(xa_, 0), fondo, std::pow(std::min(1.0, u * 1.5), 0.8)), sbieco ? fondo + std::max(0.0, xf + 0.52 - x) : -9.0), z = misto(sotto(x, 0) + 0.05, std::min(piede, sotto(x, 0)), k);
                     return V3{x, l * 0.040 * std::pow(std::max(0.0, std::sin(PI * (0.04 + 0.90 * u))), 0.6) * (1 - 0.65 * k), z};
                 }, l < 0);
             const V3 perno{xf + 0.72, 0, fondo + 0.045};
@@ -745,7 +764,7 @@ struct Fabbrica {
                 const V3 giu{s.carrello.x, p.lato * s.carrello.semicarreggiata * 0.82, s.carrello.z_asse};
                 V3 davanti;
                 for (double x : {s.gambe.davanti, s.gambe.dietro}) {
-                    const double xs = s.carrello.x + x, yy = p.lato * (s.motore.rotativo ? 0.80 : pomilio() || re8() || sva() ? 0.93 : 0.58) * taglio(xs).w;
+                    const double xs = s.carrello.x + x, yy = p.lato * (s.motore.rotativo ? 0.80 : pomilio() || re8() || sva() || dfw() ? 0.93 : 0.58) * taglio(xs).w;
                     const V3 su = V3{xs, yy, sotto(xs, yy) + 0.020};
                     if (x > 0) davanti = su;
                     const V3 z = unita(su - giu), y = unita(vett(z, {1, 0, 0})), xx = vett(y, z);
@@ -779,7 +798,7 @@ struct Fabbrica {
                 const bool revelli = s.fusoliera.stile == "saml" || pomilio();
                 if (w && w->mobile) {  // disegnata a giro e alzo zero: Pittore::aereo la porta dove la tiene l'osservatore. Il cerchio resta
                     const double zr = w->perno.z - 0.100, R = w->raggio, gr = revelli ? 0.013 : 0.022;
-                    if (re8()) scarff(k, w->perno + V3{R, 0, 0}); else mitraglia(k, w->perno + V3{R, 0, 0}, {1, 0, 0}, {0, 0, 1}, revelli, true);
+                    if (re8()) scarff(k, w->perno + V3{R, 0, 0}); else if (dfw()) parabellum(k, w->perno + V3{R, 0, 0}, {1, 0, 0}, {0, 0, 1}); else mitraglia(k, w->perno + V3{R, 0, 0}, {1, 0, 0}, {0, 0, 1}, revelli, true);
                     const int reg = a.id.cerchio >= 0 ? a.id.cerchio : a.id.fus + 1;
                     m.anello(reg, revelli || phonix_c() || re8() ? Mat::metallo : Mat::legno, {w->perno.x, 0, zr}, R, ufag() ? 0.030 : gr);
                     for (int g = 0; g < 8; ++g) {
@@ -795,6 +814,7 @@ struct Fabbrica {
                     const double al = w ? w->alzo : 0;
                     const V3 x{std::cos(al), 0, std::sin(al)}, z{-std::sin(al), 0, std::cos(al)};
                     if (re8()) { vickers_di_fianco(k, p.cg); continue; }
+                    if (dfw()) { spandau_fuori(k, p.cg); continue; }
                     mitraglia(k, p.cg + V3{0.02, 0, -0.06}, x, z, revelli, false, !hiero());
                     if (ufag()) {      // sta sotto il cofano: fuori si vedono il tubo che porta via la vampa e lo sportello dei bossoli
                         const double yg = p.cg.y;
@@ -819,6 +839,7 @@ struct Fabbrica {
             else if (p.tipo == Tipo::arma && spad()) vickers(k, p.cg, !s.spad13());
             else if (p.tipo == Tipo::arma && (camel() || sva())) vickers(k, p.cg, false);
             else if (p.tipo == Tipo::arma && nieuport()) lewis(k, p.cg);
+            else if (p.tipo == Tipo::arma && e_tedesca(s.nazione)) spandau_fuori(k, p.cg);
             else if (p.tipo == Tipo::arma) {
                 const V3 c = p.cg;
                 m.scatola(k, Mat::arma, c - V3{0.28, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {0.20, 0.045, 0.065});
@@ -846,6 +867,7 @@ struct Fabbrica {
         if (pomilio()) minuzie_pomilio();
         if (re8()) minuzie_re8();
         if (sva()) minuzie_sva();
+        if (dfw()) minuzie_dfw();
     }
 };
 

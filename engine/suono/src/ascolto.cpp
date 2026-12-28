@@ -197,7 +197,7 @@ void Ascolto::motore(const Velivolo& v, Memoria& m, int n) {
 // Tiranti e controventi: ognuno canta la sua nota, che sale col vento. Quello tranciato manca al coro
 void Ascolto::fili(const Velivolo& v) {
     const Aria aria = z_->meteo.aria(v.pos.z);
-    const V3 corre = v.q.inversa(v.vel - z_->meteo.vento_a(v.pos.z) - z_->amb.vento);
+    const V3 corre = v.q.inversa(v.vel - z_->meteo.vento_a(z_->alto(v.pos)) - z_->amb.vento);
     const double R = v.motore.raggio_elica, soffio = 1.6 * v.motore.velocita_indotta;
     int k = -1;
     for (const auto& c : v.cavi) {
@@ -407,7 +407,7 @@ void Ascolto::fatti(const Velivolo& v, Memoria& m, double dt) {
 
 // La palla corre più del suo suono: chi ce l'ha vicino sente prima la frustata, poi lo sparo
 void Ascolto::palle(double dt) {
-    const V3 vento = z_->meteo.vento_a(o_.pos.z) + z_->amb.vento;
+    const V3 vento = z_->meteo.vento_a(z_->alto(o_.pos)) + z_->amb.vento;
     int gia = 0;
     for (const auto& k : z_->colpi) {
         if (k.tiratore == o_.a_bordo && o_.a_bordo) continue;

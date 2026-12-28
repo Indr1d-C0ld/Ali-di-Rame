@@ -20,7 +20,7 @@ void posa_a_terra(Velivolo& v, V3 dove, double prua, double quota) {
     v.q = Quat::assetto(prua, b, 0), v.vel = {}, v.w = {};
     v.pos = {dove.x, dove.y, 0};
     const V3 a = v.in_mondo({xr, 0, zr}), c = v.in_mondo({xp, 0, zp});
-    v.pos.z = quota - std::min(a.z, c.z) - 0.004;                             // appena appoggiato
+    v.pos.z = dove.z + quota - std::min(a.z, c.z) - 0.004;                             // appena appoggiato
     v.pos += V3{dove.x - a.x, dove.y - a.y, 0};                              // le ruote dove si è detto
     v.sveglia();
 }
@@ -36,7 +36,7 @@ void Avieri::schiera(Scena& s, int k, int b, std::uint64_t seme) {
     for (int l = 0; l < 2; ++l) {
         const auto& w = v.parti[S(v.id.ruota[S(l)])];
         V3 p = v.in_mondo(w.cg + V3{w.semi.x * 0.80, 0, 0});
-        cunei[S(l)] = {Arredo::cavalletto, {p.x, p.y, 0}, pr, {0.13, 0.16, 0.085}, static_cast<std::uint32_t>(seme + S(l))};
+        cunei[S(l)] = {Arredo::cavalletto, s.giu(p), pr, {0.13, 0.16, 0.085}, static_cast<std::uint32_t>(seme + S(l))};
     }
     const double lar = v.scheda().carrello.semicarreggiata + 1.9 + v.scheda().travi.y, xw = v.scheda().carrello.x + (gr ? 1.05 : 0.0);
     const V3 dove[4]{gr ? V3{-3.4, v.scheda().travi.y + 2.4, 0} : V3{v.scheda().fusoliera.x_muso + 1.7, 0.9, 0}, {xw + 0.7, lar, 0}, {xw + 0.7, -lar, 0}, {v.scheda().fusoliera.x_fine + (gr ? 1.35 : 0.9), 0.75 + v.scheda().travi.y, 0}};
@@ -58,7 +58,7 @@ void Avieri::passo(Scena& s, double dt) {
     const V3 av = unita([&] { V3 a = v.q.ruota({1, 0, 0}); a.z = 0; return a; }()), si{-av.y, av.x, 0};
     const double pr = std::atan2(av.y, av.x), lar = v.scheda().carrello.semicarreggiata + 1.9 + v.scheda().travi.y, xw = v.scheda().carrello.x + (v.scheda().grande() ? 1.05 : 0.0);
     const bool gr = v.scheda().grande();
-    auto terra = [&](V3 l) { V3 m = v.in_mondo(l); m.z = 0; return m; };
+    auto terra = [&](V3 l) { V3 m = v.in_mondo(l); m.z = s.terra(m); return m; };
     auto uomo = [&](int i) -> Uomo& { return s.uomini[S(chi[S(i)])]; };
     auto in_gamba = [&](int i) { return chi[S(i)] >= 0 && uomo(i).abile() && uomo(i).allarme <= 0; };
     auto posa = [&](int i, const Intento& t) {
@@ -86,7 +86,7 @@ void Avieri::passo(Scena& s, double dt) {
         if (std::hypot(q.x - qui.x, q.y - qui.y) < 0.45) return strada_.erase(strada_.begin()), strada_.empty();
         return cammina(0, q, 2.2, std::atan2(q.y - qui.y, q.x - qui.x)), false;
     };
-    const bool volo_ = !v.a_terra && v.pos.z > 4;
+    const bool volo_ = !v.a_terra && s.alto(v.pos) > 4;
     // --- il motorista e la pala: visto da davanti l'elica scende dalla sua destra… la prende alta e la tira giù
     auto alla_pala = [&](double g, double avanza, double piega) {   // g: angolo della pala da z verso −y
         const V3 pala = mz.cg + V3{0, -std::sin(g), std::cos(g)} * (R * 0.62) + V3{0.06 * av_, 0, 0};

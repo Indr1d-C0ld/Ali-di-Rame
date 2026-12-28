@@ -253,7 +253,7 @@ TEST_CASE("albo: ogni foglio si apre, ogni riga si sceglie, si cerca senza accen
     CHECK(a.foglio() == Albo::piloti);
     const int tutti = a.righe();
     int somma = 0;
-    for (int k = 0; k < 3; ++k) a.premi(T::parte), somma += a.righe();
+    for (int k = 0; k < BANDIERE; ++k) a.premi(T::parte), somma += a.righe();
     CHECK(somma == tutti);
     a.premi(T::parte);
     CHECK(a.righe() == tutti);

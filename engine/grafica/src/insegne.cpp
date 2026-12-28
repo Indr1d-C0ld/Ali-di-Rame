@@ -80,6 +80,7 @@ Fianco_ fianco_di(int tipo) {
     switch (tipo) {
         case 0: return {-1.72, 0.06, 0.27};
         case 1: return {-1.95, 0.02, 0.28};
+        case 18: return {-1.92, 0.04, 0.27};
         case 6: return {-1.95, 0.03, 0.29};
         case 12: return {-1.80, 0.105, 0.25};
         case 14: return {-1.62, 0.075, 0.225};
@@ -138,6 +139,46 @@ bool emblema(int quale, char lettera, double x, double y) {
         default: return false;
     }
 }
+// Il corvo della Jasta 39: posato, di profilo, il becco verso il muso [il fatto è F-d, dossier 46; la figura è S]. 1 penne, 2 becco e zampe, 3 l'occhio
+int corvo(double x, double y) {
+    static constexpr const char* A[]{
+        "......######..............",
+        "....##########............",
+        "..o###..#######...........",
+        "ooo####.########..........",
+        "oooo############..........",
+        "...oo############.........",
+        ".....#############........",
+        ".....###############......",
+        ".....################.....",
+        "......##############.###..",
+        "......###############.##..",
+        ".......################...",
+        "........################..",
+        "..........###############.",
+        "............####.#########",
+        "............o..o....######",
+        "...........o..o.......###.",
+        "..........ooooooo........."};
+    const int i = static_cast<int>(std::floor((x + 1) * 13)), j = static_cast<int>(std::floor((1 - y) * 9));
+    if (i < 0 || j < 0 || i > 25 || j > 17) return 0;
+    if (std::hypot(x + 0.46, y - 0.68) < 0.075) return 3;
+    return A[j][i] == '#' || A[j][i] == '.' ? A[j][i] == '#' : 2;
+}
+// La testa di diavolo di Boldt, Jasta 31: rossa, le corna più chiare, forse gialle [F, dossier 46; il disegno è S]. 1 rosso, 2 corna, 3 nero, 4 denti
+int diavolo(double x, double y) {
+    const double a = std::abs(x), faccia = ovale(a, y, 0, -0.10, 0.60, 0.80);
+    if (y > 0.38 && std::hypot(a - 0.16, y - 0.52) > 0.46 && std::hypot(a - 0.36, y - 0.42) < 0.50 && a > 0.24) return 2;
+    if (a > 0.52 && a < 0.92 && std::abs(y - 0.14 - 0.35 * (a - 0.52)) < 0.15 * (0.95 - a) / 0.4) return 1;                 // le orecchie
+    if (y < -0.72 && y > -1.05 && a < 0.16 * (y + 1.05) / 0.33) return 3;                                                    // il pizzetto
+    if (faccia > 1) return 0;
+    if (std::abs(y - 0.24 - 0.42 * (a - 0.10)) < 0.055 && a > 0.08 && a < 0.50) return 3;                                    // le sopracciglia
+    if (const double o = ovale(a, y, 0.27, 0.10, 0.15, 0.09); o < 1) return o < 0.45 ? 3 : 4;
+    if (y < -0.08 && y > -0.24 && a < 0.11) return a > 0.045 && y < -0.16 ? 3 : 1;
+    const double b = -0.46 + 0.34 * a * a;
+    if (a < 0.40 && y > b - 0.13 * (1 - a / 0.42) - 0.02 && y < b + 0.05) return std::remainder(x, 0.16) > -0.055 && y > b - 0.06 ? 4 : 3;
+    return 1;
+}
 const Rampa COLORE_R[]{BIANCO, NERO, ROSSO, OCRA, VERDE, BLU};
 constexpr double COLORE_A[]{-0.02, 0.02, 0.00, 0.30, -0.02, 0.10};
 }  // namespace
@@ -174,7 +215,7 @@ void dipingi_mio(const Personale& m, int tipo, Pelle_ dove, V3 P, V3 N, Tinta& t
 }
 
 Insegna insegna_di(const std::string& k) {
-    static constexpr const char* N[]{"", "senza", "cavallino", "grifone", "teschio", "quattro_assi", "civetta", "falco", "lettera_l", "lettera_g", "brumowski", "anello", "tre_anelli", "numero_7", "numero_6", "astolfi", "sq28", "sq45", "sq66", "barker", "barker_139", "b5648", "b7283", "b6424", "d8101"};
+    static constexpr const char* N[]{"", "senza", "cavallino", "grifone", "teschio", "quattro_assi", "civetta", "falco", "lettera_l", "lettera_g", "brumowski", "anello", "tre_anelli", "numero_7", "numero_6", "astolfi", "corvo_bianco", "corvo_nero", "strisce", "diavolo", "sq28", "sq45", "sq66", "barker", "barker_139", "b5648", "b7283", "b6424", "d8101"};
     for (std::size_t i = 0; i < std::size(N); ++i) if (k == N[i]) return static_cast<Insegna>(i);
     return Insegna::senza;
 }
@@ -189,6 +230,10 @@ void dipingi(Insegna i, int tipo, Pelle_ dove, V3 P, V3 N, double mpp, Tinta& t)
     if (i == Insegna::anello || i == Insegna::tre_anelli) {       // attorno alla fusoliera, davanti alla coda
         for (int k = 0; k < (i == Insegna::anello ? 1 : 3); ++k)
             if (std::abs(P.x + (i == Insegna::anello ? 3.05 : 2.70 + 0.32 * k)) < (i == Insegna::anello ? 0.13 : 0.075)) tinge(BIANCO, -0.02);
+        return;
+    }
+    if (i == Insegna::strisce) {                                // Loeser: tutto il fusto a strisce bianche e d'un colore scuro, rosso o nero. La fotografia non decide [dossier 46]; qui è rosso [S]
+        if (P.x < -1.42 && t.r.base == COMPENSATO.base) tinge(std::remainder(P.x + 1.42, 0.36) > 0 ? BIANCO : ROSSO, -0.02);
         return;
     }
     if (std::abs(N.y) < 0.5) return;
@@ -209,6 +254,12 @@ void dipingi(Insegna i, int tipo, Pelle_ dove, V3 P, V3 N, double mpp, Tinta& t)
             if (sinistro ? dentro(CAVALLO, avanti, y) || dentro(CODA_CAVALLO, avanti, y) : dentro(GRIFONE, avanti, y) || dentro(CODA_GRIFONE, avanti, y)) tinge(NERO, -0.14);
             break;
         case Insegna::grifone: if (dentro(GRIFONE, avanti, y) || dentro(CODA_GRIFONE, avanti, y)) tinge(NERO, -0.14); break;
+        case Insegna::corvo_bianco: case Insegna::corvo_nero:
+            if (const int k = corvo(avanti / 1.25, y); k) k == 1 ? tinge(i == Insegna::corvo_nero ? NERO : BIANCO, i == Insegna::corvo_nero ? 0.02 : -0.03) : tinge(k == 2 ? OCRA : i == Insegna::corvo_nero ? BIANCO : NERO, 0.0);
+            break;
+        case Insegna::diavolo:
+            if (const int k = diavolo(avanti, y); k) k == 1 ? tinge(ROSSO, 0.0) : k == 2 ? tinge(OCRA, 0.20) : k == 3 ? tinge(NERO, 0.0) : tinge(BIANCO, -0.03);
+            break;
         case Insegna::teschio: if (teschio(avanti, y, true) == 1) tinge(NERO, -0.14); break;
         case Insegna::brumowski: if (const int k = teschio(avanti, y - 0.05, false); k) k == 1 ? tinge(BIANCO, -0.03) : tinge(NERO, 0.0); break;
         case Insegna::falco:

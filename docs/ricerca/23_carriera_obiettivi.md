@@ -8,7 +8,7 @@ Segni: **[F]** fonte, **[C]** calcolato, **[S]** stima dichiarata.
 
 La carriera è una guerra a parte, con un suo diario. Chi gioca ha un foglio matricolare come tutti gli altri, nello stesso albo. Il file è uno solo, si legge a occhio e si aggiunge soltanto: `carriera/1.txt` … `6.txt` nella cartella dei dati. Quello che succede in volo diventa un fatto del fronte; gradi, medaglie, trasferimenti e licenze sono fatti dello stesso genere.
 
-- **Dove ci si presenta**: ai reparti che quel giorno esistevano, su un aereo che il gioco sa far volare. L'Altopiano è chiuso finché la fisica non avrà le montagne.
+- **Dove ci si presenta**: ai reparti che quel giorno esistevano, su un aereo che il gioco sa far volare. Dalla 2.0 anche ai reparti dell'Altopiano. I reparti tedeschi non hanno carriera: restarono pochi mesi e se ne sa troppo poco.
 - **Il campo**: quello vero, se è sulla carta; se no il più vicino della stessa parte, chiamato «campo avanzato» [S].
 - **Gli ordini**: il reparto lavora davanti al suo campo. Si provano diversi luoghi e si tiene il primo entro 30 km, o il più vicino.
 
@@ -66,4 +66,4 @@ Dipingere un segno proprio era un privilegio di chi contava. Nel gioco servono c
 
 - Soglie vere di promozione: non trovate.
 - Istruzioni di Piccio del 6 giugno 1918 (formazioni, distanze, segnali italiani): non trovate.
-- Altopiano e reparti senza un aereo volabile: chiusi.
+- Reparti senza un aereo volabile: chiusi.

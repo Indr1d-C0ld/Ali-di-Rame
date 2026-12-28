@@ -37,7 +37,7 @@ struct Fermo {                     // la scena com'era in un momento: aerei, rot
     std::vector<Scena::Telo> teli;
     std::vector<Lume> lumi;
     std::vector<Faro> fari;
-    Suolo suolo;
+    const Suolo* suolo = nullptr;
     V3 vento;
     Meteo meteo;
     static Fermo di(const Scena& z, const Fumi& f, const Registro& r, V3 mira = {});

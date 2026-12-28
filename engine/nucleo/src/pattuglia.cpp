@@ -85,7 +85,7 @@ void Sortita::raduna(Scena& z) {
         if (ordine.da_terra) {
             const auto& c = *z.basi[S(base)].campo;
             const V3 via = unita(V3{ordine.tappe[0].p.x - c.x, ordine.tappe[0].p.y - c.y, 0});
-            testa = V3{c.x, c.y, 0} + via * 2300, testa.z = std::max(560.0, io.pos.z + 260), prua = std::atan2(via.y, via.x) + 1.4;
+            testa = V3{c.x, c.y, 0} + via * 2300, testa.z = std::max(z.terra(io.pos) + 560.0, io.pos.z + 260), prua = std::atan2(via.y, via.x) + 1.4;
         } else testa = io.pos + av * 60 + V3{-av.y, av.x, 0} * -58 + V3{0, 0, -26};       // noi siamo il numero due, a sinistra e un poco più alti
         av = {std::cos(prua), std::sin(prua), 0};
     }
@@ -119,7 +119,7 @@ void Sortita::guida_il_capo(Scena& z, Volante& k, Velivolo& v) {
         const auto& c = *z.basi[S(base)].campo;
         const V3 r = V3{c.x, c.y, 0} - v.pos;
         k.p.prua = std::atan2(r.y, r.x) + (piano(v.pos, {c.x, c.y, 0}) < 2400 ? 1.75 : 0.75), k.p.quota = std::max(620.0, k.p.quota), k.p.velocita = 0.70 * vmax;
-        if ((decollato_ && norma(io.pos - v.pos) < 750 && io.pos.z > 260) || z.t - k.nato > 420) k.aspetta = false, dillo("il capo dondola le ali: si va");
+        if ((decollato_ && norma(io.pos - v.pos) < 750 && z.alto(io.pos) > 260) || z.t - k.nato > 420) k.aspetta = false, dillo("il capo dondola le ali: si va");
         v.comandi = k.p.comanda(v), v.comandi.fuoco = false, v.comandi.bombe = false;
         return;
     }

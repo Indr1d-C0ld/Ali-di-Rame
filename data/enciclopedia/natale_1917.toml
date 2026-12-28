@@ -11,8 +11,9 @@ viste = [
   { tipo = "tempo", come = "25 dic. 1917: incursione britannica su un campo tedesco | 26 dic., mattina: i tedeschi attaccano Istrana | poche ore dopo: una seconda ondata | a sera: da sei a undici attaccanti perduti", testo = "Un giorno e mezzo." },
   { tipo = "campo", che = "Istrana", come = "linea", testo = "Il campo." },
   { tipo = "aereo", che = "hanriot_hd1", come = "volo", testo = "Gli Hanriot si alzarono da soli e in coppia, come riuscivano." },
+  { tipo = "aereo", che = "dfw_c5", come = "volo", testo = "I DFW arrivarono bassi, sotto i trecento metri." },
 ]
-vedi = ["istrana", "assi_italiani", "caporetto"]
+vedi = ["istrana", "dfw_c5", "reparti_tedeschi", "assi_italiani", "caporetto"]
 fonti = [
   "Wikipedia, Air Battle on Istrana: en.wikipedia.org/wiki/Air_Battle_on_Istrana",
 ]
@@ -29,4 +30,6 @@ Trovarono i caccia già pronti. Undici aerei non tornarono, dieci DFW e un bimot
 titolo = "Un numero da non scrivere"
 testo = """
 Sulle perdite italiane e britanniche le fonti non concordano, e qui non le riportiamo.
+
+Degli attaccanti perduti si conoscono per nome sei equipaggi: quattro della Abteilung 2, uno della (A) 219 e quello di un bimotore AEG.
 """

@@ -20,7 +20,7 @@ int data_da(const std::string& s) {        // «1918-06-15»
     return giorno_di(std::stoi(s.substr(0, 4)), std::stoi(s.substr(5, 2)), std::stoi(s.substr(8, 2)));
 }
 std::string testo(const toml::table& t, const char* k, const char* se = "") { return t[k].value_or(std::string(se)); }
-Bandiera parte_da(const std::string& s) { return s == "it" ? Bandiera::italiana : s == "gb" ? Bandiera::britannica : s == "au" ? Bandiera::austriaca : throw std::runtime_error("reparti: parte sconosciuta «" + s + "»"); }
+Bandiera parte_da(const std::string& s) { return s == "it" ? Bandiera::italiana : s == "gb" ? Bandiera::britannica : s == "au" ? Bandiera::austriaca : s == "de" ? Bandiera::tedesca : throw std::runtime_error("reparti: parte sconosciuta «" + s + "»"); }
 toml::table leggi(const std::string& f) {
     try {
         return dati::tabella(f);
@@ -46,7 +46,7 @@ constexpr const char* TRATTI[Indole::QUANTI]{"mira", "guida", "coraggio", "prude
 double campana(Casuale& k, double m, double s) { return std::clamp(m + s * (k.uniforme() + k.uniforme() + k.uniforme() + k.uniforme() - 2) * 1.73, 0.08, 0.96); }
 }  // namespace
 
-const char* nome_di(Bandiera p) { return p == Bandiera::italiana ? "Italia" : p == Bandiera::britannica ? "Gran Bretagna" : "Austria-Ungheria"; }
+const char* nome_di(Bandiera p) { return p == Bandiera::italiana ? "Italia" : p == Bandiera::britannica ? "Gran Bretagna" : p == Bandiera::tedesca ? "Germania" : "Austria-Ungheria"; }
 const char* nome_di(Stato s, Bandiera) {
     static constexpr const char* N[]{"non ancora arrivato", "in servizio", "in licenza", "in ospedale", "prigioniero", "disperso", "caduto", "trasferito"};
     return N[static_cast<std::size_t>(s)];
@@ -60,17 +60,18 @@ const char* Indole::nome(int i) {
     return N[static_cast<std::size_t>(i)];
 }
 const std::vector<std::string>& gradi_di(Bandiera p) {
-    static const std::vector<std::string> G[3]{
+    static const std::vector<std::string> G[BANDIERE]{
         {"soldato", "caporale", "caporal maggiore", "sergente", "sergente maggiore", "maresciallo", "aspirante", "sottotenente", "tenente", "capitano", "maggiore", "tenente colonnello"},
         {"Sergeant", "2nd Lieutenant", "Lieutenant", "Captain", "Major"},
-        {"Korporal", "Zugsführer", "Feldwebel", "Stabsfeldwebel", "Offiziersstellvertreter", "Fähnrich", "Leutnant", "Oberleutnant", "Hauptmann", "Major"}};
+        {"Korporal", "Zugsführer", "Feldwebel", "Stabsfeldwebel", "Offiziersstellvertreter", "Fähnrich", "Leutnant", "Oberleutnant", "Hauptmann", "Major"},
+        {"Gefreiter", "Unteroffizier", "Vizefeldwebel", "Offiziersstellvertreter", "Leutnant", "Oberleutnant", "Hauptmann", "Rittmeister"}};      // il Rittmeister è un capitano di cavalleria
     return G[static_cast<std::size_t>(p)];
 }
-int primo_ufficiale(Bandiera p) { return p == Bandiera::italiana ? 6 : p == Bandiera::britannica ? 1 : 5; }
+int primo_ufficiale(Bandiera p) { return p == Bandiera::italiana ? 6 : p == Bandiera::britannica ? 1 : p == Bandiera::tedesca ? 4 : 5; }
 
 std::string Persona::cognome() const {
     if (sconosciuta) return nome;
-    static constexpr const char* PARTICELLE[]{" Ruffo di", " Fiala von", " Dal ", " Linke-"};      // i cognomi di due parole
+    static constexpr const char* PARTICELLE[]{" Ruffo di", " Fiala von", " Dal ", " Linke-", " von "};      // i cognomi di due parole
     for (const char* q : PARTICELLE) if (const auto i = nome.find(q); i != std::string::npos) return nome.substr(i + 1);
     const auto i = nome.rfind(' ');
     return i == std::string::npos ? nome : nome.substr(i + 1);
@@ -96,7 +97,7 @@ double Persona::mano() const {
 }
 
 std::string Reparto::il() const {
-    if (parte == Bandiera::britannica) return "il " + nome;
+    if (parte == Bandiera::britannica || nome.starts_with("Bogohl")) return "il " + nome;
     return (nome[0] == '8' || nome.starts_with("11ª") ? "l'" : "la ") + nome;          // ottantaduesima, undicesima
 }
 std::string Reparto::del() const {
@@ -223,7 +224,7 @@ Schieramento Schieramento::carica(const std::string& cartella) {
                 Persona q;
                 q.id = 900000 + static_cast<int>(s.assi.size()), q.vera = q.sconosciuta = true, q.parte = r_.parte, q.reparto = -1, q.nata = -1 << 20;
                 q.nome = c.chi.substr(0, c.chi.find(" (")), q.nota = c.chi;
-                q.grado = primo_ufficiale(q.parte) + 3 - (q.parte == Bandiera::britannica);
+                q.grado = primo_ufficiale(q.parte) + (q.parte == Bandiera::tedesca ? 0 : q.parte == Bandiera::britannica ? 2 : 3);      // le Jasta le comandava spesso un Leutnant [F, dossier 46]
                 Casuale k(static_cast<std::uint64_t>(q.id) * 7717 + 5);
                 q.indole = {campana(k, 0.52, 0.10), campana(k, 0.54, 0.10), campana(k, 0.55, 0.12), campana(k, 0.50, 0.12), campana(k, 0.62, 0.10), campana(k, 0.52, 0.10), campana(k, 0.62, 0.10)}, q.esperienza = 0.55;
                 q.pilota = r_.lavoro != Mestiere::ricognizione || k.uniforme() < 0.5;       // nei reparti da ricognizione comandava spesso un osservatore [F 11]
@@ -265,6 +266,7 @@ Persona Schieramento::inventa(std::uint64_t seme, int rep, int numero, bool pilo
     const double c = k.uniforme();
     if (r.parte == Bandiera::italiana) q.grado = !pilota ? (c < 0.35 ? 7 : c < 0.92 ? 8 : 9) : c < 0.10 ? 0 : c < 0.32 ? 1 : c < 0.58 ? 3 : c < 0.64 ? 4 : c < 0.70 ? 6 : c < 0.84 ? 7 : 8;
     else if (r.parte == Bandiera::britannica) q.grado = c < (pilota ? 0.04 : 0.35) ? 0 : c < 0.70 ? 1 : 2;
+    else if (r.parte == Bandiera::tedesca) q.grado = !pilota ? (c < 0.80 ? 4 : 5) : c < 0.08 ? 0 : c < 0.38 ? 1 : c < 0.62 ? 2 : c < 0.65 ? 3 : c < 0.94 ? 4 : 5;      // [S]
     else q.grado = !pilota ? (c < 0.45 ? 6 : 7) : c < 0.26 ? 0 : c < 0.50 ? 1 : c < 0.66 ? 2 : c < 0.70 ? 3 : c < 0.72 ? 4 : c < 0.80 ? 5 : c < 0.91 ? 6 : 7;
     // --- che cosa faceva prima. I sottufficiali piloti venivano spesso dalle officine e dalla guida [F 09 §4.2, §4.3]
     static constexpr const char* TRUPPA[]{"meccanico", "autista", "tornitore", "fuochista delle ferrovie", "falegname", "elettricista", "fabbro", "disegnatore d'officina", "ciclista", "orologiaio", "contadino", "tipografo", "motorista navale", "muratore", "corridore motociclista"};
@@ -272,6 +274,7 @@ Persona Schieramento::inventa(std::uint64_t seme, int rep, int numero, bool pilo
     if (q.ufficiale()) q.prima = UFFICIALE[static_cast<std::size_t>(k.uniforme() * std::size(UFFICIALE))];
     else q.prima = TRUPPA[static_cast<std::size_t>(k.uniforme() * std::size(TRUPPA))];
     if (r.parte == Bandiera::austriaca && q.prima == "alpini o cacciatori") q.prima = "Kaiserjäger";
+    if (r.parte == Bandiera::tedesca && q.prima == "alpini o cacciatori") q.prima = "Jäger";
     if (r.parte == Bandiera::italiana && q.prima == "alpini o cacciatori") q.prima = "alpini";
     if (r.parte == Bandiera::britannica && q.prima == "alpini o cacciatori") q.prima = "fanteria leggera";
     if (q.prima == "bersaglieri o fucilieri") q.prima = r.parte == Bandiera::italiana ? "bersaglieri" : r.parte == Bandiera::britannica ? "fucilieri" : "Landwehr";

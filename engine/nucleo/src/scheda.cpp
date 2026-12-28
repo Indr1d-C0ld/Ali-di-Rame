@@ -122,7 +122,8 @@ Scheda Scheda::carica(const std::string& percorso) {
     {
         const auto l = r.dentro("fusoliera");
         s.fusoliera = {l.testo("stile"), l.num("x_muso"), l.num("x_abitacolo"), l.num("x_posteriore"), l.num("x_coda"), l.num("x_fine"),
-                       l.num("semilarghezza"), l.num("semialtezza"), l.num("resistenza_perforata"), l.num("x_osservatore", 0.0), l.num("z_osservatore", 0.0), l.num("z_pilota", 0.0), l.num("y_pilota", 0.0), {}};
+                       l.num("semilarghezza"), l.num("semialtezza"), l.num("resistenza_perforata"), l.num("x_osservatore", 0.0), l.num("z_osservatore", 0.0), l.num("z_pilota", 0.0), l.num("y_pilota", 0.0), {}, false};
+        s.fusoliera.tondo = l.t["tondo"].value_or(false);
         if (const auto* v = l.t["sezioni"].as_array())
             for (const auto& e : *v)
                 if (const auto* c = e.as_array(); c && c->size() == 5) s.fusoliera.sezioni.push_back({c->get(0)->value_or(0.0), c->get(1)->value_or(0.0), c->get(2)->value_or(0.0), c->get(3)->value_or(0.0), c->get(4)->value_or(2.0)});
@@ -130,7 +131,7 @@ Scheda Scheda::carica(const std::string& percorso) {
     {
         const auto l = r.dentro("carrello");
         s.x_pattino = l.num("x_pattino", s.fusoliera.x_fine + 0.35);
-        s.carrello = {l.num("x"), l.num("z_asse"), l.num("semicarreggiata"), l.num("raggio_ruota"), l.num("corsa"), l.num("discesa_rottura"), l.num("z_pattino"), l.num("x_prua", 0.0), l.num("z_prua", 0.0), l.num("raggio_prua", 0.0)};
+        s.carrello = {l.num("x"), l.num("z_asse"), l.num("semicarreggiata"), l.num("raggio_ruota"), l.num("corsa"), l.num("discesa_rottura"), l.num("z_pattino"), l.num("x_prua", 0.0), l.num("z_prua", 0.0), l.num("raggio_prua", 0.0), l.num("artiglio", 0.0)};
     }
     {
         const auto l = r.dentro("motore");

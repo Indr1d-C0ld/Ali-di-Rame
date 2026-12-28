@@ -45,6 +45,4 @@ std::vector<Bocca> scarichi_di(const Velivolo& v);
 void luci_di_bordo(std::vector<Lampada>& l, const Velivolo& v, double t);      // le fiamme agli scarichi e i fari d'atterraggio, come luci
 void accese(Pittore& p, const Velivolo& v, double t);           // e come si vedono: scarichi.cpp
 
-double orlo_dei_monti(double azimut);          // rad: fin dove i monti coprono il cielo (paesaggio.cpp)
-
 }  // namespace kots

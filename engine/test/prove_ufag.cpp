@@ -125,7 +125,7 @@ TEST_CASE("UFAG: ci si lancia in due, la seta si apre, e il rapporto lo racconta
         const auto zp = q.apri();
         Scena& z = *zp;
         auto& io = z.corpi[0];
-        io.pos.z = z.suolo.in(io.pos.x, io.pos.y).quota + quota, io.vel = io.q.ruota({42, 0, 0});
+        io.pos.z = z.terra(io.pos.x, io.pos.y) + quota, io.vel = io.q.ruota({42, 0, 0});
         Automatico p;
         p.quota = io.pos.z, p.velocita = 42, p.prua = assetto_di(io.q).prua;
         auto gira = [&](double s) {

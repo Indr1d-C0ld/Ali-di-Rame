@@ -4,6 +4,7 @@
 
 #include "grafica/pittore.hpp"
 #include "grafica/rumore.hpp"
+#include "nucleo/rilievo.hpp"
 
 namespace kots {
 
@@ -274,7 +275,7 @@ void Fumi::emetti(const Mezzo& m, double dt) {
 
 void Fumi::avanza(double dt, V3 vento, const Meteo* m) {
     const V3 scarto = m ? vento - m->vento_a(400) : vento;
-    for (auto& n : nuvole) n.passo(dt, m ? m->vento_a(n.p.z) + scarto : vento);
+    for (auto& n : nuvole) n.passo(dt, m ? m->vento_a(std::max(2.0, n.p.z - quota_vera(n.p.x, n.p.y))) + scarto : vento);
     std::erase_if(nuvole, [](const Nuvola& n) { return n.svanita(); });
     for (auto& a : s) {
         a.eta += dt;
@@ -283,7 +284,7 @@ void Fumi::avanza(double dt, V3 vento, const Meteo* m) {
         a.v += (vento - a.v) * std::min(1.0, k * dt), a.p += a.v * dt;
         if (a.tipo == Fumo::nero) a.p.z += 0.5 * dt;
         if (a.sale > 0 && a.eta > 0) a.p.z += a.sale * std::exp(-a.eta / 45) * dt;
-        if (pesante && a.eta > 0) a.v.z -= 8.0 * dt, a.p.z = std::max(a.p.z, 0.03);   // la terra ricade
+        if (pesante && a.eta > 0) a.v.z -= 8.0 * dt, a.p.z = std::max(a.p.z, quota_vera(a.p.x, a.p.y) + 0.03);   // la terra ricade
     }
     std::erase_if(s, [](const Sbuffo& a) { return a.eta >= a.vita; });
 }

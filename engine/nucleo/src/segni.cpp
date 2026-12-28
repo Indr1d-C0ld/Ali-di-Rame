@@ -248,7 +248,7 @@ void Orme::stendi(Scena& z) const {
                 for (const auto& c : z.corpi) d = std::min(d, piano(c.pos, s.p));
                 for (const auto& b : z.batterie) d = std::min(d, piano(b.pos, s.p));
                 bool sopra = false;                      // il posto è già occupato: qualcuno l'ha spostato
-                for (const auto& c : z.corpi) sopra |= c.pos.z < 20 && piano(c.pos, s.p) < 16;
+                for (const auto& c : z.corpi) sopra |= z.alto(c.pos) < 20 && piano(c.pos, s.p) < 16;
                 for (const auto& m : z.mezzi) sopra |= piano(m.pos, s.p) < 9;
                 for (const auto& b : z.basi) sopra |= std::abs(b.u(s.p)) < 380 && std::abs(b.v(s.p)) < 30;
                 if (!sopra) grossi.push_back({d, &s, k});

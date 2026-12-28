@@ -23,7 +23,7 @@ std::size_t S(int i) { return static_cast<std::size_t>(i); }
 constexpr Rettangolo LIBRO{12, 12, 574, 516}, MATRICOLA{598, 12, 350, 516}, FOTO{612, 26, 126, 150}, AFFISSO{26, 84, 542, 202};
 constexpr int X0 = 28, X1 = 572, PRIMA = 116, PASSO_RIGA = 15, RIGHE = 25, MX0 = 612, MX1 = 934;
 const char* const FOGLI_[]{"Piloti", "Classifica", "Reparti", "Cronaca", "Bollettini", "Comandi", "Bilancio"};
-const char* const PARTI[]{"tutti", "italiani", "britannici", "austro-ungarici"};
+const char* const PARTI[]{"tutti", "italiani", "britannici", "austro-ungarici", "tedeschi"};
 const char* const STATI[]{"tutti", "in forza", "perduti", "assi"};
 const char* const MESI[]{"nov", "dic", "gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov"};
 
@@ -50,6 +50,7 @@ void bandierina(Tela& t, int x, int y, Bandiera b) {       // 9 × 7: tricolore,
             std::uint8_t c = 0;
             if (b == Bandiera::italiana) c = i < 3 ? VERDE.in(4) : i < 6 ? BIANCO.in(6) : ROSSO.in(4);
             else if (b == Bandiera::britannica) { if (r > 3.7) continue; c = r > 2.4 ? CIELO.in(1) : r > 1.1 ? BIANCO.in(6) : ROSSO.in(4); }
+            else if (b == Bandiera::tedesca) c = j < 2 ? NERO.in(0) : j < 5 ? BIANCO.in(6) : ROSSO.in(4);      // nero, bianco, rosso
             else c = (i == 4 || j == 3 || ((j == 0 || j == 6) && std::abs(i - 4) < 2) || ((i == 0 || i == 8) && std::abs(j - 3) < 2)) ? NERO.in(0) : BIANCO.in(6);
             t.pixel(x + i, y + j, c);
         }
@@ -225,7 +226,7 @@ bool Albo::premi(Tasto k) {
         }
         case T::foglio: return vai(static_cast<Foglio>((foglio_ + 1) % FOGLI)), true;
         case T::foglio_prima: return vai(static_cast<Foglio>((foglio_ + FOGLI - 1) % FOGLI)), true;
-        case T::parte: parte_ = (parte_ + 1) % 4, ordina(), cima_[piloti] = cima_[primi] = 0; if (foglio_ != piloti && foglio_ != primi) vai(piloti); metti(riga()); break;
+        case T::parte: parte_ = (parte_ + 1) % (BANDIERE + 1), ordina(), cima_[piloti] = cima_[primi] = 0; if (foglio_ != piloti && foglio_ != primi) vai(piloti); metti(riga()); break;
         case T::stato: if (foglio_ == primi) { solo_ = !solo_, in_fila(), cima_[primi] = 0, metti(riga()); break; }
             stato_ = (stato_ + 1) % 4, ordina(), cima_[piloti] = 0; if (foglio_ != piloti) vai(piloti); metti(riga()); break;
         case T::cancella: {
@@ -339,7 +340,7 @@ void Albo::pagina_piloti(Tela& t) {
     const Schieramento& sc = Schieramento::piave();
     const std::uint8_t ink = NERO.in(1), grigio = CUOIO.in(2);
     int x = X0;
-    for (int i = 0; i < 4; ++i) bottone(t, x, 60, PARTI[i], parte_ == i, 3, i);
+    for (int i = 0; i <= BANDIERE; ++i) bottone(t, x, 60, PARTI[i], parte_ == i, 3, i);
     x += 12;
     for (int i = 0; i < 4; ++i) bottone(t, x, 60, STATI[i], stato_ == i, 4, i);
     testo(t, piccolo_, X0, 80, "cerca", grigio), t.linea_orizzontale(X0 + 30, X0 + 236, 90, TERRA.in(5));
@@ -373,7 +374,7 @@ void Albo::pagina_reparti(Tela& t) {
     using A = Allinea;
     const auto T = f_.totali();
     testo(t, medio_, X0, 62, f("%.0f reparti sul fronte, dal mare all'altopiano", static_cast<double>(elenco_.size())), ink);
-    testo(t, piccolo_, X0, 80, f("voli dal 10 novembre 1917: %.0f", T.voli[0] + T.voli[1] + T.voli[2]), grigio);
+    testo(t, piccolo_, X0, 80, f("voli dal 10 novembre 1917: %.0f", T.voli[0] + T.voli[1] + T.voli[2] + T.voli[3]), grigio);
     struct Testa { int x; const char* s; A a; };
     for (const auto& q : {Testa{66, "reparto", A::sinistra}, Testa{180, "lavoro", A::sinistra}, Testa{276, "campo", A::sinistra}, Testa{372, "aereo", A::sinistra}, Testa{486, "piloti", A::destra}, Testa{516, "voli", A::destra}, Testa{544, "vinte", A::destra}, Testa{572, "persi", A::destra}})
         testo(t, piccolo_, q.x, 98, q.s, grigio, q.a);
@@ -522,7 +523,7 @@ void Albo::pagina_bilancio(Tela& t) {
     testo(t, medio_, X0, y, "Dal 10 novembre 1917", ink);
     for (int k = 0; k < 6; ++k) testo(t, piccolo_, 216 + 71 * k, y + 2, TESTE[k], grigio, A::destra);
     y += 16;
-    for (int b = 0; b < 3; ++b, y += 16) {
+    for (int b = 0; b < BANDIERE; ++b, y += 16) {
         const auto B = static_cast<Bandiera>(b);
         const int v[]{T.voli[b], T.scontri[b], T.persi[b], T.morti[b], T.riconosciute[b], T.incidenti[b]};
         bandierina(t, X0, y + 1, B), testo(t, macchina_, X0 + 16, y, std::string(PARTI[b + 1]), ink);
@@ -540,9 +541,9 @@ void Albo::pagina_bilancio(Tela& t) {
         w.a += b.alleati_giu, w.i += b.imperiali_giu, w.voli += b.voli, w.palloni += b.palloni, w.bombe += b.bombe;
         piu = std::max({piu, w.a, w.i}), tanti = std::max(tanti, w.voli);
     }
-    const int passo = (X1 - X0 - 24) / n, gx = X0 + 24, M = 214, H = 62;
-    y = 134, testo(t, medio_, X0, y, "Aerei perduti, settimana per settimana", ink);
-    testo(t, piccolo_, X1, y + 2, "sopra gli alleati, sotto gli austro-ungarici", grigio, A::destra);
+    const int passo = (X1 - X0 - 24) / n, gx = X0 + 24, M = 220, H = 60;
+    y = 146, testo(t, medio_, X0, y, "Aerei perduti, settimana per settimana", ink);
+    testo(t, piccolo_, X1, y + 2, "sopra gli alleati, sotto gli imperiali", grigio, A::destra);
     for (int k = piu > 24 ? 10 : 5; k <= piu; k += piu > 24 ? 10 : 5) for (int q : {-1, 1}) {
         const int ry = M - q * k * H / piu;
         for (int x = gx; x < gx + n * passo; x += 3) t.pixel(x, ry, TERRA.in(6));
@@ -624,6 +625,7 @@ void Albo::matricola(Tela& t, const Persona& p) {
     std::string chi;
     if (p.sconosciuta) chi = "Le fonti ne danno solo il cognome: il resto non si sa.";
     else if (voi) chi = "Il vostro foglio. Conta solo quello che fate.";
+    else if (p.nata < -200000) chi = "Quando e dove sia nato non l'abbiamo trovato." + (p.prima.empty() ? std::string() : " Prima: " + p.prima + ".");
     else {
         const Data d = data_di(p.nata), o = data_di(g);
         const int anni = o.anno - d.anno - ((o.mese < d.mese || (o.mese == d.mese && o.giorno < d.giorno)) ? 1 : 0);
@@ -684,7 +686,7 @@ void Albo::matricola(Tela& t, const Persona& p) {
     }
     std::vector<std::string> vero;
     if (p.vera && !p.sconosciuta) {
-        std::string s = p.vere > 0 ? f("Nella storia: %.0f vittorie in tutta la guerra.", p.vere) : std::string("Nella storia:");
+        std::string s = p.vere > 0 ? f(p.parte == Bandiera::tedesca ? (p.vere == 1 ? "Nella storia: una vittoria, di quelle nominate su questo fronte." : "Nella storia: %.0f vittorie, contando solo quelle nominate su questo fronte.") : "Nella storia: %.0f vittorie in tutta la guerra.", p.vere) : std::string("Nella storia:");
         for (const auto& q : p.storia) s += " " + data_breve(q.giorno) + ": " + q.testo;
         if (!p.nota.empty()) s += " " + p.nota;
         if (s != "Nella storia:") vero = a_capo(piccolo_, s, MX1 - MX0);
@@ -774,12 +776,12 @@ void Albo::classifica(Tela& t) {
     const std::uint8_t ink = NERO.in(1), grigio = CUOIO.in(2);
     int y = 26;
     testo(t, grande_, MX0, y, "I primi", ink), y += 22;
-    for (int b = 0; b < 3; ++b) {
+    for (int b = 0; b < BANDIERE; ++b) {
         std::vector<const Persona*> v;
         for (const auto& p : f_.gente()) if (static_cast<int>(p.parte) == b && p.stato != Stato::atteso && p.vittorie() > 0) v.push_back(&p);
         std::stable_sort(v.begin(), v.end(), [](const Persona* a, const Persona* c) { return a->vittorie() != c->vittorie() ? a->vittorie() > c->vittorie() : a->conto.riconosciute > c->conto.riconosciute; });
         bandierina(t, MX0, y + 1, static_cast<Bandiera>(b)), testo(t, medio_, MX0 + 16, y, PARTI[b + 1], ROSSO.in(2)), y += 15;
-        for (std::size_t i = 0; i < 6 && i < v.size(); ++i, y += 12) {
+        for (std::size_t i = 0; i < (b == 2 ? 6u : 4u) && i < v.size(); ++i, y += 12) {
             const Persona& p = *v[i];
             testo(t, piccolo_, MX0 + 10, y + 1, std::to_string(i + 1), grigio, Allinea::destra), testo(t, piccolo_, MX0 + 16, y + 1, taglia(piccolo_, p.nome, 130), in_forza(p.stato) ? ink : grigio);
             if (p.reparto >= 0) testo(t, piccolo_, MX0 + 152, y + 1, sc.reparti[S(p.reparto)].nome, grigio);
@@ -815,7 +817,7 @@ void Albo::pagina_primi(Tela& t) {
     int x = X0;
     for (int i = 0; i < static_cast<int>(Gara::QUANTE); ++i) bottone(t, x, 60, nome_di(static_cast<Gara>(i)), static_cast<int>(gara_) == i, 10, i);
     x = X0;
-    for (int i = 0; i < 4; ++i) bottone(t, x, 79, PARTI[i], parte_ == i, 3, i);
+    for (int i = 0; i <= BANDIERE; ++i) bottone(t, x, 79, PARTI[i], parte_ == i, 3, i);
     x += 12, bottone(t, x, 79, "solo chi è in forza", solo_, 11, 0);
     testo(t, piccolo_, X1, 79, f("%.0f in classifica", static_cast<double>(piazze_.size())), grigio, A::destra);
     constexpr int Y = 98;

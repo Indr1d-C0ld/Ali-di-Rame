@@ -6,6 +6,7 @@
 #include <string>
 #include <vector>
 
+#include "nucleo/rilievo.hpp"
 #include "nucleo/suolo.hpp"
 
 namespace kots {
@@ -19,7 +20,7 @@ struct Teatro {
     struct Area {
         std::string nome;
         std::vector<Nodo> n;
-        bool laguna = false, monte = false;
+        bool lago = false, laguna = false, monte = false;
         double colle = 0, x0 = 0, y0 = 0, x1 = 0, y1 = 0;
         bool dentro(double x, double y) const;
     };
@@ -69,13 +70,14 @@ private:
     void prepara();
 };
 
-// Il suolo del teatro, piano ma con il terreno giusto sotto ogni ruota
+// Il suolo del teatro: la quota del rilievo e il terreno giusto sotto ogni ruota
 class SuoloTeatro : public Suolo {
 public:
-    explicit SuoloTeatro(const Teatro& t) : t_(t) {}
-    PuntoSuolo in(double x, double y) const override { return {0, {0, 0, 1}, t_.terreno(x, y)}; }
+    explicit SuoloTeatro(const Teatro& t) : t_(t), r_(Rilievo::piave()) {}
+    PuntoSuolo in(double x, double y) const override { return {r_.quota(x, y), r_.normale(x, y), t_.terreno(x, y)}; }
 private:
     const Teatro& t_;
+    const Rilievo& r_;
 };
 
 }  // namespace kots

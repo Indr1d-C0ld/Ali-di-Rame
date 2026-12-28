@@ -7,6 +7,8 @@
 #include "fili.hpp"
 #include "grafica/rumore.hpp"
 #include "grafica/tavolozza.hpp"
+#include "nucleo/campagna.hpp"
+#include "nucleo/rilievo.hpp"
 
 namespace kots {
 
@@ -15,8 +17,11 @@ using namespace rampa;
 namespace {
 std::uint8_t tono(Rampa r, double l, int x, int y) { return r.in(static_cast<int>(std::floor(l * r.gradini + (retino(x, y) - 0.5) * 0.95))); }
 
-// forme del rilievo: indicative, dalla sagoma dei monti; servono al tratteggio, non a leggere quote
-double forma(double X, double Y, bool monte) { return monte ? trama(X / 5200, Y / 5200, 251, 4) : 0.5 + 0.8 * (trama(X / 1500, Y / 1500, 256) - 0.5); }
+// la china di un punto, presa larga quanto un trattino
+V3 china(double X, double Y, double d) {
+    const Rilievo& r = Rilievo::piave();
+    return {(r.quota(X + d, Y) - r.quota(X - d, Y)) / (2 * d), (r.quota(X, Y + d) - r.quota(X, Y - d)) / (2 * d), r.quota(X, Y)};
+}
 
 void scritta(Tela& t, const Carattere& c, int x, int y, std::string_view s, std::uint8_t col, Allinea a, std::uint8_t alone) {
     for (const auto& [dx, dy] : {std::pair{-1, 0}, {1, 0}, {0, -1}, {0, 1}, {-1, -1}, {1, 1}, {1, -1}, {-1, 1}}) c.disegna(t, x + dx, y + dy, s, alone, a);
@@ -87,10 +92,11 @@ void disegna_carta(Tela& t, const Inquadratura& q, const Teatro& te, const Carat
                     else ra = CAMPO, l = 0.93 - (retino(x * 3, y * 5) < 0.14 ? 0.25 : 0.0);
                     if (k.fiume > -m * 1.1) ra = ACQUA, l = 0.36;       // la riva, a china
                 } else if (k.fiume < std::max(6.0, 0.55 * m) && k.largo <= 60) ra = ACQUA, l = 0.42;
-                else if (k.area >= 100) {
-                    const auto& b = te.boschi[static_cast<std::size_t>(k.area - 100)];
-                    l -= b.monte ? 0.09 : 0.04;
-                    if (!b.monte && grana(x / 3, y / 3, 306) > 0.80 && (x % 3 == 1 || y % 3 == 1)) ra = PRATO, l = 0.50;   // il bosco: puntini verdi
+                else if (const V3 c = china(X, Y, std::max(110.0, m)); c.z >= 6) {
+                    l -= 0.03 + 0.05 * liscio(100, 1800, c.z) + std::clamp(0.30 * (c.x * 0.7 - c.y * 0.7) * -1.0, -0.05, 0.15);       // la luce viene da nord-ovest, come su ogni carta
+                    const double vicino = std::abs(c.z - 100 * std::round(c.z / 100)), pende = std::hypot(c.x, c.y);
+                    if (m < 70 && vicino < 0.62 * m * pende && c.z > 50) l -= std::fmod(std::round(c.z / 100), 5) == 0 ? 0.20 : m < 45 ? 0.09 : 0.0;       // le curve di livello, ogni cento metri; più scura ogni cinquecento
+                    if (versante(X, Y) == Versante::bosco && grana(x / 3, y / 3, 306) > 0.80 && (x % 3 == 1 || y % 3 == 1)) ra = PRATO, l = 0.50;   // il bosco: puntini verdi
                 } else if (trama(X / 2600, Y / 2600, 304) > 0.54 && grana(x / 3, y / 3, 305) > 0.965 && (x % 3 == 1 || y % 3 == 1)) ra = PRATO, l = 0.70;   // gli alberi sparsi della pianura, a crocetta
                 if (k.paese >= 0 && k.paese_d < 1.0 && !(acqua && !te.paesi[static_cast<std::size_t>(k.paese)].laguna)) {
                     const bool orlo = k.paese_d > 1.0 - 1.6 * m / te.paesi[static_cast<std::size_t>(k.paese)].raggio, rovina = te.paesi[static_cast<std::size_t>(k.paese)].rovina;
@@ -107,10 +113,9 @@ void disegna_carta(Tela& t, const Inquadratura& q, const Teatro& te, const Carat
             const int x = r.x + i + static_cast<int>(4 * grana(i, j, 311)), y = r.y + j + static_cast<int>(4 * grana(i, j, 312));
             const double X = q.X(x), Y = q.Y(y);
             const auto k = te.qui(X, Y);
-            if (k.area < 100 || k.fiume < 0 || k.paese_d < 1) continue;
-            const bool monte = te.boschi[static_cast<std::size_t>(k.area - 100)].monte;
-            const double d = std::max(120.0, 2.5 * m), h = forma(X, Y, monte), hx = (forma(X + d, Y, monte) - h) / d, hy = (forma(X, Y + d, monte) - h) / d, g = std::hypot(hx, hy), ripido = g * (monte ? 7600 : 2000);
-            if (ripido < 0.42 + 0.5 * grana(i, j, 313)) continue;
+            if ((k.area >= 0 && k.area < 100) || k.fiume < 0 || k.paese_d < 1) continue;
+            const double d = std::max(120.0, 2.5 * m), hx = china(X, Y, d).x, hy = china(X, Y, d).y, g = std::hypot(hx, hy), ripido = g * 4.2;
+            if (ripido < 0.12 || ripido < 0.42 + 0.5 * grana(i, j, 313)) continue;
             const double ux = -hx / g, uy = hy / g, ombra = -(ux * 0.7 + uy * 0.7), lungo = 3.0 + 3.6 * std::min(1.0, ripido * 0.6);
             linea_spessa(t, x, y, x + ux * lungo, y + uy * lungo, TERRA.in(ombra < -0.3 ? 2 : ombra < 0.35 ? 4 : 6), 1, &r);
         }
@@ -223,7 +228,8 @@ void disegna_carta(Tela& t, const Inquadratura& q, const Teatro& te, const Carat
             return;
         }
     };
-    for (const auto& a : te.acque) nome(*ca.grande, (a.x0 + a.x1) / 2, a.laguna ? te.da_geo(45.40, 12.23).y : te.da_geo(45.43, 12.65).y, 0, a.nome, ACQUA.in(1), true);
+    for (const auto& a : te.acque) if (!a.lago) nome(*ca.grande, (a.x0 + a.x1) / 2, a.laguna ? te.da_geo(45.40, 12.23).y : te.da_geo(45.43, 12.65).y, 0, a.nome, ACQUA.in(1), true);
+    if (m < 90) for (const auto& a : te.acque) if (a.lago) nome(*ca.piccolo, (a.x0 + a.x1) / 2, (a.y0 + a.y1) / 2, 0, a.nome, ACQUA.in(1), true);
     if (m < 260)
         for (const auto& p : te.paesi)
             if (q.dentro(q.x(p.x), q.y(p.y))) {

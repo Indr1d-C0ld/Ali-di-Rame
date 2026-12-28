@@ -475,13 +475,14 @@ std::vector<Scenario::Guasto> Scenario::guasti() const {
         r.push_back(std::move(g));
     };
     auto fuori = [&](V3 q) { return q.x < te.ovest || q.x > te.est || q.y < te.sud || q.y > te.nord; };
-    auto c_era = [&](int a) { return arrivo_di(a) <= giorno; };
+    auto c_era = [&](int a) { return in_servizio(a, giorno); };
+    auto quando_c_era = [&](int a) { return giorno < arrivo_di(a) ? "al fronte ci arriva il " + data_scritta(arrivo_di(a)) : "da questo fronte se ne va il " + data_scritta(partenza_di(a)); };
     if (giorno < primo_giorno() || giorno > armistizio()) dice(true, "la data è fuori dalla guerra sul Piave");
-    if (!c_era(aereo)) dice(false, "il vostro aereo quel giorno non era ancora al fronte: ci arriva il " + data_scritta(arrivo_di(aereo)));
+    if (!c_era(aereo)) dice(false, "il vostro aereo quel giorno non c'era: " + quando_c_era(aereo));
     const auto c = std::find_if(te.campi.begin(), te.campi.end(), [&](const auto& k) { return k.nome == campo; });
     if (c == te.campi.end()) dice(true, "il campo di chi gioca non è sulla carta");
     else if (c->nostro != noi) dice(true, "il campo di chi gioca è dall'altra parte del fronte");
-    if (!da_terra && (fuori(p) || p.z < 150)) dice(true, "chi gioca comincia fuori dalla carta, o troppo basso");
+    if (!da_terra && (fuori(p) || p.z - quota_vera(p.x, p.y) < 150)) dice(true, "chi gioca comincia fuori dalla carta, o troppo basso");
     if (carico != SENZA_BOMBE && (carico < 0 || carico >= static_cast<int>(carichi_di(aereo).size()))) dice(true, "quel carico di bombe non è del vostro aereo");
     if (razzi && !Scheda::carica(std::string(KOTS_DATI "/aerei/") + file_di(aereo) + ".toml").razzi.quanti) dice(false, "il vostro aereo non porta razzi: si parte senza");
     if (compagni && aereo_biposto(aereo)) dice(false, "chi vola un biposto è da solo: i compagni restano a terra");
@@ -497,8 +498,8 @@ std::vector<Scenario::Guasto> Scenario::guasti() const {
         const std::string n = "«" + v.nome + "»";
         for (int k = 0; k < i; ++k) if (voli[S(k)].nome == v.nome) dice(true, "due voli si chiamano tutti e due " + n, VOLO, i);
         if (v.nome.empty()) dice(true, "un volo non ha nome", VOLO, i);
-        if (fuori(v.p) || v.p.z < 150) dice(true, n + " comincia fuori dalla carta, o troppo basso", VOLO, i);
-        if (!c_era(v.aereo)) dice(false, n + ": quell'aereo arriva al fronte solo il " + data_scritta(arrivo_di(v.aereo)), VOLO, i);
+        if (fuori(v.p) || v.p.z - quota_vera(v.p.x, v.p.y) < 150) dice(true, n + " comincia fuori dalla carta, o troppo basso", VOLO, i);
+        if (!c_era(v.aereo)) dice(false, n + ": quell'aereo quel giorno non c'era, " + quando_c_era(v.aereo), VOLO, i);
         if (v.fa == Volo::Fa::rotta && v.rotta.empty()) dice(true, n + " segue una rotta, ma la rotta è vuota", VOLO, i);
         if (v.fa == Volo::Fa::caccia && aereo_grande(v.aereo)) dice(false, n + " va a caccia con un bombardiere", VOLO, i);
         if (v.fa == Volo::Fa::assalto && (v.di < 0 || v.di >= nr)) dice(true, n + " non sa che cosa mitragliare", VOLO, i);

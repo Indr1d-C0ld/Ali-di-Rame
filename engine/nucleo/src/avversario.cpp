@@ -134,7 +134,8 @@ Comandi Avversario::comanda(const Velivolo& io, const Velivolo& lui, Scena& s) {
     Comandi c;
     c.rubinetto = io.comandi.rubinetto, c.pompa = io.comandi.pompa, c.manetta = 1;
     auto diventa = [&](Fa f) { if (fa != f) fa = f, da = 0; };
-    const double terra = s.suolo.in(io.pos.x, io.pos.y).quota, alto = io.pos.z - terra;
+    const V3 poi = io.pos + io.vel * 2.5, dopo = io.pos + io.vel * 6;
+    const double terra = std::max({s.terra(io.pos), s.terra(poi), s.terra(dopo)}), alto = io.pos.z - terra;
     const bool spento = io.motore.grippato || io.motore.scollegato || !io.parti[static_cast<std::size_t>(io.id.motore)].attiva || io.motore.resa() < 0.2 || (io.motore.mancanza > 0.95 && io.motore.giri < 0.4 * io.motore.giri0 && da > 0.0);
     if (!io.comandabile()) {
         diventa(Fa::inerte);

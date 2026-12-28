@@ -19,12 +19,12 @@ void Scena::urti_in_campagna(std::vector<Ostacolo>& r, const Velivolo& x, std::v
             Quadro& q = campagna.in(i, j);
             for (const Pianta& p : q.piante) {
                 const double dx = p.p.x - x.pos.x, dy = p.p.y - x.pos.y, l = R + p.r;
-                if (p.h < x.pos.z - R || dx * dx + dy * dy > l * l) continue;
+                if (p.p.z + p.h < x.pos.z - R || dx * dx + dy * dy > l * l) continue;
                 ostacoli(p, r);
                 chi.resize(r.size(), {nullptr, p.tipo});
             }
             for (Cosa& c : q.case_) {
-                if (2 * c.semi.z + c.semi.y * FALDA < x.pos.z - R || std::hypot(c.pos.x - x.pos.x, c.pos.y - x.pos.y) > R + std::hypot(c.semi.x, c.semi.y)) continue;
+                if (c.pos.z + 2 * c.semi.z + c.semi.y * FALDA < x.pos.z - R || std::hypot(c.pos.x - x.pos.x, c.pos.y - x.pos.y) > R + std::hypot(c.semi.x, c.semi.y)) continue;
                 for (const Scatola& s : pareti(c)) r.push_back({s, tenuta(c.tipo) * (1 - 0.6 * c.rotta), 1});
                 chi.resize(r.size(), {&c, Verde::pioppo});
             }
@@ -90,7 +90,7 @@ void Scena::urti(std::vector<Velivolo>& nuovi) {
     // --- hangar, tende, baracche
     for (std::size_t a = 0; a < n; ++a) {
         Velivolo& x = corpi[a];
-        if (x.fermo || x.pos.z > 9 + x.raggio()) continue;
+        if (x.fermo || alto(x.pos) > 9 + x.raggio()) continue;
         gruppi(x.pos, 480, [&](std::vector<Cosa>& gruppo, bool&) {
             for (auto& o : gruppo) {
                 if (o.tipo == Arredo::telo || o.rotta > 0.95 || norma(o.pos - x.pos) > o.raggio() + o.semi.z + x.raggio()) continue;
@@ -120,7 +120,7 @@ void Scena::urti(std::vector<Velivolo>& nuovi) {
         static thread_local std::vector<std::pair<Cosa*, Verde>> chi;
         for (std::size_t a = 0; a < n; ++a) {
             Velivolo& x = corpi[a];
-            if (x.fermo || x.lontano || x.pos.z > 40 + x.raggio()) continue;
+            if (x.fermo || x.lontano || alto(x.pos) > 40 + x.raggio()) continue;
             davanti.clear(), chi.clear();
             urti_in_campagna(davanti, x, chi);
             for (std::size_t w = 0; w < davanti.size(); ++w) {

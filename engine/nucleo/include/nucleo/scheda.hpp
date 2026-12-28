@@ -13,13 +13,14 @@
 
 namespace kots {
 
-// Le nazioni nei dati: «italia», «gran_bretagna» e «austria_ungheria», scritte così in tutte le schede; ogni altra parola è un errore.
+// Le nazioni nei dati: «italia», «gran_bretagna», «austria_ungheria» e «germania», scritte così in tutte le schede; ogni altra parola è un errore.
 // Italiana vuol dire della nostra parte: in Veneto gli inglesi volano con noi
 inline bool e_italiana(const std::string& nazione) {
-    if (nazione != "italia" && nazione != "gran_bretagna" && nazione != "austria_ungheria") throw std::runtime_error("nazione sconosciuta: " + nazione);
-    return nazione != "austria_ungheria";
+    if (nazione != "italia" && nazione != "gran_bretagna" && nazione != "austria_ungheria" && nazione != "germania") throw std::runtime_error("nazione sconosciuta: " + nazione);
+    return nazione != "austria_ungheria" && nazione != "germania";
 }
 inline bool e_britannica(const std::string& nazione) { return nazione == "gran_bretagna"; }
+inline bool e_tedesca(const std::string& nazione) { return nazione == "germania"; }
 
 struct SchedaAla {
     double semiapertura = 4, corda = 1.2, semicentro = 0.4, montante_y = 2.7, x_attacco = 0.8, z = 0, diedro = 0, incidenza = 2;
@@ -136,10 +137,12 @@ struct Scheda {
         double z_pilota = 0;                             // quanto siede più su degli altri, dove i fianchi sono alti
         double y_pilota = 0;                             // quanto siede a sinistra, se i piloti sono due
         std::vector<Sezione> sezioni;                    // dal muso alla coda; vuoto: quelle dello stile
+        bool tondo = false;                              // il guscio di compensato dell'Albatros D.V: sezione ellittica, timone tondo, pinna ventrale tagliata a 45°
     } fusoliera{};
     struct {
         double x, z_asse, semicarreggiata, raggio_ruota, corsa, discesa_rottura, z_pattino;
         double x_prua = 0, z_prua = 0, raggio_prua = 0;  // le ruote davanti, che servono a non capottare
+        double artiglio = 0;       // il freno a uncino in mezzo all'asse: quanta parte del peso trattiene sull'erba, 0 non c'è
     } carrello{};
     // Le due travi che reggono la coda, coi motori in punta. In mezzo resta la navicella, che finisce a x_navicella
     struct { bool ci_sono = false; double y = 0, x_muso = 0, x_giunto = 0, z = 0, semilarghezza = 0, semialtezza = 0, z_coda = 0, semilarghezza_coda = 0, semialtezza_coda = 0, x_navicella = 0; } travi{};
@@ -182,7 +185,7 @@ struct Scheda {
     Scheda al(int giorno) const;       // com'era quel giorno: lo stesso aereo, prima e dopo le modifiche dei parchi
     double z_vetro() const { return (biposto() ? 0.61 : fusoliera.stile == "aviatik" ? 0.66 : fusoliera.stile == "spad" || fusoliera.stile == "phonix" ? 0.62 : fusoliera.stile == "camel" ? 0.64 : fusoliera.stile == "sva" ? 0.65 : 0.58) + fusoliera.z_pilota; }      // il piede del parabrezza
     bool spad13() const { return fusoliera.stile == "spad" && motore.riduzione != 1; }      // lo SPAD col motore a riduttore
-    bool compensato() const { return fusoliera.stile == "compensato" || fusoliera.stile == "aviatik" || fusoliera.stile == "ufag" || fusoliera.stile == "phonix" || fusoliera.stile == "phonix_c" || fusoliera.stile == "pomilio" || fusoliera.stile == "sva"; }      // la fusoliera è rivestita di legno, non di tela
+    bool compensato() const { return fusoliera.stile == "compensato" || fusoliera.stile == "aviatik" || fusoliera.stile == "ufag" || fusoliera.stile == "phonix" || fusoliera.stile == "phonix_c" || fusoliera.stile == "pomilio" || fusoliera.stile == "sva" || fusoliera.stile == "dfw"; }      // la fusoliera è rivestita di legno, non di tela
     bool biposto() const { return fusoliera.x_osservatore != 0; }      // c'è chi osserva e spara: biposto o più
     double presa_alettoni() const { return superiore.presa_alettone + (inferiore.alettoni && !grande() ? inferiore.presa_alettone : 0.0); }      // tutti insieme: dice quanta ala storta c'è dietro una certa barra
     bool grande() const { return travi.ci_sono; }

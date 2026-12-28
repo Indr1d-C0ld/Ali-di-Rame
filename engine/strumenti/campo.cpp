@@ -105,7 +105,7 @@ int main(int n, char** a) {
             using F = Avieri::Fase;
             if (ist > 0 && !chiesto && z.t > 2.0) chiesto = true, s.avieri.contatto();
             if (s.avieri.fase == F::gira) { v.comandi.manetta = s.avieri.da < 4 ? 0.35 : s.avieri.da < 7 ? 1.0 : 0.25, v.comandi.beccheggio = 1; if (s.avieri.da > 9) s.avieri.via_i_tacchi(); }
-            if (s.avieri.fase == F::liberi || (s.avieri.fase == F::via_tacchi && s.avieri.da > 2.2)) { static Automatico pil; v.comandi = pil.decolla(v, b.prua(), 0); }
+            if (s.avieri.fase == F::liberi || (s.avieri.fase == F::via_tacchi && s.avieri.da > 2.2)) { static Automatico pil; v.comandi = pil.decolla(v, b.prua(), b.quota); }
         });
         const auto& v = s.z.corpi[0];
         const V3 f = unita([&] { V3 q = v.q.ruota({1, 0, 0}); q.z = 0; return q; }()), l{-f.y, f.x, 0};

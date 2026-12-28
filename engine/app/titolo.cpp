@@ -21,7 +21,7 @@ namespace {
 std::size_t S(int i) { return static_cast<std::size_t>(i); }
 constexpr Rettangolo TELO{28, 150, 288, 352};
 constexpr int PASSO_RIGA = 28;
-const char* const OGGI[]{"hanriot_hd1", "spad7", "sopwith_camel", "nieuport11", "spad13", "albatros_d3_oef153", "phonix_d1", "aviatik_d1"};
+const char* const OGGI[]{"hanriot_hd1", "spad7", "sopwith_camel", "nieuport11", "spad13", "albatros_d3_oef153", "phonix_d1", "aviatik_d1", "albatros_d5"};
 void testo(Tela& t, const Carattere& c, int x, int y, const std::string& s, std::uint8_t col, Allinea a = Allinea::sinistra) { c.disegna(t, x, y, s, col, a); }
 }  // namespace
 

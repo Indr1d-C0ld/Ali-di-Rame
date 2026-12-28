@@ -197,7 +197,7 @@ void Sortita::attorno(Scena& z) {
         prossima_granata_ = z.t - ogni * std::log(std::max(1e-3, z.caso.uniforme()));
         // un punto della linea che si possa vedere da qui, e poi di qua o di là
         const V3 c = io.pos + V3{z.caso.uniforme(-6500, 6500), z.caso.uniforme(-6500, 6500), 0};
-        if (const double d = ordine.linea.dal(c.x, c.y); std::abs(d) < 3800 && piano(c, io.pos) > 500 && z.caso.uniforme() < 1.3 - std::abs(d) / 3800) z.granata({c.x, c.y, 0}, z.caso.uniforme() < 0.75 ? 0.75 : 5.5);      // da campagna, qualche volta un medio calibro
+        if (const double d = ordine.linea.dal(c.x, c.y); std::abs(d) < 3800 && piano(c, io.pos) > 500 && z.caso.uniforme() < 1.3 - std::abs(d) / 3800) z.granata(z.giu(c), z.caso.uniforme() < 0.75 ? 0.75 : 5.5);      // da campagna, qualche volta un medio calibro
     }
     if (z.t < guarda_) return;
     guarda_ = z.t + 2;
@@ -353,7 +353,7 @@ Intervento Sortita::racconta(const Scena& z) const {
         Pilota o = z.osservatore_di(v.numero);
         V3 dove_p = v.pos, dove_o = v.pos;
         const bool fuori_p = saltato(z, v.numero, 0, &dove_p), fuori_o = saltato(z, v.numero, 1, &dove_o);
-        if (!v.a_terra && !v.comandabile() && v.pos.z > 60) p.vivo &= fuori_p, o.vivo &= fuori_o;           // cade ancora mentre noi andiamo a scrivere: non c'è scampo
+        if (!v.a_terra && !v.comandabile() && z.alto(v.pos) > 60) p.vivo &= fuori_p, o.vivo &= fuori_o;           // cade ancora mentre noi andiamo a scrivere: non c'è scampo
         const bool perso = perduto && (v.rottame || !v.a_terra || v.pezzi_attivi() < 60 || !p.vivo);
         if (perso && da >= 0) {
             const bool di_la = ordine.linea.nostra(v.pos.x, v.pos.y) == alleato;      // caduto a casa sua: chi l'ha preso ha solo la sua parola

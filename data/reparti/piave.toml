@@ -1,6 +1,7 @@
 # I reparti che volavano fra l'Altopiano e il mare, dal 10 novembre 1917 al 4 novembre 1918, e i piloti che le fonti nominano.
 # Fonti: docs/ricerca/09_assi_gradi_tattiche.md (caccia, piloti, ritmi), 10_aerei_equipaggi.md (tipi), 11_reparti_ricognizione_bombardamento.md (gli altri reparti, vittorie al 9 novembre 1917).
-# Mancano, e si dice: le squadriglie tedesche (fino a marzo 1918), quelle francesi, i reparti di Marina, chi volava solo sul Trentino occidentale o dal Bresciano.
+#        46_reparti_tedeschi.md (i tedeschi, fino a marzo 1918).
+# Mancano, e si dice: le squadriglie francesi, i reparti di Marina, chi volava solo sul Trentino occidentale o dal Bresciano.
 
 # --- i tipi. vel: km/h, massima vicino a terra. forza: quanto vale in un combattimento fra caccia, 1 = Hanriot [S]. dietro: la difesa di chi siede dietro [S]. modello: la scheda, se si può già costruire
 [tipi]
@@ -25,15 +26,15 @@ aviatik_d1 = { nome = "Aviatik (Berg) D.I", vel = 190, forza = 1.00, modello = "
 brandenburg_c1 = { nome = "Brandenburg C.I", vel = 160, dietro = 0.50, posti = 2, modello = "brandenburg_c1" }
 brandenburg_c1_notte = { nome = "Brandenburg C.I notturno", vel = 155, dietro = 0.45, posti = 2, kg = 200, notte = true, modello = "brandenburg_c1_notte" }
 ufag_c1 = { nome = "UFAG C.I", vel = 190, dietro = 0.50, posti = 2, modello = "ufag_c1" }
+albatros_d5 = { nome = "Albatros D.V", vel = 178, forza = 0.96, modello = "albatros_d5" }
+dfw_c5 = { nome = "DFW C.V", vel = 160, dietro = 0.60, posti = 2, modello = "dfw_c5" }
+aeg_g4 = { nome = "AEG G.IV", vel = 160, dietro = 0.60, posti = 3, kg = 300, notte = true }      # il 26 dicembre volò di giorno, e ne cadde uno [F]; di regola di notte [S]
 phonix_c1 = { nome = "Phönix C.I", vel = 175, dietro = 0.62, posti = 2, modello = "phonix_c1" }      # senza deriva, chi sta dietro spara quasi dappertutto [F]
 
 # --- i campi che la carta del teatro non ha ancora. Posizioni dei paesi, a memoria [S]
 [campi]
 "S. Pietro in Gu" = [45.608, 11.672]
-"Sovizzo" = [45.527, 11.447]
-"Castelgomberto" = [45.586, 11.397]
 "Isola di Carturo" = [45.570, 11.712]
-"Nove di Bassano" = [45.723, 11.682]
 "Quinto di Treviso" = [45.645, 12.165]
 "Grossa" = [45.545, 11.640]
 "Padova" = [45.396, 11.848]
@@ -43,11 +44,6 @@ phonix_c1 = { nome = "Phönix C.I", vel = 175, dietro = 0.62, posti = 2, modello
 "Limbraga" = [45.677, 12.268]
 "Arquà Petrarca" = [45.270, 11.718]
 "Tessera" = [45.505, 12.330]
-"Pergine" = [46.062, 11.238]
-"Romagnano" = [46.010, 11.105]
-"Ospedaletto" = [46.045, 11.555]
-"Grigno" = [46.016, 11.630]
-"Santa Giustina" = [46.083, 12.043]
 "Aviano" = [46.032, 12.596]
 "Portogruaro" = [45.795, 12.830]
 "Torresella" = [45.812, 12.880]
@@ -70,7 +66,7 @@ mare = [[45.531, 12.735], [45.667, 12.512]]
 piave = [[45.667, 12.512], [45.775, 12.345]]
 montello = [[45.775, 12.345], [45.862, 12.020]]
 grappa = [[45.862, 12.020], [45.872, 11.765]]
-altopiano = [[45.872, 11.765], [45.858, 11.550]]
+altopiano = [[45.872, 11.765], [45.826, 11.365]]
 
 # --- i reparti. voli: decolli al giorno in media sull'anno. settore: dove lavora di solito
 # caccia italiani: 4,4 al giorno la 70ª, 8 la 76ª [F]; gli altri 5 [S]
@@ -872,3 +868,132 @@ voli = 0.6
 campi = [["1918-04-01", "La Comina"]]
 aerei = [["1918-04-01", "brandenburg_c1_notte"]]
 comando = [["1918-04-01", "Guth"]]
+
+# --- i tedeschi della 14ª Armata, dal dossier 46. Restano fino a marzo 1918, poi tornano sul fronte occidentale.
+# Date dei campi: quelle della Jasta 31 [F-d]; S. Fior per la 1 da dicembre [F]; il resto è [S]. Quanti piloti e quanti voli: [S], sulla misura delle Flik. Il D.III, che volavano accanto al D.V, non è costruito: qui sono tutti D.V.
+[[reparto]]
+sigla = "J1"
+nome = "Jasta 1"
+parte = "de"
+compito = "caccia"
+settore = "piave"
+piloti = 12
+voli = 4.0
+fine = "1918-03-25"
+campi = [["1917-11-15", "Aviano"], ["1917-12-01", "S. Fior"]]
+aerei = [["1917-11-15", "albatros_d5"]]
+comando = [["1917-11-15", "Deindl"], ["1917-11-20", "Kummetz"], ["1918-01-12", "Armbrecht"]]
+[[reparto]]
+sigla = "J31"
+nome = "Jasta 31"
+parte = "de"
+compito = "caccia"
+settore = "grappa"
+piloti = 12
+voli = 4.0
+fine = "1918-03-07"                       # sul fronte occidentale dal 7 marzo [F]; per un'altra fonte a S. Fior fino al 13 [F-d]
+campi = [["1917-11-15", "Aviano"], ["1917-11-19", "S. Giacomo di Veglia"], ["1918-01-03", "S. Fior"]]
+aerei = [["1917-11-15", "albatros_d5"]]
+comando = [["1917-11-15", "Zech"]]
+[[reparto]]
+sigla = "J39"
+nome = "Jasta 39"
+parte = "de"
+compito = "caccia"
+settore = "montello"
+piloti = 12
+voli = 4.5
+fine = "1918-03-25"                       # «marzo» [F]; il giorno è [S]
+campi = [["1917-11-12", "S. Giacomo di Veglia"], ["1918-01-03", "S. Fior"]]
+aerei = [["1917-11-12", "albatros_d5"]]
+comando = [["1917-11-12", "Raben"], ["1917-11-17", "von Kerssenbrock"], ["1917-12-04", "Loeser"]]
+[[reparto]]
+sigla = "FA2"
+nome = "FA 2"
+parte = "de"
+compito = "ricognizione"
+settore = "montello"
+piloti = 6
+voli = 1.2
+fine = "1918-03-10"                       # [S]
+campi = [["1917-11-15", "S. Giacomo di Veglia"]]
+aerei = [["1917-11-15", "dfw_c5"]]
+[[reparto]]
+sigla = "FA14"
+nome = "FA 14"
+parte = "de"
+compito = "ricognizione"
+settore = "montello"
+piloti = 6
+voli = 1.2
+fine = "1918-03-10"                       # [S]
+campi = [["1917-11-12", "Godega"]]
+aerei = [["1917-11-12", "dfw_c5"]]
+[[reparto]]
+sigla = "FA17"
+nome = "FA 17"
+parte = "de"
+compito = "ricognizione"
+settore = "grappa"
+piloti = 6
+voli = 1.2
+fine = "1918-03-10"                       # [S]
+campi = [["1917-11-15", "S. Giacomo di Veglia"]]
+aerei = [["1917-11-15", "dfw_c5"]]
+[[reparto]]
+sigla = "FA39"
+nome = "FA 39"
+parte = "de"
+compito = "ricognizione"
+settore = "grappa"
+piloti = 6
+voli = 1.2
+fine = "1918-03-10"                       # [S]
+campi = [["1917-11-15", "Godega"]]
+aerei = [["1917-11-15", "dfw_c5"]]
+[[reparto]]
+sigla = "FA204"
+nome = "FA(A) 204"
+parte = "de"
+compito = "ricognizione"
+settore = "piave"
+piloti = 6
+voli = 1.2
+fine = "1918-03-15"                       # fra metà febbraio e metà marzo [C]
+campi = [["1917-11-10", "Motta di Livenza"]]
+aerei = [["1917-11-10", "dfw_c5"]]
+comando = [["1918-01-10", "Wolff"]]
+[[reparto]]
+sigla = "FA219"
+nome = "FA(A) 219"
+parte = "de"
+compito = "ricognizione"
+settore = "montello"
+piloti = 6
+voli = 1.2
+fine = "1918-03-10"                       # [S]
+campi = [["1917-11-15", "San Vendemiano"]]
+aerei = [["1917-11-15", "dfw_c5"]]
+[[reparto]]
+sigla = "FA232"
+nome = "FA(A) 232"
+parte = "de"
+compito = "ricognizione"
+settore = "montello"
+piloti = 6
+voli = 1.2
+fine = "1918-03-10"                       # [S]
+campi = [["1917-11-15", "San Vendemiano"]]
+aerei = [["1917-11-15", "dfw_c5"]]
+[[reparto]]
+sigla = "B4"
+nome = "Bogohl 4"
+parte = "de"
+compito = "bombardamento"
+settore = "montello"
+piloti = 9
+voli = 0.6
+fine = "1918-03-25"                       # prima del 19 aprile [C]; il campo è [S], «nella zona di Pordenone» [F]
+campi = [["1917-12-08", "Aviano"]]
+aerei = [["1917-12-08", "aeg_g4"]]
+comando = [["1917-12-08", "Ziegler"]]

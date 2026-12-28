@@ -203,7 +203,7 @@ TEST_CASE("comandi: ogni mattina ogni settore ha il suo, dalle due parti, e sceg
 
 TEST_CASE("comandi: un deposito portato a casa sulle lastre diventa un bersaglio, e qualcuno ci va") {
     int presi = 0, voluti = 0, prove = 0, colpiti = 0;
-    for (int seme : {1918, 7, 42, 1, 2, 3, 4, 5}) {
+    for (int seme : {1918, 7, 42, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14}) {
         const int g = giorno_di(1918, 5, 4);
         Fronte a(static_cast<std::uint64_t>(seme));
         a.porta(g, 10);

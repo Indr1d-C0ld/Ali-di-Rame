@@ -34,7 +34,7 @@ public:
     V3 mano(int l) const { return ora_[static_cast<std::size_t>(l)].p; }
 
 private:
-    bool revelli_;
+    bool revelli_, parabellum_;
     double v0_ = 640;
     Modello m_;                    // ogni triangolo sa in `chi` che pezzo mobile è
     CorpoInCabina corpo_;

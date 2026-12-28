@@ -185,7 +185,7 @@ void Fronte::comincia(Mondo& m) const {
         const Schieramento& sc = Schieramento::piave();
         Persona p = sc.inventa(seme_ + 41, sc.reparto(i ? "51J" : "78a"), 400, true, false);
         p.id = VOI_ALLEATI + i, p.nome = "Voi", p.vita.clear(), p.stato = Stato::atteso, p.grado = i ? 6 : 7, p.prima = "cavalleria", p.nata = giorno_di(1896, 3, 4) + 97 * i, p.esperienza = 0.3;
-        if (io_.c_e && (io_.parte == Bandiera::austriaca) == (i == 1)) p.nome = io_.nome, p.dove = io_.dove, p.prima = io_.prima, p.parte = io_.parte, p.grado = io_.grado, p.lingua = i ? "tedesco" : p.lingua;
+        if (io_.c_e && !alleata(io_.parte) == (i == 1)) p.nome = io_.nome, p.dove = io_.dove, p.prima = io_.prima, p.parte = io_.parte, p.grado = io_.grado, p.lingua = i ? "tedesco" : p.lingua;
         aggiungi(m, std::move(p));
     }
 }
@@ -284,7 +284,7 @@ void Fronte::alba(Mondo& m, int g) const {
     if (g % 7 == 0)
         for (auto& p : m.gente) {
             if (p.stato != Stato::attivo || p.vera || p.id >= VOI_ALLEATI) continue;
-            const int mesi = (g - p.arrivo) / 30, tetto = p.parte == Bandiera::italiana ? (p.ufficiale() ? 8 : 5) : p.parte == Bandiera::britannica ? (p.ufficiale() ? 3 : 0) : p.ufficiale() ? 7 : 4;
+            const int mesi = (g - p.arrivo) / 30, tetto = p.parte == Bandiera::italiana ? (p.ufficiale() ? 8 : 5) : p.parte == Bandiera::britannica ? (p.ufficiale() ? 3 : 0) : p.parte == Bandiera::tedesca ? (p.ufficiale() ? 5 : 2) : p.ufficiale() ? 7 : 4;
             const double merito = 0.16 * p.conto.riconosciute + p.conto.voli / 110.0 + mesi / 9.0;
             if (p.grado < tetto && merito > 0.75 && dado(k, 0.035 * merito)) ++p.grado, riga(p, "Promosso " + p.titolo() + "."), evento(m, {g, 6, Notizia::Che::promosso, p.id, -1, {}, 0, false, false, 1, p.nome + " è promosso " + p.titolo() + "."});
         }
@@ -410,7 +410,7 @@ std::vector<Uscita> Fronte::piano(const Mondo& m, int g) const {
     };
     auto metti = [&](Uscita q) { q.id = g * 1000 + static_cast<int>(u.size()), u.push_back(std::move(q)); };
     // il punto di lavoro: un metro a caso del settore, a una certa profondità di là dalla linea di chi parte
-    auto punto_ = [&](const Reparto& r, double metro, double oltre) { return m.terra.linea.punto(metro, r.parte == Bandiera::austriaca ? -oltre : oltre); };
+    auto punto_ = [&](const Reparto& r, double metro, double oltre) { return m.terra.linea.punto(metro, alleata(r.parte) ? oltre : -oltre); };
     auto da_colpire = [&](V3 p, Impiego che, bool noi) -> V3 {
         if (che != Impiego::tiro)
             for (std::size_t i = 0; i < passaggi().size(); ++i) if (passaggi()[i].nostro != noi && guerra::su(m.terra, static_cast<int>(i), g, 6) && piano_(passaggi()[i].p, p) < 4500) return passaggi()[i].p;
@@ -625,7 +625,7 @@ void Fronte::perde(Mondo& m, Persona& q, int g, double ora, V3 p, Stato come, in
 // Chiedere una vittoria e vedersela riconoscere sono due cose. Servono testimoni; di là dalla linea è più difficile; ogni parte ha le sue regole [F 09 §4.2, §4.3]
 void Fronte::vittoria(Mondo& m, Persona& chi, const Persona* vinto, int g, double ora, V3 p, bool certa, bool vista_da_terra, Casuale& k) const {
     ++chi.conto.chieste, ++m.conti[g].chieste[alleata(chi.parte) ? 0 : 1];
-    const double si = certa ? (vista_da_terra ? 0.96 : 0.62) : chi.parte == Bandiera::austriaca ? 0.42 : chi.parte == Bandiera::britannica ? 0.80 : 0.20;
+    const double si = certa ? (vista_da_terra ? 0.96 : 0.62) : chi.parte == Bandiera::austriaca ? 0.42 : chi.parte == Bandiera::britannica ? 0.80 : chi.parte == Bandiera::tedesca ? 0.45 : 0.20;
     if (!dado(k, si)) return;
     const int prima = chi.vittorie();
     chi.vince(g);
@@ -636,7 +636,8 @@ void Fronte::vittoria(Mondo& m, Persona& chi, const Persona* vinto, int g, doubl
     struct Premio { Bandiera parte; int n; bool ufficiale; const char* nome; };
     static constexpr Premio PREMI[]{{Bandiera::italiana, 2, false, "medaglia di bronzo"}, {Bandiera::italiana, 5, false, "medaglia d'argento"}, {Bandiera::italiana, 10, false, "seconda medaglia d'argento"}, {Bandiera::italiana, 18, false, "medaglia d'oro"},
         {Bandiera::britannica, 4, true, "Military Cross"}, {Bandiera::britannica, 9, true, "barretta alla Military Cross"}, {Bandiera::britannica, 15, true, "Distinguished Service Order"},
-        {Bandiera::austriaca, 1, false, "medaglia di bronzo al valore"}, {Bandiera::austriaca, 3, false, "medaglia d'argento di 2ª classe"}, {Bandiera::austriaca, 5, false, "medaglia d'argento di 1ª classe"}, {Bandiera::austriaca, 9, false, "medaglia d'oro al valore"}};
+        {Bandiera::austriaca, 1, false, "medaglia di bronzo al valore"}, {Bandiera::austriaca, 3, false, "medaglia d'argento di 2ª classe"}, {Bandiera::austriaca, 5, false, "medaglia d'argento di 1ª classe"}, {Bandiera::austriaca, 9, false, "medaglia d'oro al valore"},
+        {Bandiera::tedesca, 1, false, "croce di ferro di 2ª classe"}, {Bandiera::tedesca, 3, false, "croce di ferro di 1ª classe"}, {Bandiera::tedesca, 8, true, "croce di cavaliere di Hohenzollern con le spade"}};
     for (const auto& q : PREMI)
         if (q.parte == chi.parte && prima < q.n && dopo >= q.n && (!q.ufficiale || chi.ufficiale())) {
             chi.medaglie += (chi.medaglie.empty() ? "" : ", ") + std::string(q.nome), chi.vita.push_back({g, "Riceve la " + std::string(q.nome) + "."});
@@ -661,7 +662,7 @@ void Fronte::sorpassi(Mondo& m, const Persona& chi, int g, double ora, V3 p) {
         if (v == prima && v > 0) ++passati, ultimo = !ultimo || (q.vera && !ultimo->vera) ? &q : ultimo;
     }
     auto di = [&](int peso, std::string s, const Persona* altro) { evento(m, {g, ora, Notizia::Che::classifica, chi.id, altro ? altro->id : -1, p, 0, false, voi, peso, std::move(s)}); };
-    static const char* const SUOI[]{"gli italiani", "i britannici", "gli austro-ungarici"};
+    static const char* const SUOI[]{"gli italiani", "i britannici", "gli austro-ungarici", "i tedeschi"};
     const std::string n = std::to_string(ora_ne_ha) + " vittorie";
     if (ora_ne_ha >= 5 && in_testa && ora_ne_ha > primo_ && prima <= primo_) return di(3, chi.nome + " è solo in testa a tutti i piloti del fronte: " + n + ", una più di " + in_testa->cognome() + ".", in_testa);
     if (ora_ne_ha >= 5 && in_testa && ora_ne_ha == primo_) return di(2, chi.nome + " raggiunge " + in_testa->cognome() + " in testa a tutti: " + n + ".", in_testa);
@@ -1297,7 +1298,7 @@ std::vector<Orma> Fronte::segni(double ora, V3 dove) const {
         const double corre = std::abs(l.avanti_a(qui)) > 9000 ? 0.3 : 1;              // chi insegue non scava: poche buche, sulle strade
         for (int i = 0; i < static_cast<int>(320 * corre); ++i) {
             const double m = qui + k.uniforme(-3800, 3800);
-            if (m < 500 || m > 109000 || l.ferma_a(m)) continue;
+            if (m < 500 || m > Teatro::piave().fronte.n.back().s - 1000 || l.ferma_a(m)) continue;
             const V3 p = l.punto(m, k.uniforme(-420, 420) + k.uniforme(-260, 260));
             Orma o;
             o.che = i % 23 ? Orma::Che::buca : Orma::Che::rogo, o.giorno = visto_.giorno - 1, o.ora = k.uniforme(4, 20), o.p = {p.x, p.y, 0}, o.r = i % 23 ? k.uniforme(0.8, 2.6) : k.uniforme(4, 9);
@@ -1375,7 +1376,7 @@ std::string Fronte::ieri(bool breve) const {
     auto n = [](int k, const char* uno, const char* tanti) { return (k == 1 ? std::string("un ") + uno : std::to_string(k) + " " + tanti); };
     std::string s = "Ieri sul fronte: " + n(b.voli, "volo", "voli") + ", " + (b.scontri ? n(b.scontri, "combattimento", "combattimenti") : "nessun combattimento") + ".";
     if (b.alleati_giu + b.imperiali_giu == 0) return s + " Tutti tornati." + sotto;
-    return s + " Perduti: alleati " + std::to_string(b.alleati_giu) + ", austro-ungarici " + std::to_string(b.imperiali_giu) + "." + sotto;
+    return s + " Perduti: alleati " + std::to_string(b.alleati_giu) + (g < giorno_di(1918, 3, 25) ? ", austro-ungarici e tedeschi " : ", austro-ungarici ") + std::to_string(b.imperiali_giu) + "." + sotto;
 }
 
 static std::ofstream in_coda(const std::string& percorso, std::uint64_t seme) {

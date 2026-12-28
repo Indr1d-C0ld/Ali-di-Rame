@@ -46,9 +46,9 @@ Giro giro(const char* chi, const char* casa, const Meteo& m) {
                 if (av.fase == F::gira && av.da > 6 && v.motore.calore > (v.motore.rotativo ? 0.07 : 0.10)) av.via_i_tacchi();
                 if (av.fase == F::via_tacchi && av.da > 2.2) stato = 1, p0 = v.pos;
             } else if (stato == 1) {
-                v.comandi = p.decolla(v, b.prua(), 0);
-                if (g.corsa == 0 && !v.a_terra && v.pos.z > 3) g.corsa = norma(v.pos - p0);
-                if (p.in_volo(v, 0)) stato = 2, g.vola = true;
+                v.comandi = p.decolla(v, b.prua(), b.quota);
+                if (g.corsa == 0 && !v.a_terra && v.pos.z > b.quota + 3) g.corsa = norma(v.pos - p0);
+                if (p.in_volo(v, b.quota)) stato = 2, g.vola = true;
             } else v.comandi = p.rientra(v, b);
         });
         g.fermo = stato == 2 && p.tratto() == 3 && v.a_terra && norma(v.vel) < 0.5;
@@ -82,6 +82,8 @@ TEST_CASE("campo: il Phönix mette in moto, decolla da S. Pietro in Campo e ci t
 TEST_CASE("campo: il Camel mette in moto, decolla da Grossa e ci torna intero") { va_e_torna("sopwith_camel", "Grossa", Meteo::sereno()); }
 TEST_CASE("campo: il Pomilio mette in moto, decolla da Marcon e ci torna intero") { va_e_torna("pomilio_pe", "Marcon", Meteo::sereno(), 420); }
 TEST_CASE("campo: l'R.E.8 mette in moto, decolla da Istrana e ci torna intero") { va_e_torna("re8", "Istrana", Meteo::sereno(), 420); }
+TEST_CASE("campo: l'Albatros D.V mette in moto, decolla da S. Fior e ci torna intero") { va_e_torna("albatros_d5", "S. Fior", Meteo::sereno(), 380); }
+TEST_CASE("campo: il DFW mette in moto, decolla da Motta di Livenza e ci torna intero") { va_e_torna("dfw_c5", "Motta di Livenza", Meteo::sereno(), 420); }
 TEST_CASE("campo: lo SVA 5 mette in moto, decolla da S. Pelagio e ci torna intero") { va_e_torna("sva5", "S. Pelagio", Meteo::sereno(), 420); }
 TEST_CASE("campo: ogni aereo, da freddo, prende al primo lancio o ai successivi, e nessun motorista finisce nell'elica") {
     int quanti = 0;

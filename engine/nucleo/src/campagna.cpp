@@ -34,6 +34,38 @@ double strada_bianca(double X, double Y) {   // tracciati torti, che si interrom
     return std::min(trama(X / 2600, Y / 1800, 87) > 0.40 ? std::abs(x) : 1e9, trama(X / 1800 + 9, Y / 2600, 88) > 0.44 ? std::abs(y) : 1e9);
 }
 bool bosco_fitto(double X, double Y) { return trama(X / 260, Y / 260, 258) > 0.40; }
+Versante versante(double X, double Y, double quota, double ripido) {      // le quote sono sopra la pianura: il limite del bosco, a 1.700–1.800 metri sul mare, sta un centinaio più in basso [S]
+    if (quota < 4) return Versante::coltivo;
+    if (ripido < 0.075 && quota < 620) {              // si ara dov'è piano per davvero, non in cima a un dosso
+        const Rilievo& r = Rilievo::piave();
+        double m = 0;
+        for (const auto& [a, b] : {std::pair{220.0, 0.0}, {-220.0, 0.0}, {0.0, 220.0}, {0.0, -220.0}}) m = std::max(m, std::abs(r.quota(X + a, Y + b) - quota));
+        if (m < 26) return Versante::coltivo;
+    }
+    const double n = trama(X / 210, Y / 210, 258), g = trama(X / 1300, Y / 1300, 259);
+    if (ripido > 1.05 + 0.7 * (n - 0.5)) return Versante::roccia;
+    if (quota > 2050 + 500 * (g - 0.5)) return ripido > 0.62 + 0.5 * (n - 0.5) ? Versante::roccia : n > 0.62 ? Versante::prato : Versante::ghiaione;
+    if (quota > 1620 + 420 * (g - 0.5) + 120 * (n - 0.5)) return ripido > 0.85 ? Versante::ghiaione : Versante::prato;
+    return n > 0.60 - 0.42 * std::min(1.0, ripido / 0.55) + 0.22 * (g - 0.5) ? Versante::bosco : Versante::prato;
+}
+Versante versante(double X, double Y) {
+    const Rilievo& r = Rilievo::piave();
+    const double q = r.quota(X, Y);
+    return q < 4 ? Versante::coltivo : versante(X, Y, q, r.ripido(X, Y));
+}
+
+// Le fondamenta seguono l'angolo più basso; dov'è troppo ripido non si costruisce
+static bool posa(Cosa& c) {
+    double giu = 1e9, su = -1e9;
+    for (int k = 0; k < 4; ++k) {
+        const V3 q = c.pos + c.asse() * (k & 1 ? c.semi.x : -c.semi.x) + c.fianco() * (k & 2 ? c.semi.y : -c.semi.y);
+        const double z = quota_vera(q.x, q.y);
+        giu = std::min(giu, z), su = std::max(su, z);
+    }
+    c.pos.z = giu;
+    return su - giu < 5.5;
+}
+double abeti(double X, double Y, double quota) { return std::clamp(liscio(380, 1050, quota) * 0.95 + 1.1 * (trama(X / 420, Y / 420, 266) - 0.5) * liscio(150, 500, quota), 0.0, 1.0); }
 
 // --- cascinali
 Cascina Cascina::in(int i, int j) {
@@ -43,7 +75,7 @@ Cascina Cascina::in(int i, int j) {
     const double X = 300 + 850.0 * i + 300 * (grana(i, j, 841) - 0.5), Y = 200 + 650.0 * j + 220 * (grana(i, j, 842) - 0.5);
     c.aia = {X, Y, 0};
     const Teatro::Qui t = Teatro::piave().qui(X, Y);
-    if (t.fiume < 95 || t.strada < 60 || t.ferro < 60 || t.area >= 0 || t.campo >= 0 || (t.paese >= 0 && t.paese_d < 1.4) || strada_bianca(X, Y) < 48 || dal_campo(X, Y) < SGOMBRO) return c;
+    if (t.fiume < 95 || t.strada < 60 || t.ferro < 60 || t.area >= 0 || t.campo >= 0 || (t.paese >= 0 && t.paese_d < 1.4) || versante(X, Y) != Versante::coltivo || strada_bianca(X, Y) < 48 || dal_campo(X, Y) < SGOMBRO) return c;
     c.c_e = true;
     const Appezzamento a = Appezzamento::in(X, Y);
     c.cx = a.cx, c.sx = a.sx;
@@ -53,6 +85,7 @@ Cascina Cascina::in(int i, int j) {
         Cosa& o = c.case_[n];
         o.pos = {X + x * c.cx - y * c.sx, Y + x * c.sx + y * c.cx, 0}, o.prua = g + giro, o.semi = semi, o.seme = static_cast<std::uint32_t>(q * 65535) * 7u + static_cast<std::uint32_t>(n);
         o.foggia = n == 0 ? Cosa::Foggia::casa : n == 1 ? Cosa::Foggia::stalla : Cosa::Foggia::rustico;
+        posa(o);
         o.tipo = fr < 900 || (fr < 2600 && grana(i * 3 + n, j, 844) < 0.70) ? Arredo::rudere : Arredo::casa;
     };
     metti(0, -6, 14.5, 0, {7.2 + 2.0 * grana(i, j, 845), 4.1, 2.9 + 0.5 * grana(i, j, 846)});       // la casa, a mezzogiorno
@@ -159,13 +192,13 @@ bool Borgo::casa(int a, int b, int n, Cosa& c) const {
     if (q.fiume < 9 || q.ferro < 9 || (q.strada < 9.5 && !p->laguna) || q.campo >= 0 || (acqua_grande(q) && !p->laguna)) return false;
     const double g = std::atan2(sx, cx), storta = r.lungo ? std::atan(-11.0 / 120 * std::cos(u / 120)) : -std::atan(-14.0 / 95 * std::cos(v / 95));
     c = {};
-    c.pos = {X, Y, 0}, c.prua = g + storta + (r.lungo ? 0 : PI / 2), c.seme = static_cast<std::uint32_t>(k * 65535) * 16u + static_cast<std::uint32_t>(n);
+    c.prua = g + storta + (r.lungo ? 0 : PI / 2), c.pos = {X, Y, 0}, c.seme = static_cast<std::uint32_t>(k * 65535) * 16u + static_cast<std::uint32_t>(n);
     const double piani = grana(a * 5 + n, b * 9 + 2, seme + 2), mezza = r.lungo ? (r.u1 - r.u0) / 2 : (r.v1 - r.v0) / 2, lato = r.lungo ? (r.v1 - r.v0) / 2 : (r.u1 - r.u0) / 2;
     c.semi = {mezza - 0.25, lato, piani < 0.30 ? 2.6 : piani < 0.82 ? 3.3 : 4.6};
     c.tipo = p->rovina && k < 0.85 ? Arredo::rudere : Arredo::casa;
     if (n == 10) c.semi = {11.5, 5.7, 5.0}, c.foggia = Cosa::Foggia::chiesa, c.tipo = p->rovina ? Arredo::rudere : Arredo::casa;
     if (n == 11) c.semi = {2.4, 2.4, p->rovina ? 5.5 + 4 * piani : 12.5 + 5.0 * piani}, c.tipo = Arredo::campanile, c.rotta = p->rovina ? 0.5 : 0.0;   // nelle rovine: mozzato dai cannoni
-    return true;
+    return posa(c);
 }
 
 bool Campagna::in_paese(const Teatro::Qui& q, double X, double Y) { return q.paese >= 0 && q.paese_d < 0.86 + 0.45 * (trama(X / 170, Y / 170, 199) - 0.35); }
@@ -198,8 +231,17 @@ Quadro Campagna::genera(int i, int j, bool minuti) {
             if (const Cascina c = Cascina::in(a, b); c.c_e)
                 for (const Cosa& o : c.case_) if (dentro(o.pos.x, o.pos.y)) r.case_.push_back(o);
         }
+    // --- le malghe
+    if (const double z = quota_vera(xm, ym); z > 650 && z < 1650 && grana(i, j, 291) < 0.06) {
+        Cosa o;
+        const double X = xm + 40 * (grana(i, j, 292) - 0.5), Y = ym + 40 * (grana(i, j, 293) - 0.5);
+        o.pos = {X, Y, 0}, o.prua = PI * grana(i, j, 294), o.semi = {8.0 + 3 * grana(i, j, 295), 4.2, 1.7}, o.seme = static_cast<std::uint32_t>(grana(i, j, 296) * 65535), o.foggia = Cosa::Foggia::stalla;
+        const Teatro::Qui q = te.qui(X, Y);
+        o.tipo = std::abs(q.fronte) < 2600 ? Arredo::rudere : Arredo::casa;
+        if (versante(X, Y) == Versante::prato && q.fiume > 40 && q.strada > 14 && q.ferro > 20 && q.campo < 0 && !in_paese(q, X, Y) && campo > SGOMBRO && posa(o) && quota_vera(X, Y) - o.pos.z < 1.6) r.case_.push_back(o);
+    }
     auto pianta = [&](Verde t, double X, double Y, double raggio, double alta, double verso) {
-        r.piante.push_back({{X, Y, 0}, raggio, alta, verso, t, static_cast<std::uint32_t>(caso_di(X, Y, 850) * 65535)});
+        r.piante.push_back({{X, Y, quota_vera(X, Y)}, raggio, alta, verso, t, static_cast<std::uint32_t>(caso_di(X, Y, 850) * 65535)});
     };
     // --- pioppi cipressini lungo le strade maestre, uno ogni undici metri per lato; al fronte, tronchi
     if (campo > SGOMBRO)
@@ -214,7 +256,7 @@ Quadro Campagna::genera(int i, int j, bool minuti) {
                         if (!dentro(X, Y)) continue;
                         const double h = caso_di(X, Y, 851), g = caso_di(X, Y, 852);
                         const Teatro::Qui q = te.qui(X, Y);
-                        if (h < 0.10 || in_paese(q, X, Y) || q.fiume < 12 || q.strada < 7 || q.ferro < 6 || acqua_grande(q)) continue;
+                        if (h < 0.10 || versante(X, Y) != Versante::coltivo || dal_campo(X, Y) < 340 || in_paese(q, X, Y) || q.fiume < 12 || q.strada < 7 || q.ferro < 6 || acqua_grande(q)) continue;
                         const double fr = std::abs(q.fronte);
                         if (fr < 2200 && g < 1.15 - fr / 2200) {
                             if (g < 0.75) pianta(Verde::tronco, X, Y, 0.28, 2.5 + 6.5 * h, 0);
@@ -224,7 +266,7 @@ Quadro Campagna::genera(int i, int j, bool minuti) {
     if (!minuti) return r;
     // --- il resto: solo da vicino
     auto libera = [&](const Teatro::Qui& q, double X, double Y) {
-        return !in_paese(q, X, Y) && q.fiume > 10 && q.strada > 12 && q.ferro > 5 && q.campo < 0 && !acqua_grande(q) && strada_bianca(X, Y) > 5 && (q.area < 100 || (!te.boschi[static_cast<std::size_t>(q.area - 100)].monte && !bosco_fitto(X, Y)));
+        return !in_paese(q, X, Y) && q.fiume > 10 && q.strada > 12 && q.ferro > 5 && q.campo < 0 && !acqua_grande(q) && strada_bianca(X, Y) > 5 && versante(X, Y) == Versante::coltivo && (q.area < 100 || (!te.boschi[static_cast<std::size_t>(q.area - 100)].monte && !bosco_fitto(X, Y)));
     };
     auto cascina = [&](double X, double Y) { const Cascina c = Cascina::presso(X, Y); return c.c_e ? c.distanza(X, Y) : 1e9; };
     for (int by = static_cast<int>(std::floor(y0 / 900)); by <= static_cast<int>(std::floor((y1 - 1e-6) / 900)); ++by)
@@ -273,20 +315,37 @@ Quadro Campagna::genera(int i, int j, bool minuti) {
         }
     // il bosco dei colli: un albero per ogni chioma dipinta
     const Teatro::Qui qm = te.qui(xm, ym);
-    if (qm.area >= 100 || te.qui(x0, y0).area >= 100 || te.qui(x1, y1).area >= 100 || te.qui(x0, y1).area >= 100 || te.qui(x1, y0).area >= 100)
+    const auto alta = [](double X, double Y) { return quota_vera(X, Y) >= 4; };
+    if (alta(xm, ym) || alta(x0, y0) || alta(x1, y1) || alta(x0, y1) || alta(x1, y0) || qm.area >= 100 || te.qui(x0, y0).area >= 100 || te.qui(x1, y1).area >= 100 || te.qui(x0, y1).area >= 100 || te.qui(x1, y0).area >= 100)
         for (int b = static_cast<int>(std::floor(y0 / 6.5)) - 1; b <= static_cast<int>(std::floor(y1 / 6.5)); ++b)
             for (int a = static_cast<int>(std::floor(x0 / 6.5)) - 1; a <= static_cast<int>(std::floor(x1 / 6.5)); ++a) {
                 const double X = (a + 0.2 + 0.6 * grana(a, b, 262)) * 6.5, Y = (b + 0.2 + 0.6 * grana(a, b, 263)) * 6.5;
-                if (!dentro(X, Y) || !bosco_fitto(X, Y)) continue;
+                if (!dentro(X, Y)) continue;
+                const Versante ve = versante(X, Y);
+                if (ve != Versante::bosco && (ve != Versante::coltivo || !bosco_fitto(X, Y))) continue;
                 const Teatro::Qui q = te.qui(X, Y);
-                if (q.area < 100 || q.fiume < 6 || q.strada < 8 || q.ferro < 6 || q.campo >= 0 || in_paese(q, X, Y) || dal_campo(X, Y) < 420) continue;   // attorno a un campo si taglia
-                const auto& s = te.boschi[static_cast<std::size_t>(q.area - 100)];
-                if (s.monte || (s.colle > 300 && s.nome == "MONTELLO" && std::abs(std::remainder(X + 0.12 * Y, 610)) < 6)) continue;
+                if ((q.area < 100 && ve != Versante::bosco) || q.fiume < 6 || q.strada < 8 || q.ferro < 6 || q.campo >= 0 || in_paese(q, X, Y) || dal_campo(X, Y) < 420) continue;   // attorno a un campo si taglia
+                if (const auto* s = q.area < 100 ? nullptr : &te.boschi[static_cast<std::size_t>(q.area - 100)]; s && (s->colle > 300 && s->nome == "MONTELLO" && std::abs(std::remainder(X + 0.12 * Y, 610)) < 6)) continue;
                 const double w = grana(a, b, 264), fr = std::abs(q.fronte);
                 if (fr < 1500 && w < 0.8 - fr / 2000) {
                     if (w > 0.35) pianta(Verde::tronco, X, Y, 0.22, 2 + 7 * grana(a, b, 265), 0);
-                } else pianta(Verde::bosco, X, Y, 2.7 + 1.9 * grana(a, b, 261), 8 + 5 * w, 0);
+                } else if (grana(a, b, 267) < abeti(X, Y, quota_vera(X, Y))) pianta(Verde::abete, X, Y, 2.3 + 1.1 * grana(a, b, 261), 13 + 9 * w, 0);
+                else pianta(Verde::bosco, X, Y, 2.7 + 1.9 * grana(a, b, 261), 8 + 5 * w, 0);
             }
+    // i pascoli: abeti da soli, macchie di mugo in alto, e qualche malga di sassi dov'è in piano
+    if (alta(xm, ym) || alta(x0, y0) || alta(x1, y1) || alta(x0, y1) || alta(x1, y0)) {
+        for (int b = static_cast<int>(std::floor(y0 / 23)); b <= static_cast<int>(std::floor(y1 / 23)); ++b)
+            for (int a = static_cast<int>(std::floor(x0 / 23)); a <= static_cast<int>(std::floor(x1 / 23)); ++a) {
+                const double w = grana(a, b, 281), X = (a + grana(a, b, 282)) * 23, Y = (b + grana(a, b, 283)) * 23, z = quota_vera(X, Y);
+                if (z < 300 || !dentro(X, Y) || w > 0.05 + 0.40 * liscio(0.42, 0.62, trama(X / 160, Y / 160, 284)) || versante(X, Y) != Versante::prato) continue;
+                const Teatro::Qui q = te.qui(X, Y);
+                if (q.strada < 8 || q.ferro < 6 || q.fiume < 8 || q.campo >= 0 || in_paese(q, X, Y) || dal_campo(X, Y) < 420) continue;
+                const double h = grana(a, b, 285);
+                if (std::abs(q.fronte) < 1500) { if (h < 0.5) pianta(Verde::tronco, X, Y, 0.18, 1.5 + 5 * h, 0); }
+                else if (z > 1450) pianta(Verde::salice, X, Y, 1.0 + 1.3 * h, 0.8 + 1.1 * h, 0);
+                else pianta(Verde::abete, X, Y, 1.6 + 1.5 * h, 6 + 11 * h, 0);
+            }
+    }
     // salici e ontani: sulle isole del greto e sulle rive
     if (qm.fiume < 190)
         for (int b = static_cast<int>(std::floor(y0 / 9)); b <= static_cast<int>(std::floor(y1 / 9)); ++b)
@@ -341,6 +400,7 @@ void ostacoli(const Pianta& p, std::vector<Ostacolo>& r) {   // [S] tronchi e ra
         case Verde::pioppo: box(p.h * 0.45, {0.22, 0.22, p.h * 0.45}, 4.5e4, 1), box(p.h * 0.56, {p.r * 0.8, p.r * 0.8, p.h * 0.40}, 3.0e3, 0.25); break;
         case Verde::tronco: box(p.h / 2, {p.r, p.r, p.h / 2}, 3.5e4, 1); break;
         case Verde::bosco: box(p.h * 0.35, {0.18, 0.18, p.h * 0.35}, 3.5e4, 1), box(p.h * 0.66, {p.r * 0.75, p.r * 0.75, p.h * 0.27}, 3.0e3, 0.25); break;
+        case Verde::abete: box(p.h * 0.45, {0.20, 0.20, p.h * 0.45}, 4.0e4, 1), box(p.h * 0.45, {p.r * 0.6, p.r * 0.6, p.h * 0.33}, 2.8e3, 0.25); break;
         case Verde::gelso: box(p.h * 0.3, {0.16, 0.16, p.h * 0.3}, 2.4e4, 1), box(p.h * 0.65, {p.r * 0.75, p.r * 0.75, p.h * 0.28}, 2.4e3, 0.25); break;
         case Verde::salice: box(p.h * 0.5, {p.r * 0.7, p.r * 0.7, p.h * 0.42}, 2.0e3, 0.2); break;
         case Verde::siepe: box(p.h / 2, {p.r, 0.7, p.h / 2}, 1.8e3, 0.2); break;

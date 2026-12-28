@@ -13,8 +13,9 @@
 
 namespace kots {
 
-enum class Bandiera : std::uint8_t { italiana, britannica, austriaca };
-inline bool alleata(Bandiera p) { return p != Bandiera::austriaca; }
+enum class Bandiera : std::uint8_t { italiana, britannica, austriaca, tedesca };      // i tedeschi restano fino a marzo del 1918: fra loro non si fa carriera
+inline constexpr int BANDIERE = 4;
+inline bool alleata(Bandiera p) { return p == Bandiera::italiana || p == Bandiera::britannica; }
 const char* nome_di(Bandiera p);
 
 enum class Stato : std::uint8_t { atteso, attivo, licenza, ferito, prigioniero, disperso, caduto, congedo };

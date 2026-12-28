@@ -124,7 +124,7 @@ public:
     };
     const Bollettino& bollettino(int giorno) const;
     std::string ieri(bool breve = false) const;                         // il giorno prima, in due righe, per chi firma gli ordini
-    struct Totali { int voli[3]{}, scontri[3]{}, persi[3]{}, morti[3]{}, riconosciute[3]{}, incidenti[3]{}; };
+    struct Totali { int voli[BANDIERE]{}, scontri[BANDIERE]{}, persi[BANDIERE]{}, morti[BANDIERE]{}, riconosciute[BANDIERE]{}, incidenti[BANDIERE]{}; };
     Totali totali() const;
     std::uint64_t seme() const { return seme_; }
     bool storico = false;                             // vero: chi è documentato segue il suo destino vero

@@ -14,7 +14,7 @@ struct Linee;
 struct Caso;
 
 struct Linea {
-    static constexpr int NODI = 111;                   // uno ogni chilometro, dalla foce all'Altopiano
+    static constexpr int NODI = 160;                   // uno ogni chilometro, dalla foce alla Zugna; quelli oltre il capo della linea restano senza uso
     static constexpr double PASSO = 1000;
     std::array<float, NODI> avanti{};                  // m
     bool mossa() const;

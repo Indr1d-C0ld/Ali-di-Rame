@@ -32,9 +32,32 @@ struct Cosino {                    // una forma pronta da disegnare; `o` è il s
 struct Tocco { Rampa r = PRATO; double l = 0.5, t = 1e18; bool cotto = false; };   // t in ingresso: oltre non si vede. cotto: un punto su quattro più rosso
 
 // --- le foglie
+// L'abete: un cono a palchi. Le punte dei rami bucano il profilo, sotto ogni palco c'è buio
+bool abete(const Cosino& k, V3 d, V3 o, V3 sole, Tocco& q) {
+    const double H = 2 * k.semi.z, m = k.semi.x / H, zc = k.semi.z - o.z, m2 = m * m;       // raggio = m · (cima − z)
+    const double a = d.x * d.x + d.y * d.y - m2 * d.z * d.z, b = o.x * d.x + o.y * d.y + m2 * zc * d.z, c = o.x * o.x + o.y * o.y - m2 * zc * zc, disc = b * b - a * c;
+    if (disc < 0 || std::abs(a) < 1e-9) return false;
+    const double r = std::sqrt(disc), t1 = (-b - r) / a, t2 = (-b + r) / a;
+    const double seme = (k.seme & 1023) * 0.37;
+    for (double t : {std::min(t1, t2), std::max(t1, t2)}) {
+        if (t < 0.2 || t >= q.t) continue;
+        const V3 P = o + d * t;
+        if (P.z > k.semi.z || P.z < -k.semi.z) continue;
+        const double R = std::max(0.05, m * (k.semi.z - P.z)), nx = P.x / R, ny = P.y / R, giro = std::abs(nx) > std::abs(ny) ? ny + (nx > 0 ? 3 : 0) : nx + (ny > 0 ? 6 : 9);
+        const double n1 = k.mpp < 0.5 ? trama(giro * 1.9 + seme, P.z * 0.9, 961) : 0.5, n2 = k.mpp < 0.12 ? trama_fitta(giro * 6 * std::max(0.4, R) + seme, P.z * 3.2, 962) : 0.5;
+        const double palco = (k.semi.z - P.z) / (0.55 + 0.05 * H) + 0.9 * n1, f = palco - std::floor(palco);      // 0 appena sotto un palco, 1 sulle punte
+        const double taglio = std::abs(d.x * nx + d.y * ny) / std::sqrt(d.x * d.x + d.y * d.y + 1e-12);           // 0 sul profilo
+        if (k.mpp < 0.5 && taglio < 0.62 * (1 - f) * (0.4 + 0.9 * n2)) continue;
+        q.t = t, q.r = PRATO;
+        q.l = 0.05 + 0.26 * std::max(0.0, nx * sole.x * 0.9 + ny * sole.y * 0.9 + 0.35 * sole.z) + 0.15 * (f - 0.5) + 0.16 * (n1 - 0.5) + 0.26 * (n2 - 0.5);
+        return true;
+    }
+    return false;
+}
 bool foglie(const Cosino& k, V3 d, V3 o, V3 sole, Tocco& q) {   // d: raggio, o: occhio, nei suoi assi e in metri
     const V3 i{1 / k.semi.x, 1 / k.semi.y, 1 / k.semi.z}, D{d.x * i.x, d.y * i.y, d.z * i.z}, O{o.x * i.x, o.y * i.y, o.z * i.z};
     const double a = punto(D, D), b = punto(O, D), c = punto(O, O), orlo = c - b * b / a;   // quanto il raggio passa lontano dal centro, al quadrato
+    if (k.verde == Verde::abete) return abete(k, d, o, sole, q);
     if (orlo >= 1) return false;
     const double t = (-b - std::sqrt((1 - orlo) * a)) / a;
     if (t < 0.2 || t >= q.t) return false;
@@ -68,7 +91,7 @@ bool foglie(const Cosino& k, V3 d, V3 o, V3 sole, Tocco& q) {   // d: raggio, o:
         case Verde::salice: q.r = GRIGIOVERDE, q.l += 0.12; break;
         case Verde::gelso: q.l += 0.08; break;
         case Verde::vite: q.l += 0.10; break;
-        case Verde::bosco: case Verde::siepe: case Verde::tronco: break;
+        case Verde::bosco: case Verde::siepe: case Verde::tronco: case Verde::abete: break;
     }
     // l'autunno comincia: qualche ramo ingiallito, le viti rosse
     if (nudo) {
@@ -359,16 +382,18 @@ void Pittore::campagna(const Campagna* viva, bool ombre) {
     const int W = t_.larghezza(), H = t_.altezza();
     const V3 e = o_.pos, A = o_.q.ruota({1, 0, 0}), B = o_.q.ruota({0, 1, 0}), C = o_.q.ruota({0, 0, 1});
     const double lontano = std::min(2700.0, visibile * 0.8);
-    if (e.z > lontano || e.x < te.ovest - 3000 || e.x > te.est + 3000 || e.y < te.sud - 3000 || e.y > te.nord + 3000) return;
+    const Rilievo& ril = Rilievo::piave();
+    const double sopra = std::max(0.0, e.z - ril.attorno(e.x, e.y, lontano));       // sopra la terra più alta che c'è a tiro
+    if (sopra > lontano || e.x < te.ovest - 3000 || e.x > te.est + 3000 || e.y < te.sud - 3000 || e.y > te.nord + 3000) return;
     Trama::comune(), TramaFitta::comune();
     // --- quali quadri si vedono
-    const double raso = std::sqrt(lontano * lontano - e.z * e.z), lx = std::max(o_.cx, W - o_.cx) / o_.f, ly = std::max(o_.cy, H - o_.cy) / o_.f;
+    const double raso = std::sqrt(lontano * lontano - sopra * sopra), lx = std::max(o_.cx, W - o_.cx) / o_.f, ly = std::max(o_.cy, H - o_.cy) / o_.f;
     struct Q { int i, j; bool minuti; const Quadro* q; };
     std::vector<Q> qui;
     for (int j = Campagna::quadro(e.y - raso); j <= Campagna::quadro(e.y + raso); ++j)
         for (int i = Campagna::quadro(e.x - raso); i <= Campagna::quadro(e.x + raso); ++i) {
-            const V3 m{(i + 0.5) * Campagna::LATO - e.x, (j + 0.5) * Campagna::LATO - e.y, 8 - e.z};
-            constexpr double R = Campagna::LATO * 0.7072 + 22;
+            const V3 m{(i + 0.5) * Campagna::LATO - e.x, (j + 0.5) * Campagna::LATO - e.y, 8 - e.z + ril.quota((i + 0.5) * Campagna::LATO, (j + 0.5) * Campagna::LATO)};
+            const double R = Campagna::LATO * 0.7072 * (1 + ril.ripido((i + 0.5) * Campagna::LATO, (j + 0.5) * Campagna::LATO)) + 22;
             const double z = punto(m, A), d = norma(m);
             if (d > lontano + R || z < -R || std::abs(punto(m, B)) > std::max(0.0, z) * lx + R * std::sqrt(1 + lx * lx) || std::abs(punto(m, C)) > std::max(0.0, z) * ly + R * std::sqrt(1 + ly * ly)) continue;
             qui.push_back({i, j, d < 900 + R, nullptr});
@@ -429,7 +454,7 @@ void Pittore::campagna(const Campagna* viva, bool ombre) {
         for (const Pianta& p : q.q->piante) {
             const V3 r = p.p - e;
             const double d2 = r.x * r.x + r.y * r.y + r.z * r.z;
-            static constexpr double PORTATA[]{2700, 1500, 900, 620, 340, 540, 800};   // pioppo, tronco, gelso, siepe, vite, bosco, salice
+            static constexpr double PORTATA[]{2700, 1500, 900, 620, 340, 540, 800, 620};   // pioppo, tronco, gelso, siepe, vite, bosco, salice, abete
             const double L = std::min(PORTATA[static_cast<std::size_t>(p.tipo)], lontano);
             if (d2 > L * L) continue;
             const double d = std::sqrt(d2), cresce = p.tipo == Verde::pioppo ? 1.0 : liscio(L, 0.80 * L, d), h = p.h * cresce;
@@ -452,6 +477,7 @@ void Pittore::campagna(const Campagna* viva, bool ombre) {
                 case Verde::pioppo: fusto(0.24, h * 0.2), chioma(h * 0.55, {raggio, raggio, h * 0.45}); break;
                 case Verde::tronco: fusto(p.r, h); break;
                 case Verde::bosco: fusto(0.20, h * 0.5), chioma(h * 0.66, {raggio, raggio, h * 0.36}); break;
+                case Verde::abete: fusto(0.17, h * 0.16), chioma(h * 0.55, {raggio, raggio, h * 0.45}); break;
                 case Verde::gelso: fusto(0.19, h * 0.45), chioma(h * 0.66, {raggio, raggio, h * 0.36}); break;
                 case Verde::salice: chioma(h * 0.5, {raggio, raggio, h * 0.5}); break;
                 case Verde::siepe: k.c = std::cos(p.verso), k.s = std::sin(p.verso), chioma(h * 0.46, {p.r, 0.95, h * 0.54}); break;
@@ -533,8 +559,16 @@ void Pittore::campagna(const Campagna* viva, bool ombre) {
                     for (int x = r.x0; x <= r.x1; ++x) {
                         if (scurito_[i0 + S(x)] || chi_[i0 + S(x)] || z_[i0 + S(x)] == COPERTO) continue;
                         const V3 d = v + passo * (x - r.x0);
-                        if (d.z > -1e-5) continue;
-                        const double t = f.base / d.z, X = d.x * t, Y = d.y * t;
+                        double X, Y;
+                        if (const double zv = static_cast<double>(z_[i0 + S(x)]); zv < 9000) {      // la terra è lì davvero: si torna, lungo il sole, all'altezza del piede
+                            const double k_ = (d.z * zv - f.base) / sole_.z;
+                            if (std::abs(k_ * sole_.z) > 60) continue;
+                            X = d.x * zv - sole_.x * k_, Y = d.y * zv - sole_.y * k_;
+                        } else {
+                            if (d.z > -1e-5) continue;
+                            const double t = f.base / d.z;
+                            X = d.x * t, Y = d.y * t;
+                        }
                         const V3 p = f.dentro({X - f.o.x, Y - f.o.y, 0});
                         if (!ripara(f, p, s, [&] { return f.mpp < 0.6 ? trama((e.x + X) * 0.7, (e.y + Y) * 0.7, 891) : 0.5; })) continue;
                         scurito_[i0 + S(x)] = 1, riga[x] = scuro(riga[x], 2);

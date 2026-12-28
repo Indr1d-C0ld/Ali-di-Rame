@@ -1,0 +1,246 @@
+# DFW C.V(Av), ricognitore tedesco costruito dall'Aviatik, lotto 3800-3999/17. Fonti: docs/ricerca/46_reparti_tedeschi.md §3 e §7
+# L'origine è al 35% della corda. Apertura, corda, intervallo, lunghezza e superficie sono [F]; di un disegno quotato non disponiamo, e il resto delle misure è [S] su quelle
+nome = "DFW C.V"
+sigla = "DFW"
+nazione = "germania"
+
+[storia]
+vmax_kmh = 155.0                          # a mille metri [F]
+salita = [[1000.0, 240.0], [2000.0, 524.0], [3000.0, 900.0], [4000.0, 1500.0], [5000.0, 2400.0]]   # mille e cinquemila [F], il resto [F-d]
+tangenza = 5000.0                         # [F]
+
+[masse]                                   # vuoto 990, carico 1470 kg [F]; la divisione fra i pezzi è [S]
+motore = 370.0                            # Benz Bz.IV a secco [F]
+elica = 30.0
+cofano = 30.0
+castello = 40.0
+fusoliera = 115.0                         # tutta di compensato, su quattro correnti [F]
+ala_superiore = 105.0
+ala_inferiore = 85.0
+montanti = 22.0
+cavi = 12.0
+cabane = 12.0
+impennaggi = 28.0
+carrello = 50.0
+pattino = 5.0
+serbatoi = 28.0
+comandi = 18.0
+pilota = 80.0
+osservatore = 80.0
+arma = 11.5                               # la media fra LMG 08/15, 13 kg, e Parabellum, 9,5 [F]
+munizioni = 23.0                          # per arma: 1.250 colpi in tutto [C]
+equipaggiamento = 43.0
+benzina_l = 268.0                         # il rapporto britannico M119 sull'esemplare catturato [F-d]
+olio_l = 14.0
+acqua_l = 40.0
+
+[limiti]
+rottura_g = 5.6                           # [S]
+rottura_g_negativi = 2.8
+picchiata_rottura_kmh = 300.0             # [S]
+
+[profilo]
+pendenza = 5.6
+alfa0 = -4.2
+cl_max = 1.35                             # stallo a 72 km/h [C]
+cl_min = -0.80
+cd0 = 0.012
+cm0 = -0.075
+
+[ala_superiore]                           # due metà che s'incontrano sul castello a cavalletto [F]
+semiapertura = 6.635                      # [F]
+corda = 1.75                              # [F]
+semicentro = 0.42                         # [S]
+interno_y = 2.05                          # due campate [F]; dove stanno i montanti è [S]
+montante_y = 4.75
+x_attacco = 0.74                          # scalamento non trovato; 25 centimetri [S]
+z = 1.18                                  # 1,80 sopra la bassa [F]
+diedro = 1.5                              # c'è [F]; quanto è [S]
+incidenza = 2.6                           # [S]
+longheroni = [0.13, 0.66]                 # due, a cassone [F]; dove è [S]
+alettoni = true                           # solo qui, senza compenso [F]
+inizio_alettone = 4.05
+corda_alettone = 0.25
+festonata = true                          # il bordo d'uscita è un filo [F]
+passo_centine = 0.36
+piena = 1.003                             # con questo tornano i 41,5 m² [F]
+
+[ala_inferiore]
+semiapertura = 6.40                       # [F]
+corda = 1.75                              # [F]
+semicentro = 0.47
+interno_y = 2.05
+montante_y = 4.75
+x_attacco = 0.49
+z = -0.62
+diedro = 1.5
+incidenza = 2.6
+longheroni = [0.13, 0.66]
+alettoni = false
+festonata = true
+passo_centine = 0.36
+ellittica = true                          # le estremità basse sono ellittiche, quelle alte no [F]
+svaso = 1.10                              # curvo, alla radice, perché l'osservatore guardi giù [F]
+fondo_svaso = 0.22
+piena = 0.992
+
+[coda]                                    # stabilizzatore ed equilibratore a cuore, equilibratore compensato [F]; misure [S]
+x_stabilizzatore = -4.05
+z_stabilizzatore = 0.44
+semiapertura = 1.75
+corda_stabilizzatore = 1.00
+corda_equilibratore = 0.50
+incidenza = 0.0
+x_punta = -3.35
+x_deriva = -4.46
+altezza = 0.95
+corda_deriva = 0.80
+corda_timone = 0.55
+z_deriva = 0.36
+piena_deriva = 0.62                       # piccola: il rapporto britannico lo dice un po' incline alla vite [F-d]
+
+[fusoliera]                               # lunghezza in tutto 7,875 [F]
+stile = "dfw"
+x_muso = 2.08
+x_abitacolo = -0.35                       # il pilota sotto il piano centrale [F]
+x_osservatore = -1.88                     # dietro le ali [F]
+z_osservatore = 0.14
+z_pilota = 0.06
+x_posteriore = -2.40
+x_coda = -3.60
+x_fine = -4.86
+semilarghezza = 0.46
+semialtezza = 0.65
+resistenza_perforata = 0.85               # [S]
+sezioni = [                               # x, mezza larghezza, dorso, ventre, squadratura: fianchi piatti, spigoli raccordati, in coda una lama verticale [F]; i numeri sono [S]
+  [2.12, 0.25, 0.24, -0.26, 2.1],
+  [1.95, 0.34, 0.35, -0.40, 3.0],
+  [1.50, 0.42, 0.45, -0.56, 4.0],
+  [0.90, 0.45, 0.52, -0.64, 4.6],
+  [0.20, 0.46, 0.59, -0.67, 5.0],
+  [-0.36, 0.46, 0.66, -0.67, 5.0],
+  [-1.40, 0.45, 0.65, -0.63, 5.0],
+  [-2.40, 0.39, 0.58, -0.54, 5.0],
+  [-3.20, 0.27, 0.51, -0.39, 5.0],
+  [-4.20, 0.11, 0.45, -0.20, 4.6],
+  [-4.86, 0.022, 0.42, -0.05, 3.0],
+]
+
+[cabane]                                  # il castello a cavalletto [F]; misure [S]
+x_davanti = 0.62
+z_davanti = 0.50
+x_dietro = -0.36
+z_dietro = 0.60
+y = 0.40
+
+[carrello]                                # V di tubo, asse carenato [F]
+x = 0.42
+z_asse = -1.35
+semicarreggiata = 0.95
+raggio_ruota = 0.38
+corsa = 0.13
+discesa_rottura = 3.6
+z_pattino = -0.85                         # [S]: 9 gradi a terra; con 12 o 15 le ali restano in stallo per tutta la corsa, e col vento di fianco una cade
+x_pattino = -4.52
+gamba_davanti = 0.44
+gamba_dietro = -0.86
+artiglio = 0.30                           # il freno ad artiglio in mezzo all'asse, comandato da una leva in cabina [F]; quanto tiene è [S]
+
+[motore]
+tipo = "in_linea"
+nome = "Benz Bz.IV 200 CV"
+cilindri = 6
+cavalli = 220.0                           # 200 nominali, 228 al banco a 1400 giri [F]
+giri = 1400.0
+inerzia = 7.4                             # [S]
+x = 1.10
+raggio = 0.36
+lungo = 0.80
+diametro_elica = 2.90                     # 2,80 o 3,00 [F-d]
+rende = 0.77                              # [S]: tarata sulla salita
+stallo = 0.25
+consumo_kg_h = 62.0                       # 85 litri l'ora [F]
+olio_kg_h = 2.3
+
+[radiatore]                               # uno solo, sul bordo d'attacco del piano centrale, come sul 3955/17 [F-d]
+x = 0.84
+y = 0.0
+z = 1.20
+sx = 0.10
+sy = 0.40
+sz = 0.13
+
+[[serbatoi]]
+nome = "serbatoio principale"             # 209 litri, in pressione [F-d; S]
+x = 0.22
+y = 0.0
+z = -0.24
+sx = 0.26
+sy = 0.36
+sz = 0.32
+parte = 0.78
+pressione = true
+
+[[serbatoi]]
+nome = "serbatoio ausiliario"             # 59 litri [F-d]
+x = -0.72
+y = 0.0
+z = -0.47
+sx = 0.30
+sy = 0.34
+sz = 0.10
+parte = 0.22
+
+[bombe]
+nome = "quattro da 12,5 kg"               # carico leggero [F-d]
+quante = 4
+kg = 12.5
+x = -0.55                                 # sotto la fusoliera, vicino al baricentro: il punto è [S]
+y = 0.0
+z = -0.74
+tipo = "schegge"
+esplosivo = 0.18
+resistenza = 0.03
+nelle_prestazioni = false
+
+[[carichi]]
+nome = "otto da 12,5 kg"                  # cento chili in tutto [F]
+bombe = [[8, 12.5, "schegge", 0.18]]
+
+[[carichi]]
+nome = "due da 50 kg"                     # [C]
+bombe = [[2, 50.0, "mina", 0.45]]
+
+[[armi]]
+nome = "LMG 08/15"                        # una, sincronizzata, a destra della mezzeria [F]
+colpi = 500
+cadenza = 450.0
+v0 = 870.0
+massa_g = 10.0
+calibro_mm = 7.92
+giri_colpo = 3.0
+gelo = [-12, -34]
+x = 0.18
+y = -0.24
+z = 0.74
+sepolta = false
+cartucce = ["ordinaria", "ordinaria", "perforante", "ordinaria", "tracciante"]   # [S]
+
+[[armi]]
+nome = "Parabellum dell'osservatore"
+colpi = 750                               # tre tamburi [F-d]
+cadenza = 650.0                           # [F]
+v0 = 870.0
+massa_g = 10.0
+calibro_mm = 7.92
+gelo = [-12, -34]
+x = -1.88
+y = 0.0
+z = 0.86
+cerchio = 0.42                            # [S]
+mobile = true
+caricatore = 250                          # il nastro nel tamburo [F]
+cartucce = ["ordinaria", "ordinaria", "perforante", "ordinaria", "tracciante"]
+
+[aspetto]
+livrea = "dfw_204"

@@ -120,7 +120,7 @@ void FoglioDiCarico::premi(Tasto k) {
         case dietro: a.dietro = (a.dietro + (d < 0 ? 24 : 25)) / 25 * 25 + (d < 0 ? -25 : 0); break;
         case miscela: {
             int n = static_cast<int>(a.miscela);
-            do n = (n + d + 5) % 5; while (!ammesso(static_cast<Allestimento::Nastro>(n), o_.giorno, s_.nazione == "austria_ungheria"));
+            do n = (n + d + 5) % 5; while (!ammesso(static_cast<Allestimento::Nastro>(n), o_.giorno, !e_italiana(s_.nazione)));
             a.miscela = static_cast<Allestimento::Nastro>(n);
             break;
         }
@@ -213,7 +213,8 @@ void FoglioDiCarico::disegna(Tela& t) {
     for (int y = 0; y < ALTEZZA_TELA; ++y) std::memcpy(t.riga(y), tavolo_.riga(y), S(LARGHEZZA_TELA));
     const std::uint8_t ink = NERO.in(1), grigio = CUOIO.in(2), copia = CIELO.in(1), rosso = ROSSO.in(3), verde = VERDE.in(3);
     const int a = o_.aereo, x0 = FOGLIO.x + 24, x1 = FOGLIO.x + FOGLIO.w - 16, cx = FOGLIO.x + FOGLIO.w / 2;
-    testo(t, macchina_, cx, FOGLIO.y + 14, o_.reparto + ", campo di " + o_.casa, ink, Allinea::centro);
+    const std::string chi = o_.reparto + ", campo di " + o_.casa;
+    testo(t, macchina_.misura(chi) < FOGLIO.w - 24 ? macchina_ : medio_.misura(chi) < FOGLIO.w - 24 ? medio_ : piccolo_, cx, FOGLIO.y + 14, chi, ink, Allinea::centro);
     testo(t, titolo_, cx, FOGLIO.y + 34, "FOGLIO DI CARICO", aereo_britannico(a) ? CIELO.in(1) : aereo_nostro(a) ? VERDE.in(2) : GRIGIOAZZURRO.in(1), Allinea::centro);
     testo(t, macchina_, x0, FOGLIO.y + 72, s_.nome, ink), testo(t, macchina_, x1, FOGLIO.y + 72, o_.data, ink, Allinea::destra);
     t.linea_orizzontale(x0, x1, FOGLIO.y + 88, grigio), t.linea_orizzontale(x0, x1, FOGLIO.y + 90, grigio);

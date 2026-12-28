@@ -11,11 +11,12 @@ dati = [
   ["Valvole", "quattro per cilindro, ad aste e bilancieri", "F"],
 ]
 viste = [
+  { tipo = "aereo", che = "dfw_c5", come = "motore", testo = "Sul DFW C.V, il biposto tedesco." },
   { tipo = "aereo", che = "brandenburg_c1", come = "muso", testo = "Il muso del Brandenburg: il radiatore a blocco sta sopra il motore, ritto nel vento." },
   { tipo = "aereo", che = "brandenburg_c1", come = "moto", testo = "Il Benz si scalda. Invio per sentirlo." },
   { tipo = "danno", che = "brandenburg_c1", come = "olio", testo = "L'olio che esce sporca fianchi, impennaggi e uomini." },
 ]
-vedi = ["brandenburg_c1", "austro_daimler", "liquidi"]
+vedi = ["brandenburg_c1", "dfw_c5", "austro_daimler", "liquidi"]
 fonti = [
   "Wikipedia, Benz Bz.IV: en.wikipedia.org/wiki/Benz_Bz.IV",
   "Wikipedia, Hansa-Brandenburg C.I (da Grosz, Haddow e Schiemer): en.wikipedia.org/wiki/Hansa-Brandenburg_C.I",

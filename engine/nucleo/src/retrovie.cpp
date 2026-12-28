@@ -255,7 +255,7 @@ void Retrovia::monta(const Teatro& te, Campagna& camp) {
             }
             if (!trovato) return false;
         }
-        cose.push_back({t, q, prua + giro, semi, static_cast<std::uint32_t>(k.prossimo() >> 40)});
+        cose.push_back({t, a_terra(q), prua + giro, semi, static_cast<std::uint32_t>(k.prossimo() >> 40)});
         return true;
     };
     auto di_chi = [&] { auto& s = cose.back().seme; s = (s & ~(1u << 20)) | (nostra ? 0 : 1u << 20); };
@@ -296,7 +296,7 @@ void Retrovia::monta(const Teatro& te, Campagna& camp) {
                 const double v = da + passo * i + k.uniforme(-2, 2), u = k.uniforme(-3.5, 3.5);
                 metti(finta ? Arredo::fossa : Arredo::piazzola, u, v, k.uniforme(-0.06, 0.06), !finta && pesante ? V3{4.3, 4.1, 0.95} : V3{3.3, 3.3, 0.95}, true);
                 cose.back().pezzo = che, di_chi();
-                if (coperta) cose.push_back({Arredo::rete, qui(u, v), prua + k.uniforme(-0.1, 0.1), pesante ? V3{6.4, 5.4, 2.3} : V3{5.0, 4.6, 1.55}, static_cast<std::uint32_t>(k.prossimo() >> 40)});
+                if (coperta) cose.push_back({Arredo::rete, a_terra(qui(u, v)), prua + k.uniforme(-0.1, 0.1), pesante ? V3{6.4, 5.4, 2.3} : V3{5.0, 4.6, 1.55}, static_cast<std::uint32_t>(k.prossimo() >> 40)});
                 if (finta) continue;
                 if (!coperta || i % 2) pista(qui(u + 5.0, v), qui(u + 10.5, v + k.uniforme(-0.6, 0.6)), coperta ? 1.1 : 2.1);       // l'erba bruciata davanti alla bocca
                 const V3 q = qui(-14 + k.uniforme(-1.5, 1.5), v);

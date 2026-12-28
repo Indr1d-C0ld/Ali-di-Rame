@@ -19,13 +19,15 @@ D: Reparto britannico | 28 Squadron | F
 V: tempo |  | 25 dic. 1917: incursione britannica su un campo tedesco ¦ 26 dic., mattina: i tedeschi attaccano Istrana ¦ poche ore dopo: una seconda ondata ¦ a sera: da sei a undici attaccanti perduti | Un giorno e mezzo.
 V: campo | Istrana | linea | Il campo.
 V: aereo | hanriot_hd1 | volo | Gli Hanriot si alzarono da soli e in coppia, come riuscivano.
-R: istrana assi_italiani caporetto
+V: aereo | dfw_c5 | volo | I DFW arrivarono bassi, sotto i trecento metri.
+R: istrana dfw_c5 reparti_tedeschi assi_italiani caporetto
 F: istr
 # 
 Dopo un'incursione subita il giorno di Natale, l'aviazione tedesca in Italia decise di rispondere. La mattina dopo mandò i suoi biposto su Istrana, bassi e in gruppo sparso.
 Trovarono i caccia già pronti. Undici aerei non tornarono, dieci DFW e un bimotore AEG, dice la motivazione della medaglia data al gruppo italiano; altri conti si fermano a nove, o a sei. Fu una delle poche vittorie nette in un cielo dove di solito tutto finiva con un pareggio.
 # Un numero da non scrivere
 Sulle perdite italiane e britanniche le fonti non concordano, e qui non le riportiamo.
+Degli attaccanti perduti si conoscono per nome sei equipaggi: quattro della Abteilung 2, uno della (A) 219 e quello di un bimotore AEG.
 
 @@ solstizio | La battaglia del Solstizio | 15-23 GIUGNO 1918 | Storia | 30
 D: Reparti aerei italiani | 65 squadriglie e 9 sezioni | F
@@ -205,9 +207,9 @@ L'unità è la Fliegerkompanie, Flik in breve. Dal 1917 una lettera dopo il nume
 Erano poche e piccole. Una compagnia da caccia doveva avere diciotto aerei e non li ebbe mai; raramente aveva più di otto piloti.
 
 @@ fronte_vivo | L'albo e il fronte che va avanti | LA GUERRA DEGLI ALTRI, OGNI GIORNO | Storia | 85
-D: Reparti seguiti giorno per giorno | 66 | F
-D: Persone nominate dalle fonti | 75 piloti, più i comandanti | F
-D: Persone in un anno di guerra | circa 1.600 | C
+D: Reparti seguiti giorno per giorno | 82 | F
+D: Persone nominate dalle fonti | 97 piloti, più i comandanti | F
+D: Persone in un anno di guerra | circa 1.900 | C
 D: Primo e ultimo giorno | 10 novembre 1917, 4 novembre 1918 | F
 D: Si entra in scena a | 7,6 km da chi vola | S
 V: uomo | pilota_it | volto | Ognuno ha un volto, sempre lo stesso. È di fantasia, anche per chi è esistito davvero.
@@ -230,7 +232,7 @@ Sette tratti fanno di ognuno un pilota diverso: mira, mano, coraggio, prudenza, 
 Di serie è aperto: al 10 novembre 1917 c'è chi c'era davvero, poi decide questa guerra. Con F5, dall'albo aperto sulla scrivania, chi è nei libri segue invece il destino che ebbe.
 Vale anche per la linea: in giugno e in ottobre si muove, e a destino aperto non è detto che si muova come allora.
 # Che cosa manca
-Le compagnie tedesche, rimaste in Italia fino al marzo 1918, le squadriglie francesi e gli idrovolanti della marina non ci sono ancora. E molti voli stanno nell'albo ma non nel cielo, perché il loro aereo non ha ancora un modello.
+Le squadriglie francesi e gli idrovolanti della marina non ci sono ancora. E molti voli stanno nell'albo ma non nel cielo, perché il loro aereo non ha ancora un modello.
 
 @@ informatori | Gli informatori | CHI STAVA DI LÀ | Storia | 52
 D: De Carlo e Bottecchia, atterrati ad Aviano | notte del 31 maggio 1918 | F
@@ -401,3 +403,27 @@ Sulla carta la terra presa è a tratteggio. Le batterie travolte vengono prese, 
 A destino aperto la testa di ponte di giugno vive di passerelle e di granate. Chi le spezza la accorcia. Chi fa tacere i cannoni italiani la allarga, e può durare settimane. In ottobre si va più in fretta o più piano, ma non si torna indietro.
 # Quanto è vero
 Paesi e date vengono dalle fonti, che su qualche giorno non vanno d'accordo. Le profondità misurate in metri sono in parte mie. La linea cambia una volta al giorno, all'alba: quella vera si muoveva a ogni ora. Non c'è la striscia fra il vecchio e il nuovo Piave, che gli italiani ripresero ai primi di luglio.
+
+@@ reparti_tedeschi | I tedeschi in Italia | AUTUNNO 1917 - MARZO 1918 | Storia | 12
+D: Squadriglie da caccia | Jasta 1, 31 e 39 | F
+D: Ricognitori | sette Flieger-Abteilungen | F
+D: Bombardieri | gruppo 4, da dicembre | F
+D: Aerei all'arrivo | circa 100 | F
+D: Vittorie della Jasta 39 | 41 | F
+D: Vittorie della Jasta 31 | 14 | F
+D: L'armata è richiamata | 23 gennaio 1918 | F
+V: tempo |  | settembre 1917: i reparti arrivano fra Bled e Lubiana ¦ 24 ottobre: Caporetto ¦ novembre: i campi passano nella pianura veneta ¦ 26 dicembre: l'attacco a Istrana ¦ marzo 1918: gli ultimi ripartono per la Francia | Sei mesi.
+V: aereo | albatros_d5 | volo | L'Albatros D.V delle squadriglie da caccia.
+V: aereo | dfw_c5 | volo | Il DFW C.V dei ricognitori.
+V: campo | S. Fior | linea | San Fior, dove in inverno stavano i cacciatori.
+V: campo | Motta di Livenza | linea | Motta di Livenza, il campo della (A) 204, attaccato il giorno di Natale.
+R: albatros_d5 dfw_c5 caporetto natale_1917 reparti fronte_vivo
+F: jasta aero difesa istr mod
+# 
+Per Caporetto la Germania mandò un'armata, la quattordicesima, e con lei i suoi aviatori. Restarono finché ci fu da avanzare. Poi la Francia tornò a contare di più.
+# Chi erano
+La Jasta 39 fu la più fortunata: la comandava August Raben, e fra i suoi c'erano Wilhelm Hippert, Bernhard Ultsch e Ludwig Gaim. La Jasta 1 ebbe Hans Kummetz, caduto l'11 gennaio 1918 presso Conegliano. Alla Jasta 31 volava Alwin Thurm, caduto l'ultimo giorno del 1917 vicino ad Asolo.
+# Che cosa non sappiamo
+Di alcuni reparti si conosce il numero e poco altro. Nel gioco le Abteilungen 14, 39, (A) 219 e (A) 232 hanno un campo scelto da noi, e così il gruppo da bombardamento: sono stime. I nomi delle fonti ci sono; gli altri uomini sono inventati, e il loro foglio lo dice.
+# Nel simulatore
+Volano, combattono e contano nell'albo dal primo giorno fino a marzo. I bombardieri AEG del gruppo 4 si leggono nell'albo ma non si vedono in cielo: non hanno ancora un modello.

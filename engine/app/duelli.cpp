@@ -18,7 +18,7 @@ namespace {
 std::size_t S(int i) { return static_cast<std::size_t>(i); }
 constexpr Rettangolo LIBRO{12, 12, 574, 516}, PAGINA{598, 12, 350, 516}, FOTO{612, 58, 322, 136}, SCHIZZO{28, 334, 544, 164};
 constexpr int X0 = 28, X1 = 572, PRIMA = 70, PASSO_RIGA = 23, PX0 = 612, PX1 = 934, PRIMO_ASSO = 84, PASSO_ASSO = 15, ASSI_IN_VISTA = 20, SCONTRI_IN_VISTA = 11, VOCI_Y = 404;
-const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik D.I", "UFAG C.I", "SPAD VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5"};
+const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik D.I", "UFAG C.I", "SPAD VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5", "Albatros D.V", "DFW C.V"};
 static_assert(std::size(AEREO) == AEREI_IN_VOLO);
 const char* const VOCE[]{"il vostro aereo", "giorno", "comincia", "quota", "gregari per parte"};
 
@@ -101,7 +101,7 @@ void LibroDeiDuelli::sistema() {
         const Occasione& o = *std::max_element(a.quando.begin(), a.quando.end(), [](const auto& x, const auto& y) { return x.a - x.da < y.a - y.da; });
         s_.giorno = (o.da + o.a) / 2;
     }
-    auto va = [&](int k) { return !aereo_grande(k) && !aereo_notturno(k) && aereo_nostro(k) != aereo_nostro(occasione()->aereo) && arrivo_di(k) <= s_.giorno; };
+    auto va = [&](int k) { return !aereo_grande(k) && !aereo_notturno(k) && aereo_nostro(k) != aereo_nostro(occasione()->aereo) && in_servizio(k, s_.giorno); };
     if (va(s_.aereo)) return;
     for (int due = 0; due < 2; ++due)          // prima un caccia, se quel giorno ce n'era uno
         for (int i = 0; i < AEREI_IN_VOLO; ++i) if (va(i) && (due || !aereo_biposto(i))) return void(s_.aereo = i);
@@ -133,7 +133,7 @@ void LibroDeiDuelli::cambia(int d) {
         case aereo: {
             const int nemico = occasione()->aereo;
             do s_.aereo = (s_.aereo + d + AEREI_IN_VOLO) % AEREI_IN_VOLO;
-            while (aereo_grande(s_.aereo) || aereo_notturno(s_.aereo) || aereo_nostro(s_.aereo) == aereo_nostro(nemico) || arrivo_di(s_.aereo) > s_.giorno);
+            while (aereo_grande(s_.aereo) || aereo_notturno(s_.aereo) || aereo_nostro(s_.aereo) == aereo_nostro(nemico) || !in_servizio(s_.aereo, s_.giorno));
             break;
         }
         case giorno: {                 // di settimana in settimana, solo quando c'era

@@ -11,11 +11,13 @@
 #include "grafica/rumore.hpp"
 #include "nucleo/campagna.hpp"
 #include "nucleo/campo.hpp"
+#include "monti.hpp"
 #include "nucleo/teatro.hpp"
 
 namespace kots {
 
 namespace {
+double neve_da_ = 1e9;                   // la quota della neve di oggi: si scrive prima di dividere il quadro fra i fili
 using namespace rampa;
 std::uint8_t tono(Rampa r, double l, int x, int y) { return r.in(static_cast<int>(std::floor(l * r.gradini + (retino(x, y) - 0.5) * 0.95))); }
 
@@ -98,10 +100,6 @@ Zolla campo_di_volo(double X, double Y, double mpp, const Teatro::Campo& c) {
     return Zolla{PRATO, 0.58 + 0.05 * (std::sin(u / 9) > 0 ? 1 : -1) + 0.22 * (trama(X / 14, Y / 14, 212, mpp < 3 ? 4 : 2) - 0.5)};
 }
 
-double rilievo(double X, double Y, double scala, std::uint32_t s) {                  // luce di fianco su un rilievo solo disegnato
-    const double d = scala * 0.10;
-    return trama(X / scala, Y / scala, s) - trama((X + d) / scala, (Y - 1.8 * d) / scala, s);
-}
 
 double chioma(double X, double Y) {                                                 // le chiome viste da sopra: palline illuminate di fianco
     double l = 0.02;
@@ -179,18 +177,49 @@ Zolla suolo(double X, double Y, double mpp) {
     if (q.campo >= 0) return campo_di_volo(X, Y, mpp, te.campi[static_cast<std::size_t>(q.campo)]);
     if (q.ferro < std::max(2.6, 0.32 * mpp) && mpp < 40) return Zolla{TERRA, mpp < 0.4 && std::abs(q.ferro - 0.75) < 0.10 ? 0.85 : 0.34};
     if (q.strada < std::max(3.4, 0.45 * mpp) && (mpp < 9 || grana(static_cast<int>(X / mpp), static_cast<int>(Y / mpp), 64) > 0.35)) return Zolla{CAMPO, 0.84};
-    if (q.strada > 4.8 && q.strada < 11.6 && mpp < 4 && std::hypot(std::remainder(q.lungo_strada, 11.0), q.strada - 8.2) < 2.6 + trama(X / 2, Y / 2, 241)) return Zolla{PRATO, 0.20 + 0.18 * trama(X / 2, Y / 2, 241)};
-    // --- colli e monti: solo disegnati, la fisica li crede piani
+    if (q.strada > 4.8 && q.strada < 11.6 && mpp < 4 && versante(X, Y) == Versante::coltivo && std::hypot(std::remainder(q.lungo_strada, 11.0), q.strada - 8.2) < 2.6 + trama(X / 2, Y / 2, 241)) return Zolla{PRATO, 0.20 + 0.18 * trama(X / 2, Y / 2, 241)};
+    // --- i colli e i monti: bosco, pascolo, ghiaione e roccia secondo la quota e la pendenza. Qui c'è solo la materia: la luce del versante si aggiunge sullo schermo
+    const Rilievo& ri = Rilievo::piave();
+    if (const double h = ri.quota(X, Y); h >= 4) {
+        const double rip = ri.ripido(X, Y);
+        if (h > 40 && h < 420 && q.area >= 100 && mpp < 12 && te.boschi[static_cast<std::size_t>(q.area - 100)].nome == "MONTELLO" && std::abs(std::remainder(X + 0.12 * Y, 610)) < std::max(2.4, 0.45 * mpp)) return Zolla{CAMPO, 0.72};   // le «prese», diritte da nord a sud
+        const Versante che = versante(X, Y, h, rip);
+        if (const double su = h - neve_da_ + 190 * (trama(X / 260, Y / 260, 980, 3) - 0.5) - 260 * liscio(0.7, 1.5, rip); su > 0 && che != Versante::coltivo) {      // la neve: a chiazze al limite, e sulle pareti non si ferma
+            const double qui_ = trama(X / 19, Y / 19, 981, mpp < 6 ? 3 : 1), piena = liscio(0, 260, su);
+                        if (che == Versante::bosco ? (mpp < 3 ? chioma(X, Y) < 0.13 && qui_ < 0.30 + 0.5 * piena : qui_ < 0.30 + 0.15 * piena) : qui_ < 0.30 + 0.75 * piena - (che == Versante::roccia ? 0.25 : 0.0))
+                return Zolla{NUBE, 0.74 + 0.16 * (trama(X / 45, Y / 45, 982, 2) - 0.5) + (mpp < 2 ? 0.08 * (trama(X / 3, Y / 3, 983, 2) - 0.5) : 0.0)};
+        }
+        switch (che) {
+            case Versante::bosco: return Zolla{PRATO, 0.17 - 0.07 * abeti(X, Y, h) + (mpp < 3 ? chioma(X, Y) : 0.26 * trama(X / 9, Y / 9, 259, 2)) + 0.16 * (trama(X / 170, Y / 170, 253) - 0.5)};
+            case Versante::prato:
+                if (mpp < 1.2 && h > 250) {                                    // il pascolo da vicino: sassi che affiorano, ciuffi, sentieri delle bestie
+                    const double s = trama(X / 1.9, Y / 1.9, 971, 2), dove_ = trama(X / 47, Y / 47, 972);
+                    if (s > 0.80 - 0.16 * dove_) return Zolla{GRIGIOVERDE, 0.66 + 0.9 * (s - 0.7)};
+                    if (mpp < 0.6 && std::abs(trama(X / 38, Y / 38, 973) - 0.5) < 0.007 && dove_ > 0.52) return Zolla{CAMPO, 0.56};
+                }
+                return Zolla{PRATO, 0.52 + (mpp < 1.2 ? 0.22 * (trama(X / 2.6, Y / 2.6, 974, 2) - 0.5) : 0.0) + 0.24 * (trama(X / 90, Y / 90, 254, 3) - 0.5) + 0.16 * (trama(X / 11, Y / 11, 255, 2) - 0.5) + 0.05 * liscio(1300, 1900, h)};
+            case Versante::ghiaione: { const double n = trama(X / 60, Y / 60, 256, 3); return n > 0.60 ? Zolla{PRATO, 0.56} : Zolla{CAMPO, 0.66 + 0.30 * (n - 0.4) + 0.14 * (trama(X / 8, Y / 8, 257, 2) - 0.5)}; }
+            case Versante::roccia: {                                           // calcare: bancate chiare, colature scure, crepe; il giallo dove si è staccata da poco
+                const double strato = trama(X / 240, Y / 240, 251, 2), n = trama(X / 34, Y / 34, 252, mpp < 8 ? 4 : 2), storta = h + 9 * (trama(X / 60, Y / 60, 975, 2) - 0.5);
+                if (n < 0.36 && h < 1900) return Zolla{PRATO, 0.22 + 0.2 * n + (mpp < 2 ? 0.20 * (trama(X / 2.2, Y / 2.2, 976, 2) - 0.5) : 0.0)};      // mughi e ciuffi fra le cenge
+                double l = 0.60 + 0.42 * (n - 0.5);
+                if (mpp < 6) {
+                    const double banco = storta / 6.5 - std::floor(storta / 6.5);
+                    l += banco < 0.13 ? -0.20 : banco > 0.86 ? 0.10 : 0.0;                                                 // il labbro della bancata prende luce, sotto c'è l'ombra
+                    l -= 0.16 * liscio(0.62, 0.80, trama((X - Y) / 5.5, storta / 34, 977, 2));                             // colature d'acqua, dritte in giù
+                }
+                if (mpp < 2) {
+                    if (std::abs(trama(X / 7, Y / 7, 978, 2) - 0.5) < 0.016) l -= 0.22;
+                    l += 0.26 * (trama(X / 1.3, (Y + 1.7 * h) / 1.3, 979, 2) - 0.5);
+                }
+                return strato + 0.5 * (n - 0.5) > 0.66 ? Zolla{CAMPO, l} : strato + 0.6 * (n - 0.5) < 0.58 ? Zolla{GRIGIOVERDE, l + 0.06} : Zolla{NUBE, l - 0.30};
+            }
+            case Versante::coltivo: break;
+        }
+    }
     if (q.area >= 100) {
         const auto& b = te.boschi[static_cast<std::size_t>(q.area - 100)];
-        if (b.monte) {
-            const double h = trama(X / 5200, Y / 5200, 251, 4), l = 2.6 * rilievo(X, Y, 5200, 251) + 1.1 * rilievo(X, Y, 1300, 252);
-            if (h > 0.60) return Zolla{MONTE, 0.55 + 1.3 * l};
-            return trama(X / 380, Y / 380, 253) + 0.8 * (0.5 - h) > 0.46 ? Zolla{PRATO, 0.28 + l + 0.16 * trama(X / 22, Y / 22, 254, 2)} : Zolla{PRATO, 0.50 + l + 0.16 * trama(X / 22, Y / 22, 255, 2)};
-        }
-        const double l = 1.5 * rilievo(X, Y, 760, 256) + 0.6 * rilievo(X, Y, 240, 257);
-        if (b.colle > 300 && b.nome == "MONTELLO" && mpp < 12 && std::abs(std::remainder(X + 0.12 * Y, 610)) < std::max(2.4, 0.45 * mpp)) return Zolla{CAMPO, 0.72};   // le «prese», diritte da nord a sud
-        if (bosco_fitto(X, Y)) return Zolla{PRATO, 0.10 + l + (mpp < 3 ? chioma(X, Y) : 0.26 * trama(X / 7, Y / 7, 259, 2) + 0.10)};   // il bosco
+        if (!b.monte && b.colle <= 0 && bosco_fitto(X, Y)) return Zolla{PRATO, 0.16 + (mpp < 3 ? chioma(X, Y) : 0.26 * trama(X / 7, Y / 7, 259, 2) + 0.10)};   // i boschi della pianura
     }
     // appezzamenti lunghi e stretti, girati a blocchi
     const Appezzamento ap = Appezzamento::in(X, Y);
@@ -227,7 +256,7 @@ Zolla suolo(double X, double Y, double mpp) {
 namespace {
 struct Punto_t { std::uint8_t rampa; std::int8_t luce; };   // luce in centesimi − 0,5
 constexpr int LATO_T = 64, FINE = -4;
-const Rampa MATERIE[]{ACQUA, PRATO, CAMPO, ROSSO, TERRA, MONTE, CUOIO};
+const Rampa MATERIE[]{ACQUA, PRATO, CAMPO, ROSSO, TERRA, MONTE, CUOIO, GRIGIOVERDE, NUBE};
 struct Tessera {
     std::array<Punto_t, static_cast<std::size_t>(LATO_T) * LATO_T> p;
     int liv = 0, i = 0, j = 0;
@@ -246,7 +275,7 @@ void dipingi_tessera(Tessera& t) {
         for (int a = 0; a < LATO_T; ++a) {
             const Zolla z = suolo((t.i * static_cast<double>(LATO_T) + a + 0.5) * m, (t.j * static_cast<double>(LATO_T) + b + 0.5) * m, m);
             std::uint8_t r = 0;
-            while (MATERIE[r].base != z.r.base) ++r;
+            while (r + 1u < std::size(MATERIE) && MATERIE[r].base != z.r.base) ++r;
             t.p[static_cast<std::size_t>(b * LATO_T + a)] = {r, static_cast<std::int8_t>(std::clamp(static_cast<int>(std::lround((z.l - 0.5) * 100)), -127, 127))};
         }
 }
@@ -392,10 +421,6 @@ struct Panorama {
     std::vector<Punto> d;
     V3 sole;
 };
-double cresta(double az, int fila) {   // il Grappa a nord-ovest, poi le Prealpi
-    const double nord = std::max(0.0, std::sin(az + 0.35)), n = nuvole(az * (fila ? 7 : 4.2) + 40 * fila, 1.5, 91 + static_cast<std::uint32_t>(fila), 5);
-    return ((fila ? 0.020 : 0.034) + (fila ? 0.050 : 0.105) * (n - 0.22)) * std::pow(nord, 0.7);
-}
 // file di cumuli: ogni banco ha la sua base. L'azimut entra come punto su un cerchio, così il panorama si chiude senza cucitura
 double cumulo(double az, double e) {
     const double cx = std::cos(az), cy = std::sin(az), banco = nuvole(cx * 2.4 + 9, cy * 2.4 + 9, 96, 2), base = 0.055 + 0.10 * rumore(cx * 1.4 + 5, cy * 1.4 + 5, 98), h = 0.02 + 0.26 * std::max(0.0, banco - 0.42);
@@ -414,19 +439,14 @@ const Panorama& panorama(V3 sole, bool nudo) {     // nudo: solo cielo e monti; 
     const double as = std::atan2(sole.y, sole.x), es = std::asin(sole.z);
     a_fette(Panorama::AZ, 256, [&](int da, int a) {
         for (int i = da; i < a; ++i) {
-            const double az = -PI + (i + 0.5) * Panorama::PASSO_AZ, c0 = cresta(az, 0), c1 = cresta(az, 1), r1 = cresta(az + 0.012, 1) - c1, r0 = cresta(az + 0.01, 0) - cresta(az - 0.01, 0);
+            const double az = -PI + (i + 0.5) * Panorama::PASSO_AZ;
             const double verso = std::remainder(as - az, 2 * PI) > 0 ? 0.012 : -0.012;
             for (int j = 0; j < Panorama::EL; ++j) {
                 const double el = Panorama::BASSO + (j + 0.5) * Panorama::PASSO_EL, e2 = std::max(0.0, el);
                 Rampa r = CIELO;
                 double l = 0.99 - 0.92 * std::pow(std::min(1.0, e2 / 1.15), 0.55);
                 int neb = 0;
-                if (el < c1) r = MONTE, l = 0.50 + 0.25 * (1 - el / std::max(1e-4, c1)) + r1 * 26 * nuvole(az * 38, el * 120, 94, 3);
-                else if (el < c0) {
-                    const double q = nuvole(az * 46, el * 210, 95, 4);
-                    if (c0 > 0.052 && el > 0.047 + 0.012 * q) r = NUBE, l = 0.48 + 0.55 * (q - 0.4) + r0 * 12;
-                    else r = MONTE, l = 0.20 + 0.28 * (q - 0.35) + 0.34 * (1 - el / std::max(1e-4, c0)) + r0 * 14;
-                } else if (!nudo && e2 > 0.05 && e2 < 0.85) {
+                if (!nudo && e2 > 0.05 && e2 < 0.85) {
                     const double n = cumulo(az, e2);
                     if (n > 0) r = NUBE, l = 0.60 + 2.2 * (n - std::max(-0.05, cumulo(az + verso, e2 + 0.016))) + 0.25 * liscio(0.05, 0.3, e2) - 0.35 * n, neb = static_cast<int>(6 * (1 - liscio(0.03, 0.16, e2)));
                 }
@@ -442,8 +462,6 @@ const Panorama& panorama(V3 sole, bool nudo) {     // nudo: solo cielo e monti; 
     return p;
 }
 }  // namespace
-
-double orlo_dei_monti(double az) { return std::max({0.0, cresta(az, 0), cresta(az, 1)}); }
 
 void paesaggio(Pittore& p, double) {
     Tela& t = p.tela();
@@ -472,6 +490,7 @@ void paesaggio(Pittore& p, double) {
     auto verso = [&](double x, double y) { return A + B * ((o.cx - x) / o.f) + C * ((o.cy - y) / o.f); };
     // primo giro, un pixel ogni otto: quali tessere servono e mancano
     static Tessere te;
+    if (const double su = oggi ? oggi->neve_da : 1e9; su != neve_da_) neve_da_ = su, te.t.clear();      // un altro giorno, un'altra neve
     ++te.quadro;
     std::vector<Tessera*> nuove;
     auto serve = [&](int liv, int i, int j) {
@@ -480,6 +499,47 @@ void paesaggio(Pittore& p, double) {
         u->usata = te.quadro;
     };
     const double scala_ = 11000 * std::clamp(p.visibile / 40000, 0.05, 1.5), lontano = 5.2 * scala_;   // oltre è tutta foschia
+    // --- i colli e i monti: prima la forma, poi si sa quali tessere servono
+    static Monti monti;
+    monti.stendi(o, W, H, 10.5 * scala_);
+    const double quota = std::max(0.25, o.pos.z), inv = 1 / o.f;
+    if (!monti.niente)
+        a_fette(H, 16, [&](int y0, int y1) {
+            for (int y = y0; y < y1; ++y) {
+                float* const m = &monti.in(0, y);
+                const float* const pr = &p.prof(0, y);
+                const V3 riga = A + B * (o.cx * inv) + C * ((o.cy - y - 0.5) * inv);
+                for (int x = 0; x < W; ++x) {
+                    if (!(m[x] > 0)) continue;
+                    const double dz = riga.z - B.z * ((x + 0.5) * inv), i = static_cast<double>(m[x]);
+                    if (pr[x] == Pittore::COPERTO || i * quota < -dz * 0.9995) { m[x] = 0; continue; }          // coperto dall'abitacolo, o sotto la pianura
+                    if (soffitto && o.pos.z + dz / i > oggi->base + 30 * (retino(x, y) - 0.5)) m[x] = 0;          // la cima è dentro le nubi
+                }
+            }
+        });
+    const int bx = (W + 7) / 8, by = (H + 7) / 8;
+    static std::vector<signed char> livelli;
+    livelli.assign(static_cast<std::size_t>(bx * by), 127);
+    if (!monti.niente)
+        for (int j = 0; j < by; ++j)
+            for (int i = 0; i < bx; ++i) {
+                float vicino_ = 0;
+                int visti[5][2], n = 0;
+                for (const auto& [a, b] : {std::pair{0, 0}, {7, 0}, {0, 7}, {7, 7}, {3, 4}}) {
+                    const int x = std::min(W - 1, i * 8 + a), y = std::min(H - 1, j * 8 + b);
+                    if (const float k = monti.in(x, y); k > 0) visti[n][0] = x, visti[n++][1] = y, vicino_ = std::max(vicino_, k);
+                }
+                for (int y = j * 8; !n && y < std::min(H, j * 8 + 8); ++y) for (int x = i * 8; !n && x < std::min(W, i * 8 + 8); ++x) if (const float k = monti.in(x, y); k > 0) visti[n][0] = x, visti[n++][1] = y, vicino_ = k;
+                if (!n) continue;
+                const int liv = std::clamp(std::ilogb(1.7 * inv / static_cast<double>(vicino_)), FINE, 9);
+                livelli[static_cast<std::size_t>(j * bx + i)] = static_cast<signed char>(liv);
+                const double m = std::ldexp(1.0, liv) * LATO_T;
+                for (int k = 0; k < n; ++k) {
+                    const V3 q = o.pos + verso(visti[k][0] + 0.5, visti[k][1] + 0.5) * (1 / static_cast<double>(monti.in(visti[k][0], visti[k][1])));
+                    serve(liv, static_cast<int>(std::floor(q.x / m)), static_cast<int>(std::floor(q.y / m)));
+                }
+            }
+    auto di_monte = [&](int x, int y) { return !monti.niente && monti.in(std::clamp(x, 0, W - 1), std::clamp(y, 0, H - 1)) > 0; };
     // ogni quadretto chiede le tessere dei suoi quattro angoli; dove il livello cambia, le chiede a tutti i livelli in gioco: nessun pixel dipende da ciò che si era disegnato prima
     const int nx = W / 8 + 2;
     std::vector<Vista_t> sopra(static_cast<std::size_t>(nx)), qui(static_cast<std::size_t>(nx));
@@ -489,6 +549,7 @@ void paesaggio(Pittore& p, double) {
             qui[static_cast<std::size_t>(k)] = a_terra(o, {d.x, d.y, std::min(d.z, -0.004)});
         }
         for (int k = 0; y > 0 && k + 1 < nx; ++k) {
+            if (di_monte(k * 8, y) && di_monte(k * 8 + 8, y) && di_monte(k * 8, y - 8) && di_monte(k * 8 + 8, y - 8)) continue;
             const Vista_t* v[4]{&sopra[static_cast<std::size_t>(k)], &sopra[static_cast<std::size_t>(k + 1)], &qui[static_cast<std::size_t>(k)], &qui[static_cast<std::size_t>(k + 1)]};
             int lo = 99, hi = -99;
             for (const auto* a : v)
@@ -506,11 +567,20 @@ void paesaggio(Pittore& p, double) {
         for (int k = da; k < a; ++k) dipingi_tessera(*nuove[static_cast<std::size_t>(k)]);
     });
     if (te.t.size() > 9000) std::erase_if(te.t, [&](const auto& e) { return te.quadro - e.second->usata > 120; });
-    const double quota = std::max(0.25, o.pos.z), inv = 1 / o.f;
     const V3 sole = p.sole();
     constexpr int B8 = 8;
     const bool specchia = oggi && !soffitto && p.diretta > 0.05;
     constexpr double SOGLIA = -0.004;
+    // la foschia sta in basso: chi guarda una cima attraversa meno aria sporca. Vale uno al piede dei monti, così non c'è un salto fra la pianura e il versante
+    std::array<float, 512> aria{};
+    if (!monti.niente) {
+        constexpr double ALTA = 900;
+        auto media = [&](double a, double b) { return std::abs(a - b) < 1 ? std::exp(-a / ALTA) : ALTA * (std::exp(-b / ALTA) - std::exp(-a / ALTA)) / (a - b); };
+        const double piede = media(quota, 0);
+        for (std::size_t k = 0; k < aria.size(); ++k) aria[k] = static_cast<float>(media(quota, 8.0 * static_cast<double>(k)) / piede / scala_);
+    }
+    const Rilievo& ri = Rilievo::piave();
+    const double forza_sole = (0.30 + 0.70 * std::clamp(p.diretta, 0.0, 1.0)) * (notte ? 0.5 : 1.0);
     a_fette(H, 12, [&](int y0, int y1) {
         const Tessera* ultima = nullptr;
         Chiave quale = ~Chiave{0};
@@ -555,7 +625,8 @@ void paesaggio(Pittore& p, double) {
             Vista_t v0 = a_terra(o, {0, 0, std::min(z0, SOGLIA)});
             int prima = 0;             // fino a dove v0 è già pronto
             float* const pr = &p.prof(0, y);
-            auto nascosto = [pr](int xb, int xf) { for (int x = xb; x < xf; ++x) if (pr[x] != Pittore::COPERTO) return false; return true; };
+            const float* const mo = monti.niente ? nullptr : &monti.in(0, y);
+            auto nascosto = [pr, mo](int xb, int xf) { for (int x = xb; x < xf; ++x) if (pr[x] != Pittore::COPERTO && !(mo && mo[x] > 0)) return false; return true; };
             for (int xb = 0; xb < W; xb += B8) {
                 const V3 d1 = raggio(xb + B8 + 0.5);
                 const double l1 = norma(d1), z1 = d1.z / l1;
@@ -659,6 +730,62 @@ void paesaggio(Pittore& p, double) {
                     v0 = v1;
                 }
                 d0 = d1, l0 = l1, z0 = z1;
+            }
+            // --- i versanti
+            for (int x = 0; mo && x < W; ++x) {
+                if (!(mo[x] > 0)) continue;
+                const V3 d = raggio(x + 0.5), P = o.pos + d * (1 / static_cast<double>(mo[x]));
+                const double k = 1 / static_cast<double>(mo[x]), l = norma(d), lungo = k * l, mpp = k * inv;
+                p.prof(x, y) = static_cast<float>(k);
+                const double u = lungo * static_cast<double>(aria[static_cast<std::size_t>(std::clamp(static_cast<int>(P.z * 0.125), 0, 511))]);
+                const int n = std::clamp(static_cast<int>(15.0 * (1 - 0.94 / (1 + u * (1 + u * (0.5 + u * (0.16667 + u * 0.05))))) + retino(x + 2, y + 1)), 0, 15);
+                if (n == 15) { r[x] = p.foschia(notte ? GRIGIOAZZURRO.in(3) : MONTE.in(10), 15); continue; }
+                const int liv = std::min<int>(9, livelli[static_cast<std::size_t>((y / 8) * bx + x / 8)]);
+                const double m = std::ldexp(1.0, liv), im = 1 / m, sfr = mpp < m ? 0.9 : 0.0;
+                const double X = P.x * im + (retino(x, y + 1) - 0.5) * sfr, Y = P.y * im + (retino(x + 3, y + 2) - 0.5) * sfr;
+                const int xi = static_cast<int>(std::floor(X)), yi = static_cast<int>(std::floor(Y));
+                if (const Chiave ch = chiave(liv, xi >> 6, yi >> 6); ch != quale) {
+                    const auto e = te.t.find(ch);
+                    ultima = e == te.t.end() ? nullptr : e->second.get(), quale = ch;
+                }
+                Rampa ra = CAMPO;
+                double luce = 0.5;
+                if (ultima) {
+                    const auto& q = ultima->p[static_cast<std::size_t>((yi & 63) * LATO_T + (xi & 63))];
+                    ra = MATERIE[q.rampa], luce = 0.5 + q.luce * 0.01;
+                } else {
+                    const Zolla z = suolo((xi + 0.5) * m, (yi + 0.5) * m, m);      // la stessa zolla che avrebbe la tessera: il quadro non dipende da quelli di prima
+                    ra = z.r, luce = 0.5 + std::clamp(static_cast<int>(std::lround((z.l - 0.5) * 100)), -127, 127) * 0.01;
+                }
+                const V3 N = ri.liscia(P.x, P.y);
+                luce += (0.16 + 1.15 * std::clamp(luce, 0.0, 0.75)) * (forza_sole * 0.95 * (std::max(-0.12, punto(N, sole)) - sole.z) - 0.12 * (1 - N.z));      // il bosco è scuro anche al sole
+                const bool fitto = mpp < 0.25;
+                const Pennellata* sotto[8];
+                const int quante = segni.empty() || lungo > 9000 ? 0 : caselle.sotto(P.x, P.y, 0.8, mpp, sotto);
+                const double erba = 1 - liscio(0.022, 0.048, mpp);
+                const Lento len = fitto || quante ? Lento::in(P.x, P.y, mpp, erba > 0.02, quante > 0) : Lento{};
+                if (fitto && ra.base != ACQUA.base) luce += vicino(P.x, P.y, mpp, 1 - liscio(0.04, 0.25, mpp), len);
+                if (ombre) luce -= 0.17 * ombre->in(P.x + 70 * (retino(x + 1, y + 2) - 0.5), P.y + 70 * (retino(x + 2, y) - 0.5));
+                double folta = ra.base == PRATO.base ? 1.0 : ra.base == CAMPO.base ? 0.32 : 0.0;
+                for (int c = 0; c < quante; ++c) modifica(*sotto[c], P.x, P.y, mpp, sole, len.bordo, ra, luce, folta);
+                if (erba > 0.02 && folta > 0.02) {       // i fili d'erba, dove il versante è quasi piano: gli stessi della pianura
+                    const double alta = 0.150 * folta * erba * (0.45 + 0.85 * len.altezza), piano_ = o.pos.z - P.z, giu = 1 / std::max(1e-3, -d.z), icella = 1 / (0.013 * (mpp * 1.05 <= 0.013 ? 1 : mpp * 1.05 <= 0.026 ? 2 : 4));
+                    const int fette = std::clamp(static_cast<int>(0.13 * erba / mpp), 2, 6);
+                    for (int s = fette - 1; s >= 0 && d.z < 0; --s) {
+                        const double h = alta * (s + 0.5) / fette, ks = (piano_ - h) * giu, piega = 0.35 * h * h / 0.15;
+                        if (ks < 0.1) continue;
+                        const int ix = static_cast<int>(std::floor((o.pos.x + d.x * ks - piega) * icella)), iy = static_cast<int>(std::floor((o.pos.y + d.y * ks + 0.4 * piega) * icella));
+                        const double g = grana(ix, iy, 66);
+                        if (g * g * (folta < 0.5 ? grana(ix >> 3, iy >> 3, 68) * 1.5 : 1.15) * alta < h) continue;
+                        const double g2 = grana(ix, iy, 67);
+                        luce += -0.10 + 0.32 * h / 0.15 + 0.20 * (g2 - 0.5);
+                        if (g2 > fiori && 2 * s >= fette && folta > 0.6) ra = grana(ix, iy, 69) > 0.45 ? ROSSO : BIANCO, luce = 0.62;
+                        else if (g2 < 0.16) ra = CAMPO, luce += 0.08;
+                        p.prof(x, y) = static_cast<float>(std::min(ks, k));
+                        break;
+                    }
+                }
+                r[x] = p.foschia(tono(ra, luce, x, y), n);
             }
         }
     });

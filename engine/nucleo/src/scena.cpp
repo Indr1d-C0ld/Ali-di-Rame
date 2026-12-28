@@ -84,7 +84,8 @@ void Scena::passo() {
     for (std::size_t k = 0; k < colpi.size();) {
         auto& c = colpi[k];
         const double v = norma(c.c.v), corsa = v * PASSO;
-        const bool interra = c.c.p.z < suolo.in(c.c.p.x, c.c.p.y).quota;
+        const double sopra = alto(c.c.p);
+        const bool interra = sopra < 0;
         bool via = (c.vita -= PASSO) <= 0 || interra || (v < 50 && c.c.tipo == Munizione::scheggia);
         const bool palla = c.c.massa > 0.005;
         if (interra && v > 120 && (palla || (c.c.tipo == Munizione::scheggia && c.c.massa > 0.0015 && altrove_.uniforme() < 0.15))) {      // le palle tutte; delle schegge piccole, quelle che si notano
@@ -115,8 +116,8 @@ void Scena::passo() {
             }
         }
         if (!via && !(mezzi.empty() && uomini.empty())) via = attraversa(c, corsa);
-        if (!via && c.c.p.z < 9 && !basi.empty()) tira_ = c.tiratore, via = colpo_sulle_cose(c.c, corsa), tira_ = -1, prende(su_);
-        if (!via && carta && c.c.p.z < 35) { via = colpo_in_campagna(c.c.p); if (via) prende(Impatto::Su::pietra); }
+        if (!via && sopra < 9 && !basi.empty()) tira_ = c.tiratore, via = colpo_sulle_cose(c.c, corsa), tira_ = -1, prende(su_);
+        if (!via && carta && sopra < 35) { via = colpo_in_campagna(c.c.p); if (via) prende(Impatto::Su::pietra); }
         for (auto& p : palloni)
             if (!via && !p.giu && norma(p.pos - c.c.p) < 24) p.colpisci(c.c, corsa, c.tiratore, amb);   // la seta non ferma niente: si passa
         if (via) {
@@ -207,7 +208,66 @@ static void con_garbo(Comandi& c, const Velivolo& v) {
     if (v.carico < 0.3) c.beccheggio = std::max(c.beccheggio, (-0.5 - v.carico) * 0.6);
 }
 
+// Chi vola fra i monti guarda avanti: per ogni direzione segue col pensiero la virata che ci vuole e poi la strada dritta, per quattro chilometri, salendo come sa salire,
+// e conta due cose: dove andrebbe a sbattere, e quanto gli manca per passare sopra a tutto con agio. Se dritto non ci si passa, si gira dalla parte dove si passa;
+// in fondo a una valle chiusa da tutte le parti si gira in tondo, dove è più larga, finché la quota non basta
+void Automatico::guarda_i_monti(const Velivolo& v) {
+    if (sopra <= 0) { monte_ = {}, scansa_ = false; return; }
+    if (--monte_.fra > 0) return;
+    monte_.fra = scansa_ ? 30 : 60;
+    const Rilievo& r = Rilievo::piave();
+    const double basso = v.pos.z - sopra - 250, vista = sopra < 100 ? 1500 : 4200;      // chi gira attorno a un campo in una valle ha i monti davanti a ogni lato del giro: per lui conta solo quello vicino
+    if (r.attorno(v.pos.x, v.pos.y, vista) < std::min(basso, quota - sopra)) { monte_ = {monte_.fra, -1e9, 0, 0}, scansa_ = false; return; }
+    const double g0 = std::atan2(v.vel.y, v.vel.x), vuole = std::remainder(prua - g0, 2 * PI), corre = std::max(20.0, v.velocita);
+    const bool largo = v.scheda().grande();
+    const double raggio = corre * corre / (G0 * (largo ? 0.42 : 0.75)) + 0.9 * corre, sale = std::clamp(0.05 + (corre / std::max(1.0, stacco(v)) - 1.35) * 0.05, 0.03, 0.075);      // il raggio, col tempo che ci vuole a inclinarsi
+    struct Via { double urto = 1e9, manca = -1e9, serve = -1e9; };
+    auto prova = [&](double gira) {       // rad da girare, col segno: anche tutto un cerchio
+        Via k;
+        V3 p = v.pos;
+        double g = g0, resta = std::abs(gira);
+        const double verso = gira < 0 ? -1 : 1, tondo = resta > 5 ? resta * raggio : vista;      // chi gira in tondo torna dov'era: più in là non c'è altro
+        for (double l = 0; l <= tondo;) {
+            const double c = std::cos(g), s = std::sin(g), fianco = 25 + 0.03 * std::min(l, 1500.0), q = std::max({r.quota(p.x, p.y), r.quota(p.x - s * fianco, p.y + c * fianco), r.quota(p.x + s * fianco, p.y - c * fianco)});
+            if (q >= 4) {
+                const double alta = q + sopra * liscio(-200, 500, l + 100), su = alta - v.pos.z - 0.045 * l;
+                k.manca = std::max(k.manca, su > 0 ? su * (1 - 0.6 * liscio(1200, 4200, l)) : su), k.serve = std::max(k.serve, alta + 40 - 0.02 * l);      // la parete lontana preme meno: c'è tempo di rigirarsi
+                if (k.urto > 1e8 && q + std::min(35.0, 0.3 * sopra) > v.pos.z + sale * l) k.urto = l;
+            }
+            const double passo = l < 1200 || resta > 0 ? 60 : 150;
+            if (resta > 0) { const double d = std::min(resta, passo / raggio); g += verso * d, resta -= d; }
+            p.x += std::cos(g) * passo, p.y += std::sin(g) * passo, l += passo;
+        }
+        return k;
+    };
+    double meglio = 1e18, dove = 0, quota_ = -1e9;
+    auto conta = [&](double gira, double in_piu) {
+        const Via k = prova(gira);
+        const double costo = 4 * std::max(0.0, k.manca) + 5 * std::max(0.0, std::min(1800.0, vista) - k.urto) + in_piu + (monte_.di_lato * gira < 0 ? 80 : 0);      // chi ha già scelto da che parte girare non cambia idea a ogni occhiata
+        if (costo < meglio) meglio = costo, dove = gira, quota_ = k.serve;
+    };
+    conta(vuole, 0);
+    if (meglio <= 0) { monte_ = {monte_.fra, quota_, 0, 0}, scansa_ = false; }
+    else {
+        for (int i = -14; i <= 14; ++i) { const double gira = i * PI / 12; conta(gira, 90 * std::abs(std::remainder(gira - vuole, 2 * PI)) + 25 * std::max(0.0, std::abs(gira) - PI)); }
+        conta(2 * PI, 260), conta(-2 * PI, 260);
+        const bool gira = std::abs(dove - vuole) > 1e-6;
+        monte_ = {monte_.fra, quota_, gira ? dove : 0.0, g0 + dove}, scansa_ = gira;
+    }
+    monte_.quota = std::max(monte_.quota, std::min(prova(0).serve, v.pos.z + 200));      // e intanto si sta virando: anche quello che c'è davanti al muso conta
+}
+
+static double a_prua(const Velivolo& v) { return assetto_di(v.q).prua; }
+
 Comandi Automatico::comanda(const Velivolo& v) {
+    guarda_i_monti(v);
+    struct Rimetti { double &q, &p, a, b; ~Rimetti() { q = a, p = b; } } rimetti{quota, prua, quota, prua};       // gli ordini restano quelli: cambia solo dove si va adesso
+    if (monte_.quota > quota) quota = monte_.quota;
+    const bool stretto = monte_.di_lato != 0 && !tieni_rollio && sopra > 20;
+    if (stretto) {                     // si gira dalla parte scelta, anche se è la più lunga
+        const double g = std::atan2(v.vel.y, v.vel.x), resta = std::remainder(monte_.rotta - g, 2 * PI);
+        prua = a_prua(v) + (std::abs(monte_.di_lato) > 1.8 && (resta * monte_.di_lato < 0 || std::abs(resta) > 1.2 || std::abs(monte_.di_lato) > 5) ? std::copysign(1.2, monte_.di_lato) : std::clamp(resta, -1.2, 1.2));
+    }
     Comandi c = v.comandi;
     c.fuoco = false;                   // chi guida e basta non resta col dito sul grilletto
     const Assetto a = assetto_di(v.q);
@@ -222,7 +282,8 @@ Comandi Automatico::comanda(const Velivolo& v) {
     if (zoppo > 0.6 && !tieni_rollio && std::abs(dp) > 0.5 && dp * storto_ > 0) dp -= std::copysign(2 * PI, dp);
     const double cauto = 0.30 + 0.70 * liscio(0.35, 0.90, v.regge());
     const bool largo = v.scheda().grande();                                      // un bombardiere rolla piano e scivola in fuori: virate larghe, e il piede insieme al volante
-    const double roll = cauto * (tieni_rollio ? rollio : std::clamp(-dp * (largo ? 0.9 : 1.4), -(largo ? 0.42 : 0.6) * std::clamp(1.1 - 1.8 * std::max(0.0, storto_), 0.25, 1.0), (largo ? 0.42 : 0.6) * std::clamp(1.1 + 1.8 * std::min(0.0, storto_), 0.25, 1.0)));   // un'ala ferita non regge la virata dalla sua parte
+    const double tetto = largo ? 0.42 : stretto && v.velocita > 1.35 * stacco(v) ? 0.78 : 0.6;      // fra le pareti si stringe
+    const double roll = cauto * (tieni_rollio ? rollio : std::clamp(-dp * (largo ? 0.9 : 1.4), -tetto * std::clamp(1.1 - 1.8 * std::max(0.0, storto_), 0.25, 1.0), tetto * std::clamp(1.1 + 1.8 * std::min(0.0, storto_), 0.25, 1.0)));   // un'ala ferita non regge la virata dalla sua parte
     // velocità angolari: beccheggio a cabrare = −w.y; rollio a destra = +w.x; imbardata a destra = −w.z
     c.beccheggio = std::clamp((bec - a.beccheggio) * 2.2 + v.w.y * 0.9 + 0.35 * (1 / std::max(0.4, std::cos(a.rollio)) - 1), -1.0, 1.0);
     c.rollio = std::clamp((roll - a.rollio) * 1.8 - v.w.x * (largo ? 1.5 : 0.5) + 0.8 * zoppo * storto_, -1.0, 1.0);
@@ -236,6 +297,7 @@ Comandi Automatico::comanda(const Velivolo& v) {
     c.beccheggio -= std::max(0.0, v.alfa - 0.19 + 0.07 * zoppo) * 6;            // e lo stallo pure
     c.imbardata = std::clamp(-v.beta * 3.0 + 0.30 * zoppo * storto_ + (largo ? 0.45 * c.rollio : 0.0), -1.0, 1.0);
     c.manetta = (zoppo > 0.5 && velocita < svelto) || affanno_ > 0.5 ? 1.0 : std::clamp(0.75 + (std::min(velocita, velocita * (0.86 + 0.14 * liscio(0.5, 0.9, v.regge()))) - v.velocita) * 0.10, 0.0, 1.0);
+    if (monte_.quota > v.pos.z + 30) c.manetta = 1;
     con_garbo(c, v);
     return c;
 }
@@ -305,22 +367,30 @@ Comandi Automatico::rientra(const Velivolo& v, const Base& b) {
     if (tratto_ < 2) {   // 0: ci si porta fuori, di fianco e indietro; 1: si taglia l'asse della pista
         const double lato = storto > 0 ? 1 : -1, dist = std::hypot(lungo + 1900, storto), oltre = 60 * std::clamp(v.velocita - 42, 0.0, 12.0);      // chi va forte vira largo: prende l'asse più lontano
         if (tratto_ == 0 && lungo < -1650 - oltre && std::abs(storto) < 2500) tratto_ = 1;
-        if (tratto_ == 1 && std::abs(storto) < 70 && std::abs(dp) < 0.35 && lungo > -1900 && v.pos.z < 47 + (-lungo - 90) * 0.110) tratto_ = 2, spinta_ = 0;   // troppo alto non ci si butta: un altro giro
+        if (tratto_ == 1 && std::abs(storto) < 70 && std::abs(dp) < 0.35 && lungo > -1900 && v.pos.z - b.quota < 56 + (-lungo - 90) * 0.110) tratto_ = 2, spinta_ = 0;   // troppo alto non ci si butta: un altro giro
         if (tratto_ == 1 && lungo > -650) tratto_ = 0;                                                             // troppo corto: un altro giro
         const V3 meta = t - av * (2000 + oltre) + si * (lato * std::max(lungo > -1500 ? 620.0 : 0.0, std::min(std::abs(storto), 900.0) * 0.8));
         prua = tratto_ == 1 ? pr - std::clamp(storto * 0.0040, -1.15, 1.15) : std::atan2(meta.y - v.pos.y, meta.x - v.pos.x), prua -= deriva;
-        quota = dist > 5000 ? std::max(400.0, std::min(v.pos.z, 900.0)) : misto(170, 420, liscio(700, 5000, dist)), velocita = std::max(1.55 * vs, (0.72 + 0.08 * zoppo) * v.scheda().storia.vmax_kmh / 3.6);
-        if (tratto_ == 0 && v.pos.z < 110 && dist < 5000) prua = a.prua, quota = 260;      // chi riattacca sale dritto: si vira quando c'è aria sotto l'ala
+        const double solita = scesa;
+        bool giu = false;
+        sopra = 70, quota = b.quota + (dist > 5000 ? std::max(400.0, std::min(v.pos.z - b.quota, 900.0)) : misto(170, 420, liscio(700, 5000, dist))), velocita = std::max(1.55 * vs, (0.72 + 0.08 * zoppo) * v.scheda().storia.vmax_kmh / 3.6);
+        if (tratto_ == 1 && std::abs(storto) < 160 && std::abs(dp) < 0.6 && lungo > -1900) {
+            quota = std::min(quota, b.quota + 25 + (-lungo - 90) * 0.105);
+            if (v.pos.z > quota + 15) scesa = 8, velocita = 1.35 * vs, giu = true;
+        }      // in asse ma un po' alto: si scende incontro al sentiero, invece di tenere la quota e ritrovarselo sotto
+        if (tratto_ == 0 && v.pos.z - b.quota < 110 && dist < 5000) prua = a.prua, quota = b.quota + 260;      // chi riattacca sale dritto: si vira quando c'è aria sotto l'ala
         Comandi c = comanda(v);
+        scesa = solita;
         c.fuoco = false, c.contatto = true;
-        if (tratto_ == 0 && v.pos.z < 110) c.manetta = 1;
+        if (giu) c.manetta = std::clamp((velocita - v.velocita) * 0.15, 0.0, 1.0), c.contatto = !(v.motore.rotativo && v.velocita > velocita);      // e col motore al minimo, il rotativo senza contatto: se no non si scende mai più ripidi del sentiero
+        if (tratto_ == 0 && v.pos.z - b.quota < 110) c.manetta = 1;
         return c;
     }
-    const double h = v.pos.z - v.sulle_ruote(), avanza = std::max(5.0, punto(v.vel, av)), contro = std::clamp(v.velocita - avanza, -5.0, 18.0);   // quanto vento si ha in faccia
-    if (tratto_ == 2 && (h < 8 || v.a_terra)) tratto_ = 3, forte_ = std::abs(deriva) > 0.09 || contro > 5 || zoppo > 0.08, mosso_ = std::abs(deriva) > 0.09 ? deriva : 0.0;
+    const double h = v.pos.z - b.quota - v.sulle_ruote(), avanza = std::max(5.0, punto(v.vel, av)), contro = std::clamp(v.velocita - avanza, -5.0, 18.0);   // quanto vento si ha in faccia
+    if (tratto_ == 2 && (h < 8 || v.a_terra)) tratto_ = 3, forte_ = std::abs(deriva) > (zoppo < 0.02 ? 0.045 : 0.09) || contro > 5 || zoppo > 0.08, mosso_ = std::abs(deriva) > 0.09 ? deriva : 0.0;
     if (tratto_ == 2) {
         const double piano = std::max(5.0, (-lungo - 90) * 0.110);                  // sei gradi
-        prua = pr - std::clamp(storto * 0.006, -0.5, 0.5) * (1 - 0.85 * zoppo * (1 - liscio(10, 50, h))) - deriva, quota = piano, velocita = (1.27 + 0.28 * zoppo) * vs + 0.45 * std::max(0.0, contro - 2);   // con le raffiche si tiene un po' di velocità in mano
+        prua = pr - std::clamp(storto * 0.006, -0.5, 0.5) * (1 - 0.85 * zoppo * (1 - liscio(10, 50, h))) - deriva, sopra = 12, quota = b.quota + piano, velocita = (1.27 + 0.28 * zoppo) * vs + 0.45 * std::max(0.0, contro - 2);   // con le raffiche si tiene un po' di velocità in mano
         Comandi c = comanda(v);
         const double vz = std::clamp((piano - h) * 0.25, -3.0, 2.0) - 0.110 * avanza * (lungo < -90 ? 1 : 0.3), bec = std::clamp(0.17 * std::min(1.3, vs * vs / std::max(60.0, v.velocita * v.velocita)) - 0.02 + (vz - v.vel.z) * 0.05 - 0.02 - 0.0025 * std::clamp(h - piano - 5, 0.0, 30.0), -0.25, 0.2);
         c.beccheggio = std::clamp((bec - a.beccheggio) * 2.4 + v.w.y * 1.2, -1.0, 1.0);
@@ -334,7 +404,7 @@ Comandi Automatico::rientra(const Velivolo& v, const Base& b) {
     }
     prua = pr;
     if (!v.a_terra && !forte_ && std::abs(storto_) * v.scheda().presa_alettoni() < 0.06 && h < 3.5 && v.vel.z < -1.15) peso_ = std::min(0.30, peso_ + (-1.15 - v.vel.z) * 0.0030);      // scende ancora forte: si tira finché non smette
-    Comandi c = atterra(v, 0, 1 + 9 * std::max(0.0, peso_ - 0.03));
+    Comandi c = atterra(v, b.quota, 1 + 9 * std::max(0.0, peso_ - 0.03));
     if (!v.a_terra) c.beccheggio = std::min(1.0, c.beccheggio + peso_), c.rollio = std::clamp(c.rollio + 0.8 * zoppo * storto_, -1.0, 1.0);
     if (!v.a_terra && h < 6) {   // via la deriva prima di toccare: ala bassa sopravvento, e il piede che tiene il muso sulla pista
         const double via = punto(v.vel, si), piega = std::clamp(via * 0.055 + storto * 0.002, -0.17, 0.17);
@@ -345,10 +415,11 @@ Comandi Automatico::rientra(const Velivolo& v, const Base& b) {
             const double vz = -std::clamp(0.35 + 0.24 * h, 0.35, 2.0), regge = 0.17 * std::min(1.2, vs * vs / std::max(60.0, v.velocita * v.velocita));
             const double bec = std::clamp(regge - 0.03 + (vz - v.vel.z) * 0.065, -0.10, 0.16);
             c.beccheggio = std::clamp((bec - a.beccheggio) * 2.4 + v.w.y * 1.4 - std::max(0.0, v.alfa - 0.20) * 5 + peso_, -1.0, 1.0);
-            if (h > 0.5 && (v.velocita < (1.12 + 0.22 * zoppo) * vs || v.vel.z < vz - 0.7)) c.manetta = 0.7, c.contatto = true;                  // una botta di motore se manca l'aria sotto
+            if (h > 0.5 && ((v.velocita < (1.12 + 0.22 * zoppo) * vs && (v.vel.z < vz + 0.2 || (v.velocita < 1.04 * vs && v.vel.z < vz + 0.4))) || v.vel.z < vz - 0.7)) c.manetta = 0.7, c.contatto = true;      // una botta di motore se manca l'aria sotto; ma chi non scende più ha già abbastanza motore, e se ne mangia il campo
         } else if (v.velocita > (0.90 - 0.42 * zoppo) * vs) c.beccheggio = std::clamp((0.05 - 0.05 * zoppo - a.beccheggio) * 2.2 + v.w.y * 1.2, -0.5 - 0.3 * zoppo, 0.6);   // poi coda a terra: è il pattino che tiene la rotta
     }
-    if (v.a_terra) c.imbardata = std::clamp(v.w.z * 1.5 + dp * 2.6, -1.0, 1.0), c.rollio = std::clamp(-a.rollio * 3.0 - v.w.x * 0.6 + mosso_ * 2.5 + 1.2 * zoppo * storto_, -1.0, 1.0);   // barra dalla parte del vento
+    if (const double su = 0.06 - a.beccheggio; v.a_terra && v.scheda().biposto() && zoppo < 0.02 && v.velocita > 0.5 * vs) c.beccheggio = std::clamp(su * (su > 0 ? 9.0 : 2.6) + v.w.y * (su > 0 ? 3.0 : 1.2), -1.0, 1.0);      // coda alta finché l'ala porta: a coda bassa è quasi in stallo, e il primo soffio di fianco ne fa cadere una
+    if (v.a_terra) c.imbardata = zoppo < 0.02 ? std::clamp(v.w.z * 3.0 + dp * 6.0, -1.0, 1.0) : std::clamp(v.w.z * 1.5 + dp * 2.6, -1.0, 1.0), c.rollio = std::clamp(-a.rollio * 3.0 - v.w.x * 0.6 + mosso_ * 2.5 + 1.2 * zoppo * storto_, -1.0, 1.0);   // barra dalla parte del vento
     if (v.velocita > 6 && !(forte_ && !v.a_terra && h > 0.5 && (v.velocita < (1.12 + 0.22 * zoppo) * vs || c.manetta > 0.5))) c.contatto = false;
     return c;
 }

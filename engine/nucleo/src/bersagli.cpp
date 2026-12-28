@@ -62,7 +62,7 @@ void Pallone::salta(Ambiente& a) {
 
 void Pallone::passo(double dt, Ambiente& a, double minaccia) {
     tempo += dt;
-    const V3 vento = (a.meteo ? a.meteo->vento_a(std::max(2.0, pos.z)) : V3{}) + a.vento;
+    const V3 vento = (a.meteo ? a.meteo->vento_a(std::max(2.0, pos.z - (a.suolo ? a.suolo->in(pos.x, pos.y).quota : 0.0))) : V3{}) + a.vento;
     if (minaccia < 1900) allarme = 12;
     allarme = std::max(0.0, allarme - dt);
     // --- l'uomo: guarda, telefona, e quando il nemico viene addosso si butta. Il paracadute è già appeso fuori dalla cesta
@@ -150,16 +150,18 @@ void Ponte::onda(V3 p, double kg, double t, Ambiente& am) {
 // ---------------------------------------------------------------- nella scena
 
 int Scena::metti_pallone(Pallone p) {
+    const double posto = terra(p.ancora) - p.ancora.z;
+    p.ancora.z += posto, p.pos.z += posto;
     sgombra(p.ancora, p.ancora, 32);           // il pallone si gonfia in un prato libero
     p.numero = 3001 + static_cast<int>(palloni.size()), palloni.push_back(std::move(p));
     for (int i = 0; i < 400; ++i) palloni.back().passo(0.1, amb, 1e9);      // trova il suo posto nel vento
     return static_cast<int>(palloni.size()) - 1;
 }
-int Scena::metti_ponte(Ponte p) { return sgombra(p.a, p.b, 7), p.numero = 4001 + static_cast<int>(ponti.size()), ponti.push_back(std::move(p)), static_cast<int>(ponti.size()) - 1; }
+int Scena::metti_ponte(Ponte p) { return p.a.z = p.b.z = std::min(terra(p.a), terra(p.b)), sgombra(p.a, p.b, 7), p.numero = 4001 + static_cast<int>(ponti.size()), ponti.push_back(std::move(p)), static_cast<int>(ponti.size()) - 1; }
 int Scena::metti_nido(V3 p, bool nostro, double prua, std::uint64_t seme) {
     sgombra(p, p, 9);
     Nido n;
-    n.pos = {p.x, p.y, suolo.in(p.x, p.y).quota}, n.nostro = nostro, n.prua = prua, n.attesa = 0.5 + 0.1 * static_cast<double>(seme % 9);
+    n.pos = {p.x, p.y, terra(p.x, p.y)}, n.nostro = nostro, n.prua = prua, n.attesa = 0.5 + 0.1 * static_cast<double>(seme % 9);
     for (int k = 0; k < 2; ++k) {
         Uomo u(nostro ? Divisa::fante_it : Divisa::fante_au, seme * 31 + static_cast<std::uint64_t>(k));
         u.zaino = false, u.ha_fucile = false, u.al_nido = true;
@@ -274,19 +276,19 @@ void Scena::marcia(double dt) {
                     c.paura = std::max(0.0, c.paura - dt);
                     if (!c.a_piedi()) continue;
                     for (const auto& v : corpi) {            // solo chi viene loro addosso basso, e non è dei loro
-                        if (v.lontano || v.a_terra || v.pos.z > 140 || e_italiana(v.scheda().nazione) == r.nostra) continue;
+                        if (v.lontano || v.a_terra || alto(v.pos) > 140 || e_italiana(v.scheda().nazione) == r.nostra) continue;
                         const V3 l = c.pos - v.pos;
                         const double d = std::hypot(l.x, l.y);
                         if (d < 420 && punto(l, v.vel) > 0.75 * d * norma(v.vel) && altrove_.uniforme() < dt * 1.1) c.paura = std::max(c.paura, altrove_.uniforme(10, 24));
                     }
-                    if (!c.sparsi) c.scarto += std::clamp(((c.paura > 0 || c.caduti) && c.pos.z < 0.3 ? 1.0 : 0.0) - c.scarto, -0.30 * dt, 1.3 * dt);      // sul ponte non c'è dove buttarsi
+                    if (!c.sparsi) c.scarto += std::clamp(((c.paura > 0 || c.caduti) && alto(c.pos) < 0.3 ? 1.0 : 0.0) - c.scarto, -0.30 * dt, 1.3 * dt);      // sul ponte non c'è dove buttarsi
                     continue;
                 }
                 if (!c.bestie()) continue;
                 c.paura = std::max(0.0, c.paura - dt);
                 if (c.rotta > 0.6) continue;
                 for (const auto& v : corpi) {                // un motore che arriva basso
-                    if (v.lontano || v.a_terra || v.pos.z > 70) continue;
+                    if (v.lontano || v.a_terra || alto(v.pos) > 70) continue;
                     const double d = std::hypot(v.pos.x - c.pos.x, v.pos.y - c.pos.y);
                     if (d < 90 && altrove_.uniforme() < dt * 1.2 * (1 - d / 110) && r.spaventa(i, altrove_.uniforme(6, 16), altrove_)) cronaca.scrivi(5001, "i cavalli hanno preso paura: un carro si rovescia nel fosso", Evento::Peso::grave);
                 }
@@ -336,8 +338,8 @@ void Scena::marcia(double dt) {
                 const double s = std::min(tutta, mio - dentro + std::min(dentro / corre, 1.0) * giro - (mio - m.avanti)) - r.dietro[i];
                 const V3 prima = c.pos;
                 const V3 q = dove(s, prua);
-                c.prua = prua, c.pos = q + c.fianco() * r.di_lato[i];
-                const double fatti = norma(c.pos - prima);
+                c.prua = prua, c.pos = giu(q + c.fianco() * r.di_lato[i]);
+                const double fatti = std::hypot(c.pos.x - prima.x, c.pos.y - prima.y);
                 const bool su = c.paura <= 0 && !c.caduti && !arrivata && dentro < corre;
                 c.fase += std::min(1.0, fatti), c.scarto += std::clamp((su ? 0.0 : 1.0) - c.scarto, -2.0 * dt, 2.0 * dt);
             }
@@ -358,7 +360,7 @@ void Scena::marcia(double dt) {
                     const V3 poi = k.a + d_ * (l + 5.0);
                     manca = l + 5.0 > 0 && l + 5.0 < lungo && !k.sopra(poi);
                 }
-            const bool ferma = !rotta && ((c.paura > 0 && (c.bestie() || (fanti && c.pos.z < 0.3))) || (fanti && c.scarto > 0.3) || manca);
+            const bool ferma = !rotta && ((c.paura > 0 && (c.bestie() || (fanti && alto(c.pos) < 0.3))) || (fanti && c.scarto > 0.3) || manca);
             if ((rotta || ferma) && !arrivata) r.dietro[i] += m.vel * dt;
             double s = std::min(m.avanti, tutta) - r.dietro[i];
             if (s > avanti - spazio) r.dietro[i] += s - (avanti - spazio), s = avanti - spazio;
@@ -369,10 +371,11 @@ void Scena::marcia(double dt) {
             c.pos = dove(s, p0), c.prua = norma(v) > 0.5 ? std::atan2(v.y, v.x) : p0;
             if (fanti) {
                 if (!sul) c.pos += V3{std::sin(c.prua), -std::cos(c.prua), 0} * 1.3;
-                c.pos.z = sul ? sul->piano : m.ponte && Teatro::piave().terreno(c.pos.x, c.pos.y) == Terreno::acqua ? -0.55 : 0;      // sulle tavole; negli altri rami, a guado
+                c.pos.z = sul ? sul->a.z + sul->piano : terra(c.pos) - (m.ponte && Teatro::piave().terreno(c.pos.x, c.pos.y) == Terreno::acqua ? 0.55 : 0.0);      // sulle tavole; negli altri rami, a guado
             } else if (!m.treno) c.pos += V3{std::sin(c.prua), -std::cos(c.prua), 0} * (1.3 + 1.5 * c.scarto);      // tengono la destra; chi ha paura scarta verso il fosso
+            if (!fanti) c.pos.z = sul ? std::max(terra(c.pos), sul->a.z + sul->piano) : terra(c.pos);
             c.prua -= 0.32 * c.scarto;
-            c.fase += std::min(1.0, norma(c.pos - prima));
+            c.fase += std::min(1.0, std::hypot(c.pos.x - prima.x, c.pos.y - prima.y));
             if (!m.vuoto && !m.treno && c.fuoco > 0.6) salta(c);
         }
     }
@@ -592,11 +595,10 @@ bool Scena::colpo_in_campagna(V3 p) const {         // un muro ferma la pallotto
         if (r.z < 2 * c.semi.z * (c.tipo == Arredo::rudere ? 0.6 : 1.0) && std::abs(punto(r, c.asse())) < c.semi.x && std::abs(punto(r, c.fianco())) < c.semi.y) return true;
     }
     for (const Pianta& a : q->piante)
-        if (a.tipo != Verde::siepe && a.tipo != Verde::vite && p.z < a.h * 0.6 && (p.x - a.p.x) * (p.x - a.p.x) + (p.y - a.p.y) * (p.y - a.p.y) < 0.05) return true;
+        if (a.tipo != Verde::siepe && a.tipo != Verde::vite && p.z - a.p.z < a.h * 0.6 && (p.x - a.p.x) * (p.x - a.p.x) + (p.y - a.p.y) * (p.y - a.p.y) < 0.05) return true;
     return false;
 }
 bool Scena::colpo_sulle_cose(const Colpo& c, double corsa) {   // una pallottola che attraversa tende e fusti
-    if (c.p.z > 9) return false;
     bool ferma = false, preso = false;
     gruppi(c.p, 420, [&](std::vector<Cosa>& gruppo, bool& ancora) {
         for (auto& o : gruppo) {

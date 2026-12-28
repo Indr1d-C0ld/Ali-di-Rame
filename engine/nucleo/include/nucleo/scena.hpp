@@ -68,7 +68,11 @@ public:
     Scena(const Scena&) = delete;
     Scena& operator=(const Scena&) = delete;
 
-    Suolo suolo;
+    Suolo suolo;                                   // quello di prova, piatto: sulla carta conta amb.suolo
+    double terra(double x, double y) const { return carta ? quota_vera(x, y) : amb.suolo->in(x, y).quota; }
+    double terra(V3 p) const { return terra(p.x, p.y); }
+    double alto(V3 p) const { return p.z - terra(p.x, p.y); }       // sopra quello che c'è sotto
+    V3 giu(V3 p) const { return {p.x, p.y, terra(p.x, p.y)}; }
     std::unique_ptr<SuoloTeatro> carta;
     std::vector<Base> basi;            // i campi di volo della carta, coi loro hangar
     std::vector<Retrovia> retrovie;    // batterie, accampamenti, depositi, treni: si costruiscono avvicinandosi
@@ -240,6 +244,8 @@ struct Automatico {
     int tratto() const { return tratto_; }
     void ricomincia_giro() { tratto_ = 0; }
     Comandi plana(const Velivolo& v, Scena& s, const Base* base, bool spinge = false);      // il motore non ce la fa: si sceglie un campo e ci si arriva. spinge: qualche giro lo dà ancora
+    double sopra = 130;            // m: quanto si vuole passare alti sopra i monti
+    bool scansa_ = false;          // sta girando al largo di un monte che non riesce a scavalcare
     static double stacco(const Velivolo& v);               // m/s: sotto, le ali non reggono il peso
     Comandi atterra(const Velivolo& v, double suolo, double mano = 1) const;   // motore spento, richiamata, coda bassa, barra al petto dopo il contatto
     Comandi mitraglia(const Velivolo& v, V3 bersaglio, double tiro = 420);   // picchia sul bersaglio, spara, e richiama prima di finirci dentro
@@ -249,6 +255,8 @@ private:
     bool forte_ = false;           // vento forte in finale, di fronte o di fianco: si scende col motore e si posano le ruote
     double mosso_ = 0, peso_ = 0.0, storto_ = 0.0, affanno_ = 0.0, spinta_ = 0;             // rad, la deriva in finale: col vento di traverso si tocca veloci, sulle ruote, a coda alta
     bool sale_ = false;
+    struct Monte { int fra = 0; double quota = -1e9, di_lato = 0, rotta = 0; } monte_;       // quello che c'è davanti, guardato una o due volte al secondo; di_lato: quanto si è scelto di girare, col segno
+    void guarda_i_monti(const Velivolo& v);
 public:
     struct Planata { V3 p, av{1, 0, 0}; double mezzo = 100, voto = -1e9, rende = 7.0, muso = -0.09, scende = -4, corre = 35, lontano = 700; int provati = 0, lato = 0, scivola = 0; bool finale = false; } planata_;
     const Planata& campo_scelto() const { return planata_; }      // rende: metri avanti per ogni metro giù

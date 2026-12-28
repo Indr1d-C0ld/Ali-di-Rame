@@ -50,7 +50,7 @@ void Registro::apri(const Scena& z, double ora_) {
     aereo = io.scheda().nome, vmax_ = io.scheda().storia.vmax_kmh;
     scopri(z);
     centri_ = z.centri.size(), eventi_ = z.cronaca.eventi.size(), prossimo_ = z.t, interi_ = io.pezzi_attivi();
-    in_aria_ = !io.a_terra && io.pos.z > 6;
+    in_aria_ = !io.a_terra && z.alto(io.pos) > 6;
     if (in_aria_) segna(z, Azione::partenza, 1, "In volo", f("%.0f metri, %.0f km/h", io.pos.z, norma(io.vel) * 3.6)).chiuso = true;
     else segna(z, Azione::partenza, 1, "Sul prato", Teatro::piave().dove(io.pos.x, io.pos.y)).chiuso = true;
     conta(z), prossimo_ = z.t + 0.1;
@@ -92,8 +92,8 @@ Momento& Registro::segna(const Scena& z, Azione a, int peso, std::string titolo,
     Momento m;
     m.t = z.t, m.azione = a, m.peso = peso, m.titolo = std::move(titolo), m.testo = std::move(testo), m.pos = z.corpi[0].pos;
     m.dove = Teatro::piave().dove(m.pos.x, m.pos.y);
-    m.pos.z = std::max(0.0, m.pos.z);
-    if ((a == Azione::pezzo || a == Azione::motore) && m.pos.z < 8) return sospesi_.emplace_back(std::move(m));
+    m.pos.z = std::max(z.terra(m.pos), m.pos.z);
+    if ((a == Azione::pezzo || a == Azione::motore) && z.alto(m.pos) < 8) return sospesi_.emplace_back(std::move(m));
     momenti.push_back(std::move(m));
     return momenti.back();
 }
@@ -168,7 +168,7 @@ void Registro::segui(const Scena& z) {
     const bool a_pezzi = !io.parti[static_cast<std::size_t>(io.id.fus)].attiva || io.rottame || io.pezzi_attivi() < interi_ / 2;
     if (!pezzo.empty() && !tutto_a_terra_ && !(io.a_terra && a_pezzi)) segna(z, Azione::pezzo, 3, "Perdiamo un pezzo", pezzo, 3.0);
     // --- fuoco, motore, olio
-    if (io.fuoco_massimo() > 0.10 && !fuoco_) fuoco_ = true, segna(z, Azione::incendio, 3, io.pos.z < 6 ? "I rottami bruciano" : "Fiamme a bordo", io.pos.z < 6 ? "la benzina ha preso sul motore caldo" : io.velocita > 45 ? "l'aria le tiene indietro, finché si scende" : "salgono verso l'abitacolo");
+    if (io.fuoco_massimo() > 0.10 && !fuoco_) fuoco_ = true, segna(z, Azione::incendio, 3, z.alto(io.pos) < 6 ? "I rottami bruciano" : "Fiamme a bordo", z.alto(io.pos) < 6 ? "la benzina ha preso sul motore caldo" : io.velocita > 45 ? "l'aria le tiene indietro, finché si scende" : "salgono verso l'abitacolo");
     if (fuoco_ && io.fuoco_massimo() < 0.01) fuoco_ = false;
     for (int n = 0; n < io.quanti_motori(); ++n) {
         const Motore& mo = io.motore_n(n);
@@ -188,12 +188,12 @@ void Registro::segui(const Scena& z) {
     const double kmh = io.velocita * 3.6;
     if (!tutto_a_terra_ && !a_pezzi) {
         if (kmh > 1.30 * vmax_) {
-            if (kmh > picco_v_) picco_v_ = kmh, segna(z, Azione::picchiata, kmh > 1.7 * vmax_ ? 2 : 1, "In picchiata", f("fino a %.0f km/h, giù fino a %.0f metri", kmh, std::max(0.0, io.pos.z)), 12);
+            if (kmh > picco_v_) picco_v_ = kmh, segna(z, Azione::picchiata, kmh > 1.7 * vmax_ ? 2 : 1, "In picchiata", f("fino a %.0f km/h, giù fino a %.0f metri", kmh, std::max(0.0, z.alto(io.pos))), 12);
         } else if (kmh < 1.15 * vmax_) picco_v_ = 0;
-        if (io.carico > stretta_ && io.pos.z > 12 && io.comandabile()) {
+        if (io.carico > stretta_ && z.alto(io.pos) > 12 && io.comandabile()) {
             if (io.carico > picco_g_ && io.carico < 12) picco_g_ = io.carico, segna(z, Azione::virata, io.carico > 5.5 ? 2 : 1, "Virata stretta", f("%.1f g a %.0f km/h", io.carico, kmh), 6);
         } else if (io.carico < 3 && picco_g_ > 0) stretta_ = std::max(stretta_, picco_g_ + 0.25), picco_g_ = 0;   // la prossima conta solo se è più stretta
-        rasente_ = io.pos.z < 28 && kmh > 95 && io.comandabile() ? rasente_ + (z.t - (campioni.empty() ? z.t : static_cast<double>(campioni.back().t))) : 0;
+        rasente_ = z.alto(io.pos) < 28 && kmh > 95 && io.comandabile() ? rasente_ + (z.t - (campioni.empty() ? z.t : static_cast<double>(campioni.back().t))) : 0;
         if (rasente_ > 25) rasente_ = -120, segna(z, Azione::radente, 1, "Volo radente", f("a %.0f metri dal suolo", io.pos.z));
     }
     // --- gli avversari
@@ -202,7 +202,7 @@ void Registro::segui(const Scena& z) {
     for (auto& l : loro_) {
         const auto& c = z.corpi[static_cast<std::size_t>(l.corpo)];
         if (l.giu || c.lontano) continue;
-        if (c.fuoco_massimo() > 0.10 && !l.fuoco && !c.a_terra && c.pos.z > 8) l.fuoco = true, segna(z, Azione::nemico_colpito, 3, "Nemico in fiamme", c.scheda().nome);
+        if (c.fuoco_massimo() > 0.10 && !l.fuoco && !c.a_terra && z.alto(c.pos) > 8) l.fuoco = true, segna(z, Azione::nemico_colpito, 3, "Nemico in fiamme", c.scheda().nome);
         else if (!l.pezzo.empty() && !c.a_terra) segna(z, Azione::nemico_colpito, 2, "Nemico danneggiato", "perde: " + l.pezzo, 5);
         l.pezzo.clear();
         const auto& pl = z.pilota_di(c.numero);
@@ -214,7 +214,7 @@ void Registro::segui(const Scena& z) {
         segna(z, Azione::nemico_abbattuto, 3, l.nostri == 0 ? "Il nemico cade" : come == "costretto a terra" ? "Costretto a terra" : "Abbattuto", come + ", " + Teatro::piave().dove(c.pos.x, c.pos.y)).pos = {c.pos.x, c.pos.y, std::max(0.0, c.pos.z)};
     }
     // --- il suolo
-    if (!in_aria_ && !io.a_terra && !a_pezzi && io.pos.z > 6)      // staccati: solo da adesso si può atterrare
+    if (!in_aria_ && !io.a_terra && !a_pezzi && z.alto(io.pos) > 6)      // staccati: solo da adesso si può atterrare
         in_aria_ = true, a_terra_ = false, segna(z, Azione::partenza, 1, "Decollo", f("%.0f km/h", norma(io.vel) * 3.6)).chiuso = true;
     if (io.a_terra && !a_terra_) a_terra_ = true;
     if (a_terra_ && (a_pezzi || !p.vivo) && rotti_da_ < 0) rotti_da_ = z.t;

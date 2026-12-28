@@ -107,7 +107,7 @@ void firmamento(Pittore& p, const Meteo& m, double tempo) {
         const V3 b = o.q.inversa(d);
         if (b.x < 0.05 || d.z < 0.004) return false;
         x = o.cx - o.f * b.y / b.x, y = o.cy - o.f * b.z / b.x;
-        return x > -4 && y > -4 && x < W + 4 && y < H + 4 && std::asin(std::min(1.0, d.z)) > orlo_dei_monti(std::atan2(d.y, d.x));
+        return x > -4 && y > -4 && x < W + 4 && y < H + 4;
     };
     // --- la Via Lattea: un chiarore che si vede solo senza luna. Un conto ogni otto punti, in mezzo si sfuma
     if (const double via = m.buio() * (1 - liscio(0.08, 0.45, m.lunare())) * liscio(9000, 26000, p.visibile); via > 0.05) {
@@ -129,8 +129,6 @@ void firmamento(Pittore& p, const Meteo& m, double tempo) {
                     if (!(x & 7)) prima = dopo, dopo = forte(x + 8);
                     const double v = misto(prima, dopo, (x & 7) / 8.0) * 7.0;
                     if (v < 0.2 || !libero(x, y) || r[x] < CIELO.base || r[x] >= CIELO.base + CIELO.gradini) continue;
-                    const V3 d = A + B * ((o.cx - x) / o.f) + C * ((o.cy - y) / o.f);
-                    if (d.z < 0.17 * norma(d) && std::asin(d.z / norma(d)) < orlo_dei_monti(std::atan2(d.y, d.x))) continue;
                     r[x] = CIELO.in(r[x] - CIELO.base + static_cast<int>(v + retino(x, y) - 0.5));
                 }
             }
@@ -165,7 +163,7 @@ void firmamento(Pittore& p, const Meteo& m, double tempo) {
             for (int y = static_cast<int>(y0 - R - 1); y <= y0 + R + 1; ++y)
                 for (int x = static_cast<int>(x0 - R - 1); x <= x0 + R + 1; ++x) {
                     const double dx = (x + 0.5 - x0) / R, dy = (y + 0.5 - y0) / R, d2 = dx * dx + dy * dy;
-                    if (d2 > 1 || !libero(x, y) || m.luna.z + (y0 - y) / o.f < std::sin(orlo_dei_monti(std::atan2(m.luna.y, m.luna.x)))) continue;
+                    if (d2 > 1 || !libero(x, y) || m.luna.z + (y0 - y) / o.f < 0) continue;
                     const double a = (dx * sx + dy * sy) / sl, q = (-dx * sy + dy * sx) / sl, su = (dx * nx + dy * ny) / nl, de = (-dx * ny + dy * nx) / nl;     // su: il nord della luna; de: la sua destra
                     if (a < -kf * std::sqrt(std::max(0.0, 1 - q * q))) { if (m.piena < 0.75) t.pixel(x, y, CIELO.in(m.piena < 0.4 ? 13 : 10)); continue; }      // la luce della Terra sulla parte buia
                     double mare = 0;

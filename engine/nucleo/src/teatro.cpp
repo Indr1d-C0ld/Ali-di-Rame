@@ -98,7 +98,7 @@ Teatro Teatro::carica(const std::string& percorso) {
     };
     auto area = [&](toml::table& tab) {
         Area a;
-        a.nome = tab["nome"].value_or(""), a.laguna = tab["laguna"].value_or(false), a.monte = tab["monte"].value_or(false), a.colle = tab["colle"].value_or(0.0);
+        a.nome = tab["nome"].value_or(""), a.laguna = tab["laguna"].value_or(false), a.lago = tab["lago"].value_or(false), a.monte = tab["monte"].value_or(false), a.colle = tab["colle"].value_or(0.0);
         auto n = punti(tab);
         n.push_back(n.front());
         a.n = liscia(n, 700);
@@ -106,7 +106,10 @@ Teatro Teatro::carica(const std::string& percorso) {
         for (const auto& p : a.n) a.x0 = std::min(a.x0, p.x), a.x1 = std::max(a.x1, p.x), a.y0 = std::min(a.y0, p.y), a.y1 = std::max(a.y1, p.y);
         return a;
     };
-    tabelle("fiume", [&](toml::table& x) { t.fiumi.push_back({x["nome"].value_or(""), liscia(punti(x), 350)}); });
+    tabelle("fiume", [&](toml::table& x) {
+        t.fiumi.push_back({x["nome"].value_or(""), liscia(punti(x), 350)});
+        for (auto& n : t.fiumi.back().n) n.s += x["da"].value_or(0.0);      // a che metro comincia: canali e isole del greto si disegnano su questa misura, e così restano dov'erano se si allunga la valle
+    });
     tabelle("strada", [&](toml::table& x) { t.strade.push_back({x["nome"].value_or(""), liscia(punti(x), 900)}); });
     tabelle("ferrovia", [&](toml::table& x) { t.ferrovie.push_back({x["nome"].value_or(""), liscia(punti(x), 900)}); });
     tabelle("fronte", [&](toml::table& x) { t.fronte = {"", liscia(punti(x), 350)}; });
@@ -230,7 +233,12 @@ Terreno Teatro::terreno(double x, double y) const {
     if (q.fiume < 40 && riva(q, x, y) < 0) return canale(q) < 1 ? Terreno::acqua : Terreno::ghiaia;   // nel greto l'acqua occupa pochi canali, il resto è ghiaia
     if (q.campo >= 0) return Terreno::prato;
     if (std::abs(q.fronte) < 700 && q.fiume < 500) return Terreno::trincee;
-    if (q.area >= 100 && (boschi[static_cast<std::size_t>(q.area - 100)].colle > 0 || boschi[static_cast<std::size_t>(q.area - 100)].monte)) return Terreno::vigneto;
+    switch (versante(x, y)) {
+        case Versante::bosco: return Terreno::vigneto;       // i fusti frenano come i filari
+        case Versante::prato: return Terreno::prato;
+        case Versante::ghiaione: case Versante::roccia: return Terreno::ghiaia;
+        case Versante::coltivo: break;
+    }
     const double f = Appezzamento::in(x, y).k;       // gli stessi campi che si vedono dall'alto
     return f < 0.30 ? Terreno::vigneto : f < 0.62 ? Terreno::prato : Terreno::arato;
 }
@@ -266,7 +274,7 @@ std::string Teatro::dove(double x, double y) const {
         return "sul " + f + ", presso " + p->nome;
     }
     if (q.area >= 100 && boschi[static_cast<std::size_t>(q.area - 100)].nome == "MONTELLO") return "sul Montello";
-    if (q.area >= 0 && q.area < 100) return acque[static_cast<std::size_t>(q.area)].laguna ? "sulla laguna" : "sul mare";
+    if (q.area >= 0 && q.area < 100) return acque[static_cast<std::size_t>(q.area)].laguna ? "sulla laguna" : acque[static_cast<std::size_t>(q.area)].lago ? "sul lago" : "sul mare";
     if (d < 0) return "sopra " + p->nome;
     if (d < 900) return "presso " + p->nome;
     static const char* const ROSA[]{"est", "nord-est", "nord", "nord-ovest", "ovest", "sud-ovest", "sud", "sud-est"};

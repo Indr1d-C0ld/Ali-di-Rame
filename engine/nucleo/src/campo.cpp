@@ -132,7 +132,7 @@ std::vector<Cosa> Base::pianta(const Teatro::Campo& c) {
     const V3 ax{std::cos(c.prua), std::sin(c.prua), 0}, ay{-ax.y, ax.x, 0};
     const double fuori = c.prua - PI / 2;                                        // gli ingressi guardano il prato
     auto metti = [&](Arredo t, double u, double v, double prua, V3 semi) {
-        r.push_back({t, V3{c.x, c.y, 0} + ax * u + ay * v, prua, semi, static_cast<std::uint32_t>(k.prossimo() >> 40)});
+        r.push_back({t, V3{c.x, c.y, quota_vera(c.x, c.y)} + ax * u + ay * v, prua, semi, static_cast<std::uint32_t>(k.prossimo() >> 40)});
     };
     const int grandi = c.nostro ? 3 : 2, primo = static_cast<int>(k.uniforme(0, 4));
     for (int i = 0; i < 11; ++i) {
@@ -152,7 +152,7 @@ std::vector<Cosa> Base::pianta(const Teatro::Campo& c) {
 
 Base Base::apri(const Teatro::Campo& c) {
     Base b;
-    b.campo = &c, b.cose = pianta(c);
+    b.campo = &c, b.quota = quota_vera(c.x, c.y), b.cose = pianta(c);
     return b;
 }
 // Un campo di allora non aveva piste: era un prato, e la T di teli si metteva dove tirava il vento. Finché il vento è poco si usa il lato lungo;
@@ -160,6 +160,15 @@ Base Base::apri(const Teatro::Campo& c) {
 void Base::volta(const Meteo& m) {
     const double lungo = m.vento.x * std::cos(campo->prua) + m.vento.y * std::sin(campo->prua), fianco = -m.vento.x * std::sin(campo->prua) + m.vento.y * std::cos(campo->prua);
     verso = lungo > 0.3 ? -1 : 1, traverso = std::abs(fianco) > 5.5, contro = std::atan2(-m.vento.y, -m.vento.x);
+    // in fondo a una valle si arriva dalla parte aperta, anche con un po' di vento in coda
+    if (!traverso && std::abs(lungo) < 3.5 && sporge(verso) > 40 && sporge(-verso) < sporge(verso) - 40) verso = -verso;
+}
+double Base::sporge(int v) const {
+    const double g = campo->prua + (v > 0 ? PI : 0.0), c = std::cos(g), s = std::sin(g);
+    double m = -1e9;
+    for (double d = 200; d <= 3000; d += 100)
+        for (const double l : {-150.0, 0.0, 150.0}) m = std::max(m, quota_vera(campo->x + c * d - s * l, campo->y + s * d + c * l) - quota - 0.10 * d);
+    return m;
 }
 V3 Base::partenza() const {
     if (!traverso) return mondo(-240.0 * verso, 40);

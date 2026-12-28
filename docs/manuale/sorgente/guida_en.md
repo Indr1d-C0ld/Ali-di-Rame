@@ -1,6 +1,6 @@
 # Getting started
 
-**Ali di Rame** (Copper Wings) is a flight simulator of the Italian front, from November 1917 to November 1918: eighteen aircraft, a career, and a war that carries on without you.
+**Ali di Rame** (Copper Wings) is a flight simulator of the Italian front, from November 1917 to November 1918: twenty aircraft, a career, and a war that carries on without you.
 
 The game is in Italian only for now. This guide covers what you need to fly, fight and find your way around.
 
@@ -79,6 +79,7 @@ These are the defaults. You can change them under `F10`, page *Tastiera*.
 - **Against two-seaters** stay behind and below, where the observer can't fire without hitting his own tail.
 - **Flak:** change something every ten seconds, whether heading, height or speed.
 - **Fire:** ignition off, sideslip, land at once.
+- **Mountains** are solid. The altimeter counts from the plain, so on the Asiago plateau 1,000 metres can mean 100 under your wheels. Climb early, and keep to one side of a valley so you have room to turn.
 - **Dead engine:** nose down first. Every 100 metres of height is worth about 700 metres of ground.
 - **Hospitals** carry a red cross on the roof. They aren't targets.
 
@@ -91,6 +92,8 @@ These are the defaults. You can change them under `F10`, page *Tastiera*.
 | SPAD VII, XIII | fast divers that don't turn; watch the radiator, and on the XIII the gears |
 | Sopwith Camel | out-turns everyone, especially to the right; spins if you overdo it |
 | Albatros D.III (Oef.) | attack from above, one pass, climb away; the lower wing flutters in a dive |
+| Albatros D.V | German; heavy hands, two guns; the lower wing shakes from 290 km/h and breaks beyond 330 |
+| DFW C.V | big, docile German two-seater; a claw brake halves the landing run |
 | Aviatik D.I | climbs superbly; until mid-July 1918 hard pull-outs rip the ribs |
 | Phönix D.I, D.II | the I is unbreakable but sluggish; the II is quicker and more fragile |
 | SAML S.2, Brandenburg C.I | steady two-seaters for photography, spotting and bombs |

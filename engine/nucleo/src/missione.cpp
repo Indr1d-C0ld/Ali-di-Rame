@@ -70,7 +70,7 @@ void Sortita::prepara_a_terra(Scena& z) {
         switch (r.che) {
             case Che::contraerea:
                 roba_[i] = static_cast<int>(z.batterie.size());
-                z.batterie.emplace_back(r.nostra ? CK_75_27 : i % 3 == 2 ? M14_R : LFA_M5_8, r.p, quanti, seme + 80 + i), batterie_.push_back(r.nostra == noi);
+                z.batterie.emplace_back(r.nostra ? CK_75_27 : i % 3 == 2 ? M14_R : LFA_M5_8, z.giu(r.p), quanti, seme + 80 + i), batterie_.push_back(r.nostra == noi);
                 break;
             case Che::nido: roba_[i] = z.metti_nido({r.p.x, r.p.y, 0}, r.nostra, r.prua, seme + 60 + i); break;
             case Che::pallone:
@@ -391,7 +391,7 @@ Comandi Sortita::lavora_missione(Scena& z, Velivolo& v, const std::function<Coma
     if (q.che == Meta::rifornisci) {               // bassi, contro la meta; chi la manca torna indietro
         const double l = piano(q.p, v.pos), e = piano(cadrebbe(z), q.p);
         pilota_.scesa = 6;
-        if (e < 0.55 * q.raggio && v.pos.z < 420) tira_la_leva(z);
+        if (e < 0.55 * q.raggio && z.alto(v.pos) < 420) tira_la_leva(z);
         if (l < 500 && giro_ == 0) giro_ = 1;
         if (l > 1500) giro_ = 0;
         const V3 meta = giro_ ? v.pos + unita(V3{v.vel.x, v.vel.y, 0}) * 1500 : q.p;
@@ -417,7 +417,7 @@ Comandi Sortita::lavora_missione(Scena& z, Velivolo& v, const std::function<Coma
     if (r.che == Che::pallone) {
         pilota_.quota = b.z + 330;
         if (piano(b, v.pos) > 1000) return pilota_.prua = std::atan2(b.y - v.pos.y, b.x - v.pos.x), pilota_.velocita = 60, pilota_.comanda(v);
-        Comandi c = pilota_.mitraglia(v, b + V3{0, 0, 1.5} - z.meteo.vento_a(b.z) * (v.razzi_su() > 0 ? 1.4 : 0.3), 330);
+        Comandi c = pilota_.mitraglia(v, b + V3{0, 0, 1.5} - z.meteo.vento_a(z.alto(b)) * (v.razzi_su() > 0 ? 1.4 : 0.3), 330);
         return c.bombe = v.razzi_su() > 0 && c.fuoco && norma(b - v.pos) < 235, c;
     }
     if (v.bombe > 0) return bombarda(v, z, b, r.che == Che::ponte ? unita(V3{r.b.x - r.p.x, r.b.y - r.p.y, 0}) : V3{std::cos(r.prua), std::sin(r.prua), 0});

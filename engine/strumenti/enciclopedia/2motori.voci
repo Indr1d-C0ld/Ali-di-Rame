@@ -135,10 +135,11 @@ D: Cilindrata | 18,8 litri | F
 D: Potenza | 220-228 CV a 1.400 giri | F
 D: Peso | 370 kg | F
 D: Valvole | quattro per cilindro, ad aste e bilancieri | F
+V: aereo | dfw_c5 | motore | Sul DFW C.V, il biposto tedesco.
 V: aereo | brandenburg_c1 | muso | Il muso del Brandenburg: il radiatore a blocco sta sopra il motore, ritto nel vento.
 V: aereo | brandenburg_c1 | moto | Il Benz si scalda. Invio per sentirlo.
 V: danno | brandenburg_c1 | olio | L'olio che esce sporca fianchi, impennaggi e uomini.
-R: brandenburg_c1 austro_daimler liquidi
+R: brandenburg_c1 dfw_c5 austro_daimler liquidi
 F: bz4 brc
 # 
 Motore tedesco, montato su molti biposto degli Imperi centrali. Quattro valvole per cilindro, due per l'aria e due per lo scarico, servono a riempire e vuotare in fretta più di tre litri di cilindro.
@@ -282,3 +283,21 @@ Dodici cilindri fermi, raffreddati dall'aria come quelli di un rotativo. Niente 
 Un colpo che su un altro motore vuoterebbe il radiatore, qui rovina un cilindro solo. Il motore zoppica e porta a casa. L'olio però si può perdere come su tutti.
 # Nel simulatore
 Le fonti danno la potenza. I giri e il riduttore sono una stima, e l'elica rende quanto basta perché la salita torni con la prova del 1917.
+
+@@ mercedes_d3 | Mercedes D.IIIaü | SEI CILINDRI IN LINEA, TEDESCO | Motori | 39
+D: Cilindri | 6 in linea | F
+D: Cilindrata | 14,8 litri | F
+D: Potenza | 160 CV di targa, 174 al banco | F
+D: Giri | 1.400 al minuto | F
+D: Peso a secco | 310 kg | F
+D: Benzina a tutto gas | circa 39 kg l'ora | C
+V: aereo | albatros_d5 | motore | Sull'Albatros D.V. I cilindri escono dal cofano per metà.
+V: aereo | albatros_d5 | muso | L'ogiva dell'elica chiude il muso. Il radiatore è nell'ala, a destra.
+V: aereo | albatros_d5 | moto | Al minimo e poi su di giri. Invio per ingrandire e sentirlo.
+V: danno | albatros_d5 | acqua | Col radiatore forato l'acqua cade dall'ala verso il pilota.
+R: albatros_d5 austro_daimler benz_bz4 liquidi elica
+F: merc alb5
+# 
+Il motore di quasi tutti i caccia tedeschi del 1917. Affidabile, regolare, ma con meno cavalli di quelli che l'Austro-Daimler dava agli Albatros austro-ungarici.
+# Nel simulatore
+Vale la versione con la compressione più alta: 174 cavalli al banco. A tutto gas i centotré litri di benzina durano poco meno di due ore.

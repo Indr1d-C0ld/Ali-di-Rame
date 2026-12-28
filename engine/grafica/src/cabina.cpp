@@ -63,7 +63,7 @@ double Cabina::bordo(double x) const {   // il profilo dell'apertura davanti al 
 }
 
 Cabina::Cabina(const Scheda& s)
-    : austriaca_(!e_italiana(s.nazione)), avi_(s.fusoliera.stile == "aviatik"), ufag_(s.fusoliera.stile == "ufag"), spad_(s.fusoliera.stile == "spad"), spad13_(s.spad13()), phx_(s.fusoliera.stile == "phonix"), phd_(s.phonix_due()), phc_(s.fusoliera.stile == "phonix_c"), camel_(s.fusoliera.stile == "camel"), nieuport_(s.fusoliera.stile == "nieuport"), pomilio_(s.fusoliera.stile == "pomilio"), re8_(s.fusoliera.stile == "re8"), sva_(s.fusoliera.stile == "sva"), biposto_(s.biposto() || avi_), grande_(s.grande()), mx_(grande_ ? 300 : 560), md_(grande_ ? 1500 : 560), cw_(W + mx_ + md_), yp_(s.fusoliera.y_pilota), fianco_(grande_ ? 0.8 : fianco_di(s)), cima_(grande_ ? 382 : biposto_ ? (austriaca_ ? 362 : 376) : austriaca_ ? 350 : sva_ ? 372 : 384), curva_(biposto_ ? (austriaca_ ? 0.00058 : 0.00034) : austriaca_ ? 0.00075 : sva_ ? 0.00098 : 0.00042), armi_(s), corpo_(austriaca_, biposto_, s.fusoliera.y_pilota, avi_, camel_, phd_), v0_(s.armi.empty() ? 740 : s.armi[0].v0), fondo_(S(cw_ * CH), 0), pieno_(S(cw_ * CH), 0), targhetta_(Carattere::carica(KOTS_DATI "/stile/caratteri/gost_b7.fnt")) { if (grande_) dipingi_trimotore(); else dipingi_fondo(); }
+    : austriaca_(!e_italiana(s.nazione)), avi_(s.fusoliera.stile == "aviatik"), ufag_(s.fusoliera.stile == "ufag"), spad_(s.fusoliera.stile == "spad"), spad13_(s.spad13()), phx_(s.fusoliera.stile == "phonix"), phd_(s.phonix_due()), phc_(s.fusoliera.stile == "phonix_c"), camel_(s.fusoliera.stile == "camel"), nieuport_(s.fusoliera.stile == "nieuport"), pomilio_(s.fusoliera.stile == "pomilio"), re8_(s.fusoliera.stile == "re8"), sva_(s.fusoliera.stile == "sva"), dfw_(s.fusoliera.stile == "dfw"), biposto_(s.biposto() || avi_), grande_(s.grande()), mx_(grande_ ? 300 : 560), md_(grande_ ? 1500 : 560), cw_(W + mx_ + md_), yp_(s.fusoliera.y_pilota), fianco_(grande_ ? 0.8 : fianco_di(s)), cima_(grande_ ? 382 : biposto_ ? (austriaca_ ? 362 : 376) : austriaca_ ? 350 : sva_ ? 372 : 384), curva_(biposto_ ? (austriaca_ ? 0.00058 : 0.00034) : austriaca_ ? 0.00075 : sva_ ? 0.00098 : 0.00042), armi_(s), corpo_(austriaca_, biposto_, s.fusoliera.y_pilota, avi_, camel_, phd_), v0_(s.armi.empty() ? 740 : s.armi[0].v0), fondo_(S(cw_ * CH), 0), pieno_(S(cw_ * CH), 0), targhetta_(Carattere::carica(KOTS_DATI "/stile/caratteri/gost_b7.fnt")) { if (grande_) dipingi_trimotore(); else dipingi_fondo(); }
 
 // L'interno si calcola per davvero: da ogni pixel parte un raggio dall'occhio del pilota e trova fianco, pavimento o paratia, in metri.
 // Quello che si vede poi e materia: tela che lascia passare la luce, compensato, correnti, crociere, chiodi.
@@ -199,6 +199,7 @@ void Cabina::dipingi_fondo() {
     if (phc_) dipingi_phonix_c();
     else if (pomilio_) dipingi_pomilio();
     else if (re8_) dipingi_re8();
+    else if (dfw_) dipingi_dfw();
     else if (biposto_) {
         // una tavola larga, da fianco a fianco: quercia scura sull'italiano, betulla verniciata sull'austro-ungarico, che lascia vedere sotto il serbatoio [S]
         const int mezza = avi_ ? 300 : austriaca_ ? 338 : 424, fondo_y = avi_ ? 530 : austriaca_ ? 522 : 548;
@@ -586,6 +587,7 @@ void Cabina::tavola(Pittore& p, const Velivolo& v, const Mani& mani, int dx, int
         } else if (phd_) quadro_phonix_due(p, v, f, luce, dx, dy);
         else if (phx_) quadro_phonix(p, v, f, luce, dx, dy);
         else if (phc_) quadro_phonix_c(p, v, f, luce, dx, dy);
+        else if (dfw_) quadro_dfw(p, v, f, luce, dx, dy);
         else if (ufag_) {              // i due grandi in mezzo, l'ora sopra: posti e misure sono una stima [S]; i quadranti sono quelli dell'Albatros [F18]
             static const char* const GIRI9[]{"0", "2", "4", "6", "8", "10", "12", "14", "16", "18"};
             Q(1, 392, 446, 40, {true, -150, 150, 9, 4, GIRI9, "X100", METALLO}, giri / 1800, scossa), Q(2, 568, 446, 40, {false, -160, 160, 8, 5, QUOTA, nullptr, METALLO}, v.pos.z / 8000);

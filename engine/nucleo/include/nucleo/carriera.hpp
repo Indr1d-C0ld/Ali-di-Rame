@@ -58,6 +58,8 @@ struct Proposta {                  // aspetta un sì o un no
     int risposta = -1;             // −1 nessuna, 0 no, 1 sì
 };
 
+Provenienza sede_in(Zona z, int aereo, int giorno);       // chi lavorava davvero lì con quell'aereo, quel giorno; se nessuno, un distaccamento del reparto di sempre
+
 class Carriera {
 public:
     struct Anagrafe {

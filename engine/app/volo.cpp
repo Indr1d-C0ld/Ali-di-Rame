@@ -190,7 +190,7 @@ void Volo::rientro() {
 Comandi Volo::da_solo(Velivolo& v) {
     using F = Avieri::Fase;
     if (rientra_ && base_ >= 0 && avieri_.fase != F::pronti) return pilota_.rientra(v, z_->basi[S(base_)]);
-    if (base_ >= 0 && avieri_.fase != F::nessuno && !pilota_.in_volo(v, 0)) {
+    if (base_ >= 0 && avieri_.fase != F::nessuno && !pilota_.in_volo(v, z_->terra(v.pos))) {
         const Base& b = z_->basi[S(base_)];
         Comandi c = v.comandi;
         c.rollio = c.imbardata = 0, c.beccheggio = 1;
@@ -203,7 +203,7 @@ Comandi Volo::da_solo(Velivolo& v) {
             return c;
         }
         if (avieri_.fase < F::liberi && (avieri_.fase != F::via_tacchi || avieri_.da < 2.2)) return c.manetta = 0.25, c;
-        return pilota_.decolla(v, b.prua(), 0);
+        return pilota_.decolla(v, b.prua(), b.quota);
     }
     if (dal_campo_ && !duello_) pilota_.quota = 900, pilota_.prua = std::atan2(z_->corpi[1].pos.y - v.pos.y, z_->corpi[1].pos.x - v.pos.x);
     if (v.scheda().biposto()) return spia_.comanda(v, *z_, duello_ ? dietro_.bersaglio : -1);
@@ -219,7 +219,7 @@ void Volo::fotografa() {
         const Momento& m = reg_.momenti[buone_];
         if (z_->t < m.t + Fermo::attesa(m.azione)) break;
         const auto& v = z_->corpi[0];
-        if (Fermo::attesa(m.azione) > 0 && (m.azione == Azione::caduta || m.azione == Azione::nemico_abbattuto || (!v.a_terra && v.pos.z > 3))) fermi_[buone_] = Fermo::di(*z_, *fumi_, reg_, m.mira);
+        if (Fermo::attesa(m.azione) > 0 && (m.azione == Azione::caduta || m.azione == Azione::nemico_abbattuto || (!v.a_terra && z_->alto(v.pos) > 3))) fermi_[buone_] = Fermo::di(*z_, *fumi_, reg_, m.mira);
     }
 }
 
@@ -493,7 +493,7 @@ double Volo::traguardo() const {
         const V3 av = unita(V3{v.vel.x, v.vel.y, 0}), d = cade_qui_ - v.pos;
         return std::clamp(std::atan2(punto(d, av), std::max(60.0, -d.z)) + corregge_, -0.45, 1.05);
     }
-    return std::clamp(Sortita::angolo_di_caduta(std::max(60.0, v.pos.z - z_->suolo.in(v.pos.x, v.pos.y).quota), v.velocita) + corregge_, 0.05, 1.05);
+    return std::clamp(Sortita::angolo_di_caduta(std::max(60.0, v.pos.z - z_->terra(v.pos.x, v.pos.y)), v.velocita) + corregge_, 0.05, 1.05);
 }
 
 void Volo::dal_foro(double dt, const Tasti& t) {
@@ -524,7 +524,7 @@ void Volo::dal_foro(double dt, const Tasti& t) {
 void Volo::carte_dal_foro(Tela& t) const {
     using rampa::ROSSO, rampa::CIELO;
     const auto& v = mio();
-    const double alta = std::max(0.0, v.pos.z - z_->suolo.in(v.pos.x, v.pos.y).quota);
+    const double alta = std::max(0.0, v.pos.z - z_->terra(v.pos.x, v.pos.y));
     char r[120];
     std::vector<PostoMacchina::Riga> righe;
     auto vicina = [&](const auto& quote) {
@@ -598,7 +598,7 @@ void Volo::tocca(const Tasti& t) {
     if (posto_ == 2) {             // fra lui e i piloti ci sono i serbatoi e un motore
         if ((x && x != tocco_x_) || (s && s != tocco_z_)) cartello("da qui i piloti non si toccano: ci arriva solo chi sta a prua");
     } else if ((x && x != tocco_x_) || (s && s != tocco_z_)) {
-        const double suolo = z_->suolo.in(v.pos.x, v.pos.y).quota;
+        const double suolo = z_->terra(v.pos.x, v.pos.y);
         if (!v.pilota.vivo || !v.comandabile()) cartello("il pilota non risponde");
         else if (v.a_terra || v.pos.z - suolo < 160 || (sor_ && sor_->finita(*z_))) cartello("il pilota scuote la testa: non adesso");
         else {
@@ -840,7 +840,7 @@ Volo::Sguardo Volo::sguardo(bool con_lente) const {
         const double g = l->prua + 1.9 + 0.07 * l->eta, r = 11 + 9 * liscio(0.5, 3.5, l->eta);
         const V3 c = l->p + V3{0, 0, 3.4 * l->aperta()};
         s = {c + V3{r * std::cos(g), r * std::sin(g), 1.5}, c};
-        s.da.z = std::max(s.da.z, z_->suolo.in(s.da.x, s.da.y).quota + 0.8);
+        s.da.z = std::max(s.da.z, z_->terra(s.da.x, s.da.y) + 0.8);
         return s;
     }
     if (vista_ >= 4) {             // da terra: la camera gira piano attorno a chi si guarda
@@ -856,7 +856,7 @@ Volo::Sguardo Volo::sguardo(bool con_lente) const {
         const double k_ = v.scheda().grande() ? 1.9 : 1.0;      // un trimotore è largo ventidue metri
         s.da = v.pos + via * (13.0 * k_ * s.lente) - lato * (5.2 * k_) + su * (3.4 * k_), s.a = lui;       // noi in basso a sinistra, lui in mezzo
     }
-    s.da.z = std::max(s.da.z, z_->suolo.in(s.da.x, s.da.y).quota + 0.8);
+    s.da.z = std::max(s.da.z, z_->terra(s.da.x, s.da.y) + 0.8);
     return s;
 }
 
@@ -945,7 +945,7 @@ void Volo::disegna(Pittore& p) {
             const std::string tipo = c.scheda().nome + '#' + std::to_string(c.scheda().carico);       // con altre bombe appese è un altro modello
             if (!modelli_.contains(tipo)) modelli_.emplace(tipo, Modello::costruisci(Velivolo::costruisci(c.scheda())));
             if (giro == 0 && p.diretta < 0.3) continue;   // sotto le nubi niente ombre
-            if (giro == 0) p.ombra_a_terra(c, modelli_.at(tipo), z_->suolo.in(c.pos.x, c.pos.y).quota);
+            if (giro == 0) p.ombra_a_terra(c, modelli_.at(tipo), z_->terra(c.pos.x, c.pos.y));
             else {
                 const bool io = &c == &z_->corpi[0];
                 if (io && giu) continue;                       // dal foro non si vede il proprio aereo: ci si è dentro
@@ -983,14 +983,14 @@ void Volo::disegna(Pittore& p) {
         for (const auto& q : z_->fari) if (q.luce > 0.02) fascio(p, q.pos + V3{0, 0, 1.6}, q.verso, q.portata * 1.5, q.cono, z_->meteo);
     }
     cumuli(p, z_->meteo, z_->t);
-    spari_.scie(p, z_->meteo.vento_a(p.occhio().pos.z), z_->t);
+    spari_.scie(p, z_->meteo.vento_a(z_->alto(p.occhio().pos)), z_->t);
     spari_.traccianti(p, z_->colpi, vista_ == 2 ? v.vel : V3{});
     fumi_->disegna(p);
     spari_.vampe(p, z_->corpi, z_->t);
     if (vista_ == 2) spari_.abbaglia(p);
     aria(p, z_->meteo, z_->t);
     if (const double mm = z_->meteo.pioggia_a(p.occhio().pos); mm > 0.05)
-        Fumi::pioggia(p, mm, z_->meteo.vento_a(v.pos.z) + V3{0, 0, z_->meteo.nevica ? -1.3 : -6.5} - (a_terra() ? V3{} : v.vel), z_->t, z_->meteo.nevica);
+        Fumi::pioggia(p, mm, z_->meteo.vento_a(z_->alto(v.pos)) + V3{0, 0, z_->meteo.nevica ? -1.3 : -6.5} - (a_terra() ? V3{} : v.vel), z_->t, z_->meteo.nevica);
     if (vista_ == 2) {
         const Cabina& c = cabina(v);
         if (giu) carte_dal_foro(p.tela());
@@ -1073,7 +1073,7 @@ void Volo::strumenti(Tela& t) {
         }
         grande_.disegna(t, 14, ALTEZZA_TELA - 24, r, 1, Allinea::sinistra, 0);
     } else if (const Lancio* l = sor_ ? sor_->il_nostro_salto(*z_) : nullptr) {       // appesi alla seta: di qua o di là, è il vento che decide
-        const double su = l->p.z - z_->suolo.in(l->p.x, l->p.y).quota;
+        const double su = l->p.z - z_->terra(l->p.x, l->p.y);
         const bool noi = z_->linea.nostra(l->p.x, l->p.y) == e_italiana(v.scheda().nazione);
         if (l->a_terra()) std::snprintf(r, sizeof r, "a terra, %s", !l->intero() ? "dopo una caduta senza scampo" : noi ? "dalla nostra parte" : "dietro le loro linee");
         else std::snprintf(r, sizeof r, "%s   %.0f m sul terreno   %.1f m/s   sotto: %s", l->aperta() > 0.9 ? "la seta è aperta" : l->aperta() > 0 ? "la seta si gonfia" : l->seta > 0 || l->eta < 2 ? "nel vuoto" : "la seta è bruciata", su, -l->v.z, noi ? "le nostre linee" : "le loro linee");

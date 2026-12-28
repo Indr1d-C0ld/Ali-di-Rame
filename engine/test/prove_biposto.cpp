@@ -13,7 +13,7 @@ using namespace kots;
 namespace {
 std::size_t S(int i) { return static_cast<std::size_t>(i); }
 Scheda leggi(const std::string& n) { return Scheda::carica(KOTS_DATI "/aerei/" + n + ".toml"); }
-const char* const BIPOSTO[]{"saml_s2", "brandenburg_c1", "brandenburg_c1_notte", "ufag_c1", "phonix_c1", "pomilio_pe", "re8"};
+const char* const BIPOSTO[]{"saml_s2", "brandenburg_c1", "brandenburg_c1_notte", "ufag_c1", "phonix_c1", "pomilio_pe", "re8", "dfw_c5"};
 void dritto(Scena& s, double secondi, double quota) {
     Automatico p;
     p.quota = quota, p.velocita = 0.85 * s.corpi[0].scheda().storia.vmax_kmh / 3.6;
@@ -22,7 +22,7 @@ void dritto(Scena& s, double secondi, double quota) {
 }  // namespace
 
 TEST_CASE("biposto: superficie, velocita massima e salita come nelle fonti") {
-    struct { const char* n; double m2; } attesi[]{{"saml_s2", 39.0}, {"brandenburg_c1", 38.4}, {"brandenburg_c1_notte", 38.4}, {"ufag_c1", 26.3}, {"phonix_c1", 29.0}, {"pomilio_pe", 44.0}, {"re8", 35.07}};
+    struct { const char* n; double m2; } attesi[]{{"saml_s2", 39.0}, {"brandenburg_c1", 38.4}, {"brandenburg_c1_notte", 38.4}, {"ufag_c1", 26.3}, {"phonix_c1", 29.0}, {"pomilio_pe", 44.0}, {"re8", 35.07}, {"dfw_c5", 41.5}};
     for (const auto& a : attesi) {
         CAPTURE(a.n);
         Scheda sc = leggi(a.n);

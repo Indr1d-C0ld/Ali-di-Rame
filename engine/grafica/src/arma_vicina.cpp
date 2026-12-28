@@ -22,7 +22,7 @@ const Arma* PostoDietro::sua(const Velivolo& v, int posto) {
     return nullptr;
 }
 
-PostoDietro::PostoDietro(const Scheda& s) : revelli_(e_italiana(s.nazione)), corpo_(!e_italiana(s.nazione)) {
+PostoDietro::PostoDietro(const Scheda& s) : revelli_(e_italiana(s.nazione)), parabellum_(e_tedesca(s.nazione)), corpo_(!e_italiana(s.nazione)) {
     for (const auto& a : s.armi)
         if (a.mobile) v0_ = a.v0;
     costruisci();
@@ -199,11 +199,70 @@ void fai_schwarzlose(Modello& m_, double R, bool a_mano) {
     }
 }
 
+// La Parabellum MG 14: la Maxim alleggerita e capovolta di chi volava per i tedeschi. Stessi pezzi mobili della Schwarzlose, agli stessi posti: coperchio, manovella a destra, tamburo col nastro.
+// Che avesse calcio, impugnatura a pistola, manicotto traforato e nastro da 250 in tamburo è F (dossier 46); le misure sono S
+void fai_parabellum(Modello& m_, double R) {
+    Officina o{m_};
+    const double za = PostoDietro::OCCHIO_Z;
+    const V3 X{1, 0, 0}, Y{0, 1, 0}, Z{0, 0, 1};
+    o.blocco(Ferro::brunito, {-0.160, 0, 0.046}, {0.200, 0.029, 0.052}, 0.0035);
+    o.blocco(Ferro::brunito, {0.030, 0, 0.060}, {0.016, 0.034, 0.048}, 0.004);
+    o.blocco(Ferro::brunito, {-0.363, 0, 0.046}, {0.006, 0.031, 0.054}, 0.003);
+    for (int l : {1, -1}) for (double z : {0.004, 0.088}) o.tornito(Ferro::acciaio, {-0.369, l * 0.023, z}, {-1, 0, 0}, {{0, 0.0050}, {0.0025, 0.0050}, {0.0035, 0.0036}}, 6);
+    // --- manicotto sottile e traforato, rompifiamma corto
+    o.tornito(Ferro::brunito, {0.044, 0, 0.065}, X, {{0, 0.0360}, {0.014, 0.0360}, {0.018, 0.0315}}, 28);
+    o.tornito(Ferro::traforo, {0.060, 0, 0.065}, X, {{0, 0.0305}, {0.560, 0.0305}}, 30, false);
+    o.tornito(Ferro::brunito, {0.618, 0, 0.065}, X, {{0, 0.0318}, {0.016, 0.0318}, {0.028, 0.0200}, {0.032, 0.0140}}, 26);
+    o.tornito(Ferro::acciaio, {0.050, 0, 0.065}, X, {{0, 0.0150}, {0.570, 0.0120}}, 16, false);
+    o.tornito(Ferro::brunito, {0.645, 0, 0.065}, X, {{0, 0.0110}, {0.030, 0.0110}, {0.075, 0.0215}, {0.076, 0.0180}}, 20, false);
+    o.tornito(Ferro::nero, {0.680, 0, 0.065}, X, {{0, 0.0080}, {0.040, 0.0195}}, 16, false);
+    // --- il nastro entra da destra, le tasche vuote escono a sinistra
+    o.blocco(Ferro::brunito, {-0.060, -0.0400, 0.012}, {0.050, 0.0160, 0.017}, 0.0025), o.blocco(Ferro::nero, {-0.060, -0.0564, 0.012}, {0.042, 0.0004, 0.011}, 0.0002, Ferro::nero);
+    o.blocco(Ferro::brunito, {-0.060, 0.0400, 0.004}, {0.050, 0.0160, 0.013}, 0.0025);
+    // --- l'impugnatura a pistola col suo ponticello, e il calcio di noce
+    o.blocco(Ferro::brunito, {-0.322, 0, -0.012}, {0.032, 0.0150, 0.008}, 0.002);
+    o.tornito(Ferro::legno, {-0.326, 0, -0.016}, {-0.25, 0, -1}, {{0, 0.0145}, {0.010, 0.0165}, {0.040, 0.0170}, {0.075, 0.0165}, {0.092, 0.0180}, {0.098, 0.0140}, {0.100, 0.0060}}, 20);
+    o.toro(Ferro::brunito, {-0.284, 0, -0.022}, X, Z * -1.0, 0.024, 0.0026, 22, 0, PI);
+    o.tornito(Ferro::legno, {-0.368, 0, 0.044}, unita(V3{-1, 0, -0.18}), {{0, 0.0200}, {0.006, 0.0235}, {0.060, 0.0225}, {0.110, 0.0240}, {0.130, 0.0300}}, 22);
+    o.blocco(Ferro::legno, {-0.548, 0, 0.000}, {0.056, 0.0190, 0.044}, 0.009, Ferro::legno), o.blocco(Ferro::brunito, {-0.606, 0, 0.000}, {0.0035, 0.0195, 0.046}, 0.001);
+    // --- la forcella sul cerchio di legno
+    o.blocco(Ferro::brunito, {0, 0, -0.018}, {0.020, 0.018, 0.010}, 0.002);
+    o.chi = forcella;
+    for (int l : {1, -1}) o.blocco(Ferro::brunito, {0, l * 0.0245, -0.030}, {0.014, 0.0042, 0.036}, 0.0018), o.tornito(Ferro::acciaio, {0, l * 0.029, 0}, Y * l, {{0, 0.0100}, {0.005, 0.0100}, {0.007, 0.007}}, 6);
+    o.blocco(Ferro::brunito, {0, 0, -0.068}, {0.020, 0.030, 0.005}, 0.002), o.blocco(Ferro::brunito, {0, 0, -0.100}, {0.028, 0.032, 0.0275}, 0.004);
+    o.tornito(Ferro::ottone, {-0.030, 0.0, -0.100}, X * -1.0, {{0, 0.0060}, {0.001, 0.0160}, {0.008, 0.0175}, {0.010, 0.0140}}, 9);
+    o.chi = ferma;
+    // --- il mirino: un anello solo col suo cerchietto, e la perla in fondo al manicotto
+    const V3 c{0.42, 0, za};
+    o.tornito(Ferro::brunito, {0.410, 0, 0.065}, X, {{0, 0.0335}, {0.020, 0.0335}}, 26);
+    o.cilindro(Ferro::brunito, {0.42, 0, 0.096}, {0.42, 0, za - R}, 0.0030, 10);
+    o.toro(Ferro::brunito, c, Y, Z, R, 0.0024, 56), o.toro(Ferro::brunito, c, Y, Z, R * 0.22, 0.0015, 28);
+    for (int g = 0; g < 4; ++g) { const V3 d = Y * std::cos(PI / 4 + g * PI / 2) + Z * std::sin(PI / 4 + g * PI / 2); o.cilindro(Ferro::brunito, c + d * (R * 0.22), c + d * R, 0.0013, 6); }
+    o.cilindro(Ferro::brunito, {-0.290, 0, 0.116}, {-0.290, 0, za - 0.0070}, 0.0020, 8), o.toro(Ferro::brunito, {-0.290, 0, za}, Y, Z, 0.0070, 0.0012, 18);
+    // --- ciò che si muove
+    o.chi = grilletto, o.blocco(Ferro::acciaio, {-0.288, 0, -0.028}, {0.0028, 0.0040, 0.0130}, 0.001);
+    o.chi = coperchio;
+    o.blocco(Ferro::brunito, {-0.165, 0, 0.1060}, {0.176, 0.0275, 0.0080}, 0.0035), o.blocco(Ferro::brunito, {-0.120, 0, 0.1160}, {0.085, 0.0140, 0.0030}, 0.002);
+    o.cilindro(Ferro::acciaio, {0.012, 0.030, 0.110}, {0.012, -0.030, 0.110}, 0.0055, 12), o.blocco(Ferro::acciaio, {-0.334, 0, 0.1160}, {0.0060, 0.0130, 0.0032}, 0.0014);
+    o.blocco(Ferro::lamiera, {-0.165, 0, 0.0978}, {0.168, 0.0255, 0.0008}, 0.0003), o.blocco(Ferro::acciaio, {-0.062, 0, 0.0950}, {0.048, 0.0090, 0.0020}, 0.0008);
+    o.chi = manovella;
+    o.tornito(Ferro::acciaio, {-0.215, -0.029, 0.052}, Y * -1.0, {{0, 0.0140}, {0.018, 0.0140}, {0.020, 0.0100}, {0.028, 0.0100}}, 18);
+    o.blocco(Ferro::acciaio, {-0.215, -0.0555, 0.018}, {0.0065, 0.0038, 0.036}, 0.0018);
+    o.tornito(Ferro::acciaio, {-0.215, -0.0590, -0.012}, Y * -1.0, {{0, 0.0050}, {0.010, 0.0060}, {0.016, 0.0105}, {0.026, 0.0110}, {0.032, 0.0060}}, 16);
+    o.chi = scatola;               // il tamburo: quattro razze e la maniglia di cuoio
+    const V3 d{-0.060, -0.078, -0.016};
+    o.tornito(Ferro::vernice, d, Y * -1.0, {{0, 0.0880}, {0.003, 0.0910}, {0.078, 0.0910}, {0.081, 0.0880}}, 40, false);
+    for (double y : {0.0, 0.081}) o.tornito(Ferro::vernice, d - Y * y, Y * (y > 0 ? -1.0 : 1.0), {{-0.001, 0.0880}, {0.0, 0.0720}, {-0.004, 0.0690}, {-0.004, 0.0180}, {0.004, 0.0150}, {0.004, 0.0001}}, 40, false);
+    for (double y : {0.012, 0.068}) o.tornito(Ferro::filo, d - Y * y, Y * -1.0, {{0, 0.0915}, {0.004, 0.0915}}, 40, false);
+    for (int g = 0; g < 4; ++g) { const V3 r = X * std::cos(PI / 4 + g * PI / 2) + Z * std::sin(PI / 4 + g * PI / 2); o.cilindro(Ferro::filo, d - Y * 0.080 + r * 0.016, d - Y * 0.080 + r * 0.080, 0.0032, 6); }
+    o.toro(Ferro::cuoio, d + V3{-0.074, -0.040, 0.052}, Y, unita(V3{-0.82, 0, 0.57}), 0.030, 0.0050, 20, 0, PI);
+}
+
 }  // namespace kots::officina
 
 namespace kots {
 
-void PostoDietro::costruisci() { revelli_ ? officina::fai_revelli(m_, mirino_raggio(), true) : officina::fai_schwarzlose(m_, mirino_raggio(), true), void(); costruisci_moschetto(); }
+void PostoDietro::costruisci() { revelli_ ? officina::fai_revelli(m_, mirino_raggio(), true) : parabellum_ ? officina::fai_parabellum(m_, mirino_raggio()) : officina::fai_schwarzlose(m_, mirino_raggio(), true), void(); costruisci_moschetto(); }
 
 Occhio PostoDietro::occhio(const Velivolo& v, const Arma& m, double gg, double ga, double tx, double ty) const {
     const V3 ax = m.asse(), lato{-std::sin(m.giro), std::cos(m.giro), 0}, su = vett(ax, lato);
@@ -247,6 +306,10 @@ void PostoDietro::disegna(Pittore& p, const Velivolo& v, const Arma& m) {
         const double s = l == 0 ? 1 : -1;
         Presa& g = dove[S(l)];
         if (revelli_) g = {{-0.367, s * 0.050, 0.052}, {0, -s * 0.05, 1}, {0.50, -s * 0.86, 0}, 0.0165, 1, 1, 0};
+        else if (parabellum_) {        // la destra sull'impugnatura, la sinistra a cavallo del calcio, che tiene l'arma alla spalla
+            if (l == 0) g = {{-0.470, 0.004, 0.026}, {1, 0, 0.18}, {0.15, -1, -0.35}, 0.0240, 1, 1, 0};
+            else g = {{-0.334, -0.002, -0.052}, {0.25, 0, 1}, {0.60, 0.80, 0}, 0.0170, 1, 1, 0};
+        }
         else g = {{-0.388, s * 0.104, 0.033}, {0.10, -s, 0.06}, {1, 0, -0.25}, 0.0165, 1, 1, 0};
         const bool regge = sveglio && (m.posto != 1 || v.ritto > 0.8) && u.braccio[S(l)] * u.mano[S(l)] > 0.3;
         if (!regge) g = {{-0.40, s * 0.17, -0.34}, {0.25, -s, 0.10}, {1, -s * 0.2, -0.15}, 0.020, 0.30, 0, 1};    // chi è ferito la lascia andare
@@ -382,8 +445,8 @@ void PostoDietro::disegna(Pittore& p, const Velivolo& v, const Arma& m) {
         const Occhio& h = p.occhio();
         double x, y, z;
         const auto seme = static_cast<std::uint32_t>(m.colpi);
-        if (h.proietta(te.mondo({revelli_ ? 0.735 : 0.585, 0, revelli_ ? 0.065 : 0.070}), x, y, z)) {
-            const double r = h.f / z * (revelli_ ? 0.035 : 0.060) * (0.7 + 0.6 * grana(m.colpi, 1, 71));
+        if (h.proietta(te.mondo({revelli_ ? 0.735 : parabellum_ ? 0.725 : 0.585, 0, revelli_ ? 0.065 : 0.070}), x, y, z)) {
+            const double r = h.f / z * (revelli_ ? 0.035 : parabellum_ ? 0.042 : 0.060) * (0.7 + 0.6 * grana(m.colpi, 1, 71));
             Tela& tela = p.tela();
             for (int j = static_cast<int>(-r * 1.6); j <= r * 1.6; ++j)
                 for (int i = static_cast<int>(-r * 1.6); i <= r * 1.6; ++i) {

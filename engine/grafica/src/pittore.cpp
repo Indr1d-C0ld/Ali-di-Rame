@@ -45,6 +45,7 @@ struct Pezza {                     // ciò che serve sapere del punto da dipinge
     Mat m;
     double mpp;                    // metri per pixel
     bool dentro;
+    int px = 0, py = 0;            // il punto dello schermo: per i retini
     bool altrui = false;           // un altro reparto, o un altro aereo: senza i segni e la matricola di quello della livrea
 };
 
@@ -78,9 +79,11 @@ Tinta mimetica_oeffag(double x, double y) {   // pennellate a ricciolo, una sull
 
 bool bocca(const Scheda& s, V3 P) { return P.z > (s.grande() && P.x < -0.9 ? 0.08 : 0.30) && std::abs(P.y) < 1.2 && apertura(s, P.x, P.y) < 1; }
 
-enum class Livrea : std::uint8_t { hanriot, oeffag, saml, brandenburg, brandenburg_notte, caproni, caproni_notte, aviatik, ufag, spad, phonix, camel, phonix_c, spad_91, phonix_due, nieuport, pomilio, re8, sva };
+enum class Livrea : std::uint8_t { hanriot, oeffag, saml, brandenburg, brandenburg_notte, caproni, caproni_notte, aviatik, ufag, spad, phonix, camel, phonix_c, spad_91, phonix_due, nieuport, pomilio, re8, sva, albatros5, dfw };
 Livrea livrea_di(const Scheda& s) {
     if (s.livrea == "oeffag_153") return Livrea::oeffag;
+    if (s.livrea == "albatros_d5") return Livrea::albatros5;
+    if (s.livrea == "dfw_204") return Livrea::dfw;
     if (s.livrea == "aviatik_138") return Livrea::aviatik;
     if (s.livrea == "ufag_161") return Livrea::ufag;
     if (s.livrea == "phonix_128") return Livrea::phonix;
@@ -1743,11 +1746,17 @@ bool tinta_pomilio(const Pezza& q, const Scheda& s, Tinta& t) {
 }
 
 #include "tinta_sva.inc"
+#include "tinta_albatros5.inc"
+#include "tinta_dfw.inc"
 
 Tinta tinta(const Pezza& q, const Scheda& s, Livrea come) {
     const V3& P = q.P;
     Tinta t;
-    if (come == Livrea::aviatik) {
+    if (come == Livrea::albatros5) {
+        if (tinta_albatros5(q, s, t)) return t;
+    } else if (come == Livrea::dfw) {
+        if (tinta_dfw(q, s, t)) return t;
+    } else if (come == Livrea::aviatik) {
         if (tinta_aviatik(q, s, t)) return t;
     } else if (come == Livrea::ufag) {
         if (tinta_ufag(q, s, t)) return t;
@@ -2056,7 +2065,7 @@ void Pittore::aereo(const Velivolo& v, const Modello& m, const std::vector<int>&
     const Personale mio = personale_di(v.pittura);
     Insegna segno = mio.c_e ? mio.sotto : insegna_di(v.pittura);
     if (come == Livrea::spad_91 && segno == Insegna::niente) segno = mio.c_e && mio.emblema >= 0 ? Insegna::niente : Insegna::grifone;      // la livrea del XIII è quella della 91ª, col suo grifone
-    const int tipo = come == Livrea::hanriot ? 0 : come == Livrea::oeffag ? 1 : come == Livrea::aviatik ? 6 : come == Livrea::spad ? 8 : come == Livrea::spad_91 ? 12 : come == Livrea::phonix ? 9 : come == Livrea::phonix_due ? 13 : come == Livrea::camel ? 10 : come == Livrea::nieuport ? 14 : come == Livrea::sva ? 17 : -1;
+    const int tipo = come == Livrea::hanriot ? 0 : come == Livrea::oeffag ? 1 : come == Livrea::aviatik ? 6 : come == Livrea::spad ? 8 : come == Livrea::spad_91 ? 12 : come == Livrea::phonix ? 9 : come == Livrea::phonix_due ? 13 : come == Livrea::camel ? 10 : come == Livrea::nieuport ? 14 : come == Livrea::sva ? 17 : come == Livrea::albatros5 ? 18 : come == Livrea::dfw ? 19 : -1;
     const bool macchi = come == Livrea::hanriot || come == Livrea::saml || come == Livrea::spad || come == Livrea::spad_91 || come == Livrea::camel || come == Livrea::nieuport || come == Livrea::pomilio || come == Livrea::re8 || come == Livrea::sva;
     // posizioni mosse: superfici mobili, elica, stella dei cilindri
     static thread_local std::vector<Vertice> w;
@@ -2131,12 +2140,12 @@ void Pittore::aereo(const Velivolo& v, const Modello& m, const std::vector<int>&
             const auto& p = v.parti[S(t.parte)];
             return p.attiva && !t.scheletro && (t.chi == TUBO_DI_MIRA ? !ci_guarda : appeso(t.chi, v)) && t.mat != Mat::vetro && !(rivestito(t.mat) && p.tela < 0.35) && !(p.tipo == Tipo::pala && rapida[suo(p)]);
         },
-        [&](const Triangolo& t, V3 P, V3& N, V3, V3 vista, double mpp, int, int, Tinta& c_) {
+        [&](const Triangolo& t, V3 P, V3& N, V3, V3 vista, double mpp, int px_, int py_, Tinta& c_) {
             const auto& p = v.parti[S(t.parte)];
             const bool intera = p.tela >= 0.985 && p.bruciato <= 0 && p.fori.empty();
             if (c_.chiede && intera && t.mat == Mat::fusoliera) return !bocca(v.scheda(), P);   // pelle sana: l'unico buco è l'abitacolo
             Pezza f;
-            f.P = P, f.N = N, f.p = &p, f.parte = t.parte, f.m = t.mat, f.mpp = mpp, f.dentro = false, f.altrui = come == Livrea::spad_91 ? segno == Insegna::senza : segno != Insegna::niente && segno != Insegna::sq28;
+            f.px = px_, f.py = py_, f.P = P, f.N = N, f.p = &p, f.parte = t.parte, f.m = t.mat, f.mpp = mpp, f.dentro = false, f.altrui = come == Livrea::spad_91 ? segno == Insegna::senza : segno != Insegna::niente && segno != Insegna::sq28;
             V3 fuori = f.N;
             if (t.mat == Mat::ala_sopra) fuori = f.N.z < 0 ? -f.N : f.N;
             else if (t.mat == Mat::ala_sotto) fuori = f.N.z > 0 ? -f.N : f.N;

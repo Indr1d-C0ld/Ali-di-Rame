@@ -120,6 +120,8 @@ const std::vector<Obiettivo>& Obiettivi::tutti() {
         {"a15", "Senza scorta", "Tornate a casa col Pomilio PE, che andava di là da solo perché era più svelto di chi lo inseguiva.", 3, "casa15", 1, I::aereo, 0, 15},
         {"a16", "Harry Tate", "Tornate a casa con l'R.E.8, che gli inglesi chiamavano come un comico di varietà, per la rima.", 3, "casa16", 1, I::aereo, 0, 16},
         {"a17", "Il leone di San Marco", "Tornate a casa con lo SVA 5: chi lo inseguiva lo vedeva rimpicciolire.", 3, "casa17", 1, I::aereo, 1, 17},
+        {"a18", "Pressione alta", "Tornate a casa con l'Albatros D.V, e con tutte e due le ali basse.", 3, "casa18", 1, I::aereo, 1, 18},
+        {"a19", "L'artiglio", "Tornate a casa col DFW C.V. Se il prato è corto, tirate la leva che gratta.", 3, "casa19", 1, I::aereo, 0, 19},
         {"tutti_gli_aerei", "Collaudatore", "Tornate a casa con tutti gli aerei del gioco.", 3, "aerei", AEREI_IN_VOLO, I::tenda, 2},
         // --- la pellaccia
         {"senza_motore", "Aliante", "Posatevi interi dopo almeno trenta secondi a motore spento.", 4, "planate", 1, I::elica_ferma, 1},
@@ -230,7 +232,7 @@ void Obiettivi::segui(const Sortita& s, const Scena& z) {
     const bool vivo = z.pilota_di(v.numero).vivo && !v.rottame;
     if (!vivo) return;
     if (!v.a_terra) {
-        const double su = v.pos.z - z.suolo.in(v.pos.x, v.pos.y).quota;
+        const double su = v.pos.z - z.terra(v.pos.x, v.pos.y);
         staccato_ |= su > 40, alto_ = std::max(alto_, su);
         planato_ = v.spento(z.t > 5) ? planato_ + dt : 0;
         a_terra_da_ = -1;

@@ -1,6 +1,6 @@
 # Per cominciare
 
-**Ali di Rame** è un simulatore di volo sul fronte italiano, dal novembre 1917 al novembre 1918. Si volano diciotto aerei, da soli o in pattuglia, dentro una guerra che va avanti anche quando non ci siete.
+**Ali di Rame** è un simulatore di volo sul fronte italiano, dal novembre 1917 al novembre 1918. Si volano venti aerei, da soli o in pattuglia, dentro una guerra che va avanti anche quando non ci siete.
 
 Ogni aereo è fatto di pezzi. Lo stesso pezzo pesa, porta, si colpisce, brucia e si stacca. Per questo un danno non toglie punti: cambia il modo in cui l'aereo vola.
 
@@ -153,6 +153,17 @@ Se l'aereo rallenta troppo le ali smettono di portare. Se in quel momento il mus
 
 Tirare la barra è quello che viene naturale, e peggiora le cose. Servono alcune centinaia di metri.
 
+## Fra i monti
+
+A nord della pianura la terra sale davvero: il Montello, il Grappa, l'Altopiano, la Valsugana.
+
+- **L'altimetro conta dalla pianura.** Sull'Altopiano può segnare mille metri con cento metri d'aria sotto le ruote. Guardate fuori.
+- **Salite prima, non davanti alla parete.** Un caccia fa quattro o cinque metri al secondo: per mille metri gli servono più di dieci chilometri.
+- **In una valle state da un lato**, così la virata ha tutto lo spazio. Se la testata è chiusa e non ci passate, girate subito.
+- **Un campo in fondo a una valle si attacca girando stretto**: scendete vicino al bersaglio, non largo contro le pareti.
+- **Una cresta nasconde.** Chi ci passa dietro non lo vedono né i caccia né i cannoni.
+- **Senza motore** cercate il fondovalle: sui pendii non ci si ferma.
+
 ## Atterrare
 
 Guardate la manica a vento e il telo bianco a T: si arriva sempre controvento, bassi, col motore al minimo. A un metro dal prato tirate piano la barra, finché l'aereo non vuole più volare, e tenetela indietro mentre rulla. Di notte `F5` accende i fari del Brandenburg.
@@ -232,7 +243,7 @@ Senza una ruota, tenete su quell'ala finché c'è velocità. Senza carrello la p
 
 ![Tubo dell'olio reciso, e il fuoco che sale](cabina_olio.png,fuoco_in_volo.png)
 
-# I diciotto aerei
+# I venti aerei
 
 I numeri delle schede sono quelli da cui parte il gioco, e vengono dai suoi file di dati. Velocità e salita storiche hanno una fonte; molti limiti di rottura sono stime. I commenti in `data/aerei/` dicono quali.
 
@@ -292,11 +303,22 @@ A tutto gas può bruciarsi una valvola. Togliete gas e tornate. In finale plana 
 Il biposto degli inglesi. Lento, stabile, ostinato; il motore è ad aria e non ha acqua da perdere.
 **Tenete velocità in finale**: sotto i cento all'ora cade. I serbatoi stanno contro il motore: prima di un atterraggio di fortuna chiudete il contatto.
 La Lewis dell'osservatore gira tutto intorno: è la difesa vera. Può portare due bombe da 112 libbre.
+Ha la corsa di decollo più lunga di tutti: **col prato fradicio si parte senza bombe**, e nei giorni peggiori non si parte.
 
 @aereo sva5
 Un ricognitore con un uomo solo, più veloce di quasi tutti. Lo vola l'87ª da San Pelagio, dal 20 maggio 1918.
 **Non duellate**: gira largo. Se un caccia vi viene addosso abbassate appena il muso, tutta manetta, e via diritto.
 Pilota, fotografo e bombardiere siete voi. Le macchine scattano da sole quando le ali sono in piano. In finale plana a lungo: scendete sotto i cento all'ora.
+
+@aereo albatros_d5
+Il caccia delle tre squadriglie tedesche venute per Caporetto. Due mitragliatrici, mano pesante.
+**In picchiata l'ala di sotto trema** dai 290 all'ora. È un avviso: rallentate. Oltre i 330 bastano pochi secondi e si stacca.
+Si vola fino al 24 marzo 1918.
+
+@aereo dfw_c5
+Il biposto tedesco. Grande, docile, gira meglio di quanto sembri.
+Ha un **freno ad artiglio** in mezzo alle ruote: motore al minimo, coda giù, barra al petto, e la corsa si dimezza.
+La Parabellum dell'osservatore ha tamburi da 250 colpi. Si vola fino al 14 marzo 1918.
 
 @aereo brandenburg_c1
 Gli occhi dell'esercito austro-ungarico. Stabile, sale bene anche carico, si guida col volante.
@@ -579,7 +601,7 @@ Nel **volo libero** (`G` dalla scrivania) le cifre rompono un pezzo, `B` sceglie
 
 # Gli obiettivi
 
-Sono 122, in sette gruppi. Il cerchio di bronzo, argento o oro dice quanto è difficile. Contano i voli finiti, in carriera e fuori; un volo lasciato a metà non conta.
+Sono 124, in sette gruppi. Il cerchio di bronzo, argento o oro dice quanto è difficile. Contano i voli finiti, in carriera e fuori; un volo lasciato a metà non conta.
 
 @obiettivi
 
@@ -589,7 +611,8 @@ Ogni numero dei file di dati porta un segno: **F** se ha una fonte, **C** se è 
 
 Alcune cose che conviene sapere:
 
-- **La pianura è piatta.** Colli e monti si vedono, ma la fisica non li conosce ancora. Per questo i reparti dell'Altopiano sono chiusi.
+- **Le altezze sono vere**, un punto ogni cento metri, ma contate dalla pianura vicina e non dal mare. Il vento non segue ancora le valli.
+- **I tedeschi** ci sono dal novembre 1917 al marzo 1918: si volano nelle sortite libere e nei duelli, non in carriera. Gli AEG stanno nell'albo, non nel cielo.
 - **Non ci sono tutti gli aerei.** SP.3 e SIA 7B volano nell'albo, non nel cielo.
 - **La carriera** usa gradi e medaglie documentati; quanto merito serva per averli è una stima. Lo stesso vale per i tempi dell'officina.
 - **Le tavole degli strumenti** di alcuni aerei austro-ungarici sono ricostruite per analogia, dove non abbiamo trovato fotografie.

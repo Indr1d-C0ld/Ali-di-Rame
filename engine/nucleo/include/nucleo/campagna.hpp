@@ -22,7 +22,11 @@ struct Appezzamento {              // un campo lungo e stretto, girato col suo b
     static Appezzamento in(double X, double Y);
 };
 double strada_bianca(double X, double Y);          // distanza dalla più vicina; 1e9 dove non ce n'è
-bool bosco_fitto(double X, double Y);              // sui colli: qui alberi, altrove campi
+bool bosco_fitto(double X, double Y);              // nei boschi della pianura: qui alberi, altrove radure
+enum class Versante : std::uint8_t { coltivo, prato, bosco, ghiaione, roccia };       // coltivo: la pianura e i fondovalle
+Versante versante(double X, double Y, double quota, double ripido);                   // che cosa c'è su un colle, dalla quota e dalla pendenza (tangente)
+Versante versante(double X, double Y);
+double abeti(double X, double Y, double quota);      // quanta parte del bosco è di abeti: in basso castagni e faggi, più su quasi solo loro [S]
 
 struct Cascina {                   // casa, stalla col fienile e rustico attorno all'aia
     bool c_e = false;
@@ -49,7 +53,7 @@ struct Borgo {                     // un paese: isolati di 52×38 m con dieci lo
     void in_isolato(double X, double Y, double& su, double& sv) const;
 };
 
-enum class Verde : std::uint8_t { pioppo, tronco, gelso, siepe, vite, bosco, salice };
+enum class Verde : std::uint8_t { pioppo, tronco, gelso, siepe, vite, bosco, salice, abete };
 struct Pianta {
     V3 p;                          // il piede
     double r = 1, h = 2, verso = 0;   // raggio della chioma, altezza, direzione della siepe o del filare

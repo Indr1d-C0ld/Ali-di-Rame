@@ -12,13 +12,13 @@ constexpr int GIRO_UOMINI = 8;   // 60 volte al secondo bastano per le ossa
 int Scena::metti_mezzo(Mezzo m, V3 suolo_, double prua) {
     sgombra(suolo_, suolo_, 5.5);
     m.numero = 1001 + static_cast<int>(mezzi.size());
-    m.metti({suolo_.x, suolo_.y, suolo.in(suolo_.x, suolo_.y).quota}, prua), m.italiano_ = e_italiana(m.scheda().nazione), m.fermo = false;
+    m.metti({suolo_.x, suolo_.y, terra(suolo_.x, suolo_.y)}, prua), m.italiano_ = e_italiana(m.scheda().nazione), m.fermo = false;
     mezzi.push_back(std::move(m));
     return static_cast<int>(mezzi.size()) - 1;
 }
 int Scena::metti_uomo(Uomo u, V3 p, double prua) {
     u.numero = 2001 + static_cast<int>(uomini.size());
-    u.pos = {p.x, p.y, suolo.in(p.x, p.y).quota}, u.prua = prua;
+    u.pos = {p.x, p.y, terra(p.x, p.y)}, u.prua = prua;
     u.passo(1e-3, amb, u.pos.z);
     uomini.push_back(std::move(u));
     return static_cast<int>(uomini.size()) - 1;
@@ -56,7 +56,7 @@ int Scena::schiera(Divisa d, int quanti, V3 da, V3 a, std::uint64_t seme) {
 }
 
 double Scena::per_terra(V3 p) const {
-    double z = suolo.in(p.x, p.y).quota;
+    double z = terra(p.x, p.y);
     for (const auto& k : ponti)
         if (k.sopra(p)) z += k.piano;
     for (const auto& m : mezzi) {
@@ -268,7 +268,7 @@ void Scena::pensa() {
                     const V3 l = m.posti[S(u.posto)].dove;
                     const double lato = l.y >= 0 ? 1 : -1, lar = m.scheda().fisso ? 3.8 : m.scheda().misure.larghezza / 2 + m.scheda().misure.altezza_sponda + 0.9;
                     V3 a = m.in_mondo({l.x, lato * lar, 0});
-                    a.z = suolo.in(a.x, a.y).quota;
+                    a.z = terra(a.x, a.y);
                     m.posti[S(u.posto)].uomo = -1;
                     u.salta({u.pos.x, u.pos.y, u.posa.s[BACINO].z - 0.5}, a, 0.78 + 0.012 * static_cast<double>(u.seme % 17)), u.scesa = -1, u.attesa_colpo = 2, u.allarme = brucia || u.allarme > 0 ? std::max(u.allarme, 7.0) : 0.0, u.riparato = false;
                 }
@@ -285,7 +285,7 @@ void Scena::pensa() {
                     for (const auto& m : mezzi)
                         if (norma(m.pos - u.pos) < 9) asse = m.q.ruota({1, 0, 0}), lato = punto(u.pos - m.pos, V3{-asse.y, asse.x, 0}) > 0 ? 1 : -1;
                 Casuale c(u.seme * 131 + static_cast<std::uint64_t>(t));
-                u.riparo = u.pos + V3{-asse.y, asse.x, 0} * (lato * c.uniforme(5, 13)) + asse * c.uniforme(-3, 3), u.riparo.z = 0;
+                u.riparo = u.pos + V3{-asse.y, asse.x, 0} * (lato * c.uniforme(5, 13)) + asse * c.uniforme(-3, 3), u.riparo.z = terra(u.riparo);
                 u.meta = u.riparo, u.ha_meta = true, u.passo_voluto = c.uniforme(3.6, 4.8), u.riparato = true;
                 if (u.fare == Fare::a_terra || u.fare == Fare::spara) u.imposta(Fare::fermo, 0.5);
                 if (dist < 170) u.ha_meta = false;   // troppo tardi per correre: giù dove si è

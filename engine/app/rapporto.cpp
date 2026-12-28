@@ -98,7 +98,9 @@ Fermo Fermo::di(const Scena& z, const Fumi& fumi, const Registro& r, V3 mira) {
     for (const auto& l : z.fogli) if (vicino(l.p) < 1500) f_.fogli.push_back(l);
     for (const auto& u : z.razzi) if (vicino(u.p) < 1500) f_.razzi.push_back(u);
     f_.teli = z.teli, f_.lumi = z.lumi, f_.fari = z.fari;
-    f_.suolo = z.suolo, f_.vento = z.meteo.vento_a(7) + z.amb.vento;
+    static const SuoloTeatro vera(Teatro::piave());
+    static const Suolo piatta;
+    f_.suolo = z.carta ? static_cast<const Suolo*>(&vera) : &piatta, f_.vento = z.meteo.vento_a(7) + z.amb.vento;
     // il fumo lontano non entra nella cartolina
     std::erase_if(f_.fumi.s, [&](const Sbuffo& q) { return vicino(q.p) > 420; });
     std::erase_if(f_.fumi.nuvole, [&](const Nuvola& q) { return vicino(q.p) > 1400; });
@@ -499,7 +501,7 @@ const Tela& Rapporto::cartolina(int k) {
             case Azione::ferita: case Azione::olio: da = chi.pos + piano * 5.2 + fianco * (4.6 * lato) + V3{0, 0, 2.6}, a = chi.pos + V3{0, 0, 0.5}, fo = 230; break;
             case Azione::radente: case Azione::atterraggio: da = chi.pos + piano * 9.0 + fianco * (12.0 * lato) + V3{0, 0, 0.6}; break;
             case Azione::caduta: case Azione::nemico_abbattuto: {   // tutti i resti in un quadro, dal lato da cui arrivavano
-                if (chi.pos.z > 25) {
+                if (chi.pos.z - quota_vera(chi.pos.x, chi.pos.y) > 25) {
                     da = chi.pos + piano * 9.0 + fianco * (9.0 * lato) + V3{0, 0, 3.0};
                     break;
                 }
@@ -516,9 +518,9 @@ const Tela& Rapporto::cartolina(int k) {
             default: da = chi.pos + piano * 8.5 + fianco * (8.0 * lato) + V3{0, 0, 2.2}; break;
         }
         if (norma(da) <= 0) da = chi.pos + piano * 8.5 + fianco * (8.0 * lato) + V3{0, 0, 2.2};
-        da.z = std::max(da.z, 1.5);
+        da.z = std::max(da.z, quota_vera(da.x, da.y) + 1.5);
         campagna_a(fe.t);
-        if (da.z < 30 && norma(da - a) < 60 && !sgombro(da, a)) {        // un albero in mezzo: il fotografo si sposta, e se non basta sale su qualcosa
+        if (da.z - quota_vera(da.x, da.y) < 30 && norma(da - a) < 60 && !sgombro(da, a)) {        // un albero in mezzo: il fotografo si sposta, e se non basta sale su qualcosa
             const V3 r = da - a;
             for (const double su : {0.0, 3.0, 7.0, 13.0}) {
                 bool ecco = false;
@@ -538,10 +540,10 @@ const Tela& Rapporto::cartolina(int k) {
         p.chiazze = fe.buche, prepara_campi(p, fe.basi), prepara_teli(p, fe.teli), paesaggio(p, fe.t), firmamento(p, fe.meteo, fe.t), p.campagna(campagna_a(fe.t));
         Arredi arredi;
         Parco parco;
-        disegna_campi(p, fe.basi, fe.vento, fe.t, arredi), disegna_terra(p, fe.mezzi, fe.uomini, fe.suolo, fe.t, parco), disegna_bersagli(p, fe.palloni, fe.ponti, fe.nidi, fe.suolo, fe.t), disegna_lanci(p, fe.lanci, fe.fogli, fe.suolo, fe.t), disegna_razzi(p, fe.razzi, fe.t);
+        disegna_campi(p, fe.basi, fe.vento, fe.t, arredi), disegna_terra(p, fe.mezzi, fe.uomini, *fe.suolo, fe.t, parco), disegna_bersagli(p, fe.palloni, fe.ponti, fe.nidi, *fe.suolo, fe.t), disegna_lanci(p, fe.lanci, fe.fogli, *fe.suolo, fe.t), disegna_razzi(p, fe.razzi, fe.t);
         for (int giro = 0; giro < 2; ++giro)
             for (const auto& v : fe.corpi) {
-                if (giro == 0) p.ombra_a_terra(v, modello(v), 0);
+                if (giro == 0) p.ombra_a_terra(v, modello(v), quota_vera(v.pos.x, v.pos.y));
                 else p.aereo(v, modello(v)), p.aviatore(v, v.q.ruota({1, 0, 0}));
             }
         p.contorni();
@@ -795,7 +797,7 @@ void Rapporto::disegna_vivo(Tela& t) {      // l'aereo in quell'istante, coi pez
     const Velivolo v = com_era(t_, false);
     const V3 av = v.q.ruota({1, 0, 0}), piano = std::hypot(av.x, av.y) > 0.05 ? unita(V3{av.x, av.y, av.z * 0.6}) : V3{1, 0, 0};
     V3 da = v.pos - piano * 12.5 + V3{0, 0, 3.4};
-    da.z = std::max(da.z, 1.2);
+    da.z = std::max(da.z, quota_vera(da.x, da.y) + 1.2);
     Occhio o = Occhio::guarda(da, v.pos + V3{0, 0, 0.7}, 236);
     o.cx = vivo_.larghezza() / 2.0, o.cy = vivo_.altezza() / 2.0;
     Meteo m;
@@ -809,10 +811,10 @@ void Rapporto::disegna_vivo(Tela& t) {      // l'aereo in quell'istante, coi pez
     p.comincia(o, cielo ? luce_di(m) : V3{0.35, -0.70, 0.62}), p.cielo = nullptr;
     if (cielo) metti_tempo(p, m);
     p.chiazze = segni_in_vista(terra_.cicatrici, da, 4000, t_);
-    if (v.pos.z < 1500) prepara_campi(p, basi_);
+    if (v.pos.z - quota_vera(v.pos.x, v.pos.y) < 1500) prepara_campi(p, basi_);
     paesaggio(p, t_), firmamento(p, m, t_), p.campagna(campagna_a(t_));
-    if (v.pos.z < 1500) disegna_campi(p, basi_, {}, t_, arredi_);
-    if (v.pos.z < 60) p.ombra_a_terra(v, modello(v), 0);
+    if (v.pos.z - quota_vera(v.pos.x, v.pos.y) < 1500) disegna_campi(p, basi_, {}, t_, arredi_);
+    if (v.pos.z - quota_vera(v.pos.x, v.pos.y) < 60) p.ombra_a_terra(v, modello(v), quota_vera(v.pos.x, v.pos.y));
     p.aereo(v, modello(v)), p.aviatore(v, av);
     if (const Campione c = r_.a(t_); c.distanza < 700) {
         const Velivolo n = com_era(t_, true);

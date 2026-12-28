@@ -92,7 +92,7 @@ TEST_CASE("scarichi: di notte la fiamma tradisce, il tagliafiamma no; di giorno 
     CHECK(notte.second < 0.2 * giorno.second);
     CHECK(piano.second < 0.6 * giorno.second);
     CHECK(giorno.first > 1.3 * notte.first);
-    for (const char* n : {"hanriot_hd1", "albatros_d3_oef153", "saml_s2", "brandenburg_c1", "caproni_ca3", "brandenburg_c1_notte", "aviatik_d1", "ufag_c1", "phonix_c1", "spad7", "spad13", "phonix_d1", "sopwith_camel", "pomilio_pe", "re8"}) {
+    for (const char* n : {"hanriot_hd1", "albatros_d3_oef153", "saml_s2", "brandenburg_c1", "caproni_ca3", "brandenburg_c1_notte", "aviatik_d1", "ufag_c1", "phonix_c1", "spad7", "spad13", "phonix_d1", "sopwith_camel", "pomilio_pe", "re8", "albatros_d5", "dfw_c5"}) {
         CAPTURE(n);
         const Velivolo v = Velivolo::costruisci(leggi(n), 3);
         const auto b = scarichi_di(v);

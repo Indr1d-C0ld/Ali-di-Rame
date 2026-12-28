@@ -556,7 +556,7 @@ void BancoLeve::disegna(Tela& t) {
     o.cx = vivo_.larghezza() / 2.0, o.cy = vivo_.altezza() * 0.50;
     p_->comincia(o, unita(d * -0.35 + l * 0.65 + V3{0, 0, 0.65}));
     prepara_campi(*p_, basi_), paesaggio(*p_, t_), p_->campagna(nullptr), disegna_campi(*p_, basi_, {2, 1, 0}, t_, arredi_);
-    p_->ombra_a_terra(v, *m_, 0), p_->aereo(v, *m_), p_->aviatore(v, {1, 0, 0}), p_->contorni();
+    p_->ombra_a_terra(v, *m_, basi_[0].quota), p_->aereo(v, *m_), p_->aviatore(v, {1, 0, 0}), p_->contorni();
     for (int y = 0; y < vivo_.altezza(); ++y) std::memcpy(t.riga(VIVO.y + 8 + y) + VIVO.x + 8, vivo_.riga(y), S(vivo_.larghezza()));
     const std::uint8_t ink = NERO.in(1), grigio = CUOIO.in(2);
     // sotto la fotografia, che cosa si sta comandando

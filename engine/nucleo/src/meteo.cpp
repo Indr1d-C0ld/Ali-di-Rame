@@ -1,4 +1,5 @@
 #include "nucleo/meteo.hpp"
+#include "nucleo/rilievo.hpp"
 
 #include <algorithm>
 
@@ -50,6 +51,17 @@ static const Cumulo& in_maglia(const Meteo& m, int i, int j) {
     return c;
 }
 
+// Sopra i monti l'aria che sale parte da più in alto, e la base delle nubi si alza con lei: nessun cumulo posa sui prati [S]
+static constexpr double STACCO = 320;
+static double sollevata(double x, double y, double base) {
+    const Rilievo& r = Rilievo::piave();
+    if (r.attorno(x, y, 1500) + STACCO < base) return 0;
+    double media = 0.2 * r.quota(x, y);
+    for (int k = 0; k < 8; ++k) media += 0.1 * r.quota(x + 1100 * std::cos(k * PI / 4), y + 1100 * std::sin(k * PI / 4));
+    return std::max(0.0, media + STACCO - base);
+}
+static double tetto(V3 p, double base) { return std::max(base, Rilievo::piave().attorno(p.x, p.y, 2500) + STACCO) + 1300; }      // più su di così un cumulo non arriva
+
 void Meteo::presso(V3 p, double r, std::vector<Cumulo>& q) const {
     q.clear();
     if (!cumuli || coperto() || nubi < 0.03) return;
@@ -59,15 +71,16 @@ void Meteo::presso(V3 p, double r, std::vector<Cumulo>& q) const {
         for (int i = static_cast<int>(std::floor((x0 - R) / MAGLIA)); i <= static_cast<int>(std::floor((x0 + R) / MAGLIA)); ++i) {
             const Cumulo& c = in_maglia(*this, i, j);
             if (!c.quanti || std::hypot(c.pos.x - x0, c.pos.y - y0) > r + c.r * 1.6) continue;
-            q.push_back(c), q.back().pos += d;
-            for (auto& l : q.back().lobi) l.c += d;
+            const V3 su = d + V3{0, 0, sollevata(c.pos.x + deriva.x, c.pos.y + deriva.y, c.pos.z)};
+            q.push_back(c), q.back().pos += su;
+            for (auto& l : q.back().lobi) l.c += su;
         }
 }
 
 bool Meteo::dentro_nube(V3 p) const {
     if (dentro_nube(p.z)) return true;
     if (p.z > base) for (int k = 0; k < quante_celle; ++k) if (torre(k).dentro(p)) return true;
-    if (!cumuli || coperto() || p.z < base - 80 || p.z > base + 1300) return false;
+    if (!cumuli || coperto() || p.z < base - 80 || p.z > tetto(p, base)) return false;
     static thread_local std::vector<Cumulo> q;
     presso(p, 10, q);
     for (const auto& c : q) if (p.z > c.pos.z && c.dentro(p)) return true;
@@ -149,7 +162,7 @@ double Meteo::nube_fra(V3 a, V3 b, double basta) const {
     const V3 u = d * (1 / l);
     double q = 0;
     if (zh > base) for (int k = 0; k < quante_celle && q < basta; ++k) q += torre(k).corda(a, u, l);
-    if (cumuli && !coperto() && q < basta && zh > base - 60 && zb < base + 1300) {
+    if (cumuli && !coperto() && q < basta && zh > base - 60 && zb < std::max({tetto(a, base), tetto(b, base), tetto((a + b) * 0.5, base)})) {
         static thread_local std::vector<Cumulo> vicini;
         presso((a + b) * 0.5, 0.5 * l + 10, vicini);
         for (const auto& c : vicini) if ((q += c.corda(a, u, l)) >= basta) break;
@@ -161,6 +174,7 @@ double Meteo::velo(V3 a, V3 b) const {
     const V3 d = b - a;
     const double l = norma(d);
     if (l < 1) return 0;
+    if (Rilievo::piave().nasconde(a, b)) return 9;                    // un crinale nasconde meglio di qualunque nube
     const double zb = std::min(a.z, b.z), zh = std::max(a.z, b.z), alto = std::max(1.0, zh - zb);
     auto strato = [&](double da, double fino) { return fino <= da ? 0.0 : zh - zb < 1 ? (zb >= da && zb <= fino ? l : 0.0) : l * std::max(0.0, std::min(zh, fino) - std::max(zb, da)) / alto; };
     const double nebbia = nebbia_cima > 0 ? strato(0, nebbia_cima) : 0.0, nube = coperto() ? strato(base, cima()) : 0.0;

@@ -22,10 +22,11 @@ const Velivolo* di(const std::deque<Velivolo>& c, int chi) {
 }
 // m: quanto è grossa la vampa, e quanto è lunga rispetto a quanto è larga
 struct Fatta { double r, lunga; int punte; };
-Fatta fatta(Canna c) { return c == Canna::schwarzlose ? Fatta{0.085, 1.7, 5} : c == Canna::vickers ? Fatta{0.052, 1.5, 4} : Fatta{0.040, 2.1, 3}; }
+Fatta fatta(Canna c) { return c == Canna::schwarzlose ? Fatta{0.085, 1.7, 5} : c == Canna::vickers || c == Canna::spandau ? Fatta{0.052, 1.5, 4} : Fatta{0.040, 2.1, 3}; }
 }  // namespace
 
 Canna canna_di(const Velivolo& v, const Arma& a) {
+    if (e_tedesca(v.scheda().nazione)) return Canna::spandau;       // la LMG 08/15 è una Maxim, come la Vickers; la Parabellum anche
     if (!e_italiana(v.scheda().nazione)) return Canna::schwarzlose;
     return a.calibro > 0.0072 ? Canna::vickers : Canna::revelli;
 }
@@ -39,7 +40,7 @@ void Spari::parte(const Sparo& s, const Velivolo& v, Fumi& f, const V3* bocca, b
     const V3 p = bocca ? *bocca : a.bocca, d = a.asse();
     lampi_.push_back({s.chi, s.arma, tipo, p, d, s.t, id(), vicina});
     if (lampi_.size() > 256) lampi_.erase(lampi_.begin(), lampi_.begin() + 64);
-    if (vicina && notte) abbaglio_ = std::min(1.0, abbaglio_ + (tipo == Canna::schwarzlose ? 0.26 : tipo == Canna::vickers ? 0.16 : 0.09));
+    if (vicina && notte) abbaglio_ = std::min(1.0, abbaglio_ + (tipo == Canna::schwarzlose ? 0.26 : tipo == Canna::vickers || tipo == Canna::spandau ? 0.16 : 0.09));
     // --- il fumo della polvere: grigio azzurro, sottile, e l'aria della corsa lo porta subito indietro. La Schwarzlose unge le cartucce, e l'olio fuma [F22]
     const V3 fuori = v.in_mondo(p + d * 0.10), via = v.q.ruota(d);
     const double olio = tipo == Canna::schwarzlose ? 1.35 : 1.0;
@@ -210,7 +211,7 @@ void Spari::luci(std::vector<Lampada>& l, const std::vector<Traccia>& colpi, con
         if (t < q.t || t - q.t > DURA) continue;
         const Velivolo* v = di(corpi, q.chi);
         if (!v || norma(v->pos - o) > 900) continue;
-        l.push_back({v->in_mondo(q.p + q.d * 0.06), q.canna == Canna::schwarzlose ? 0.85 : q.canna == Canna::vickers ? 0.48 : 0.26});
+        l.push_back({v->in_mondo(q.p + q.d * 0.06), q.canna == Canna::schwarzlose ? 0.85 : q.canna == Canna::vickers || q.canna == Canna::spandau ? 0.48 : 0.26});
     }
     int quante = 0;
     for (const auto& x : colpi)        // una palla che brucia passando accanto a una tela la rischiara

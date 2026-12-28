@@ -1,0 +1,46 @@
+titolo = "L'Altopiano di Asiago"
+occhiello = "IL FRONTE DI MONTAGNA"
+capitolo = "Luoghi"
+ordine = 32
+dati = [
+  ["Quota, attorno ad Asiago", "circa 1.000 m", "F"],
+  ["Reparti nel gioco", "6 alleati, 3 austro-ungarici", "F"],
+  ["Altezze", "SRTM, un punto ogni 100 m", "F"],
+]
+viste = [
+  { tipo = "carta", che = "45.88 11.52", come = "60", testo = "Fra Astico e Brenta. A nord la Valsugana, coi campi austro-ungarici." },
+  { tipo = "luogo", che = "45.80 11.55", come = "1500 5200 350", testo = "Il bordo meridionale, boschi e pascoli, guardando verso nord." },
+  { tipo = "luogo", che = "46.02 11.62", come = "900 3200 80", testo = "Dentro la Valsugana. Ai due lati le pareti salgono di oltre mille metri." },
+  { tipo = "campo", che = "Villaverla", come = "linea", testo = "Villaverla, il campo dei biposto alleati ai piedi dei monti." },
+]
+vedi = ["grappa", "reparti", "sopwith_camel", "re8", "phonix_d1"]
+fonti = [
+  "NASA SRTM, altezze a un secondo d'arco, pubblico dominio: earthdata.nasa.gov",
+  "Wikipedia, Battaglia del solstizio: it.wikipedia.org/wiki/Battaglia_del_solstizio",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Una terrazza di boschi e prati a mille metri, con la pianura da una parte e una valle profonda dall'altra. Nella primavera del 1918 ci andarono i britannici; il 15 giugno la battaglia del Solstizio cominciò anche lì.
+"""
+
+[[sezioni]]
+titolo = "Volarci"
+testo = """
+Un aereo carico deve salire in largo prima di passare il bordo. Di là la terra è subito vicina: l'altimetro segna mille metri e sotto le ruote ce ne sono cento. Guardate fuori, non il quadrante.
+"""
+
+[[sezioni]]
+titolo = "La Valsugana"
+testo = """
+È la strada degli austro-ungarici, con i campi di Pergine, Romagnano, Ospedaletto e Grigno. È lunga e stretta. Chi ci scende tenga sempre a mente da che parte può girare: una virata larga vuole mezzo chilometro.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+Il fronte dell'Altopiano è aperto anche alla carriera. Le quote si contano dalla pianura vicina e non dal mare: le cime perdono un centinaio di metri. Il vento non segue ancora le valli, e questo è un limite.
+"""

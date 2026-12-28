@@ -63,14 +63,16 @@ double tenuta(Arredo a);           // N: oltre, cede
 struct Base {
     const Teatro::Campo* campo = nullptr;
     std::vector<Cosa> cose;
+    double quota = 0;              // del prato, che è in piano
     int verso = 1;                 // +1: si decolla e si atterra lungo la prua del campo; −1: al contrario
     bool traverso = false;         // vento forte di fianco: il prato è largo, e si corre dritti contro il vento
     double contro = 0;             // rad nel mondo, la corsa quando è di traverso
     static std::vector<Cosa> pianta(const Teatro::Campo& c);
     static Base apri(const Teatro::Campo& c);
-    V3 mondo(double u, double v) const { return {campo->x + u * std::cos(campo->prua) - v * std::sin(campo->prua), campo->y + u * std::sin(campo->prua) + v * std::cos(campo->prua), 0}; }
+    V3 mondo(double u, double v) const { return {campo->x + u * std::cos(campo->prua) - v * std::sin(campo->prua), campo->y + u * std::sin(campo->prua) + v * std::cos(campo->prua), quota}; }
     double u(V3 p) const { return (p.x - campo->x) * std::cos(campo->prua) + (p.y - campo->y) * std::sin(campo->prua); }
     double v(V3 p) const { return -(p.x - campo->x) * std::sin(campo->prua) + (p.y - campo->y) * std::cos(campo->prua); }
+    double sporge(int v) const;   // m, di quanto la terra esce dal sentiero di chi arriva con quel verso
     double prua() const { return traverso ? contro : campo->prua + (verso > 0 ? 0.0 : PI); }          // della corsa
     void volta(const Meteo& m);                                     // contro vento
     V3 partenza() const;                                            // dove si mette in moto

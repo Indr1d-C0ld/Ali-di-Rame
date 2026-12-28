@@ -9,16 +9,16 @@ Simulatore di volo della Grande Guerra sul **fronte italiano**, 1917–1918. C++
 
 ## Scaricare e installare
 
-Versione **1.4.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
+Versione **2.0.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
 
 | Sistema | File | Che cosa fare |
 |---|---|---|
-| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-1.4.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
-| Debian 13 e derivate, amd64 | `ali-di-rame_1.4.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
-| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-1.4.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
+| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-2.0.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
+| Debian 13 e derivate, amd64 | `ali-di-rame_2.0.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
+| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-2.0.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
 
 ```bash
-sudo apt install ./ali-di-rame_1.4.0_amd64.deb
+sudo apt install ./ali-di-rame_2.0.0_amd64.deb
 ```
 
 - Bastano tastiera e mouse; joystick e gamepad si configurano con F2. La rete non serve mai.
@@ -28,13 +28,15 @@ sudo apt install ./ali-di-rame_1.4.0_amd64.deb
 
 ## In English
 
-**Ali di Rame** ("Copper Wings") is a free, open-source flight simulator of the Italian front, 1917–1918, written in C++20 and SDL3: 960 × 540, 256 colours, every pixel computed by the program. Eighteen aircraft are built from parts that carry weight, produce lift, get hit, burn and break off. Around them runs a war with 66 squadrons, artillery, supply columns and a moving front line. A title page, a ten-lesson flight school and four difficulty levels ease you in. There's a career, fourteen historical duels, a mission editor, 35 joystick profiles, an encyclopedia and mod support. The game itself is in Italian only for now; the [quick guide](docs/manuale/Ali%20di%20Rame%20-%20Quick%20guide%20%28English%29.pdf) covers the keys and the first flight.
+**Ali di Rame** ("Copper Wings") is a free, open-source flight simulator of the Italian front, 1917–1918, written in C++20 and SDL3: 960 × 540, 256 colours, every pixel computed by the program. Twenty aircraft are built from parts that carry weight, produce lift, get hit, burn and break off. Around them runs a war with 82 squadrons, over real mountains,, artillery, supply columns and a moving front line. A title page, a ten-lesson flight school and four difficulty levels ease you in. There's a career, fourteen historical duels, a mission editor, 35 joystick profiles, an encyclopedia and mod support. The game itself is in Italian only for now; the [quick guide](docs/manuale/Ali%20di%20Rame%20-%20Quick%20guide%20%28English%29.pdf) covers the keys and the first flight.
 
 ## Che cosa c'è
 
 **Si vola**
-- **Diciotto aerei**: i caccia Nieuport 11, Hanriot HD.1, SPAD VII, SPAD XIII, Sopwith Camel, Albatros D.III (Oef.) serie 153, Aviatik (Berg) D.I serie 138, Phönix D.I serie 128 e D.II serie 222, i biposto SAML S.2, Hansa-Brandenburg C.I serie 169, UFAG C.I serie 161, Phönix C.I serie 121, Pomilio PE e R.E.8, il ricognitore veloce Ansaldo SVA 5, il trimotore da bombardamento Caproni Ca.3, e il Brandenburg delle compagnie G, bombardiere notturno.
+- **Venti aerei**: i caccia Nieuport 11, Hanriot HD.1, SPAD VII, SPAD XIII, Sopwith Camel, Albatros D.III (Oef.) serie 153, Albatros D.V, Aviatik (Berg) D.I serie 138, Phönix D.I serie 128 e D.II serie 222, i biposto SAML S.2, Hansa-Brandenburg C.I serie 169, UFAG C.I serie 161, Phönix C.I serie 121, Pomilio PE, R.E.8 e DFW C.V, il ricognitore veloce Ansaldo SVA 5, il trimotore da bombardamento Caproni Ca.3, e il Brandenburg delle compagnie G, bombardiere notturno.
 - **Il Brandenburg notturno**: vernice scura, tagliafiamma, due fari d'atterraggio sotto l'ala (F5), fino a 240 kg di bombe. Vola solo al buio.
+- **L'Albatros D.V trema prima di rompersi**: due mitragliatrici, mano pesante, e un'ala di sotto con un longherone solo. Dai 290 all'ora vibra, e oltre i 330 bastano pochi secondi. È il caccia delle tre squadriglie tedesche scese per Caporetto; si vola fino al 24 marzo 1918.
+- **Il DFW C.V gratta la terra**: è il biposto tedesco, grande e docile. In mezzo alle ruote ha un freno ad artiglio, e la corsa d'atterraggio si dimezza.
 - **L'Aviatik cambia col calendario**: fino a metà luglio 1918 una richiamata troppo forte in velocità gli strappa le centine; poi arrivano le ali rinforzate. Dal primo luglio le armi sono a portata di mano, e il pilota le libera se si inceppano.
 - **L'UFAG è veloce e ha i suoi difetti**: in salita il muso si impenna da solo, la fusoliera soffre le posate dure, il cerchio di legno dell'osservatore si allenta e può strapparsi. In cambio ha i paracadute: Backspace due volte, e ci si lancia in due. Lo fanno anche gli equipaggi nemici.
 - **Il Phönix C.I è il suo contrario**: lento e fermo. I montanti a V reggono lo sbalzo dell'ala alta: persa la gamba di fuori, si torna a casa in volo piano, ma non si richiama più. Dietro non ha deriva, e l'osservatore spara quasi dappertutto.
@@ -68,7 +70,10 @@ sudo apt install ./ali-di-rame_1.4.0_amd64.deb
 - **Atterraggi di fortuna**: senza ruota, senza carrello, con un'ala mozza, su prato, vigneto o trincee. A motore fermo anche i piloti automatici scelgono un campo a portata e ci planano.
 
 **La guerra intorno**
-- **Il fronte va avanti da solo**: 66 reparti hanno ordini propri ogni giorno, dal 10 novembre 1917 al 4 novembre 1918; in un anno ci passano circa 1.600 persone. Chi passa vicino a voi lo incontrate, con chi era davvero a bordo.
+- **I monti sono veri**: Montello, Grappa, Altopiano e Valsugana hanno le altezze misurate dal radar della NASA, un punto ogni cento metri. Ci si passa dietro per non farsi vedere, ci si schianta contro, ci si atterra in mezzo. Gli altri piloti lo sanno, e girano fra le pareti.
+- **L'Altopiano è aperto**: ci volano sei reparti alleati e tre austro-ungarici, anche in carriera.
+- **Ci sono i tedeschi**: sedici reparti, dal novembre 1917 al marzo 1918, coi piloti che le fonti nominano e le insegne che descrivono.
+- **Il fronte va avanti da solo**: 82 reparti hanno ordini propri ogni giorno, dal 10 novembre 1917 al 4 novembre 1918; in un anno ci passano circa 1.900 persone. Chi passa vicino a voi lo incontrate, con chi era davvero a bordo.
 - **L'albo** (F4): tutti i piloti, alleati e nemici, con vittorie, voli, ore, ferite, carattere e foglio matricolare. I numeri si contano da quello che succede.
 - **Una classifica sola**: italiani, britannici e austro-ungarici in fila per vittorie, palloni, ore, voli, lastre, tiri diretti o bombe. Si vede chi è in aria in questo momento, chi è salito e chi è sceso in sette giorni, chi è caduto e viene passato, e fra quanto, di questo passo, uno raggiunge l'altro. Chi va in testa finisce in cronaca; in carriera ci siete anche voi.
 
@@ -79,7 +84,7 @@ sudo apt install ./ali-di-rame_1.4.0_amd64.deb
 - **La carriera** (F5, dalla scrivania): ci si presenta a un reparto vero, in un giorno vero, da gregario. Gradi, medaglie, incarichi, licenze e trasferimenti arrivano con la posta; libretto di volo e statistiche si riempiono da soli. In officina ogni aereo del reparto ha le sue ore, le sue toppe e i suoi giorni di riparazione; chi comanda decide se il reparto spinge, risparmia, resta a terra o addestra i nuovi. Sei carriere, destino clemente o com'era davvero.
 - **La pattuglia**: da gregario si sta al proprio posto dietro al capo; col grado si scelgono compagni e formazione e si comanda in volo con la lavagna dei segnali (G). Un ordine vale se chi vola accanto lo vede.
 - **L'aereo personale**: emblema, colore, fascia e muso, per chi ha cinque vittorie o una pattuglia. Il segno compare anche in volo.
-- **122 obiettivi**, ognuno con la sua icona in pixel art e l'avviso in gioco.
+- **124 obiettivi**, ognuno con la sua icona in pixel art e l'avviso in gioco.
 - **I duelli** (F3): quattordici scontri veri del 1917 e 1918, dai tre palloni di Ancillotto all'ultimo volo di Baracca, da rivolare dal posto di quasi tutti quelli che c'erano, da una parte e dall'altra. Ogni pagina dice che cosa viene dalle fonti e che cosa è stimato; com'era andata si legge dopo.
 - **La sfida libera**: si sceglie un pilota vero, il giorno, la quota, i gregari e chi comincia in vantaggio. Lo si incontra solo quando era al fronte, con l'aereo che volava.
 - **Ognuno combatte a modo suo**: Scaroni spara solo da vicino, Baracca aspetta in quota e scende, Barker viene dal sole. Baracca, Ruffo, Brumowski, Linke-Crawford e altri hanno i loro segni dipinti sull'aereo, anche nel fronte vivo.
@@ -114,7 +119,7 @@ sudo apt install ./ali-di-rame_1.4.0_amd64.deb
 **Sul tavolo**
 - **Le lastre sul tavolo**: tornati a casa si guardano a una a una con la lente, si contano le piazzole e si monta il mosaico. Il comando sa solo quello che si legge lì sopra.
 - **Rapporto di volo**: replay sulla carta del Piave, telemetrie, riquadri sui fatti notevoli e una cartolina per ciascuno.
-- **Enciclopedia** (F1): 133 voci con figure girate dal motore del gioco, dati e fonti. Ci sono anche 24 immagini d'archivio, quasi tutte degli anni di guerra, stampate in seppia nella tavolozza del gioco: si ingrandiscono, si avvicinano e portano il credito sul margine.
+- **Enciclopedia** (F1): 138 voci con figure girate dal motore del gioco, dati e fonti. Ci sono anche 24 immagini d'archivio, quasi tutte degli anni di guerra, stampate in seppia nella tavolozza del gioco: si ingrandiscono, si avvicinano e portano il credito sul margine.
 - **Editor di missioni** (F7, dalla scrivania): sulla carta del Piave si posano voli, batterie, ponti, palloni e depositi, si scrivono scopi ed eventi, si prova in volo e si torna alla carta. Ogni missione è un file che si salva, si esporta e si importa anche trascinandolo. Più missioni si legano in una campagna, con strade diverse se si riesce o si fallisce. Quattordici vengono col gioco: quattro formano la campagna «Solstizio», sei la campagna «Vittorio Veneto». La guida è in [data/missioni/GUIDA.md](data/missioni/GUIDA.md).
 - **Joystick e gamepad** (F2): 35 profili per joystick, manette, pedaliere e gamepad, fra cui il Thrustmaster TCA Sidestick Airbus Edition col suo quadrante; e poi Logitech, Saitek, VKB, VIRPIL, WinWing, Turtle Beach, CH. Se ne fanno di propri, con un nome: si copiano, si importano, si esportano, e una guida assegna i comandi uno alla volta. Ogni asse si calibra e si ritocca.
 - **Impostazioni** (F10, da ogni pagina e in volo): schermo, suono, comandi, tastiera, gioco, interfaccia. Ogni voce ha la sua spiegazione e una figura che mostra che cosa cambia. Vale subito, si salva da sé e con R torna di serie.
@@ -174,6 +179,11 @@ sudo apt install ./ali-di-rame_1.4.0_amd64.deb
 | ![](docs/immagini/nieuport11.png) Nieuport 11 della 77ª | ![](docs/immagini/cabina_nieuport.png) Il suo abitacolo, con la cappottina di lamiera |
 | ![](docs/immagini/nieuport11_coda.png) La mimetica a riccioli e il cuore della squadriglia | ![](docs/immagini/ancillotto_razzi.png) 5 dicembre 1917: gli otto razzi partono verso il pallone di Rustignè |
 | ![](docs/immagini/phonix_d2.png) Phönix D.II della Flik 68/J | ![](docs/immagini/cabina_phonix_d2.png) Il suo abitacolo |
+| ![](docs/immagini/albatros_d5.png) Albatros D.V della Jasta 39, col corvo | ![](docs/immagini/cabina_albatros_d5.png) Il suo abitacolo: due LMG 08/15 e la barra a due mani |
+| ![](docs/immagini/dfw_c5.png) DFW C.V, il biposto della 14ª armata tedesca | ![](docs/immagini/cabina_dfw.png) Il suo posto di pilotaggio, col volante |
+| ![](docs/immagini/monti_kiss.png) 24 maggio 1918: fra Grigno e Lamon, la fine di Kiss | ![](docs/immagini/monti_abitacolo.png) Lo stesso scontro, dal Phönix |
+| ![](docs/immagini/monti_fianco.png) La Valsugana sotto le ali | ![](docs/immagini/albatros_d5_strisce.png) Le strisce di Loeser, un altro pilota della Jasta 39 |
+| ![](docs/immagini/monti_ordine.png) Un ordine per l'Altopiano, coi monti tratteggiati sulla carta | |
 | ![](docs/immagini/caproni_ca3.png) Caproni Ca.3 | ![](docs/immagini/caproni_notte.png) La tinta per la notte |
 | ![](docs/immagini/cabina_caproni.png) I due volanti del Caproni, e davanti l'uomo di prua | ![](docs/immagini/caproni_poppa.png) In piedi sopra il motore centrale, a poppa |
 | ![](docs/immagini/brandenburg_notte.png) Il Brandenburg notturno: la vernice scura e il tagliafiamma | ![](docs/immagini/incendiarie.png) Tre incendiarie fra le tende di un campo |
@@ -393,11 +403,11 @@ engine/build/ali-di-rame --rapporto volo.volo
 | `engine/strumenti/enciclopedia/genera.py` | dai testi `.voci` alle pagine dell'enciclopedia |
 | `engine/strumenti/enciclopedia/foto.py <originali> <cartella>` | dalle foto d'archivio alle stampe del libro, coi crediti (vuole Pillow) |
 | `engine/strumenti/enciclopedia/riprendi.py` | il contrario: dalle pagine corrette ai testi `.voci` |
-| `build/prove` | 465 prove automatiche (`engine/prove.sh`) |
+| `build/prove` | 485 prove automatiche (`engine/prove.sh`) |
 
 ## Quanto è vero
 
-I dati stanno in `data/`, in file TOML che si leggono e si cambiano. Ogni valore porta il segno **[F]** fonte, **[C]** calcolato, **[S]** stima dichiarata. Le fonti sono nei dossier: [aerei e contraerea](docs/ricerca/01_primi_due_caccia_e_flak.md), [mezzi e uomini](docs/ricerca/02_mezzi_di_terra_e_uomini.md), [danno, cabine e teatro](docs/ricerca/03_danno_cabine_rapporto.md), [suono](docs/ricerca/04_suono.md), [sortita](docs/ricerca/05_sortita.md), [balistica e materiali](docs/ricerca/07_balistica_materiali.md), [meteo](docs/ricerca/08_meteo.md), [assi, gradi, tattiche](docs/ricerca/09_assi_gradi_tattiche.md), [altri aerei ed equipaggi](docs/ricerca/10_aerei_equipaggi.md), [reparti](docs/ricerca/11_reparti_ricognizione_bombardamento.md), [il fronte vivo](docs/ricerca/12_fronte_vivo.md), [osservatore, lastre, retrovie](docs/ricerca/13_osservatore_lastre_retrovie.md), [notte e informatori](docs/ricerca/14_notte_informatori.md), [il Caproni](docs/ricerca/15_caproni.md), [Brandenburg notturno](docs/ricerca/16_brandenburg_notturno.md), [Aviatik D.I](docs/ricerca/17_aviatik_d1.md), [UFAG C.I](docs/ricerca/18_ufag_c1.md), [SPAD VII](docs/ricerca/19_spad7.md), [Phönix](docs/ricerca/20_phonix_d1.md), [assi e duelli](docs/ricerca/21_assi_e_duelli.md), [Sopwith Camel](docs/ricerca/22_sopwith_camel.md), [carriera e obiettivi](docs/ricerca/23_carriera_obiettivi.md), [armi e spari](docs/ricerca/24_armi_e_spari.md), [effetti a terra](docs/ricerca/25_effetti_a_terra.md), [carico e peso](docs/ricerca/26_carico_e_peso.md), [Phönix C.I](docs/ricerca/27_phonix_c1.md), [SPAD XIII](docs/ricerca/28_spad13.md), [che cosa manca al fronte](docs/ricerca/29_mezzi_mancanti.md), [armi personali e razzi](docs/ricerca/30_armi_personali_e_razzi.md), [Phönix D.II](docs/ricerca/31_phonix_d2.md), [ambulanze e ospedali](docs/ricerca/32_sanita.md), [Nieuport 11 e Ancillotto](docs/ricerca/33_nieuport11.md), [guerra a terra](docs/ricerca/34_guerra_a_terra.md), [comandi](docs/ricerca/35_comandi.md), [la linea che si muove](docs/ricerca/36_linea_mobile.md).
+I dati stanno in `data/`, in file TOML che si leggono e si cambiano. Ogni valore porta il segno **[F]** fonte, **[C]** calcolato, **[S]** stima dichiarata. Le fonti sono nei dossier: [aerei e contraerea](docs/ricerca/01_primi_due_caccia_e_flak.md), [mezzi e uomini](docs/ricerca/02_mezzi_di_terra_e_uomini.md), [danno, cabine e teatro](docs/ricerca/03_danno_cabine_rapporto.md), [suono](docs/ricerca/04_suono.md), [sortita](docs/ricerca/05_sortita.md), [balistica e materiali](docs/ricerca/07_balistica_materiali.md), [meteo](docs/ricerca/08_meteo.md), [assi, gradi, tattiche](docs/ricerca/09_assi_gradi_tattiche.md), [altri aerei ed equipaggi](docs/ricerca/10_aerei_equipaggi.md), [reparti](docs/ricerca/11_reparti_ricognizione_bombardamento.md), [il fronte vivo](docs/ricerca/12_fronte_vivo.md), [osservatore, lastre, retrovie](docs/ricerca/13_osservatore_lastre_retrovie.md), [notte e informatori](docs/ricerca/14_notte_informatori.md), [il Caproni](docs/ricerca/15_caproni.md), [Brandenburg notturno](docs/ricerca/16_brandenburg_notturno.md), [Aviatik D.I](docs/ricerca/17_aviatik_d1.md), [UFAG C.I](docs/ricerca/18_ufag_c1.md), [SPAD VII](docs/ricerca/19_spad7.md), [Phönix](docs/ricerca/20_phonix_d1.md), [assi e duelli](docs/ricerca/21_assi_e_duelli.md), [Sopwith Camel](docs/ricerca/22_sopwith_camel.md), [carriera e obiettivi](docs/ricerca/23_carriera_obiettivi.md), [armi e spari](docs/ricerca/24_armi_e_spari.md), [effetti a terra](docs/ricerca/25_effetti_a_terra.md), [carico e peso](docs/ricerca/26_carico_e_peso.md), [Phönix C.I](docs/ricerca/27_phonix_c1.md), [SPAD XIII](docs/ricerca/28_spad13.md), [che cosa manca al fronte](docs/ricerca/29_mezzi_mancanti.md), [armi personali e razzi](docs/ricerca/30_armi_personali_e_razzi.md), [Phönix D.II](docs/ricerca/31_phonix_d2.md), [ambulanze e ospedali](docs/ricerca/32_sanita.md), [Nieuport 11 e Ancillotto](docs/ricerca/33_nieuport11.md), [guerra a terra](docs/ricerca/34_guerra_a_terra.md), [comandi](docs/ricerca/35_comandi.md), [la linea che si muove](docs/ricerca/36_linea_mobile.md), [reparti tedeschi](docs/ricerca/46_reparti_tedeschi.md), [rilievo](docs/ricerca/47_rilievo.md).
 
 - **Tarati** sui dati storici: velocità massima, carichi di rottura, velocità di picchiata. Coincidono perché li imponiamo.
 - **Controllati**: massa, superficie e tempi di salita, entro il 15 %. Fa eccezione l'Aviatik, che ai primi mille metri arriva venti secondi dopo quello vero.
@@ -410,8 +420,8 @@ I dati stanno in `data/`, in file TOML che si leggono e si cambiano. Ogni valore
 ## Che cosa manca
 
 - **Aerei**: molti voli del giorno sono di aerei che non hanno ancora un modello (SP.3, SIA 7B, Bristol F.2b). Nell'albo ci sono, nel cielo no.
-- **Reparti** tedeschi, francesi e della marina.
-- **Rilievo**: colli e monti si vedono, ma per la fisica la pianura è piatta.
+- **Reparti** francesi e della marina. Dei tedeschi mancano gli AEG da bombardamento, che volano solo nell'albo, e la carriera.
+- **Rilievo**: un punto ogni cento metri, contato dalla pianura vicina e non dal mare; le creste più strette sono smussate. Il vento non segue le valli, e non ci sono teleferiche.
 - **Aviatik**: strumenti e scarico sono ricostruiti per analogia; mancano le serie 238 e 338.
 - **SPAD VII**: chi attacca dall'alto è al sicuro, ma conclude di rado. La data italiana del motore da 180 cavalli è una stima.
 - **SPAD XIII**: il disegno della mimetica, la data italiana del motore da 220 cavalli, quanti ne volassero nella 91ª mese per mese e i tempi del riduttore che cede sono stime. Il parabrezza ha tre lastre, perché con le due dello Smith la cerniera cadeva sulla mira.
@@ -425,7 +435,7 @@ I dati stanno in `data/`, in file TOML che si leggono e si cambiano. Ogni valore
 - **Phönix C.I**: la tavola degli strumenti è una stima; c'è solo la livrea del 121.17, e mancano la radio e il supporto per la macchina fotografica.
 - **Caproni**: ai 4.000 metri ci mette il doppio del tempo storico; il cruscotto è in gran parte ricostruito, perché le fonti ne dicono poco.
 - **Duelli**: del 19 giugno 1918 si vola la versione austro-ungarica; quella italiana, il fuoco da terra, è raccontata e non simulata. Chi fossero alcuni avversari, quote e posizioni sono stime, dichiarate in gioco.
-- **Carriera**: le soglie di merito e anzianità sono stime; i reparti dell'Altopiano sono chiusi finché manca il rilievo.
+- **Carriera**: le soglie di merito e anzianità sono stime.
 - **Carico**: quanta scelta avesse davvero un pilota non lo dice nessuna fonte trovata; le miscele dei nastri e la corsa di decollo sono stime.
 - **Razzi**: che lo SPAD VII ne portasse sei è documentato, ma non per un reparto italiano. Sul Nieuport 11 di Ancillotto se ne contano otto in fotografia. Spinta, sbandata e probabilità di accendere sono stime.
 - **Moschetto**: cadenza, dispersione e cartucce a bordo sono stime. La pistola del pilota non c'è: per il 1917-18, su questo fronte, non ne abbiamo trovato prove.

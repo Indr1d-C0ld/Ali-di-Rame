@@ -17,7 +17,7 @@ namespace kots {
 class Ordini {
 public:
     enum class Tasto { su, giu, prima, dopo, mese_prima, mese_dopo };
-    enum Voce { aereo, compito, giorno, ora, tempo, avversari, partenza, carico, luogo, VOCI };
+    enum Voce { aereo, compito, giorno, ora, tempo, avversari, partenza, carico, settore, luogo, VOCI };
     explicit Ordini(int seme = 1);
     void premi(Tasto k);
     bool clicca(int x, int y);     // vero: si è firmato, si parte
@@ -25,7 +25,7 @@ public:
     void disegna(Tela& t);
     const Ordine& ordine() const { return o_; }
     void scegli(Voce v, int d);    // cambia una voce di d posti
-    void imposta(int a, Compito c, int cielo, int chi, bool da_terra, std::uint64_t seme, int giorno = -1, double ora = -1, int carico = CARICO_DEL_COMANDO);
+    void imposta(int a, Compito c, int cielo, int chi, bool da_terra, std::uint64_t seme, int giorno = -1, double ora = -1, int carico = CARICO_DEL_COMANDO, Zona zona = Zona::piave);
     void guarda(std::vector<Retrovia> r, int giorno, std::vector<Disegno> comandi = {}, const Linea& linea = {});              // com'è il fronte quel giorno: i bersagli sono quelli che ci sono
     std::string ieri;              // che cosa è successo il giorno prima, in due parole: lo scrive chi conosce il fronte
     void passa_il_tempo(double durata);   // dopo una sortita di tante ore: la prossima è più tardi, o domani
@@ -40,6 +40,7 @@ private:
     std::vector<Disegno> comandi_;
     Linea linea_;
     const Disegno* vuole(int aereo) const;        // il comando davanti al campo di quell'aereo
+    Zona zona_ = Zona::piave;                     // davanti a che pezzo di fronte
     int voce_ = 1;
     Tavolozza pal_ = Tavolozza::piave();
     Carattere grande_, medio_, piccolo_, macchina_, stampo_, titolo_;

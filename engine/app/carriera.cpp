@@ -29,7 +29,7 @@ constexpr int DISEGNI = 17, LETTERE = 36;             // poi le lettere e le cif
 const char* const COLORI[]{"-", "bianco", "nero", "rosso", "giallo", "verde", "blu"};
 const char* const COSE[]{"emblema", "colore", "tondo sotto", "fascia", "muso"};
 const char* arma_di(Bandiera p, int giorno) {         // il 1° aprile 1918 il Royal Flying Corps e l'aviazione della Marina diventano la Royal Air Force
-    return p == Bandiera::italiana ? "Regio Esercito" : p == Bandiera::austriaca ? "k.u.k. Luftfahrtruppen" : giorno < giorno_di(1918, 4, 1) ? "Royal Flying Corps" : "Royal Air Force";
+    return p == Bandiera::italiana ? "Regio Esercito" : p == Bandiera::austriaca ? "k.u.k. Luftfahrtruppen" : p == Bandiera::tedesca ? "Deutsche Luftstreitkräfte" : giorno < giorno_di(1918, 4, 1) ? "Royal Flying Corps" : "Royal Air Force";
 }
 
 void testo(Tela& t, const Carattere& c, int x, int y, const std::string& s, std::uint8_t col, Allinea a = Allinea::sinistra) { c.disegna(t, x, y, s, col, a); }

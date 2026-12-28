@@ -1,0 +1,35 @@
+titolo = "Mercedes D.IIIaü"
+occhiello = "SEI CILINDRI IN LINEA, TEDESCO"
+capitolo = "Motori"
+ordine = 39
+dati = [
+  ["Cilindri", "6 in linea", "F"],
+  ["Cilindrata", "14,8 litri", "F"],
+  ["Potenza", "160 CV di targa, 174 al banco", "F"],
+  ["Giri", "1.400 al minuto", "F"],
+  ["Peso a secco", "310 kg", "F"],
+  ["Benzina a tutto gas", "circa 39 kg l'ora", "C"],
+]
+viste = [
+  { tipo = "aereo", che = "albatros_d5", come = "motore", testo = "Sull'Albatros D.V. I cilindri escono dal cofano per metà." },
+  { tipo = "aereo", che = "albatros_d5", come = "muso", testo = "L'ogiva dell'elica chiude il muso. Il radiatore è nell'ala, a destra." },
+  { tipo = "aereo", che = "albatros_d5", come = "moto", testo = "Al minimo e poi su di giri. Invio per ingrandire e sentirlo." },
+  { tipo = "danno", che = "albatros_d5", come = "acqua", testo = "Col radiatore forato l'acqua cade dall'ala verso il pilota." },
+]
+vedi = ["albatros_d5", "austro_daimler", "benz_bz4", "liquidi", "elica"]
+fonti = [
+  "Wikipedia, Mercedes D.III: en.wikipedia.org/wiki/Mercedes_D.III",
+  "Their Flying Machines, Albatros D.V/D.Va (Thetford e Gray; Green; Davilla): flyingmachines.ru/Site2/Crafts/Craft25475.htm",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Il motore di quasi tutti i caccia tedeschi del 1917. Affidabile, regolare, ma con meno cavalli di quelli che l'Austro-Daimler dava agli Albatros austro-ungarici.
+"""
+
+[[sezioni]]
+titolo = "Nel simulatore"
+testo = """
+Vale la versione con la compressione più alta: 174 cavalli al banco. A tutto gas i centotré litri di benzina durano poco meno di due ore.
+"""

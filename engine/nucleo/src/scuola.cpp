@@ -23,7 +23,7 @@ std::string f(const char* come, double x, double y) { char b[160]; std::snprintf
 constexpr double G2R = PI / 180;
 
 const Base& campo_di(const Scena& z, int base) { return z.basi[S(base)]; }
-double terra(const Scena& z, V3 p) { return z.suolo.in(p.x, p.y).quota; }
+double terra(const Scena& z, V3 p) { return z.terra(p.x, p.y); }
 
 // Un campo largo e senza viti vicino a un punto, dove stendere la sagoma di tela
 V3 prato_vicino(V3 q) {
@@ -470,7 +470,7 @@ Comandi Lezione::guida(Scena& z, Avieri& av) {
     auto& v = z.corpi[0];
     Comandi c = v.comandi;
     c.fuoco = false;
-    if (base_ < 0 || !cominciata_ || finita_) return finita_ && !v.a_terra && base_ >= 0 && v.pos.z > 60 ? pilota_.comanda(v) : c;
+    if (base_ < 0 || !cominciata_ || finita_) return finita_ && !v.a_terra && base_ >= 0 && z.alto(v.pos) > 60 ? pilota_.comanda(v) : c;
     const Base& b = campo_di(z, base_);
     const Prova& q = prova();
     const Assetto a = assetto_di(v.q);
@@ -497,7 +497,7 @@ Comandi Lezione::guida(Scena& z, Avieri& av) {
             return c;
         }
         case P::stacca: return pilota_.decolla(v, b.prua(), terra(z, v.pos));
-        case P::sale: return v.pos.z < 60 ? pilota_.decolla(v, b.prua(), terra(z, v.pos)) : vola(q.b > 0 ? b.prua() : b.prua() + 0.15 * std::floor(da_ / 12), q.a + 60, 1.45 * vs);
+        case P::sale: return z.alto(v.pos) < 60 ? pilota_.decolla(v, b.prua(), terra(z, v.pos)) : vola(q.b > 0 ? b.prua() : b.prua() + 0.15 * std::floor(da_ / 12), q.a + 60, 1.45 * vs);
         case P::dritto: return vola(prua0_, quota0_, 0.85 * vmax);
         case P::cerchio: {
             const double verso = fase_ ? fase_ : q.a == 0 ? 1 : q.a, incl = (v.scheda().grande() ? 31 : q.b < 15 ? 25 : q.b > 45 ? 54 : 0.5 * (q.b + std::min(q.c, 45.0))) * G2R;

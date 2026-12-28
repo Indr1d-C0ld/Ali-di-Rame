@@ -273,6 +273,14 @@ const Giornata& Clima::giornata(int n) const { return g_[S(std::clamp(n, DA, A) 
 
 double Clima::livello(int n, double ora) const { return misto(giornata(n).piave, giornata(n + 1).piave, std::clamp(ora / 24, 0.0, 1.0)); }
 
+// Da che quota c'è neve, giorno per giorno dell'anno. I soldati dell'Altopiano la raccontano spessa ancora in aprile [F]; il resto è la media delle Prealpi, meno i cento metri della pianura [S]
+static double neve_sui_monti(int anno, double a_terra) {
+    if (a_terra > 1) return 0;
+    static constexpr double LIMITE[][2]{{0, 700}, {45, 650}, {80, 850}, {105, 1100}, {135, 1550}, {160, 2000}, {180, 2500}, {200, 4000}, {265, 4000}, {285, 2200}, {305, 1800}, {330, 1250}, {365, 700}};
+    for (std::size_t i = 0; i + 1 < std::size(LIMITE); ++i)
+        if (anno <= LIMITE[i + 1][0]) return misto(LIMITE[i][1], LIMITE[i + 1][1], (anno - LIMITE[i][0]) / (LIMITE[i + 1][0] - LIMITE[i][0]));
+    return LIMITE[0][1];
+}
 Meteo Clima::alle(int n, double h) const {
     n = std::clamp(n, DA, A);
     const Giornata &g = giornata(n), &domani = giornata(n + 1);
@@ -282,7 +290,7 @@ Meteo Clima::alle(int n, double h) const {
         const double k = liscio(g.cambia - 0.9, g.cambia + 0.9, h);
         if (k > 0) m = mescola(m, puro(g.dopo, g, h, T), k);
     }
-    m.cumuli = true, m.seme = static_cast<std::uint32_t>(n), m.ora = h, m.anno = n % 365, m.neve = g.neve, m.fango = g.fango;
+    m.cumuli = true, m.seme = static_cast<std::uint32_t>(n), m.ora = h, m.anno = n % 365, m.neve = g.neve, m.neve_da = neve_sui_monti(n % 365, g.neve), m.fango = g.fango;
     m.nevica = m.t0 < 1.5 && m.pioggia > 0;
     m.visibile *= 1 - 0.5 * liscio(0, 0.8, m.pioggia) * liscio(2.2, 1.2, m.t0);          // i fiocchi nascondono più delle gocce
     if (m.nevica) m.neve += 0.9 * g.mm * std::clamp(h / 24, 0.0, 1.0);

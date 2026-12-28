@@ -832,3 +832,190 @@ grado = [["1918-09-01", "2nd Lieutenant"]]
 vittorie = 0
 totale = 6
 storia = [["1918-10-30", "caduto", "Cade a Fontanafredda, negli ultimi giorni di guerra."]]
+
+# --- tedeschi, dal dossier 46. vittorie e totale: solo quelle nominate in Italia, che non sono la carriera intera. Il grado, dove la fonte non lo dice, è Leutnant [S]
+[[pilota]]
+nome = "August Raben"
+parte = "de"
+reparto = [["1917-11-12", "J39"]]
+grado = [["1917-11-12", "Leutnant"]]
+vittorie = 2
+totale = 2
+insegna = "un corvo bianco"
+pittura = "corvo_bianco"
+storia = [["1917-11-17", "congedo", "Lascia il comando a von Kerssenbrock."]]
+nota = "Suoi i primi due Caproni caduti alla caccia tedesca su questo fronte, il 26 settembre."
+[[pilota]]
+nome = "Franz von Kerssenbrock"
+parte = "de"
+reparto = [["1917-11-12", "J39"]]
+grado = [["1917-11-12", "Leutnant"]]
+vittorie = 2
+totale = 2
+insegna = "un corvo nero"
+pittura = "corvo_nero"
+storia = [["1917-12-03", "caduto", "Cade presso Conegliano, sotto i Camel del 28 Squadron."]]
+nota = "Comanda la 39 per diciassette giorni."
+[[pilota]]
+nome = "Josef Loeser"
+parte = "de"
+reparto = [["1917-11-20", "J39"]]
+grado = [["1917-11-20", "Leutnant"]]
+vittorie = 0
+totale = 2
+insegna = "la fusoliera a strisce bianche e d'un colore scuro"
+pittura = "strisce"
+storia = [["1918-02-04", "ferito", "Ferito su Barbisano."]]
+[[pilota]]
+nome = "Wilhelm Hippert"
+parte = "de"
+reparto = [["1917-11-12", "J39"]]
+grado = [["1917-11-12", "Leutnant"]]
+vittorie = 2
+totale = 5
+insegna = "un corvo nero"
+pittura = "corvo_nero"
+[[pilota]]
+nome = "Bernhard Ultsch"
+parte = "de"
+reparto = [["1917-11-12", "J39"]]
+grado = [["1917-11-12", "Leutnant"]]
+vittorie = 4
+totale = 5
+insegna = "un corvo nero"
+pittura = "corvo_nero"
+nota = "Va a cercare i palloni."
+[[pilota]]
+nome = "Ludwig Gaim"
+parte = "de"
+reparto = [["1917-11-12", "J39"]]
+grado = [["1917-11-12", "Leutnant"]]
+vittorie = 4
+totale = 5
+insegna = "un corvo nero"
+pittura = "corvo_nero"
+storia = [["1917-12-30", "ferito", "Ferito a sud di Susegana."]]
+[[pilota]]
+nome = "Werner Wagener"
+parte = "de"
+reparto = [["1917-11-12", "J39"]]
+grado = [["1917-11-12", "Leutnant"]]
+vittorie = 2
+totale = 3
+insegna = "un corvo nero"
+pittura = "corvo_nero"
+[[pilota]]
+nome = "Alwin Thurm"
+parte = "de"
+reparto = [["1917-11-15", "J31"]]
+grado = [["1917-11-15", "Leutnant"]]
+vittorie = 1
+totale = 4
+storia = [["1917-12-31", "caduto", "Cade in fiamme presso Asolo, sotto i Camel del 45 Squadron."]]
+nota = "Cacciatore di palloni. Per qualche settimana forse comandò la 31: le fonti non concordano."
+[[pilota]]
+nome = "Boldt"
+parte = "de"
+reparto = [["1917-11-15", "J31"]]
+grado = [["1917-11-15", "Leutnant"]]
+vittorie = 0
+totale = 0
+insegna = "una testa di diavolo rossa"
+pittura = "diavolo"
+nota = "Il suo diavolo è in una fotografia; che fosse già in Italia non è certo."
+[[pilota]]
+nome = "Hans Kummetz"
+parte = "de"
+reparto = [["1917-11-15", "J1"]]
+grado = [["1917-11-15", "Leutnant"]]
+vittorie = 6
+totale = 7
+storia = [["1918-01-11", "caduto", "Cade presso Conegliano, sotto i Camel."]]
+nota = "La settima vittoria, un Camel, pochi giorni prima di cadere."
+[[pilota]]
+nome = "Herbert Schröder"
+parte = "de"
+reparto = [["1917-11-15", "J1"]]
+grado = [["1917-11-15", "Leutnant"]]
+vittorie = 3
+totale = 3
+[[pilota]]
+nome = "Haertl"
+parte = "de"
+reparto = [["1917-11-15", "J1"]]
+grado = [["1917-11-15", "Leutnant"]]
+vittorie = 1
+totale = 1
+storia = [["1917-11-29", "ferito", "Barker lo costringe a terra fra Pieve di Soligo e il Montello."]]
+nota = "Il nome proprio cambia da una fonte all'altra."
+[[pilota]]
+nome = "Karl Lang"
+parte = "de"
+reparto = [["1917-11-15", "J1"]]
+grado = [["1917-11-15", "Leutnant"]]
+vittorie = 0
+totale = 0
+storia = [["1918-01-01", "caduto", "Cade a nord-ovest di Vittorio."]]
+[[pilota]]
+nome = "Hans von Freden"
+parte = "de"
+reparto = [["1917-11-27", "J1"]]
+grado = [["1917-11-27", "Leutnant"]]
+vittorie = 0
+totale = 3
+nota = "Tre palloni in otto giorni, fra gennaio e febbraio 1918."
+[[pilota]]
+nome = "Hans Wolff"
+parte = "de"
+reparto = [["1918-01-10", "FA204"]]
+grado = [["1918-01-10", "Rittmeister"]]
+vittorie = 0
+totale = 0
+[[pilota]]
+nome = "Johann Edebohle"
+parte = "de"
+reparto = [["1917-11-15", "FA2"]]
+grado = [["1917-11-15", "Leutnant"]]
+vittorie = 0
+totale = 0
+storia = [["1917-12-26", "caduto", "Uno dei biposto scesi a bassa quota su Istrana. Cade presso Trevignano."]]
+[[pilota]]
+nome = "Willy Petzold"
+parte = "de"
+reparto = [["1917-11-15", "FA2"]]
+grado = [["1917-11-15", "Unteroffizier"]]
+vittorie = 0
+totale = 0
+storia = [["1917-12-26", "caduto", "Uno dei biposto scesi a bassa quota su Istrana. Cade presso Trevignano."]]
+[[pilota]]
+nome = "Karl Uecker"
+parte = "de"
+reparto = [["1917-11-15", "FA2"]]
+grado = [["1917-11-15", "Vizefeldwebel"]]
+vittorie = 0
+totale = 0
+storia = [["1917-12-26", "caduto", "Uno dei biposto scesi a bassa quota su Istrana. Cade presso Trevignano."]]
+[[pilota]]
+nome = "Hedessinski"
+parte = "de"
+reparto = [["1917-11-15", "FA2"]]
+grado = [["1917-11-15", "Unteroffizier"]]
+vittorie = 0
+totale = 0
+storia = [["1917-12-26", "prigioniero", "Uno dei biposto scesi a bassa quota su Istrana. È preso presso Trevignano."]]
+[[pilota]]
+nome = "Pohlmann"
+parte = "de"
+reparto = [["1917-11-15", "FA219"]]
+grado = [["1917-11-15", "Vizefeldwebel"]]
+vittorie = 0
+totale = 0
+storia = [["1917-12-26", "prigioniero", "Uno dei biposto scesi a bassa quota su Istrana. È preso, ferito, a Povegliano."]]
+[[pilota]]
+nome = "Franz Hertling"
+parte = "de"
+reparto = [["1917-12-08", "B4"]]
+grado = [["1917-12-08", "Unteroffizier"]]
+vittorie = 0
+totale = 0
+storia = [["1917-12-26", "caduto", "Il suo AEG cade a Pederiva di Montebelluna, dopo Istrana."]]

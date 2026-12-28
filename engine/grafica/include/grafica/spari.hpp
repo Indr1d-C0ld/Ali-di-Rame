@@ -14,7 +14,7 @@
 
 namespace kots {
 
-enum class Canna : std::uint8_t { vickers, schwarzlose, revelli };
+enum class Canna : std::uint8_t { vickers, schwarzlose, revelli, spandau };
 Canna canna_di(const Velivolo& v, const Arma& a);
 
 class Spari {

@@ -185,7 +185,7 @@ void Scena::volano_i_razzi() {
     for (std::size_t k = 0; k < razzi.size();) {
         Razzo& r = razzi[k];
         const V3 da = r.p;
-        r.passo(DT, meteo.vento_a(std::max(2.0, r.p.z)), 1.225 * std::exp(-r.p.z / 9600));
+        r.passo(DT, meteo.vento_a(std::max(2.0, alto(r.p))), 1.225 * std::exp(-r.p.z / 9600));
         const V3 punta = r.p + r.d * Razzo::LUNGO, prima = da + r.d * Razzo::LUNGO;
         const double v = norma(r.v);
         bool via = r.eta > 25;

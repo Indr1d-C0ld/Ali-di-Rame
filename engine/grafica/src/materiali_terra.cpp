@@ -1060,7 +1060,7 @@ std::vector<Chiazza> segni_in_vista(const std::vector<Cicatrice>& segni, V3 o, d
     return r;
 }
 
-void disegna_terra(Pittore& p, const Scena& z, Parco& q) { disegna_terra(p, z.mezzi, z.uomini, z.suolo, z.t, q); }
+void disegna_terra(Pittore& p, const Scena& z, Parco& q) { disegna_terra(p, z.mezzi, z.uomini, *z.amb.suolo, z.t, q); }
 void disegna_terra(Pittore& p, const std::deque<Mezzo>& mezzi, const std::vector<Uomo>& uomini, const Suolo& suolo, double tempo, Parco& q) {
     const Occhio& o = p.occhio();
     std::vector<Figura> figure;

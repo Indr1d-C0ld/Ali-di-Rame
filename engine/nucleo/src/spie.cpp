@@ -199,7 +199,7 @@ void Sortita::spie(Scena& z, double dt) {
     auto& v = z.corpi[0];
     const V3 m = scelto_ ? ordine.meta_b : ordine.meta;
     const double d = piano(v.pos, m), forte = si_sente(v) / 5200;
-    if (per_le_spie(ordine.compito) && decollato_ && d < 2600 && v.pos.z < 1000) allarme += dt * (v.a_terra ? 0.0016 + 0.007 * forte : 0.0044 * forte * liscio(900, 300, v.pos.z));
+    if (per_le_spie(ordine.compito) && decollato_ && d < 2600 && z.alto(v.pos) < 1000) allarme += dt * (v.a_terra ? 0.0016 + 0.007 * forte : 0.0044 * forte * liscio(900, 300, z.alto(v.pos)));
     if (v.bombe < bombe_prima_ - spinte_) {        // le bombe di copertura: su una ferrovia hanno un perché
         spinte_ = bombe_prima_ - v.bombe;
         if (const auto q = Teatro::piave().qui(v.pos.x, v.pos.y); per_le_spie(ordine.compito) && q.ferro < 350) soglia_ += 0.14, dillo("bombe sulla ferrovia: di noi si ricorderanno per quelle");
@@ -242,7 +242,7 @@ void Sortita::posa_informatore(Scena& z, double dt) {
     auto terra = [&](V3 l) { V3 m = v.in_mondo(l); m.z = z.amb.suolo->in(m.x, m.y).quota; return m; };
     if (agente == Agente::a_bordo) {
         const V3 m = scelto_ ? ordine.meta_b : ordine.meta, r = m - v.pos;
-        if (occupato_ && !visto_occupato_ && piano(v.pos, ordine.meta) < 1900 && v.pos.z < 1300 && z.meteo.velo(v.pos, ordine.meta) < 0.6) {
+        if (occupato_ && !visto_occupato_ && piano(v.pos, ordine.meta) < 1900 && z.alto(v.pos) < 1300 && z.meteo.velo(v.pos, ordine.meta) < 0.6) {
             visto_occupato_ = true, scelto_ = 1, parla_ = z.t;
             const V3 q = ordine.meta_b - v.pos;
             informatore("c'è gente, sul prato: quei fuochi sono un bivacco. All'altro! A " + std::string(rosa(q)) + ", " + lontano(std::hypot(q.x, q.y)));
@@ -349,7 +349,7 @@ void Sortita::posa_informatore(Scena& z, double dt) {
         case Agente::al_sicuro: if (!u.ha_meta) u.imposta(Fare::a_terra, 0.6); break;
         default: break;
     }
-    if (agente >= Agente::saluta && !v.a_terra && v.pos.z > 40 && !a_casa) a_casa = true, pilota_.ricomincia_giro(), dillo("via, si torna");
+    if (agente >= Agente::saluta && !v.a_terra && z.alto(v.pos) > 40 && !a_casa) a_casa = true, pilota_.ricomincia_giro(), dillo("via, si torna");
     if (sul_prato_ && agente >= Agente::corre && !gira) { if (spento_ < 0) spento_ = z.t; if (z.t - spento_ > 18) bloccati_ = true, sul_prato_ = false; }      // nessuno che lanci l'elica: finisce qui
     else spento_ = -1;
 }
@@ -500,9 +500,9 @@ Comandi Sortita::spia_da_solo(Scena& z, const std::function<Comandi(V3, double, 
         const V3 m = scelto_ ? ordine.meta_b : ordine.meta;
         const V3 r = v.pos - m, av = verso(prati_[S(scelto_)].prua());
         const double lungo = punto(r, av), storto = av.x * r.y - av.y * r.x, pr = assetto_di(v.q).prua;
-        if (agente >= Agente::corre && !pilota_.in_volo(v, 0)) {
+        if (agente >= Agente::corre && !pilota_.in_volo(v, z.terra(v.pos))) {
             const double a = prati_[S(scelto_)].prua(), dove = std::cos(via_ - a) > 0 ? a - std::clamp(storto * 0.008, -0.2, 0.2) : a + PI + std::clamp(storto * 0.008, -0.2, 0.2);      // tenendo il mezzo
-            return pilota_.decolla(v, std::hypot(lungo, storto) < 420 ? dove : via_, 0);
+            return pilota_.decolla(v, std::hypot(lungo, storto) < 420 ? dove : via_, z.terra(v.pos));
         }
         if (sul_prato_ && agente == Agente::a_bordo && lungo < 150 && lungo > -300 && norma(v.vel) < 9) {      // si rulla fino in fondo: per ripartire serve tutto il prato
             Comandi c = v.comandi;
@@ -511,7 +511,7 @@ Comandi Sortita::spia_da_solo(Scena& z, const std::function<Comandi(V3, double, 
             return c;
         }
         if (sul_prato_ && (agente != Agente::a_bordo || norma(v.vel) < 12)) {
-            Comandi c = pilota_.atterra(v, 0);
+            Comandi c = pilota_.atterra(v, z.terra(v.pos));
             return c.contatto = true, c.manetta = 0.04, c.imbardata = 0, c.beccheggio = agente == Agente::alla_coda ? -0.6 : c.beccheggio, c;      // la cloche avanti alleggerisce la coda
         }
         if (piano(v.pos, m) > 5600 && pilota_.tratto() == 0) return vai(m, ordine.tappe[S(ordine.lavoro)].p.z, 0.90 * vmax);

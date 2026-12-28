@@ -113,6 +113,71 @@ void vickers(Modello& m, int nastro, bool lunga, bool idraulico) {
     }
 }
 
+// La LMG 08/15 alleggerita per gli aerei: una Maxim anche lei, ma col castello più alto e stretto, il manicotto pieno di feritoie lunghe, la bocca nuda, il nastro di canapa [F68; dossier 46].
+// Stessi assi della Vickers: canna a z = 0. nastro: da che lato entra
+void spandau(Modello& m, int nastro) {
+    Officina o{m};
+    const double s = nastro;
+    constexpr double L = 0.0300;
+    // --- il castello: due guance lisce con le finestre di alleggerimento, i ribattini in fila, il piede dove si attacca al sostegno
+    o.blocco(Ferro::brunito, {-0.285, 0, -0.020}, {0.205, L, 0.078}, 0.0030);
+    for (int l : {1, -1}) {
+        for (double x : {-0.430, -0.375, -0.175, -0.125}) o.blocco(Ferro::nero, {x, l * (L + 0.0004), -0.062}, {0.0190, 0.0005, 0.0130}, 0.0002, Ferro::acciaio);      // le finestre: tre etti in meno l'una
+        for (double x : {-0.470, -0.400, -0.300, -0.240, -0.150, -0.100}) o.tornito(Ferro::filo, {x, l * L, 0.044}, Y * l, {{0, 0.0036}, {0.0012, 0.0032}, {0.0020, 0.0014}}, 8);
+        o.blocco(Ferro::brunito, {-0.300, l * (L + 0.0012), -0.092}, {0.178, 0.0016, 0.0050}, 0.0008);
+    }
+    o.blocco(Ferro::brunito, {-0.083, 0, -0.006}, {0.013, 0.0420, 0.0540}, 0.0060);
+    // --- la piastra di dietro, senza impugnature: il coperchietto, i due fermi, il tirante del motorino di sparo
+    o.blocco(Ferro::brunito, {-0.4965, 0, -0.016}, {0.0075, 0.0345, 0.0700}, 0.0035);
+    for (int l : {1, -1}) for (double z : {0.0380, -0.0700}) bullone(o, {-0.504, l * 0.0250, z}, X * -1.0, 0.0050);
+    o.blocco(Ferro::acciaio, {-0.5050, 0, 0.0170}, {0.0020, 0.0170, 0.0150}, 0.0008);
+    for (int l : {1, -1}) o.blocco(Ferro::brunito, {-0.5080, l * 0.0210, -0.0330}, {0.0050, 0.0045, 0.0085}, 0.0015);
+    o.cilindro(Ferro::acciaio, {-0.5085, 0.0200, -0.0330}, {-0.5085, -0.0200, -0.0330}, 0.0030, 10);
+    // --- la cassetta della molla, a sinistra: diritta, col registro a farfalla davanti
+    o.blocco(Ferro::brunito, {-0.330, L + 0.0095, -0.0100}, {0.112, 0.0095, 0.0215}, 0.0045);
+    for (double x : {-0.425, -0.235}) o.tornito(Ferro::acciaio, {x, L + 0.0190, -0.0100}, Y, {{0, 0.0042}, {0.0012, 0.0038}, {0.0020, 0.0018}}, 8);
+    o.tornito(Ferro::acciaio, {-0.218, L + 0.0095, -0.0100}, X, {{0, 0.0080}, {0.008, 0.0080}, {0.010, 0.0050}, {0.024, 0.0050}}, 12);
+    o.blocco(Ferro::acciaio, {-0.196, L + 0.0095, -0.0100}, {0.0030, 0.0025, 0.0130}, 0.0010);
+    // --- in cima due coperchi piatti, più squadrati di quelli della Vickers, con la nervatura e il gancio
+    o.blocco(Ferro::brunito, {-0.372, 0, 0.0640}, {0.108, 0.0305, 0.0065}, 0.0040);
+    bombato(o, -0.256, -0.098, 0.0345, 0.0560, 0.0170);
+    o.blocco(Ferro::filo, {-0.372, 0, 0.0712}, {0.090, 0.0045, 0.0012}, 0.0005);
+    for (double x : {-0.450, -0.300}) o.blocco(Ferro::brunito, {x, 0, 0.0708}, {0.0050, 0.0240, 0.0012}, 0.0005);
+    o.cilindro(Ferro::acciaio, {-0.260, 0.0385, 0.0610}, {-0.260, -0.0385, 0.0610}, 0.0052, 12), o.cilindro(Ferro::acciaio, {-0.092, 0.0385, 0.0560}, {-0.092, -0.0385, 0.0560}, 0.0046, 12);
+    o.blocco(Ferro::acciaio, {-0.4830, 0, 0.0655}, {0.0055, 0.0125, 0.0080}, 0.0020);
+    // --- il blocco del nastro: a destra la canapa sale dalla cassetta per uno scivolo stretto, a sinistra se ne va in un altro
+    o.blocco(Ferro::brunito, {-0.178, 0, 0.0260}, {0.0400, 0.0470, 0.0225}, 0.0030);
+    o.blocco(Ferro::nero, {-0.178, s * 0.0472, 0.0290}, {0.0350, 0.0004, 0.0120}, 0.0002, Ferro::nero), o.blocco(Ferro::nero, {-0.178, -s * 0.0472, 0.0270}, {0.0320, 0.0004, 0.0100}, 0.0002, Ferro::nero);
+    {
+        const V3 giu = unita(V3{0, s * 0.80, -0.60}), via = unita(V3{0, -s * 0.70, -0.72});
+        const V3 a = V3{-0.178, s * 0.0470, 0.0120}, b = V3{-0.178, -s * 0.0470, 0.0130};
+        for (const auto& [p, d, lungo] : {std::tuple{a, giu, 0.062}, std::tuple{b, via, 0.066}}) {
+            o.blocco(Ferro::lamiera, p + d * lungo, {0.0400, lungo, 0.0014}, 0.0006, Ferro::filo, X, d);
+            const double g = vett(X, d).z > 0 ? 0.0070 : -0.0070;
+            for (int l : {1, -1}) o.blocco(Ferro::lamiera, p + d * lungo + V3{l * 0.0400, 0, 0} + vett(X, d) * g, {0.0012, lungo, 0.0075}, 0.0005, Ferro::filo, X, d);
+        }
+    }
+    // --- il manicotto a feritoie lunghe con la canna dentro, il cappello davanti, la bocca nuda che sporge
+    o.tornito(Ferro::brunito, {-0.071, 0, 0}, X, {{0, 0.0470}, {0.014, 0.0470}, {0.018, 0.0440}}, 32);
+    o.tornito(Ferro::feritoie, {-0.054, 0, 0}, X, {{0, 0.0435}, {0.566, 0.0435}}, 36, false);
+    o.tornito(Ferro::acciaio, {-0.070, 0, 0}, X, {{0, 0.0150}, {0.590, 0.0130}}, 16, false);
+    o.tornito(Ferro::brunito, {0.510, 0, 0}, X, {{0, 0.0455}, {0.016, 0.0455}, {0.026, 0.0360}, {0.030, 0.0190}}, 32);
+    o.tornito(Ferro::brunito, {0.538, 0, 0}, X, {{0, 0.0125}, {0.044, 0.0120}, {0.045, 0.0150}, {0.062, 0.0150}, {0.063, 0.0060}}, 20, false);
+    o.tornito(Ferro::nero, {0.6005, 0, 0}, X, {{0, 0.0001}, {0.0008, 0.0065}}, 14, false);
+    // --- i sostegni: due staffe di tubo
+    o.tornito(Ferro::acciaio, {-0.030, 0, 0}, X, {{0, 0.0458}, {0.012, 0.0458}}, 28);
+    for (int l : {1, -1}) o.cilindro(Ferro::vernice, {-0.024, l * 0.036, -0.022}, {-0.006, l * 0.055, -0.200}, 0.0080, 10), o.cilindro(Ferro::vernice, {-0.420, l * 0.026, -0.094}, {-0.430, l * 0.040, -0.200}, 0.0075, 10);
+    o.cilindro(Ferro::acciaio, {-0.490, -0.0250, -0.0560}, {0.250, -0.0420, -0.0740}, 0.0036, 8);        // l'asta che porta il tempo dall'albero a camme
+    // --- quel che si muove
+    o.chi = grilletto;
+    o.blocco(Ferro::acciaio, {-0.5080, 0, 0.0040}, {0.0035, 0.0100, 0.0060}, 0.0015);
+    o.chi = manovella;
+    const V3 pie{PERNO_V.x, -L, PERNO_V.z};
+    o.tornito(Ferro::acciaio, pie, Y * -1.0, {{0, 0.0180}, {0.0060, 0.0180}, {0.0085, 0.0130}, {0.0170, 0.0125}, {0.0190, 0.0090}}, 20);
+    o.blocco(Ferro::acciaio, {-0.342, pie.y - 0.0140, 0.0180}, {0.0400, 0.0036, 0.0080}, 0.0018, Ferro::filo, unita(V3{-1, 0, 0.14}));
+    o.tornito(Ferro::acciaio, {-0.380, pie.y - 0.0150, 0.0225}, Y * -1.0, {{0, 0.0075}, {0.003, 0.0105}, {0.010, 0.0085}, {0.020, 0.0105}, {0.030, 0.0100}, {0.034, 0.0050}}, 16);
+}
+
 // L'anello a croce e la perla: il raggio è l'anticipo su chi attraversa a 160 all'ora. `o` è l'occhio negli assi dell'arma, la mira passa di lì ed è parallela all'aereo
 void anello_e_perla(Modello& m, V3 occhio, double xa, double xp, double v0, double cima_a, double cima_p) {
     Officina o{m};
@@ -147,7 +212,7 @@ void cartuccia(Officina& o, V3 p, bool inglese, Ferro punta) {
     }
 }
 Ferro punta_di(Munizione m) { return m == Munizione::tracciante ? Ferro::punta_rossa : m == Munizione::perforante ? Ferro::nero : m == Munizione::incendiaria ? Ferro::vernice : Ferro::acciaio; }
-bool albatros(const Scheda& s) { return !e_italiana(s.nazione) && s.fusoliera.stile == "compensato"; }
+bool albatros(const Scheda& s) { return !e_italiana(s.nazione) && !e_tedesca(s.nazione) && s.fusoliera.stile == "compensato"; }
 }  // namespace
 
 V3 ArmiDelPilota::occhio(const Velivolo& v) {
@@ -162,7 +227,7 @@ bool ArmiDelPilota::si_vede(const Scheda& s, const Arma& a) {
 ArmiDelPilota::ArmiDelPilota(const Scheda& s) {
     const auto& stile = s.fusoliera.stile;
     const bool camel = stile == "camel", spad = stile == "spad", hanriot = e_italiana(s.nazione) && !s.biposto() && !camel && !spad && stile != "nieuport" && stile != "sva", sva = stile == "sva";      // la Lewis sull'ala è quella del modello intero: dall'abitacolo se ne vede il sotto
-    dentro_ = albatros(s), anello_ = hanriot || spad || sva;
+    dentro_ = albatros(s), anello_ = hanriot || spad || sva || s.fusoliera.tondo;
     const Velivolo v = Velivolo::costruisci(s);
     const V3 o = occhio(v);
     for (std::size_t k = 0; k < v.armi.size(); ++k) {
@@ -171,10 +236,11 @@ ArmiDelPilota::ArmiDelPilota(const Scheda& s) {
         Posto q;
         Modello m;
         if (a.mobile || s.grande() || (!si_vede(s, a) && !dentro_)) { q_.push_back(q), m_.push_back({}); continue; }
-        q.tipo = hanriot || spad || camel || sva ? Tipo::vickers : e_italiana(s.nazione) ? Tipo::revelli : Tipo::schwarzlose;
+        q.tipo = e_tedesca(s.nazione) ? Tipo::spandau : hanriot || spad || camel || sva ? Tipo::vickers : e_italiana(s.nazione) ? Tipo::revelli : Tipo::schwarzlose;
         q.nastro = ((camel || sva) && cg.y > 0) || (s.spad13() && cg.y < 0) ? 1 : -1;       // sullo SPAD XIII la cassetta sta in mezzo, fra le due armi [B4]; sul Camel i nastri entrano da fuori, uno per parte [S]
         q.lunga = camel;
-        q.da = q.tipo == Tipo::vickers ? V3{hanriot ? 0.37 : camel ? 0.46 : 0.0, 0, 0} : V3{0.02, 0, -0.06};
+        if (q.tipo == Tipo::spandau) q.nastro = -1;
+        q.da = q.tipo == Tipo::spandau ? V3{0.10, 0, 0} : q.tipo == Tipo::vickers ? V3{hanriot ? 0.37 : camel ? 0.46 : 0.0, 0, 0} : V3{0.02, 0, -0.06};
         const V3 e = o - cg - q.da;                        // l'occhio, negli assi dell'arma
         if (q.tipo == Tipo::vickers) {
             vickers(m, q.nastro, q.lunga, camel);
@@ -193,6 +259,9 @@ ArmiDelPilota::ArmiDelPilota(const Scheda& s) {
                 f.tornito(Ferro::cuoio, {-0.366, y, z}, X, {{0, 0.0205}, {0.002, 0.0265}, {0.012, 0.0270}}, 24, false), f.tornito(Ferro::nero, {-0.352, y, z}, X, {{0, 0.0001}, {0.0006, 0.0205}}, 20, false);
                 for (double x : {-0.255, 0.155}) f.tornito(Ferro::ottone, {x, y, z}, X, {{0, 0.0240}, {0.014, 0.0240}}, 24), f.cilindro(Ferro::vernice, {x + 0.007, y, z - 0.022}, {x + 0.007, y, z - 0.190}, 0.0062, 10);
             }
+        } else if (q.tipo == Tipo::spandau) {
+            spandau(m, q.nastro);
+            if (cg.y > 0 || v.armi.size() < 2 || s.biposto()) anello_e_perla(m, e, -0.105, 0.500, a.v0, 0.073, 0.0455);
         } else if (q.tipo == Tipo::schwarzlose) {
             fai_schwarzlose(m, 0.1, false);
             Officina f{m};
@@ -215,7 +284,7 @@ V3 ArmiDelPilota::bocca(const Velivolo& v, int k) const {
     const Posto& q = q_[S(k)];
     const Arma& a = v.armi[S(k)];
     if (a.mobile || m_[S(k)].t.empty() || dentro_) return a.bocca;
-    const V3 b = q.tipo == Tipo::vickers ? V3{0.606, 0, 0} : q.tipo == Tipo::schwarzlose ? V3{0.565, 0, 0.070} : V3{0.725, 0, 0.065};
+    const V3 b = q.tipo == Tipo::vickers || q.tipo == Tipo::spandau ? V3{0.606, 0, 0} : q.tipo == Tipo::schwarzlose ? V3{0.565, 0, 0.070} : V3{0.725, 0, 0.065};
     return v.parti[S(a.parte)].cg + q.da + Quat::asse({0, 1, 0}, -a.alzo).ruota(b);
 }
 V3 ArmiDelPilota::manovella(const Velivolo& v, int k, double tira) const {
@@ -226,7 +295,7 @@ V3 ArmiDelPilota::manovella(const Velivolo& v, int k, double tira) const {
     }
     if (k < 0 || k >= static_cast<int>(q_.size()) || m_[S(k)].t.empty()) return {0.5, -0.05, -0.15};
     const Posto& q = q_[S(k)];
-    const bool vic = q.tipo == Tipo::vickers;
+    const bool vic = q.tipo == Tipo::vickers || q.tipo == Tipo::spandau;
     const V3 perno = vic ? PERNO_V : PERNO_S, pomo = vic ? (q.lunga ? V3{-0.390, -0.054, 0.084} : V3{-0.372, -0.066, 0.020}) : V3{-0.215, -0.076, -0.012};
     return v.parti[S(v.armi[S(k)].parte)].cg + q.da + perno + Quat::asse(Y, (vic ? 1.35 : 1.5) * tira).ruota(pomo - perno) - occhio(v);
 }
@@ -258,7 +327,7 @@ void ArmiDelPilota::nel_cruscotto(Pittore& p, const Velivolo& v, int dx, int dy)
 void ArmiDelPilota::posa(Pittore& p, const Velivolo& v, std::size_t k, const Telaio& t0, bool cruscotto) const {
     const Arma& a = v.armi[k];
     const Posto& q = q_[k];
-    const bool vic = q.tipo == Tipo::vickers;
+    const bool vic = q.tipo == Tipo::vickers || q.tipo == Tipo::spandau;
     const bool preme = v.comandi.fuoco && v.comandabile(), spara = preme && a.attesa > 0 && a.colpi > 0 && !a.inceppata, libera = a.inceppata && a.mani > 0;
     const double giro = spara ? std::clamp(1 - a.attesa * a.ritmo / 60, 0.0, 1.0) : 0.0, indietro = std::sin(PI * std::min(1.0, giro * 1.5));
     const double tira = libera ? std::abs(std::sin(v.tempo * 6)) : 0.0;
@@ -271,17 +340,20 @@ void ArmiDelPilota::posa(Pittore& p, const Velivolo& v, std::size_t k, const Tel
     // --- il nastro: ogni cartuccia è quella che partirà davvero, a quel posto
     const double corre = spara ? passo(giro, 0.15, 0.75) : 0.0, s = q.nastro;
     auto quale = [&](int i) { const int n = a.colpi - 1 - i; return a.cartucce.empty() ? (n % 5 == 0 ? Munizione::tracciante : n % 5 == 2 ? Munizione::perforante : Munizione::ordinaria) : a.cartucce[S(std::max(0, n) % static_cast<int>(a.cartucce.size()))]; };
+    const bool canapa = q.tipo == Tipo::spandau;
     if (vic) {
         const V3 giu = unita(V3{0, s * 0.80, -0.60}), su = V3{0, s * 0.60, 0.80};
         const V3 orlo = V3{-0.216, s * 0.0500, 0.0120} + su * 0.0088;
         for (int i = 0; i < std::min(9, a.colpi); ++i) {
             const double e = 0.0157 * (i + 1 - corre);
             const V3 c = e < 0.012 ? V3{-0.216, s * (0.0380 + e), 0.0290 - 0.35 * e} : orlo + giu * (e - 0.010);
-            cartuccia(o, c, true, punta_di(quale(i)));
+            cartuccia(o, c, !canapa, punta_di(quale(i)));
+            if (canapa) { o.blocco(Ferro::tela, c + giu * 0.0020 + su * 0.0062 + X * 0.024, {0.0170, 0.0060, 0.0010}, 0.0004, Ferro::tela, X, giu); continue; }      // il nastro di canapa, cucito fra una cartuccia e l'altra
             for (double x : {0.010, 0.030}) o.tornito(Ferro::filo, c + X * x, X, {{0, 0.0070}, {0.009, 0.0069}}, 10, false);       // le maglie: due anelli per cartuccia
             o.blocco(Ferro::filo, c + giu * -0.0078 + X * 0.0245, {0.0125, 0.0022, 0.0010}, 0.0004, Ferro::filo, X, giu);
         }
-        if (spara) {                       // le maglie vuote se ne vanno dall'altra parte, a una a una
+        if (canapa) vivo.griglia(0, Mat::arma, 1, 10, [&](double e, double u) { return V3{-0.178, -s * (0.050 + 0.085 * u), 0.026 - 0.11 * u * u - 0.02 * u + (spara ? 0.004 * std::sin(9 * u - v.tempo * 23) : 0.0)} + X * misto(-0.022, 0.022, e); }), o.fine(Ferro::tela);
+        else if (spara) {                  // le maglie vuote se ne vanno dall'altra parte, a una a una
             const V3 via = unita(V3{0, -s * 0.62, -0.78}), b = V3{-0.204, -s * 0.0500, 0.0150} + vett(X, via) * (s > 0 ? -0.0085 : 0.0085);
             for (int i = 0; i < 5; ++i) {
                 const V3 c = b + via * (0.020 * (i + corre) + 0.0012 * i * i);

@@ -300,7 +300,7 @@ void LibroDiScuola::pagella(Tela& t) {
     ombra(t, PAGELLA, 5, 5), foglio_bianco(t, PAGELLA, 0.94, 882);
     const int x0 = PAGELLA.x + 26, x1 = PAGELLA.x + PAGELLA.w - 26;
     int y = PAGELLA.y + 20;
-    testo(t, piccolo_, (x0 + x1) / 2, y, aereo_nostro(aereo_) ? "Regio Esercito Italiano, Scuole Aviatori" : "k.u.k. Luftfahrtruppen, Fliegerschule", CUOIO.in(2), Allinea::centro), y += 16;
+    testo(t, piccolo_, (x0 + x1) / 2, y, aereo_britannico(aereo_) ? "Royal Flying Corps, Training Division" : aereo_nostro(aereo_) ? "Regio Esercito Italiano, Scuole Aviatori" : aereo_tedesco(aereo_) ? "Deutsche Luftstreitkräfte, Fliegerschule" : "k.u.k. Luftfahrtruppen, Fliegerschule", CUOIO.in(2), Allinea::centro), y += 16;
     testo(t, titolo_, (x0 + x1) / 2, y, "PAGELLA", NERO.in(1), Allinea::centro), y += 34;
     t.linea_orizzontale(x0, x1, y, CUOIO.in(2)), y += 12;
     testo(t, piccolo_, x0, y + 3, "lezione", CUOIO.in(2)), testo(t, grande_, x0 + 66, y, Lezione::pagina(tema()).nome, CIELO.in(1)), y += 24;

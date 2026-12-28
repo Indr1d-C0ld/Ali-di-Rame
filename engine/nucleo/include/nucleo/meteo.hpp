@@ -45,6 +45,7 @@ struct Meteo {
     double foschia = 1500;         // m: la foschia sta sotto, dove l'aria si rimescola; sopra si vede lontano
     double termica = 0, zi = 1000; // m/s: la forza delle bolle d'aria calda, e fin dove salgono
     double neve = 0;               // cm a terra
+    double neve_da = 1e9;          // m: da questa quota in su i monti sono bianchi, quel giorno
     double fango = 0;              // 0–1: quanto è inzuppato il prato
     double umido_legno = -1;       // l'umidità media del giorno, quella che il legno sente; −1: la stessa dell'aria
     bool nevica = false;

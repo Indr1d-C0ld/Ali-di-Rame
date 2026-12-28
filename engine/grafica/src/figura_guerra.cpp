@@ -344,7 +344,7 @@ void disegna_bersagli(Pittore& p, const std::deque<Pallone>& palloni, const std:
 }
 
 void disegna_bersagli(Pittore& p, const Scena& z) {
-    disegna_bersagli(p, z.palloni, z.ponti, z.nidi, z.suolo, z.t), disegna_lanci(p, z.lanci, z.fogli, z.suolo, z.t), disegna_razzi(p, z.razzi, z.t);
+    disegna_bersagli(p, z.palloni, z.ponti, z.nidi, *z.amb.suolo, z.t), disegna_lanci(p, z.lanci, z.fogli, *z.amb.suolo, z.t), disegna_razzi(p, z.razzi, z.t);
     const Vista v{p.tela(), p.occhio(), p.visibile};
     for (const auto& b : z.cadute) {   // le bombe in aria: ogiva, corpo, governali
         const double r = raggio_di_bomba(b.kg), px = v.pix(b.p, 4 * r);

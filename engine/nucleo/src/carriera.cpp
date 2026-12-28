@@ -118,6 +118,19 @@ int Carriera::aereo_del(int reparto, int giorno) {
     for (const auto& t : r.tipi) if (t.giorno <= giorno || a < 0) if (const int v = volabile(sc().tipi[S(t.quale)].modello); v >= 0 && t.giorno <= std::max(giorno, r.nasce())) a = v;       // arriva un tipo che non c'è ancora: si tiene il vecchio
     return a;
 }
+Provenienza sede_in(Zona z, int aereo, int giorno) {
+    const Bandiera p = aereo_britannico(aereo) ? Bandiera::britannica : aereo_nostro(aereo) ? Bandiera::italiana : aereo_tedesco(aereo) ? Bandiera::tedesca : Bandiera::austriaca;
+    for (int r : Carriera::reparti_aperti(p, giorno))
+        if (zona_del(r) == z && Carriera::aereo_del(r, giorno) == aereo) return {Carriera::campo_del(r, giorno), sc().reparti[S(r)].nome, r, z};
+    Provenienza q{casa_di(aereo), reparto_di(aereo) + std::string(", distaccamento"), -1, z};
+    for (std::size_t i = 0; i < sc().reparti.size(); ++i) if (const auto& w = sc().reparti[i]; w.nome == reparto_di(aereo) || w.sigla == std::string(reparto_di(aereo)).substr(0, std::string(reparto_di(aereo)).find(" Sq"))) q.numero = static_cast<int>(i);
+    if (aereo_grande(aereo) || aereo_notturno(aereo) || aereo_solitario(aereo)) return q.reparto = reparto_di(aereo), q;       // chi va lontano parte da dove sta sempre
+    const auto& te = Teatro::piave();
+    const V3 qui = z == Zona::altopiano ? te.da_geo(45.87, 11.52) : te.da_geo(45.87, 11.80);
+    double meglio = 1e18;
+    for (const auto& c : te.campi) if (c.nostro == aereo_nostro(aereo)) if (const double d = lungi(qui, {c.x, c.y, 0}); d < meglio) meglio = d, q.campo = c.nome;
+    return q;
+}
 int Carriera::aereo() const {
     const int r = voi().reparto, a = aereo_del(r, giorno_);
     if (r < 0 || a < 0) return a;
@@ -152,7 +165,7 @@ std::vector<int> Carriera::reparti_aperti(Bandiera p, int giorno) {
     for (std::size_t i = 0; i < sc().reparti.size(); ++i) {
         const Reparto& r = sc().reparti[i];
         const int k = static_cast<int>(i);
-        if (r.parte != p || !r.c_e(giorno) || r.settore == "altopiano" || aereo_del(k, giorno) < 0) continue;      // sull'Altopiano per la fisica non ci sono ancora le montagne
+        if (r.parte != p || !r.c_e(giorno) || aereo_del(k, giorno) < 0) continue;
         const auto& suo = sc().luoghi[S(r.campo(giorno))];
         if (const std::string c = campo_del(k, giorno); !suo.sulla_carta)
             for (const auto& q : Teatro::piave().campi) if (q.nome == c && lungi(suo.p, {q.x, q.y, 0}) > 32000) goto lontano;
@@ -569,16 +582,21 @@ const std::vector<Carriera::Foglio>& Carriera::ordini() {
     const double su = alba_di(giorno_), giu = tramonto_di(giorno_);
     const double da = std::max(ora_ + (oggi ? 0.75 : 0.25), notturno ? giu + 0.6 : su + 0.3);
     double peggio = 0;
+    bool pantano = false;
     for (double h = std::ceil(da * 4) / 4; h < (notturno ? 23.6 : giu - 1.4); h += 0.25) {
-        const Meteo x = Clima::piave().alle(giorno_, h);
+        Meteo x = Clima::piave().alle(giorno_, h);
+        x.base -= sotto_le_nubi(zona_del(p.reparto));        // chi lavora sui monti le nubi se le trova addosso prima
         const double si = Fronte::si_vola(x, notturno ? Impiego::bombardamento : Impiego::pattuglia);
         peggio = std::max(peggio, si);
+        if (aereo_biposto(A) && x.fango > (A == 16 ? 0.65 : 0.90) && x.t0 > -1) { pantano = true; continue; }      // le ruote affondano, e un biposto carico non arriva alla velocità di stacco [C: la fisica del gioco; S: la soglia]
         if (si > 0.35 && x.nebbia_cima < 60 && !(x.nubi > 0.8 && x.base < 450)) ore.push_back(h);
     }
+    if (ore.empty() && pantano) return niente_ = "Il campo è un pantano: con un biposto carico non ci si stacca. Si aspetta che asciughi.", fogli_;
     if (ore.empty()) return niente_ = da >= (notturno ? 23.6 : giu - 1.4) ? (oggi ? "Il sole è basso: per oggi è finita." : "È tardi per partire: domani.") : "Non si vola: " + std::string(kots::nome_di(Clima::piave().giornata(giorno_).tipo)) + ".", fogli_;
     // --- che cosa: secondo il mestiere del reparto e secondo quanto si combatte
     std::vector<std::pair<Compito, double>> dadi;
-    auto puo = [&](Compito c, double peso) { if (adatto(c, A)) dadi.push_back({c, peso}); };
+    const bool affonda = A == 16 && Clima::piave().alle(giorno_, ore.front()).molle(Terreno::prato) >= PRATO_MOLLE;      // l'R.E.8 ha la corsa più lunga di tutti: con le bombe, dal fango, finisce nella siepe [C]
+    auto puo = [&](Compito c, double peso) { if (adatto(c, A) && !(affonda && servono_le_bombe(c))) dadi.push_back({c, peso}); };
     const Mestiere m = reparto().lavoro;
     if (m == Mestiere::caccia) {
         puo(Compito::caccia, 5), puo(Compito::scorta, 2.6), puo(Compito::pallone, 0.9 + 0.4 * lotta), puo(Compito::colonna, 0.4 + 1.3 * std::max(0.0, lotta - 0.8)), puo(Compito::campo, 0.4 + 0.3 * lotta), puo(Compito::volantini, 0.2);

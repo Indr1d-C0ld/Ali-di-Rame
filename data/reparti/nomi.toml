@@ -77,3 +77,10 @@ quota = 3
 nomi = ["Ján", "Štefan", "Ion", "Gheorghe", "Andrej", "Nicolae"]
 cognomi = ["Hudák", "Baláž", "Kováč", "Popa", "Muntean", "Rusu", "Polák", "Lupu"]
 luoghi = ["Nitra", "Žilina", "Martin", "Alba Iulia", "Czernowitz"]
+
+[[gente]]
+parte = "de"
+quota = 100
+nomi = ["Karl", "Wilhelm", "Heinrich", "Otto", "Hermann", "Friedrich", "Paul", "Ernst", "Hans", "Walter", "Kurt", "Fritz", "Max", "Richard", "Georg", "Erich", "Rudolf", "Willi", "Gustav", "August", "Bruno", "Alfred"]
+cognomi = ["Müller", "Schmidt", "Schneider", "Fischer", "Weber", "Meyer", "Wagner", "Becker", "Schulz", "Hoffmann", "Koch", "Bauer", "Richter", "Klein", "Neumann", "Schwarz", "Zimmermann", "Braun", "Krüger", "Hartmann", "Lange", "Werner", "Krause", "Lehmann", "Köhler", "Huber", "Maier", "Peters", "Vogt", "Jansen", "Keller", "Winkler", "Busse", "Seidel", "Brandt", "Hahn", "Schubert", "Lorenz", "Pohl", "Engel"]
+luoghi = ["Berlino", "Amburgo", "Lipsia", "Dresda", "Colonia", "Monaco di Baviera", "Francoforte", "Breslavia", "Düsseldorf", "Norimberga", "Hannover", "Stoccarda", "Chemnitz", "Magdeburgo", "Brema", "Königsberg", "Stettino", "Danzica", "Kiel", "Halle", "Kassel", "Augusta", "Mannheim", "Karlsruhe", "Würzburg", "Erfurt"]

@@ -10,7 +10,7 @@ viste = [
   { tipo = "carta", che = "45.86 11.85", come = "60", testo = "Fra Brenta e Piave: a sinistra l'Altopiano, a destra la valle del Piave." },
   { tipo = "luogo", che = "45.80 11.95", come = "420 5200 315", testo = "I monti all'orizzonte, visti dalla pianura a nord di Montebelluna." },
 ]
-vedi = ["piave", "caporetto", "motta"]
+vedi = ["piave", "altopiano", "caporetto", "montello"]
 fonti = [
   "Wikipedia, Battle of Caporetto: en.wikipedia.org/wiki/Battle_of_Caporetto",
   "Dossier del progetto, docs/ricerca",
@@ -31,5 +31,7 @@ La cima supera i millesettecento metri: un SAML carico ci mette quasi dieci minu
 [[sezioni]]
 titolo = "Nel simulatore"
 testo = """
-I monti si vedono all'orizzonte e sulla carta, ma il terreno sotto è ancora piano: le missioni restano nella pianura del Piave.
+Le altezze vengono dalle misure radar della NASA, un punto ogni cento metri. Si vola nelle valli, si passa dietro le creste, ci si schianta contro. D'inverno la neve scende fin dove deve.
+
+Il pilota automatico e gli altri piloti guardano avanti quattro chilometri: se non riescono a scavalcare girano, e in una valle chiusa salgono in tondo.
 """
