@@ -6,7 +6,7 @@ Simulatore di volo della Grande Guerra sul **fronte italiano**, 1917–1918. C++
 
 [![Il trailer di Ali di Rame: uno SPAD XIII dietro un Phönix in fiamme](docs/immagini/trailer.png)](https://timrouter.dns.army/scenario12/ali-di-rame/#trailer)
 
-**[Il trailer](https://timrouter.dns.army/scenario12/ali-di-rame/#trailer)**, due minuti e quattordici secondi, girato col motore del gioco. La regia è nostra, compresi luce, posizioni e alcuni incendi. La musica è originale, suonata col soundfont FluidR3 (licenza MIT); motori, spari e scoppi sono quelli della versione 2.0.0.
+**[Il trailer](https://timrouter.dns.army/scenario12/ali-di-rame/#trailer)**, due minuti e quattordici secondi, girato col motore del gioco. La regia è nostra, compresi luce, posizioni e alcuni incendi. La musica è originale, suonata col soundfont FluidR3 (licenza MIT); gli spari sono quelli della versione 2.1.0. Le buche di granata anticipano la prossima versione: nel gioco da scaricare non ci sono ancora.
 
 ![Hanriot HD.1](docs/immagini/hanriot_hd1.png)
 ![Albatros D.III (Oef.) 153](docs/immagini/albatros_d3.png)
@@ -32,7 +32,7 @@ sudo apt install ./ali-di-rame_2.1.0_amd64.deb
 
 ## In English
 
-[Watch the trailer](https://timrouter.dns.army/scenario12/ali-di-rame/en.html#trailer) (captions in Italian).
+[Watch the trailer](https://timrouter.dns.army/scenario12/ali-di-rame/en.html#trailer) (captions in Italian). The shell craters in it are a preview of the next version.
 
 **Ali di Rame** ("Copper Wings") is a free, open-source flight simulator of the Italian front, 1917–1918, written in C++20 and SDL3: 960 × 540, 256 colours, every pixel computed by the program. Twenty aircraft are built from parts that carry weight, produce lift, get hit, burn and break off. Around them runs a war with 82 squadrons, over real mountains, with artillery, supply columns and a moving front line. A title page, a ten-lesson flight school and four difficulty levels ease you in. There's a career, fourteen historical duels, a mission editor, 35 joystick profiles, an encyclopedia and mod support. The game itself is in Italian only for now; the [quick guide](docs/manuale/Ali%20di%20Rame%20-%20Quick%20guide%20%28English%29.pdf) covers the keys and the first flight.
 
