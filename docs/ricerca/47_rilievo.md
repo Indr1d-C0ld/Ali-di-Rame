@@ -65,3 +65,10 @@ Il pilota automatico atterrava bene in aria calma, ma col vento di traverso i bi
 Adesso il pilota di un biposto fa come si fa davvero: posa le ruote, tiene la coda alta finché l'ala porta, usa il piede con decisione, e solo dopo tira la barra al petto. Venti aerei, quattro venti, quattro direzioni, prato asciutto e fradicio: 640 atterraggi, nessun pezzo perso [M].
 
 Il pattino di coda del DFW è stato alzato di conseguenza: 9 gradi a terra, come SAML e Brandenburg [S].
+
+## Quattro difetti trovati volando sull'Altopiano
+
+- **Appeso a mezz'aria.** Chi aveva aspettato sul prato col motore al minimo e poi tornava planando con l'elica ferma restava bloccato a qualche metro da terra, e la missione non finiva più. Il gioco contava la quiete sul prato e non la azzerava in volo. Il difetto c'era già nella 1.4.0.
+- **Il muso nel fango.** Nel prato molto fradicio il Phönix D.II, partendo, metteva l'elica a terra. Ora il pilota automatico tira la barra appena il muso scende.
+- **Addosso al compagno.** Due che si affiancavano piano, senza venirsi incontro, non si scansavano. Ora sotto i diciotto metri uno sale e l'altro scende.
+- **L'inseguimento senza fine.** Il capopattuglia inseguiva chi scappava fino a novanta chilometri dall'obiettivo, e la missione non si chiudeva. Ora, lontano dal posto dell'ordine, chi se ne va si lascia andare.

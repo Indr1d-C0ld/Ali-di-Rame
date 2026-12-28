@@ -6,7 +6,7 @@
 
 ## 1. Da provare dal vero
 
-Il gioco si controlla da solo con 485 prove, ma senza finestra, senza altoparlanti e senza apparecchi.
+Il gioco si controlla da solo con 486 prove, ma senza finestra, senza altoparlanti e senza apparecchi.
 
 | Che cosa | Peso | Fatica | Che cosa guardare |
 |---|---|---|---|

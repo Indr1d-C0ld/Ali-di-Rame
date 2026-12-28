@@ -293,9 +293,18 @@ int Sortita::cerca_preda(Scena& z, Volante& k) const {
     double d = 6500;
     if (k.indicata >= 0 && z.t < k.fino_a)             // gliel'hanno indicato: quello, finché vola
         if (const auto& c = z.corpi[S(k.indicata)]; !c.lontano && c.comandabile() && !c.a_terra && norma(c.pos - io.pos) < 6500) return k.indicata;
+    // Chi ha un compito non insegue fino al mare: uno che scappa, già lontano dal posto dell'ordine, si lascia andare
+    auto non_vale_la_corsa = [&](const Velivolo& c, int i) {
+        if (k.uscita >= 0 || ordine.duello || ordine.scenario) return false;
+        const V3 r = c.pos - io.pos;
+        const double l = norma(r), via = piano(c.pos, ordine.meta);
+        if (l < 300 || via < 9000 || punto(r, c.vel) < 0.5 * l * norma(c.vel)) return false;      // a portata di tiro, vicino al posto, o non se ne sta andando
+        return via > 15000 || std::any_of(chi_.begin(), chi_.end(), [&](const Volante& a) { return a.corpo == i && a.a.fa == Avversario::Fa::rientra; });
+    };
     auto prova = [&](int i, double peso) {
         const auto& c = z.corpi[S(i)];
         if (c.lontano || !c.comandabile() || c.a_terra || z.alto(c.pos) < 25 || !nemici(io, c) || (i == k.rifiutata && z.t < k.fino_a && norma(c.pos - io.pos) > 380)) return;
+        if (non_vale_la_corsa(c, i)) return;
         const double q = norma(c.pos - io.pos) * peso * (i == k.preda ? 0.65 : 1.0);
         if (q >= d) return;
         if (avvista(io, c, k.occhi, z)) { if (i == k.preda) k.visto = z.t; }
@@ -1126,7 +1135,27 @@ Comandi Sortita::attacca(Scena& z, Velivolo& v) {
     return pilota_.comanda(v);
 }
 
+// Chi vola in pattuglia guarda i compagni: se due rotte si incontrano entro un paio di secondi, si passa sopra o sotto
 Comandi Sortita::da_solo(Scena& z) {
+    duella_ = false;
+    Comandi c = guida(z);
+    const auto& v = z.corpi[0];
+    if (duella_ || v.a_terra || v.rottame || pilota_.tratto() >= 2 || z.alto(v.pos) < 120) return c;
+    double presto = 2.5, lato = 0;                    // in formazione si sta a settanta metri: sotto i diciotto è sempre troppo vicino
+    for (std::size_t i = 1; i < z.corpi.size(); ++i) {
+        const auto& o = z.corpi[i];
+        if (o.a_terra) continue;
+        const V3 r = o.pos - v.pos, w = o.vel - v.vel;
+        if (norma(r) > 250) continue;
+        const double ww = std::max(1.0, punto(w, w)), t = std::clamp(-punto(r, w) / ww, 0.0, 1.8);
+        const V3 p = r + w * t;
+        if (norma(p) < 18 && t < presto) presto = t, lato = p.z + 0.3 * r.z > 0 ? -1 : 1;
+    }
+    if (lato != 0) c.beccheggio = lato > 0 ? std::max(c.beccheggio, 0.75) : std::min(c.beccheggio, -0.45), c.fuoco = false;
+    return c;
+}
+
+Comandi Sortita::guida(Scena& z) {
     using F = Avieri::Fase;
     auto& v = z.corpi[0];
     const Base& b = z.basi[S(base)];
@@ -1187,10 +1216,10 @@ Comandi Sortita::da_solo(Scena& z) {
                 if (ordine.duello) duello_.bravura = prima.bravura, duello_.tempra = prima.tempra, duello_.prudenza = prima.prudenza, duello_.maniera = prima.maniera;
             }
             else a_casa = true;
-            if (dp < 450) return duello_.casa = std::atan2(b.campo->y - v.pos.y, b.campo->x - v.pos.x), duello_.comanda(v, z.corpi[S(preda_)], z);   // con uno in coda non si va dritti
+            if (dp < 450) return duella_ = true, duello_.casa = std::atan2(b.campo->y - v.pos.y, b.campo->x - v.pos.x), duello_.comanda(v, z.corpi[S(preda_)], z);   // con uno in coda non si va dritti
         }
         ultima_ = preda_;
-        if (duello_.fa != Avversario::Fa::rientra && dp < 1700) return duello_.comanda(v, z.corpi[S(preda_)], z);
+        if (duello_.fa != Avversario::Fa::rientra && dp < 1700) return duella_ = true, duello_.comanda(v, z.corpi[S(preda_)], z);
         if (duello_.fa != Avversario::Fa::rientra) {
             const auto& p = z.corpi[S(preda_)];
             return vai(p.pos + p.vel * 10, p.pos.z + 150, 60);

@@ -126,6 +126,8 @@ public:
     void comanda(Scena& z);                    // dentro avanza(): tutti tranne chi gioca, e il suo osservatore
     void passo(Scena& z, double dt);           // una volta a quadro
     Comandi da_solo(Scena& z);                 // l'automatico fa tutta la missione, dal contatto all'atterraggio
+    Comandi guida(Scena& z);                   // da_solo, senza badare a chi vola vicino
+    bool duella_ = false;                      // sta duellando: lì a scansarsi ci pensa chi duella
 
     Avieri avieri;
     int base = -1;                             // il nostro campo

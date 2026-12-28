@@ -298,6 +298,7 @@ Comandi Avversario::comanda(const Velivolo& io, const Velivolo& lui, Scena& s) {
         for (const auto& x : s.corpi) {
             if (&x == &io || x.lontano || x.rottame || !x.pilota.presente || norma(x.pos - io.pos) > 320) continue;
             const V3 q = x.pos - io.pos, w = x.vel - io.vel, suo_a = x.q.ruota({0, 0, 1}) * (std::clamp(x.carico, -1.0, 4.0) * G0) + giu_;
+            if (norma(q) < 18 && norma(w) < 9) { scansa_ = 0.7, tira_ = alto < 70 || q.z < 0 || (q.z < 2 && io.numero < x.numero); break; }      // fianco a fianco, le ali quasi si toccano: uno sale, l'altro scende
             const double fra = -punto(q, w) / std::max(1.0, punto(w, w));
             if (fra <= 0 || fra >= prima_di || norma(w) < 5) continue;
             const double tempo = 0.5 * std::pow(std::max(0.0, fra - 0.22), 2);       // la mano e il timone ci mettono un attimo

@@ -168,6 +168,8 @@ A nord della pianura la terra sale davvero: il Montello, il Grappa, l'Altopiano,
 
 Guardate la manica a vento e il telo bianco a T: si arriva sempre controvento, bassi, col motore al minimo. A un metro dal prato tirate piano la barra, finché l'aereo non vuole più volare, e tenetela indietro mentre rulla. Di notte `F5` accende i fari del Brandenburg.
 
+**Col vento di fianco**, su un biposto, non tirate subito. Posate le ruote e tenete la coda alta finché l'ala porta, dritti a colpi di piede; poi la barra indietro. A coda bassa troppo presto un soffio basta a far toccare la punta di un'ala.
+
 > Meglio arrivare un poco alti che un poco bassi. Se siete alti si può scivolare d'ala, barra da una parte e piede dall'altra. Se siete bassi col motore fermo, non c'è rimedio.
 
 # Dentro la cabina

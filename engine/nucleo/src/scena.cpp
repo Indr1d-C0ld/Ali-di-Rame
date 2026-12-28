@@ -351,7 +351,8 @@ Comandi Automatico::decolla(const Velivolo& v, double pista, double terra) const
     const double alza = v.a_terra ? std::clamp(0.30 + 1.6 * std::abs(v.beta), 0.45, 0.80) : 0.45;                      // col vento di traverso la coda resta giù più a lungo: è il pattino che tiene
     if (v.a_terra || h < 3.5) bec = k < alza ? 0.16 : k < 1.12 ? misto(0.10, 0.025, liscio(alza, alza + 0.25, k)) : 0.125;   // la barra al petto finché il timone non sente l'aria
     else bec = std::clamp(0.10 + (k - 1.30) * 0.25, 0.03, 0.17);                                                       // poi la velocità prima della quota
-    c.beccheggio = std::clamp((bec - a.beccheggio) * 3.0 + v.w.y * 1.2, -1.0, 1.0);
+    const bool pianta = v.a_terra && a.beccheggio < std::min(bec, 0.02);      // il fango prende le ruote e il muso scende: si tira subito, prima che tocchi l'elica
+    c.beccheggio = std::clamp((bec - a.beccheggio) * (pianta ? 9.0 : 3.0) + v.w.y * (pianta ? 3.0 : 1.2), -1.0, 1.0);
     c.rollio = std::clamp((std::clamp(h > 15 ? -dp * 0.8 : 0.0, -0.25, 0.25) - a.rollio) * 2.0 - v.w.x * 0.6 - (v.a_terra && k > 0.3 ? v.beta * 1.5 : 0.0), -1.0, 1.0);
     c.imbardata = v.a_terra ? std::clamp(-dp * 3.0 + v.w.z * 1.2, -1.0, 1.0) : std::clamp(-v.beta * 2.5 - dp * 0.3, -1.0, 1.0);
     return c;

@@ -239,3 +239,22 @@ TEST_CASE("campo: nel fango la corsa s'allunga, ma si parte e si torna interi") 
         CHECK(g.persi == 0);
     }
 }
+
+TEST_CASE("campo: chi ha aspettato sul prato e poi torna col motore grippato non resta appeso a mezz'aria") {
+    Scena z(5);
+    z.ambienta(Teatro::piave()), z.tempo_che_fa(Meteo::sereno());
+    const Base& b = z.basi[S(campo_di(z, "S. Luca"))];
+    z.metti(Velivolo::costruisci(leggi("hanriot_hd1"), 3), {}, 0, 0);
+    auto& v = z.corpi[0];
+    posa_a_terra(v, b.partenza(), b.prua());
+    v.tacchi = true;
+    for (int i = 0; i < 60 * 20; ++i) v.comandi.beccheggio = 1, v.comandi.manetta = 0.25, v.comandi.contatto = true, v.motore.giri = std::max(v.motore.giri, 30.0), z.avanza(1 / 60.0);        // venti secondi al minimo, coi tacchi
+    REQUIRE(v.a_terra);
+    REQUIRE(!v.fermo);
+    v.pos.z += 40, v.vel = V3{std::cos(b.prua()), std::sin(b.prua()), 0} * 34 + V3{0, 0, -3};
+    v.motore.giri = 0, v.motore.grippato = true, v.tacchi = false, v.comandi = {}, v.a_terra = false;
+    bool appeso = false;
+    for (int i = 0; i < 60 * 20 && !v.a_terra && !appeso; ++i) z.avanza(1 / 60.0), appeso = v.fermo && !v.a_terra;
+    CHECK(!appeso);
+    CHECK(v.a_terra);
+}

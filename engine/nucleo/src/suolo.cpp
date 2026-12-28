@@ -154,9 +154,10 @@ void Velivolo::contatto(double dt, Ambiente& a) {
     // quiete: chi non si muove più smette di costare
     const double lento = rottame ? 0.5 : 0.15;
     if (a_terra && rottame && norma(vel) < 2.5) w *= 1 - std::min(0.5, 4.0 * dt), vel *= 1 - std::min(0.5, 1.5 * dt);   // erba, terra smossa, tela che si affloscia
-    if (a_terra && norma(vel) < lento && norma(w) < lento * 1.5 && sepolto <= resta + 0.02) asciutto_ += dt;
-    else asciutto_ = std::max(0.0, asciutto_ - 2 * dt);
-    if (asciutto_ > (rottame ? 0.4 : 1.0) && (rottame || !gira_qualcosa(1))) fermo = true, vel = {}, w = {};
+    const bool quieto = a_terra && norma(vel) < lento && norma(w) < lento * 1.5 && sepolto <= resta + 0.02;
+    if (quieto) asciutto_ += dt;
+    else asciutto_ = a_terra || rottame ? std::max(0.0, asciutto_ - 2 * dt) : 0.0;        // chi vola ricomincia da capo: l'attesa sul prato, prima del decollo, non vale per l'atterraggio
+    if (quieto && asciutto_ > (rottame ? 0.4 : 1.0) && (rottame || !gira_qualcosa(1))) fermo = true, vel = {}, w = {};
     if (striscia_ && a.suolo->in(pos.x, pos.y).tipo == Terreno::acqua) per_ogni_motore([&] { motore.contatto = false; });
 }
 
