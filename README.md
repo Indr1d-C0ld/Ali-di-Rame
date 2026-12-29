@@ -27,7 +27,7 @@ sudo apt install ./ali-di-rame_2.4.1_amd64.deb
 
 - Bastano tastiera e mouse; joystick e gamepad si configurano con F2. La rete non serve mai.
 - Serve un processore x86-64 dal 2009 in poi.
-- Il programma per Windows non ha una firma digitale: SmartScreen può avvisare la prima volta. È compilato da Linux e provato con Wine, non ancora su un Windows vero.
+- Il programma per Windows non ha una firma digitale: SmartScreen può avvisare la prima volta. È compilato da Linux. Le prove automatiche passano con Wine e su Windows Server 2025; giocato, con finestra e suono, per ora l'abbiamo provato solo con Wine.
 - Per il primo volo c'è il primo capitolo del [manuale](docs/manuale/Ali%20di%20Rame%20-%20Manuale%20%28italiano%29.pdf): si parte dalla pagina del titolo, e in cinque minuti si è in aria.
 
 ## In English

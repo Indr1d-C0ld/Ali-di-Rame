@@ -10,7 +10,7 @@ Il gioco si controlla da solo con 533 prove, ma senza finestra, senza altoparlan
 
 | Che cosa | Peso | Fatica | Che cosa guardare |
 |---|---|---|---|
-| Windows 10 e 11 veri | alto | piccola | avvio, SmartScreen, accenti nei percorsi, salvataggi, schermo intero, scala del desktop |
+| Windows 10 e 11 veri, giocando: le prove automatiche passano su Windows Server 2025 | alto | piccola | avvio, SmartScreen, accenti nei percorsi, salvataggi, schermo intero, scala del desktop |
 | Thrustmaster TCA Sidestick e quadrante | alto | piccola | versi degli assi, i 17 pulsanti, la levetta sotto la base; poi `provato = true` nel profilo |
 | Schermo intero, due monitor, 4K, frequenze alte | alto | piccola | i tre modi dell'immagine, scatti, passaggio fra finestre |
 | Suono ascoltato da una persona | alto | media | equilibrio delle sette famiglie, fatica dopo mezz'ora |
