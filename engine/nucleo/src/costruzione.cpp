@@ -162,6 +162,7 @@ struct Costruttore {
             Serbatoio t;
             t.parte = ultimo(), t.kg = t.capienza = tot * parte, t.pressione = parte > 0.5;   // il principale va a pressione, quello in alto a caduta
             if (s.masse.capienza_l > 0) t.capienza = s.masse.capienza_l * BENZINA * parte;
+            if (const V3 l = v.parti[static_cast<std::size_t>(t.parte)].semi; true) t.superficie = 8 * (l.x * l.y + l.y * l.z + l.z * l.x);
             v.serbatoi.push_back(t);
         };
         tanica_ = tanica;

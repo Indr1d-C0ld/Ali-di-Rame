@@ -4,24 +4,29 @@
 
 namespace kots {
 
-// Un serbatoio schiacciato si apre tutto. Se trova il motore caldo, o la scintilla dei magneti ancora attaccati, prende
+// Un serbatoio schiacciato si apre tutto. La benzina prende se trova il motore caldo, o la scintilla dei magneti ancora attaccati: subito, o dopo qualche secondo.
+// Quattordici schianti provocati con lo scarico rovente fecero cinque incendi [F, NACA TM 628]: poco più di uno su tre
 void Velivolo::sfonda_serbatoio(std::size_t k, Ambiente& a) {
     auto& t = serbatoi[k];
     if (t.kg < 0.5 || !parti[static_cast<std::size_t>(t.parte)].attiva) return;
-    t.buchi.push_back({0.05, 2.5e-3});
-    const bool brucia_gia = fuoco_massimo() > 0.12;      // a chi arriva in fiamme non serve altro
+    t.buchi.push_back({0.05, 2.5e-3}), t.aperto = true;
+    const bool brucia_gia = ardeva_ || fuoco_massimo() > 0.12;      // a chi arriva in fiamme non serve altro
     double calda = 0;
-    for (int n = 0; n < quanti_motori(); ++n) calda = std::max(calda, motore_n(n).calore);
-    const double caldo = liscio(0.10, 0.35, calda), p = caldo * (motore.contatto && comandi.contatto ? 0.65 : 0.22) * (1 - 0.5 * bagnato);   // [S] togliere il contatto prima dell'urto era la regola, e salvava
+    for (int n = 0; n < quanti_motori(); ++n) calda = std::max(calda, motore_n(n).calore * (parte_motore(n) >= 0 && parti[static_cast<std::size_t>(parte_motore(n))].attiva ? 1.0 : 0.75));      // il motore strappato via di solito è lì accanto
+    const double scintilla = motore.contatto && comandi.contatto ? 1.0 : 0.30;              // [S] togliere il contatto prima dell'urto era la regola, e salvava
+    double p = liscio(0.10, 0.35, calda) * scintilla * misto(0.10, 0.36, liscio(10, 38, arrivo_)) * (1 - 0.5 * bagnato);
+    if (sfondati_++) p *= 0.3;                           // il secondo serbatoio trova la stessa scintilla, o non la trova
     if (a.cronaca) a.cronaca->scrivi(numero, "il serbatoio si sfonda nell'urto", Evento::Peso::grave);
-    if (brucia_gia || (a.caso && a.caso->uniforme() < p)) {
-        // la benzina che l'urto nebulizza brucia tutta insieme; il resto cola e brucia a terra [S: un terzo]
-        const double via = t.kg * 0.33;
-        t.kg -= via, vampata += via, dove_vampa = in_mondo(parti[static_cast<std::size_t>(t.parte)].cg);
-        incendia(t.parte, 1.0);
-        if (parti[static_cast<std::size_t>(id.fus)].attiva) incendia(id.fus, 0.7);
-        if (a.cronaca) a.cronaca->scrivi(numero, brucia_gia ? "la benzina rimasta divampa" : "la benzina prende fuoco sul motore caldo", Evento::Peso::grave);
+    if (!brucia_gia && !(a.caso && a.caso->uniforme() < p)) return;
+    if (!brucia_gia && a.caso->uniforme() < 0.4) {
+        if (covata < 0) covata = a.caso->uniforme(1, 12);
+        return;
     }
+    // la benzina che l'urto nebulizza brucia tutta insieme, tanta di più quanto più forte è l'urto; il resto cola e brucia a terra [S: un terzo a cento all'ora]
+    if (a.cronaca) a.cronaca->scrivi(numero, brucia_gia ? "la benzina rimasta divampa" : "la benzina prende fuoco sul motore caldo", Evento::Peso::grave);
+    incendia(t.parte, 1.0);
+    if (parti[static_cast<std::size_t>(id.fus)].attiva) incendia(id.fus, 0.7);
+    divampa(k, t.kg * misto(0.08, 0.40, liscio(8, 45, arrivo_)), a);
 }
 
 void Velivolo::cede(int i, double k, double spesso, Ambiente& a) {
@@ -36,6 +41,7 @@ void Velivolo::cede(int i, double k, double spesso, Ambiente& a) {
 }
 
 void Velivolo::contatto(double dt, Ambiente& a) {
+    const bool volava = !a_terra;
     a_terra = false;
     if (pos.z - raggio_ > a.suolo->in(pos.x, pos.y).quota + 0.5) return;
     const double km = std::min(1.5e5, 1.2e4 * massa_), cm = 0.45 * std::sqrt(km * massa_) * std::min(1.0, 5.0 / tocchi_);   // tanti pezzi insieme frenano insieme: divisi, o il passo li rimanda indietro
@@ -73,6 +79,7 @@ void Velivolo::contatto(double dt, Ambiente& a) {
             p.solco = 0;
             continue;
         }
+        if (volava && !tocchi && !rottame) arrivo_ = norma(vel), ardeva_ = fuoco_massimo() > 0.12;
         a_terra = true, ++tocchi, toccato = s.tipo, fondo = std::max(fondo, d);
         // la terra cede e resta ceduta: oltre pochi centimetri non è una molla
         auto affonda = [&](double elastico) { p.solco = std::max(p.solco, d - elastico), d -= p.solco, sepolto = std::max(sepolto, p.solco); };
@@ -90,7 +97,7 @@ void Velivolo::contatto(double dt, Ambiente& a) {
             if (d > k.corsa + 0.08) N += (d - k.corsa - 0.08) * 4e5;
             const V3 av = q.ruota(p.ax), piano = unita(av - s.normale * punto(av, s.normale)), lat = vett(s.normale, piano);
             const double va_ = punto(vt, piano), vl = punto(vt, lat);
-            forza = s.normale * N - piano * (at.rotola * N * va_ / std::max(0.4, std::abs(va_))) - lat * (at.traverso * N * vl / std::max({0.8, std::abs(vl), 0.16 * std::abs(va_)}));   // la gomma cede: tutta la presa solo oltre nove gradi di scarroccio
+            forza = s.normale * N - piano * ((at.rotola + (sciolto(p) ? 0.12 : 0.0)) * N * va_ / std::max(0.4, std::abs(va_))) - lat * (at.traverso * N * vl / std::max({0.8, std::abs(vl), 0.16 * std::abs(va_)}));   // la gomma cede: tutta la presa solo oltre nove gradi di scarroccio
             if (tacchi) {   // il cuneo tiene finché la spinta non lo scavalca
                 if (!ancorata_[w_]) ancora_[w_] = m, ancorata_[w_] = true;
                 forza += piano * (at.rotola * N * va_ / std::max(0.4, std::abs(va_)));
@@ -123,7 +130,14 @@ void Velivolo::contatto(double dt, Ambiente& a) {
                 cede(static_cast<int>(i), std::max(0.0, -vn) * dt, spesso, a);
             }
             const double vv = norma(vt);
-            forza = s.normale * N - vt * (at.striscia * N / std::max(0.4, vv));
+            forza = s.normale * N - vt * (at.striscia * (p.sano < 0.5 || sciolto(p) ? 1.9 : 1.0) * N / std::max(0.4, vv));      // il legno spezzato si infilza nell'erba [S]
+            // Chi è entrato nella terra la deve spostare: larghezza per profondità per quanto resiste, e la zolla va anche messa in moto. È questo che pianta il motore e fa salire la coda [C; terreno sodo S]
+            if (const double sotto = p.solco + d; sotto > 0.03 && vv > 0.3) {
+                const V3 lat = q.inversa(vett(s.normale, vt * (1 / vv)));
+                const double largo = 2 * (std::abs(punto(lat, p.ax)) * p.semi.x + std::abs(punto(lat, p.ay)) * p.semi.y + std::abs(punto(lat, p.az)) * p.semi.z), sodo = s.tipo == Terreno::acqua ? 0.0 : s.tipo == Terreno::ghiaia ? 2.0e5 : s.tipo == Terreno::arato || s.tipo == Terreno::trincee ? 0.9e5 : 1.4e5;
+                const double ara = largo * std::min(0.5, sotto - 0.03) * (sodo + 0.5 * (s.tipo == Terreno::acqua ? 1000 : 1700) * vv * vv);
+                applica(static_cast<int>(i), q.inversa(vt * (-std::min({ara, 1.1 * p.schiaccia, 0.03 * massa_ * vv / dt / std::max(1, tocchi_ / 2)}) / vv)), r + (p.cg - r) * 0.75);      // di più non può: il pezzo si schiaccia. La terra spinge su tutta la parte sepolta, non sulla punta: se no il motore parte a trottola
+            }
             if (vv > 3 && p.tela > 0) p.tela = std::max(0.0, p.tela - dt * 0.05 * vv * N / 5e3);
             if ((p.tipo == Tipo::pala || p.tipo == Tipo::mozzo) && motore_n(di).giri > 8) {   // l'elica che tocca si spezza, e strappa il motore
                 p.sano = 0;
@@ -137,6 +151,7 @@ void Velivolo::contatto(double dt, Ambiente& a) {
     }
     tocchi_ = std::max(1, tocchi);
     if (striscia_ && sepolto > 0.03) w *= 1 - std::min(0.5, dt * 45 * liscio(0.03, 0.25, sepolto));   // chi è piantato nella terra non fa la trottola
+    if (striscia_ && attivi_ < 12) w *= 1 - std::min(0.5, 22 * dt);      // un troncone sfondato ha spuntoni da ogni parte: si impunta, non rotola come una botte
     // i pezzi leggeri non restano sepolti: la terra che salta li riporta a galla; il motore resta mezzo dentro
     // e un'ala di tela schiacciata si affloscia sull'erba, non ci sparisce dentro
     const bool leggero = rottame && massa_ <= 100;

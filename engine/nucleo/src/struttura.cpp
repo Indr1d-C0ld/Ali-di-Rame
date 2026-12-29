@@ -282,7 +282,7 @@ void Velivolo::spezza(int parte, Ambiente& a, std::vector<Velivolo>& nuovi, cons
     std::snprintf(g, sizeof g, " (%.1f g, %.0f km/h)", carico, velocita * 3.6);
     if (a.cronaca) a.cronaca->scrivi(numero, "si stacca: " + parti[S(parte)].nome + ", " + perche + g, Evento::Peso::grave);
     Velivolo r = *this;
-    r.rottame = true, r.vampata = 0, r.bombe = 0, r.miccia.fill(SPENTA), r.numero = 0, r.origine = rottame ? origine : numero;
+    r.rottame = true, r.vampata = 0, r.scoppi = 0, r.bombe = 0, r.miccia.fill(SPENTA), r.numero = 0, r.origine = rottame ? origine : numero;
     for (std::size_t k = 0; k < id.toraci.size(); ++k) r.uomo(static_cast<int>(k)).presente = uomo(static_cast<int>(k)).presente && id.toraci[k] >= 0 && ramo[S(id.toraci[k])];
     if (scheda_->bombe_sotto_ali && bombe > 0)          // appese all'ala bassa: se ne va un tronco, lo strappo le sgancia tutte
         for (std::size_t i = 0; i < parti.size(); ++i)

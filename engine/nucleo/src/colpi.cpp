@@ -418,7 +418,7 @@ bool Velivolo::incontra(int i, Palla& b, V3 e0, V3 e1, V3 n, Ambiente& a, Esito&
                 if (t.kg > 0.05) {     // nel vuoto sopra la benzina il vapore è pronto; sotto, deve prima uscire
                     const bool secca = h0 > livello || h1 > livello;
                     if (caso.uniforme() < innesca(b, true, secca ? misto(1.0, 0.8, livello) : 0.66, umido_ * 0.4, gradi_)) {
-                        if (secca && livello < 0.40 && t.kg < 25 && caso.uniforme() < 0.22) scoppia_serbatoio(k, a);
+                        if (secca && caso.uniforme() < infiammabile(t.vapore)) scoppia_serbatoio(k, 0.3 * t.kg, 0.0004 * std::min(80.0, (t.capienza - t.kg) / 0.72), a);     // dentro c'era la miscela giusta
                         else p.fuoco = std::max(p.fuoco, 0.35), scrivi("la benzina prende fuoco", Evento::Peso::grave);
                     }
                 }
@@ -589,21 +589,6 @@ void Velivolo::nel_motore(int i, Palla& b, V3 e0, V3 e1, V3 n, Ambiente& a) {
         if (!va) break;
     }
     if (niente) scrivi("un colpo passa fra i cilindri", Evento::Peso::nota);
-}
-
-// Vapori chiusi in un serbatoio quasi vuoto: scoppia, squarcia chi gli sta attorno
-void Velivolo::scoppia_serbatoio(std::size_t k, Ambiente& a) {
-    auto& t = serbatoi[k];
-    auto& p = parti[S(t.parte)];
-    if (a.cronaca) a.cronaca->scrivi(numero, "scoppia il " + p.nome, Evento::Peso::fine);
-    p.sano = 0.05, p.fuoco = 1, p.tela = 0;
-    pressione(in_mondo(p.cg), 0.09, a);
-    for (auto& r : parti)
-        if (r.attiva && r.tipo != Tipo::corpo && norma(r.cg - p.cg) < 0.9 && (r.tipo == Tipo::fusoliera || r.tipo == Tipo::cabana || r.tipo == Tipo::ala)) {
-            r.sano = std::max(0.0, r.sano - a.caso->uniforme(0.15, 0.5)), r.tela = std::max(0.0, r.tela - 0.4), r.fuoco = std::max(r.fuoco, 0.4);
-        }
-    for (Pilota* u : {&pilota, &osservatore, &seguito[0], &seguito[1]})
-        if (u->presente && u->vivo && !(scheda_->grande() && u == &osservatore)) u->ustioni = std::min(1.0, u->ustioni + 0.18), u->dolore = 1, u->coscienza = std::min(u->coscienza, 0.5);
 }
 
 void Velivolo::pressione(V3 centro, double kg, Ambiente& a) {

@@ -44,7 +44,7 @@ void Velivolo::impianti(double dt, Ambiente& a) {
             if (livello > h) t.perdita += 0.6 * area * std::sqrt(2 * (G0 * std::max(0.2, std::abs(carico)) * (livello - h) * alto + (t.pressione ? t.aria * 101325 / 720 : 0.0))) * 720;
             else t.sfiato += area;
         }
-        if (p.bruciato > 0.5 || p.sano < 0.3) t.perdita += 1.2, t.sfiato += 4 * FORO_TIPO;   // squarciato
+        if (p.sano < 0.3) t.perdita += 1.2, t.sfiato += 4 * FORO_TIPO;   // squarciato
         if (t.pressione) {             // la pompa sul motore, quella a mano, e gli sfiati
             const bool a_mano = comandi.pompa && sveglio && &t == &serbatoi[S(std::clamp(comandi.rubinetto, 0, static_cast<int>(serbatoi.size()) - 1))];
             // l'aria sopra la benzina: la pompa la comprime, il liquido che esce le lascia posto, un foro la fa fischiare via in meno di un secondo
@@ -53,7 +53,9 @@ void Velivolo::impianti(double dt, Ambiente& a) {
             t.aria = std::clamp(nuova / (1 + dt * fischia / std::max(1e-4, t.aria) / posto), 0.0, 0.22);
         }
         t.perdita = t.kg <= 0 ? 0 : t.perdita, t.kg = std::max(0.0, t.kg - t.perdita * dt), libero += t.perdita;
+        respira(t, dt);
     }
+    if (covata >= 0 && (covata -= dt) < 0 && fuoco_massimo() < 0.1) prende_a_terra(a);
     per_ogni_motore([&] { libero += alimenta(dt, a); });
     if (scheda_->grande() && comandi.da_se && sveglio)              // un motore che brucia o che si è rotto: gli si chiude la benzina, e si va avanti con gli altri
         for (int n = 0; n < quanti_motori(); ++n) {

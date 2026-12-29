@@ -323,6 +323,7 @@ void luci_della_scena(std::vector<Lampada>& l, const Accesi& z, const Fumi& f) {
         if (a.eta < 0 || a.eta > a.vita) continue;
         const double k = a.eta / a.vita, r = a.r0 + (a.r1 - a.r0) * k;
         if (a.tipo == Fumo::fiamma) metti(a.p, 1.1 * r * r * a.denso * (1 - 0.7 * k) * (0.85 + 0.3 * grana(static_cast<int>(a.eta * 30), static_cast<int>(a.seme & 1023u), 531)), 1.5 + r);
+        else if (a.tipo == Fumo::rogo) { if (k < 0.45) metti(a.p, 2.2 * r * r * a.denso * (1 - k / 0.45), 2 + r); }
         else if (a.tipo == Fumo::vampa || a.tipo == Fumo::lampo) metti(a.p, 26 * r * r * a.denso * (1 - k), 3 + r);
     }
     std::sort(m.begin(), m.end(), [](const Mucchio& a, const Mucchio& b) { return a.q > b.q; });

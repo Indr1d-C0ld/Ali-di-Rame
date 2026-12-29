@@ -1,4 +1,4 @@
-// Filmato: una scena quadro per quadro, 30 al secondo, scritta come RGB grezzo sull'uscita. filmato <scena> [secondi] | ffmpeg …
+// Filmato: una scena quadro per quadro, 30 al secondo, scritta come RGB grezzo sull'uscita. filmato <scena> [secondi] [aereo] [seme] | ffmpeg …
 // Lo script filmato.sh le gira tutte e le unisce.
 #include <cstdlib>
 
@@ -7,7 +7,7 @@
 static Mezzo mezzo(const std::string& n, bool mun = false, std::uint64_t s = 3) { return Mezzo::costruisci(SchedaMezzo::carica(KOTS_DATI "/mezzi/" + n + ".toml"), s, mun); }
 
 int main(int n, char** a) {
-    if (n < 2) return std::fputs("filmato <pezzo_it|pezzo_au|marcia|attacco|granata|incendio|pilota> [secondi]\n", stderr), 2;
+    if (n < 2) return std::fputs("filmato <pezzo_it|pezzo_au|marcia|attacco|granata|incendio|pilota|fiamme|scoppio|schianto> [secondi] [aereo] [seme]\n", stderr), 2;
     const std::string scena = a[1];
     const Tavolozza pal = Tavolozza::piave();
     Tela tela;
@@ -80,6 +80,30 @@ int main(int n, char** a) {
         camera = [&s](double t, V3& da, V3& v) {
             const auto& c = s.z.corpi[0];
             da = c.pos + c.q.ruota({0.95 - 0.08 * t, -1.95, 0.70}), v = c.pos + c.q.ruota({-0.62, 0, 0.42});   // fissata all'aereo, fra le due ali
+        };
+    } else if (scena == "fiamme" || scena == "scoppio" || scena == "schianto") {
+        const bool cade = scena == "schianto";
+        s.z.metti(Velivolo::costruisci(leggi(n > 3 ? a[3] : "albatros_d3_oef153"), n > 4 ? std::strtoull(a[4], nullptr, 10) : 3), O + V3{0, 0, cade ? 75.0 : 1500}, 0, cade ? 40 : 44, cade ? -0.65 : 0);
+        pil.quota = 1500;
+        const auto vola = [&pil](Scena& z) { z.corpi[0].comandi = pil.comanda(z.corpi[0]); };
+        if (!cade) {
+            s.gira(1, vola);
+            auto& v = s.z.corpi[0];
+            v.serbatoi[0].kg *= 0.5, v.serbatoi[0].buchi.push_back({0.3, 6.4e-5}), v.incendia(v.serbatoi[0].parte, 0.45);
+        }
+        if (scena == "fiamme") s.gira(9, vola);
+        ogni = [vola, cade, scoppia = scena == "scoppio", fatto = false](Scena& z) mutable {
+            auto& v = z.corpi[0];
+            if (cade) return void(v.comandi.manetta = 0.4);
+            vola(z);
+            if (scoppia && !fatto && z.t > 4.5) fatto = true, v.serbatoi[0].cotto = 1e9, v.serbatoi[0].buchi.clear(), v.serbatoi[0].gradi = 95;
+        };
+        titolo = scena == "fiamme" ? "Fuoco al serbatoio" : cade ? "Schianto" : "Il serbatoio cede nel fuoco", dura = cade ? 9 : 7, rallenta = scena == "scoppio" ? 0.5 : 1;
+        const V3 giu = O + V3{75.0 / std::tan(0.65), 0, 0};
+        camera = [&s, cade, giu, gira](double t, V3& da, V3& v) {
+            const auto& c = s.z.corpi[0];
+            if (cade) v = V3{std::max(giu.x + 4, c.pos.x), giu.y, 1.6}, da = v + V3{-2 + 0.4 * t, -21, 2.4};
+            else da = c.pos + gira(0.10, 13, 3.0, t, -1.9), v = c.pos + V3{-3.0, 0, 0};
         };
     } else return std::fprintf(stderr, "scena sconosciuta: %s\n", scena.c_str()), 2;
 

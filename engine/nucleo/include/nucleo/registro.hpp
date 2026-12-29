@@ -96,8 +96,8 @@ private:
     double prossimo_ = 0, rasente_ = 0, ultimo_centro_ = -1e9, ultimo_subito_ = -1e9, vmax_ = 180;
     int raffica_n_ = 0, subiti_n_ = 0, interi_ = 0;
     int zitti_ = 0;                // un bit per motore: di chi si è già scritto che tace
-    bool fuoco_ = false, perso_ = false, olio_ = false, incontro_ = false, a_terra_ = false, in_aria_ = false, chiuso_ = false, svenuto_ = false, ferito_ = false, perde_ = false, tutto_a_terra_ = false;
-    struct Lui { int corpo = 0, numero = 0; bool fuoco = false, giu = false; int nostri = 0; std::string pezzo; };
+    bool fuoco_ = false, scoppiato_ = false, perso_ = false, olio_ = false, incontro_ = false, a_terra_ = false, in_aria_ = false, chiuso_ = false, svenuto_ = false, ferito_ = false, perde_ = false, tutto_a_terra_ = false;
+    struct Lui { int corpo = 0, numero = 0; bool fuoco = false, giu = false; int nostri = 0; std::string pezzo; bool scoppiato = false; };
     std::vector<Lui> loro_;        // gli avversari, nell'ordine di `nemici`
     int seguito_ = -1;
     void scopri(const Scena& z);   // chi è entrato in scena, e chi è il più vicino

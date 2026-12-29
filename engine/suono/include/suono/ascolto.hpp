@@ -53,7 +53,7 @@ private:
         std::vector<double> leva;                      // a che punto è il gesto sull'otturatore del moschetto
         std::vector<bool> cavi, parti;
         std::array<bool, 13> quadro{};
-        double botte = -1e9, lavoro = 0, scavo = 0, vampata = 0, urto = 0, potenza_terra = 0;
+        double botte = -1e9, lavoro = 0, scavo = 0, vampata = 0, scoppi = 0, urto = 0, potenza_terra = 0;
         bool a_terra = false;
         std::array<bool, 3> bielle{};
         int rubinetto = 0;

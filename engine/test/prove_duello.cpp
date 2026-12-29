@@ -94,7 +94,7 @@ TEST_CASE("schianto: la terra assorbe l'urto, i rottami non rimbalzano in cielo 
 TEST_CASE("schianto: il contatto tolto prima dell'urto salva piu spesso dal fuoco") {
     int fuochi[2]{};
     for (int k = 0; k < 2; ++k)
-        for (int g = 0; g < 14; ++g) {
+        for (int g = 0; g < 32; ++g) {
             Scena s(static_cast<std::uint64_t>(300 + g));
             s.metti(Velivolo::costruisci(leggi("hanriot_hd1"), 3), {0, 0, 45}, 0, 45, -1.0);
             s.avanza(2.6, [&](Scena& z) { z.corpi[0].comandi.contatto = k == 0, z.corpi[0].comandi.manetta = k == 0 ? 0.8 : 0.0; });

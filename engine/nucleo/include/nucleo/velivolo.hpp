@@ -241,6 +241,12 @@ struct Serbatoio {
     double sfiato = 0.0;           // m² di fori sopra il livello: di lì scappa la pressione
     bool pressione = false;        // manda la benzina con l'aria compressa; falso: a caduta
     double aria = 0.20;            // atm sopra quella di fuori
+    // --- il vuoto sopra la benzina, e il metallo nel fuoco (serbatoi.cpp)
+    double gradi = -300;           // °C della benzina; −300: ancora da misurare
+    double vapore = 0;             // parte di volume che è vapore di benzina: brucia solo fra 0,013 e 0,071
+    double cotto = 0, regge = 0;   // quanto le saldature hanno patito; a quanto cedono (0: ancora da tirare)
+    bool aperto = false;           // le saldature hanno ceduto
+    double superficie = 0.9;       // m²
     bool manda() const { return kg > 0.05 && (!pressione || aria > 0.055); }
 };
 // Ciò che si mette fra gli occhi del pilota e il mondo
@@ -287,6 +293,7 @@ struct Pilota {
     bool vivo = true;
     std::string causa;
     double urto = 0.0, urto_max = 0.0;   // g sentiti
+    double tempra = 0.0;           // quanto regge un urto rispetto alla media; 0: ancora da tirare
     double fatica = 0.0;           // secondi di accelerazione alta accumulati
     // --- dentro (anatomia.cpp)
     double pompa = 1.0;            // il cuore
@@ -482,8 +489,10 @@ public:
     void lancia_razzi(double dt, Ambiente& a, std::vector<Razzo>& via);
     bool infilza(V3 da, V3 a_, double massa, double velocita_, double arde, Ambiente& am);
     void nella_vampa(double quanto, double dt, Ambiente& a);
-    double vampata = 0.0;                                     // kg di benzina bruciati tutti insieme in un urto
+    double vampata = 0.0;                                     // kg di benzina bruciati tutti insieme: in un urto, o quando un serbatoio cede nel fuoco
     V3 dove_vampa{};
+    int scoppi = 0;                // serbatoi scoppiati, in volo o a terra
+    double covata = -1;            // s che mancano perché la benzina versata nell'urto trovi il caldo; negativo: non succede
     double lavoro_terra = 0.0, scavo = 0.0;                   // J spesi finora nella terra: tutti, e quelli di un colpo secco
     V3 dove_terra;
     Terreno toccato = Terreno::prato;
@@ -632,6 +641,9 @@ private:
     V3 cg_;
     Inerzia in_;
     V3 acc_{0, 0, 0}, wp_{0, 0, 0};      // forza specifica (senza peso) e accelerazione angolare, corpo
+    int sfondati_ = 0;
+    double arrivo_ = 0;                  // m/s con cui ha toccato l'ultima volta
+    bool ardeva_ = false;                // ed era già in fiamme: anche i pezzi che si staccano cadono nel fuoco
     double prossime_masse_ = 0.0, prossimo_fuoco_ = 0.0, asciutto_ = 0.0;
     std::array<double, 4> urto_filtrato_{};
     int guida_ = 0;                      // chi aveva i comandi un momento fa
@@ -667,7 +679,11 @@ private:
     void nel_motore(int i, Palla& q_, V3 e0, V3 e1, V3 n, Ambiente& a);
     void segna(int i, V3 locale, const Palla& q_, Segno s, double largo = 0);
     void batti(Botta::Che c, int i, V3 p, V3 dir, double forza, Ambiente& a);
-    void scoppia_serbatoio(std::size_t k, Ambiente& a);
+    void respira(Serbatoio& t, double dt);                    // la benzina che si scalda e il vapore che si fa o si disperde
+    void cuoce(std::size_t k, double dt, Ambiente& a);        // un serbatoio nel fuoco
+    void divampa(std::size_t k, double kg, Ambiente& a);      // kg di benzina che bruciano in un colpo
+    void scoppia_serbatoio(std::size_t k, double kg, double tritolo, Ambiente& a);
+    void prende_a_terra(Ambiente& a);
     void fiamme(double dt, Ambiente& a);
     void fisiologia(double dt, Ambiente& a);
     void vive(Pilota& u, int torace, const char* chi, double dt, Ambiente& a);

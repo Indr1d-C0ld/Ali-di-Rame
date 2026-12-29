@@ -192,9 +192,11 @@ TEST_CASE("campo: contro un hangar si rompono l'aereo e l'hangar") {
     const Cosa c = b.cose[S(h)];
     z.metti(Velivolo::costruisci(leggi("hanriot_hd1"), 3), {}, 0, 0);
     const int prima = z.corpi[0].pezzi_attivi();
-    const V3 da = c.pos + c.fianco() * (c.semi.y + 24);                       // di fianco, contro la parete di tela
-    posa_a_terra(z.corpi[0], da, std::atan2(-c.fianco().y, -c.fianco().x));
-    z.corpi[0].vel = c.fianco() * -24;
+    const V3 da = c.pos - c.fianco() * (c.semi.y + 24);                       // dal lato libero, contro la parete di tela: dall'altro c'è il secondo hangar
+    posa_a_terra(z.corpi[0], da, std::atan2(c.fianco().y, c.fianco().x));
+    z.corpi[0].vel = c.fianco() * 24;
+    z.avanza(0.5, [&](Scena&) { z.corpi[0].comandi = {}, z.corpi[0].comandi.contatto = false; });
+    REQUIRE_FALSE(z.cronaca.contiene("hangar"));                              // corre ancora sull'erba
     z.avanza(4, [&](Scena&) { z.corpi[0].comandi = {}, z.corpi[0].comandi.contatto = false; });
     CHECK(b.cose[S(h)].rotta > 0.02);
     CHECK(z.corpi[0].pezzi_attivi() < prima);

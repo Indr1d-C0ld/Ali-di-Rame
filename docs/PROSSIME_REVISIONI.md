@@ -1,6 +1,6 @@
 # Inventario per le prossime revisioni
 
-27 dicembre 2026. Scritto dopo la versione 1.0.0, aggiornato con la 2.4.1. Raccoglie i «che cosa manca» dei [dossier](ricerca/) e quello che non abbiamo potuto provare.
+27 dicembre 2026. Scritto dopo la versione 1.0.0, aggiornato con la 2.5.0. Raccoglie i «che cosa manca» dei [dossier](ricerca/) e quello che non abbiamo potuto provare.
 
 **Tipo**: *provare* (c'è già, va controllato dal vero), *studiare* (servono fonti o una scelta), *fare*, *migliorare*. **Peso** (alto, medio, basso) è quanto cambia per chi gioca. **Fatica** (piccola, media, grande) è un giudizio, senza tempi.
 
@@ -116,6 +116,7 @@ Analisi, fonti e proposte nel [dossier 48](ricerca/48_dopo_il_trailer.md).
 | **Condotta a terra**: fanteria, batterie, contraerea: **fatto per la 2.4** ([dossier 51](ricerca/51_corpi_e_condotta_a_terra.md)) | studiare, fare | alto | grande |
 | **Colpi, rotture e schianti veri**: registrazioni libere per tela, legno, metallo, pezzi che si staccano e atterraggi di fortuna: **fatto per la 2.4** ([dossier 04](ricerca/04_suono.md)). Restano vetro, cavi e fuoco | fare | alto | media |
 | **Nubi diverse, agguati dal sole e dalle nubi, colpi in acqua e nel fango**: **fatto per la 2.4** ([dossier 52](ricerca/52_nubi_agguati_e_acqua.md)). Restano le granate inesplose, la corrente che porta la schiuma | fare | medio | media |
+| **Scoppi, fiamme e schianti**: il serbatoio nel fuoco, la terra che si ara, i feriti graduati: **fatto per la 2.5** ([dossier 53](ricerca/53_fuoco_e_schianti.md)) | fare | alto | grande |
 | **Inglese completo** e scelta della lingua | fare | alto | grande |
 
 ## 9. L'ordine che proponiamo
@@ -125,6 +126,6 @@ Analisi, fonti e proposte nel [dossier 48](ricerca/48_dopo_il_trailer.md).
 3. **1.2, il fronte si riempie**: Pomilio PE, R.E.8, cavalli e carri, batterie vere. **Fatta.**
 4. **1.3, la battaglia finale**: ponti d'ottobre, fanteria che si muove, campagna di Vittorio Veneto, SVA 5. **Fatta.**
 5. **2.0, le montagne**: il rilievo nella fisica, i reparti dell'Altopiano, i reparti tedeschi. **Fatta.**
-6. **2.1, passo e suoni**; **2.2, crateri**; **2.3, i piloti**; **2.4, la condotta a terra**; **3.0, l'inglese**. **Dalla 2.1 alla 2.4 sono pubblicate.**
+6. **2.1, passo e suoni**; **2.2, crateri**; **2.3, i piloti**; **2.4, la condotta a terra**; **2.5, fuoco e schianti**; **3.0, l'inglese**. **Dalla 2.1 alla 2.5 sono pubblicate.**
 
 L'inglese conviene cominciarlo presto: ogni testo nuovo scritto nel codice rende più lunga la traduzione.

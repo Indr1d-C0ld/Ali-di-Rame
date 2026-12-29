@@ -172,6 +172,7 @@ void Registro::segui(const Scena& z) {
     // --- fuoco, motore, olio
     if (io.fuoco_massimo() > 0.10 && !fuoco_) fuoco_ = true, segna(z, Azione::incendio, 3, z.alto(io.pos) < 6 ? "I rottami bruciano" : "Fiamme a bordo", z.alto(io.pos) < 6 ? "la benzina ha preso sul motore caldo" : io.velocita > 45 ? "l'aria le tiene indietro, finché si scende" : "salgono verso l'abitacolo");
     if (fuoco_ && io.fuoco_massimo() < 0.01) fuoco_ = false;
+    if (io.scoppi > 0 && !scoppiato_) scoppiato_ = true, segna(z, Azione::incendio, 3, "Scoppia il serbatoio", z.alto(io.pos) < 6 ? "fra i rottami" : "a " + f("%.0f metri", z.alto(io.pos)), 3);
     for (int n = 0; n < io.quanti_motori(); ++n) {
         const Motore& mo = io.motore_n(n);
         const bool fermo = mo.grippato || mo.biella || !io.parti[static_cast<std::size_t>(io.parte_motore(n))].attiva || (mo.giri < 0.25 * mo.giri0 && !io.a_terra);
@@ -204,13 +205,14 @@ void Registro::segui(const Scena& z) {
     for (auto& l : loro_) {
         const auto& c = z.corpi[static_cast<std::size_t>(l.corpo)];
         if (l.giu || c.lontano) continue;
+        if (c.scoppi > 0 && !l.scoppiato && !c.a_terra && z.alto(c.pos) > 8) l.scoppiato = true, segna(z, Azione::nemico_colpito, 3, "Scoppia in aria", c.scheda().nome + f(", a %.0f metri", z.alto(c.pos)));
         if (c.fuoco_massimo() > 0.10 && !l.fuoco && !c.a_terra && z.alto(c.pos) > 8) l.fuoco = true, segna(z, Azione::nemico_colpito, 3, "Nemico in fiamme", c.scheda().nome);
         else if (!l.pezzo.empty() && !c.a_terra) segna(z, Azione::nemico_colpito, 2, "Nemico danneggiato", "perde: " + l.pezzo, 5);
         l.pezzo.clear();
         const auto& pl = z.pilota_di(c.numero);
         if (pl.vivo && !c.rottame && !(c.a_terra && c.velocita < 60 && c.pezzi_attivi() < 40) && !(c.a_terra && c.fermo)) continue;
         l.giu = true, somma.abbattuti += l.nostri > 0;
-        const std::string come = !pl.vivo ? "pilota morto: " + pl.causa : !c.a_terra ? "distrutto" : c.rottame || c.pezzi_attivi() < 40 ? "precipitato" : "costretto a terra";
+        const std::string come = l.scoppiato ? "esploso in volo" : !pl.vivo ? "pilota morto: " + pl.causa : !c.a_terra ? "distrutto" : c.rottame || c.pezzi_attivi() < 40 ? "precipitato" : "costretto a terra";
         const auto n = std::count_if(loro_.begin(), loro_.end(), [](const Lui& q) { return q.giu; });
         somma.esito_suo = loro_.size() < 2 ? come : f(n == 1 ? "%.0f giù su %.0f: " : "%.0f a terra su %.0f; l'ultimo: ", static_cast<double>(n), static_cast<double>(loro_.size())) + come;
         segna(z, Azione::nemico_abbattuto, 3, l.nostri == 0 ? "Il nemico cade" : come == "costretto a terra" ? "Costretto a terra" : "Abbattuto", come + ", " + Teatro::piave().dove(c.pos.x, c.pos.y)).pos = {c.pos.x, c.pos.y, std::max(0.0, c.pos.z)};

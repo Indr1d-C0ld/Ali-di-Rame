@@ -135,7 +135,7 @@ void Ascolto::velivolo(const Velivolo& v, double dt) {
         for (const auto& a : v.armi) m.colpi.push_back(a.colpi);
         for (const auto& c : v.cavi) m.cavi.push_back(c.integro);
         for (const auto& p : v.parti) m.parti.push_back(p.attiva);
-        m.quadro = v.quadro_rotto, m.botte = v.botte.empty() ? -1e9 : v.botte.back().t, m.lavoro = v.lavoro_terra, m.scavo = v.scavo, m.vampata = v.vampata, m.bielle = bielle_di(v), m.a_terra = v.a_terra, m.rubinetto = v.comandi.rubinetto;
+        m.quadro = v.quadro_rotto, m.botte = v.botte.empty() ? -1e9 : v.botte.back().t, m.lavoro = v.lavoro_terra, m.scavo = v.scavo, m.vampata = v.vampata, m.scoppi = v.scoppi, m.bielle = bielle_di(v), m.a_terra = v.a_terra, m.rubinetto = v.comandi.rubinetto;
     }
     for (int n = 0; n < v.quanti_motori(); ++n) if (v.parte_motore(n) >= 0 && v.parti[S(v.parte_motore(n))].attiva) motore(v, m, n);
     if (norma(v.pos - o_.pos) < 250) fili(v);
@@ -429,6 +429,12 @@ void Ascolto::fatti(const Velivolo& v, Memoria& m, double dt) {
         lancia(q);
     }
     m.vampata = std::max(m.vampata, v.vampata);
+    if (v.scoppi > m.scoppi) {      // la lamiera che si apre di colpo: un tonfo secco sotto la vampata
+        Fronte q;
+        q.t = t, q.p = v.dove_vampa, q.specie = Specie::scoppio, q.kg = 0.05, q.seme = caso_.prossimo(), q.di = v.numero;
+        lancia(q);
+    }
+    m.scoppi = v.scoppi;
 }
 
 // La palla corre più del suo suono: chi ce l'ha vicino sente prima la frustata, poi lo sparo

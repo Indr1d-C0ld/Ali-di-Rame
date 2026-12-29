@@ -241,6 +241,12 @@ Ogni corpo ha ossa, organi e vasi: conta dove passa il colpo. Chi ha un'arteria 
 
 Quando colpite, in un angolo appare il bersaglio in trasparenza, con la strada del colpo e quello che ha toccato. `F9` accende e spegne la sezione; nel rapporto si rivedono tutte.
 
+## Il fuoco e lo schianto
+
+Quando brucia un serbatoio avete, di solito, meno di un minuto. La benzina tiene fredda la lamiera: un serbatoio pieno resiste, uno mezzo vuoto cede. Se era intero scoppia; se era già bucato si apre, e la benzina cola accesa. Circa una volta su quattro finisce con uno scoppio in aria. Vale per voi e per chi avete colpito.
+
+Prima di toccare terra chiudete il contatto. L'incendio può arrivare subito, dopo dieci secondi o mai. L'angolo conta quanto la velocità: chi striscia di piatto quasi sempre si salva, chi arriva di muso quasi mai. In mezzo ci sono i feriti.
+
 ## A motore fermo
 
 Prima di tutto abbassate il muso. Ogni cento metri di quota valgono sette o ottocento metri di pianura. Scegliete subito un campo dentro quella distanza e non cambiate idea. Il granoturco frena bene; un campo arato di traverso rovescia; la ghiaia del Piave sembra liscia e non lo è.
@@ -249,7 +255,9 @@ Senza una ruota, tenete su quell'ala finché c'è velocità. Senza carrello la p
 
 **Il paracadute** c'è solo sull'UFAG e sul Phönix C.I: `Backspace` due volte. Gli altri, allora, non l'avevano.
 
-![Tubo dell'olio reciso, e il fuoco che sale](cabina_olio.png,fuoco_in_volo.png)
+![Tubo dell'olio reciso, e il fuoco al serbatoio](cabina_olio.png,fuoco_in_volo.png)
+
+![Il serbatoio scoppia in volo, e i rottami dopo l'urto](scoppio.png,schianto.png)
 
 # I venti aerei
 

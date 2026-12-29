@@ -55,5 +55,7 @@ double penetra(const Palla& q, Materia m);
 
 // Probabilità che questo passaggio accenda vapori di benzina. vapore 0–1: quanto è infiammabile la miscela; umido 0–1; t in °C
 double innesca(const Palla& q, bool metallo, double vapore, double umido, double t);
+double tensione_vapore(double gradi);         // kPa, benzina
+double infiammabile(double vapore);                // 0–1: quanto bene brucia l'aria con quella parte di vapore dentro. Troppo magra o troppo ricca, zero
 
 }  // namespace kots

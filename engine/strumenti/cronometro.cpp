@@ -107,6 +107,31 @@ int main(int n, char** a) {
             fumi.disegna(p), t.segna("fumi");
         });
     }
+    for (const bool giu : {false, true}) {      // il fuoco visto da vicino: in volo dopo dieci secondi, e fra i rottami
+        Scena z(4);
+        Fumi fumi(1);
+        z.metti(Velivolo::costruisci(Scheda::carica(KOTS_DATI "/aerei/hanriot_hd1.toml"), 4), {0, 0, giu ? 30.0 : 2500.0}, 0, 44, giu ? -0.65 : 0);
+        z.corpi[0].incendia(z.corpi[0].serbatoi[0].parte, 0.9);
+        Automatico pil;
+        pil.quota = 2500;
+        const auto passo = [&] {
+            z.avanza(1 / 60.0, [&](Scena& q) { if (!giu) q.corpi[0].comandi = pil.comanda(q.corpi[0]); });
+            for (const auto& c : z.corpi) fumi.emetti(c, 1 / 60.0);
+            fumi.avanza(1 / 60.0, V3{});
+        };
+        for (int i = 0; i < 600; ++i) passo();
+        const Modello m = Modello::costruisci(z.corpi[0]);
+        misura(giu ? "rottami che bruciano" : "aereo in fiamme", [&](Tappe& t) {
+            t.via(), passo(), t.segna("fisica");
+            const V3 v = z.corpi[0].pos + V3{0, 0, giu ? 1.0 : 0.0};
+            p.comincia(Occhio::guarda(v + V3{-14, 6, 4}, v), sole), t.segna("pulizia");
+            paesaggio(p, 0), t.segna("paesaggio");
+            p.campagna(&z.campagna), t.segna("campagna");
+            p.aereo(z.corpi[0], m), t.segna("aereo");
+            p.contorni(), t.segna("contorni");
+            fumi.disegna(p), t.segna("fumi");
+        });
+    }
     {   // il cielo pieno di fumo: ottanta scoppi di ogni età, e uno a venti metri
         Fumi fumi(1);
         const V3 o{0, 0, 1800};

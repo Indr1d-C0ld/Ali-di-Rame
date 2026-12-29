@@ -1,11 +1,13 @@
 // Fumi, fiamme, vapori, scoppi. Ogni sbuffo è un grumo di rumore illuminato dal sole: nessuno è uguale a un altro.
 
 #include <algorithm>
+#include <tuple>
 
 #include "grafica/figura.hpp"
 #include "grafica/pittore.hpp"
 #include "grafica/rumore.hpp"
 #include "nucleo/rilievo.hpp"
+#include "fili.hpp"
 
 namespace kots {
 
@@ -57,24 +59,55 @@ void Fumi::emetti(const Velivolo& v, double dt) {
             s.push_back({o + V3{0, 0, 0.2}, V3{std::cos(a), std::sin(a), 0} * caso_.uniforme(0.6, 2.6 * g) + V3{0, 0, caso_.uniforme(0.5, 0.8 + 1.6 * g)} + V3{v.vel.x, v.vel.y, 0} * 0.12, -caso_.uniforme(0.0, 0.05), caso_.uniforme(1.8, 3.0 + 1.8 * g), 0.25 + 0.2 * g, caso_.uniforme(0.7, 1.3) * (0.6 + g), 0.62, acqua ? Fumo::bianco : Fumo::polvere, id()});
         }
     }
-    if (const double kg = v.vampata - te.vampata; kg > 0.1) {   // la benzina che l'urto nebulizza prende tutta insieme: grande quanto quella che c'era, sale e si fa nera
+    if (const double kg = v.vampata - te.vampata; kg > 0.1) {   // la benzina che brucia tutta insieme: volute che da fuoco si fanno fumo. In volo il vento se le porta dietro, a terra salgono
         te.vampata = v.vampata;
-        const double g = std::clamp(std::cbrt(kg / 15), 0.25, 1.4);
-        const V3 o{v.dove_vampa.x, v.dove_vampa.y, std::max(0.4 * g, v.dove_vampa.z)};
-        for (int i = 4 + static_cast<int>(42 * g * g); i-- > 0;) {
-            const double a = caso_.uniforme(0, 2 * PI), k = caso_.uniforme(0.5, 5.5) * g;
-            s.push_back({o + V3{std::cos(a), std::sin(a), 0} * caso_.uniforme(0, 1.6 * g), V3{std::cos(a) * k, std::sin(a) * k, caso_.uniforme(2, 9) * g}, -caso_.uniforme(0.0, 0.12), caso_.uniforme(0.5, 1.3), 0.45 * g, caso_.uniforme(1.0, 2.1) * g, 1.0, Fumo::fiamma, id()});
+        const double g = std::clamp(std::cbrt(kg / 12), 0.30, 1.5);
+        const bool alta = !v.a_terra;
+        const V3 o{v.dove_vampa.x, v.dove_vampa.y, alta ? v.dove_vampa.z : std::max(0.4 * g, v.dove_vampa.z)}, corre = v.vel * (alta ? 0.72 : 0.12);
+        s.push_back({o, v.vel * (alta ? 0.9 : 0.1), 0, 0.07, 0.8 * g, 2.0 * g, 1.0, Fumo::vampa, id()});
+        for (int i = 14 + static_cast<int>(46 * g * g); i-- > 0;) {
+            const V3 d = a_caso(caso_), w{d.x, d.y, alta ? d.z : std::abs(d.z)};
+            const double via = std::cbrt(caso_.uniforme());
+            s.push_back({o + w * (0.9 * g * via), corre * caso_.uniforme(0.75, 1.1) + w * (caso_.uniforme(4, 11) * g * via) + V3{0, 0, alta ? 1.0 : caso_.uniforme(1.5, 6) * g}, -caso_.uniforme(0.0, 0.10), caso_.uniforme(1.4, 3.4) * std::sqrt(g), 0.35 * g, caso_.uniforme(1.0, 2.0) * g, 1.0, Fumo::rogo, id(), alta ? 0.6 : caso_.uniforme(1.5, 3.5)});
         }
-        for (int i = 2 + static_cast<int>(14 * g); i-- > 0;) s.push_back({o + V3{caso_.uniforme(-1, 1), caso_.uniforme(-1, 1), 1.2} * g, V3{caso_.uniforme(-1, 1), caso_.uniforme(-1, 1), caso_.uniforme(3, 7)} * g, -caso_.uniforme(0.4, 0.9), caso_.uniforme(5, 10), 0.7 * g, caso_.uniforme(2.2, 4.0) * g, 0.95, Fumo::nero, id()});
+        for (int i = 6 + static_cast<int>(16 * g); i-- > 0;) {      // spruzzi di benzina accesa, che cadono
+            const V3 d = a_caso(caso_);
+            s.push_back({o + d * (0.5 * g), corre + d * caso_.uniforme(6, 17) + V3{0, 0, 3}, 0, caso_.uniforme(0.6, 1.7), 0.05, 0.03, 1.0, Fumo::scintilla, id()});
+        }
     }
-    for (const auto& p : v.parti) {
+    // Il fuoco addosso. L'aria tira le lingue verso la coda; a terra, ferme, salgono. Ogni focolaio respira per conto suo
+    const double corsa = norma(v.vel), fermo = 1 - liscio(5, 22, corsa);
+    double brucia = 0;
+    for (std::size_t i = 0; i < v.parti.size(); ++i) {
+        const auto& p = v.parti[i];
         if (!p.attiva || p.fuoco < 0.05) continue;
-        const double g = std::clamp(norma(p.semi), 0.3, 1.2);
-        auto dove = [&] { return v.in_mondo(p.cg + p.ax * (p.semi.x * caso_.uniforme(-0.9, 0.9)) + p.ay * (p.semi.y * caso_.uniforme(-0.9, 0.9)) + p.az * (p.semi.z * caso_.uniforme(-0.5, 1.0))); };
-        for (int i = quante(120 * p.fuoco * g); i-- > 0;)   // lingue: piccole, tante, stirate dal vento
-            s.push_back({dove(), v.vel * caso_.uniforme(0.80, 0.96) + V3{0, 0, 1.5}, 0, caso_.uniforme(0.10, 0.30), 0.06 + 0.07 * g, 0.16 + 0.22 * g * p.fuoco, 1.0, Fumo::fiamma, id()});
-        for (int i = quante(16 * p.fuoco * g); i-- > 0;)
-            s.push_back({dove(), v.vel * caso_.uniforme(0.25, 0.5) + V3{0, 0, 2.0}, -caso_.uniforme(0.05, 0.20), caso_.uniforme(3.5, 7.5), 0.35, caso_.uniforme(1.5, 3.0) * g, 0.95, Fumo::nero, id()});
+        const double g = std::clamp(norma(p.semi), 0.3, 1.2), respiro = 0.70 + 0.55 * trama(v.tempo * 5.5 + static_cast<double>(i) * 3.7, static_cast<double>(i) * 1.3, 641, 2), forza = p.fuoco * g * respiro;
+        brucia += p.fuoco * g;
+        const auto dove = [&] { return v.in_mondo(p.cg + p.ax * (p.semi.x * caso_.uniforme(-0.95, 0.6)) + p.ay * (p.semi.y * caso_.uniforme(-0.9, 0.9)) + p.az * (p.semi.z * caso_.uniforme(-0.6, 1.0))); };
+        for (int k = quante(misto(185, 105, fermo) * forza); k-- > 0;) {
+            const V3 resta = v.vel * -caso_.uniforme(0.22, 0.62) + a_caso(caso_) * (1.2 + 0.03 * corsa) + V3{0, 0, misto(1.0, caso_.uniforme(2.2, 5.5), fermo)};      // quanto resta indietro rispetto all'aereo
+            const double nato = caso_.uniforme(0, dt), vita = misto(caso_.uniforme(0.10, 0.30), caso_.uniforme(0.30, 0.85), fermo) * (0.7 + 0.5 * p.fuoco);
+            s.push_back({dove() + resta * nato, v.vel + resta, nato, vita, (0.05 + 0.07 * g * p.fuoco) * misto(1.0, 1.4, fermo), (0.10 + 0.17 * g * p.fuoco) * misto(1.0, 1.5, fermo), 1.0, Fumo::fiamma, id(), 0, resta});
+        }
+        if (caso_.uniforme() < 5 * forza * dt)      // brandelli di tela accesi
+            s.push_back({dove(), v.vel * caso_.uniforme(0.4, 0.8) + a_caso(caso_) * 2.0, 0, caso_.uniforme(0.4, 1.5), 0.035, 0.02, 1.0, Fumo::scintilla, id()});
+    }
+    if (brucia > 0.05) {   // la scia: tanti sbuffi per metro di strada, non al secondo, così resta un nastro solo e non una fila di palle
+        const double grossa = std::min(1.0, std::sqrt(brucia / 3.5)), al_metro = 1.3 + 1.3 * grossa, tutti = (corsa * al_metro + 13 * grossa * fermo) * dt;
+        double scelta = 0;
+        for (int k = quante(tutti / dt); k-- > 0;) {
+            const Parte* da = nullptr;
+            scelta = caso_.uniforme() * brucia;
+            for (const auto& p : v.parti)
+                if (p.attiva && p.fuoco >= 0.05 && (da = &p, scelta -= p.fuoco * std::clamp(norma(p.semi), 0.3, 1.2)) <= 0) break;
+            if (!da) break;
+            const double nato = caso_.uniforme(0, dt), dietro = misto(caso_.uniforme(0.09, 0.20), caso_.uniforme(0.15, 0.45), fermo);
+            const V3 resta = v.vel * -caso_.uniforme(0.55, 0.75) + a_caso(caso_) * 1.8 + V3{0, 0, misto(0.6, 3.2, fermo)};
+            s.push_back({v.in_mondo(da->cg) + resta * nato + a_caso(caso_) * (0.45 * grossa), v.vel + resta, nato - dietro, caso_.uniforme(6.0, 13.0) * (0.55 + 0.45 * grossa), 0.35 + 0.35 * grossa, caso_.uniforme(1.5, 3.2) * (0.45 + 0.65 * grossa), 0.36 + 0.20 * grossa, Fumo::nero, id(), misto(0.3, 1.6, fermo)});
+        }
+        if (v.fumo_benzina > 0.01)                  // la benzina che cola accesa
+            for (int k = quante(std::min(26.0, 90 * v.fumo_benzina)); k-- > 0;)
+                s.push_back({v.in_mondo(v.serbatoi.empty() ? V3{} : v.parti[static_cast<std::size_t>(v.serbatoi[0].parte)].cg + V3{-0.3, caso_.uniforme(-0.25, 0.25), -0.4}), v.vel * caso_.uniforme(0.55, 0.9) + a_caso(caso_) * 1.2, 0, caso_.uniforme(0.3, 0.9), 0.030, 0.018, 1.0, Fumo::scintilla, id()});
     }
     if (v.fumo_benzina > 0.003 && v.fuoco_massimo() < 0.2)
         for (int i = quante(std::min(50.0, 700 * v.fumo_benzina)); i-- > 0;)
@@ -374,7 +407,7 @@ void Fumi::avanza(double dt, V3 vento, const Meteo* m) {
     for (auto& a : s) {
         a.eta += dt;
         const bool pesante = a.tipo == Fumo::terra || a.tipo == Fumo::spuma || a.tipo == Fumo::torbida || a.tipo == Fumo::melma || a.tipo == Fumo::scheggia || a.tipo == Fumo::goccia || a.tipo == Fumo::scintilla || a.tipo == Fumo::bossolo || a.tipo == Fumo::sangue;
-        const double k = a.tipo == Fumo::bossolo ? 0.35 : a.tipo == Fumo::fiamma ? 1.5 : pesante ? 0.7 : a.tipo == Fumo::tela ? 2.6 : 1.9;
+        const double k = a.tipo == Fumo::bossolo ? 0.35 : a.tipo == Fumo::fiamma ? 1.5 : a.tipo == Fumo::rogo ? 2.4 : pesante ? 0.7 : a.tipo == Fumo::tela ? 2.6 : 1.9;
         a.v += (vento - a.v) * std::min(1.0, k * dt), a.p += a.v * dt;
         if (a.tipo == Fumo::nero) a.p.z += 0.5 * dt;
         if (a.sale > 0 && a.eta > 0) a.p.z += a.sale * std::exp(-a.eta / 45) * dt;
@@ -488,47 +521,46 @@ void Fumi::disegna(Pittore& p) const {
     Tela& t = p.tela();
     const V3 sc = p.occhio().q.inversa(p.sole());   // il sole visto dalla camera
     const double lx = -sc.y, ly = -sc.z;
-    for (const auto& e : via) {
-        if (e.n) {
-            e.n->disegna(p);
-            continue;
-        }
-        const Sbuffo& a = *e.s;
-        if (a.eta < 0) continue;   // non ancora nato: il fumo nero si forma dietro la fiamma
-        // le lingue di fuoco si allungano nel verso in cui l'aria le porta
-        double sx1 = 1, sy1 = 0, stira = 1;
-        const bool getto = a.tipo == Fumo::terra || a.tipo == Fumo::spuma || a.tipo == Fumo::torbida || a.tipo == Fumo::melma;
-        if (getto || a.tipo == Fumo::fiamma || a.tipo == Fumo::sangue || a.tipo == Fumo::scheggia || a.tipo == Fumo::scintilla || a.tipo == Fumo::olio || a.tipo == Fumo::bossolo || a.tipo == Fumo::bossolo_ottone || a.tipo == Fumo::maglia) {
-            double x2, y2, z2;
-            if (p.occhio().proietta(a.p - a.v * 0.02, x2, y2, z2)) {
-                const double l = std::hypot(x2 - e.x, y2 - e.y);
-                if (l > 0.5) sx1 = (x2 - e.x) / l, sy1 = (y2 - e.y) / l, stira = getto ? 1 + 0.16 * std::min(12.0, norma(a.v)) : a.tipo == Fumo::olio ? 5.0 : a.tipo == Fumo::sangue ? 3.2 : 2.6;
-                if (a.tipo == Fumo::scheggia || a.tipo == Fumo::bossolo || a.tipo == Fumo::bossolo_ottone || a.tipo == Fumo::maglia) {   // un trucciolo gira su sé stesso
-                    const double g = a.eta * 31 + a.seme % 7;
-                    sx1 = std::cos(g), sy1 = std::sin(g), stira = 2.2;
-                }
-            }
-        }
-        const double k = std::max(0.0, a.eta / a.vita), r = (a.r0 + (a.r1 - a.r0) * (1 - std::exp(-3.2 * k)) / 0.96) * p.occhio().f / e.z;
-        if (r > 1200) continue;
-        double denso = a.denso * (a.tipo == Fumo::fiamma ? 1.0 - 0.6 * k : std::min(1.0, 1.35 * (1 - k)));
-        const double m = r * stira + 1;
-        const int x0 = std::max(0, static_cast<int>(e.x - m)), x1 = std::min(t.larghezza() - 1, static_cast<int>(e.x + m)), y0 = std::max(0, static_cast<int>(e.y - m)), y1 = std::min(t.altezza() - 1, static_cast<int>(e.y + m));
-        const double sx = (a.seme % 977) * 0.37, sy = (a.seme % 1409) * 0.23, passo = r > 0.8 ? 1 / r : 1.0;
-        const int ott = r > 24 ? 4 : r > 8 ? 3 : 2;
-        for (int y = y0; y <= y1; ++y)
-            for (int x = x0; x <= x1; ++x) {
-                if (e.z > static_cast<double>(p.prof(x, y)) + 0.2) continue;
-                const double a1 = (x + 0.5 - e.x) * passo, b1 = (y + 0.5 - e.y) * passo, lungo = a1 * sx1 + b1 * sy1, u = lungo / (lungo < 0 ? 1.0 : stira), v = -a1 * sy1 + b1 * sx1, d = u * u + v * v;
+    // Uno sbuffo pronto da stendere: tutto ciò che non cambia da un punto all'altro
+    struct Pronto { const Sbuffo* s; double x, y, z, k, denso, sx1, sy1, stira, testa, sx, sy, passo; int ott, x0, x1, y0, y1; };
+    static thread_local std::vector<Pronto> deposito;
+    auto& mano = deposito;      // per nome: dentro una fetta, un altro filo vedrebbe il suo, vuoto
+    mano.clear();
+    const auto stendi = [&](const Pronto& q, int da, int fino, std::uint8_t* presi) {      // solo le righe [da, fino); presi: i punti già coperti da uno sbuffo più vicino
+        const Sbuffo& a = *q.s;
+        const auto [k, denso, sx1, sy1, stira, sx, sy, passo] = std::tuple{q.k, q.denso, q.sx1, q.sy1, q.stira, q.sx, q.sy, q.passo};
+        const int ott = q.ott, L = t.larghezza();
+        for (int y = std::max(da, q.y0), alto = std::min(fino - 1, q.y1); y <= alto; ++y)
+            for (int x = q.x0; x <= q.x1; ++x) {
+                std::uint8_t* const preso = presi ? presi + (y - da) * L + x : nullptr;
+                if (preso && *preso) continue;
+                if (q.z > static_cast<double>(p.prof(x, y)) + 0.2) continue;
+                const double a1 = (x + 0.5 - q.x) * passo, b1 = (y + 0.5 - q.y) * passo, lungo = a1 * sx1 + b1 * sy1, u = lungo / (lungo < 0 ? q.testa : stira), v = -a1 * sy1 + b1 * sx1, d = u * u + v * v;
                 if (d > 1) continue;
-                const double n = trama(u * 1.9 + sx, v * 1.9 + sy + (a.tipo == Fumo::fiamma ? a.eta * 5 : 0.0), a.seme & 1023u, ott);
-                const double alfa = denso * (1.55 * (1 - d) + 1.5 * (n - 0.55));
+                if (a.tipo == Fumo::fiamma) {      // una lingua: chiara e tonda dove nasce; andando via si affila da tutte e due le parti, si buca e si fa rossa
+                    const double punta = std::max(0.0, u), testa = std::max(0.0, -u), fresca = std::max(0.0, 1 - 3.0 * k), stretta = v / (1 - 0.62 * punta - 0.62 * (1 - fresca) * testa), dd = u * u + stretta * stretta;
+                    if (dd > 1) continue;
+                    const double n = trama(u * 1.5 * std::sqrt(stira) + sx - a.eta * 9, v * 2.4 + sy, a.seme & 1023u, ott), alfa = denso * (1.55 * (1 - dd) + 2.2 * (n - 0.52) - 0.35 * punta - 0.45 * (1 - fresca) * testa);
+                    if (alfa <= 0.10 || alfa * 1.15 < retino(x, y)) continue;
+                    if (preso) *preso = 1;
+                    const double caldo = 1.05 - 0.68 * std::sqrt(k) - 0.30 * punta - 0.30 * stretta * stretta + 0.70 * (n - 0.5);
+                    *(t.riga(y) + x) = FUOCO.in(static_cast<int>(std::floor(caldo * FUOCO.gradini + (retino(x + 1, y + 3) - 0.5) * 0.8)));
+                    continue;
+                }
+                const double n = trama(u * 1.9 + sx, v * 1.9 + sy + (a.tipo == Fumo::rogo ? a.eta * 0.9 : 0.0), a.seme & 1023u, ott);
+                const double alfa = denso * (1.55 * (1 - d) + (a.tipo == Fumo::nero ? 2.6 * (n - 0.50) : 1.5 * (n - 0.55)));
                 if (alfa <= 0.10 || alfa * 1.15 < retino(x, y)) continue;
+                if (preso) *preso = 1;
                 std::uint8_t& c = *(t.riga(y) + x);
                 const double luce = 0.5 + 0.38 * (u * lx + v * ly) / std::sqrt(0.35 + d) + 1.15 * (n - 0.5);
-                auto metti = [&](Rampa q, double l) { c = q.in(static_cast<int>(std::floor(l * q.gradini + (retino(x + 1, y + 3) - 0.5) * 0.8))); };
+                auto metti = [&](Rampa m, double l) { c = m.in(static_cast<int>(std::floor(l * m.gradini + (retino(x + 1, y + 3) - 0.5) * 0.8))); };
                 switch (a.tipo) {
-                    case Fumo::nero: metti(FUMO, 0.05 + 0.30 * luce + 0.16 * k); break;
+                    case Fumo::nero: metti(FUMO, 0.04 + 0.30 * luce + 0.24 * k); break;
+                    case Fumo::rogo: {      // dentro ancora fiamma, fuori già fuliggine: i buchi del rumore si raffreddano per primi
+                        const double caldo = 1.18 - 2.3 * k + 1.5 * (n - 0.5) - 0.30 * d;
+                        if (caldo > 0.24) metti(FUOCO, std::min(0.98, caldo)); else metti(FUMO, 0.03 + 0.26 * luce + 0.18 * k);
+                        break;
+                    }
                     case Fumo::grigio: metti(FUMO, 0.32 + 0.42 * luce); break;
                     case Fumo::bianco: case Fumo::benzina: metti(NUBE, 0.42 + 0.60 * luce); break;
                     case Fumo::scoppio_nero: metti(FUMO, 0.03 + 0.34 * luce + 0.20 * k); break;
@@ -550,10 +582,57 @@ void Fumi::disegna(Pittore& p) const {
                     case Fumo::polvere: metti(CAMPO, 0.42 + 0.46 * luce); break;
                     case Fumo::vampa: c = d < 0.30 ? VAMPA.in(static_cast<int>(3.9 * (1 - d * 2.2))) : FUOCO.in(static_cast<int>(11.5 - 7 * (d - 0.30) + 2 * (n - 0.5))); break;
                     case Fumo::lampo: c = VAMPA.in(static_cast<int>(3.6 * (1 - d))); break;
-                    case Fumo::fiamma: metti(FUOCO, 0.42 + 0.55 * (1 - d) * (1 - 0.5 * k) + 0.55 * (n - 0.45) - 0.28 * k); break;
+                    case Fumo::fiamma: break;       // già fatta
                 }
             }
+    };
+    const auto cala = [&] {      // dal più vicino al più lontano, saltando il coperto: la stessa immagine, e il fumo fitto costa quanto quello rado
+        if (mano.empty()) return;
+        int su = t.altezza(), giu = 0;
+        double area = 0;
+        for (const auto& q : mano) su = std::min(su, q.y0), giu = std::max(giu, q.y1 + 1), area += static_cast<double>(q.x1 - q.x0 + 1) * (q.y1 - q.y0 + 1);
+        if (area < 400) for (const auto& q : mano) stendi(q, q.y0, q.y1 + 1, nullptr);
+        else a_fette(giu - su, area < 6000 ? giu - su : 12, [&](int da, int fino) {
+            static thread_local std::vector<std::uint8_t> presi;
+            presi.assign(static_cast<std::size_t>((fino - da) * t.larghezza()), 0);
+            for (std::size_t i = mano.size(); i-- > 0;) stendi(mano[i], su + da, su + fino, presi.data());
+        });
+        mano.clear();
+    };
+    for (const auto& e : via) {
+        if (e.n) {
+            cala(), e.n->disegna(p);
+            continue;
+        }
+        const Sbuffo& a = *e.s;
+        if (a.eta < 0) continue;   // non ancora nato: il fumo nero si forma dietro la fiamma
+        // le lingue di fuoco si allungano nel verso in cui l'aria le porta
+        double sx1 = 1, sy1 = 0, stira = 1;
+        const bool getto = a.tipo == Fumo::terra || a.tipo == Fumo::spuma || a.tipo == Fumo::torbida || a.tipo == Fumo::melma;
+        if (getto || a.tipo == Fumo::fiamma || a.tipo == Fumo::sangue || a.tipo == Fumo::scheggia || a.tipo == Fumo::scintilla || a.tipo == Fumo::olio || a.tipo == Fumo::bossolo || a.tipo == Fumo::bossolo_ottone || a.tipo == Fumo::maglia) {
+            double x2, y2, z2;
+            const bool lingua = a.tipo == Fumo::fiamma && punto(a.tira, a.tira) > 0;
+            const V3 verso = lingua ? a.tira : a.tipo == Fumo::fiamma ? a.v : a.v * -1;      // la punta di una fiamma sta dove la porta l'aria; una goccia o una zolla si lascia dietro la coda
+            if (p.occhio().proietta(a.p + verso * 0.02, x2, y2, z2)) {
+                const double l = std::hypot(x2 - e.x, y2 - e.y);
+                if (l > 0.5) sx1 = (x2 - e.x) / l, sy1 = (y2 - e.y) / l, stira = getto ? 1 + 0.16 * std::min(12.0, norma(a.v)) : a.tipo == Fumo::olio ? 5.0 : a.tipo == Fumo::sangue ? 3.2 : lingua ? std::min(1.7 + 0.24 * norma(a.tira), 7.5) : 2.6;
+                if (a.tipo == Fumo::scheggia || a.tipo == Fumo::bossolo || a.tipo == Fumo::bossolo_ottone || a.tipo == Fumo::maglia) {   // un trucciolo gira su sé stesso
+                    const double g = a.eta * 31 + a.seme % 7;
+                    sx1 = std::cos(g), sy1 = std::sin(g), stira = 2.2;
+                }
+            }
+        }
+        const double k = std::max(0.0, a.eta / a.vita), r = (a.r0 + (a.r1 - a.r0) * (1 - std::exp(-3.2 * k)) / 0.96) * p.occhio().f / e.z;
+        if (r > 1200) continue;
+        double denso = a.denso * (a.tipo == Fumo::fiamma ? 1.0 - 0.6 * k : std::min(1.0, (a.tipo == Fumo::rogo ? 2.2 : 1.35) * (1 - k)));
+        const double testa = a.tipo == Fumo::fiamma ? 1 + (stira - 1) * std::min(0.7, 1.6 * k) : 1.0;      // staccata da chi brucia, non ha più un davanti tondo
+        const double m = r * testa + 1, ax = sx1 * r * stira, ay = sy1 * r * stira;      // il riquadro segue la lingua: un quadrato lungo quanto lei sarebbe quasi tutto vuoto
+        const int x0 = std::max(0, static_cast<int>(e.x + std::min(0.0, ax) - m)), x1 = std::min(t.larghezza() - 1, static_cast<int>(e.x + std::max(0.0, ax) + m)), y0 = std::max(0, static_cast<int>(e.y + std::min(0.0, ay) - m)), y1 = std::min(t.altezza() - 1, static_cast<int>(e.y + std::max(0.0, ay) + m));
+        const double sx = (a.seme % 977) * 0.37, sy = (a.seme % 1409) * 0.23, passo = r > 0.8 ? 1 / r : 1.0;
+        const int ott = r > 24 ? 4 : r > 8 ? 3 : 2;
+        if (x0 <= x1 && y0 <= y1) mano.push_back({&a, e.x, e.y, e.z, k, denso, sx1, sy1, stira, testa, sx, sy, passo, ott, x0, x1, y0, y1});
     }
+    cala();
 }
 
 }  // namespace kots

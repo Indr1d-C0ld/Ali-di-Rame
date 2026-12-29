@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cstring>
 #include <set>
+#include <tuple>
 
 #include "../app/volo.hpp"
 #include "grafica/corpo_cabina.hpp"
@@ -332,3 +333,29 @@ TEST_CASE("cabina: guanti, maniche e dita restano attaccati: Phönix, barra a si
 TEST_CASE("cabina: guanti, maniche e dita restano attaccati: Camel, barra a destra") { attaccati("sopwith_camel", 1); }
 TEST_CASE("cabina: guanti, maniche e dita restano attaccati: Camel, barra a sinistra") { attaccati("sopwith_camel", -1); }
 TEST_CASE("cabina: guanti, maniche e dita restano attaccati: Phönix, barra a destra") { attaccati("phonix_d1", 1); }
+
+TEST_CASE("fiamme: larghe dove nascono, a punta sottovento; in volo verso la coda, a terra verso l'alto") {
+    for (const auto& [v, tira, giu] : {std::tuple{V3{10, 0, 0}, V3{-30, 0, 0}, false}, std::tuple{V3{0, 0, 4}, V3{}, true}}) {      // chi vola verso destra; un fuoco a terra
+        double base = 0, punta = 0, dalla_base = 0, dalla_punta = 0;
+        for (std::uint32_t seme = 1; seme <= 24; ++seme) {
+            Foto f;
+            f.t.riempi(0), f.p.comincia(Occhio::guarda({0, -10, 900}, {0, 0, 900}), LUCE);
+            Fumi fumi(1);
+            fumi.s.push_back({{0, 0, 900}, v, 0.05, 0.5, 0.5, 0.6, 1.0, Fumo::fiamma, seme * 7919u, 0, tira});
+            fumi.disegna(f.p);
+            for (int y = 0; y < ALTEZZA_TELA; ++y)
+                for (int x = 0; x < LARGHEZZA_TELA; ++x) {
+                    if (!f.t.riga(y)[x]) continue;
+                    const double lungo = giu ? ALTEZZA_TELA / 2.0 - y : LARGHEZZA_TELA / 2.0 - x, largo = std::abs(giu ? x - LARGHEZZA_TELA / 2.0 : y - ALTEZZA_TELA / 2.0);      // lungo: quanto sottovento
+                    if (lungo > 0) punta = std::max(punta, lungo); else base = std::max(base, -lungo);
+                    if (std::abs(lungo) < 12) dalla_base = std::max(dalla_base, largo);
+                    if (lungo > 60) dalla_punta = std::max(dalla_punta, largo);
+                }
+        }
+        CAPTURE(giu);
+        CAPTURE(base);
+        CAPTURE(punta);
+        CHECK(punta > 1.8 * base);
+        CHECK(dalla_punta < dalla_base);
+    }
+}

@@ -16,6 +16,8 @@ void Velivolo::fiamme(double dt, Ambiente& a) {
     if (!brucia) return;
     const double lato = std::sin(beta) * velocita, fila = liscio(20, 60, velocita);
     const double riparo = 1 - 0.75 * liscio(2, 7, std::abs(lato));   // scivolando d'ala la fiamma esce di fianco
+    for (std::size_t k = 0; k < serbatoi.size(); ++k)
+        if (parti[S(serbatoi[k].parte)].attiva && parti[S(serbatoi[k].parte)].fuoco > 0.1) cuoce(k, dt, a);
     static thread_local std::vector<double> cresce;
     cresce.assign(parti.size(), 0.0);
     for (std::size_t i = 0; i < parti.size(); ++i) {
@@ -34,7 +36,7 @@ void Velivolo::fiamme(double dt, Ambiente& a) {
         p.fuoco = std::clamp(p.fuoco + dt * ((esca - 0.30) * 0.45 + soffio * 0.4), 0.0, 1.0);
         p.bruciato = std::min(1.0, p.bruciato + dt * p.fuoco * (tela ? 0.030 : p.tipo == Tipo::serbatoio ? 0.045 : 0.012));
         p.tela = std::max(0.0, p.tela - dt * p.fuoco * 0.22 * (1 - 0.4 * bagnato));
-        if (p.tipo != Tipo::motore && p.tipo != Tipo::corpo) p.sano = std::max(0.0, std::min(p.sano, 1.05 - p.bruciato * 1.25));
+        if (p.tipo != Tipo::motore && p.tipo != Tipo::corpo && p.tipo != Tipo::serbatoio) p.sano = std::max(0.0, std::min(p.sano, 1.05 - p.bruciato * 1.25));
         for (std::size_t j = 0; j < parti.size(); ++j) {   // a contatto e sottovento
             const auto& r = parti[j];
             if (j == i || !r.attiva || r.tipo == Tipo::corpo) continue;

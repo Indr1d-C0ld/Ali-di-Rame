@@ -411,8 +411,9 @@ TEST_CASE("un colpo che passa il velivolo prosegue piu lento, e puo trovare chi 
 
 TEST_CASE("scivolare d'ala allontana le fiamme dal pilota") {
     double ust[2]{};
-    for (int k = 0; k < 2; ++k) {
-        Scena s(4);
+    for (int n = 0; n < 16; ++n) {             // otto volte ciascuno: il fuoco che raggiunge l'abitacolo è un caso
+        const int k = n % 2;
+        Scena s(static_cast<std::uint64_t>(4 + n / 2));
         s.metti(Velivolo::costruisci(leggi("hanriot_hd1"), 3), {0, 0, 2500}, 0, 42);
         auto& v = s.corpi[0];
         v.incendia(v.serbatoi[0].parte, 0.5);
@@ -422,10 +423,10 @@ TEST_CASE("scivolare d'ala allontana le fiamme dal pilota") {
             q.corpi[0].comandi = p.comanda(q.corpi[0]);
             if (k == 1) q.corpi[0].comandi.imbardata = -1.0;   // ala destra giù, piede sinistro
         });
-        ust[k] = v.pilota.ustioni;
+        ust[k] += v.pilota.ustioni / 8;
     }
     CHECK(ust[0] > 0.02);
-    CHECK(ust[1] < 0.8 * ust[0]);
+    CHECK(ust[1] < 0.5 * ust[0]);
 }
 
 TEST_CASE("le ferite tolgono cio che devono") {

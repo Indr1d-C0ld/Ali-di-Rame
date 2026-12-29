@@ -149,7 +149,9 @@ void Velivolo::vive(Pilota& u, int torace, const char* chi, double dt, Ambiente&
     u.urto_max = 0;
     if (x < 12) return;
     const double schiaccia = parti[S(id.abitacolo)].attiva ? parti[S(id.abitacolo)].corsa_schiacciata : 0.3;
-    const double g2 = x * (1 + 2.5 * schiaccia);
+    // c'è chi esce sulle sue gambe da un rottame e chi muore in un atterraggio storto: come è preso, dove batte, quanto è robusto [S: uno su tre sta oltre un quarto in più o in meno]
+    if (u.tempra <= 0) u.tempra = std::exp(0.5 * (a.caso->uniforme(-1, 1) + a.caso->uniforme(-1, 1) + a.caso->uniforme(-1, 1)) * 0.5);
+    const double g2 = x * (1 + 2.5 * schiaccia) / u.tempra;
     if (g2 > 75) return muore("l'urto");
     if (g2 > 28) {
         sbatte(u, g2, *a.caso);

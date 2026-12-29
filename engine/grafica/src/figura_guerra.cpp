@@ -424,7 +424,7 @@ void Fumi::emetti(const Razzo& r, double dt) {
                      c.uniforme() < 0.80 ? Fumo::bianco : Fumo::cordite, id()});
     }
     if (spinge)
-        for (int i = 0; i < 4; ++i) s.push_back({fuoco - r.d * (0.10 + 0.17 * i), r.v * 0.93 - r.d * 9.0, 0, c.uniforme(0.03, 0.06), 0.085 - 0.012 * i, 0.12 - 0.02 * i, 1.0, i < 2 ? Fumo::vampa : Fumo::fiamma, id()});
+        for (int i = 0; i < 4; ++i) s.push_back({fuoco - r.d * (0.10 + 0.17 * i), r.v * 0.93 - r.d * 9.0, 0, c.uniforme(0.03, 0.06), 0.085 - 0.012 * i, 0.12 - 0.02 * i, 1.0, i < 2 ? Fumo::vampa : Fumo::fiamma, id(), 0, r.d * -9.0});
     for (int i = c.uniforme() < 0.9 * k ? (spinge ? 3 : 1) : 0; i-- > 0;)
         s.push_back({fuoco, r.v * 0.55 - r.d * c.uniforme(4, 20) + V3{c.uniforme(-5, 5), c.uniforme(-5, 5), c.uniforme(-4, 5)}, 0, c.uniforme(0.25, 0.75), 0.022, 0.012, 1.0, Fumo::scintilla, id()});
 }

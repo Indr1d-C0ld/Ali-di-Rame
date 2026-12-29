@@ -79,7 +79,8 @@ These are the defaults. You can change them under `F10`, page *Tastiera*.
 - **Spin recovery:** throttle off, full rudder against the spin, stick slightly forward. When it stops, centre the rudder and pull out gently.
 - **Against two-seaters** stay behind and below, where the observer can't fire without hitting his own tail.
 - **Flak:** change something every ten seconds, whether heading, height or speed.
-- **Fire:** ignition off, sideslip, land at once.
+- **Fire:** ignition off, sideslip, land at once. A burning tank can burst in under a minute, and a half-empty one goes sooner than a full one. The same goes for the aircraft you hit.
+- **Before a crash landing** switch the ignition off, and come in as flat as you can.
 - **Mountains** are solid. The altimeter counts from the plain, so on the Asiago plateau 1,000 metres can mean 100 under your wheels. Climb early, and keep to one side of a valley so you have room to turn.
 - **Dead engine:** nose down first. Every 100 metres of height is worth about 700 metres of ground.
 - **Hospitals** carry a red cross on the roof. They aren't targets.

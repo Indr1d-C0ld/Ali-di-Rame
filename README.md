@@ -13,16 +13,16 @@ Simulatore di volo della Grande Guerra sul **fronte italiano**, 1917–1918. C++
 
 ## Scaricare e installare
 
-Versione **2.4.1**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
+Versione **2.5.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
 
 | Sistema | File | Che cosa fare |
 |---|---|---|
-| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-2.4.1-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
-| Debian 13 e derivate, amd64 | `ali-di-rame_2.4.1_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
-| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-2.4.1-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
+| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-2.5.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
+| Debian 13 e derivate, amd64 | `ali-di-rame_2.5.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
+| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-2.5.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
 
 ```bash
-sudo apt install ./ali-di-rame_2.4.1_amd64.deb
+sudo apt install ./ali-di-rame_2.5.0_amd64.deb
 ```
 
 - Bastano tastiera e mouse; joystick e gamepad si configurano con F2. La rete non serve mai.
@@ -74,6 +74,8 @@ sudo apt install ./ali-di-rame_2.4.1_amd64.deb
 - **Un pezzo solo per tutto**: lo stesso pezzo pesa, porta, resiste, si colpisce, si rompe e si disegna. Se un giunto cede, ciò che regge diventa un rottame che vola con la stessa fisica.
 - **Balistica**: velocità, caduta, energia che resta, penetrazione, rimbalzi, inceppamenti. Contano materiale, spessore, angolo e tipo di munizione.
 - **Liquidi e fuoco**: olio, acqua e benzina hanno livello e pressione. Il fuoco nasce, cresce e passa ai pezzi vicini.
+- **Il serbatoio nel fuoco**: la benzina tiene fredda la lamiera, quindi quello pieno resiste e quello mezzo vuoto cede. Se era chiuso scoppia, in volo o mentre l'aereo cade; se era già crivellato si apre e versa benzina accesa. Acceso il fuoco al serbatoio, circa una caduta su quattro finisce con uno scoppio.
+- **Lo schianto**: il motore si pianta, la terra si ara, le ruote corrono via. L'incendio può arrivare subito, dopo qualche secondo o mai, e togliere il contatto prima dell'urto aiuta. Fra illesi e morti c'è una fascia larga di feriti.
 - **Il corpo del pilota**: testa, collo, torace, addome, braccia, mani, gambe, piedi. Un braccio ferito tira meno la barra.
 - **Atterraggi di fortuna**: senza ruota, senza carrello, con un'ala mozza, su prato, vigneto o trincee. A motore fermo anche i piloti automatici scelgono un campo a portata e ci planano.
 
@@ -236,10 +238,12 @@ sudo apt install ./ali-di-rame_2.4.1_amd64.deb
 | ![](docs/immagini/razzi_tubi.png) I razzi Le Prieur sui montanti dello SPAD VII | ![](docs/immagini/razzi_pallone.png) La salva, e il pallone che prende fuoco |
 | ![](docs/immagini/moschetto_mira.png) Finiti i nastri: il moschetto 91, dagli occhi dell'osservatore | ![](docs/immagini/moschetto_fuori.png) Lo stesso gesto da fuori, sul SAML |
 | ![](docs/immagini/cabina_olio.png) Tubo dell'olio reciso | ![](docs/immagini/cabina_occhiali.png) La mano lascia la manetta e pulisce gli occhiali |
-| ![](docs/immagini/duello.png) Nel mirino | ![](docs/immagini/fuoco_in_volo.png) Il fuoco sale verso l'abitacolo |
+| ![](docs/immagini/duello.png) Nel mirino | ![](docs/immagini/fuoco_in_volo.png) Il fuoco al serbatoio, e il vento che lo tira verso la coda |
 | ![](docs/immagini/rapporto.png) Il rapporto di volo | ![](docs/immagini/rapporto_telemetria.png) Le telemetrie |
-| ![](docs/immagini/cartoline.png) Le cartoline di un volo | ![](docs/immagini/schianto.png) A serbatoi pieni |
-| ![](docs/immagini/ala_persa.png) Tiranti tranciati: l'ala cede | ![](docs/immagini/incendio.png) Serbatoio in fiamme |
+| ![](docs/immagini/cartoline.png) Le cartoline di un volo | ![](docs/immagini/schianto.png) Dopo l'urto: i rottami bruciano dove si sono fermati |
+| ![](docs/immagini/ala_persa.png) Tiranti tranciati: l'ala cede | ![](docs/immagini/incendio.png) Pochi secondi dopo, brucia tutto |
+| ![](docs/immagini/scoppio.png) Il serbatoio scoppia in volo | ![](docs/immagini/scoppio_dopo.png) La palla di fuoco resta indietro, l'aereo brucia ancora |
+| ![](docs/immagini/spad_butta_fuoco.png) Lo SPAD XIII butta il serbatoio in fiamme | ![](docs/immagini/schianto_urto.png) L'urto, coi serbatoi pieni |
 | ![](docs/immagini/senza_carrello.png) Sulla pancia, senza carrello | ![](docs/immagini/crivellato.png) Tela strappata, benzina che cola |
 | ![](docs/immagini/contraerea.png) Shrapnel e granate | ![](docs/immagini/hanriot_sotto.png) L'Hanriot visto da sotto |
 | ![](docs/immagini/fiat_18bl.png) Fiat 18 BL | ![](docs/immagini/autocannone.png) Autocannone da 75/27 C.K. coi serventi |
@@ -433,11 +437,11 @@ engine/build/ali-di-rame --rapporto volo.volo
 | `engine/strumenti/enciclopedia/foto.py <originali> <cartella>` | dalle foto d'archivio alle stampe del libro, coi crediti (vuole Pillow) |
 | `engine/strumenti/enciclopedia/riprendi.py` | il contrario: dalle pagine corrette ai testi `.voci` |
 | `tools/suoni.py <spari> <colpi> data/suoni` | dalle riprese originali ai campioni del gioco (vuole numpy, scipy) |
-| `build/prove` | 533 prove automatiche (`engine/prove.sh`) |
+| `build/prove` | 540 prove automatiche (`engine/prove.sh`) |
 
 ## Quanto è vero
 
-I dati stanno in `data/`, in file TOML che si leggono e si cambiano. Ogni valore porta il segno **[F]** fonte, **[C]** calcolato, **[S]** stima dichiarata. Le fonti sono nei dossier: [aerei e contraerea](docs/ricerca/01_primi_due_caccia_e_flak.md), [mezzi e uomini](docs/ricerca/02_mezzi_di_terra_e_uomini.md), [danno, cabine e teatro](docs/ricerca/03_danno_cabine_rapporto.md), [suono](docs/ricerca/04_suono.md), [sortita](docs/ricerca/05_sortita.md), [balistica e materiali](docs/ricerca/07_balistica_materiali.md), [meteo](docs/ricerca/08_meteo.md), [assi, gradi, tattiche](docs/ricerca/09_assi_gradi_tattiche.md), [altri aerei ed equipaggi](docs/ricerca/10_aerei_equipaggi.md), [reparti](docs/ricerca/11_reparti_ricognizione_bombardamento.md), [il fronte vivo](docs/ricerca/12_fronte_vivo.md), [osservatore, lastre, retrovie](docs/ricerca/13_osservatore_lastre_retrovie.md), [notte e informatori](docs/ricerca/14_notte_informatori.md), [il Caproni](docs/ricerca/15_caproni.md), [Brandenburg notturno](docs/ricerca/16_brandenburg_notturno.md), [Aviatik D.I](docs/ricerca/17_aviatik_d1.md), [UFAG C.I](docs/ricerca/18_ufag_c1.md), [SPAD VII](docs/ricerca/19_spad7.md), [Phönix](docs/ricerca/20_phonix_d1.md), [assi e duelli](docs/ricerca/21_assi_e_duelli.md), [Sopwith Camel](docs/ricerca/22_sopwith_camel.md), [carriera e obiettivi](docs/ricerca/23_carriera_obiettivi.md), [armi e spari](docs/ricerca/24_armi_e_spari.md), [effetti a terra](docs/ricerca/25_effetti_a_terra.md), [carico e peso](docs/ricerca/26_carico_e_peso.md), [Phönix C.I](docs/ricerca/27_phonix_c1.md), [SPAD XIII](docs/ricerca/28_spad13.md), [che cosa manca al fronte](docs/ricerca/29_mezzi_mancanti.md), [armi personali e razzi](docs/ricerca/30_armi_personali_e_razzi.md), [Phönix D.II](docs/ricerca/31_phonix_d2.md), [ambulanze e ospedali](docs/ricerca/32_sanita.md), [Nieuport 11 e Ancillotto](docs/ricerca/33_nieuport11.md), [guerra a terra](docs/ricerca/34_guerra_a_terra.md), [comandi](docs/ricerca/35_comandi.md), [la linea che si muove](docs/ricerca/36_linea_mobile.md), [reparti tedeschi](docs/ricerca/46_reparti_tedeschi.md), [rilievo](docs/ricerca/47_rilievo.md), [passo, spari e lavori in corso](docs/ricerca/48_dopo_il_trailer.md), [crateri](docs/ricerca/49_crateri.md), [piloti, figure e segnali](docs/ricerca/50_piloti.md).
+I dati stanno in `data/`, in file TOML che si leggono e si cambiano. Ogni valore porta il segno **[F]** fonte, **[C]** calcolato, **[S]** stima dichiarata. Le fonti sono nei dossier: [aerei e contraerea](docs/ricerca/01_primi_due_caccia_e_flak.md), [mezzi e uomini](docs/ricerca/02_mezzi_di_terra_e_uomini.md), [danno, cabine e teatro](docs/ricerca/03_danno_cabine_rapporto.md), [suono](docs/ricerca/04_suono.md), [sortita](docs/ricerca/05_sortita.md), [balistica e materiali](docs/ricerca/07_balistica_materiali.md), [meteo](docs/ricerca/08_meteo.md), [assi, gradi, tattiche](docs/ricerca/09_assi_gradi_tattiche.md), [altri aerei ed equipaggi](docs/ricerca/10_aerei_equipaggi.md), [reparti](docs/ricerca/11_reparti_ricognizione_bombardamento.md), [il fronte vivo](docs/ricerca/12_fronte_vivo.md), [osservatore, lastre, retrovie](docs/ricerca/13_osservatore_lastre_retrovie.md), [notte e informatori](docs/ricerca/14_notte_informatori.md), [il Caproni](docs/ricerca/15_caproni.md), [Brandenburg notturno](docs/ricerca/16_brandenburg_notturno.md), [Aviatik D.I](docs/ricerca/17_aviatik_d1.md), [UFAG C.I](docs/ricerca/18_ufag_c1.md), [SPAD VII](docs/ricerca/19_spad7.md), [Phönix](docs/ricerca/20_phonix_d1.md), [assi e duelli](docs/ricerca/21_assi_e_duelli.md), [Sopwith Camel](docs/ricerca/22_sopwith_camel.md), [carriera e obiettivi](docs/ricerca/23_carriera_obiettivi.md), [armi e spari](docs/ricerca/24_armi_e_spari.md), [effetti a terra](docs/ricerca/25_effetti_a_terra.md), [carico e peso](docs/ricerca/26_carico_e_peso.md), [Phönix C.I](docs/ricerca/27_phonix_c1.md), [SPAD XIII](docs/ricerca/28_spad13.md), [che cosa manca al fronte](docs/ricerca/29_mezzi_mancanti.md), [armi personali e razzi](docs/ricerca/30_armi_personali_e_razzi.md), [Phönix D.II](docs/ricerca/31_phonix_d2.md), [ambulanze e ospedali](docs/ricerca/32_sanita.md), [Nieuport 11 e Ancillotto](docs/ricerca/33_nieuport11.md), [guerra a terra](docs/ricerca/34_guerra_a_terra.md), [comandi](docs/ricerca/35_comandi.md), [la linea che si muove](docs/ricerca/36_linea_mobile.md), [reparti tedeschi](docs/ricerca/46_reparti_tedeschi.md), [rilievo](docs/ricerca/47_rilievo.md), [passo, spari e lavori in corso](docs/ricerca/48_dopo_il_trailer.md), [crateri](docs/ricerca/49_crateri.md), [piloti, figure e segnali](docs/ricerca/50_piloti.md), [corpi e condotta a terra](docs/ricerca/51_corpi_e_condotta_a_terra.md), [nubi, agguati e acqua](docs/ricerca/52_nubi_agguati_e_acqua.md), [fuoco e schianti](docs/ricerca/53_fuoco_e_schianti.md).
 
 - **Tarati** sui dati storici: velocità massima, carichi di rottura, velocità di picchiata. Coincidono perché li imponiamo.
 - **Controllati**: massa, superficie e tempi di salita, entro il 15 %. Fa eccezione l'Aviatik, che ai primi mille metri arriva venti secondi dopo quello vero.
@@ -471,6 +475,7 @@ I dati stanno in `data/`, in file TOML che si leggono e si cambiano. Ogni valore
 - **Moschetto**: cadenza, dispersione e cartucce a bordo sono stime. La pistola del pilota non c'è: per il 1917-18, su questo fronte, non ne abbiamo trovato prove.
 - **Corpi e feriti**: flussi di sangue, tempi di morte e quote di chi soccorre sono stime; gli ordini italiani e austro-ungarici per le colonne sotto attacco aereo non li abbiamo trovati. Le grida non ci sono, gli arti perduti non restano per terra, infezioni e gas non sono simulati ([dossier 51](docs/ricerca/51_corpi_e_condotta_a_terra.md)).
 - **Incendi a terra**: i ritmi del fuoco sono stime.
+- **Scoppi in volo**: i racconti dell'epoca dicono che succedeva, non quante volte. La frequenza nel gioco è una stima.
 - **Mod**: cambiano gli aerei che ci sono, non ne aggiungono di nuovi. Valgono dopo un riavvio del gioco.
 - **Joystick**: nessun profilo è stato provato sull'apparecchio vero; l'ordine degli assi è confermato da fonti solo per il TCA Sidestick.
 - **Officina**: tempi e soglie sono stime; i piloti che non volano con chi gioca consumano le macchine, ma non restano a terra se mancano.

@@ -146,13 +146,14 @@ private:
 void paesaggio(Pittore& p, double tempo);
 
 // Fumi, fiamme, vapori, scoppi: ogni sbuffo nasce da un seme
-enum class Fumo : std::uint8_t { spuma, torbida, melma, nero, grigio, bianco, benzina, fiamma, scoppio_nero, scoppio_bianco, lampo, terra, tela, polvere, vampa, scheggia, scintilla, olio, goccia, bossolo, cordite, bossolo_ottone, maglia, sangue };
+enum class Fumo : std::uint8_t { spuma, torbida, melma, nero, grigio, bianco, benzina, fiamma, rogo, scoppio_nero, scoppio_bianco, lampo, terra, tela, polvere, vampa, scheggia, scintilla, olio, goccia, bossolo, cordite, bossolo_ottone, maglia, sangue };
 struct Sbuffo {
     V3 p, v;
     double eta = 0, vita = 1, r0 = 0.2, r1 = 1.0, denso = 1.0;
     Fumo tipo = Fumo::nero;
     std::uint32_t seme = 0;
     double sale = 0;           // m/s: aria calda che si porta su il fumo e si raffredda in tre quarti di minuto
+    V3 tira{};                 // m/s: il vento che stira la lingua di fuoco. La punta sta sottovento. Zero: si allunga dalla parte in cui va
 };
 // Uno scoppio in cielo: un corpo solo, fatto di lobi. Quanto è largo e quanto dura lo dice la fisica (nucleo/contraerea.hpp, Nube), la forma il seme
 struct Nuvola {
