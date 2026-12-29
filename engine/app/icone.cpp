@@ -12,7 +12,6 @@ namespace kots {
 using namespace rampa;
 
 namespace {
-constexpr double N = 1e9;
 struct Q { double x, y; };
 // --- figure per distanza: negativa dentro. y in alto, il campo è ±1 dentro lo smalto
 double cerchio(Q p, double x, double y, double r) { return std::hypot(p.x - x, p.y - y) - r; }

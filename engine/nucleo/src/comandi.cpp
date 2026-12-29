@@ -116,7 +116,7 @@ void alba(Linee& t, int g, std::uint64_t seme, const Organici& aria) {
                 x.deposito ? ++d.depositi : ++d.batterie;
                 if (!x.deposito) note.push_back(&x);
             }
-            d.granate = mie ? scorte / mie : 1, d.fuori = static_cast<int>(fuori + 0.5);
+            d.granate = mie > 0 ? scorte / mie : 1, d.fuori = static_cast<int>(fuori + 0.5);
             // la batteria che dà più noia: la più sicura, coi pezzi grossi, se tira ancora
             double meglio = 0;
             for (const Postazione* x : note)

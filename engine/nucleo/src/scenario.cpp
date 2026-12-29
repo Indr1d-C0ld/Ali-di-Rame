@@ -16,6 +16,7 @@
 #include "nucleo/clima.hpp"
 #include "nucleo/linea.hpp"
 #include "nucleo/retrovie.hpp"
+#include "nucleo/scrittura.hpp"
 #include "nucleo/sortita.hpp"
 #include "nucleo/teatro.hpp"
 
@@ -402,15 +403,7 @@ bool Scenario::salva(const std::string& percorso) const {
     namespace fs = std::filesystem;
     std::error_code e;
     if (const auto d = fs::path(percorso).parent_path(); !d.empty()) fs::create_directories(d, e);
-    const std::string prima = percorso + ".nuovo";
-    {
-        std::ofstream o(prima, std::ios::binary | std::ios::trunc);
-        o << a_testo();
-        if (!o.flush()) return fs::remove(prima, e), false;
-    }
-    fs::rename(prima, percorso, e);
-    if (e) { std::error_code x; fs::remove(prima, x); return false; }
-    return true;
+    return scrivi_intero(percorso, [&](std::ofstream& o) { o << a_testo(); });
 }
 
 std::string Scenario::detto(const Scopo& s) const {

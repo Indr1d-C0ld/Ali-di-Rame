@@ -137,8 +137,8 @@ void Velivolo::vive(Pilota& u, int torace, const char* chi, double dt, Ambiente&
             fuori += parte * (static_cast<double>(l.versati) + (l.striscio ? 0.004 : 0.03));      // lo spruzzo del colpo, e poi quello che cola
         }
         if (fuori > u.colato + 1e-7) {
-            const double w = (fuori - u.colato) / fuori;
-            u.nel_vento += (liscio(8, 25, norma(vel)) - u.nel_vento) * w, u.colato = fuori, u.colato_t = tempo;
+            const double nuovo = (fuori - u.colato) / fuori;
+            u.nel_vento += (liscio(8, 25, norma(vel)) - u.nel_vento) * nuovo, u.colato = fuori, u.colato_t = tempo;
         }
     }
     if (e == Esito_f::muore) return muore(u.causa);

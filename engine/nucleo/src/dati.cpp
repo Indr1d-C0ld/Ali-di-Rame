@@ -15,6 +15,7 @@
 #include "nucleo/mezzo.hpp"
 #include "nucleo/scenario.hpp"
 #include "nucleo/scheda.hpp"
+#include "nucleo/scrittura.hpp"
 #include "nucleo/teatro.hpp"
 #include "nucleo/velivolo.hpp"
 
@@ -225,10 +226,10 @@ Elenco Elenco::leggi(const std::string& dove) {
     return l;
 }
 bool Elenco::salva(const std::string& dove) const {
-    std::ofstream f(dove);
-    f << "# Le mod accese, una cartella per riga. Quella più in basso ha ragione su quelle sopra.\n";
-    for (const auto& i : ordine) f << i << '\n';
-    return static_cast<bool>(f.flush());
+    return scrivi_intero(dove, [&](std::ofstream& f) {
+        f << "# Le mod accese, una cartella per riga. Quella più in basso ha ragione su quelle sopra.\n";
+        for (const auto& i : ordine) f << i << '\n';
+    });
 }
 
 }  // namespace dati

@@ -48,7 +48,7 @@ TEST_CASE("retrovie: stanno al loro posto per settimane, ognuna dalla sua parte,
     CHECK(a.size() > 400);
     std::set<std::pair<long, long>> c, d;
     int nostre = 0, sbagliate = 0, bagnate = 0, sui_campi = 0, diverse = 0;
-    std::array<int, 5> tipi{};
+    std::array<int, RETRO> tipi{};
     for (std::size_t i = 0; i < a.size(); ++i) {
         const auto& r = a[i];
         diverse += norma(r.p - b[i].p) > 0 || r.seme != b[i].seme;
@@ -62,7 +62,7 @@ TEST_CASE("retrovie: stanno al loro posto per settimane, ognuna dalla sua parte,
     CHECK(sbagliate == 0);
     CHECK(bagnate == 0);
     CHECK(sui_campi == 0);
-    for (int n : tipi) CHECK(n > 0);
+    for (std::size_t k = 0; k < RETRO; ++k) CHECK((tipi[k] > 0) == (k != static_cast<std::size_t>(Retro::convoglio)));      // i convogli non stanno al loro posto: li mette la guerra del giorno
     int restano = 0, dopo_ = 0;
     for (const auto& r : domani) restano += c.contains({std::lround(r.p.x), std::lround(r.p.y)});
     for (const auto& r : dopo) dopo_ += c.contains({std::lround(r.p.x), std::lround(r.p.y)});
@@ -73,7 +73,7 @@ TEST_CASE("retrovie: stanno al loro posto per settimane, ognuna dalla sua parte,
 TEST_CASE("retrovie: chi si monta due volte è uguale, e dice quante cose ci sono davvero") {
     const auto v = retrovie_del(te(), giorno_di(1918, 6, 21));
     Campagna c1, c2;
-    std::array<int, 5> fatti{};
+    std::array<int, RETRO> fatti{};
     for (const auto& q : v) {
         if (fatti[static_cast<std::size_t>(q.tipo)]++ >= 6) continue;
         Retrovia a = q, b = q;

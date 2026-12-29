@@ -12,6 +12,7 @@
 #include <sstream>
 
 #include "nucleo/clima.hpp"
+#include "nucleo/scrittura.hpp"
 #include "nucleo/sortita.hpp"
 
 namespace kots {
@@ -240,7 +241,7 @@ LibroDuelli LibroDuelli::leggi(const std::string& percorso) {
 bool LibroDuelli::aggiungi(const Partita& p) {
     fatte.push_back(p);
     if (dove.empty()) return true;
-    std::ofstream f(dove, std::ios::app);
+    std::ofstream f = in_coda(dove);
     f << p.esito << ' ' << p.lato << ' ' << p.secondi << ' ' << p.vittorie << ' ' << (p.lento ? "~" : "") << p.id << '\n';
     return static_cast<bool>(f.flush());
 }

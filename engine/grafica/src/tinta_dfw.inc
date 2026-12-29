@@ -54,7 +54,8 @@ bool tinta_dfw(const Pezza& q, const Scheda& s, Tinta& t) {
             if (fianco) {
                 croce_tedesca(P.x + 3.02, P.z - 0.07, {0.40, 0.05}, q.mpp, t);
                 if (!q.altrui) {
-                    const double h = 0.13, lungo = 9.4 * h, sin_ = P.y > 0, u = sin_ ? -P.x : P.x, u0 = sin_ ? 3.40 : -3.40 - lungo;
+                    const bool sin_ = P.y > 0;
+                    const double h = 0.13, lungo = 9.4 * h, u = sin_ ? -P.x : P.x, u0 = sin_ ? 3.40 : -3.40 - lungo;
                     if (P.x < -3.38 && scritta("3955/17", (u - u0) / h, (P.z - 0.13) / h)) t.r = NERO, t.alb = 0.04;
                 }
                 for (const auto& [x, z] : {std::pair{-2.62, -0.20}, std::pair{0.02, -0.46}}) if (const double e = std::hypot(P.x - x, P.z - z); e < 0.09) riga(e - 0.078), t.alb += e < 0.078 ? 0.04 : 0.0;       // gli sportelli tondi

@@ -16,6 +16,7 @@
 #include <utility>
 
 #include "nucleo/clima.hpp"
+#include "nucleo/scrittura.hpp"
 #include "nucleo/teatro.hpp"
 
 namespace kots {
@@ -44,8 +45,8 @@ int quante(Casuale& k, double media) {     // Poisson
     while (u > s && n < 60) ++n, p *= media / n, s += p;
     return n;
 }
-// il tempo di un giorno, ora per ora: lo si guarda molte volte
-const Meteo& cielo(int g, double ora) {
+// il tempo di un giorno, ora per ora: lo si guarda molte volte. Se ne dà una copia: la scorta ogni tanto si svuota, e chi ne tiene due insieme non deve restare con niente in mano
+Meteo cielo(int g, double ora) {
     thread_local std::map<int, Meteo> m;
     const int k = g * 24 + std::clamp(static_cast<int>(ora), 0, 23);
     if (const auto i = m.find(k); i != m.end()) return i->second;
@@ -53,7 +54,7 @@ const Meteo& cielo(int g, double ora) {
     return m.emplace(k, Clima::piave().alle(g, k % 24 + 0.5)).first->second;
 }
 }  // namespace
-const Meteo& cielo_di(int g, double ora) { return cielo(g, ora); }
+Meteo cielo_di(int g, double ora) { return cielo(g, ora); }
 
 const char* nome_di(Impiego i) {
     static constexpr const char* N[]{"pattuglia", "scorta", "ricognizione", "direzione del tiro", "attacco al suolo", "bombardamento", "attacco a un pallone", "allarme", "ricognizione lontana"};
@@ -842,7 +843,7 @@ void Fronte::scontro(Mondo& m, std::vector<Uscita>& u, int a, int b, int g, doub
 void Fronte::atterra(Mondo& m, Uscita& u, int g, Casuale& k) const {
     const Schieramento& sc = Schieramento::piave();
     const TipoAereo& t = sc.tipi[S(u.tipo)];
-    const Meteo& c = cielo(g, std::min(23.0, u.torna));
+    const Meteo c = cielo(g, std::min(23.0, u.torna));
     const bool buio = u.torna > tramonto_di(g) + 0.4;
     u.fatta = true;
     const double ore = u.torna - u.parte;
@@ -949,7 +950,7 @@ void Fronte::giornata(Mondo& m, std::vector<Uscita>& u, int g, double fino) cons
                 const double d = norma(pi - pj);
                 if (d > 5000 || pi.z < 200 || pj.z < 200) continue;
                 if (oi < 0) oi = occhi(i), oj = occhi(j);
-                const Meteo& c = cielo(g, t / 60.0);
+                const Meteo c = cielo(g, t / 60.0);
                 const double luce = t / 60.0 < alba_ - 0.2 || t / 60.0 > notte + 0.2 ? 0.12 : 1.0, vista = std::min(4800.0, 0.32 * c.visibile) * luce, nubi = 1 - 0.55 * liscio(0.3, 0.9, c.nubi) * (std::max(pi.z, pj.z) > c.base ? 1 : 0.4);
                 auto vede = [&](double o) { return dado(kk, std::clamp(0.145 * (0.4 + o) * (1 - d / std::max(300.0, vista)) * nubi, 0.0, 0.95)); };
                 const bool vi = vede(oi), vj = vede(oj);
@@ -1408,11 +1409,10 @@ std::string Fronte::ieri(bool breve) const {
     return s + " Perduti: alleati " + std::to_string(b.alleati_giu) + (g < giorno_di(1918, 3, 25) ? ", austro-ungarici e tedeschi " : ", austro-ungarici ") + std::to_string(b.imperiali_giu) + "." + sotto;
 }
 
-static std::ofstream in_coda(const std::string& percorso, std::uint64_t seme) {
+static std::ofstream nel_diario(const std::string& percorso, std::uint64_t seme) {
     std::error_code e;
     const bool vuoto = !std::filesystem::exists(percorso, e) || std::filesystem::file_size(percorso, e) == 0;
-    std::ofstream o(percorso, std::ios::app);
-    o.imbue(std::locale::classic());
+    std::ofstream o = in_coda(percorso);
     if (o && vuoto) o << VERSO << "\nSEME " << seme << "\n";
     return o;
 }
@@ -1421,19 +1421,19 @@ bool Fronte::destino(const std::string& percorso, bool vero) {
     if (vero == storico) return true;
     storico = vero, primo_ = 0;
     if (percorso.empty()) return true;
-    std::ofstream o = in_coda(percorso, seme_);
+    std::ofstream o = nel_diario(percorso, seme_);
     o << "DESTINO " << (vero ? 1 : 0) << "\n";
-    return static_cast<bool>(o);
+    return static_cast<bool>(o.flush());
 }
 
 bool Fronte::registra(const std::string& percorso, const Intervento& i) {
     fatti.push_back(i), primo_ = std::min(primo_, i.giorno);
     if (percorso.empty()) return true;
-    std::ofstream o = in_coda(percorso, seme_);
+    std::ofstream o = nel_diario(percorso, seme_);
     char r[200];
     std::snprintf(r, sizeof r, "S %d %.3f\n", i.giorno, i.ora), o << r;
     for (const auto& v : i.voci) std::snprintf(r, sizeof r, "%c %d %d %.1f %.0f %.0f %.1f\n", static_cast<char>(v.che), v.chi, v.altro, v.quanto, v.p.x, v.p.y, v.dopo), o << r;
-    return static_cast<bool>(o);
+    return static_cast<bool>(o.flush());
 }
 
 }  // namespace kots

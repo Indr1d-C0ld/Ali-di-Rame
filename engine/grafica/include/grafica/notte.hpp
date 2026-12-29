@@ -13,7 +13,7 @@
 namespace kots {
 
 class Fumi;
-struct Scena;
+class Scena;
 
 void firmamento(Pittore& p, const Meteo& m, double tempo);      // subito dopo paesaggio(): stelle, Via Lattea, pianeti, luna. Di giorno non fa niente
 

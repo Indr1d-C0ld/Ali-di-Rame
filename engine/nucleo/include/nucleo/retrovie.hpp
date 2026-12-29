@@ -17,6 +17,7 @@ class Campagna;
 struct Linea;
 
 enum class Retro : std::uint8_t { batteria, accampamento, deposito, parco, treno, ospedale, convoglio };
+inline constexpr std::size_t RETRO = static_cast<std::size_t>(Retro::convoglio) + 1;      // quanti tipi: chi li conta usi questo
 struct Sentiero { V3 a, b; double r = 1; };            // terra battuta da ruote e scarponi: dall'alto tradisce più delle cose stesse
 
 struct Retrovia {

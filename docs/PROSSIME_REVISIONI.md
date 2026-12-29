@@ -1,12 +1,12 @@
 # Inventario per le prossime revisioni
 
-27 dicembre 2026. Scritto dopo la versione 1.0.0, aggiornato con la 2.0. Raccoglie i «che cosa manca» dei [dossier](ricerca/) e quello che non abbiamo potuto provare.
+27 dicembre 2026. Scritto dopo la versione 1.0.0, aggiornato con la 2.4.1. Raccoglie i «che cosa manca» dei [dossier](ricerca/) e quello che non abbiamo potuto provare.
 
 **Tipo**: *provare* (c'è già, va controllato dal vero), *studiare* (servono fonti o una scelta), *fare*, *migliorare*. **Peso** (alto, medio, basso) è quanto cambia per chi gioca. **Fatica** (piccola, media, grande) è un giudizio, senza tempi.
 
 ## 1. Da provare dal vero
 
-Il gioco si controlla da solo con 486 prove, ma senza finestra, senza altoparlanti e senza apparecchi.
+Il gioco si controlla da solo con 533 prove, ma senza finestra, senza altoparlanti e senza apparecchi.
 
 | Che cosa | Peso | Fatica | Che cosa guardare |
 |---|---|---|---|
@@ -98,7 +98,7 @@ Oggi molti voli del fronte non si vedono, perché il loro aereo non ha un modell
 | Una campagna in un file solo, da scambiare; una raccolta di missioni della comunità | fare | medio | piccola |
 | Editor: eventi più ricchi, dialoghi, condizioni combinate, colonne in marcia | migliorare | medio | media |
 | Replay in tre dimensioni con cinepresa libera, ed esportazione in video | fare | medio | media |
-| Compilazione e prove automatiche su GitHub a ogni modifica | fare | medio | piccola |
+| Compilazione e prove automatiche su GitHub a ogni modifica: **fatto per la 2.4.1** | fare | medio | piccola |
 | Pacchetti Flatpak o AppImage per gli altri Linux | studiare | medio | piccola |
 | File molto lunghi da dividere: `app/main.cpp`, `app/volo.cpp`, `app/albo.cpp` | migliorare | basso | media |
 

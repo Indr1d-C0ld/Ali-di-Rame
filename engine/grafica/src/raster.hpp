@@ -97,7 +97,7 @@ void Pittore::stendi(const Lavoro& l, const Vede& vede, const Ombra& fa_ombra, c
                         float* r = ombra_.data() + j * OMBRA;
                         for (int i = x0; i <= x1; ++i) {
                             const float x = static_cast<float>(i), b = rb + o.b[0] * x, c = rc + o.c[0] * x, z = rz + o.z[0] * x;
-                            r[i] = (b >= -0.02f) & (c >= -0.02f) & (b + c <= 1.02f) & (z > r[i]) ? z : r[i];
+                            r[i] = ((b >= -0.02f) & (c >= -0.02f) & (b + c <= 1.02f) & (z > r[i])) ? z : r[i];
                         }
                     }
                 }

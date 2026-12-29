@@ -6,6 +6,7 @@
 #include <fstream>
 #include <string>
 
+#include "nucleo/scrittura.hpp"
 #include "volo.hpp"
 
 namespace kots {
@@ -49,9 +50,9 @@ struct Topo {
         return t;
     }
     bool salva(const std::string& dove) const {
-        std::ofstream f(dove);
-        f << "# Il topo in volo. Si cambia anche dal gioco, con F2.\nguarda = " << (guarda ? "true" : "false") << "      # il topo gira la testa del pilota\nsensibilita = " << svelto << "\nrovescio = " << (rovescio ? "true" : "false") << "   # in avanti si guarda in giù\n";
-        return f.good();
+        return scrivi_intero(dove, [&](std::ofstream& f) {
+            f << "# Il topo in volo. Si cambia anche dal gioco, con F2.\nguarda = " << (guarda ? "true" : "false") << "      # il topo gira la testa del pilota\nsensibilita = " << svelto << "\nrovescio = " << (rovescio ? "true" : "false") << "   # in avanti si guarda in giù\n";
+        });
     }
 };
 

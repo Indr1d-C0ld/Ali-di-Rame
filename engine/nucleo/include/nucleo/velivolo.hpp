@@ -657,6 +657,7 @@ private:
     void contatto(double dt, Ambiente& a);
     void sfonda_serbatoio(std::size_t k, Ambiente& a);
     void carichi(double dt, Ambiente* a, std::vector<Velivolo>* nuovi);
+    void trentesimo(double dt, Ambiente& a);       // le tre qui sotto, trenta volte al secondo
     void impianti(double dt, Ambiente& a);
     void lubrifica(double dt, Ambiente& a, double fuori);
     void sporca(double dt, Ambiente& a);

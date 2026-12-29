@@ -294,7 +294,8 @@ Intento Uomo::desidera(double dt, double pav) {
             break;
         }
         case Fare::supino: {   // chi è preso al ventre o al petto: sulla schiena, le ginocchia su, le mani lì. Più perde sangue, meno si muove
-            const double vita = liscio(0.3, 0.9, corpo.coscienza), o = std::sin(r * 0.9) * vita, rotto0 = corpo.gamba[0] < 0.2, rotto1 = corpo.gamba[1] < 0.2;
+            const bool rotto0 = corpo.gamba[0] < 0.2, rotto1 = corpo.gamba[1] < 0.2;
+            const double vita = liscio(0.3, 0.9, corpo.coscienza), o = std::sin(r * 0.9) * vita;
             i.reclina = -1.46, i.inclina = 0.02 + 0.05 * vita * corpo.dolore * std::sin(r * 1.3), i.lato = 0.10 * o, i.bacino = loc({0, 0, 0.13 + 1.4 * fiato});
             i.piede[0] = loc({rotto0 ? 0.80 : 0.50 + 0.05 * o, 0.15, 0.09}), i.piede[1] = loc({rotto1 ? 0.80 : 0.62 - 0.08 * std::sin(r * 0.6) * vita, -0.16, 0.09});
             i.ginocchio[0] = {0.2, rotto0 ? 0.9 : 0.15, 1}, i.ginocchio[1] = {0.2, rotto1 ? -0.9 : -0.15, 1}, i.punta[0] = rotto0 ? -1.2 : -0.1, i.punta[1] = rotto1 ? -1.2 : -0.1;

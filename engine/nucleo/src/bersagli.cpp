@@ -257,7 +257,7 @@ void Scena::guerra(const std::vector<Tiro>& o, const std::vector<Convoglio>& con
         const double passo_ = c.treno ? 9.8 : c.motori ? 21.0 : c.fanti ? 9.5 : 13.5, coda = c.sparsi ? 55.0 * (c.carri / 4) : passo_ * c.carri;
         if (c.via.size() < 2 || c.arriva() + coda / c.vel / 3600 < adesso - 0.4 || c.parte > adesso + 4) continue;
         Retrovia r;
-        r.tipo = Retro::convoglio, r.nostra = c.nostra, r.quanti = c.carri, r.raggio = coda / 2 + 8, r.seme = static_cast<std::uint32_t>(c.da * 2654435761u >> 7) + static_cast<std::uint32_t>(c.parte * 1000);
+        r.tipo = Retro::convoglio, r.nostra = c.nostra, r.quanti = c.carri, r.raggio = coda / 2 + 8, r.seme = static_cast<std::uint32_t>(static_cast<std::uint64_t>(c.da) * 2654435761u >> 7) + static_cast<std::uint32_t>(c.parte * 1000);
         r.marcia = {c.via, (c.parte - adesso) * 3600 + t, c.vel, c.treno, c.motori, c.vuoto, -1, c.fanti, c.sparsi, c.fanti && !c.sparsi};
         if (c.sparsi) r.raggio = std::max(r.raggio, 150.0);
         r.p = c.via.front(), r.prua = 0;
@@ -764,7 +764,7 @@ void Scena::scoppio_su_uno(std::size_t chi, V3 p, double kg, bool in_piedi) {
     uomini[chi].onda(p, sovrapressione(d, kg), kg, amb);
     for (int i = 0, n = std::clamp(static_cast<int>(pezzi + altrove_.uniforme()), 1, 7), prove = 0; i < n && prove < 24; ++prove) {
         const auto& s = uomini[chi].posa.s;
-        const V3 a = s[S(static_cast<int>(altrove_.uniforme(0, SNODI - 0.01)))] + V3{altrove_.uniforme(-0.06, 0.06), altrove_.uniforme(-0.06, 0.06), altrove_.uniforme(-0.06, 0.06)};
+        const V3 a = s[S(static_cast<int>(altrove_.uniforme(0, static_cast<int>(SNODI) - 0.01)))] + V3{altrove_.uniforme(-0.06, 0.06), altrove_.uniforme(-0.06, 0.06), altrove_.uniforme(-0.06, 0.06)};
         Colpo c = scheggia_da(p, a, kg, altrove_);
         const V3 dir = unita(c.v);
         c.p = a - dir * std::min(1.5, 0.9 * norma(a - p));

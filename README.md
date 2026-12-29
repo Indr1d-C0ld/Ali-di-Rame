@@ -13,16 +13,16 @@ Simulatore di volo della Grande Guerra sul **fronte italiano**, 1917–1918. C++
 
 ## Scaricare e installare
 
-Versione **2.4.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
+Versione **2.4.1**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
 
 | Sistema | File | Che cosa fare |
 |---|---|---|
-| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-2.4.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
-| Debian 13 e derivate, amd64 | `ali-di-rame_2.4.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
-| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-2.4.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
+| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-2.4.1-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
+| Debian 13 e derivate, amd64 | `ali-di-rame_2.4.1_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
+| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-2.4.1-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
 
 ```bash
-sudo apt install ./ali-di-rame_2.4.0_amd64.deb
+sudo apt install ./ali-di-rame_2.4.1_amd64.deb
 ```
 
 - Bastano tastiera e mouse; joystick e gamepad si configurano con F2. La rete non serve mai.
@@ -273,6 +273,8 @@ engine/costruisci.sh --solo
 engine/build/ali-di-rame
 ```
 
+Due opzioni di CMake servono a chi modifica il codice: `-DALI_SEVERO=ON` ferma la compilazione a ogni avviso, `-DALI_CONTROLLI=ON` controlla la memoria mentre il programma gira, molto più lento. Su GitHub le [prove](.github/workflows/prove.yml) partono da sole a ogni modifica del motore, su Linux e su Windows; i [controlli di memoria](.github/workflows/controlli.yml) una volta la settimana.
+
 I pacchetti si fanno con `tools/pacchetto.sh` (`linux`, `debian`, `windows`), le prove della versione per Windows con `tools/prove-windows.sh`, che usa Wine. Per quella versione servono [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) e il pacchetto di sviluppo mingw di SDL3, in `tools/deps/windows/llvm-mingw` e `tools/deps/windows/sdl3`, oppure altrove con `LLVM_MINGW` e `SDL3_MINGW`. Quello generico per Linux porta con sé SDL3 e sndio, presi da `tools/deps/sysroot`: due pacchetti Debian estratti lì.
 
 ## Volare
@@ -350,7 +352,7 @@ G, dalla scrivania, apre il **volo libero**, che serve a provare: 1–9 rompono 
 | D, W | a domani; una settimana |
 | Invio, R, P in officina | si prende quella macchina; revisione del motore; precedenza |
 | L, T | si chiede una licenza; dalla pagina del reparto, un trasferimento |
-| Canc due volte | il foglio va in archivio: non si cancella niente |
+| Canc due volte | il foglio va in archivio: non si cancella niente. Vale anche per un foglio che non si legge, che il gioco non sovrascrive mai |
 
 ### Nell'editor di missioni
 
@@ -431,7 +433,7 @@ engine/build/ali-di-rame --rapporto volo.volo
 | `engine/strumenti/enciclopedia/foto.py <originali> <cartella>` | dalle foto d'archivio alle stampe del libro, coi crediti (vuole Pillow) |
 | `engine/strumenti/enciclopedia/riprendi.py` | il contrario: dalle pagine corrette ai testi `.voci` |
 | `tools/suoni.py <spari> <colpi> data/suoni` | dalle riprese originali ai campioni del gioco (vuole numpy, scipy) |
-| `build/prove` | 525 prove automatiche (`engine/prove.sh`) |
+| `build/prove` | 533 prove automatiche (`engine/prove.sh`) |
 
 ## Quanto è vero
 

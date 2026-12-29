@@ -10,6 +10,7 @@
 
 #include "nucleo/campagna.hpp"
 #include "nucleo/clima.hpp"
+#include "nucleo/scrittura.hpp"
 #include "nucleo/teatro.hpp"
 
 namespace kots {
@@ -584,16 +585,10 @@ Pagelle Pagelle::leggi(const std::string& dove) {
 }
 bool Pagelle::salva(const std::string& dove) const {
     if (dove.empty()) return true;
-    const std::string nuovo = dove + ".nuovo";
-    {
-        std::ofstream o(nuovo);
+    return scrivi_intero(dove, [&](std::ofstream& o) {
         o << "# la scuola di volo: lezione, aereo, voto migliore in trentesimi, volte\n";
         for (const auto& [k, q] : righe) o << k << ' ' << q.voto << ' ' << q.volte << '\n';
-        if (!o.flush()) return false;
-    }
-    std::error_code e;
-    std::filesystem::rename(nuovo, dove, e);
-    return !e;
+    });
 }
 void Pagelle::segna(Lezione::Tema t, int aereo, int voto) { auto& q = righe[chiave(t, aereo)]; q.voto = std::max(q.voto, voto), ++q.volte; }
 Pagelle::Riga Pagelle::di(Lezione::Tema t, int aereo) const { const auto i = righe.find(chiave(t, aereo)); return i == righe.end() ? Riga{} : i->second; }

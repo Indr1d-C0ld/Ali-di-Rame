@@ -77,11 +77,12 @@ public:
     static int aereo_del(int reparto, int giorno);                       // quale aereo volabile ha quel giorno; −1 nessuno
     std::string campo_oggi() const;                                      // da dove si vola oggi; vuoto: da nessuna parte
     static std::string campo_del(int reparto, int giorno, bool* prestito = nullptr);        // il suo, o se sulla carta non c'è il più vicino dalla stessa parte
-    static std::unique_ptr<Carriera> crea(const std::string& percorso, const Anagrafe& a);      // percorso vuoto: solo in memoria
+    static std::unique_ptr<Carriera> crea(const std::string& percorso, const Anagrafe& a);      // percorso vuoto: solo in memoria. nullptr: lì c'è già qualcosa, e non ci si scrive sopra
     static std::unique_ptr<Carriera> leggi(const std::string& percorso);                        // nullptr: non c'è, o non è una carriera
 
-    struct Riassunto { bool c_e = false; std::string nome; Bandiera parte = Bandiera::italiana; int reparto = -1, grado = 0, giorno = 0, voli = 0, vittorie = 0; Fine fine = Fine::no; };
-    static Riassunto riassunto(const std::string& percorso);             // per l'elenco, senza rifare la guerra
+    struct Riassunto { bool c_e = false, guasto = false; std::string perche, nome; Bandiera parte = Bandiera::italiana; int reparto = -1, grado = 0, giorno = 0, voli = 0, vittorie = 0; Fine fine = Fine::no; };
+    static Riassunto riassunto(const std::string& percorso);             // per l'elenco, senza rifare la guerra. guasto: qualcosa c'è, ma non si legge, e perche dice come mai
+    bool al_sicuro() const { return al_sicuro_; }                        // falso: qualcosa non si è potuto scrivere
 
     const Anagrafe& anagrafe() const { return a_; }
     Fronte& fronte() { return *fronte_; }
@@ -157,6 +158,7 @@ public:
 private:
     Anagrafe a_;
     std::string percorso_;
+    mutable bool al_sicuro_ = true;
     std::unique_ptr<Fronte> fronte_;
     int giorno_ = 0;
     double ora_ = 6;

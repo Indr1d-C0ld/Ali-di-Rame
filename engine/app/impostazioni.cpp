@@ -8,6 +8,8 @@
 #include <locale>
 #include <sstream>
 
+#include "nucleo/scrittura.hpp"
+
 namespace kots {
 
 namespace {
@@ -172,10 +174,7 @@ Impostazioni Impostazioni::leggi(const std::string& dove, const std::string& del
 bool Impostazioni::salva() const {
     bool bene = dove_topo_.empty() || topo.salva(dove_topo_);
     if (dove_.empty()) return bene;
-    const std::string prova = dove_ + ".nuovo";               // prima accanto, poi al suo posto: un file a metà non resta mai
-    {
-        std::ofstream f(prova);
-        f.imbue(std::locale::classic());
+    return scrivi_intero(dove_, [&](std::ofstream& f) {
         f << "# Le impostazioni di Ali di Rame. Si cambiano dal gioco con F10, o qui. Una riga che manca vuol dire: come di serie.\n";
         for (std::size_t i = 0; i < v_.size(); ++i) {
             const Regola& r = tutte()[i];
@@ -187,11 +186,7 @@ bool Impostazioni::salva() const {
             for (int i = 0; i < COMANDI; ++i)
                 if (const auto c = static_cast<Comando>(i); !tastiera.di_serie(c) && (tastiera.tasto(c) == 0) == (giro == 0))
                     f << "tasto." << Tastiera::riga(c).chiave << " = " << tastiera.tasto(c) << "      # " << Tastiera::riga(c).nome << ": " << tastiera.nome(c) << "\n";
-        if (!f.flush()) return false;
-    }
-    std::error_code e;
-    std::filesystem::rename(prova, dove_, e);
-    return !e && bene;
+    }) && bene;
 }
 
 }  // namespace kots

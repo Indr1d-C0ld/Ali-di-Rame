@@ -12,6 +12,7 @@
 #include <sstream>
 
 #include "nucleo/clima.hpp"
+#include "nucleo/scrittura.hpp"
 
 namespace kots {
 
@@ -199,8 +200,7 @@ void Obiettivi::scrivi(const std::string& k, double v) {
     if (v == 0) return;
     metti(libro_, k, v);
     if (percorso_.empty()) return;
-    std::ofstream f(percorso_, std::ios::app);
-    f.imbue(std::locale::classic());
+    std::ofstream f = in_coda(percorso_);
     f << "CONTA " << k << ' ' << v << '\n';
 }
 std::string Obiettivi::quando(int i) const {
@@ -215,7 +215,7 @@ void Obiettivi::guarda() {
         const std::time_t ora = std::time(nullptr);
         std::strftime(d, sizeof d, "%d.%m.%Y", std::localtime(&ora));
         presi_[o.chiave] = d, nuovi.push_back(i);
-        if (!percorso_.empty()) std::ofstream(percorso_, std::ios::app) << "PRESO " << o.chiave << ' ' << d << '\n';
+        if (!percorso_.empty()) in_coda(percorso_) << "PRESO " << o.chiave << ' ' << d << '\n';
     }
 }
 

@@ -44,6 +44,7 @@ double nota(const Velivolo& v, const Parte& p, Botta::Che che) {
         case Botta::Che::benzina: return 165;
         case Botta::Che::acqua: return 310;
         case Botta::Che::stoffa: return 90;
+        case Botta::Che::sangue: break;            // macchia, non suona
     }
     return 300;
 }

@@ -184,7 +184,7 @@ public:
         std::uint64_t seme = 1;
         enum class Che : std::uint8_t { termite, benzina, erba } che = Che::termite;
         double massimo = 1.8, cresce = 0;      // m, m/s
-        double forza(double t) const { return liscio(0, 1.5, t - da) * liscio(dura, 0.6 * dura, t - da); }
+        double forza(double ora) const { return liscio(0, 1.5, ora - da) * liscio(dura, 0.6 * dura, ora - da); }
     };
     std::vector<Incendio> incendi;
     std::vector<V3> case_accese;       // dove stanno i fabbricati che bruciano

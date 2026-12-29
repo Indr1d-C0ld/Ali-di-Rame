@@ -88,6 +88,7 @@ TEST_CASE("carriera: ci si presenta, si vola, e il file riletto racconta la stes
 TEST_CASE("carriera: appena aperta e subito chiusa, si riapre allo stesso reparto") {
     const std::string f = (std::filesystem::temp_directory_path() / "carriera_appena_nata.txt").string();
     for (const char* sigla : {"70a", "78a"}) {
+        std::filesystem::remove(f);
         const auto c = Carriera::crea(f, chi(Bandiera::italiana, sigla, true, giorno_di(1918, 3, 1)));
         const auto d = Carriera::leggi(f);
         REQUIRE(d);

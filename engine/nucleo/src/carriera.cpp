@@ -12,6 +12,7 @@
 #include <sstream>
 
 #include "nucleo/clima.hpp"
+#include "nucleo/scrittura.hpp"
 
 namespace kots {
 
@@ -71,6 +72,7 @@ std::optional<Gradino> gradino(Bandiera p, int g) {
                 case 8: return Gradino{260, 150, Incarico::comandante};
                 default: return {};                       // senza maturità non si diventa ufficiali [F 09 §4.3]
             }
+        case Bandiera::tedesca: return {};                // nelle Jasta non ci si presenta
     }
     return {};
 }
@@ -179,12 +181,13 @@ std::vector<int> Carriera::reparti_aperti(Bandiera p, int giorno) {
 
 void Carriera::scrivi(const std::string& riga) const {
     if (percorso_.empty()) return;
-    std::ofstream o(percorso_, std::ios::app);
+    std::ofstream o = in_coda(percorso_);
     o << riga << '\n';
-    if (!o) std::fprintf(stderr, "la carriera non si è scritta: %s\n", percorso_.c_str());
+    if (!o.flush()) std::fprintf(stderr, "la carriera non si è scritta: %s\n", percorso_.c_str()), al_sicuro_ = false;
 }
 
 std::unique_ptr<Carriera> Carriera::crea(const std::string& percorso, const Anagrafe& a) {
+    if (!percorso.empty() && c_e_scritto(percorso)) return nullptr;     // lì c'è già qualcosa, anche se non si legge: non si scrive sopra a niente
     auto c = std::make_unique<Carriera>();
     c->a_ = a, c->a_.nome = pulito(a.nome), c->a_.giorno = std::clamp(a.giorno, primo_giorno(), ultimo_giorno());
     c->percorso_ = percorso, c->giorno_ = c->a_.giorno, c->ora_ = alba_di(c->giorno_);
@@ -193,12 +196,14 @@ std::unique_ptr<Carriera> Carriera::crea(const std::string& percorso, const Anag
     if (!percorso.empty()) {
         std::error_code e;
         std::filesystem::create_directories(std::filesystem::path(percorso).parent_path(), e);
-        std::ofstream(percorso, std::ios::trunc) << "ALI DI RAME FRONTE 1\nSEME " << a.seme << "\n";
+        std::ofstream o(percorso, std::ios::binary | std::ios::trunc);
+        o << "ALI DI RAME FRONTE 1\nSEME " << a.seme << "\n";
+        if (!o.flush()) c->al_sicuro_ = false;
     }
     char r[200];
     std::snprintf(r, sizeof r, "CARRIERA 1 %d %d %s %d %d|", static_cast<int>(c->a_.parte), c->a_.ufficiale ? 1 : 0, sc().reparti[S(a.reparto)].sigla.c_str(), c->a_.giorno, a.clemente ? 1 : 0);
     c->scrivi(r + c->a_.nome + "|" + pulito(a.dove) + "|" + pulito(a.prima));
-    if (a.storico) c->fronte_->destino(percorso, true);
+    if (a.storico && !c->fronte_->destino(percorso, true)) c->al_sicuro_ = false;
     const int grado = c->a_.parte == Bandiera::italiana ? (a.ufficiale ? 6 : 1) : c->a_.parte == Bandiera::britannica ? 1 : a.ufficiale ? 5 : 0;
     c->fronte_->voi_siete({true, c->a_.nome, a.dove, a.prima, c->a_.parte, grado});
     c->succede({{Cenno::Che::presentato, c->id(), a.reparto, static_cast<double>(grado), {}, 0}});
@@ -287,7 +292,11 @@ Carriera::Riassunto Carriera::riassunto(const std::string& percorso) {
         if (k == "CARRIERA" && p.size() >= 4) {
             int v = 0, parte = 0, uff = 0;
             std::string sigla;
-            if (i >> v >> parte >> uff >> sigla >> r.giorno && parte >= 0 && parte <= 2 && sc().reparto(sigla) >= 0) r.c_e = true, r.nome = p[1], r.parte = static_cast<Bandiera>(parte), r.reparto = sc().reparto(sigla), r.grado = parte == 0 ? (uff ? 6 : 1) : parte == 1 ? 1 : uff ? 5 : 0;
+            const bool scritta = static_cast<bool>(i >> v >> parte >> uff >> sigla >> r.giorno);
+            r.nome = p[1];
+            if (scritta && v != 1) r.perche = "l'ha scritto una versione più nuova del gioco";
+            else if (scritta && sc().reparto(sigla) < 0) r.perche = "il reparto «" + sigla + "» non c'è: forse è di una mod spenta";
+            else if (scritta && parte >= 0 && parte <= 2) r.c_e = true, r.parte = static_cast<Bandiera>(parte), r.reparto = sc().reparto(sigla), r.grado = parte == 0 ? (uff ? 6 : 1) : parte == 1 ? 1 : uff ? 5 : 0;
         } else if (k == "ORA") i >> r.giorno;
         else if (k == "CHIUSA") { int x = 0; if (i >> x && x > 0 && x < 4) r.fine = static_cast<Fine>(x); }
         else if (k == "VOLO") {
@@ -296,6 +305,10 @@ Carriera::Riassunto Carriera::riassunto(const std::string& percorso) {
             while (n < 12 && i >> x) ++n;
             ++r.voli, r.vittorie += static_cast<int>(x);
         }
+    }
+    if (!r.c_e && c_e_scritto(percorso)) {
+        r.guasto = true;
+        if (r.perche.empty()) r.perche = "non è scritto come una carriera";
     }
     if (r.c_e) for (const auto& f : Fronte::leggi(percorso).fatti) for (const auto& v : f.voci) {
         if (v.che == Cenno::Che::promosso) r.grado = static_cast<int>(v.quanto);
@@ -308,7 +321,7 @@ void Carriera::segna_ora() const { char r[60]; std::snprintf(r, sizeof r, "ORA %
 void Carriera::succede(std::vector<Cenno> v) {
     Intervento i;
     i.giorno = giorno_, i.ora = ora_, i.voci = std::move(v);
-    fronte_->registra(percorso_, i);
+    if (!fronte_->registra(percorso_, i)) al_sicuro_ = false;
 }
 void Carriera::consegna(std::vector<Lettera>& r, Lettera l) {
     l.da = pulito(l.da), l.oggetto = pulito(l.oggetto), l.testo = pulito(l.testo);
@@ -683,7 +696,7 @@ std::vector<Lettera> Carriera::segna(Volata v, Intervento i, double ore) {
     }
     conta_voci(v, i, id());
     giorno_ = v.giorno;
-    fronte_->registra(percorso_, i);
+    if (!fronte_->registra(percorso_, i)) al_sicuro_ = false;
     char q[400];
     std::snprintf(q, sizeof q, "VOLO %d %.3f %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %.1f %.0f %.0f %.2f %.3f %d %d %d %d %d %d|", v.giorno, v.ora, v.minuti, v.compito, v.aereo, v.reparto, v.incarico, v.posto, v.altri, (v.compiuto ? 1 : 0) | (v.rientrato ? 2 : 0) | (v.perso ? 4 : 0) | (v.croce ? 8 : 0), v.chieste, v.riconosciute, v.palloni, v.compagni_persi, v.sparati, v.a_segno,
                   v.subiti, v.pezzi, v.km, v.quota, v.veloce, v.carico, v.stretto, v.falsi, v.dati, v.visti, v.lastre, v.bombe, v.ferita);

@@ -230,7 +230,7 @@ static std::vector<Tiro> ordini(const Linee& t, int g, std::uint64_t seme, bool 
     std::vector<Tiro> r;
     std::vector<const Postazione*> note[2];                       // quelle che si conoscono, per parte di chi le ha
     for (const auto& b : t.v) if (!b.deposito && b.nota >= 0.5 && b.in_piedi() > 0.5) note[b.nostra ? 0 : 1].push_back(&b);
-    const Meteo &mattina = cielo_di(g, 9), &sera = cielo_di(g, 17);
+    const Meteo mattina = cielo_di(g, 9), sera = cielo_di(g, 17);
     const double vista_ = std::clamp((mattina.visibile + sera.visibile) / 16000, 0.15, 1.0);
     const bool solstizio = g == giorno_di(1918, 6, 15), veneto = g == giorno_di(1918, 10, 24);
     std::vector<int> ponti_su;

@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cstdio>
+#include <cstdlib>
 #include <ctime>
 #include <doctest.h>
 #include <set>
@@ -352,7 +353,7 @@ TEST_CASE("sintesi: silenzio se non c'e nulla, mai tagliata, sempre uguale, piu 
     CHECK(giri[0] == giri[1]);
     const double processore = static_cast<double>(std::clock() - t0) / CLOCKS_PER_SEC;
     MESSAGE("12 s di duello, fisica e suono: " << processore << " s di processore");
-    CHECK(processore < 12);
+    if (!std::getenv("ALI_LENTO")) CHECK(processore < 12);       // coi controlli di memoria accesi il tempo non dice niente
 }
 
 TEST_CASE("ascolto: chi sente non cambia la fisica, chi cambia posto non sente due volte") {

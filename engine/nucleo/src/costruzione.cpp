@@ -404,8 +404,8 @@ struct Costruttore {
         v.strisce.push_back(t);
         t.parte = tm, t.area = c.corda_timone * c.altezza * 1.1, t.pos = {c.x_deriva - cv / 2, 0, zc}, t.comando[2] = 0.40, t.mobile = tm, t.quota_mobile = 1.0;
         v.strisce.push_back(t);
-        auto& p = agg("pattino di coda", Tipo::pattino, coda, {s.x_pattino + 0.20, 0, -0.15}, s.masse.pattino, {s.x_pattino, 0, (s.carrello.z_pattino - 0.15) / 2},
-                      {0.12, 0.03, (-0.15 - s.carrello.z_pattino) / 2});
+        const double giu = s.carrello.z_pattino, su = std::max(-0.15, giu + 0.08);      // dove la coda è sottile e alta, come nell'R.E.8, il pattino s'infila nella fusoliera: spesso almeno otto centimetri
+        auto& p = agg("pattino di coda", Tipo::pattino, coda, {s.x_pattino + 0.20, 0, su}, s.masse.pattino, {s.x_pattino, 0, (giu + su) / 2}, {0.12, 0.03, (su - giu) / 2});
         p.schiaccia = 9.0e3, p.cda = {0.006, 0.02, 0.01};
     }
 
@@ -684,6 +684,8 @@ Velivolo Velivolo::costruisci(const Scheda& s, std::uint64_t seme) {
     c.tutto();
     Velivolo v = std::move(c.v);
     v.scheda_ = std::move(tieni);
+    for (const auto& p : v.parti)                          // una misura storta nella scheda (di serie o di una mod) si dice subito: un pezzo a rovescio falsa urti e colpi
+        if (!(p.semi.x >= 0 && p.semi.y >= 0 && p.semi.z >= 0 && std::isfinite(p.semi.x + p.semi.y + p.semi.z))) throw std::runtime_error(s.nome + ": «" + p.nome + "» viene con una misura negativa");
     for (const auto& t : v.strisce) v.parti[static_cast<std::size_t>(t.parte)].velo += t.area;
     v.ricalcola_masse(false);
     v.tara();

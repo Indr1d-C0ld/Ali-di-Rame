@@ -56,7 +56,7 @@ struct Cosa {
     V3 dove_spara() const { const PezzoDiLinea& b = bocca_di(pezzo); return asse() * std::cos(b.alzo) + V3{0, 0, std::sin(b.alzo)}; }
     V3 volata() const { const PezzoDiLinea& b = bocca_di(pezzo); return pos + V3{0, 0, b.giunto} + dove_spara() * b.lunga; }
     // --- dal mucchio ai singoli: chi è colpito da vicino diventa un uomo intero della scena (`via`: non si disegna più qui); le bestie ferite hanno un corpo loro
-    std::vector<Bestia> ferite;    // tante quante postazioni(), alla prima ferita
+    std::vector<Bestia> ferite{};  // tante quante postazioni(), alla prima ferita
     std::vector<Posto_b> postazioni() const;
     void prepara_bestie();
     bool bestie() const { return tipo == Arredo::traino || tipo == Arredo::filare || tipo == Arredo::soma; }

@@ -11,6 +11,7 @@
 #include <toml.hpp>
 
 #include "nucleo/scenario.hpp"
+#include "nucleo/scrittura.hpp"
 
 namespace kots {
 
@@ -217,17 +218,7 @@ std::string Profilo::testo() const {
     return o.str();
 }
 
-bool Profilo::salva(const std::string& percorso) const {      // prima accanto, poi al suo posto: un file a metà non resta mai
-    const std::string prova = percorso + ".nuovo";
-    {
-        std::ofstream f(prova, std::ios::binary);
-        f << testo();
-        if (!f.flush()) return false;
-    }
-    std::error_code e;
-    std::filesystem::rename(prova, percorso, e);
-    return !e;
-}
+bool Profilo::salva(const std::string& percorso) const { return scrivi_intero(percorso, [&](std::ofstream& f) { f << testo(); }); }
 
 int Profilo::adatto(const Periferica& p) const {
     if (pad != (p.tipo == Periferica::Tipo::pad)) return 0;
@@ -386,8 +377,8 @@ void Leve::ricorda(const Periferica& p, const std::string& file) {
     if (mie_.empty()) return;
     std::error_code e;
     std::filesystem::create_directories(mie_, e);
-    std::ofstream f(std::filesystem::path(mie_) / "scelte.txt", std::ios::binary);
-    for (const auto& [k, v] : scelte_) if (!v.empty()) f << v << '|' << k << '\n';
+    if (!scrivi_intero((std::filesystem::path(mie_) / "scelte.txt").string(), [&](std::ofstream& f) { for (const auto& [k, v] : scelte_) if (!v.empty()) f << v << '|' << k << '\n'; }))
+        std::fprintf(stderr, "la scelta dei profili non si è scritta: %s\n", mie_.c_str());
 }
 std::string Leve::libero(const std::string& nome) const {
     const std::string base = (std::filesystem::path(mie_) / ("mio_" + nome_file(nome))).string();

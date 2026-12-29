@@ -124,7 +124,7 @@ void CorpoInCabina::mano(int l, const Presa& q, double preme) {
             t = unita(via.ruota(t)), a = via.ruota(a), a = unita(a - t * punto(a, t)), n = l == 1 ? vett(t, a) : vett(a, t);
         }
     }
-    const double r = q.r, c = q.chiusa;
+    const double r = q.r;
     auto in = [&](double x, double y, double z) { return q.p + t * x + n * y + a * z; };
     const V3 polso = in(-0.090, r + 0.012, -0.004);
     if (const double via = norma(polso - spalla) - 0.505; via > 0) spalla += unita(polso - spalla) * std::min(via, 0.16);

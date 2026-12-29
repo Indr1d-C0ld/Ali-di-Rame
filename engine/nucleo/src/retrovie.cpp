@@ -433,7 +433,7 @@ std::vector<Lettura> leggi_lastre(const std::vector<Lastra>& l, const std::vecto
         if (x.nostra == nostre || x.tipo == Retro::convoglio) continue;      // chi è in marcia, quando la lastra è asciutta, è già altrove
         int meglio = -1, viste = 0;
         double fine = 1e9;
-        V3 da, altro;
+        V3 da;
         bool rilievo = false;
         for (std::size_t j = 0; j < l.size(); ++j) {
             if (!l[j].buona() || !l[j].vede({x.p.x, x.p.y, l[j].suolo})) continue;

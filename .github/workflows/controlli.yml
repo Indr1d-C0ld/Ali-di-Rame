@@ -1,0 +1,40 @@
+# Ogni domenica notte, o a mano: le stesse prove con la memoria e i comportamenti indefiniti controllati. Lente: per questo non girano a ogni modifica.
+name: Controlli di memoria
+on:
+  schedule:
+    - cron: '17 1 * * 0'
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  compila:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    timeout-minutes: 90
+    steps:
+      - run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git g++ cmake ninja-build libsdl3-dev
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    # v7.0.1
+      - run: cmake -G Ninja -S engine -B b -DALI_CONTROLLI=ON -DKOTS_DATI:STRING=data
+      - run: cmake --build b --target prove
+      - run: tar -czf prove.tar.gz data engine/prove.sh -C b prove
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9    # v7.0.2
+        with: { name: controlli, path: prove.tar.gz, retention-days: 3 }
+
+  gira:
+    needs: compila
+    strategy:
+      fail-fast: false
+      matrix:
+        fetta: [1/14, 2/14, 3/14, 4/14, 5/14, 6/14, 7/14, 8/14, 9/14, 10/14, 11/14, 12/14, 13/14, 14/14]
+    name: memoria ${{ matrix.fetta }}
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    timeout-minutes: 340
+    defaults: { run: { shell: bash } }
+    steps:
+      - run: apt-get update && apt-get install -y --no-install-recommends libasan8 libubsan1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333    # v8.0.2
+        with: { name: controlli }
+      - run: tar -xzf prove.tar.gz
+      - run: ALI_LENTO=1 PROVE=./prove INSIEME="$(nproc)" FETTA="${{ matrix.fetta }}" LENTE=10 bash engine/prove.sh

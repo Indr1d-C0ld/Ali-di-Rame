@@ -337,7 +337,7 @@ void Velivolo::ricalcola_masse(bool sposta) {
 void Velivolo::passo(double dt, Ambiente& a, std::vector<Velivolo>& nuovi) {
     tempo += dt;
     if (fermo) {
-        if (tempo > prossimo_fuoco_) impianti(1 / 30.0, a), fiamme(1 / 30.0, a), fisiologia(1 / 30.0, a), prossimo_fuoco_ = tempo + 1 / 30.0;
+        trentesimo(dt, a);
         return;
     }
     if (tempo > prossime_masse_ && attivi_ > 1) pesa_nastri(), ricalcola_masse(), prossime_masse_ = tempo + 0.25;
@@ -392,7 +392,15 @@ void Velivolo::passo(double dt, Ambiente& a, std::vector<Velivolo>& nuovi) {
                 break;
             }
     }
-    if (tempo > prossimo_fuoco_) impianti(1 / 30.0, a), fiamme(1 / 30.0, a), fisiologia(1 / 30.0, a), prossimo_fuoco_ = tempo + 1 / 30.0;
+    trentesimo(dt, a);
+}
+
+// Impianti, fuoco e corpi: trenta volte al secondo. L'ora prossima si conta dalla precedente, non da adesso: se no ogni giro perde un passo, e tutto brucia più adagio del vero
+void Velivolo::trentesimo(double dt, Ambiente& a) {
+    constexpr double T = 1 / 30.0;
+    if (tempo < prossimo_fuoco_ - 0.5 * dt) return;
+    prossimo_fuoco_ = std::max(prossimo_fuoco_ + T, tempo + 0.5 * T);
+    impianti(T, a), fiamme(T, a), fisiologia(T, a);
 }
 
 // --- prova al banco: volo rettilineo o richiamata a n costante, senza integrare ---

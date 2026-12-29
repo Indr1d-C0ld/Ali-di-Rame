@@ -409,6 +409,8 @@ Dallo stesso foro, quando a bordo ci sono bombe. `Spazio` ne sgancia una quando 
 
 All'inizio si sceglie il **destino**. Quello *clemente* manda in ospedale chi sarebbe caduto. *Com'era davvero* chiude il foglio, e un volo non si può rifare.
 
+Un foglio in rosso c'è, ma il gioco non riesce a leggerlo: sotto c'è scritto perché. Se è del reparto di una mod, basta riaccenderla. Il gioco non ci scrive sopra; `Canc` due volte lo mette in archivio, dentro la cartella `carriera`, e il posto torna libero.
+
 ![Gli ordini del giorno e il proprio foglio](carriera_oggi.png)
 
 ## Come si va avanti

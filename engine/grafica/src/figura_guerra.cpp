@@ -288,7 +288,8 @@ void disegna_pallone(Pittore& p, const Pallone& b, double suolo) {
     {   // la cesta di vimini, e chi ci sta
         Figura f(cesta);
         f.raggio = 1.9;
-        if (b.dove == Pallone::Uomo_::cesta) metti_uomo(f, osservatore_del_pallone(b), dettaglio(1.5 * v.pix(cesta, 1.2)));
+        const Uomo chi = osservatore_del_pallone(b);           // vive fin dopo il disegno: la figura ne tiene l'indirizzo
+        if (b.dove == Pallone::Uomo_::cesta) metti_uomo(f, chi, dettaglio(1.5 * v.pix(cesta, 1.2)));
         Soggetto g;
         g.pallone = &b, f.chi.push_back(g);
         const Quat q = Quat::asse({0, 0, 1}, b.prua + 0.6);

@@ -180,7 +180,7 @@ private:
     static void perde(Mondo& m, Persona& q, int g, double ora, V3 p, Stato come, int giorni, const std::string& testo);
 };
 
-const Meteo& cielo_di(int giorno, double ora);         // il tempo di quell'ora, tenuto da parte
+Meteo cielo_di(int giorno, double ora);                // il tempo di quell'ora, tenuto da parte
 
 // I palloni frenati: otto per parte lungo tutta la linea, sempre negli stessi prati. 0–7 alleati, 8–15 austro-ungarici
 V3 posto_pallone(int posto);

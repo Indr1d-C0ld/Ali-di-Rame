@@ -59,7 +59,7 @@ private:
     int scelto_ = 0;                                                  // quale ordine
     Ordine ordine_;
     std::string perche_, detto_;                                      // detto_: la risposta all'ultima domanda
-    double detto_t_ = 0, t_ = 0, fermo_ = 0;
+    double detto_t_ = 0, t_ = 0, fermo_ = 0, ridillo_ = 0;            // ridillo_: quando ripetere che la carriera non si salva
     std::vector<int> segno_{0, 2, 0, 0, 0};                           // emblema, colore, tondo, fascia, muso
     std::vector<int> altri_;                                          // i reparti a cui si può chiedere
     std::vector<Zona> zone_;

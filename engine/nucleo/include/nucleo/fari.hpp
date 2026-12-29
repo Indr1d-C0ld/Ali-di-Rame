@@ -11,7 +11,7 @@
 
 namespace kots {
 
-struct Velivolo;
+class Velivolo;
 
 struct Rombo {                     // un motore che si sente passare, anche se quell'aereo non è in scena
     V3 p, v;

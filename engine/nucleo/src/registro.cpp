@@ -1,10 +1,12 @@
 #include "nucleo/registro.hpp"
 
+#include "nucleo/scrittura.hpp"
 #include "nucleo/sortita.hpp"
 
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
+#include <filesystem>
 #include <fstream>
 #include <stdexcept>
 
@@ -277,27 +279,26 @@ bool Registro::cielo(double t, Meteo& m) const {
 }
 
 bool Registro::salva(const std::string& percorso) const {
-    std::ofstream o(percorso, std::ios::binary);
-    if (!o) return false;
-    o.write("KREG", 4), scrivi(o, VERSO), scrivi(o, static_cast<std::uint32_t>(sizeof(Campione)));
-    scrivi(o, aereo), scrivi(o, avversario), scrivi(o, inizio_ora), scrivi(o, giorno), scrivi(o, tempo), scrivi(o, solare);
-    scrivi(o, somma.durata), scrivi(o, somma.percorsi), scrivi(o, somma.quota_max), scrivi(o, somma.v_max), scrivi(o, somma.g_max), scrivi(o, somma.g_min), scrivi(o, somma.minima);
-    scrivi(o, somma.sparati), scrivi(o, somma.a_segno), scrivi(o, somma.subiti), scrivi(o, somma.pezzi_persi), scrivi(o, somma.abbattuti), scrivi(o, somma.esito), scrivi(o, somma.esito_suo);
-    auto elenco = [&](const std::vector<std::string>& v) { scrivi(o, static_cast<std::uint32_t>(v.size())); for (const auto& x : v) scrivi(o, x); };
-    elenco(nemici), scrivi(o, missione.titolo), scrivi(o, missione.reparto), scrivi(o, missione.data), scrivi(o, missione.esito), elenco(missione.ordine), elenco(missione.righe), scrivi(o, static_cast<std::uint8_t>(missione.compiuta));
-    scrivi(o, missione.casa.x), scrivi(o, missione.casa.y), scrivi(o, missione.casa.z);
-    scrivi(o, static_cast<std::uint32_t>(missione.tappe.size()));
-    for (const auto& p : missione.tappe) scrivi(o, p.nome), scrivi(o, p.p.x), scrivi(o, p.p.y), scrivi(o, p.p.z);
-    scrivi(o, static_cast<std::uint32_t>(missione.lastre.size()));
-    for (const auto& l : missione.lastre) scrivi(o, l.t), scrivi(o, l.p.x), scrivi(o, l.p.y), scrivi(o, l.p.z), scrivi(o, l.prua), scrivi(o, l.posto), scrivi(o, l.asse), scrivi(o, l.focale), scrivi(o, l.suolo), scrivi(o, l.mosso), scrivi(o, l.velo), scrivi(o, l.posa), scrivi(o, l.nubi);
-    for (const V3& m : {missione.meta, missione.meta_b}) scrivi(o, m.x), scrivi(o, m.y), scrivi(o, m.z);
-    scrivi(o, static_cast<std::uint8_t>(missione.nostra)), scrivi(o, static_cast<std::uint32_t>(missione.occupati.size()));
-    for (const V3& m : missione.occupati) scrivi(o, m.x), scrivi(o, m.y), scrivi(o, m.z);
-    scrivi(o, static_cast<std::uint32_t>(campioni.size()));
-    for (const auto& c : campioni) scrivi(o, c);
-    scrivi(o, static_cast<std::uint32_t>(momenti.size()));
-    for (const auto& m : momenti) scrivi(o, m.t), scrivi(o, m.azione), scrivi(o, m.peso), scrivi(o, m.titolo), scrivi(o, m.testo), scrivi(o, m.dove), scrivi(o, m.pos.x), scrivi(o, m.pos.y), scrivi(o, m.pos.z), scrivi(o, m.mira.x), scrivi(o, m.mira.y), scrivi(o, m.mira.z);
-    return static_cast<bool>(o);
+    return scrivi_intero(percorso, [&](std::ofstream& o) {
+        o.write("KREG", 4), scrivi(o, VERSO), scrivi(o, static_cast<std::uint32_t>(sizeof(Campione)));
+        scrivi(o, aereo), scrivi(o, avversario), scrivi(o, inizio_ora), scrivi(o, giorno), scrivi(o, tempo), scrivi(o, solare);
+        scrivi(o, somma.durata), scrivi(o, somma.percorsi), scrivi(o, somma.quota_max), scrivi(o, somma.v_max), scrivi(o, somma.g_max), scrivi(o, somma.g_min), scrivi(o, somma.minima);
+        scrivi(o, somma.sparati), scrivi(o, somma.a_segno), scrivi(o, somma.subiti), scrivi(o, somma.pezzi_persi), scrivi(o, somma.abbattuti), scrivi(o, somma.esito), scrivi(o, somma.esito_suo);
+        auto elenco = [&](const std::vector<std::string>& v) { scrivi(o, static_cast<std::uint32_t>(v.size())); for (const auto& x : v) scrivi(o, x); };
+        elenco(nemici), scrivi(o, missione.titolo), scrivi(o, missione.reparto), scrivi(o, missione.data), scrivi(o, missione.esito), elenco(missione.ordine), elenco(missione.righe), scrivi(o, static_cast<std::uint8_t>(missione.compiuta));
+        scrivi(o, missione.casa.x), scrivi(o, missione.casa.y), scrivi(o, missione.casa.z);
+        scrivi(o, static_cast<std::uint32_t>(missione.tappe.size()));
+        for (const auto& p : missione.tappe) scrivi(o, p.nome), scrivi(o, p.p.x), scrivi(o, p.p.y), scrivi(o, p.p.z);
+        scrivi(o, static_cast<std::uint32_t>(missione.lastre.size()));
+        for (const auto& l : missione.lastre) scrivi(o, l.t), scrivi(o, l.p.x), scrivi(o, l.p.y), scrivi(o, l.p.z), scrivi(o, l.prua), scrivi(o, l.posto), scrivi(o, l.asse), scrivi(o, l.focale), scrivi(o, l.suolo), scrivi(o, l.mosso), scrivi(o, l.velo), scrivi(o, l.posa), scrivi(o, l.nubi);
+        for (const V3& m : {missione.meta, missione.meta_b}) scrivi(o, m.x), scrivi(o, m.y), scrivi(o, m.z);
+        scrivi(o, static_cast<std::uint8_t>(missione.nostra)), scrivi(o, static_cast<std::uint32_t>(missione.occupati.size()));
+        for (const V3& m : missione.occupati) scrivi(o, m.x), scrivi(o, m.y), scrivi(o, m.z);
+        scrivi(o, static_cast<std::uint32_t>(campioni.size()));
+        for (const auto& c : campioni) scrivi(o, c);
+        scrivi(o, static_cast<std::uint32_t>(momenti.size()));
+        for (const auto& m : momenti) scrivi(o, m.t), scrivi(o, m.azione), scrivi(o, m.peso), scrivi(o, m.titolo), scrivi(o, m.testo), scrivi(o, m.dove), scrivi(o, m.pos.x), scrivi(o, m.pos.y), scrivi(o, m.pos.z), scrivi(o, m.mira.x), scrivi(o, m.mira.y), scrivi(o, m.mira.z);
+    });
 }
 
 Registro Registro::leggi(const std::string& percorso) {
@@ -328,6 +329,8 @@ Registro Registro::leggi(const std::string& percorso) {
     for (auto& q : g.occupati) leggi_(i, q.x), leggi_(i, q.y), leggi_(i, q.z);
     leggi_(i, n);
     if (n > 2000000) throw std::runtime_error(percorso + ": registro guasto");
+    std::error_code e;                 // un numero scritto storto non deve far prendere memoria per campioni che nel file non ci sono
+    if (const auto byte = std::filesystem::file_size(percorso, e); !e && static_cast<std::uintmax_t>(n) * lato > byte) throw std::runtime_error("registro troncato");
     r.campioni.resize(n);
     for (auto& c : r.campioni) if (!i.read(reinterpret_cast<char*>(&c), lato)) throw std::runtime_error("registro troncato");      // nella versione 6 mancavano solo i giri degli altri motori, in coda
     leggi_(i, n);

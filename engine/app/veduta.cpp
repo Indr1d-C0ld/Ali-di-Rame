@@ -346,7 +346,7 @@ void Veduta::aereo() {
             posa_a_terra(q, dove.p, dove.prua), q.spegni_e_raffredda();
             if (!moto) q.senza_equipaggio();
             if (moto) q.per_ogni_motore([&] { q.motore.giri = 0.35 * q.motore.giri0, q.motore.calore = 0.4; });
-            if (moto) q.comandi.contatto = true, q.comandi.manetta = 0.25, q.tacchi = true, ogni_ = [this](Scena& z) { auto& x = z.corpi[0]; x.comandi.beccheggio = 1, x.comandi.manetta = 0.22 + 0.45 * liscio(5, 8, std::fmod(z.t, 16)) * liscio(14, 11, std::fmod(z.t, 16)); };
+            if (moto) q.comandi.contatto = true, q.comandi.manetta = 0.25, q.tacchi = true, ogni_ = [](Scena& z) { auto& x = z.corpi[0]; x.comandi.beccheggio = 1, x.comandi.manetta = 0.22 + 0.45 * liscio(5, 8, std::fmod(z.t, 16)) * liscio(14, 11, std::fmod(z.t, 16)); };
             s.gira(moto ? 2 : 0.6, ogni_);
             if (nudo) for (auto& p : q.parti) if (p.tipo != Tipo::corpo) p.tela = 0;
         }
@@ -383,7 +383,7 @@ void Veduta::uomo() {
     const Divisa d = D.at(f_.che);
     if (f_.come == "marcia") {
         girevole_ = true, raggio_ = 6.2, alza_ = 0.16, az_ = -0.75, ruota_ = 0.08, dura_ = 200;
-        prepara_ = [=, this](Set& s) {
+        prepara_ = [=](Set& s) {
             const V3 O{0, -2600, 0};
             s.z.strade.push_back({O + V3{-300, 0, 0}, O + V3{900, 0, 0}, 2.8});
             s.z.schiera(d, 10, O + V3{14, 0, 0}, O + V3{700, 0, 0}, 3), s.gira(4);

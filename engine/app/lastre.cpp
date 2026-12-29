@@ -12,7 +12,7 @@
 namespace kots {
 using namespace rampa;
 namespace {
-constexpr int GW = 432, GH = 312, MW = 252, MH = 182, VETRO = 132;      // la stampa grande, quella che si incolla nel mosaico, la lente
+constexpr int GW = 432, MW = 252, VETRO = 132;      // quanto sono larghe la stampa grande, quella che si incolla nel mosaico, la lente
 std::size_t S(int i) { return static_cast<std::size_t>(i); }
 void testo(Tela& t, const Carattere& c, int x, int y, const std::string& s, std::uint8_t col, Allinea a = Allinea::sinistra) { c.disegna(t, x, y, s, col, a); }
 int alta(int w, const Lastra& l) { return static_cast<int>(std::lround(w * l.corto / l.lungo)); }

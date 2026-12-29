@@ -91,9 +91,9 @@ void Scrivania::apri(int posto) {
 
 bool Scrivania::comincia(const Carriera::Anagrafe& a, int posto) {
     posto_ = posto;
-    if (!cartella_.empty()) { std::error_code e; std::filesystem::remove(segni(), e); }
     c_ = Carriera::crea(cartella_.empty() ? "" : file(posto) + ".txt", a);
-    if (!c_) return false;
+    if (!c_) return nuova_ = false, rileggi(), di("in quel posto c'è già un foglio: non ci si scrive sopra"), false;
+    if (!cartella_.empty()) { std::error_code e; std::filesystem::remove(segni(), e); }       // le buche di chi c'era prima
     nuova_ = false, foglio_ = posta, scelto_ = 0, foto_.clear(), fermo_ = 0;
     std::fill(std::begin(riga_), std::end(riga_), 0), std::fill(std::begin(cima_), std::end(cima_), 0);
     leggi_segno(), prendi(0), ob_.carriera(*c_), rumore(Specie::timbro, 0.8, 200);
@@ -259,13 +259,15 @@ Scrivania::Fa Scrivania::premi(Tasto k) {
         }
         if (k == T::su || k == T::giu) posto_ = (posto_ + (k == T::giu ? 1 : POSTI - 1)) % POSTI, rumore(Specie::tasto, 0.2, 340);
         else if (k == T::esci) return Fa::chiudi;
-        else if (k == T::cancella && elenco_[S(posto_)].c_e) {         // non si butta niente: il foglio cambia nome
-            if (++cancella_ < 2) return di("ancora una volta, e il foglio di " + elenco_[S(posto_)].nome + " va in archivio"), Fa::niente;
-            std::error_code e;
-            for (int n = 1; n < 1000; ++n) if (const std::string via = cartella_ + "carriera/archivio_" + std::to_string(n); !std::filesystem::exists(via + ".txt")) { std::filesystem::rename(file(posto_) + ".txt", via + ".txt", e), std::filesystem::rename(segni(), via + ".segni", e); break; }
+        else if (const auto& r = elenco_[S(posto_)]; k == T::cancella && (r.c_e || r.guasto)) {         // non si butta niente: il foglio cambia nome
+            if (++cancella_ < 2) return di("ancora una volta, e il foglio " + (r.nome.empty() ? "" : "di " + r.nome + " ") + "va in archivio"), Fa::niente;
+            std::error_code e, senza;
+            for (int n = 1; n < 1000; ++n) if (const std::string via = cartella_ + "carriera/archivio_" + std::to_string(n); !std::filesystem::exists(via + ".txt")) { std::filesystem::rename(file(posto_) + ".txt", via + ".txt", e); if (!e) std::filesystem::rename(segni(), via + ".segni", senza); break; }
+            if (e) di("il foglio non si è potuto mettere in archivio: la cartella non si lascia scrivere");
             cancella_ = 0, rileggi(), rumore(Specie::carta, 0.6, 240);
         } else if (k == T::apri) {
             if (elenco_[S(posto_)].c_e) apri(posto_);
+            else if (elenco_[S(posto_)].guasto) di("questo foglio c'è, ma non si legge: " + elenco_[S(posto_)].perche + ". Canc lo mette in archivio, senza buttarlo");
             else {
                 nuova_ = true, voce_ = 0, a_ = {}, a_.ufficiale = true, a_.seme = static_cast<std::uint64_t>(Casuale(static_cast<std::uint64_t>(t_ * 1000) * 7919 + static_cast<std::uint64_t>(posto_)).uniforme() * 1e6) + 1;
                 quando_ = 4, a_.giorno = inizi()[4], quale_ = 0, altro_nome_ = 0, suggerisci(), rumore(Specie::carta, 0.5, 260);
@@ -352,6 +354,7 @@ void Scrivania::rotella(int, int, double d) { premi(d > 0 ? Tasto::su : Tasto::g
 
 void Scrivania::avanza(double dt) {
     t_ += dt, fermo_ += dt, detto_t_ = std::max(0.0, detto_t_ - dt);
+    if (c_ && !c_->al_sicuro() && t_ > ridillo_ && detto_t_ <= 0) ridillo_ = t_ + 30, di("attenzione: questa carriera non si sta salvando. Guardate se il disco è pieno, o se la cartella non si lascia scrivere");
     suono_ = {}, suono_.t = t_, suono_.impulsi.swap(rumori_), rumori_.clear();
     if (!c_ || fermo_ < 0.12) return;
     if (!foto_.contains("voi")) {
@@ -427,7 +430,8 @@ void Scrivania::pagina_posti(Tela& t) {
         const auto& r = elenco_[S(i)];
         if (i == posto_) t.rettangolo_pieno(X0 - 4, y - 4, X1 - X0 + 8, 66, OCRA.in(8));
         t.cornice(X0 - 4, y - 4, X1 - X0 + 8, 66, i == posto_ ? ROSSO.in(3) : TERRA.in(6)), testo(t, titolo_, X0 + 8, y + 16, std::to_string(i + 1), i == posto_ ? ROSSO.in(3) : TERRA.in(5));
-        if (!r.c_e) testo(t, medio_, X0 + 44, y + 22, "Un foglio bianco: ci si presenta a un reparto", grigio);
+        if (r.guasto) testo(t, medio_, X0 + 44, y + 14, taglia(medio_, "Un foglio che non si legge" + (r.nome.empty() ? "" : ": " + r.nome), X1 - X0 - 60), ROSSO.in(2)), testo(t, piccolo_, X0 + 44, y + 34, taglia(piccolo_, r.perche + ". Resta dov'è: qui non si scrive niente", X1 - X0 - 60), grigio);
+        else if (!r.c_e) testo(t, medio_, X0 + 44, y + 22, "Un foglio bianco: ci si presenta a un reparto", grigio);
         else {
             testo(t, grande_, X0 + 44, y + 4, taglia(grande_, gradi_di(r.parte)[S(r.grado)] + " " + r.nome, 380), ink);
             if (r.reparto >= 0) testo(t, medio_, X0 + 44, y + 24, Schieramento::piave().reparti[S(r.reparto)].nome + ", " + arma_di(r.parte, r.giorno), CIELO.in(1));
@@ -436,9 +440,9 @@ void Scrivania::pagina_posti(Tela& t) {
         }
         zone_.push_back({{X0 - 4, y - 4, X1 - X0 + 8, 66}, 1, i});
     }
-    const bool c_e = elenco_[S(posto_)].c_e;
+    const bool c_e = elenco_[S(posto_)].c_e, guasto = elenco_[S(posto_)].guasto;
     int x = X0;
-    x = tasto(t, x, 504, c_e ? "Invio: si riprende" : "Invio: si comincia", Tasto::apri), x = tasto(t, x, 504, "Canc: in archivio", Tasto::cancella, c_e), tasto(t, x, 504, "Esc: agli ordini di volo", Tasto::esci);
+    x = tasto(t, x, 504, guasto ? "Invio: perché" : c_e ? "Invio: si riprende" : "Invio: si comincia", Tasto::apri), x = tasto(t, x, 504, "Canc: in archivio", Tasto::cancella, c_e || guasto), tasto(t, x, 504, "Esc: agli ordini di volo", Tasto::esci);
     // --- a destra: che cos'è una carriera
     testo(t, stampo_, MX0, 26, "UNA GUERRA VOSTRA", ink);
     int y = 52;

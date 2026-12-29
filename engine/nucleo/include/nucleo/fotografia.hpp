@@ -12,7 +12,7 @@
 
 namespace kots {
 
-struct Velivolo;
+class Velivolo;
 
 struct Lastra {                    // una fotografia dall'alto, e com'era l'aereo quando si è aperto l'otturatore
     double t = 0;

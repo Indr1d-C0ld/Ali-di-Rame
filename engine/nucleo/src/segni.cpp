@@ -13,6 +13,7 @@
 #include "nucleo/clima.hpp"
 #include "nucleo/rumore.hpp"
 #include "nucleo/scena.hpp"
+#include "nucleo/scrittura.hpp"
 
 namespace kots {
 
@@ -115,9 +116,8 @@ bool Orme::aggiungi(const std::string& percorso, const std::vector<Orma>& nuovi)
     if (nuovi.empty()) return true;
     std::error_code e;
     const bool vuoto = !std::filesystem::exists(percorso, e) || std::filesystem::file_size(percorso, e) == 0;
-    std::ofstream f(percorso, std::ios::app);
+    std::ofstream f = in_coda(percorso);
     if (!f) return false;
-    f.imbue(std::locale::classic());
     if (vuoto) f << VERSO << '\n';
     for (const auto& s : nuovi) {
         std::ostringstream o;
