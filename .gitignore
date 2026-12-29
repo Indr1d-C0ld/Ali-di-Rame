@@ -13,3 +13,5 @@ docs/filmati/
 /Soccorso-1917-crediti.md
 engine/img/
 *.bmp
+# tranne le fotografie d'archivio dell'enciclopedia, che fanno parte del gioco
+!data/enciclopedia/foto/*.bmp
