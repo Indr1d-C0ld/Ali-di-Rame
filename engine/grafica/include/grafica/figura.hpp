@@ -31,7 +31,9 @@ enum class Stoffa : std::uint8_t {
     // chi rifornisce
     mantello, criniera, finimento, panno, volto,
     // l'autoblindo
-    blindo, blindo_dentro, pneumatico, lamella, buio
+    blindo, blindo_dentro, pneumatico, lamella, buio,
+    // chi va su due ruote
+    smalto, serbatoio, piume
 };
 
 struct Soggetto {
@@ -93,7 +95,7 @@ void prepara_campi(Pittore& p, const std::vector<Base>& basi);
 void disegna_campi(Pittore& p, const Scena& z, Arredi& a);
 void disegna_campi(Pittore& p, const std::vector<Base>& basi, V3 vento, double tempo, Arredi& a);
 void prepara_retrovie(Pittore& p, const std::vector<Retrovia>& r);       // i sentieri e l'erba bruciata davanti alle bocche: prima di paesaggio()
-void disegna_retrovie(Pittore& p, const std::vector<Retrovia>& r, double tempo, Arredi& a);
+void disegna_retrovie(Pittore& p, const std::vector<Retrovia>& r, double tempo, Arredi& a, const std::vector<Cosa>* lasciate = nullptr);
 void disegna_avieri(Pittore& p, const Avieri& a, const Scena& z);   // i tacchi con le corde; gli uomini stanno nella scena
 
 // I bersagli di una sortita (figura_guerra.cpp)

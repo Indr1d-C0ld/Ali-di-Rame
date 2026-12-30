@@ -254,11 +254,11 @@ void Scena::guerra(const std::vector<Tiro>& o, const std::vector<Convoglio>& con
     ordini = o, letto_ = 0, aperti_.clear();
     const double adesso = ora();
     for (const auto& c : convogli) {
-        const double passo_ = c.treno ? 9.8 : c.motori ? 21.0 : c.fanti ? 9.5 : 13.5, coda = c.sparsi ? 55.0 * (c.carri / 4) : passo_ * c.carri;
+        const double passo_ = c.posto(), coda = c.sparsi ? 55.0 * (c.carri / 4) : passo_ * c.carri;
         if (c.via.size() < 2 || c.arriva() + coda / c.vel / 3600 < adesso - 0.4 || c.parte > adesso + 4) continue;
         Retrovia r;
         r.tipo = Retro::convoglio, r.nostra = c.nostra, r.quanti = c.carri, r.raggio = coda / 2 + 8, r.seme = static_cast<std::uint32_t>(static_cast<std::uint64_t>(c.da) * 2654435761u >> 7) + static_cast<std::uint32_t>(c.parte * 1000);
-        r.marcia = {c.via, (c.parte - adesso) * 3600 + t, c.vel, c.treno, c.motori, c.vuoto, -1, c.fanti, c.sparsi, c.fanti && !c.sparsi};
+        r.marcia = {c.via, (c.parte - adesso) * 3600 + t, c.vel, c.treno, c.motori, c.vuoto, -1, c.fanti, c.sparsi, c.fanti && !c.sparsi, c.sella};
         if (c.sparsi) r.raggio = std::max(r.raggio, 150.0);
         r.p = c.via.front(), r.prua = 0;
         retrovie.push_back(std::move(r));
@@ -285,7 +285,7 @@ void Scena::marcia(double dt) {
                         const double d = std::hypot(l.x, l.y);
                         if (d < 420 && punto(l, v.vel) > 0.75 * d * norma(v.vel) && altrove_.uniforme() < dt * 1.1) c.paura = std::max(c.paura, altrove_.uniforme(10, 24));
                     }
-                    if (!c.sparsi) c.scarto += std::clamp(((c.paura > 0 || c.inchiodato()) && alto(c.pos) < 0.3 ? 1.0 : 0.0) - c.scarto, -0.30 * dt, 1.3 * dt);      // sul ponte non c'è dove buttarsi
+                    if (!c.sparsi) c.scarto += std::clamp((((c.paura > 0 && !c.tira_dritto()) || c.inchiodato()) && alto(c.pos) < 0.3 ? 1.0 : 0.0) - c.scarto, -0.30 * dt, 1.3 * dt);      // sul ponte non c'è dove buttarsi
                     continue;
                 }
                 if (!c.bestie()) continue;
@@ -373,17 +373,17 @@ void Scena::marcia(double dt) {
                     const V3 poi = k.a + d_ * (l + 5.0);
                     manca = l + 5.0 > 0 && l + 5.0 < lungo && !k.sopra(poi);
                 }
-            const bool ferma = !rotta && ((c.paura > 0 && (c.bestie() || (fanti && alto(c.pos) < 0.3))) || (fanti && c.scarto > 0.3) || manca);
+            const bool ferma = !rotta && ((c.paura > 0 && (c.bestie() || (fanti && !c.tira_dritto() && alto(c.pos) < 0.3))) || (fanti && c.scarto > 0.3) || manca);
             if ((rotta || ferma) && !arrivata) r.dietro[i] += m.vel * dt;
             double s = std::min(m.avanti, tutta) - r.dietro[i];
             if (s > avanti - spazio) r.dietro[i] += s - (avanti - spazio), s = avanti - spazio;
-            if (rotta || ferma || avanti < 1e17) avanti = s, spazio = m.treno ? 9.8 : m.motori ? 10.0 : c.tipo == Arredo::soma ? 3.8 : fanti ? 6.4 : 8.5;
+            if (rotta || ferma || avanti < 1e17) avanti = s, spazio = m.treno ? 9.8 : m.motori ? 10.0 : c.tipo == Arredo::soma ? 3.8 : c.sella == Sella::bici ? 22.0 : fanti ? 6.4 : 8.5;
             if (rotta) continue;
             double p0 = 0, p1 = 0;
             const V3 a = dove(s - 2.5, p0), b = dove(s + 2.5, p1), v = b - a, prima = c.pos;
             c.pos = dove(s, p0), c.prua = norma(v) > 0.5 ? std::atan2(v.y, v.x) : p0;
             if (fanti) {
-                if (!sul) c.pos += V3{std::sin(c.prua), -std::cos(c.prua), 0} * 1.3;
+                if (!sul) c.pos += V3{std::sin(c.prua), -std::cos(c.prua), 0} * (c.sella == Sella::moto ? 0.1 : 1.3);      // il portaordini va in mezzo alla strada, fra chi sale e chi scende
                 c.pos.z = sul ? sul->a.z + sul->piano : terra(c.pos) - (m.ponte && Teatro::piave().terreno(c.pos.x, c.pos.y) == Terreno::acqua ? 0.55 : 0.0);      // sulle tavole; negli altri rami, a guado
             } else if (!m.treno) c.pos += V3{std::sin(c.prua), -std::cos(c.prua), 0} * (1.3 + 1.5 * c.scarto);      // tengono la destra; chi ha paura scarta verso il fosso
             if (!m.treno && !sul && crateri.quanti()) {          // la strada è bucata: ci si gira attorno passando sul campo, piano, uno per volta
@@ -404,6 +404,10 @@ void Scena::marcia(double dt) {
             c.prua -= 0.32 * c.scarto;
             c.fase += std::min(1.0, std::hypot(c.pos.x - prima.x, c.pos.y - prima.y));
             if (!m.vuoto && !m.treno && c.fuoco > 0.6) salta(c);
+        }
+        if (!r.cose.empty()) {                            // il centro sta dove la colonna è davvero: chi si è fermato resta indietro sull'orario
+            const V3 capo = r.cose.front().pos, fondo = r.cose.back().pos;
+            r.p = (capo + fondo) * 0.5, r.raggio = std::max(r.raggio, 0.5 * std::hypot(capo.x - fondo.x, capo.y - fondo.y) + 8);
         }
     }
 }
@@ -561,7 +565,7 @@ void Scena::scoppio_sulle_cose(V3 p, double kg) {
                 const double lontana = std::hypot(p.x - c.pos.x, p.y - c.pos.y);
                 if (lontana < 45 + 45 * std::cbrt(kg)) c.paura = std::max(c.paura, altrove_.uniforme(12, 35));
                 if (lontana > c.raggio() + 12 * std::cbrt(kg)) continue;
-                for (int i = 0; i < Cosa::FANTI; ++i) {
+                for (int i = 0; i < c.quanti(); ++i) {
                     const double r_ = std::max(0.5, norma(c.mondo(c.fante(i)) - V3{p.x, p.y, 0})) / std::cbrt(kg);      // schegge: chi è steso ne prende un terzo [S]
                     const V3 q = c.mondo(c.fante(i));
                     const bool conca = r_ > 1.5 && crateri.dentro(q.x, q.y);                              // chi è in una buca vecchia ha la terra fra sé e lo scoppio
@@ -654,12 +658,12 @@ bool Scena::colpo_sulle_cose(Colpo& c, double corsa) {   // una pallottola che a
                 const V3 q = c.p + unita(c.v) * (corsa * 0.5) - o.pos;
                 if (std::hypot(q.x, q.y) > o.raggio() + 4) continue;
                 const double x = punto(q, o.asse()), y = punto(q, o.fianco());
-                for (int i = 0; i < Cosa::FANTI; ++i) {
+                for (int i = 0; i < o.quanti(); ++i) {
                     if ((o.caduti | o.via) >> i & 1) continue;
                     const V3 u = o.fante(i);
                     const bool giu = o.steso(i);
                     if (q.z > (giu ? 0.35 : 1.75) || std::abs(y - u.y) > 0.28 || std::abs(x - u.x) > std::max(giu ? 0.85 : 0.28, corsa * 0.5)) continue;
-                    if (!o.caduti) cronaca.scrivi(5001, "la fanteria si butta a terra sotto le raffiche", Evento::Peso::grave);
+                    if (!o.caduti) cronaca.scrivi(5001, o.sella == Sella::bici ? "i ciclisti saltano giù dalle macchine e si buttano nei fossi" : o.sella == Sella::moto ? "colpito un portaordini in motocicletta" : o.sella == Sella::mitraglia ? "sotto tiro una motomitragliatrice" : "la fanteria si butta a terra sotto le raffiche", Evento::Peso::grave);
                     if (const int chi = dal_plotone(o, i); chi >= 0) {            // da vicino la pallottola incontra un corpo vero: può anche passargli accanto
                         const V3 dir = unita(c.v);
                         o.paura = std::max(o.paura, caso.uniforme(25, 50)), da_te(o.pos), preso = true, su_ = Impatto::Su::terra;
@@ -721,7 +725,15 @@ int Scena::dal_plotone(Cosa& c, int i) {
     Uomo u(loro ? Divisa::fante_au : Divisa::fante_it, static_cast<std::uint64_t>(c.seme) * 16 + static_cast<std::uint64_t>(i));
     u.zaino = !c.sparsi, u.ha_fucile = true, u.polvere = 0.35 + 0.02 * i;
     const double sorte = static_cast<double>(((c.seme >> 3) + static_cast<unsigned>(i) * 37u) & 63u) / 63.0, prua = c.prua + (giu ? 2.4 * (sorte - 0.5) * (c.sparsi ? 0.25 : 1.0) : 0.0);
-    if (!giu && c.paura <= 0 && !c.caduti) u.vel = c.asse() * (c.sparsi ? 3.4 : 1.2);
+    if (!giu && c.paura <= 0 && !c.caduti) u.vel = c.asse() * (c.sella == Sella::bici ? 3.9 : c.sella != Sella::piedi ? 7.0 : c.sparsi ? 3.4 : 1.2);
+    if (c.sella != Sella::piedi) {
+        u.zaino = false, u.corto = c.sella != Sella::bici, u.bersagliere = true;
+        if (c.sella != Sella::mitraglia || i == 0) {      // la macchina resta sulla strada, dov'era
+            Cosa m;
+            m.tipo = Arredo::ciclo, m.sella = c.sella, m.pos = c.mondo(c.in_strada(i)), m.prua = c.prua + 0.5 * (sorte - 0.5), m.seme = (c.seme & (1u << 20)) + static_cast<std::uint32_t>(i) * 7 + c.seme % 9973, m.semi = {c.sella == Sella::bici ? 0.85 : 1.1, 0.5, 0.2};
+            m.scarto = 1, lasciate.push_back(m);
+        }
+    }
     u.fare = giu ? Fare::a_terra : Fare::fermo, u.al_nido = false;
     const int k = metti_uomo(std::move(u), c.mondo(c.fante(i)), prua);
     uomini[S(k)].allarme = 8, uomini[S(k)].paura = 0.8, uomini[S(k)].staccato = true;

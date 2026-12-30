@@ -36,7 +36,7 @@ Retro retro_di(Che c) {
         case Che::parco: return Retro::parco;
         case Che::treno: return Retro::treno;
         case Che::ospedale: return Retro::ospedale;
-        case Che::colonna: case Che::fanteria: return Retro::convoglio;
+        case Che::colonna: case Che::fanteria: case Che::ciclisti: return Retro::convoglio;
         default: return Retro::deposito;
     }
 }
@@ -96,9 +96,10 @@ void Sortita::prepara_a_terra(Scena& z) {
                 x.raggio = x.tipo == Retro::accampamento ? 85 : x.tipo == Retro::deposito ? 80 : x.tipo == Retro::parco ? 60 : x.tipo == Retro::treno ? 5.2 * quanti : 62;
                 if (x.tipo == Retro::treno) sui_binari(Teatro::piave(), x.p, x.prua, 80);
                 if (x.tipo == Retro::convoglio) {      // sulla strada, già in fila quando si arriva
-                    const bool fanti = r.che == Che::fanteria;
-                    const double coda = (fanti ? 9.5 : 13.5) * quanti;
-                    x.marcia.via = guerra::strada(r.p, r.b), x.marcia.vel = fanti ? 1.15 : 1.25, x.marcia.fanti = x.marcia.ponte = fanti;
+                    const bool ciclisti = r.che == Che::ciclisti, fanti = r.che == Che::fanteria || ciclisti;
+                    const double coda = (ciclisti ? 27.0 : fanti ? 9.5 : 13.5) * quanti;
+                    if (ciclisti) x.marcia.sella = Sella::bici;
+                    x.marcia.via = guerra::strada(r.p, r.b), x.marcia.vel = ciclisti ? 3.9 : fanti ? 1.15 : 1.25, x.marcia.fanti = x.marcia.ponte = fanti;
                     x.raggio = coda / 2 + 8, x.p = x.marcia.via.front(), x.marcia.parte = z.t - coda / x.marcia.vel;
                 }
                 roba_[i] = static_cast<int>(z.retrovie.size()), z.retrovie.push_back(std::move(x));

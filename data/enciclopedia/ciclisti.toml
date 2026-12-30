@@ -1,0 +1,56 @@
+titolo = "Bersaglieri ciclisti"
+occhiello = "DUE RUOTE PIEGHEVOLI E UN PIUMETTO"
+capitolo = "Mezzi"
+ordine = 50
+dati = [
+  ["Bicicletta", "Bianchi modello 1912, pieghevole", "F"],
+  ["Peso del telaio", "14 kg", "F"],
+  ["Ruote", "da 24 pollici, gomme piene", "F"],
+  ["Una compagnia", "150 uomini, tre per battaglione", "F"],
+  ["Passo, nel gioco", "14 km/h", "S"],
+]
+viste = [
+  { tipo = "retro", che = "ciclisti nostra", come = "vicino", testo = "In due file, il fucile a tracolla. Invio per ingrandire." },
+  { tipo = "retro", che = "ciclisti nostra", testo = "Un plotone sulla strada." },
+  { tipo = "retro", che = "ciclisti nostra", come = "paura", testo = "Una granata lì accanto: giù nei fossi, le biciclette restano sulla strada." },
+]
+vedi = ["motociclette", "lancia_1zm", "fante_it", "vittorio_veneto", "solstizio", "colonna"]
+fonti = [
+  "Online Bicycle Museum, Bianchi mod. 1912: onlinebicyclemuseum.co.uk",
+  "Ditsong Museums, The Bersaglieri and their Bianchi folding bicycles: ditsong.org.za",
+  "Fanfara di Palazzolo, storia dei bersaglieri: fanfarapalazzolo.it",
+  "Enciclopedia Italiana, voce Bersaglieri: treccani.it",
+  "Dossier 60 del progetto, docs/ricerca, con le fonti di ogni dato",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Una compagnia di ciclisti va tre o quattro volte più svelta di una a piedi, e arriva in condizioni di combattere. Finché ci sono strade: quando finiscono, la bicicletta si piega e si porta sulla schiena.
+
+La Bianchi è fatta per questo. Il telaio si apre a metà, le gomme sono piene e non si bucano, due molle tengono la schiena di chi pedala. Lo scatto è fisso: finché la ruota gira, girano anche i pedali.
+"""
+
+[[sezioni]]
+titolo = "Come si riconoscono"
+testo = """
+Dal piumetto sull'elmetto, a destra. Poi dal rotolo di tela sul manubrio, dalla borsa nel telaio e dal fucile messo di traverso sulla schiena. Niente zaino.
+"""
+
+[[sezioni]]
+titolo = "Dove si incontrano"
+testo = """
+Nel giugno 1918 un gruppo combatte sul Basso Piave. Dal 30 ottobre corrono davanti a tutti: Serravalle, Vittorio Veneto, poi Longarone, Cervignano, Grado.
+"""
+
+[[sezioni]]
+titolo = "Visti dall'alto"
+testo = """
+Una fila lunga e sottile, che si muove più svelta di tutto il resto. Al primo aereo basso saltano nei fossi. Passato il pericolo risalgono e ripartono, ma se uno è a terra la compagnia aspetta. La bicicletta di chi non riparte resta sulla strada.
+"""
+
+[[sezioni]]
+titolo = "Dove le fonti non bastano"
+testo = """
+I giorni sono quelli veri; quante compagnie passassero, e per quali strade, è una stima.
+"""

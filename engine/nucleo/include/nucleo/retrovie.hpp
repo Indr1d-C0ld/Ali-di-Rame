@@ -40,7 +40,7 @@ struct Retrovia {
     bool montata = false, arde = false;
     int gia = 0;                       // quante delle sue cose erano già rotte quando ci si è arrivati
     // --- chi è in marcia
-    struct Marcia { std::vector<V3> via; double parte = 0, vel = 1.25; bool treno = false, motori = false, vuoto = false; double avanti = -1; bool fanti = false, sparsi = false, ponte = false; } marcia;     // parte: secondi, sull'orologio della scena
+    struct Marcia { std::vector<V3> via; double parte = 0, vel = 1.25; bool treno = false, motori = false, vuoto = false; double avanti = -1; bool fanti = false, sparsi = false, ponte = false; Sella sella = Sella::piedi; } marcia;     // parte: secondi, sull'orologio della scena
     std::vector<double> dietro;        // m: ciascuno, dalla testa
     std::vector<double> di_lato;       // m, a sinistra della via: solo chi va in ordine sparso
     int uomini_a_terra() const;        // dei plotoni

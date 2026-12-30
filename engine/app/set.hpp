@@ -78,7 +78,7 @@ struct Set {
         prepara_terra(p, z), prepara_campi(p, z), prepara_retrovie(p, z.retrovie), prepara_bersagli(p, z);
         if (!z.teli.empty()) prepara_teli(p, z.teli);
         paesaggio(p, z.t), firmamento(p, z.meteo, z.t), p.campagna(z.carta ? &z.campagna : nullptr, z.meteo.nubi < 0.8);
-        disegna_campi(p, z, arredi), disegna_retrovie(p, z.retrovie, z.t, retrovie), disegna_avieri(p, avieri, z);
+        disegna_campi(p, z, arredi), disegna_retrovie(p, z.retrovie, z.t, retrovie, &z.lasciate), disegna_avieri(p, avieri, z);
         disegna_terra(p, z, parco), disegna_bersagli(p, z);
         for (int giro = 0; giro < 2; ++giro)
             for (const auto& c : z.corpi) {

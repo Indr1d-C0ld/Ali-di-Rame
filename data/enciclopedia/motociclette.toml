@@ -1,0 +1,54 @@
+titolo = "Motociclette"
+occhiello = "PORTAORDINI E MOTOMITRAGLIATRICI"
+capitolo = "Mezzi"
+ordine = 51
+dati = [
+  ["Modello", "Frera 4 HP, un cilindro da 567 cm³", "F"],
+  ["Velocità massima", "85-90 km/h, secondo la casa", "F"],
+  ["Fornite all'esercito", "circa 4.000", "F"],
+  ["Motomitragliatrice", "tre ruote, tre uomini", "F"],
+  ["Colore del serbatoio", "grigioverde", "S"],
+]
+viste = [
+  { tipo = "retro", che = "portaordini nostra", come = "vicino", testo = "Un portaordini sulla Frera, con la borsa dei dispacci dietro." },
+  { tipo = "retro", che = "motomitragliatrici nostra", come = "vicino", testo = "Il tiratore dà le spalle alla strada: l'arma guarda all'indietro." },
+  { tipo = "retro", che = "motomitragliatrici nostra", testo = "La sezione in marcia." },
+]
+vedi = ["ciclisti", "lancia_1zm", "autiere_it", "comandi", "vittorio_veneto"]
+fonti = [
+  "Moto-Collection, Frera 4 HP 1914: moto-collection.org",
+  "Sheldon's EMU, Frera models e pubblicità del 1914 e 1915: cybermotorcycle.com/marques/frera",
+  "Museo Frera, motomitragliatrice, in cybermotorcycle.com/gallery/frera",
+  "Dalle Fusine, Motociclette Frera: lagrandeguerra.net/ggmotociclettafrera.html",
+  "Panorama, Motociclette nella Grande Guerra (da A. Carrer): panorama.it",
+  "Fanfara di Palazzolo, storia dei bersaglieri: fanfarapalazzolo.it",
+  "Dossier 60 del progetto, docs/ricerca, con le fonti di ogni dato",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+I telefoni si rompono alla prima granata. Allora un foglio passa di mano in mano, e l'ultimo tratto lo fa un uomo in motocicletta. Le medaglie ne ricordano parecchi: sulla Bainsizza, a Udine il giorno in cui cadde, sul Piave in giugno e in ottobre.
+
+Quasi tutte le macchine erano Frera, di Tradate. C'erano anche Stucchi, e inglesi come BSA e Sunbeam.
+"""
+
+[[sezioni]]
+titolo = "La motomitragliatrice"
+testo = """
+Una Frera con un pianale a sinistra e una terza ruota. Sopra, una mitragliatrice raffreddata ad acqua. Chi spara siede con la faccia all'indietro: così la macchina arriva, gira e si trova già con l'arma puntata verso il nemico, e con il muso verso casa.
+
+Le prime sezioni sono del novembre 1917. Una compagnia dell'11° bersaglieri era a Serravalle il 30 ottobre 1918.
+"""
+
+[[sezioni]]
+titolo = "Visti dall'alto"
+testo = """
+Un puntino che corre in mezzo alla strada, fra i carri che salgono e quelli che scendono. Uno su due, sotto le raffiche, non si ferma: apre il gas. La motomitragliatrice invece risponde, ma soltanto di fianco e all'indietro: chi le viene incontro di fronte non rischia niente.
+"""
+
+[[sezioni]]
+titolo = "Dove le fonti non bastano"
+testo = """
+Del perché l'arma guardasse all'indietro nessuna fonte parla: è una deduzione. Anche gli austro-ungarici avevano motociclisti, su Puch, ma non sappiamo quanti: nel gioco mancano.
+"""

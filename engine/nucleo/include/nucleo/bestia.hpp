@@ -3,12 +3,16 @@
 // Un cavallo da artiglieria di mezza tonnellata ha una quarantina di litri di sangue; un mulo un quarto di meno [C]
 
 #include <array>
+#include <cstdint>
 #include <string>
 #include <vector>
 
 #include "nucleo/anatomia.hpp"
 
 namespace kots {
+
+// Su che cosa viaggia chi marcia: a piedi, i bersaglieri ciclisti, il portaordini in motocicletta, la motomitragliatrice (docs/ricerca/60_moto_e_ciclisti.md)
+enum class Sella : std::uint8_t { piedi, bici, moto, mitraglia };
 
 struct Posto_b { V3 p; double giro = 0; bool mulo = false; };       // dove sta una bestia negli assi della sua cosa
 

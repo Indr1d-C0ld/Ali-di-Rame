@@ -104,6 +104,7 @@ public:
     double cura = 0;               // secondi di mani sulla ferita, sue o di chi soccorre
     double versato = 0, battito = 0, morto_da = 0;       // sangue già finito per terra, litri; fase del polso; s
     bool staccato = false;         // viene da un plotone
+    bool bersagliere = false;      // il piumetto sull'elmetto
     bool dalla_blindata = false;   // il primo colpo l'ha preso da un'autoblindo, non da un aereo
     // --- condotta.cpp
     Compito_t compito = Compito_t::niente;

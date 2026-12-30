@@ -30,7 +30,7 @@ using Innesco = Scenario::Evento;
 std::size_t S(int i) { return static_cast<std::size_t>(i); }
 constexpr int FORMATO = 1;
 constexpr const char* FA[]{"caccia", "rotta", "scorta", "assalto"};
-constexpr const char* CHE[]{"batteria", "contraerea", "pallone", "nido", "deposito", "accampamento", "parco", "treno", "ospedale", "ponte", "colonna", "fanteria", "blindate"};
+constexpr const char* CHE[]{"batteria", "contraerea", "pallone", "nido", "deposito", "accampamento", "parco", "treno", "ospedale", "ponte", "colonna", "fanteria", "blindate", "ciclisti"};
 constexpr const char* SCOPO[]{"abbatti", "distruggi", "proteggi", "raggiungi", "resisti", "torna", "rifornisci"};
 constexpr const char* QUANDO[]{"tempo", "vicino", "scopo", "perduto"};
 static_assert(std::size(FA) == static_cast<std::size_t>(Volo::Fa::FA) && std::size(CHE) == static_cast<std::size_t>(Roba::Che::CHE) && std::size(SCOPO) == static_cast<std::size_t>(Scopo::Che::CHE) && std::size(QUANDO) == static_cast<std::size_t>(Innesco::Quando::QUANDO));
@@ -174,7 +174,7 @@ const char* nome_di(Volo::Fa f_) {
     return N[static_cast<std::size_t>(f_)];
 }
 const char* nome_di(Roba::Che c) {
-    static constexpr const char* N[]{"batteria", "contraerea", "pallone frenato", "nido di mitragliatrice", "deposito di munizioni", "accampamento", "parco di carri", "treno", "ospedale da campo", "passerella", "colonna di carri", "fanteria in marcia", "autoblindo"};
+    static constexpr const char* N[]{"batteria", "contraerea", "pallone frenato", "nido di mitragliatrice", "deposito di munizioni", "accampamento", "parco di carri", "treno", "ospedale da campo", "passerella", "colonna di carri", "fanteria in marcia", "autoblindo", "bersaglieri ciclisti"};
     return N[static_cast<std::size_t>(c)];
 }
 const char* nome_di(Scopo::Che c) {
@@ -187,7 +187,7 @@ const char* nome_di(Innesco::Quando q) {
 }
 
 int Scenario::massimo(Roba::Che c) {
-    static constexpr int N[]{8, 8, 1, 1, 30, 60, 40, 20, 12, 1, 24, 24, 6};
+    static constexpr int N[]{8, 8, 1, 1, 30, 60, 40, 20, 12, 1, 24, 24, 6, 12};
     return N[static_cast<std::size_t>(c)];
 }
 
@@ -412,7 +412,7 @@ std::string Scenario::detto(const Scopo& s) const {
     auto roba = [&](int i) { return i >= 0 && i < static_cast<int>(robe.size()) ? "«" + robe[S(i)].nome + "»" : std::string("«?»"); };
     switch (s.che) {
         case Scopo::Che::abbatti: return s.chi < 0 ? (s.quanti == 1 ? "Abbattere un aereo nemico" : f("Abbattere %.0f aerei nemici", s.quanti)) : (s.quanti == 1 ? "Abbattere un aereo di " : f("Abbattere %.0f aerei di ", s.quanti)) + volo(s.chi);
-        case Scopo::Che::distruggi: return (s.chi >= 0 && s.chi < static_cast<int>(robe.size()) && robe[S(s.chi)].che == Roba::Che::fanteria ? "Disperdere " : "Distruggere ") + roba(s.chi) + (s.chi >= 0 && s.chi < static_cast<int>(robe.size()) && a_gruppi(robe[S(s.chi)].che) ? f(": almeno %.0f", s.quanti) + f(" su %.0f", robe[S(s.chi)].quanti) : std::string());
+        case Scopo::Che::distruggi: return (s.chi >= 0 && s.chi < static_cast<int>(robe.size()) && (robe[S(s.chi)].che == Roba::Che::fanteria || robe[S(s.chi)].che == Roba::Che::ciclisti) ? "Disperdere " : "Distruggere ") + roba(s.chi) + (s.chi >= 0 && s.chi < static_cast<int>(robe.size()) && a_gruppi(robe[S(s.chi)].che) ? f(": almeno %.0f", s.quanti) + f(" su %.0f", robe[S(s.chi)].quanti) : std::string());
         case Scopo::Che::proteggi: return s.cosa ? "Difendere " + roba(s.chi) : "Riportare a casa " + volo(s.chi);
         case Scopo::Che::rifornisci: return f(s.quanti == 1 ? "Far arrivare una cesta di viveri " : "Far arrivare %.0f ceste di viveri ", s.quanti) + Teatro::piave().dove(s.p.x, s.p.y);
         case Scopo::Che::raggiungi: return "Raggiungere un punto " + Teatro::piave().dove(s.p.x, s.p.y);
@@ -520,6 +520,7 @@ std::vector<Scenario::Guasto> Scenario::guasti() const {
             if (te.terreno(m.x, m.y) != Terreno::acqua) dice(false, n + " non passa sopra l'acqua", ROBA, i);
         } else if (in_marcia(x.che)) {
             if (x.che == Roba::Che::blindate && !x.nostra) dice(true, n + ": sul Piave le autoblindo le aveva solo il Regio Esercito", ROBA, i);
+            if (x.che == Roba::Che::ciclisti && !x.nostra) dice(true, n + ": i bersaglieri ciclisti sono del Regio Esercito", ROBA, i);
             if (piano(x.p, x.b) < 400) dice(true, n + " arriva dove è già: dategli almeno quattrocento metri di strada", ROBA, i);
         } else if (x.che == Roba::Che::treno) {
             if (te.qui(x.p.x, x.p.y).ferro > 6) dice(false, n + " è fuori dai binari", ROBA, i);

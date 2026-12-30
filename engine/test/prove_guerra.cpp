@@ -91,7 +91,7 @@ TEST_CASE("guerra a terra: colonne sulle strade della propria parte, di notte pi
         for (std::size_t k = 0; k < v.size(); ++k) {
             const auto& c = v[k];
             REQUIRE(c.via.size() >= 2);
-            CHECK((c.parte == w[k].parte && c.carri >= 3));
+            CHECK((c.parte == w[k].parte && c.carri >= (c.sella == Sella::moto ? 1 : 3)));      // un portaordini va da solo
             for (const V3 q : c.via) REQUIRE(te.nostra(q.x, q.y) == c.nostra);
             if (c.treno) { ++treni; continue; }
             ++carri;

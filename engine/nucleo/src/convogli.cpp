@@ -87,6 +87,7 @@ V3 Convoglio::a(double s, double* prua) const {
     }
     return via.back();
 }
+double Convoglio::posto() const { return treno ? 9.8 : motori ? 21.0 : sella == Sella::bici ? 27.0 : sella != Sella::piedi ? 18.0 : fanti ? 9.5 : 13.5; }
 double Convoglio::arriva() const { return parte + lungo() / vel / 3600; }
 
 namespace guerra {
@@ -230,6 +231,47 @@ std::vector<Convoglio> convogli(const Linee& t, int g, std::uint64_t seme) {
                 r.push_back(std::move(c));
             }
         }
+    }
+    // --- chi va su due ruote. I portaordini, tutti i giorni; i ciclisti a giugno come riserva e, dal 30 ottobre, davanti a tutti; dossier 60. Dadi loro: il resto della giornata non cambia
+    {
+        Casuale k(seme * 1299709ull + static_cast<std::uint64_t>(g) * 104729ull + 60);
+        const bool rotta_ = veneto && g >= ott + 6;
+        std::vector<int> capi;
+        std::vector<double> suo(rete.n.size());
+        for (std::size_t i = 0; i < suo.size(); ++i) {
+            const double f = te.dal_fronte(rete.n[i].x, rete.n[i].y), l = t.linea.mossa() ? t.linea.dal(rete.n[i].x, rete.n[i].y) : f;
+            suo[i] = (f > 0) == !rotta_ && std::abs(f) > 1100 ? l : 0;      // di là dal fiume soltanto quando si insegue
+        }
+        for (std::size_t i = 0; i < suo.size(); ++i) if (suo[i] > 1500 && suo[i] < 4500) capi.push_back(static_cast<int>(i));
+        // da dietro (fino a `lungi` metri di strada) verso la linea
+        auto corsa = [&](Sella sella, int carri, double vel, double lungi, double parte, std::int64_t chi) {
+            for (int prova = 0; prova < 12 && !capi.empty(); ++prova) {
+                const int s = capi[S(static_cast<int>(k.uniforme() * static_cast<double>(capi.size())))];
+                const auto prima = rete.da(s, !rotta_, d);
+                int lontano = -1;
+                for (std::size_t j = 0; j < rete.n.size(); ++j) {
+                    if (d[j] < 3000 || d[j] > lungi || suo[j] < suo[S(s)] + 1500 || (lontano >= 0 && d[j] < d[S(lontano)])) continue;
+                    bool passa = true;
+                    for (int q = static_cast<int>(j); q >= 0 && passa; q = prima[S(q)]) passa = suo[S(q)] > 900;
+                    if (passa) lontano = static_cast<int>(j);
+                }
+                if (lontano < 0) continue;
+                Convoglio c;
+                c.nostra = c.fanti = true, c.sella = sella, c.carri = carri, c.vel = vel, c.da = chi + s, c.parte = parte;
+                for (int j = lontano; j >= 0; j = prima[S(j)]) c.via.push_back(rete.n[S(j)]);
+                r.push_back(c);
+                if (sella != Sella::moto) return;
+                Convoglio q = c;                          // consegnato il plico, aspetta la risposta e torna
+                std::reverse(q.via.begin(), q.via.end()), q.parte = c.arriva() + k.uniforme(0.1, 0.5);
+                if (q.parte < 23.8) r.push_back(std::move(q));
+                return;
+            }
+        };
+        const bool lotta = guerra::razione(g, true) > 14 || solstizio || veneto;
+        for (int i = 0, n = lotta ? 16 : 6; i < n; ++i) corsa(Sella::moto, 1, k.uniforme(8.5, 11.5), 14000, misto(alba - 1, notte + 1, (i + k.uniforme()) / n), 9500);
+        if ((g >= giu + 2 && g <= giu + 8) || rotta_)
+            for (int i = 0, n = rotta_ ? 5 : 3; i < n; ++i) corsa(Sella::bici, 9 + static_cast<int>(k.uniforme(0, 2)), 3.9, 16000, misto(alba - 0.5, notte - 1, (i + k.uniforme()) / n), 9600);
+        if (rotta_) for (int i = 0; i < 2; ++i) corsa(Sella::mitraglia, 3, 6.5, 16000, misto(alba, notte - 1, (i + k.uniforme()) / 2), 9700);
     }
     // --- i treni: ogni linea, da ciascuna delle due parti, fino a sette chilometri dalla linea
     for (std::size_t f = 0; f < te.ferrovie.size(); ++f) {

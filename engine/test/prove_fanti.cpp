@@ -53,7 +53,7 @@ TEST_CASE("fanteria: marcia nei giorni delle due battaglie, e passa i ponti; in 
     auto conta = [&](int g, bool nostra) {
         f.porta(g, 12);
         std::array<int, 3> n{};
-        for (const auto& c : guerra::convogli(f.terra(), g, f.seme())) if (c.fanti && c.nostra == nostra) ++n[c.sparsi ? 2 : c.a_chi ? 1 : 0];
+        for (const auto& c : guerra::convogli(f.terra(), g, f.seme())) if (c.fanti && c.sella == Sella::piedi && c.nostra == nostra) ++n[c.sparsi ? 2 : c.a_chi ? 1 : 0];
         return n;
     };
     CHECK(conta(giorno_di(1918, 5, 10), true) == std::array<int, 3>{});

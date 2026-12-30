@@ -484,12 +484,12 @@ int pezzo_detto(const std::string& come) {
 }
 // Il gruppo più in ordine di quel tipo, il giorno del Solstizio. come: reti, finta (fra le batterie), arde
 Retrovia& scegli_retrovia(Scena& z, const std::string& che, const std::string& come) {
-    static const char* const TIPI[]{"batteria", "accampamento", "deposito", "parco", "treno", "ospedale", "colonna", "autocarri", "tradotta", "fanteria", "assalto"};
+    static const char* const TIPI[]{"batteria", "accampamento", "deposito", "parco", "treno", "ospedale", "colonna", "autocarri", "tradotta", "fanteria", "assalto", "ciclisti", "portaordini", "motomitragliatrici"};
     const auto parole = che.find(' ');
     const std::string tipo = che.substr(0, parole), chi = parole == std::string::npos ? "loro" : che.substr(parole + 1);
     int t = 0;
-    while (t < 11 && tipo != TIPI[t]) ++t;
-    if (t == 11) throw std::runtime_error("retro: non conosco «" + tipo + "»");
+    while (t < 14 && tipo != TIPI[t]) ++t;
+    if (t == 14) throw std::runtime_error("retro: non conosco «" + tipo + "»");
     const int g = giorno_di(1918, 6, 21);
     z.ambienta(Teatro::piave()), z.tempo_che_fa(Meteo::sereno()), z.popola(g);
     const bool reti = come.find("reti") != std::string::npos, finta = come.find("finta") != std::string::npos;
@@ -505,6 +505,7 @@ Retrovia& scegli_retrovia(Scena& z, const std::string& che, const std::string& c
                 c.via = {a, b}, c.nostra = chi == "nostra", c.treno = t == 8, c.motori = t == 7, c.vel = c.treno ? 7.5 : c.motori ? 3.2 : 1.25, c.carri = c.treno ? 9 : t == 10 ? 8 : 6;
                 c.fanti = t > 8, c.sparsi = t == 10;
                 if (c.sparsi) c.vel = 1;
+                if (t > 10) c.sella = t == 11 ? Sella::bici : t == 12 ? Sella::moto : Sella::mitraglia, c.vel = t == 11 ? 3.9 : t == 12 ? 9.5 : 6.5, c.carri = t == 11 ? 3 : t == 12 ? 1 : 3;
                 c.parte = z.ora() - norma(b - a) * 0.6 / c.vel / 3600;
                 z.retrovie.clear(), z.guerra({}, {c});
                 Retrovia& r = z.retrovie.back();
@@ -544,7 +545,8 @@ void Veduta::retro() {                 // che: batteria, accampamento, deposito,
         const auto ha = [&](const char* q) { return f_.come.find(q) != std::string::npos; };
         if (r.marcia.fanti) {
             const bool vicino = ha("vicino");
-            if (vicino) raggio_ = r.marcia.sparsi ? 14 : 4.2;
+            if (vicino) raggio_ = r.marcia.sparsi ? 14 : r.marcia.sella == Sella::bici ? 5.0 : r.marcia.sella == Sella::piedi ? 4.2 : 4.0;
+            else if (r.marcia.sella != Sella::piedi) raggio_ = r.marcia.sella == Sella::bici ? 14 : r.marcia.sella == Sella::moto ? 8 : 20;
             if (ha("paura") && !vicino) raggio_ = 26, alza_ = 1.15;      // da sopra i pioppi del viale: di fianco si finisce dentro una chioma
             auto fatto = std::make_shared<bool>(!ha("paura"));
             ogni_ = [this, fatto, vicino](Scena& z) {

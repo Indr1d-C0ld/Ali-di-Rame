@@ -244,6 +244,11 @@ Tinta tinta_uomo(const Punto& q, const Uomo& o) {
             if (trama(u * 5 + se, v * 2, 225) < 0.42 * (0.35 + o.polvere)) t.alb -= 0.09, t.lucido = 0;
             break;
         }
+        case Stoffa::piume: {      // penne di gallo cedrone: nere, coi riflessi verdi
+            const double barba = trama(u * 40 + se, v * 9, 229);
+            t.r = barba > 0.62 ? VERDE : NERO, t.alb = (barba > 0.62 ? -0.34 : 0.03) + 0.10 * (barba - 0.5), t.lucido = 0.6, t.punta = 6;
+            break;
+        }
         case Stoffa::berretto:
             panno(0.03);
             if (std::abs(u - 0.028) < tratto) t.alb -= 0.14;
@@ -926,6 +931,13 @@ Tinta tinta_cosa(const Punto& q, const Cosa& c) {
         }
         case Stoffa::criniera: t.r = NERO, t.alb = -0.03 + 0.10 * (g2 - 0.5); break;
         case Stoffa::finimento: t.r = CUOIO, t.alb = -0.26 + 0.08 * (g2 - 0.5), t.lucido = 0.35, t.punta = 12; break;
+        case Stoffa::smalto:
+            t.r = NERO, t.alb = 0.07 + 0.06 * (g2 - 0.5), t.lucido = 0.85, t.punta = 18;
+            if (P.z < 0.62 && g1 + 0.35 * (g2 - 0.5) > 0.42 + 0.5 * P.z) t.r = TERRA, t.alb = 0.0, t.lucido = 0.1;      // la polvere bianca delle strade venete
+            break;
+        case Stoffa::serbatoio: t.r = GRIGIOVERDE, t.alb = 0.04 + 0.05 * (g2 - 0.5), t.lucido = 0.75, t.punta = 16; break;
+        case Stoffa::pneumatico: t.r = GRIGIOAZZURRO, t.alb = -0.16 + 0.08 * (g2 - 0.5), t.lucido = 0.1; if (g1 > 0.45) t.r = TERRA, t.alb = 0.02; break;
+        case Stoffa::piume: t.r = g2 > 0.55 ? VERDE : NERO, t.alb = (g2 > 0.55 ? -0.36 : 0.02) + 0.06 * (g1 - 0.5), t.lucido = 0.5, t.punta = 6; break;
         case Stoffa::elmetto: t.r = (c.seme >> 20 & 1) ? LEGNO : GRIGIOVERDE, t.alb = ((c.seme >> 20 & 1) ? -0.10 : 0.10) + 0.07 * (g1 - 0.5) + 0.10 * (g2 - 0.5), t.lucido = 0.10; break;
         case Stoffa::panno:
             if (c.tipo == Arredo::plotone) { t.r = (c.seme >> 20 & 1) && q.contorno / 10 % 3 == 1 ? GRIGIOAZZURRO : GRIGIOVERDE, t.alb = -0.05 + 0.12 * (g1 - 0.5) + 0.08 * (g2 - 0.5); break; }

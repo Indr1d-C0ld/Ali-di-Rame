@@ -188,10 +188,12 @@ void Retrovia::in_fila() {
     if (marcia.fanti)
         for (int i = 0; i < quanti; ++i) {
             Cosa c;
-            c.tipo = Arredo::plotone, c.sparsi = marcia.sparsi, c.semi = marcia.sparsi ? V3{7.0, 32.0, 0.92} : V3{2.6, 1.35, 0.92}, c.pos = p, c.prua = prua, c.fase = 0.41 * i;
+            c.tipo = Arredo::plotone, c.sparsi = marcia.sparsi, c.sella = marcia.sella, c.semi = marcia.sparsi ? V3{7.0, 32.0, 0.92} : c.sella == Sella::bici ? V3{10.0, 1.0, 0.92} : c.sella != Sella::piedi ? V3{1.1, 0.8, 0.75} : V3{2.6, 1.35, 0.92}, c.pos = p, c.prua = prua, c.fase = 0.41 * i;
             c.seme = seme * 41 + static_cast<std::uint32_t>(i) * 13, c.seme = (c.seme & ~(1u << 20)) | (nostra ? 0 : 1u << 20);
             cose.push_back(c);
             if (marcia.sparsi) dietro.push_back(55.0 * (i / 4) + 9.0 * (i % 2)), di_lato.push_back((i % 4 - 1.5) * 68.0);      // quattro plotoni affiancati, un'ondata dietro l'altra
+            else if (marcia.sella == Sella::bici) dietro.push_back(24.0 * i + 10.0 * (i / 3));      // tre plotoni per compagnia
+            else if (marcia.sella != Sella::piedi) dietro.push_back(18.0 * i);
             else dietro.push_back(7.2 * i + 9.0 * (i / 4));      // ogni quattro plotoni un distacco: le compagnie [S]
         }
     if (marcia.fanti) return;
@@ -408,7 +410,12 @@ std::string Retrovia::nome() const {
         case Retro::deposito: return "un deposito di munizioni con " + in_lettere(quanti) + " cataste";
         case Retro::parco: return "un parco di " + std::to_string(quanti) + " carri";
         case Retro::treno: return "un treno di " + in_lettere(quanti) + " vagoni";
-        case Retro::convoglio: if (marcia.fanti) return (marcia.sparsi ? "un attacco di fanteria in ordine sparso, " : "una colonna di fanteria in marcia, ") + std::to_string(quanti * Cosa::FANTI) + " uomini"; return cose.empty() || cose[0].tipo == Arredo::locomotiva ? "un treno in marcia" : "una colonna di " + in_lettere(quanti) + (cose[0].tipo == Arredo::autocarro ? " autocarri" : " carri");
+        case Retro::convoglio:
+            if (marcia.sella == Sella::bici) return "una colonna di bersaglieri ciclisti, " + std::to_string(quanti * Cosa::FANTI) + " uomini";
+            if (marcia.sella == Sella::moto) return quanti == 1 ? "un portaordini in motocicletta" : in_lettere(quanti) + " portaordini in motocicletta";
+            if (marcia.sella == Sella::mitraglia) return "una sezione di " + in_lettere(quanti) + " motomitragliatrici";
+            if (marcia.fanti) return (marcia.sparsi ? "un attacco di fanteria in ordine sparso, " : "una colonna di fanteria in marcia, ") + std::to_string(quanti * Cosa::FANTI) + " uomini";
+            return cose.empty() || cose[0].tipo == Arredo::locomotiva ? "un treno in marcia" : "una colonna di " + in_lettere(quanti) + (cose[0].tipo == Arredo::autocarro ? " autocarri" : " carri");
         case Retro::ospedale: return numero ? "l'ospedale da campo n. " + std::string(numero < 100 ? "0" : "") + std::to_string(numero) + " " + dove : dove.empty() ? "un ospedale da campo, con la croce rossa sui tetti delle tende" : "l'ospedale " + dove;
     }
     return "";

@@ -406,6 +406,8 @@ Il mitragliere di poppa copre anche sotto la coda; a prua sta il comandante, che
 
 **Le autoblindo.** Certe colonne italiane hanno una Lancia in testa e una in coda. Le pallottole ordinarie non bucano i fianchi; il tetto, più sottile, cede solo da vicino e in picchiata ripida. Le perforanti entrano da più lontano, e una bomba leggera a un paio di metri di solito la ferma. Le sue mitragliatrici non si alzano oltre i 35 gradi: scendetele addosso dall'alto. Negli ultimi giorni di guerra, volando con gli italiani, le Lancia sono dalla vostra: risalgono la strada dietro alla colonna in ritirata.
 
+**Due ruote.** Una fila lunga e svelta con i piumetti è una compagnia di bersaglieri ciclisti: a giugno sul Basso Piave, dal 30 ottobre davanti a tutti. Un puntino solo che corre in mezzo alla strada è un portaordini. Le motomitragliatrici rispondono al fuoco, ma solo di fianco e all'indietro: conviene prenderle di fronte.
+
 ![La 1ZM del 1918, e la 1Z con due torrette](lancia_1zm.png,lancia_1z.png)
 
 Dopo il lavoro bisogna tornare. Quello che avete visto e fotografato vale solo se arriva a casa.
@@ -521,6 +523,7 @@ Sessantasei reparti hanno ordini propri ogni giorno, dal 10 novembre 1917 al 4 n
 
 - **I comandi** scelgono ogni mattina che cosa conta: guardare, far tacere le batterie, tagliare le granate, liberare il cielo. Sanno solo quello che i loro hanno visto. Un deposito fotografato da voi può diventare il bersaglio di un altro.
 - **I cannoni** sono quelli veri: 75/27 e 149/35 dalla nostra parte, 8, 10 e 15 cm dall'altra. Una bomba vicina, anche se non colpisce, manda i serventi al ricovero e per un po' il pezzo tace. Sparano con le granate che hanno. Carri, autocarri e treni le portano, quasi sempre di notte. Un deposito bruciato lascia le sue batterie senza carri per tre notti. Un aereo che passa basso sopra una colonna spaventa i cavalli: i carri si fermano, e qualcuno finisce nel fosso.
+- **I bersaglieri ciclisti** e i portaordini in motocicletta sono solo italiani.
 - **La fanteria** marcia sulle strade e, davanti alla linea, esce dalle trincee. Se passate bassi si butta nei fossi, e arriva tardi.
 - **I ponti d'ottobre** sono tredici, da Pederobba a Revedoli, ognuno con le sue ore: alcuni il cannone li spezza prima di sera.
 - **La linea** si muove in giugno e in ottobre. A destino aperto, la testa di ponte del Solstizio dura finché reggono passerelle e granate.
@@ -556,7 +559,7 @@ Finito il volo, `Invio` lo ripercorre sulla carta. `Spazio` ferma e riprende, le
 1. **Missione**: titolo, racconto, giorno, ora, tempo, che cosa segue.
 2. **Voi**: aereo, partenza, rotta, compagni, bombe.
 3. **Voli**: chi altro è in aria, e che cosa fa: caccia, rotta, scorta, assalto.
-4. **A terra**: batterie, contraerea, palloni, nidi, depositi, accampamenti, treni, ponti, colonne di carri, autoblindo e fanteria in marcia.
+4. **A terra**: batterie, contraerea, palloni, nidi, depositi, accampamenti, treni, ponti, colonne di carri, autoblindo, fanteria e bersaglieri ciclisti in marcia.
 5. **Scopi**: abbattere, distruggere, proteggere un volo o una cosa a terra, raggiungere, rifornire, resistere, tornare.
 6. **Eventi**: dopo un certo tempo, vicino a un punto o raggiunto uno scopo compare un volo, o si legge una frase.
 

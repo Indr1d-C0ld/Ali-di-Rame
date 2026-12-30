@@ -102,6 +102,8 @@ struct Convoglio {                     // una fila di carri, di autocarri, o un 
     std::int64_t da = 0, a_chi = 0;
     bool nostra = true, motori = false, treno = false, vuoto = false;
     bool fanti = false, sparsi = false;      // uomini a piedi: in colonna, o in ordine sparso davanti alla linea
+    Sella sella = Sella::piedi;              // fanti che non vanno a piedi: `carri` sono plotoni di ciclisti, o motociclette
+    double posto() const;                    // m di strada per ciascuno
     std::vector<V3> via;
     double parte = 21, vel = 1.25;     // ore solari, m/s
     int carri = 6, colpi = 0;          // le granate che porta

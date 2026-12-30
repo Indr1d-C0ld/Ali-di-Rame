@@ -36,7 +36,21 @@ bool si_toccano(const Scatola& a, const Scatola& b, Contatto& c) {
     return true;
 }
 
+V3 Cosa::in_strada(int i) const {
+    const auto dado = [&](int k) { return static_cast<double>((seme * 2654435761u + static_cast<std::uint32_t>(i * 97 + k) * 2246822519u) >> 8 & 1023) / 1023.0 - 0.5; };
+    if (sella == Sella::bici) return {semi.x - 1.1 - 2.45 * (i / 2) + 0.35 * dado(1), (i % 2 ? -0.52 : 0.52) + 0.16 * dado(2), 0};      // due file, a una bicicletta di distanza [S]
+    if (sella == Sella::moto) return {};
+    if (sella == Sella::mitraglia) return i == 1 ? V3{0.04, 0.22, 0} : i ? V3{-0.85, -0.35, 0} : V3{0, -0.35, 0};      // chi guida; il tiratore, seduto sul pianale di sinistra con le spalle alla strada; il servente, dietro [F, fotografia]
+    return fante(i);
+}
 V3 Cosa::fante(int i) const {
+    if (sella != Sella::piedi) {       // in sella finché non c'è pericolo; poi ognuno nel fosso dalla sua parte, e le biciclette restano lì
+        const V3 p = in_strada(i);
+        const double giu = di_colpo >> i & 1 ? 0.0 : std::clamp(scarto, 0.0, 1.0), k = static_cast<double>((seme * 2654435761u + static_cast<std::uint32_t>(i * 97 + 3) * 2246822519u) >> 8 & 1023) / 1023.0;
+        if (caduti >> i & di_colpo >> i & 1) return p + V3{0.35, i % 2 ? -0.7 : 0.7, 0};
+        if (sella == Sella::mitraglia && i) return p + V3{-0.9, -0.5, 0} * giu;      // resta alla sua arma
+        return p + V3{1.4 * (k - 0.5), (sella != Sella::bici || i % 2 ? -1.0 : 1.0) * (1.9 + 1.3 * k), 0} * giu;
+    }
     const auto dado = [&](int k) { return static_cast<double>((seme * 2654435761u + static_cast<std::uint32_t>(i * 97 + k) * 2246822519u) >> 8 & 1023) / 1023.0 - 0.5; };
     if (sparsi) return {(i % 2 ? -4.5 : 4.0) + 3.4 * dado(1), (i - 7.5) * 3.9 + 2.2 * dado(2), 0};
     const double fuga = di_colpo >> i & 1 ? 0.0 : 5.0 * std::clamp(scarto, 0.0, 1.0);      // giù dalla strada, nei due fossi, ognuno dalla sua parte
@@ -85,7 +99,7 @@ double tenuta(Arredo a) {   // [S] abete, tela e corde: cedono prima di un longh
         case Arredo::conica: case Arredo::tendina: return 2.5e3;
         case Arredo::rete: return 1.2e3;
         case Arredo::carro: case Arredo::autolettiga: case Arredo::traino: case Arredo::autocarro: case Arredo::cucina: return 1.1e4;
-        case Arredo::filare: case Arredo::soma: case Arredo::plotone: return 2.5e3;
+        case Arredo::filare: case Arredo::soma: case Arredo::plotone: case Arredo::ciclo: return 2.5e3;
         case Arredo::corsia: return 7e3;
         case Arredo::villa: case Arredo::barchessa: return 6e5;
         case Arredo::pennone: return 4e3;
@@ -139,7 +153,7 @@ std::vector<Scatola> pareti(const Cosa& c) {
             for (double k : {1.0, -1.0}) box({0, k * (s.y - 0.2), s.z * 0.6}, {s.x, 0.2, s.z * 0.6}), box({k * (s.x - 0.2), 0, s.z * 0.6}, {0.2, s.y, s.z * 0.6});
             break;
         case Arredo::manica: case Arredo::pennone: box({0, 0, s.z}, {0.07, 0.07, s.z}); break;
-        case Arredo::telo: case Arredo::plotone: break;
+        case Arredo::telo: case Arredo::plotone: case Arredo::ciclo: break;
         case Arredo::rete: box({0, 0, 2 * s.z - 0.1}, {s.x, s.y, 0.12}); break;
         case Arredo::piazzola: case Arredo::fossa:        // un anello di sacchi, aperto dietro
             for (double k : {1.0, -1.0}) box({0, k * (s.y - 0.4), 0.45}, {s.x * 0.8, 0.4, 0.45});

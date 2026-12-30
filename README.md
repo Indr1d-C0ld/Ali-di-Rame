@@ -13,16 +13,16 @@ Simulatore di volo della Grande Guerra sul **fronte italiano**, 1917–1918. C++
 
 ## Scaricare e installare
 
-Versione **2.10.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
+Versione **2.11.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
 
 | Sistema | File | Che cosa fare |
 |---|---|---|
-| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-2.10.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
-| Debian 13 e derivate, amd64 | `ali-di-rame_2.10.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
-| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-2.10.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
+| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-2.11.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
+| Debian 13 e derivate, amd64 | `ali-di-rame_2.11.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
+| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-2.11.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
 
 ```bash
-sudo apt install ./ali-di-rame_2.10.0_amd64.deb
+sudo apt install ./ali-di-rame_2.11.0_amd64.deb
 ```
 
 - Bastano tastiera e mouse; joystick e gamepad si configurano con F2. La rete non serve mai.
@@ -115,6 +115,7 @@ sudo apt install ./ali-di-rame_2.10.0_amd64.deb
 - **Il tempo di ogni giorno**: dove i bollettini lo dicono è quello vero, negli altri giorni è quello tipico del mese. Nebbia, fronti, temporali, vento in quota.
 - **I cannoni sparano davvero**: ogni batteria ha i suoi ordini per la giornata e spara su quello che i suoi hanno visto, con le granate che le restano. La vampa, i secondi di volo e lo scoppio appartengono allo stesso colpo. Chi è scoperto trasloca di notte.
 - **Le autoblindo Lancia**: la 1Z a due torrette fino a febbraio 1918, poi la 1ZM col tricolore. Nel giugno 1918 e alla fine d'ottobre aprono e chiudono le colonne italiane. Le pallottole ordinarie non passano i sei millimetri dei fianchi; il tetto cede da vicino, in picchiata ripida, e una bomba leggera accanto di solito basta. Sparano anche agli aerei, ma non sopra di sé. Chi vola con gli italiani le vede inseguire la ritirata austro-ungarica.
+- **Due ruote**: ogni giorno i portaordini corrono in motocicletta fra i comandi e la linea. Nel giugno 1918 e dal 30 ottobre passano i bersaglieri ciclisti, col piumetto e la Bianchi pieghevole, tre volte più svelti dei fanti. Nell'inseguimento ci sono anche le motomitragliatrici Frera, che sparano all'indietro. Sotto le raffiche ci si butta nei fossi, e le macchine di chi cade restano sulla strada.
 - **Carri, autocarri e treni** portano le munizioni dai depositi ai pezzi, sulle strade della carta e quasi sempre col buio. Un carro colpito ferma chi gli sta dietro, e quello che portava non arriva.
 - **Quello che fate resta**: una batteria bombardata tace, un deposito bruciato lascia le sue batterie senza carri per tre notti, le lastre riportate a casa danno bersagli all'artiglieria. Il giorno dopo si legge nel bollettino.
 - **I comandi decidono**: ogni mattina, settore per settore e dalle due parti, si sceglie che cosa conta con quello che si sa: guardare, far tacere le batterie, tagliare le granate, liberare il cielo, aspettare un attacco. Da lì vengono voli, tiri e molti dei vostri ordini, col motivo scritto sul foglio. Un deposito che avete fotografato può diventare il bersaglio di un altro. Le carte dei comandi stanno nell'albo:
@@ -145,7 +146,7 @@ sudo apt install ./ali-di-rame_2.10.0_amd64.deb
 **Sul tavolo**
 - **Le lastre sul tavolo**: tornati a casa si guardano a una a una con la lente, si contano le piazzole e si monta il mosaico. Il comando sa solo quello che si legge lì sopra.
 - **Rapporto di volo**: replay sulla carta del Piave, telemetrie, riquadri sui fatti notevoli e una cartolina per ciascuno.
-- **Enciclopedia** (F1): 153 voci con figure girate dal motore del gioco, dati e fonti. Ci sono anche 24 immagini d'archivio, quasi tutte degli anni di guerra, stampate in seppia nella tavolozza del gioco: si ingrandiscono, si avvicinano e portano il credito sul margine.
+- **Enciclopedia** (F1): 155 voci con figure girate dal motore del gioco, dati e fonti. Ci sono anche 24 immagini d'archivio, quasi tutte degli anni di guerra, stampate in seppia nella tavolozza del gioco: si ingrandiscono, si avvicinano e portano il credito sul margine.
 - **Editor di missioni** (F7, dalla scrivania): sulla carta del Piave si posano voli, batterie, ponti, palloni e depositi, si scrivono scopi ed eventi, si prova in volo e si torna alla carta. Ogni missione è un file che si salva, si esporta e si importa anche trascinandolo. Più missioni si legano in una campagna, con strade diverse se si riesce o si fallisce. Quattordici vengono col gioco: quattro formano la campagna «Solstizio», sei la campagna «Vittorio Veneto». La guida è in [data/missioni/GUIDA.md](data/missioni/GUIDA.md).
 - **Joystick e gamepad** (F2): 35 profili per joystick, manette, pedaliere e gamepad, fra cui il Thrustmaster TCA Sidestick Airbus Edition col suo quadrante; e poi Logitech, Saitek, VKB, VIRPIL, WinWing, Turtle Beach, CH. Se ne fanno di propri, con un nome: si copiano, si importano, si esportano, e una guida assegna i comandi uno alla volta. Ogni asse si calibra e si ritocca.
 - **Impostazioni** (F10, da ogni pagina e in volo): schermo, suono, comandi, tastiera, gioco, interfaccia. Ogni voce ha la sua spiegazione e una figura che mostra che cosa cambia. Vale subito, si salva da sé e con R torna di serie.
@@ -181,6 +182,7 @@ sudo apt install ./ali-di-rame_2.10.0_amd64.deb
 | ![](docs/immagini/cabina_saml.png) Il posto di pilotaggio del SAML | ![](docs/immagini/cabina_brandenburg.png) Quello del Brandenburg, col volante |
 | ![](docs/immagini/aviatik_d1.png) Aviatik (Berg) D.I | ![](docs/immagini/cabina_aviatik.png) Il volantino, le finestrelle, le armi arretrate dell'estate 1918 |
 | ![](docs/immagini/aviatik_centine.png) Una richiamata di troppo, nel giugno 1918 | ![](docs/immagini/aviatik_muso.png) Il radiatore nel muso e i cilindri scoperti |
+| ![](docs/immagini/bersaglieri_ciclisti.png) I bersaglieri ciclisti, con la Bianchi pieghevole | ![](docs/immagini/motomitragliatrice.png) La motomitragliatrice, dalla fotografia del Museo Frera |
 | ![](docs/immagini/aeg.png) L'AEG G.IV del gruppo 4, inverno 1918 | ![](docs/immagini/cabina_aeg.png) Il suo abitacolo, da una fotografia del 1918 |
 | ![](docs/immagini/bristol.png) Il Bristol F.2b D8084 del 139 Squadron, Villaverla | ![](docs/immagini/cabina_bristol.png) Il suo abitacolo, dalle fotografie dell'Imperial War Museum |
 | ![](docs/immagini/nieuport27.png) Il Nieuport 27 di Marziale Cerutti, 79ª Squadriglia | ![](docs/immagini/cabina_nieuport27.png) Il suo abitacolo, ricostruito: la Vickers è a destra |
@@ -450,7 +452,7 @@ engine/build/ali-di-rame --rapporto volo.volo
 | `engine/strumenti/enciclopedia/foto.py <originali> <cartella>` | dalle foto d'archivio alle stampe del libro, coi crediti (vuole Pillow) |
 | `engine/strumenti/enciclopedia/riprendi.py` | il contrario: dalle pagine corrette ai testi `.voci` |
 | `tools/suoni.py <spari> <colpi> data/suoni` | dalle riprese originali ai campioni del gioco (vuole numpy, scipy) |
-| `build/prove` | 603 prove automatiche (`engine/prove.sh`) |
+| `build/prove` | 611 prove automatiche (`engine/prove.sh`) |
 
 ## Quanto è vero
 

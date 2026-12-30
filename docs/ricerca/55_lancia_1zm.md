@@ -261,6 +261,8 @@ Pordenone era allora in provincia di Udine. È quindi il Nogaredo di **Cordenons
 
 ## 8. Motociclette e ciclisti
 
+Più completo nel [dossier 60](60_moto_e_ciclisti.md).
+
 ### Motociclette
 - **Frera**, di Tradate: principale fornitrice del Regio Esercito [E catalogo dei beni culturali]. Modello G: monocilindrica 570 cm³, 4 CV; circa 4.000 moto fornite in tutto [F ANAI]. Peso e misure: non trovati.
 - **Bianchi**: dati militari non trovati. Al fronte c'erano anche Stucchi, BSA, Sunbeam, Harley-Davidson col carrozzino [F PAN].

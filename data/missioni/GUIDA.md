@@ -46,9 +46,9 @@ L'aereo si indica col nome della sua scheda in `data/aerei/`, senza `.toml`: `ha
 
 ## `[[terra]]`: che cosa c'è sotto (fino a 40)
 
-`che`, `nome`, `nostra` (`true`: italiana), `punto`, `prua`, `quanti`. I tipi: `batteria`, `contraerea`, `pallone` (con `cavo`, metri), `nido`, `deposito`, `accampamento`, `parco`, `treno`, `ospedale`, `ponte` (con `altra_riva`), `colonna`, `fanteria` e `blindate` (con `arriva`). Con le sole mitragliatrici si distruggono i nidi e i palloni, si fermano le colonne di carri e si disperde la fanteria; per il resto, autoblindo comprese, ci vogliono le bombe. Entro 2,5 km dal fronte di quel giorno una cosa può stare anche dalla parte dell'altro. Il fronte è quello vero: fermo sul Piave fino al 26 ottobre 1918, poi di giorno in giorno più avanti.
+`che`, `nome`, `nostra` (`true`: italiana), `punto`, `prua`, `quanti`. I tipi: `batteria`, `contraerea`, `pallone` (con `cavo`, metri), `nido`, `deposito`, `accampamento`, `parco`, `treno`, `ospedale`, `ponte` (con `altra_riva`), `colonna`, `fanteria`, `blindate` e `ciclisti` (con `arriva`). Con le sole mitragliatrici si distruggono i nidi e i palloni, si fermano le colonne di carri e si disperdono fanteria e ciclisti; per il resto, autoblindo comprese, ci vogliono le bombe. Entro 2,5 km dal fronte di quel giorno una cosa può stare anche dalla parte dell'altro. Il fronte è quello vero: fermo sul Piave fino al 26 ottobre 1918, poi di giorno in giorno più avanti.
 
-`colonna` (carri), `fanteria` (plotoni) e `blindate` (autoblindo Lancia, solo italiane) camminano da `punto` ad `arriva`, per le strade della carta quando ce ne sono; `quanti` arriva a 24, a 6 per le autoblindo. Partono già in fila, e dopo un'ora di volo saranno tre o quattro chilometri più in là. le teste di ponte c'erano davvero.
+`colonna` (carri), `fanteria` (plotoni), `ciclisti` (plotoni di bersaglieri, solo italiani) e `blindate` (autoblindo Lancia, solo italiane) camminano da `punto` ad `arriva`, per le strade della carta quando ce ne sono; `quanti` arriva a 24, a 12 per i ciclisti e a 6 per le autoblindo. I ciclisti vanno tre volte più svelti dei fanti. Partono già in fila, e dopo un'ora di volo saranno tre o quattro chilometri più in là. le teste di ponte c'erano davvero.
 
 Un treno va messo su un binario e un ponte da riva a riva: l'editor lo fa da sé.
 

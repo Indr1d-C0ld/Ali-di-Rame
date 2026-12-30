@@ -19,7 +19,7 @@ enum class Arredo : std::uint8_t { hangar, tenda, baracca, manica, telo, fusto, 
                                    corsia, villa, barchessa, autolettiga, pennone,
                                    traino, autocarro,
                                    filare, cucina, soma,
-                                   plotone };   // retrovie.hpp; i numeri finiscono nei file: si aggiunge in fondo
+                                   plotone, ciclo };   // retrovie.hpp; i numeri finiscono nei file: si aggiunge in fondo
 // Che pezzo c'è in piazzola
 enum class Pezzo : std::uint8_t { c75_06, c75_11, c149_35, m5, h10_m14, h15_m14 };
 struct PezzoDiLinea { const char* nome; double alzo, giunto, lunga; bool scudo, pesante; };   // alzo: rad, quello solito; giunto: m, gli orecchioni dal suolo; lunga: m, dagli orecchioni alla volata
@@ -46,12 +46,18 @@ struct Cosa {
     // --- un plotone: sedici uomini, in quattro file o sparsi. Le stesse posizioni per chi li disegna e per chi ci spara
     bool sparsi = false;
     std::uint16_t caduti = 0, via = 0, di_colpo = 0;      // di_colpo: presi in piedi, restano dov'erano nella fila
-    static constexpr int FANTI = 16;
+    static constexpr int FANTI = 16;                      // al più
+    Sella sella = Sella::piedi;
+    int quanti() const { return sella == Sella::moto ? 1 : sella == Sella::mitraglia ? 3 : FANTI; }
+    bool in_sella(int i) const { return sella != Sella::piedi && !(caduti >> i & 1) && scarto < 0.15 && !(sella == Sella::mitraglia && i); }
+    double pedali(int i) const { return 2 * PI * (fase / 4.6 + 0.37 * i); }      // rapporto fisso: un giro ogni quattro metri e mezzo [S]
+    V3 in_strada(int i) const;     // il suo posto in marcia, anche se adesso è nel fosso: lì resta la bicicletta
     V3 fante(int i) const;         // l'i-esimo, negli assi della cosa
-    bool steso(int i) const { return (caduti >> i & 1) || scarto > 0.5; }
-    void cade(int i) { caduti = static_cast<std::uint16_t>(caduti | 1u << i); if (scarto < 0.5) di_colpo = static_cast<std::uint16_t>(di_colpo | 1u << i); rotta = 1 - a_piedi() / static_cast<double>(FANTI); }
-    bool inchiodato() const { return (caduti & ~via) != 0 || std::popcount(caduti) > 4; }      // ha i suoi per terra, o ne ha persi troppi: non riparte
-    int a_piedi() const { return FANTI - std::popcount(caduti); }
+    bool steso(int i) const { return (caduti >> i & 1) || (scarto > 0.5 && !(sella == Sella::mitraglia && i)); }      // chi sta alla mitragliatrice non la lascia
+    bool tira_dritto() const { return sella == Sella::moto && (seme >> 5 & 1); }      // un portaordini su due non si ferma: apre il gas [S]
+    void cade(int i) { caduti = static_cast<std::uint16_t>(caduti | 1u << i); if (scarto < 0.5) di_colpo = static_cast<std::uint16_t>(di_colpo | 1u << i); rotta = 1 - a_piedi() / static_cast<double>(quanti()); }
+    bool inchiodato() const { return (caduti & ~via) != 0 || std::popcount(caduti) > quanti() / 4; }      // ha i suoi per terra, o ne ha persi troppi: non riparte
+    int a_piedi() const { return quanti() - std::popcount(caduti); }
     double raggio() const { return norma(semi) + 0.2; }
     V3 dove_spara() const { const PezzoDiLinea& b = bocca_di(pezzo); return asse() * std::cos(b.alzo) + V3{0, 0, std::sin(b.alzo)}; }
     V3 volata() const { const PezzoDiLinea& b = bocca_di(pezzo); return pos + V3{0, 0, b.giunto} + dove_spara() * b.lunga; }

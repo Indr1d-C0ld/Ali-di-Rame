@@ -103,3 +103,48 @@ Fra il Tagliamento e il Piave, nel novembre 1917, le squadriglie rimaste fecero 
 Fino alla fine di febbraio del 1918 le colonne italiane hanno questa. Poi arrivano le 1ZM, con una torretta sola: più basse, e con un'arma che guarda indietro.
 # Dove le fonti non bastano
 L'altezza della torretta piccola cambia da un disegno all'altro. Il peso dei singoli pezzi è stimato in modo che la macchina carica faccia le 4,2 tonnellate della fonte.
+
+@@ ciclisti | Bersaglieri ciclisti | DUE RUOTE PIEGHEVOLI E UN PIUMETTO | Mezzi | 50
+D: Bicicletta | Bianchi modello 1912, pieghevole | F
+D: Peso del telaio | 14 kg | F
+D: Ruote | da 24 pollici, gomme piene | F
+D: Una compagnia | 150 uomini, tre per battaglione | F
+D: Passo, nel gioco | 14 km/h | S
+V: retro | ciclisti nostra | vicino | In due file, il fucile a tracolla. Invio per ingrandire.
+V: retro | ciclisti nostra |  | Un plotone sulla strada.
+V: retro | ciclisti nostra | paura | Una granata lì accanto: giù nei fossi, le biciclette restano sulla strada.
+R: motociclette lancia_1zm fante_it vittorio_veneto solstizio colonna
+F: bianc dits fanfp trecb z60
+# 
+Una compagnia di ciclisti va tre o quattro volte più svelta di una a piedi, e arriva in condizioni di combattere. Finché ci sono strade: quando finiscono, la bicicletta si piega e si porta sulla schiena.
+La Bianchi è fatta per questo. Il telaio si apre a metà, le gomme sono piene e non si bucano, due molle tengono la schiena di chi pedala. Lo scatto è fisso: finché la ruota gira, girano anche i pedali.
+# Come si riconoscono
+Dal piumetto sull'elmetto, a destra. Poi dal rotolo di tela sul manubrio, dalla borsa nel telaio e dal fucile messo di traverso sulla schiena. Niente zaino.
+# Dove si incontrano
+Nel giugno 1918 un gruppo combatte sul Basso Piave. Dal 30 ottobre corrono davanti a tutti: Serravalle, Vittorio Veneto, poi Longarone, Cervignano, Grado.
+# Visti dall'alto
+Una fila lunga e sottile, che si muove più svelta di tutto il resto. Al primo aereo basso saltano nei fossi. Passato il pericolo risalgono e ripartono, ma se uno è a terra la compagnia aspetta. La bicicletta di chi non riparte resta sulla strada.
+# Dove le fonti non bastano
+I giorni sono quelli veri; quante compagnie passassero, e per quali strade, è una stima.
+
+@@ motociclette | Motociclette | PORTAORDINI E MOTOMITRAGLIATRICI | Mezzi | 51
+D: Modello | Frera 4 HP, un cilindro da 567 cm³ | F
+D: Velocità massima | 85-90 km/h, secondo la casa | F
+D: Fornite all'esercito | circa 4.000 | F
+D: Motomitragliatrice | tre ruote, tre uomini | F
+D: Colore del serbatoio | grigioverde | S
+V: retro | portaordini nostra | vicino | Un portaordini sulla Frera, con la borsa dei dispacci dietro.
+V: retro | motomitragliatrici nostra | vicino | Il tiratore dà le spalle alla strada: l'arma guarda all'indietro.
+V: retro | motomitragliatrici nostra |  | La sezione in marcia.
+R: ciclisti lancia_1zm autiere_it comandi vittorio_veneto
+F: frmc frmod frmus frgg panmo fanfp z60
+# 
+I telefoni si rompono alla prima granata. Allora un foglio passa di mano in mano, e l'ultimo tratto lo fa un uomo in motocicletta. Le medaglie ne ricordano parecchi: sulla Bainsizza, a Udine il giorno in cui cadde, sul Piave in giugno e in ottobre.
+Quasi tutte le macchine erano Frera, di Tradate. C'erano anche Stucchi, e inglesi come BSA e Sunbeam.
+# La motomitragliatrice
+Una Frera con un pianale a sinistra e una terza ruota. Sopra, una mitragliatrice raffreddata ad acqua. Chi spara siede con la faccia all'indietro: così la macchina arriva, gira e si trova già con l'arma puntata verso il nemico, e con il muso verso casa.
+Le prime sezioni sono del novembre 1917. Una compagnia dell'11° bersaglieri era a Serravalle il 30 ottobre 1918.
+# Visti dall'alto
+Un puntino che corre in mezzo alla strada, fra i carri che salgono e quelli che scendono. Uno su due, sotto le raffiche, non si ferma: apre il gas. La motomitragliatrice invece risponde, ma soltanto di fianco e all'indietro: chi le viene incontro di fronte non rischia niente.
+# Dove le fonti non bastano
+Del perché l'arma guardasse all'indietro nessuna fonte parla: è una deduzione. Anche gli austro-ungarici avevano motociclisti, su Puch, ma non sappiamo quanti: nel gioco mancano.

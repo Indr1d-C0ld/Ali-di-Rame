@@ -301,6 +301,19 @@ struct Sarto {
                 const double el = PI / 2 * (w - 2) / ev, c = std::pow(std::cos(el), it ? 1.0 : 0.82);
                 return loc({ax * c * std::cos(az) - 0.006, ay * c * std::sin(az), base + alto * std::sin(el)});
             }, [&](double a, double b) { return V3{2 * PI * a - PI, b * (ev + 2), 0}; }, true);
+            if (u.bersagliere) {   // il piumetto, a destra: una ciocca che ricade di fianco e indietro
+                const int n = d == 0 ? 9 : d == 1 ? 5 : 2;
+                for (int i = 0; i < n; ++i) {
+                    const double h = n == 1 ? 0 : static_cast<double>(i) / (n - 1) - 0.5, s = std::sin(i * 12.9898 + static_cast<double>(u.seme % 7)), l = 0.8 + 0.2 * s;
+                    V3 a{0.015 + 0.03 * h, -0.108, 0.075}, dir = unita(V3{-0.35 + 0.9 * h, -0.75, 0.75 - 0.3 * std::abs(h)});
+                    double r0 = d == 2 ? 0.030 : 0.013;
+                    for (int j = 0, nj = d == 2 ? 2 : 4; j < nj; ++j) {
+                        const V3 b = a + dir * (0.30 * l / nj);
+                        tubo(loc(a), loc(b), r0 * k, (j == nj - 1 ? 0.004 : r0 * 1.15) * k, d == 0 ? 6 : 4, m, Stoffa::piume, L_ELMO);
+                        a = b, r0 *= 1.15, dir = unita(dir + V3{-0.22, -0.10, -2.0 / nj});
+                    }
+                }
+            }
             if (it && d < 2)   // la cresta dell'Adrian
                 for (int s : {1, -1})
                     rete(12, 2, m, Stoffa::cresta, L_ELMO, [&](double a, double b) {

@@ -1,12 +1,12 @@
 # Inventario per le prossime revisioni
 
-27 dicembre 2026. Scritto dopo la versione 1.0.0, aggiornato con la 2.10.0. Raccoglie i «che cosa manca» dei [dossier](ricerca/) e quello che non abbiamo potuto provare.
+27 dicembre 2026. Scritto dopo la versione 1.0.0, aggiornato con la 2.11.0. Raccoglie i «che cosa manca» dei [dossier](ricerca/) e quello che non abbiamo potuto provare.
 
 **Tipo**: *provare* (c'è già, va controllato dal vero), *studiare* (servono fonti o una scelta), *fare*, *migliorare*. **Peso** (alto, medio, basso) è quanto cambia per chi gioca. **Fatica** (piccola, media, grande) è un giudizio, senza tempi.
 
 ## 1. Da provare dal vero
 
-Il gioco si controlla da solo con 603 prove, ma senza finestra, senza altoparlanti e senza apparecchi.
+Il gioco si controlla da solo con 611 prove, ma senza finestra, senza altoparlanti e senza apparecchi.
 
 | Che cosa | Peso | Fatica | Che cosa guardare |
 |---|---|---|---|
@@ -70,7 +70,7 @@ Ordine di lavoro dal [dossier 29](ricerca/29_mezzi_mancanti.md), senza ciò che 
 |---|---|---|---|
 | 105/28, 149/12, 102/35 su autocarro, obice da 30,5 cm; pezzi britannici | medio | media | completano le batterie; quante fossero va trovato |
 | Trattori e pariglie che portano via i cannoni | medio | media | oggi una batteria cambia posto senza farsi vedere |
-| Motociclette e bersaglieri ciclisti | medio | piccola | ritirata e inseguimento, accanto alle autoblindo ([dossier 55](ricerca/55_lancia_1zm.md), §8) |
+| Motociclisti austro-ungarici, sidecar e motolettighe Frera | basso | piccola | portaordini, ciclisti e motomitragliatrici italiani ci sono dalla 2.11 ([dossier 60](ricerca/60_moto_e_ciclisti.md)); di là si sa solo che c'erano, su Puch |
 | Hangar Bessonneau e campi diversi fra loro; campi abbandonati senza tende | medio | piccola | si vedono a ogni decollo |
 | Carri dei feriti e posti di medicazione | medio | piccola | completano la sanità |
 

@@ -31,14 +31,15 @@ void Scena::fucileria(const Cosa& c, bool ital, double dt) {
         if (!x.rottame && !x.fermo && !x.a_terra && !x.lontano && e_italiana(x.scheda().nazione) != ital)
             if (const double q = norma(x.pos - c.pos); q < d && x.pos.z - c.pos.z > 0.10 * q) d = q, v = &x;
     if (!v) return;
-    const int n = std::popcount(static_cast<unsigned>(static_cast<std::uint16_t>(~(c.caduti | c.via))));
-    if (altrove_.uniforme() > dt * 0.40 * n / 3.0) return;               // quattro su dieci sparano, un colpo ogni tre secondi [S]
-    int i = static_cast<int>(altrove_.uniforme() * Cosa::FANTI) % Cosa::FANTI;
-    while ((c.caduti | c.via) >> i & 1) i = (i + 1) % Cosa::FANTI;
+    const int n = c.quanti() - std::popcount(static_cast<std::uint16_t>(c.caduti | c.via));
+    const bool arma = c.sella == Sella::mitraglia && !((c.caduti | c.via) >> 1 & 1), raffica = arma && punto(v->pos - c.pos, c.asse()) < 0.35 * d;      // la Fiat guarda all'indietro: davanti ha chi guida
+    if (raffica ? std::fmod(t + c.seme % 7, 4.0) > 1.3 || altrove_.uniforme() > dt * 7.0 : n < 1 || altrove_.uniforme() > dt * 0.40 * n / 3.0) return;               // quattro su dieci sparano, un colpo ogni tre secondi; la Fiat a raffiche corte, sette colpi al secondo [S]
+    int i = raffica ? 1 : static_cast<int>(altrove_.uniforme() * c.quanti()) % c.quanti();
+    while ((c.caduti | c.via) >> i & 1) i = (i + 1) % c.quanti();
     const double v0 = ital ? 730 : 620;
     const V3 b = c.mondo(c.fante(i)) + V3{0, 0, 0.55}, m = v->pos + v->vel * (d / v0 * altrove_.uniforme(0.2, 1.5));
     V3 dir = unita(m - b);
-    dir = unita(dir + V3{altrove_.uniforme(-1, 1), altrove_.uniforme(-1, 1), altrove_.uniforme(-1, 1)} * 0.070);
+    dir = unita(dir + V3{altrove_.uniforme(-1, 1), altrove_.uniforme(-1, 1), altrove_.uniforme(-1, 1)} * (raffica ? 0.022 : 0.070));
     Traccia s;
     s.c.p = b + dir, s.c.v = dir * v0, s.c.massa = ital ? 0.0105 : 0.0158, s.c.calibro = ital ? 0.0065 : 0.008, s.c.k = ital ? 0.0014 : 0.0013, s.c.sbanda = 0.3, s.vita = 1.5, s.tiratore = -2;
     colpi.push_back(s), botti.push_back({t, s.c.p, 0.003, altrove_.prossimo(), true, dir});
@@ -57,9 +58,10 @@ Cosa* Scena::plotone_di(const Uomo& u) {
 int Scena::chiama_un_compagno(const Uomo& f) {
     Cosa* c = plotone_di(f);
     if (!c) return -1;
+    if (c->sella != Sella::piedi && (c->scarto < 0.5 || !c->inchiodato())) return -1;      // chi pedala non torna indietro: scende solo se la colonna è ferma
     int chi = -1;
     double d = 40;
-    for (int i = 0; i < Cosa::FANTI; ++i)
+    for (int i = 0; i < c->quanti(); ++i)
         if (!((c->caduti | c->via) >> i & 1))
             if (const double q = norma(c->mondo(c->fante(i)) - f.pos); q < d) d = q, chi = i;
     return chi < 0 ? -1 : dal_plotone(*c, chi);
@@ -145,7 +147,7 @@ void Scena::condotta(double dt) {
                 if (const Cosa* c = plotone_di(u)) {
                     const V3 q = c->mondo(c->fante(static_cast<int>(u.seme % 16)));
                     const double d = std::hypot(q.x - u.pos.x, q.y - u.pos.y);
-                    if (u.compito = Compito_t::fila; d < 400) u.ha_meta = d > 0.4, u.meta = q + (d < 5 ? c->asse() * 1.0 : V3{}), u.passo_voluto = d > 12 ? 2.6 : std::clamp(1.2 + 0.25 * d, 1.0, 2.0);
+                    if (u.compito = Compito_t::fila; c->sella == Sella::piedi && d < 400) u.ha_meta = d > 0.4, u.meta = q + (d < 5 ? c->asse() * 1.0 : V3{}), u.passo_voluto = d > 12 ? 2.6 : std::clamp(1.2 + 0.25 * d, 1.0, 2.0);
                 }
             continue;
         }

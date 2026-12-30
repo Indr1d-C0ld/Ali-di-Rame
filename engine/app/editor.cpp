@@ -345,7 +345,7 @@ void TavoloMissioni::sistema(Roba& r, bool nuova_) {
     const Teatro& te = Teatro::piave();
     const struct Bordo { Roba& r; ~Bordo() { r.p = sulla_carta(r.p); if (r.che == Roba::Che::ponte || Scenario::in_marcia(r.che)) r.b = sulla_carta(r.b); } } bordo{r};      // binari e rive si cercano anche oltre il margine
     if (nuova_) r.nostra = te.nostra(r.p.x, r.p.y);
-    if (r.che == Roba::Che::blindate) r.nostra = true;                 // le aveva solo il Regio Esercito
+    if (r.che == Roba::Che::blindate || r.che == Roba::Che::ciclisti) r.nostra = true;                 // solo il Regio Esercito
     if (r.che == Roba::Che::treno) { if (!sui_binari(te, r.p, r.prua, 2500)) avvisa("qui vicino non passa nessun binario"); return; }
     if (r.che == Roba::Che::ponte) { if (!attraversa(te, r.p, r.nostra, r.p, r.b)) r.b = sulla_carta(r.p + V3{80, 0, 0}), avvisa("qui non c'è un braccio d'acqua da passare"); return; }
     if (Scenario::in_marcia(r.che)) {          // cammina: gli serve un posto dove andare
@@ -478,7 +478,7 @@ std::vector<TavoloMissioni::Riga> TavoloMissioni::righe() {
             if (x.nome.rfind(prima + " ", 0) == 0) x.nome.clear(), x.nome = libero(std::string(nome_di(x.che)) + " ", m_.robe);
             x.quanti = std::clamp(x.quanti, 1, Scenario::massimo(x.che)), sistema(x, false);
         });
-        scelta("di chi", q.nostra ? "italiana" : "austro-ungarica", "Chi la tiene, e a chi spara.", [&q](int) { q.nostra = !q.nostra || q.che == Roba::Che::blindate; });
+        scelta("di chi", q.nostra ? "italiana" : "austro-ungarica", "Chi la tiene, e a chi spara.", [&q](int) { q.nostra = !q.nostra || q.che == Roba::Che::blindate || q.che == Roba::Che::ciclisti; });
         if (Scenario::massimo(q.che) > 1) scelta("quanti", std::to_string(q.quanti), "Pezzi, tende, cataste, carri, vagoni, plotoni o autoblindo.", [&q](int d) { q.quanti = std::clamp(q.quanti + d, 1, Scenario::massimo(q.che)); });
         if (q.che == Roba::Che::pallone) scelta("cavo", f("%.0f m", q.quota), "Quanto è alto sopra il verricello.", [&q](int d) { q.quota = std::clamp(q.quota + 50 * d, 100.0, 1500.0); });
         else if (q.che != Roba::Che::ponte && q.che != Roba::Che::treno && !Scenario::in_marcia(q.che)) scelta("prua", bussola(q.prua), "Verso dove è rivolta.", [&q](int d) { q.prua = gira_prua(q.prua, d); });
@@ -602,7 +602,7 @@ void TavoloMissioni::posa(V3 p) {
         if (N(m_.robe) >= Scenario::ROBE) return avvisa(f("ce ne stanno al massimo %.0f", Scenario::ROBE));
         tocca();
         Roba r;
-        r.che = ultima_roba_, r.p = {p.x, p.y, 0}, r.quanti = std::min(r.che == Roba::Che::deposito ? 12 : r.che == Roba::Che::accampamento ? 24 : r.che == Roba::Che::parco ? 14 : r.che == Roba::Che::treno ? 9 : r.che == Roba::Che::blindate ? 2 : Scenario::in_marcia(r.che) ? 10 : 4, Scenario::massimo(r.che));
+        r.che = ultima_roba_, r.p = {p.x, p.y, 0}, r.quanti = std::min(r.che == Roba::Che::deposito ? 12 : r.che == Roba::Che::accampamento ? 24 : r.che == Roba::Che::parco ? 14 : r.che == Roba::Che::treno ? 9 : r.che == Roba::Che::blindate ? 2 : r.che == Roba::Che::ciclisti ? 9 : Scenario::in_marcia(r.che) ? 10 : 4, Scenario::massimo(r.che));
         r.nome = libero(std::string(nome_di(r.che)) + " ", m_.robe), sistema(r, true);
         m_.robe.push_back(std::move(r)), scelto(terra) = N(m_.robe) - 1, riga_ = 2;
     }

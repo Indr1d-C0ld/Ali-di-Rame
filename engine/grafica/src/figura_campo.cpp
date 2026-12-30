@@ -428,7 +428,7 @@ struct Tendaio {                   // assi della cosa: x verso l'ingresso, y a s
         const V3 t{piega + 0.02, 0, 1.70};
         if (loro) uovo(Stoffa::elmetto, t + V3{-0.01, 0, 0.02}, {0.140, 0.122, 0.105}), uovo(Stoffa::elmetto, t + V3{-0.045, 0, -0.045}, {0.125, 0.130, 0.045});
         else { uovo(Stoffa::elmetto, t + V3{0, 0, 0.02}, {0.128, 0.112, 0.090}), uovo(Stoffa::elmetto, t + V3{0, 0, -0.015}, {0.160, 0.138, 0.016}); if (fine) uovo(Stoffa::elmetto, t + V3{-0.01, 0, 0.105}, {0.095, 0.016, 0.022}); }
-        if (!c.sparsi) {
+        if (!c.sparsi && c.sella == Sella::piedi) {
             box(Stoffa::sacco, {-0.23, 0, 1.24}, {0.085, 0.145, 0.17}, pezzo + 4);
             tubo(Stoffa::telo_tenda, {-0.24, 0.20, 1.44}, {-0.24, -0.20, 1.44}, 0.055, 0.055, n, pezzo + 5);
             if (fine) uovo(Stoffa::ferro, {-0.33, 0, 1.22}, {0.035, 0.075, 0.085});      // la gavetta
@@ -446,7 +446,166 @@ struct Tendaio {                   // assi della cosa: x verso l'ingresso, y a s
             p = V3{p.x * q_ - p.y * s, p.x * s + p.y * q_, p.z} + o, v = V3{v.x * q_ - v.y * s, v.x * s + v.y * q_, v.z};
         }
     }
+    // --- due ruote. Bicicletta: la Bianchi 1912, ruote da 24 pollici con la gomma piena, telaio che si piega a metà, borsa di tela nel triangolo [F]; interasse e altezze stimati [S]
+    void cerchio(V3 a, double R, double r, Stoffa gomma, int fine, int pezzo) {
+        const int n = fine ? 26 : 9, k = fine ? 5 : 3;
+        rete(gomma, n, k, [&](double u, double w) { const double g = 2 * PI * u, b = 2 * PI * w, q = R - r + r * std::cos(b); return a + V3{q * std::cos(g), r * std::sin(b), -q * std::sin(g)}; }, pezzo);
+        if (!fine) return;
+        for (int i = 0; i < 12; ++i) { const double g = 2 * PI * i / 12 + 0.1; tubo(Stoffa::acciaio, a + V3{0, i % 2 ? 0.022 : -0.022, 0}, a + V3{(R - 1.5 * r) * std::cos(g), 0, (R - 1.5 * r) * std::sin(g)}, 0.0024, 0.0024, 3, pezzo + 1); }
+        tubo(Stoffa::acciaio, a - V3{0, 0.035, 0}, a + V3{0, 0.035, 0}, 0.018, 0.018, 7, pezzo + 1);
+    }
+    void bicicletta(double pedali, int fine, int pezzo) {
+        constexpr double R = 0.30;
+        const V3 die{-0.50, 0, R}, dav{0.52, 0, R}, mov{-0.06, 0, 0.27}, sella{-0.20, 0, 0.86}, nodo{-0.165, 0, 0.72}, sterzo{0.345, 0, 0.80}, giu{0.385, 0, 0.62};
+        const int n = fine ? 7 : 3;
+        auto canna = [&](V3 a, V3 b, double r) { tubo(Stoffa::smalto, a, b, r, r, n, pezzo); };
+        cerchio(die, R, 0.017, Stoffa::pneumatico, fine, pezzo + 1), cerchio(dav, R, 0.017, Stoffa::pneumatico, fine, pezzo + 1);
+        canna(mov, sella, 0.016), canna(nodo, {0.36, 0, 0.74}, 0.016), canna(mov, giu, 0.018), canna(sterzo, giu, 0.019);
+        for (double k : {0.045, -0.045}) canna(die + V3{0, k, 0}, mov + V3{0, k * 0.7, 0}, 0.010), canna(die + V3{0, k, 0}, nodo + V3{0, k * 0.5, 0}, 0.010), canna(dav + V3{0, k, 0}, giu + V3{0.005, k * 0.7, 0}, 0.012);
+        tubo(Stoffa::finimento, sella + V3{-0.11, 0, 0.035}, sella + V3{0.13, 0, 0.030}, 0.085, 0.022, fine ? 9 : 4, pezzo + 2);
+        const V3 m0 = sterzo + V3{0.03, 0, 0.13};
+        canna(sterzo, m0, 0.013), tubo(Stoffa::acciaio, m0 - V3{0, 0.17, 0}, m0 + V3{0, 0.17, 0}, 0.011, 0.011, n, pezzo + 2);
+        for (double k : {1.0, -1.0}) tubo(Stoffa::acciaio, m0 + V3{0, k * 0.17, 0}, m0 + V3{-0.13, k * 0.25, -0.02}, 0.011, 0.011, n, pezzo + 2), tubo(Stoffa::finimento, m0 + V3{-0.05, k * 0.20, -0.008}, m0 + V3{-0.15, k * 0.262, -0.024}, 0.016, 0.016, n, pezzo + 2);
+        tubo(Stoffa::telo_tenda, m0 + V3{0.075, 0.21, 0.0}, m0 + V3{0.075, -0.21, 0.0}, 0.062, 0.062, fine ? 9 : 5, pezzo + 3);      // la mantellina arrotolata sul manubrio
+        if (fine) for (double k : {0.12, -0.12}) tubo(Stoffa::finimento, m0 + V3{0.075, k - 0.012, 0}, m0 + V3{0.075, k + 0.012, 0}, 0.065, 0.065, 9, pezzo + 2);
+        con(Stoffa::sacco, [&] { for (double k : {1.0, -1.0}) m.griglia(0, Mat::metallo, 2, fine ? 3 : 1, [&](double u, double w) { const V3 su = nodo + (V3{0.35, 0, 0.72} - nodo) * (k > 0 ? u : 1 - u), g_ = mov + V3{0.03, 0, 0.05} + (giu - mov) * (0.92 * (k > 0 ? u : 1 - u)); return g_ + (su - g_) * w + V3{0, k * (0.015 + 0.030 * std::sin(PI * w)), 0}; }); }, pezzo + 4);
+        if (!fine) return;
+        tubo(Stoffa::acciaio, mov - V3{0, 0.065, 0}, mov + V3{0, 0.065, 0}, 0.016, 0.016, 7, pezzo + 2);
+        rete(Stoffa::ferro, 16, 1, [&](double u, double w) { return mov + V3{0, -0.05, 0} + V3{(0.075 + 0.02 * w) * std::cos(2 * PI * u), 0, (0.075 + 0.02 * w) * std::sin(2 * PI * u)}; }, pezzo + 2);
+        for (double k : {0.092, -0.092}) tubo(Stoffa::ferro, mov + V3{0, -0.05, k}, die + V3{0, -0.05, k * 0.45}, 0.005, 0.005, 4, pezzo + 2);
+        for (int l = 0; l < 2; ++l) {
+            const double g = pedali + PI * l, k = l ? -1 : 1;
+            const V3 p = mov + V3{0.165 * std::sin(g), k * 0.075, 0.165 * std::cos(g)};
+            tubo(Stoffa::acciaio, mov + V3{0, k * 0.062, 0}, p, 0.009, 0.008, 5, pezzo + 2), box(Stoffa::ferro, p + V3{0, k * 0.045, 0}, {0.045, 0.035, 0.010}, pezzo + 2);
+        }
+        tubo(Stoffa::ferro, dav + V3{0.0, 0.0, R + 0.02}, sterzo + V3{0.10, 0, 0.09}, 0.004, 0.004, 4, pezzo + 2);      // l'asta del freno
+    }
+    // La Frera 4 HP: cilindrata 567 cc, gomme 650 × 65 [F]; interasse 1,30, sella a 0,86 e manubrio a un metro misurati sulla fotografia di un esemplare del 1914 [M]
+    void motocicletta(int fine, int pezzo) {
+        constexpr double R = 0.325;
+        const V3 die{-0.65, 0, R}, dav{0.65, 0, R}, testa{0.36, 0, 0.80}, collo{0.40, 0, 0.64};
+        const int n = fine ? 9 : 4;
+        cerchio(die, R, 0.032, Stoffa::pneumatico, fine, pezzo + 1), cerchio(dav, R, 0.032, Stoffa::pneumatico, fine, pezzo + 1);
+        auto canna = [&](V3 a, V3 b, double r) { tubo(Stoffa::smalto, a, b, r, r, n, pezzo); };
+        canna({-0.33, 0, 0.80}, testa, 0.018), canna({-0.31, 0, 0.62}, collo, 0.018), canna(collo, {0.13, 0, 0.17}, 0.020), canna({-0.33, 0, 0.82}, {-0.20, 0, 0.22}, 0.018), canna({-0.20, 0, 0.17}, {0.13, 0, 0.17}, 0.018);
+        for (double k : {0.075, -0.075}) {
+            canna(die + V3{0, k, 0}, {-0.20, k * 0.6, 0.24}, 0.013), canna(die + V3{0, k, 0}, {-0.33, k * 0.6, 0.74}, 0.013);
+            canna(dav + V3{0, k, 0}, testa + V3{0.05, k * 0.8, 0.06}, 0.013), tubo(Stoffa::acciaio, collo + V3{0.09, k * 0.4, 0.06}, testa + V3{0.05, k * 0.4, 0.10}, 0.018, 0.018, n, pezzo + 2);      // la forcella a parallelogramma, con le molle
+        }
+        for (double s : {1.0, -1.0}) con(Stoffa::serbatoio, [&] { m.scatola(0, Mat::metallo, V3{0.02, s * 0.052, 0.715}, unita(V3{1, 0, 0.03}), {0, 1, 0}, unita(V3{-0.03, 0, 1}), {0.335, 0.052, 0.082}); }, pezzo + 3);      // piatto, fra le due canne
+        for (double s : {0.107, -0.107}) box(Stoffa::smalto, {0.02, s, 0.715}, {0.27, 0.002, 0.030}, pezzo + 4);
+        con(Stoffa::ghisa, [&] { m.ellissoide(0, Mat::metallo, {-0.02, 0, 0.26}, {0.145, 0.085, 0.145}, fine ? 14 : 6, fine ? 8 : 4); }, pezzo + 5);
+        for (int i = 0, k = fine ? 9 : 1; i < k; ++i) tubo(Stoffa::ghisa, {-0.01 + 0.002 * i, 0, 0.385 + 0.024 * i}, {-0.01 + 0.002 * i, 0, 0.385 + 0.024 * i + (fine ? 0.012 : 0.22)}, 0.082, 0.082, n, pezzo + 5);      // le alette
+        tubo(Stoffa::ghisa, {-0.01, 0, 0.36}, {0.01, 0, 0.60}, 0.055, 0.055, n, pezzo + 5);
+        tubo(Stoffa::ferro, {0.06, -0.05, 0.52}, {0.19, -0.09, 0.40}, 0.022, 0.022, n, pezzo + 6), tubo(Stoffa::ferro, {0.19, -0.09, 0.40}, {0.16, -0.10, 0.15}, 0.022, 0.022, n, pezzo + 6), tubo(Stoffa::ferro, {0.20, -0.10, 0.15}, {-0.62, -0.13, 0.16}, 0.034, 0.030, n, pezzo + 6);      // lo scarico
+        const V3 sella{-0.40, 0, 0.86};
+        tubo(Stoffa::finimento, sella + V3{-0.15, 0, 0.0}, sella + V3{0.16, 0, 0.015}, 0.125, 0.035, fine ? 10 : 5, pezzo + 2);
+        const V3 m0 = testa + V3{-0.02, 0, 0.17};      // il manubrio largo, che torna indietro sopra il serbatoio
+        canna(testa, m0, 0.015);
+        for (double k : {1.0, -1.0}) tubo(Stoffa::acciaio, m0, m0 + V3{-0.12, k * 0.24, 0.07}, 0.012, 0.012, n, pezzo + 2), tubo(Stoffa::acciaio, m0 + V3{-0.12, k * 0.24, 0.07}, m0 + V3{-0.48, k * 0.33, 0.0}, 0.012, 0.012, n, pezzo + 2), tubo(Stoffa::finimento, m0 + V3{-0.38, k * 0.31, 0.02}, m0 + V3{-0.52, k * 0.34, -0.01}, 0.018, 0.018, n, pezzo + 2);
+        for (const V3& a : {die, dav}) rete(Stoffa::smalto, fine ? 14 : 4, 1, [&](double u, double w) { const double g = a.x < 0 ? misto(0.45, PI + 0.15, u) : misto(0.75, PI + 0.35, u); return a + V3{(R + 0.035) * std::cos(g), 0.055 * (2 * w - 1), (R + 0.035) * std::sin(g)}; }, pezzo + 7);
+        box(Stoffa::ferro, {-0.70, 0, 0.735}, {0.17, 0.10, 0.010}, pezzo + 2), box(Stoffa::finimento, {-0.80, 0, 0.80}, {0.09, 0.13, 0.06}, pezzo + 8);      // il portapacchi, con la borsa dei dispacci
+        if (!fine) return;
+        tubo(Stoffa::ottone, testa + V3{0.16, 0, 0.00}, testa + V3{0.24, 0, 0.00}, 0.045, 0.075, 12, pezzo + 9), tubo(Stoffa::ferro, testa + V3{0.05, 0, 0.0}, testa + V3{0.17, 0, 0.0}, 0.012, 0.012, 6, pezzo + 2);      // il fanale ad acetilene
+        for (double k : {1.0, -1.0}) box(Stoffa::finimento, {-0.02, k * 0.19, 0.155}, {0.10, 0.055, 0.012}, pezzo + 2);
+        for (double k : {0.06, -0.06}) trave(Stoffa::finimento, {-0.05, 0.10, 0.26 + k}, die + V3{0, 0.10, 1.6 * k}, 0.016, pezzo + 2);      // la cinghia di cuoio
+        tubo(Stoffa::ferro, {0.14, 0.06, 0.50}, {0.14, 0.13, 0.50}, 0.035, 0.035, 9, pezzo + 6), tubo(Stoffa::ottone, {-0.13, 0.06, 0.47}, {-0.13, 0.12, 0.47}, 0.036, 0.036, 9, pezzo + 9);
+    }
+    // Il pianale di sinistra con la sua ruota, le casse dei nastri e la Fiat 14 su un perno, puntata all'indietro. Disposizione e misure da una fotografia del Museo Frera [F, M]; la carreggiata è stimata [S]
+    void carrozzino(bool spara, int fine) {
+        const V3 r{-0.85, 1.10, 0.325};
+        cerchio(r, 0.325, 0.032, Stoffa::pneumatico, fine, 300);
+        rete(Stoffa::smalto, fine ? 14 : 4, 1, [&](double u, double w) { const double g = misto(0.05, PI - 0.1, u); return r + V3{0.37 * std::cos(g), 0.07 * (2 * w - 1), 0.37 * std::sin(g)}; }, 310);
+        const int n = fine ? 8 : 4;
+        for (double x : {-0.80, -0.20, 0.42}) tubo(Stoffa::smalto, {x, 0.03, 0.26}, {x, 0.98, 0.26}, 0.018, 0.018, n, 301);
+        for (double y : {0.30, 0.98}) tubo(Stoffa::smalto, {-0.85, y, 0.27}, {0.45, y, 0.27}, 0.018, 0.018, n, 301);
+        tubo(Stoffa::smalto, {-0.85, 0.98, 0.29}, r + V3{0, 0.04, 0}, 0.018, 0.018, n, 301);
+        box(Stoffa::assito, {-0.20, 0.64, 0.295}, {0.64, 0.33, 0.012}, 302);
+        for (int i = 0; i < 3; ++i) box(Stoffa::cassa, {-0.50 + 0.36 * i, 0.83, 0.40}, {0.165, 0.125, 0.092}, 303 + i);      // le casse dei nastri, legate sul bordo
+        box(Stoffa::finimento, {0.04, 0.57, 0.545}, {0.16, 0.17, 0.035}, 306);                                                 // il sedile del tiratore
+        for (double k : {0.12, -0.12}) tubo(Stoffa::ferro, {0.04 + k, 0.57, 0.30}, {0.04 + k * 0.6, 0.57, 0.52}, 0.012, 0.012, n, 306);
+        const V3 p{-0.66, 0.50, 1.20}, d = unita(V3{-1, spara ? 0.18 : 0.0, spara ? 0.55 : 0.03});
+        for (double g : {0.6, 2.7, 4.8}) tubo(Stoffa::ferro, {-0.62 + 0.17 * std::cos(g), 0.52 + 0.17 * std::sin(g), 0.30}, {-0.66, 0.50, 0.80}, 0.016, 0.016, n, 307);
+        tubo(Stoffa::ferro, {-0.66, 0.50, 0.78}, p - V3{0, 0, 0.05}, 0.026, 0.022, n, 307);
+        tubo(Stoffa::acciaio, p + d * 0.05, p + d * 0.62, 0.050, 0.050, fine ? 12 : 5, 308), tubo(Stoffa::ghisa, p + d * 0.62, p + d * 0.70, 0.022, 0.026, n, 308);      // la camicia d'acqua
+        const V3 lato{0, 1, 0}, su = unita(vett(lato, d) * -1.0);
+        con(Stoffa::ghisa, [&] { m.scatola(0, Mat::metallo, p - d * 0.13, d, lato, su, {0.20, 0.045, 0.060}); }, 309);
+        if (fine) box(Stoffa::acciaio, p + V3{0.02, 0.09, 0.01}, {0.05, 0.05, 0.09}, 310), tubo(Stoffa::finimento, p - d * 0.35 + V3{0, 0.06, 0}, p - d * 0.35 - V3{0, 0.06, 0}, 0.014, 0.014, 6, 311);
+    }
+    // Chi sta in sella, visto a media distanza: tutto in un pezzo, le ginocchia seguono i pedali
+    void in_sella(V3 anca, V3 mani, const std::array<V3, 2>& piede, double avanti, bool berretto, int fine, int pezzo) {
+        const int n = fine ? 9 : 5, k = fine ? 6 : 3;
+        auto uovo = [&](Stoffa st, V3 p, V3 s) { con(st, [&] { m.ellissoide(0, Mat::metallo, p, s, n, k); }, pezzo); };
+        const V3 collo = anca + V3{0.50 * std::sin(avanti), 0, 0.50 * std::cos(avanti)}, testa = collo + V3{0.07, 0, 0.19};
+        for (int l = 0; l < 2; ++l) {
+            const double s = l ? -1 : 1;
+            V3 cav = piede[S(l)];
+            const V3 a = anca + V3{0, s * 0.095, -0.01}, g = piega(a, cav, 0.42, 0.405, {1, s * 0.15, 0.25});
+            tubo(Stoffa::panno, a, g, 0.092, 0.064, n, pezzo + 2), tubo(Stoffa::panno, g, cav, 0.060, 0.044, n, pezzo + 3), tubo(Stoffa::finimento, cav - V3{0.05, 0, 0.045}, cav + V3{0.19, 0, -0.055}, 0.042, 0.028, n, pezzo);
+            const V3 spalla = collo + V3{0, s * 0.19, -0.05};
+            V3 mano = mani + V3{0, s * std::abs(mani.y), 0};
+            mano.y = s * std::abs(mani.y);
+            const V3 gomito = piega(spalla, mano, 0.29, 0.27, {-0.3, s * 0.8, -0.8});
+            tubo(Stoffa::panno, spalla, gomito, 0.064, 0.052, n, pezzo + 2), tubo(Stoffa::panno, gomito, mano, 0.050, 0.038, n, pezzo + 2), uovo(Stoffa::volto, mano, {0.045, 0.036, 0.040});
+        }
+        const V3 busto = unita(collo - anca);
+        tubo(Stoffa::panno, anca - busto * 0.10, anca + busto * 0.24, 0.155, 0.150, n, pezzo), tubo(Stoffa::panno, anca + busto * 0.24, collo - busto * 0.03, 0.160, 0.130, n, pezzo), uovo(Stoffa::panno, collo - busto * 0.06, {0.115, 0.205, 0.085});
+        tubo(Stoffa::volto, collo - busto * 0.02, testa - V3{0.01, 0, 0.05}, 0.056, 0.052, n, pezzo), uovo(Stoffa::volto, testa, {0.092, 0.078, 0.112});
+        const V3 t = testa + V3{-0.01, 0, 0.07};
+        if (berretto) uovo(Stoffa::finimento, t + V3{0, 0, 0.01}, {0.125, 0.105, 0.075}), box(Stoffa::finimento, t + V3{0.12, 0, -0.015}, {0.045, 0.065, 0.007}, pezzo + 1);
+        else {
+            uovo(Stoffa::elmetto, t + V3{0, 0, 0.02}, {0.128, 0.112, 0.090}), uovo(Stoffa::elmetto, t + V3{0, 0, -0.015}, {0.160, 0.138, 0.016});
+            uovo(Stoffa::piume, t + V3{-0.05, -0.16, 0.07}, {0.075, 0.055, 0.060}), uovo(Stoffa::piume, t + V3{-0.10, -0.20, 0.00}, {0.060, 0.045, 0.075});
+        }
+        const V3 schiena = anca - V3{0.17, 0, 0} + busto * 0.05, calcio = schiena + V3{0, -0.24, -0.08}, bocca = calcio + V3{0.34, 0.42, 1.02} * 0.98;      // il fucile a tracolla, il calcio a destra
+        tubo(Stoffa::cassa, calcio, calcio + (bocca - calcio) * 0.55, 0.030, 0.020, fine ? 6 : 4, pezzo + 6), tubo(Stoffa::ferro, calcio + (bocca - calcio) * 0.55, bocca, 0.014, 0.010, fine ? 6 : 4, pezzo + 6);
+    }
+    std::array<V3, 2> sui_pedali(double pedali) const {
+        std::array<V3, 2> r;
+        for (int l = 0; l < 2; ++l) { const double g = pedali + PI * l; r[S(l)] = V3{-0.09 + 0.165 * std::sin(g), l ? -0.12 : 0.12, 0.365 + 0.165 * std::cos(g)}; }
+        return r;
+    }
+    void sposta(std::size_t da, V3 o, double giro, bool a_terra) {      // da ritta a coricata sul fianco, poi al suo posto
+        const double s = std::sin(giro), q_ = std::cos(giro);
+        // la bicicletta poggia sulle gomme e sulla manopola sinistra, la Frera sulla pedana e sulla manopola: è la retta che passa per quei due punti
+        const double pende = c.sella == Sella::bici ? 0.258 : 0.104, alza = c.sella == Sella::bici ? 0.045 : 0.215, n = 1 / std::hypot(1.0, pende);
+        for (std::size_t q = da; q < m.v.size(); ++q) {
+            V3 &p = m.v[q].p, &v = m.v[q].n;
+            if (a_terra) p = V3{p.x, (p.z + pende * p.y) * n - 0.45, std::max(-0.03, (alza + pende * p.z - p.y) * n)}, v = V3{v.x, (v.z + pende * v.y) * n, (pende * v.z - v.y) * n};
+            p = V3{p.x * q_ - p.y * s, p.x * s + p.y * q_, p.z} + o, v = V3{v.x * q_ - v.y * s, v.x * s + v.y * q_, v.z};
+        }
+    }
+    void macchina(Sella quale, double pedali, bool spara, int fine, int pezzo) {
+        if (quale == Sella::bici) bicicletta(pedali, fine, pezzo);
+        else { motocicletta(fine, pezzo); if (quale == Sella::mitraglia) carrozzino(spara, fine); }
+    }
+    // fine 2: soltanto le macchine, perché gli uomini si disegnano interi
+    void su_due_ruote(int fine) {
+        const bool soli = fine == 2, va = c.paura <= 0 && !c.caduti;
+        for (int i = 0; i < c.quanti(); ++i) {
+            const bool morto = c.caduti >> i & 1, monta = c.in_sella(i), servente = c.sella == Sella::mitraglia && i;
+            const double sorte = static_cast<double>(((c.seme >> 3) + static_cast<unsigned>(i) * 37u) & 63u) / 63.0, pedali = c.pedali(i);
+            if (!servente && !(c.via >> i & 1)) {
+                const std::size_t da = m.v.size();
+                macchina(c.sella, monta ? pedali : 0.7, c.paura > 0, std::min(fine, 1), 100 + 20 * i);
+                sposta(da, c.in_strada(i), monta || c.sella == Sella::mitraglia ? 0.04 * (sorte - 0.5) : 0.9 * (sorte - 0.5), !monta && c.sella != Sella::mitraglia);
+            }
+            if (soli || c.via >> i & 1) continue;
+            if (monta) {
+                const std::size_t da = m.v.size();
+                if (c.sella == Sella::bici) in_sella({-0.22, 0, 0.95}, {0.24, 0.25, 0.93}, sui_pedali(pedali), 0.42, false, fine, 108 + 20 * i);
+                else in_sella({-0.41, 0, 0.98}, {-0.10, 0.32, 0.98}, {V3{-0.06, 0.19, 0.25}, V3{-0.06, -0.19, 0.25}}, 0.10, c.sella == Sella::moto, fine, 108);
+                sposta(da, c.in_strada(i), 0.04 * (sorte - 0.5), false);
+            } else if (servente && !morto) {
+                const std::size_t da = m.v.size();
+                if (i == 1) in_sella({0.0, 0, 0.66}, {0.36, 0.07, 1.10}, {V3{0.56, 0.17, 0.48}, V3{0.56, -0.17, 0.48}}, 0.12, false, fine, 140);
+                else in_sella({0.0, 0, 0.90}, {0.24, 0.12, 0.98}, {V3{0.20, 0.17, 0.30}, V3{0.20, -0.17, 0.30}}, 0.03, false, fine, 160);
+                sposta(da, c.in_strada(i), i == 1 ? PI : 0, false);
+            } else fante(c.fante(i), 2.4 * (sorte - 0.5) * (morto ? 2.2 : 1.0), c.fase / 1.42 + sorte, !va && !c.steso(i), c.steso(i), morto, fine, 108 + 20 * i);
+        }
+    }
     void plotone(int fine) {
+        if (c.sella != Sella::piedi) return su_due_ruote(fine);
         for (int i = 0; i < Cosa::FANTI; ++i) {
             if (c.via >> i & 1) continue;            // ormai è un uomo intero, e si disegna con gli altri
             const bool giu = c.steso(i), morto = c.caduti >> i & 1;
@@ -789,6 +948,7 @@ struct Tendaio {                   // assi della cosa: x verso l'ingresso, y a s
             case Arredo::cucina: cucina(fine); break;
             case Arredo::soma: soma(fine); break;
             case Arredo::plotone: plotone(fine); break;
+            case Arredo::ciclo: { macchina(c.sella, 0.7, false, fine, 100); if (c.sella != Sella::mitraglia) sposta(0, {}, 0, true); break; }
             case Arredo::pennone: pennone(fine); break;
             case Arredo::telo: case Arredo::casa: case Arredo::rudere: case Arredo::campanile: break;   // i fabbricati li alza campagna.cpp
         }
@@ -881,13 +1041,31 @@ void prepara_retrovie(Pittore& p, const std::vector<Retrovia>& r) {
 // Da vicino, ogni uomo di un plotone è un soldato intero: la posa viene dal passo della cosa, senza memoria
 static Uomo fante_da_vicino(const Cosa& c, int n) {
     const bool loro = c.seme >> 20 & 1, giu = c.steso(n), morto = c.caduti >> n & 1, cammina = !giu && c.paura <= 0 && !c.caduti && c.scarto < 0.3;
-    Uomo u(loro ? Divisa::fante_au : Divisa::fante_it, static_cast<std::uint64_t>(c.seme) * 16 + static_cast<std::uint64_t>(n));
-    u.elmetto = true, u.zaino = !c.sparsi, u.ha_fucile = true, u.polvere = 0.35 + 0.02 * n, u.pos = c.mondo(c.fante(n));
+    Uomo u(loro ? Divisa::fante_au : c.sella == Sella::moto ? Divisa::autiere_it : Divisa::fante_it, static_cast<std::uint64_t>(c.seme) * 16 + static_cast<std::uint64_t>(n));
+    const bool servente = c.sella == Sella::mitraglia && n;
+    u.occhiali_su = c.sella == Sella::moto, u.elmetto = c.sella != Sella::moto, u.zaino = !c.sparsi && c.sella == Sella::piedi, u.ha_fucile = true, u.bersagliere = c.sella != Sella::piedi, u.corto = c.sella != Sella::piedi && c.sella != Sella::bici, u.polvere = 0.35 + 0.02 * n, u.pos = c.mondo(c.fante(n));
     const double sorte = static_cast<double>(((c.seme >> 3) + static_cast<unsigned>(n) * 37u) & 63u) / 63.0, k = u.mis.k, pi2 = 2 * PI;
     u.prua = c.prua + (giu ? 2.4 * (sorte - 0.5) * (morto ? 2.2 : c.sparsi ? 0.25 : 1.0) : 0.06 * (sorte - 0.5));
     const Quat z = Quat::asse({0, 0, 1}, u.prua);
     auto loc = [&](V3 p) { return u.pos + z.ruota(p * k); };
     Intento i;
+    if (c.in_sella(n) || (servente && !morto)) {      // seduto: il bacino sulla sella, le mani al manubrio, i piedi dove stanno i pedali
+        u.pos = c.mondo(c.in_strada(n)), u.prua = c.prua + (servente ? (n == 1 ? PI : 0) : 0.04 * (sorte - 0.5));
+        const Quat q = Quat::asse({0, 0, 1}, u.prua);
+        auto a = [&](V3 p) { return u.pos + q.ruota(p); };
+        const bool bici = c.sella == Sella::bici;
+        const double g = c.pedali(n);
+        i.prua = u.prua, i.fucile = !servente, i.sguardo = q.ruota({1, 0.35 * (sorte - 0.5), servente && c.paura > 0 ? 0.6 : -0.05});
+        i.bacino = a(servente ? V3{0.0, 0, n == 1 ? 0.66 : 0.90} : bici ? V3{-0.21, 0, 0.965} : V3{-0.41, 0, 0.985}), i.inclina = servente ? 0.12 : bici ? 0.52 : 0.14;
+        for (int l = 0; l < 2; ++l) {
+            const double s = l ? -1 : 1, k_ = g + PI * l;
+            i.piede[S(l)] = a(servente ? (n == 1 ? V3{0.56, s * 0.17, 0.48} : V3{0.20, s * 0.17, 0.30}) : bici ? V3{-0.10 + 0.165 * std::sin(k_), s * 0.12, 0.375 + 0.165 * std::cos(k_)} : V3{-0.07, s * 0.19, 0.255}), i.punta[S(l)] = bici ? 0.12 - 0.22 * std::cos(k_) : 0.0, i.ginocchio[S(l)] = {1, s * 0.12, 0.3};
+            i.mano[S(l)] = a(servente ? (n == 1 ? V3{0.36, s * 0.07, 1.10} : V3{0.24, s * 0.12, 0.98}) : bici ? V3{0.27, s * 0.245, 0.955} : V3{-0.13, s * 0.325, 1.00}), i.gomito[S(l)] = {-0.4, s * 0.8, -0.7};
+        }
+        if (i.fucile) i.arma_p = i.bacino + q.ruota({-0.20, -0.20, -0.10}), i.arma_dir = unita(q.ruota({0.30 * (bici ? 1.3 : 0.3), 0.36, 1})), i.arma_su = q.ruota({-1, 0, 0.1}), i.arma_su = unita(i.arma_su - i.arma_dir * punto(i.arma_su, i.arma_dir));      // a tracolla
+        u.posa = componi(i, u.mis);
+        return u;
+    }
     i.prua = u.prua, i.fucile = !morto, i.sguardo = z.ruota({1, 0.5 * (sorte - 0.5), 0.10});
     if (giu) {
         i.reclina = 1.46, i.inclina = morto ? 0.02 : -0.24, i.bacino = loc({0, 0, 0.13}), i.sguardo = z.ruota({0.7, morto ? 0.6 : 0, morto ? -0.5 : -0.1});
@@ -937,7 +1115,9 @@ static void omini(Pittore& p, const Cosa& c, double alto) {
     auto metti = [&](int x, int y, double d, std::uint8_t col) {
         if (x > 0 && y > 0 && x < t.larghezza() - 1 && y < t.altezza() - 1 && static_cast<double>(p.prof(x, y)) > d - 3 - 0.01 * d) t.pixel(x, y, p.foschia(col, std::clamp(static_cast<int>(15.0 * (1 - std::exp(-d / 26000.0))), 0, 15)));
     };
-    for (int i = 0; i < Cosa::FANTI; ++i) {
+    const V3 sguardo = unita(V3{c.pos.x - o.pos.x, c.pos.y - o.pos.y, 0});      // controluce si vede il lato in ombra, come nelle figure vicine
+    const double contro = p.diretta > 0.3 ? std::clamp(punto(sguardo, V3{p.sole().x, p.sole().y, 0}), 0.0, 1.0) : 0;
+    for (int i = 0; i < c.quanti(); ++i) {
         if (alto < 0.9 && (i * 7 + static_cast<int>(c.seme % 5)) % 10 >= alto * 11) continue;      // più lontani di un punto: se ne vede una parte
         const Rampa& panno = loro && i % 3 == 0 ? rampa::GRIGIOAZZURRO : rampa::GRIGIOVERDE;      // fra gli austro-ungarici l'azzurro vecchio e il verde nuovo si mescolano
         const V3 m = c.mondo(c.fante(i));
@@ -969,14 +1149,24 @@ static void omini(Pittore& p, const Cosa& c, double alto) {
                 if (!giu && gambe && largo > 1 && w == (passo && largo == 2 ? 1 : largo == 3 ? 1 : 0)) continue;      // fra le gambe si vede la terra
                 if (testa && w == largo - 1 && largo > 2) continue;
                 const int luce = (p.sole().x * -o.q.ruota({0, 1, 0}).x + p.sole().y * -o.q.ruota({0, 1, 0}).y > 0) == (w > 0) ? 1 : 0;
-                const int g = panno.gradini * (testa ? 45 : gambe ? 34 : 50) / 100 + (largo > 1 ? luce : 0) - (p.diretta > 0.3 ? 0 : 1);
+                const int g = static_cast<int>(panno.gradini * (testa ? 0.45 : gambe ? 0.34 : 0.50) * (1 - 0.45 * contro)) + (largo > 1 ? luce : 0) - (i % 3 == 1) - (p.diretta > 0.3 ? 0 : 1);
                 metti(giu ? u : u + w, giu ? v + w % 2 : v, d, testa && loro ? rampa::LEGNO.in(rampa::LEGNO.gradini * 42 / 100) : panno.in(std::clamp(testa ? g + panno.gradini / 5 : g, 1, panno.gradini - 1)));
+            }
+        }
+        if (c.sella != Sella::piedi && !(c.sella == Sella::mitraglia && i)) {      // la macchina: due ruote e la linea del telaio, lunga quanto la si vede
+            const V3 q_ = c.mondo(c.in_strada(i)), av{std::cos(c.prua), std::sin(c.prua), 0};
+            int xa = 0, ya = 0, xb = 0, yb = 0;
+            double da_ = 0, db = 0;
+            if (punto_(q_ - av * 0.55 + V3{0, 0, giu ? 0.1 : 0.32}, xa, ya, da_) && punto_(q_ + av * 0.55 + V3{0, 0, giu ? 0.1 : 0.32}, xb, yb, db)) {
+                const int nn = std::max(std::abs(xb - xa), std::abs(yb - ya));
+                for (int k = 0; k <= nn; ++k) metti(nn ? xa + (xb - xa) * k / nn : xa, nn ? ya + (yb - ya) * k / nn : ya, da_ - 0.3, rampa::NERO.in(2 + (k > 0 && k < nn)));
+                if (nn > 5) for (int e : {-1, 1}) metti(xa, ya + e, da_ - 0.3, rampa::NERO.in(3)), metti(xb, yb + e, db - 0.3, rampa::NERO.in(3));
             }
         }
         if (n > 5 && !giu) metti(x1 + largo / 2, y1 + 1, d - 0.5, rampa::PELLE.in(rampa::PELLE.gradini / 2));
     }
 }
-void disegna_retrovie(Pittore& p, const std::vector<Retrovia>& r, double tempo, Arredi& a) {
+void disegna_retrovie(Pittore& p, const std::vector<Retrovia>& r, double tempo, Arredi& a, const std::vector<Cosa>* lasciate) {
     const Occhio& o = p.occhio();
     a.pronte.resize(r.size()), a.loro.clear(), a.soldati.clear();
     std::vector<std::function<void()>> lavori;      // uomini da cucire: tanti e indipendenti
@@ -999,7 +1189,12 @@ void disegna_retrovie(Pittore& p, const std::vector<Retrovia>& r, double tempo, 
                 a.pronte[b][i].f.reset();
                 continue;
             } else if (c.tipo == Arredo::plotone && alto > (a.soldati.size() < 40 ? 40 : 110)) {
-                for (int n = 0; n < Cosa::FANTI; ++n) {
+                if (c.sella != Sella::piedi) {      // le macchine a parte, con i loro raggi
+                    auto& g = a.pronte[b][i];
+                    g.f = std::make_unique<Figura>(c.pos), g.f->raggio = c.raggio() + 0.9, g.fine = 2;
+                    lavori.push_back([f = g.f.get(), &c, tempo] { metti_cosa(*f, c, 2, {}, tempo); }), da_stendere.push_back(g.f.get());
+                }
+                for (int n = 0; n < c.quanti(); ++n) {
                     if (c.via >> n & 1) continue;
                     const V3 q_ = c.mondo(c.fante(n)), v_ = o.q.inversa(q_ - o.pos);
                     if (v_.x < 0.2 || std::abs(v_.y) - 1.2 > v_.x * 1.2 * largo_di(o, t)) continue;
@@ -1007,7 +1202,7 @@ void disegna_retrovie(Pittore& p, const std::vector<Retrovia>& r, double tempo, 
                     a.loro.push_back(std::make_unique<Figura>(a.soldati.back()->centro())), a.loro.back()->raggio = 1.5;
                     lavori.push_back([f = a.loro.back().get(), u = a.soldati.back().get(), dt_ = dettaglio(1.75 * o.f / std::max(0.5, norma(v_)))] { metti_uomo(*f, *u, dt_); }), da_stendere.push_back(a.loro.back().get());
                 }
-                a.pronte[b][i].f.reset();
+                if (c.sella == Sella::piedi) a.pronte[b][i].f.reset();
                 continue;
             }
             const double X = o.cx - o.f * l.y / d, Y = o.cy - o.f * l.z / d;
@@ -1044,6 +1239,15 @@ void disegna_retrovie(Pittore& p, const std::vector<Retrovia>& r, double tempo, 
             da_stendere.push_back(g.f.get());
         }
     }
+    std::vector<std::unique_ptr<Figura>> a_terra;
+    if (lasciate)
+        for (const Cosa& c : *lasciate) {
+            const V3 l = o.q.inversa(c.pos - o.pos);
+            const double px = o.f / std::max(0.3, norma(l));
+            if (l.x < -1.5 || px < 3 || std::abs(l.y) - 2 > std::max(1.0, l.x) * 1.2 * largo_di(o, t)) continue;
+            a_terra.push_back(std::make_unique<Figura>(c.pos)), a_terra.back()->raggio = c.raggio() + 0.9;
+            metti_cosa(*a_terra.back(), c, px > 40 ? 1 : 0, {}, tempo), da_stendere.push_back(a_terra.back().get());
+        }
     if (!lavori.empty()) Squadra::comune().fai(static_cast<int>(lavori.size()), [&](int k) { lavori[S(k)](); });
     for (const Figura* f : da_stendere) p.figura(*f, 0, tempo);
     // le corde delle tende, quando si passa bassi

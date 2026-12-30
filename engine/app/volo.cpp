@@ -944,7 +944,7 @@ void Volo::disegna(Pittore& p) {
         p.chiazze.push_back({Chiazza::Tipo::telo, s + V3{-4.4, -1.9, 0}, s + V3{-4.4, 1.9, 0}, 0.6});
     }
     paesaggio(p, z_->t), firmamento(p, z_->meteo, z_->t), p.campagna(&z_->campagna, p.diretta > 0.3);
-    disegna_campi(p, *z_, arredi_), disegna_retrovie(p, z_->retrovie, z_->t, retrovie_), disegna_avieri(p, avieri(), *z_);
+    disegna_campi(p, *z_, arredi_), disegna_retrovie(p, z_->retrovie, z_->t, retrovie_, &z_->lasciate), disegna_avieri(p, avieri(), *z_);
     if (!z_->mezzi.empty() || !z_->uomini.empty()) disegna_terra(p, *z_, parco_);
     disegna_bersagli(p, *z_);
     if (lez_) bandierine(p);

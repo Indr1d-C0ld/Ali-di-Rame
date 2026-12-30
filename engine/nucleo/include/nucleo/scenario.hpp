@@ -33,7 +33,7 @@ struct Scenario {
     };
 
     struct Roba {                                  // una cosa a terra
-        enum class Che : std::uint8_t { batteria, contraerea, pallone, nido, deposito, accampamento, parco, treno, ospedale, ponte, colonna, fanteria, blindate, CHE };
+        enum class Che : std::uint8_t { batteria, contraerea, pallone, nido, deposito, accampamento, parco, treno, ospedale, ponte, colonna, fanteria, blindate, ciclisti, CHE };
         Che che = Che::deposito;
         std::string nome;
         bool nostra = false;                       // italiana e alleata
@@ -89,7 +89,7 @@ struct Scenario {
     std::vector<Scopo> scopi;
     std::vector<Evento> eventi;
 
-    static bool in_marcia(Roba::Che c) { return c == Roba::Che::colonna || c == Roba::Che::fanteria || c == Roba::Che::blindate; }
+    static bool in_marcia(Roba::Che c) { return c == Roba::Che::colonna || c == Roba::Che::fanteria || c == Roba::Che::blindate || c == Roba::Che::ciclisti; }
     static int massimo(Roba::Che c);               // quanti pezzi, tende, vagoni al più
     struct Guasto { bool grave = false; std::string testo; int volo = -1, roba = -1, scopo = -1, evento = -1; };       // grave: così non si vola
     std::vector<Guasto> guasti() const;

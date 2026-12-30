@@ -88,6 +88,7 @@ public:
     V3 giu(V3 p) const { return {p.x, p.y, terra(p.x, p.y)}; }
     std::unique_ptr<SuoloTeatro> carta;
     std::vector<Base> basi;            // i campi di volo della carta, coi loro hangar
+    std::vector<Cosa> lasciate;        // le biciclette e le motociclette di chi è caduto: restano sulla strada anche quando gli altri ripartono
     std::vector<Retrovia> retrovie;    // batterie, accampamenti, depositi, treni: si costruiscono avvicinandosi
     void popola(std::vector<Retrovia> r, const std::vector<V3>& libero = {});       // com'è il fronte quel giorno, non solo la carta
     // Gli ordini di fuoco della giornata e chi è in marcia: chi vola ne vede quello che gli sta attorno
