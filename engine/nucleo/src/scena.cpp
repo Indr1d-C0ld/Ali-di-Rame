@@ -295,7 +295,7 @@ Comandi Automatico::comanda(const Velivolo& v) {
     if (zoppo > 0.6 && !tieni_rollio && std::abs(dp) > 0.5 && dp * storto_ > 0) dp -= std::copysign(2 * PI, dp);
     const double cauto = 0.30 + 0.70 * liscio(0.35, 0.90, v.regge());
     const bool largo = v.scheda().larga();                                      // un bombardiere rolla piano e scivola in fuori: virate larghe, e il piede insieme al volante
-    const double tetto = largo ? 0.42 : stretto && v.velocita > 1.35 * stacco(v) ? 0.78 : 0.6;      // fra le pareti si stringe
+    const double tetto = largo ? misto(0.42, 0.20, std::abs(tira_uno)) : stretto && v.velocita > 1.35 * stacco(v) ? 0.78 : 0.6;      // fra le pareti si stringe
     const double roll = cauto * (tieni_rollio ? rollio : std::clamp(-dp * (largo ? 0.9 : 1.4), -tetto * std::clamp(1.1 - 1.8 * std::max(0.0, storto_), 0.25, 1.0), tetto * std::clamp(1.1 + 1.8 * std::min(0.0, storto_), 0.25, 1.0)));   // un'ala ferita non regge la virata dalla sua parte
     // velocità angolari: beccheggio a cabrare = −w.y; rollio a destra = +w.x; imbardata a destra = −w.z
     c.beccheggio = std::clamp((bec - a.beccheggio) * 2.2 + v.w.y * 0.9 + 0.35 * (1 / std::max(0.4, std::cos(a.rollio)) - 1), -1.0, 1.0);
@@ -308,7 +308,7 @@ Comandi Automatico::comanda(const Velivolo& v) {
     storto_ += (std::clamp(c.rollio - rolla, -1.0, 1.0) - storto_) * (0.002 + 0.030 * affanno_);
     c.beccheggio = std::min(c.beccheggio, misto(1.0, 0.02, liscio(0.30, 0.70, affanno_)));
     c.beccheggio -= std::max(0.0, v.alfa - 0.19 + 0.07 * zoppo) * 6;            // e lo stallo pure
-    c.imbardata = std::clamp(-v.beta * 3.0 + 0.25 * tira_uno + 0.30 * zoppo * storto_ + (largo ? 0.45 * c.rollio : 0.0), -1.0, 1.0);
+    c.imbardata = std::clamp(-v.beta * 3.0 + 0.25 * tira_uno + 4.0 * std::abs(tira_uno) * v.w.z + 0.30 * zoppo * storto_ + (largo ? 0.45 * c.rollio : 0.0), -1.0, 1.0);
     c.manetta = (zoppo > 0.5 && velocita < svelto) || affanno_ > 0.5 ? 1.0 : std::clamp(0.75 + (std::min(velocita, velocita * (0.86 + 0.14 * liscio(0.5, 0.9, v.regge()))) - v.velocita) * 0.10, 0.0, 1.0);
     if (monte_.quota > v.pos.z + 30) c.manetta = 1;
     con_garbo(c, v);
@@ -362,11 +362,11 @@ Comandi Automatico::decolla(const Velivolo& v, double pista, double terra) const
     c.fuoco = false, c.contatto = true, c.manetta = 1;
     double bec;
     const double alza = v.a_terra ? std::clamp(0.30 + 1.6 * std::abs(v.beta), 0.45, 0.80) : 0.45;                      // col vento di traverso la coda resta giù più a lungo: è il pattino che tiene
-    if (v.a_terra || h < 3.5) bec = k < alza ? 0.16 : k < 1.12 ? misto(0.10, 0.025, liscio(alza, alza + 0.25, k)) : 0.125;   // la barra al petto finché il timone non sente l'aria
+    if (v.a_terra || h < 3.5) bec = k < alza ? 0.16 : k < 1.12 ? misto(0.10, v.scheda().gotha() ? -0.055 : 0.025, liscio(alza, alza + 0.25, k)) : v.scheda().gotha() ? 0.05 : 0.125;   // la barra al petto finché il timone non sente l'aria
     else bec = std::clamp(0.10 + (k - 1.30) * 0.25, 0.03, 0.17);                                                       // poi la velocità prima della quota
     const bool pianta = v.a_terra && a.beccheggio < std::min(bec, 0.02);      // il fango prende le ruote e il muso scende: si tira subito, prima che tocchi l'elica
     c.beccheggio = std::clamp((bec - a.beccheggio) * (pianta ? 9.0 : 3.0) + v.w.y * (pianta ? 3.0 : 1.2), -1.0, 1.0);
-    c.rollio = std::clamp((std::clamp(h > 15 ? -dp * 0.8 : 0.0, -0.25, 0.25) - a.rollio) * 2.0 - v.w.x * 0.6 - (v.a_terra && k > 0.3 ? v.beta * 1.5 : 0.0), -1.0, 1.0);
+    c.rollio = std::clamp((std::clamp(h > 15 ? -dp * 0.8 : 0.0, -0.25, 0.25) - a.rollio) * (v.scheda().bimotore() ? 3.0 : 2.0) - v.w.x * (v.scheda().bimotore() ? 1.6 : 0.6) - (v.a_terra && k > 0.3 ? v.beta * 1.5 : 0.0), -1.0, 1.0);
     c.imbardata = v.a_terra ? std::clamp(-dp * 3.0 + v.w.z * 1.2, -1.0, 1.0) : std::clamp(-v.beta * 2.5 - dp * 0.3, -1.0, 1.0);
     return c;
 }
@@ -406,11 +406,11 @@ Comandi Automatico::rientra(const Velivolo& v, const Base& b) {
         const double piano = std::max(5.0, (-lungo - 90) * 0.110);                  // sei gradi
         prua = pr - std::clamp(storto * 0.006, -0.5, 0.5) * (1 - 0.85 * zoppo * (1 - liscio(10, 50, h))) - deriva, sopra = 12, quota = b.quota + piano, velocita = (1.27 + 0.28 * zoppo) * vs + 0.45 * std::max(0.0, contro - 2);   // con le raffiche si tiene un po' di velocità in mano
         Comandi c = comanda(v);
-        const double vz = std::clamp((piano - h) * 0.25, -3.0, 2.0) - 0.110 * avanza * (lungo < -90 ? 1 : 0.3), bec = std::clamp(0.17 * std::min(1.3, vs * vs / std::max(60.0, v.velocita * v.velocita)) - 0.02 + (vz - v.vel.z) * 0.05 - 0.02 - 0.0025 * std::clamp(h - piano - 5, 0.0, 30.0), -0.25, 0.2);
+        const double vz = std::clamp((piano - h) * 0.25, -3.0, 2.0) - 0.110 * avanza * (lungo < -90 ? 1 : 0.3), nulla = v.scheda().gotha() ? v.scheda().portanza_nulla() : 0.0, bec = std::clamp((0.17 + nulla) * std::min(1.3, vs * vs / std::max(60.0, v.velocita * v.velocita)) - nulla - 0.02 + (vz - v.vel.z) * 0.05 - 0.02 - 0.0025 * std::clamp(h - piano - 5, 0.0, 30.0), -0.25, 0.2);
         c.beccheggio = std::clamp((bec - a.beccheggio) * 2.4 + v.w.y * 1.2, -1.0, 1.0);
         peso_ += (std::clamp(c.beccheggio + 0.06, -0.30, 0.0) + std::clamp(c.beccheggio, 0.0, 0.22) - peso_) * 0.01;                 // quanto si tiene in mano la barra in discesa: serve a richiamare, e un biposto carico pesa di più
         // sotto una certa velocità più si alza il muso più si frena: il solo scarto non basta, il gas cresce finché la velocità non è tornata
-        spinta_ = std::clamp(spinta_ + (velocita - v.velocita) * 0.0012, -0.15, 0.55);
+        spinta_ = std::clamp(spinta_ + (velocita - v.velocita) * 0.0012, v.scheda().bimotore() ? -0.35 : -0.15, 0.55);      // un bimotore scarico plana lungo: motori al minimo davvero
         c.manetta = std::clamp(0.35 + (velocita - v.velocita) * 0.12 + spinta_, 0.0, 1.0), c.fuoco = false;
         c.contatto = !(v.motore.rotativo && v.velocita > velocita + 1.0);           // il rotativo si regola togliendo e ridando il contatto
         if (lungo > 330) tratto_ = 0;                                                // lungo: si riprova
@@ -422,13 +422,14 @@ Comandi Automatico::rientra(const Velivolo& v, const Base& b) {
     if (!v.a_terra) c.beccheggio = std::min(1.0, c.beccheggio + peso_), c.rollio = std::clamp(c.rollio + 0.8 * zoppo * storto_, -1.0, 1.0);
     if (!v.a_terra && h < 6) {   // via la deriva prima di toccare: ala bassa sopravvento, e il piede che tiene il muso sulla pista
         const double via = punto(v.vel, si), piega = std::clamp(via * 0.055 + storto * 0.002, -0.17, 0.17);
-        c.rollio = std::clamp((piega - a.rollio) * 1.9 - v.w.x * 0.6 + 0.8 * zoppo * storto_, -1.0, 1.0), c.imbardata = std::clamp(dp * 3.0 + v.w.z * 1.3, -1.0, 1.0);
+        c.rollio = std::clamp((piega - a.rollio) * (v.scheda().bimotore() ? 3.0 : 1.9) - v.w.x * (v.scheda().bimotore() ? 1.6 : 0.6) + 0.8 * zoppo * storto_, -1.0, 1.0), c.imbardata = std::clamp(dp * 3.0 + v.w.z * 1.3, -1.0, 1.0);
     }
     if (forte_) {                      // a raffiche non si galleggia aspettando lo stallo: si posano le ruote con velocità in mano, e la coda scende da sola
         if (!v.a_terra) {
             const double vz = -std::clamp(0.35 + 0.24 * h, 0.35, 2.0), nulla = v.scheda().portanza_nulla(), regge = (0.17 + nulla) * std::min(1.2, vs * vs / std::max(60.0, v.velocita * v.velocita)) - nulla;
-            const double bec = std::clamp(regge - 0.03 + (vz - v.vel.z) * 0.065, -0.10, 0.16);
+            const double bec = std::clamp(regge - 0.03 + (vz - v.vel.z) * (v.scheda().gotha() ? 0.15 : 0.065), v.scheda().gotha() ? -0.16 : -0.10, 0.16);
             c.beccheggio = std::clamp((bec - a.beccheggio) * 2.4 + v.w.y * 1.4 - std::max(0.0, v.alfa - 0.20) * 5 + peso_, -1.0, 1.0);
+            if (v.scheda().gotha()) c.contatto = true;      // al minimo ma accesi: spenti, la botta di motore non arriva
             if (h > 0.5 && ((v.velocita < (1.12 + 0.22 * zoppo) * vs && (v.vel.z < vz + 0.2 || (v.velocita < 1.04 * vs && v.vel.z < vz + 0.4))) || v.vel.z < vz - 0.7)) c.manetta = 0.7, c.contatto = true;      // una botta di motore se manca l'aria sotto; ma chi non scende più ha già abbastanza motore, e se ne mangia il campo
         } else if (v.velocita > (0.90 - 0.42 * zoppo) * vs) c.beccheggio = std::clamp((0.05 - 0.05 * zoppo - a.beccheggio) * 2.2 + v.w.y * 1.2, -0.5 - 0.3 * zoppo, 0.6);   // poi coda a terra: è il pattino che tiene la rotta
     }
@@ -452,11 +453,11 @@ Comandi Automatico::atterra(const Velivolo& v, double terra, double mano) const 
     } else {
         // l'incidenza che regge il peso cresce man mano che la velocità cala: il muso sale piano, senza inseguire la quota
         const double vs = std::clamp(v.scheda().storia.vmax_kmh / 3.6 * 0.42, stacco(v), 1.06 * stacco(v)), nulla = v.scheda().portanza_nulla(), regge = (0.17 + nulla) * std::min(1.3, vs * vs / std::max(60.0, v.velocita * v.velocita)) - nulla;
-        const double vz = -std::clamp(0.35 + 0.35 * h, 0.35, 4.0), bec = std::clamp(regge - 0.02 + (vz - v.vel.z) * 0.035 * mano, -0.12, 0.23);
+        const double vz = -std::clamp(0.35 + 0.35 * h, 0.35, 4.0), bec = std::clamp(regge - 0.02 + (vz - v.vel.z) * (v.scheda().gotha() ? 0.15 : 0.035) * mano, v.scheda().gotha() ? -0.16 : -0.12, 0.23);      // il Gotha galleggia: va accompagnato giù, o si siede da quattro metri
         c.beccheggio = std::clamp((bec - a.beccheggio) * 2.0 * mano + v.w.y * 1.5 * std::sqrt(mano), -1.0, 1.0);
         c.imbardata = std::clamp(-v.beta * 3.0 - a.rollio * 0.6, -1.0, 1.0);
     }
-    c.rollio = std::clamp(-a.rollio * 1.6 - v.w.x * 0.6, -1.0, 1.0);
+    c.rollio = std::clamp(-a.rollio * (v.scheda().bimotore() ? 3.0 : 1.6) - v.w.x * (v.scheda().bimotore() ? 1.6 : 0.6), -1.0, 1.0);       // ventitré metri d'ala bassa: basta poco perché la punta tocchi
     return c;
 }
 

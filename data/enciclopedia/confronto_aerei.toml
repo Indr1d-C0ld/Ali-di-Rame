@@ -8,7 +8,7 @@ dati = [
   ["Il più leggero", "Nieuport 11, 515 kg", "F"],
   ["Il più potente", "AEG G.IV, due motori da 260 CV", "F"],
   ["Il più alto", "Nieuport 27, 6.850 m di tangenza", "F"],
-  ["Chi porta più bombe", "AEG G.IV, 300 kg", "F"],
+  ["Chi porta più bombe", "Gotha G.IV, da 300 a 500 kg", "F"],
   ["CV per tonnellata, HD.1", "182", "C"],
   ["CV per tonnellata, Nieuport 11", "155", "C"],
   ["CV per tonnellata, Nieuport 27", "210", "C"],
@@ -37,7 +37,7 @@ viste = [
   { tipo = "grafico", che = "salita", testo = "Tempi di salita. Più la curva è ripida, più l'aereo sale." },
   { tipo = "grafico", che = "quote", testo = "Fin dove arrivano gli aerei, i palloni e i cannoni." },
 ]
-vedi = ["nieuport11", "nieuport27", "pomilio_pe", "sia7b", "sp3", "re8", "bristol_f2b", "sva5", "albatros_d5", "dfw_c5", "phonix_d2", "hanriot_hd1", "spad7", "spad13", "sopwith_camel", "albatros_d3_oef153", "aviatik_d1", "phonix_d1", "saml_s2", "brandenburg_c1", "ufag_c1", "phonix_c1", "caproni_ca3", "aeg_g4", "duello"]
+vedi = ["nieuport11", "nieuport27", "pomilio_pe", "sia7b", "sp3", "re8", "bristol_f2b", "sva5", "albatros_d5", "dfw_c5", "phonix_d2", "hanriot_hd1", "spad7", "spad13", "sopwith_camel", "albatros_d3_oef153", "aviatik_d1", "phonix_d1", "saml_s2", "brandenburg_c1", "ufag_c1", "phonix_c1", "caproni_ca3", "aeg_g4", "gotha_g4", "duello"]
 fonti = [
   "Wikipedia, Hanriot HD.1: en.wikipedia.org/wiki/Hanriot_HD.1",
   "Their Flying Machines, SPAD S.VII (Davilla; Flight; Sheps; Shavrov): flyingmachines.ru, Craft25466",

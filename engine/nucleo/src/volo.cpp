@@ -161,10 +161,12 @@ void Velivolo::gruppo_motore(double dt, double rho, double va, Ambiente* a) {
     const double fredda = dt < 0 ? 1.0 : 1 - scheda_->persiane.fredda * (1 - liscio(0.28, 0.46, m.calore));      // l'acqua che non si scalda: la miscela non vaporizza bene
     const double resa_miscela = dt < 0 ? 1.0 : miscela();
     const double miscelata = resa_miscela * (1 - 0.55 * (1 - resa_miscela) * std::max(0.0, std::sin(tempo * 19) * std::sin(tempo * 5.1)));      // e zoppica
+    // due carburatori che non si lasciano regolare insieme: un motore va un filo più dell'altro, poi il contrario. Lento, ognuno col suo passo; nelle prove a regime non c'è
+    const double varia = dt < 0 || scheda_->difetti.coppia_varia <= 0 ? 1.0 : 1 + scheda_->difetti.coppia_varia * (0.6 * std::sin(tempo * 0.23 + 2.6 * sede.numero) + 0.4 * std::sin(tempo * (0.071 + 0.019 * sede.numero) + 1.1 + 3.0 * sede.numero));
     auto coppia = [&](double om) {
         const double r = om / m.giri0;
         if (!va_ || (r < 0.18 && m.accende <= 0)) return 0.0;
-        return m.coppia0 * std::min(gelo, fredda) * miscelata * (r < 0.18 ? 0.5 * std::max(1.0, 0.45 / apre) : 1.0) * quota * tosse * apre * std::max(0.0, vivi * 1.12 - 0.12) * scintilla * (1 - liscio(0.98, 1.12, m.calore)) * std::clamp(1.12 - 0.12 * r * r, 0.2, 1.1);
+        return m.coppia0 * varia * std::min(gelo, fredda) * miscelata * (r < 0.18 ? 0.5 * std::max(1.0, 0.45 / apre) : 1.0) * quota * tosse * apre * std::max(0.0, vivi * 1.12 - 0.12) * scintilla * (1 - liscio(0.98, 1.12, m.calore)) * std::clamp(1.12 - 0.12 * r * r, 0.2, 1.1);
     };
     // un motore spento lo trascina il vento: compressioni e cuscinetti, e nel rotativo l'aria che i cilindri smuovono, che va col quadrato [S]
     auto trascina = [&](double om) { const double r = om / m.giri0; return m.coppia0 * (m.rotativo ? 0.024 + 0.076 * r * r : 0.075 + 0.045 * r) * std::min(1.0, om / 8.0) + m.coppia0 * 0.10 * std::exp(-om / 7) * std::min(1.0, om); };   // piano, ogni compressione è uno scalino

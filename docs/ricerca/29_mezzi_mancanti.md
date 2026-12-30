@@ -219,8 +219,9 @@ Pesi [S]: importanza su questo fronte, differenza nel gioco, documenti, fatica.
 | 14 | **Hangar Bessonneau e varietà dei campi; 8 cm M.14 R.** | media | bassa | discreti | piccola | Poco lavoro, si vede a ogni decollo; l'M.14 R. alza il tetto della contraerea |
 | 15 | **AEG G.IV** | media | alta | buoni | grande | **Fatto nella 2.10** ([dossier 59](59_aeg_g4.md)). Prima del Gotha: più presente nell'inverno 1917–18 |
 | 16 | **Macchi M.5 e W.18** | media | **altissima** | buoni | grande | Un mestiere nuovo, ma chiede acqua, base e laguna |
+| 17 | **Gotha G.IV (LVG)** | media | alta | buoni | grande | **Fatto nella 2.12** ([dossier 61](61_gotha_g4.md)) |
 
-Rimandati: teleferiche (dopo il rilievo), Decauville (serve un tracciato), 30,5 cm (serve una batteria documentata), treno armato (servono documenti), Gotha, SP.4.
+Rimandati: teleferiche (dopo il rilievo), Decauville (serve un tracciato), 30,5 cm (serve una batteria documentata), treno armato (servono documenti), SP.4.
 
 **Primo gruppo sensato** [S]: 5 e 8, piccoli e subito visibili; poi 1, 2 e 3.
 

@@ -23,6 +23,10 @@ double quanto(const Velivolo& v, int n) {              // 0–1: come tira quel 
 std::vector<Bocca> scarichi_di(const Velivolo& v) {
     const Scheda& s = v.scheda();
     std::vector<Bocca> b;
+    if (s.gotha()) {                   // un barile per motore, a destra, con la bocca in fuori [M, vista di fronte]
+        for (int n = 0; n < v.quanti_motori(); ++n) b.push_back({v.sede_n(n).dove + V3{-0.51, -0.66, 0.65}, unita(V3{-0.45, -0.85, 0.05}), 0.048, n});
+        return b;
+    }
     if (s.bimotore()) {                // un collettore solo per motore, a destra, con la campana voltata all'indietro [F, foto]
         for (int n = 0; n < v.quanti_motori(); ++n) b.push_back({{-1.20, v.sede_n(n).dove.y - 0.264, 1.07}, {-1, 0, 0}, 0.060, n});
         return b;

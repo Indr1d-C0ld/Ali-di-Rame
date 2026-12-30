@@ -515,10 +515,10 @@ Uomo osservatore(const Velivolo& v, double tempo, int posto) {
     const Arma* m = nullptr;
     for (const auto& a : v.armi) if (a.mobile && a.posto == posto) m = &a;
     double x = v.scheda().fusoliera.x_osservatore, z = v.scheda().fusoliera.z_osservatore, terra = -0.34;
-    for (const auto& q : v.scheda().uomini) if (q.posto == posto) x = q.x, z = q.z, terra = v.scheda().bimotore() ? -0.46 : 0.785;       // la piattaforma sopra il motore, o il pavimento
+    for (const auto& q : v.scheda().uomini) if (q.posto == posto) x = q.x, z = q.z, terra = v.scheda().gotha() ? -0.54 : v.scheda().bimotore() ? -0.46 : 0.785;       // la piattaforma sopra il motore, o il pavimento
     const double su_ = posto == 1 ? v.ritto : 1.0;       // il mitragliere di prua sta seduto finché non serve
     const bool stretto = posto == 1 && v.scheda().a_prua() && (!v.scheda().grande() || v.scheda().bimotore());      // l'SP.3: la prua è corta, e i piedi stanno sotto il seggiolino
-    if (stretto) terra = v.scheda().bimotore() ? -0.20 : -0.29;
+    if (stretto) terra = v.scheda().gotha() ? -0.30 : v.scheda().bimotore() ? -0.20 : -0.29;
     z -= v.scheda().a_prua() ? v.scheda().alzata() * (1 - su_) : 0.0;
     const double giro = m ? m->giro : PI, alzo = m ? m->alzo : 0;
     const bool sta = chi.vivo && chi.coscienza > 0.3, arma = m && v.parti[S(m->parte)].attiva;

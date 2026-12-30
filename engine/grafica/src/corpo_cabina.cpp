@@ -384,8 +384,8 @@ void CorpoInCabina::disegna(Pittore& p, const Velivolo& v, const Mani& m, int dx
             q.st.push_back({cerchio(g, raggio), 0.0118, 0.0118, unita(cerchio(g, 1) - cima)});
         }
         q.giro = 0.075;
-        for (int k = 0; k < 4; ++k) {
-            const double g = PI / 4 + k * PI / 2 - g0;
+        for (int k = 0; k < razze_; ++k) {
+            const double g = (razze_ == 3 ? PI / 6 : PI / 4) + k * 2 * PI / razze_ - g0;
             tubo(aeg_ ? Roba::impugnatura : Roba::ferro, cima, cerchio(g, raggio - 0.006), aeg_ ? 0.0100 : 0.0070, aeg_ ? 0.0085 : 0.0052, 10); if (!aeg_) tubo(Roba::ottone, cerchio(g, raggio - 0.014), cerchio(g, raggio - 0.004), 0.0075, 0.0085, 10);
         }
         tubo(Roba::ottone, cima - n * 0.012, cima + n * 0.016, 0.0235, 0.0200, 18), tubo(Roba::ferro, perno, cima - n * 0.010, 0.0190, 0.0165, 18);

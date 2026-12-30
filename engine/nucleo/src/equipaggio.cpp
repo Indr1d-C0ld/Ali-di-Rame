@@ -15,6 +15,13 @@ const Arma* sua(const Velivolo& v, int posto) {
 
 bool Mitragliere::scorge(const Velivolo& io, V3 p, int posto) {
     const V3 d = p - io.pos, b = io.q.inversa(d) * (1 / std::max(0.1, norma(d)));
+    if (io.scheda().gotha()) {
+        if (posto == 1) return b.x > -0.20 && b.z > -0.80 && !(b.x < 0.05 && std::abs(b.y) > 0.70 && std::abs(b.z) < 0.30);      // a prua è tutto suo: le eliche stanno dietro, e di fianco finisce solo sulle gondole
+        if (b.z < -0.06) return b.x < -0.40 && std::abs(b.y) < 0.42 && b.z > -0.87;      // la galleria: venticinque gradi per parte e sessanta in giù [F]
+        if (b.x > 0.10 && b.z < 0.40) return false;                          // davanti ha i serbatoi, i piloti, l'ala alta
+        if (std::abs(b.y) > 0.62 && b.z < 0.50 && b.x > -0.45) return false;  // ai due lati girano le eliche: ci sono i ripari di rete [F]
+        return !(b.x < -0.40 && b.z < 0.16 && std::abs(b.y) < 0.10);           // la deriva, davanti agli occhi
+    }
     if (io.scheda().bimotore()) {
         if (posto == 1) return b.x > -0.20 && b.z > -0.80 && !(b.x < 0.45 && std::abs(b.y) > 0.60 && std::abs(b.z) < 0.25);      // a prua è tutto suo, salvo le eliche ai due lati: c'è una sbarra che gli ferma la canna [F]
         if (b.z < -0.35) return b.x < -0.25 && std::abs(b.y) < 0.60;          // la botola dietro il posto: di lì si vede, e si spara, sotto la coda [F]

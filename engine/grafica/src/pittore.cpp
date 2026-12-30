@@ -78,15 +78,18 @@ Tinta mimetica_oeffag(double x, double y) {   // pennellate a ricciolo, una sull
     return t;
 }
 
-bool bocca(const Scheda& s, V3 P) { return P.z > (s.doppia() && P.x < (s.grande() ? -0.9 : 0.0) ? 0.08 : 0.30) && std::abs(P.y) < 1.2 && apertura(s, P.x, P.y) < 1; }
+// l'apertura sotto la pancia del Gotha: lunga tre metri e mezzo, si stringe verso la coda
+bool galleria(const Scheda& s, V3 P) { return s.gotha() && P.x < -2.04 && P.x > -5.55 && P.z < 0.0 && std::abs(P.y) < 0.80 * misto(0.415, 0.232, std::clamp((-2.0 - P.x) / 3.55, 0.0, 1.0)) && P.z < misto(-0.50, -0.27, std::clamp((-2.0 - P.x) / 3.55, 0.0, 1.0)); }
+bool bocca(const Scheda& s, V3 P) { return galleria(s, P) || (P.z > (s.doppia() && P.x < (s.grande() ? -0.9 : 0.0) ? 0.08 : 0.30) && std::abs(P.y) < 1.2 && apertura(s, P.x, P.y) < 1); }
 
-enum class Livrea : std::uint8_t { hanriot, oeffag, saml, brandenburg, brandenburg_notte, caproni, caproni_notte, aviatik, ufag, spad, phonix, camel, phonix_c, spad_91, phonix_due, nieuport, nieuport27, pomilio, re8, sva, albatros5, dfw, sia, sp3, bristol, aeg };
+enum class Livrea : std::uint8_t { hanriot, oeffag, saml, brandenburg, brandenburg_notte, caproni, caproni_notte, aviatik, ufag, spad, phonix, camel, phonix_c, spad_91, phonix_due, nieuport, nieuport27, pomilio, re8, sva, albatros5, dfw, sia, sp3, bristol, aeg, gotha };
 Livrea livrea_di(const Scheda& s) {
     if (s.livrea == "oeffag_153") return Livrea::oeffag;
     if (s.livrea == "albatros_d5") return Livrea::albatros5;
     if (s.livrea == "dfw_204") return Livrea::dfw;
     if (s.livrea == "sia_36") return Livrea::sia;
     if (s.livrea == "aeg_nuvole") return Livrea::aeg;
+    if (s.livrea == "gotha_esagoni") return Livrea::gotha;
     if (s.livrea == "sp3_33" || s.livrea == "sp3_35") return Livrea::sp3;
     if (s.livrea == "aviatik_138") return Livrea::aviatik;
     if (s.livrea == "ufag_161") return Livrea::ufag;
@@ -1759,6 +1762,7 @@ bool tinta_pomilio(const Pezza& q, const Scheda& s, Tinta& t) {
 #include "tinta_nieuport27.inc"
 #include "tinta_bristol.inc"
 #include "tinta_aeg.inc"
+#include "tinta_gotha.inc"
 
 Tinta tinta(const Pezza& q, const Scheda& s, Livrea come) {
     const V3& P = q.P;
@@ -1769,6 +1773,8 @@ Tinta tinta(const Pezza& q, const Scheda& s, Livrea come) {
         if (tinta_dfw(q, s, t)) return t;
     } else if (come == Livrea::aeg) {
         if (tinta_aeg(q, s, t)) return t;
+    } else if (come == Livrea::gotha) {
+        if (tinta_gotha(q, s, t)) return t;
     } else if (come == Livrea::sia) {
         if (tinta_sia(q, s, t)) return t;
     } else if (come == Livrea::sp3) {
@@ -2119,7 +2125,10 @@ void Pittore::aereo(const Velivolo& v, const Modello& m, const std::vector<int>&
             if (fatto[S(i)]) continue;
             fatto[S(i)] = true;
             auto& a = w[S(i)];
-            if (t.mat == Mat::persiana && v.scheda().bimotore()) {      // quattro stecche per ogni mezzo radiatore
+            if (t.mat == Mat::persiana && v.scheda().gotha()) {      // sette stecche, ognuna sul suo filo
+                const auto& r = v.parti[S(v.sede_n(a.p.y > 0 ? 0 : 1).radiatore)];
+                gira(a, {r.cg.x + r.semi.x + 0.026, r.cg.y + persiana_gotha * std::round((a.p.y - r.cg.y) / persiana_gotha), a.p.z}, Quat::asse({0, 0, 1}, 1.32 * v.persiana));
+            } else if (t.mat == Mat::persiana && v.scheda().bimotore()) {      // quattro stecche per ogni mezzo radiatore
                 const auto& r = v.parti[S(v.sede_n(a.p.y > 0 ? 0 : 1).radiatore)];
                 const double dy = a.p.y - r.cg.y, meta = std::copysign(0.022 + 0.5 * (r.semi.y - 0.022), dy), k = std::clamp(std::floor((dy - meta) / persiana_aeg + 2), 0.0, 3.0);
                 gira(a, {r.cg.x + r.semi.x + 0.028, r.cg.y + meta + (k - 1.5) * persiana_aeg, a.p.z}, Quat::asse({0, 0, 1}, 1.32 * v.persiana));
@@ -2175,7 +2184,7 @@ void Pittore::aereo(const Velivolo& v, const Modello& m, const std::vector<int>&
             V3 fuori = f.N;
             if (t.mat == Mat::ala_sopra) fuori = f.N.z < 0 ? -f.N : f.N;
             else if (t.mat == Mat::ala_sotto) fuori = f.N.z > 0 ? -f.N : f.N;
-            else if (t.mat == Mat::fusoliera || t.mat == Mat::cofano || t.mat == Mat::ogiva) fuori = f.N.y * (f.P.y - asse_y(f.P.y)) + f.N.z * (f.P.z - (grande && !doppia && f.P.x > 1.9 ? 0.23 : grande && !doppia && std::abs(f.P.y) > 1.2 ? 0.45 : 0.03)) + (t.mat == Mat::ogiva ? f.N.x * 0.1 : 0.0) < 0 ? -f.N : f.N;
+            else if (t.mat == Mat::fusoliera || t.mat == Mat::cofano || t.mat == Mat::ogiva) fuori = f.N.y * (f.P.y - asse_y(f.P.y)) + f.N.z * (f.P.z - (v.scheda().gotha() ? (std::abs(f.P.y) > 1.2 ? -0.05 : 0.02) : grande && !doppia && f.P.x > 1.9 ? 0.23 : grande && !doppia && std::abs(f.P.y) > 1.2 ? 0.45 : 0.03)) + (t.mat == Mat::ogiva ? f.N.x * 0.1 : 0.0) < 0 ? -f.N : f.N;
             f.dentro = punto(fuori, vista) < 0 && (t.mat == Mat::ala_sopra || t.mat == Mat::ala_sotto || t.mat == Mat::fusoliera || (t.mat == Mat::cofano && v.motore.rotativo));
             f.N = fuori;
             N = fuori, c_ = tinta(f, v.scheda(), come);

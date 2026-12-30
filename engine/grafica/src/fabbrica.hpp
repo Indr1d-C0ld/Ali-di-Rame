@@ -16,7 +16,7 @@ struct Fabbrica {
     void ala(const SchedaAla& w, bool alta) {
         const auto y = w.tratti();
         const double cerniera = 1 - w.corda_alettone;
-        auto taglio = [&](double yy) { if (w.aeg && w.alettoni && yy > w.semiapertura - 0.47) return 0.02; const Pianta t = pianta(w, yy); return std::clamp((cerniera - t.avanti) / (1 - t.avanti - t.dietro - t.festone), 0.02, 0.985); };   // la cerniera corre dritta, anche dove l'estremità si arrotonda
+        auto taglio = [&](double yy) { if (w.sporge > 0 && w.alettoni && yy > w.semiapertura - w.sporge + 0.01) return 0.02; const Pianta t = pianta(w, yy); return std::clamp((cerniera - t.avanti) / (1 - t.avanti - t.dietro - t.festone), 0.02, 0.985); };   // la cerniera corre dritta, anche dove l'estremità si arrotonda
         auto pelle = [&](int parte, double y0, double y1, int l, double c0_, double c1_, bool scheletro) {
             auto da = [&](double yy) { return c0_ > cerniera ? std::min(0.988, taglio(yy) + 0.012) : c0_; };
             auto fin = [&](double yy) { return c1_ == cerniera ? taglio(yy) : c1_; };
@@ -881,10 +881,11 @@ struct Fabbrica {
     }
     void trimotore();              // modello_trimotore.cpp
     void bimotore();               // modello_aeg.cpp
+    void gotha();                  // modello_gotha.cpp
     void spinta();                 // modello_sp3.cpp
     void tutto() {
         if (s.doppia()) return s.grande() ? trimotore() : spinta();
-        if (s.bimotore()) return bimotore();
+        if (s.bimotore()) return s.gotha() ? gotha() : bimotore();
         sagoma(), ala(s.superiore, true), ala(s.inferiore, false), corpo(), motore(), coda(), interni(), resto(), faretti();
         if (spad()) squadre_spad();
         if (phonix()) minuzie_phonix();

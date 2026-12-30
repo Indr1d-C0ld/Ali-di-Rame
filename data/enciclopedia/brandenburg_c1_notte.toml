@@ -13,7 +13,7 @@ viste = [
   { tipo = "cabina", che = "brandenburg_c1_notte", testo = "L'abitacolo del 169. In basso a destra c'è una leva per bomba." },
   { tipo = "cabina", che = "brandenburg_c1_notte", come = "traguardo", testo = "Di notte si mira su quello che la luna lascia vedere." },
 ]
-vedi = ["brandenburg_c1", "bombe", "bombardamento", "notte", "caccia_notturna", "riflettori", "reparti"]
+vedi = ["gotha_g4", "brandenburg_c1", "bombe", "bombardamento", "notte", "caccia_notturna", "riflettori", "reparti"]
 fonti = [
   "Their Flying Machines, didascalie da C. Owers, Hansa-Brandenburg Aircraft of WWI: flyingmachines.ru/Site2/Arts/Art29075.htm",
   "Vrtulník, Flik 102/G: vrtulnik.cz/ww2/flik_102.htm",

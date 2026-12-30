@@ -13,16 +13,16 @@ Simulatore di volo della Grande Guerra sul **fronte italiano**, 1917–1918. C++
 
 ## Scaricare e installare
 
-Versione **2.11.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
+Versione **2.12.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
 
 | Sistema | File | Che cosa fare |
 |---|---|---|
-| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-2.11.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
-| Debian 13 e derivate, amd64 | `ali-di-rame_2.11.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
-| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-2.11.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
+| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-2.12.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
+| Debian 13 e derivate, amd64 | `ali-di-rame_2.12.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
+| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-2.12.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
 
 ```bash
-sudo apt install ./ali-di-rame_2.11.0_amd64.deb
+sudo apt install ./ali-di-rame_2.12.0_amd64.deb
 ```
 
 - Bastano tastiera e mouse; joystick e gamepad si configurano con F2. La rete non serve mai.
@@ -39,7 +39,7 @@ sudo apt install ./ali-di-rame_2.11.0_amd64.deb
 ## Che cosa c'è
 
 **Si vola**
-- **Venticinque aerei**: i caccia Nieuport 11, Nieuport 27, Hanriot HD.1, SPAD VII, SPAD XIII, Sopwith Camel, Albatros D.III (Oef.) serie 153, Albatros D.V, Aviatik (Berg) D.I serie 138, Phönix D.I serie 128 e D.II serie 222, i biposto SAML S.2, Hansa-Brandenburg C.I serie 169, UFAG C.I serie 161, Phönix C.I serie 121, Pomilio PE, SIA 7B, SAVOIA-Pomilio SP.3, R.E.8, Bristol F.2b e DFW C.V, il ricognitore veloce Ansaldo SVA 5, il trimotore da bombardamento Caproni Ca.3, e due bombardieri notturni: il Brandenburg delle compagnie G e il bimotore tedesco AEG G.IV.
+- **Ventisei aerei**: i caccia Nieuport 11, Nieuport 27, Hanriot HD.1, SPAD VII, SPAD XIII, Sopwith Camel, Albatros D.III (Oef.) serie 153, Albatros D.V, Aviatik (Berg) D.I serie 138, Phönix D.I serie 128 e D.II serie 222, i biposto SAML S.2, Hansa-Brandenburg C.I serie 169, UFAG C.I serie 161, Phönix C.I serie 121, Pomilio PE, SIA 7B, SAVOIA-Pomilio SP.3, R.E.8, Bristol F.2b e DFW C.V, il ricognitore veloce Ansaldo SVA 5, il trimotore da bombardamento Caproni Ca.3, e tre bombardieri notturni: il Brandenburg delle compagnie G e i bimotori AEG G.IV, tedesco, e Gotha G.IV, comprato dagli austro-ungarici.
 - **Il Brandenburg notturno**: vernice scura, tagliafiamma, due fari d'atterraggio sotto l'ala (F5), fino a 240 kg di bombe. Vola solo al buio.
 - **L'Albatros D.V trema prima di rompersi**: due mitragliatrici, mano pesante, e un'ala di sotto con un longherone solo. Dai 290 all'ora vibra, e oltre i 330 bastano pochi secondi. È il caccia delle tre squadriglie tedesche scese per Caporetto; si vola fino al 24 marzo 1918.
 - **Il DFW C.V gratta la terra**: è il biposto tedesco, grande e docile. In mezzo alle ruote ha un freno ad artiglio, e la corsa d'atterraggio si dimezza.
@@ -55,6 +55,7 @@ sudo apt install ./ali-di-rame_2.11.0_amd64.deb
 - **Il Phönix D.II è più svelto e più fragile**: cinquanta chili in meno, alettoni e coda nuovi. Fino a luglio 1918 il castello del motore geme quando si tira; fino a metà agosto le estremità dell'ala si ripiegano. Poi arrivano i rinforzi, e il motore da 230 cavalli.
 - **Il Nieuport 11 è già vecchio**: ottanta cavalli, un'ala e mezza, una Lewis sopra la testa. Finito il tamburo, il pilota ribalta l'arma e lo cambia a mano, in volo diritto. In picchiata l'ala piccola vibra, e chi insiste la perde.
 - **L'AEG G.IV vola di notte**: tre uomini, due motori, trecento chili di bombe. È il bombardiere tedesco dell'inverno fra il 1917 e il 1918. Si passa dal volante alla torretta di prua e a quella di poppa, che spara anche sotto la coda. Se un motore si ferma la rotta si tiene ancora, ma solo tenendo la velocità.
+- **Il Gotha G.IV delle Flik di Aviano**: ventiquattro metri d'ali, due Hiero che spingono, tre uomini. Dalla galleria aperta nella pancia il mitragliere spara anche sotto la coda, dove gli altri non vedono. Era un aereo difettoso, e lo è anche qui: vibra, sale piano, e senza bombe la coda si fa pesante.
 - **Il Bristol F.2b attacca**: ha due posti, ma si vola come un caccia. Il pilota spara con la Vickers di prua, l'osservatore gli guarda le spalle con la Lewis. È l'aereo del 139 Squadron, a Villaverla: va a caccia in sezione, fa la scorta, fotografa e porta bombe. Se lo guida il computer e qualcuno lo attacca, si volta e combatte.
 - **Il Nieuport 27 sale e gira**: è l'aereo della 79ª, con la lupa nera sul fianco. Sale un po' meglio di un Hanriot, ma in piano quasi tutti lo lasciano indietro. Ha una Vickers; nel foglio di carico si può aggiungere una Lewis sopra l'ala, che pesa ventitré chili. L'ala di sotto resta il suo punto debole.
 - **Il Sopwith Camel non perdona**: gira più stretto di ogni avversario, soprattutto a destra, dove però il muso cade; tirato troppo va in vite. Vola col 28 Squadron, dal 28 novembre 1917. La miscela della benzina va tolta salendo: di solito ci pensa il pilota, con F6 e F7 la tenete voi. Per una colonna o un campo si possono chiedere quattro bombe da venti libbre.
@@ -105,7 +106,7 @@ sudo apt install ./ali-di-rame_2.11.0_amd64.deb
 
   ![Un compagno indica col braccio teso dove sono i nemici](docs/immagini/gesto_indica.png)
 - **L'aereo personale**: emblema, colore, fascia e muso, per chi ha cinque vittorie o una pattuglia. Il segno compare anche in volo.
-- **129 obiettivi**, ognuno con la sua icona in pixel art e l'avviso in gioco.
+- **130 obiettivi**, ognuno con la sua icona in pixel art e l'avviso in gioco.
 - **I duelli** (F3): quattordici scontri veri del 1917 e 1918, dai tre palloni di Ancillotto all'ultimo volo di Baracca, da rivolare dal posto di quasi tutti quelli che c'erano, da una parte e dall'altra. Ogni pagina dice che cosa viene dalle fonti e che cosa è stimato; com'era andata si legge dopo.
 - **La sfida libera**: si sceglie un pilota vero, il giorno, la quota, i gregari e chi comincia in vantaggio. Lo si incontra solo quando era al fronte, con l'aereo che volava.
 - **Ognuno combatte a modo suo**: Scaroni spara solo da vicino, Baracca aspetta in quota e scende, Barker viene dal sole. Baracca, Ruffo, Brumowski, Linke-Crawford e altri hanno i loro segni dipinti sull'aereo, anche nel fronte vivo.
@@ -146,7 +147,7 @@ sudo apt install ./ali-di-rame_2.11.0_amd64.deb
 **Sul tavolo**
 - **Le lastre sul tavolo**: tornati a casa si guardano a una a una con la lente, si contano le piazzole e si monta il mosaico. Il comando sa solo quello che si legge lì sopra.
 - **Rapporto di volo**: replay sulla carta del Piave, telemetrie, riquadri sui fatti notevoli e una cartolina per ciascuno.
-- **Enciclopedia** (F1): 155 voci con figure girate dal motore del gioco, dati e fonti. Ci sono anche 24 immagini d'archivio, quasi tutte degli anni di guerra, stampate in seppia nella tavolozza del gioco: si ingrandiscono, si avvicinano e portano il credito sul margine.
+- **Enciclopedia** (F1): 156 voci con figure girate dal motore del gioco, dati e fonti. Ci sono anche 24 immagini d'archivio, quasi tutte degli anni di guerra, stampate in seppia nella tavolozza del gioco: si ingrandiscono, si avvicinano e portano il credito sul margine.
 - **Editor di missioni** (F7, dalla scrivania): sulla carta del Piave si posano voli, batterie, ponti, palloni e depositi, si scrivono scopi ed eventi, si prova in volo e si torna alla carta. Ogni missione è un file che si salva, si esporta e si importa anche trascinandolo. Più missioni si legano in una campagna, con strade diverse se si riesce o si fallisce. Quattordici vengono col gioco: quattro formano la campagna «Solstizio», sei la campagna «Vittorio Veneto». La guida è in [data/missioni/GUIDA.md](data/missioni/GUIDA.md).
 - **Joystick e gamepad** (F2): 35 profili per joystick, manette, pedaliere e gamepad, fra cui il Thrustmaster TCA Sidestick Airbus Edition col suo quadrante; e poi Logitech, Saitek, VKB, VIRPIL, WinWing, Turtle Beach, CH. Se ne fanno di propri, con un nome: si copiano, si importano, si esportano, e una guida assegna i comandi uno alla volta. Ogni asse si calibra e si ritocca.
 - **Impostazioni** (F10, da ogni pagina e in volo): schermo, suono, comandi, tastiera, gioco, interfaccia. Ogni voce ha la sua spiegazione e una figura che mostra che cosa cambia. Vale subito, si salva da sé e con R torna di serie.
@@ -183,6 +184,7 @@ sudo apt install ./ali-di-rame_2.11.0_amd64.deb
 | ![](docs/immagini/aviatik_d1.png) Aviatik (Berg) D.I | ![](docs/immagini/cabina_aviatik.png) Il volantino, le finestrelle, le armi arretrate dell'estate 1918 |
 | ![](docs/immagini/aviatik_centine.png) Una richiamata di troppo, nel giugno 1918 | ![](docs/immagini/aviatik_muso.png) Il radiatore nel muso e i cilindri scoperti |
 | ![](docs/immagini/bersaglieri_ciclisti.png) I bersaglieri ciclisti, con la Bianchi pieghevole | ![](docs/immagini/motomitragliatrice.png) La motomitragliatrice, dalla fotografia del Museo Frera |
+| ![](docs/immagini/gotha.png) Lo 08.11 della Flik 101/G, primavera 1918 | ![](docs/immagini/cabina_gotha.png) L'abitacolo del Gotha, dalla fotografia di un esemplare tedesco |
 | ![](docs/immagini/aeg.png) L'AEG G.IV del gruppo 4, inverno 1918 | ![](docs/immagini/cabina_aeg.png) Il suo abitacolo, da una fotografia del 1918 |
 | ![](docs/immagini/bristol.png) Il Bristol F.2b D8084 del 139 Squadron, Villaverla | ![](docs/immagini/cabina_bristol.png) Il suo abitacolo, dalle fotografie dell'Imperial War Museum |
 | ![](docs/immagini/nieuport27.png) Il Nieuport 27 di Marziale Cerutti, 79ª Squadriglia | ![](docs/immagini/cabina_nieuport27.png) Il suo abitacolo, ricostruito: la Vickers è a destra |
@@ -452,7 +454,7 @@ engine/build/ali-di-rame --rapporto volo.volo
 | `engine/strumenti/enciclopedia/foto.py <originali> <cartella>` | dalle foto d'archivio alle stampe del libro, coi crediti (vuole Pillow) |
 | `engine/strumenti/enciclopedia/riprendi.py` | il contrario: dalle pagine corrette ai testi `.voci` |
 | `tools/suoni.py <spari> <colpi> data/suoni` | dalle riprese originali ai campioni del gioco (vuole numpy, scipy) |
-| `build/prove` | 611 prove automatiche (`engine/prove.sh`) |
+| `build/prove` | 620 prove automatiche (`engine/prove.sh`) |
 
 ## Quanto è vero
 

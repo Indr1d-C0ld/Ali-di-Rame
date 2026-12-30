@@ -39,7 +39,7 @@ void Avieri::schiera(Scena& s, int k, int b, std::uint64_t seme) {
         cunei[S(l)] = {Arredo::cavalletto, s.giu(p), pr, {0.13, 0.16, 0.085}, static_cast<std::uint32_t>(seme + S(l))};
     }
     const double lar = v.scheda().carrello.semicarreggiata + 1.9 + v.scheda().y_carrello(), xw = v.scheda().carrello.x + (gr && !due ? 1.05 : 0.0);
-    const V3 dove[4]{due ? V3{v.scheda().fusoliera.x_muso + 1.6, v.scheda().gruppi[0].y, 0} : gr ? V3{-3.4, v.scheda().travi.y + 2.4, 0} : V3{v.scheda().fusoliera.x_muso + 1.7, 0.9, 0}, {xw + 0.7, lar, 0}, {xw + 0.7, -lar, 0}, {v.scheda().fusoliera.x_fine + (gr && !due ? 1.35 : 0.9), 0.75 + v.scheda().travi.y, 0}};
+    const V3 dove[4]{due && v.scheda().spinta() ? V3{-3.4, v.scheda().gruppi[0].y + 0.4, 0} : due ? V3{v.scheda().fusoliera.x_muso + 1.6, v.scheda().gruppi[0].y, 0} : gr ? V3{-3.4, v.scheda().travi.y + 2.4, 0} : V3{v.scheda().fusoliera.x_muso + 1.7, 0.9, 0}, {xw + 0.7, lar, 0}, {xw + 0.7, -lar, 0}, {v.scheda().fusoliera.x_fine + (gr && !due ? 1.35 : 0.9), 0.75 + v.scheda().travi.y, 0}};
     for (int i = 0; i < 4; ++i) {
         Uomo u(it ? Divisa::autiere_it : Divisa::artigliere_au, seme * 37 + S(i) * 5 + 1);
         u.elmetto = false;
@@ -143,7 +143,8 @@ void Avieri::passo(Scena& s, double dt) {
                 if (mo.giri > 0.20 * mo.giri0) {
                     if (quale_ + 1 < v.quanti_motori()) {
                         dice = "gira il " + v.sede_n(quale_).nome + ": avanti con il " + v.sede_n(quale_ + 1).nome, ++quale_, vai(Fase::all_elica);
-                    if (due) { const double xd = f.x_muso + 1.5, y = v.scheda().gruppi[0].y; strada_ = {{xd, y, 0}, {xd, -y, 0}}; }      // dal sinistro al destro, passando davanti al muso
+                    if (due && v.sede_n(quale_).spinge) { const double y = v.scheda().coda.semiapertura + 1.3, xc = f.x_fine - 1.2; strada_ = {{-4.6, y, 0}, {xc, y - 0.6, 0}, {xc, 0.6 - y, 0}, {-4.6, -y, 0}, {-3.3, -v.scheda().gruppi[0].y - 0.3, 0}}; }      // le eliche spingono: si passa dietro la coda
+                    else if (due) { const double xd = f.x_muso + 1.5, y = v.scheda().gruppi[0].y; strada_ = {{xd, y, 0}, {xd, -y, 0}}; }      // dal sinistro al destro, passando davanti al muso
                     else if (gr && quale_ == 1) { const double w = v.scheda().travi.y + 3.6; strada_ = {{-3.4, 0.2, 0}, {-3.4, w - 1.6, 0}, {-2.4, w, 0}, {2.6, w, 0}, {3.4, v.scheda().travi.y + 0.4, 0}}; }
                     if (gr && !due && quale_ == 2) strada_ = {{4.8, v.scheda().travi.y, 0}, {4.8, -v.scheda().travi.y, 0}, {3.4, -v.scheda().travi.y - 0.3, 0}};
                     } else dice = due ? "girano tutti e due" : v.quanti_motori() > 1 ? "girano tutti e tre" : "il motore gira", vai(Fase::gira);

@@ -1,6 +1,6 @@
 # Inventario per le prossime revisioni
 
-27 dicembre 2026. Scritto dopo la versione 1.0.0, aggiornato con la 2.11.0. Raccoglie i «che cosa manca» dei [dossier](ricerca/) e quello che non abbiamo potuto provare.
+27 dicembre 2026. Scritto dopo la versione 1.0.0, aggiornato con la 2.12.0. Raccoglie i «che cosa manca» dei [dossier](ricerca/) e quello che non abbiamo potuto provare.
 
 **Tipo**: *provare* (c'è già, va controllato dal vero), *studiare* (servono fonti o una scelta), *fare*, *migliorare*. **Peso** (alto, medio, basso) è quanto cambia per chi gioca. **Fatica** (piccola, media, grande) è un giudizio, senza tempi.
 
@@ -60,7 +60,7 @@ Ordine di lavoro dal [dossier 29](ricerca/29_mezzi_mancanti.md), senza ciò che 
 | Nieuport 27 anche ad altre squadriglie (74ª, 75ª, 81ª, 83ª) e ai francesi | medio | media | oggi ce l'ha solo la 79ª; date e insegne nel [dossier 57](ricerca/57_nieuport27.md) |
 | Voisin | medio | media | l'aereo vero degli informatori: oggi lo sostituisce il SAML |
 | Macchi M.5 e reparti di marina | medio | grande | un mestiere nuovo, ma chiede acqua e laguna |
-| Gotha, Ca.5 | medio | grande | la notte dalle due parti; l'AEG G.IV c'è dalla 2.10 ([dossier 59](ricerca/59_aeg_g4.md)) |
+| Ca.5 | medio | grande | la notte dalle due parti; l'AEG G.IV c'è dalla 2.10 ([dossier 59](ricerca/59_aeg_g4.md)), il Gotha dalla 2.12 ([dossier 61](ricerca/61_gotha_g4.md)) |
 
 **Aerei che ci sono, da rifinire**: Caproni troppo lento sopra i 3.000 metri, con bombe da 260 mm e volo in formazione che mancano; tavole degli strumenti di Aviatik, Phönix e UFAG da confrontare con fotografie; Aviatik serie 238 e 338; altre livree per Phönix D.I, D.II e C.I, UFAG, SPAD VII; segno del 45 Squadron; radio e supporto per la macchina fotografica del C.I.
 

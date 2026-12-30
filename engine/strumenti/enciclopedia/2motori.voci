@@ -207,7 +207,8 @@ V: aereo | ufag_c1 | motore | Sull'UFAG: cilindri scoperti, sei scarichi a sinis
 V: aereo | phonix_c1 | motore | Sul Phönix C.I: gli stessi cilindri, con sei silenziatori a tromba.
 V: aereo | ufag_c1 | moto | Lo Hiero si scalda a terra.
 V: danno | ufag_c1 | acqua | Forato il radiatore. Sta in alto, in piena aria: è un bersaglio facile.
-R: phonix_d2 ufag_c1 hiero_200 austro_daimler benz_bz4 liquidi
+V: aereo | gotha_g4 | motore | Sul Gotha, voltato: l'elica sta dietro.
+R: gotha_g4 phonix_d2 ufag_c1 hiero_200 austro_daimler benz_bz4 liquidi
 F: ufag doss
 # 
 Lo Hiero prende il nome da Otto Hieronimus, pilota e costruttore di automobili da corsa prima della guerra. Quello da duecentotrenta cavalli, sull'UFAG, spinge un aereo di poco più di una tonnellata: per un biposto del 1918 è molto.
@@ -215,6 +216,8 @@ Lo Hiero prende il nome da Otto Hieronimus, pilota e costruttore di automobili d
 Dà quasi la stessa potenza del Benz del Brandenburg pesando quaranta chili in meno. La differenza la si sente in salita, più che in velocità.
 # Sul caccia
 Nell'estate del 1918 finì anche sul Phönix D.IIa, la serie 422. In salita si sente subito; circa un quinto di quegli aerei uscì però col motore da duecento.
+# Sul Gotha
+Lì ce n'erano due, e metterli d'accordo non riuscì a nessuno: il carburatore non lasciava tenere gli stessi giri. Con castelli troppo deboli ed eliche sbagliate, le vibrazioni facevano il resto.
 # Il punto debole
 Il solito: l'acqua. La cassetta sull'ala raffredda bene e pende poco, ma un colpo da davanti la trova. Al suo posto si provarono due radiatori ai lati della fusoliera, le «orecchie», e furono scartati.
 

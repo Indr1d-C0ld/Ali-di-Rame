@@ -27,6 +27,7 @@ public:
     void disegna(Pittore& p, const Velivolo& v, const Pilota& u, int posto, const std::array<Presa, 2>& dove, double preme);
     // la mano che si pulisce gli occhiali sta davanti al parabrezza: chi dipinge il vetro dopo, poi la rimette
     void rimetti(Tela& t) const;
+    void razze(int n) { razze_ = n; }
     void voltato(double giro) { volto_ = giro; }      // rad: di quanto la testa è girata davvero (cabina_gira.cpp); 0: il corpo si vede di fronte
     // dove sta il guanto sullo schermo mentre strofina: a sinistra della lente destra finché non è passato
     static double strofina(double pulisce) {
@@ -60,6 +61,7 @@ private:
     struct Tacca { int arto; double u, g, r; bool foro; };                 // sangue e strappi
 
     bool austriaca_, biposto_, ai_lati_, inglese_, manopole_;     // ai_lati_: le armi stanno ai due lati del motore, e dal luglio 1918 la mano ci arriva
+    int razze_ = 4;                // del volante
     bool aeg_ = false;             // il volante grande, e due manette a sinistra
     double accanto_ = 0;           // m: quanto sta a destra il secondo pilota; zero: non c'è
     double manette_[3]{0.5, 0.5, 0.5};

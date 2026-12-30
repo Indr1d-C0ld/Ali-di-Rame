@@ -17,7 +17,7 @@ std::size_t S(int i) { return static_cast<std::size_t>(i); }
 Scheda leggi(const std::string& n) { return Scheda::carica(KOTS_DATI "/aerei/" + n + ".toml"); }
 Velivolo con(const std::string& n, int carico) { Scheda s = leggi(n); return s.appendi(carico), Velivolo::costruisci(s, 3); }
 double rastrelliera(const Velivolo& v) { return v.parti[S(v.trova("rastrelliera delle bombe"))].massa; }
-const char* const CON_BOMBE[]{"saml_s2", "brandenburg_c1", "caproni_ca3", "aeg_g4", "brandenburg_c1_notte", "ufag_c1", "phonix_c1"};
+const char* const CON_BOMBE[]{"saml_s2", "brandenburg_c1", "caproni_ca3", "aeg_g4", "gotha_g4", "brandenburg_c1_notte", "ufag_c1", "phonix_c1"};
 }  // namespace
 
 TEST_CASE("carichi: ogni aereo ha i suoi, pesano quel che dicono, frenano, e si vuotano dal fondo") {
@@ -92,7 +92,7 @@ TEST_CASE("scarichi: di notte la fiamma tradisce, il tagliafiamma no; di giorno 
     CHECK(notte.second < 0.2 * giorno.second);
     CHECK(piano.second < 0.6 * giorno.second);
     CHECK(giorno.first > 1.3 * notte.first);
-    for (const char* n : {"hanriot_hd1", "albatros_d3_oef153", "saml_s2", "brandenburg_c1", "caproni_ca3", "brandenburg_c1_notte", "aviatik_d1", "ufag_c1", "phonix_c1", "spad7", "spad13", "phonix_d1", "sopwith_camel", "pomilio_pe", "sia7b", "sp3", "nieuport27", "re8", "bristol_f2b", "albatros_d5", "dfw_c5", "aeg_g4"}) {
+    for (const char* n : {"hanriot_hd1", "albatros_d3_oef153", "saml_s2", "brandenburg_c1", "caproni_ca3", "brandenburg_c1_notte", "aviatik_d1", "ufag_c1", "phonix_c1", "spad7", "spad13", "phonix_d1", "sopwith_camel", "pomilio_pe", "sia7b", "sp3", "nieuport27", "re8", "bristol_f2b", "albatros_d5", "dfw_c5", "aeg_g4", "gotha_g4"}) {
         CAPTURE(n);
         const Velivolo v = Velivolo::costruisci(leggi(n), 3);
         const auto b = scarichi_di(v);

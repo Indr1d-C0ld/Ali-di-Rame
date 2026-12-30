@@ -40,6 +40,8 @@ struct SchedaAla {
     double esterno_y = 0;              // montanti a V: la gamba di fuori, che dal piede di quella interna va a reggere l'estremità dell'ala alta
     double freccia = 0;                // gradi: di quanto l'ala va indietro verso l'estremità
     bool aeg = false;                  // l'AEG: davanti l'angolo gira largo, e il compenso dell'alettone sporge oltre la punta come un'aletta
+    bool gotha = false;                // il Gotha: angolo davanti stretto, estremità dritta, e il compenso come una tavola che sporge
+    double sporge = 0;                 // m: di quanto il compenso dell'alettone va oltre l'estremità dell'ala
     double freccia_da = 0;             // m: fin qui il piano centrale è diritto, e la freccia comincia dopo
     double indietro(double y) const { return freccia == 0 ? 0.0 : std::max(0.0, std::abs(y) - freccia_da) * std::tan(freccia * 0.017453292519943295); }      // m, a quella distanza dalla mezzeria
     bool aste = false;                 // gli alettoni li muovono aste rigide e squadre, non cavi
@@ -186,7 +188,7 @@ struct Scheda {
     std::vector<SchedaCarico> carichi; // il primo è quello di regola
     bool aggiunta = false;             // quello che il reparto può montare in più: il secondo sostegno di chi sta a prua, o un'arma facoltativa. Un esemplare sì e uno no
     int carico = 0;                    // quale è appeso; -1 nessuno
-    double portanza_nulla() const { return spinta() && !grande() ? 0.21 : 0; }      // rad, di quanto il muso sta sotto la rotta quando un'ala larga e molto calettata non porta più: chi richiama ne tiene conto [M sul banco]; agli altri basta la regola comune
+    double portanza_nulla() const { return gotha() ? 0.187 : spinta() && !grande() ? 0.21 : 0; }      // rad, di quanto il muso sta sotto la rotta quando un'ala larga e molto calettata non porta più: chi richiama ne tiene conto [M sul banco]; agli altri basta la regola comune
     bool due_sostegni() const { for (const auto& a : armi) if (a.poppa_x != 0) return true; return false; }      // si può montare il secondo?
     bool arma_in_piu() const { for (const auto& a : armi) if (a.facoltativa) return true; return false; }
     bool ha_aggiunta() const { return due_sostegni() || arma_in_piu(); }
@@ -196,7 +198,7 @@ struct Scheda {
     SchedaFaretto faretto{};           // forza zero: non ne ha
     std::vector<SchedaArma> armi;
     struct { double tenuta = 0, scarico = 1, rinforzo = 1; int rinforzate_dal = -1; } centine{};      // N/m² che le centine reggono prima di cedere (zero: più dei longheroni); quanto meno dal lato dello scarico; quanto di più dopo la modifica
-    struct { double castello_g = 0, punte_g = 0; int castello_dal = -1, punte_dal = -1; double attacchi_g = 0, attacchi_varia = 0; } difetti{};      // i g a cui cedevano il castello del motore, le punte dell'ala alta e gli attacchi delle ali alla fusoliera (zero: non cedono prima del resto), e il giorno dei rinforzi. attacchi_varia: quanto cambia da un esemplare all'altro, in più o in meno
+    struct { double castello_g = 0, punte_g = 0; int castello_dal = -1, punte_dal = -1; double attacchi_g = 0, attacchi_varia = 0, coppia_varia = 0; } difetti{};      // i g a cui cedevano il castello del motore, le punte dell'ala alta e gli attacchi delle ali alla fusoliera (zero: non cedono prima del resto), e il giorno dei rinforzi. attacchi_varia: quanto cambia da un esemplare all'altro, in più o in meno. coppia_varia: di quanto, al massimo, la coppia di ogni motore ondeggia per conto suo
     double tirabile() const { return std::min({limiti.rottura_g, difetti.castello_g > 0 ? difetti.castello_g : 1e9, difetti.punte_g > 0 ? difetti.punte_g : 1e9, difetti.attacchi_g > 0 ? difetti.attacchi_g : 1e9}); }      // g oltre i quali qualcosa se ne va: chi ci vola lo sa
     bool phonix_due() const { return fusoliera.stile == "phonix" && corno > 0; }      // il Phönix D.II
     Scheda al(int giorno) const;       // com'era quel giorno: lo stesso aereo, prima e dopo le modifiche dei parchi
@@ -208,7 +210,8 @@ struct Scheda {
     double presa_alettoni() const { return superiore.presa_alettone + (inferiore.alettoni && !grande() ? inferiore.presa_alettone : 0.0); }      // tutti insieme: dice quanta ala storta c'è dietro una certa barra
     bool doppia() const { return travi.ci_sono; }      // la coda sta su due travi, e in mezzo c'è una navicella
     bool grande() const { return gruppi.size() > 1; }  // un plurimotore, con tre o quattro uomini a bordo
-    bool bimotore() const { return grande() && !doppia(); }      // due motori sull'ala bassa e una fusoliera sola: l'AEG
+    bool bimotore() const { return grande() && !doppia(); }      // due motori sull'ala bassa e una fusoliera sola: l'AEG e il Gotha
+    bool gotha() const { return fusoliera.stile == "gotha"; }     // le eliche spingono, e nella poppa c'è una galleria per sparare in giù
     bool larga() const { return grande() || doppia(); }          // un carrello per parte, l'ala bassa tutta d'un pezzo, chi è a bordo sparso in tronchi diversi
     double y_carrello() const { return doppia() ? travi.y : grande() ? carrello.y : 0.0; }      // da mezzo a ogni carrello
     bool secondo_pilota() const { for (const auto& u : uomini) if (u.posto == 3) return true; return false; }

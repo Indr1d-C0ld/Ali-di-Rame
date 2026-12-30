@@ -205,7 +205,7 @@ void disegna_proietto(Tela& t, const std::string& quale, const Carattere& c) {
 void disegna_grafico(Tela& t, const std::string& quale, const Carattere& medio, const Carattere& c) {
     carta_da_disegno(t);
     const int w = t.larghezza(), h = t.altezza();
-    const std::uint8_t COL[]{VERDE.in(3), ROSSO.in(4), CIELO.in(2), OCRA.in(3), CUOIO.in(1), GRIGIOAZZURRO.in(1), FUOCO.in(6), ACQUA.in(2), NERO.in(4), PELLE.in(2), TERRA.in(4), OLIVA.in(5), ROSSO.in(7), VERDE.in(6), CUOIO.in(5), GRIGIOAZZURRO.in(5), OCRA.in(6), CIELO.in(5), PELLE.in(4), TERRA.in(2), COMPENSATO.in(5), LEGNO.in(4), VERDE.in(2), OLIVA.in(2), GRIGIOAZZURRO.in(3)};
+    const std::uint8_t COL[]{VERDE.in(3), ROSSO.in(4), CIELO.in(2), OCRA.in(3), CUOIO.in(1), GRIGIOAZZURRO.in(1), FUOCO.in(6), ACQUA.in(2), NERO.in(4), PELLE.in(2), TERRA.in(4), OLIVA.in(5), ROSSO.in(7), VERDE.in(6), CUOIO.in(5), GRIGIOAZZURRO.in(5), OCRA.in(6), CIELO.in(5), PELLE.in(4), TERRA.in(2), COMPENSATO.in(5), LEGNO.in(4), VERDE.in(2), OLIVA.in(2), GRIGIOAZZURRO.in(3), ROSSO.in(2)};
     static_assert(std::size(COL) >= static_cast<std::size_t>(AEREI_IN_VOLO));
     const std::string tipo = quale.substr(0, quale.find(':')), di = quale.find(':') == std::string::npos ? "" : quale.substr(quale.find(':') + 1);
     std::vector<Scheda> s;

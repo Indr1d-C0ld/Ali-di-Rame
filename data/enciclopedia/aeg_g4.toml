@@ -27,7 +27,7 @@ viste = [
   { tipo = "cabina", che = "aeg_g4", come = "dietro", testo = "In piedi nella torretta di prua, davanti a tutto." },
   { tipo = "grafico", che = "salita:aeg_g4", testo = "I tempi di salita: i quattromila metri li fa in quaranta minuti, come il Caproni." },
 ]
-vedi = ["mercedes_d4a", "caproni_ca3", "brandenburg_c1_notte", "dfw_c5", "bombardamento", "bombe", "traguardo", "notte", "atterraggio_emergenza", "confronto_aerei"]
+vedi = ["mercedes_d4a", "gotha_g4", "caproni_ca3", "brandenburg_c1_notte", "dfw_c5", "bombardamento", "bombe", "traguardo", "notte", "atterraggio_emergenza", "confronto_aerei"]
 fonti = [
   "Their Flying Machines, AEG G.IV (Gray e Thetford; Herris; Flight 1918, rapporto sul G.105; Fotofax): flyingmachines.ru/Site2/Crafts/Craft187628.htm",
   "Warfare History, The Air Battles over the Piave: warhistory.org",

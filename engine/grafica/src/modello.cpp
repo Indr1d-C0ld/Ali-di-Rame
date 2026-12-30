@@ -54,6 +54,10 @@ void Modello::anello(int parte, Mat m, V3 c, double raggio, double grosso, int n
 
 double apertura(const Scheda& s, double x, double y) {
     const auto& f = s.fusoliera;
+    if (s.gotha()) {                   // il tondo di prua; una L, col posto di chi pilota a sinistra e il passaggio a destra; a poppa un D, tondo dietro [M]
+        auto cassa = [&](double xa, double xb, double ya, double yb, double n) { return std::pow(std::pow(std::abs(x - 0.5 * (xa + xb)) / (0.5 * (xa - xb)), n) + std::pow(std::abs(y - 0.5 * (ya + yb)) / (0.5 * (ya - yb)), n), 1 / n); };
+        return std::min({std::hypot(x - 2.48, y) / 0.425, cassa(1.35, 0.52, 0.44, -0.445, 12), cassa(2.00, 0.60, -0.12, -0.445, 12), x > -1.05 ? cassa(-0.73, -1.37, 0.40, -0.40, 10) : std::hypot((x + 1.05) / 0.41, y / 0.40)});
+    }
     if (s.bimotore()) {                // il tondo di prua, la vasca dei due sedili, e dietro un posto lungo e squadrato [M]
         auto vasca = [&](double xa, double xb, double w, double n) { return std::pow(std::pow(std::abs(x - 0.5 * (xa + xb)) / (0.5 * (xa - xb)), n) + std::pow(std::abs(y) / w, n), 1 / n); };
         return std::min({std::hypot(x - 1.61, y) / 0.385, vasca(0.50, -0.38, 0.585, 3.6), vasca(-0.93, -2.06, 0.475, 3.6)});
@@ -112,6 +116,7 @@ double apertura(const Scheda& s, double x, double y) {
 }
 bool vicino_apertura(const Scheda& s, double x0, double x1) {
     const auto& f = s.fusoliera;
+    if (s.gotha()) return (x0 < 2.95 && x1 > 0.47) || (x0 < -0.68 && x1 > -1.50);
     if (s.bimotore()) return (x0 < 2.02 && x1 > 1.20) || (x0 < 0.55 && x1 > -0.43) || (x0 < -0.88 && x1 > -2.11);
     if (s.grande()) return (x0 < f.x_osservatore + 0.42 && x1 > f.x_abitacolo - 1.02) || (x0 < -0.96 && x1 > -2.09);
     const double xp = f.x_abitacolo - 0.52;
@@ -134,6 +139,16 @@ Pianta pianta(const SchedaAla& a, double y) {
         } else p.avanti = 0.60 * (1 - std::sqrt(std::max(0.0, 1 - std::pow(u, 2.4)))), p.dietro = a.alettoni ? 0.0 : 0.16 * (1 - std::sqrt(std::max(0.0, 1 - h * h))), p.chiude = std::sqrt(std::max(0.0, 1 - 0.75 * std::pow(u, 8)));
         const double rastrema = 0.075 * std::clamp((y - 2.4) / (b - 2.4), 0.0, 1.0) - 0.040;      // 2,37 in mezzo, 2,06 in fuori
         p.dietro += std::max(-0.040, rastrema);
+    } else if (a.gotha) {              // il Gotha: l'angolo davanti ha mezzo metro scarso di raggio, l'estremità è dritta; di sopra il compenso dell'alettone sporge come una tavola coi canti tondi. In mezzo il bordo d'uscita è tagliato, che ci girino le eliche [M]
+        const double b = a.semiapertura - a.sporge;
+        if (a.sporge > 0 && y > b) {
+            const double k = std::clamp((y - b) / a.sporge, 0.0, 1.0), g = 1 - std::sqrt(std::max(0.0, 1 - std::pow(k, 5)));
+            p.avanti = 0.455 + 0.12 * g, p.dietro = -0.045 + 0.14 * g, p.chiude = std::sqrt(std::max(0.0, 1 - std::pow(k, 9))) * 0.75;
+        } else {
+            const double u = std::clamp((y - b + 0.42) / 0.42, 0.0, 1.0), h = a.sporge > 0 ? 0.0 : std::clamp((y - b + 0.22) / 0.22, 0.0, 1.0);
+            p.avanti = 0.19 * (1 - std::sqrt(std::max(0.0, 1 - u * u))), p.dietro = 0.10 * (1 - std::sqrt(std::max(0.0, 1 - h * h))) - 0.045 * liscio(a.inizio_alettone, b, y), p.chiude = std::sqrt(std::max(0.0, 1 - 0.75 * std::pow(u, 8)));
+        }
+        if (y < a.svaso) p.scavo = a.fondo_svaso, p.dietro += p.scavo;
     } else if (a.raccordata) {         // lo SPAD XIII dei primi: davanti il giro comincia a mezzo metro dalla punta, dietro un po' prima; l'alettone si allarga verso l'estremità [dal trittico, A19]
         const double u = std::clamp((y - a.semiapertura + 0.50) / 0.50, 0.0, 1.0), s = std::clamp((y - a.semiapertura + 0.66) / 0.66, 0.0, 1.0);
         p.avanti = 0.46 * (1 - std::sqrt(std::max(0.0, 1 - std::pow(u, 2.2)))), p.dietro = 0.42 * (1 - std::sqrt(std::max(0.0, 1 - std::pow(s, 2.4)))), p.chiude = std::sqrt(std::max(0.0, 1 - std::pow(u, 8)));

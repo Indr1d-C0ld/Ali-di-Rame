@@ -68,6 +68,11 @@ void Velivolo::fiamme(double dt, Ambiente& a) {
         double taniche = 0;
         for (const auto& t : serbatoi) if (parti[S(t.parte)].attiva && parti[S(t.parte)].genitore != id.centro) taniche = std::max(taniche, parti[S(t.parte)].fuoco);
         const double muso = parti[S(id.fus)].attiva ? parti[S(id.fus)].fuoco : 0.0, poppa = id.castello >= 0 && parti[S(id.castello)].attiva ? parti[S(id.castello)].fuoco : 0.0;
+        if (scheda_->gotha()) {    // qui i serbatoi stanno alle spalle di chi pilota: la vampa gli scappa via, e corre addosso a chi sta a poppa
+            scotta(pilota, nome_uomo(0), muso * fila * riparo, std::max(qui, 0.25 * taniche), dt, a), scotta(osservatore, nome_uomo(1), 0, muso, dt, a);
+            scotta(seguito[0], nome_uomo(2), std::max(taniche, qui) * fila * riparo, poppa, dt, a);
+            return;
+        }
         scotta(pilota, nome_uomo(0), davanti, std::max(qui, 0.7 * taniche), dt, a), scotta(seguito[1], nome_uomo(3), davanti, std::max(qui, 0.7 * taniche), dt, a);
         scotta(osservatore, nome_uomo(1), 0, muso, dt, a), scotta(seguito[0], nome_uomo(2), 0.7 * std::max(taniche, qui) * fila * riparo, poppa, dt, a);
         return;

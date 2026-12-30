@@ -45,7 +45,7 @@ struct Costruttore {
         fus = tronco("fusoliera anteriore", -1, f.x_muso, f.x_abitacolo, w, h, 0.0, parte.fus * m + (s.bimotore() ? 0.0 : s.masse.castello) + 0.3 * s.masse.cavi, s.bimotore() ? 0.16 : 0.07);
         abit = tronco("abitacolo", fus, f.x_abitacolo, f.x_posteriore, w, h, 0.0, parte.abit * m + s.masse.comandi + s.masse.equipaggiamento, 0.05);
         struct { double w, h, z; } dietro{w * 0.78, h * 0.80, 0.02}, fondo{w * 0.42, h * 0.50, 0.05};
-        if (f.stile == "ufag" || f.stile == "spad" || f.stile == "phonix" || f.stile == "phonix_c" || f.stile == "camel" || f.stile == "nieuport" || f.stile == "pomilio" || f.stile == "re8" || f.stile == "bristol" || f.stile == "sva" || f.stile == "dfw" || f.stile == "sia" || f.stile == "aeg")         // il dorso è dritto e il ventre sale: la coda sta tutta sopra l'asse, e a terra non deve toccare
+        if (f.stile == "ufag" || f.stile == "spad" || f.stile == "phonix" || f.stile == "phonix_c" || f.stile == "camel" || f.stile == "nieuport" || f.stile == "pomilio" || f.stile == "re8" || f.stile == "bristol" || f.stile == "sva" || f.stile == "dfw" || f.stile == "sia" || f.stile == "aeg" || f.stile == "gotha")         // il dorso è dritto e il ventre sale: la coda sta tutta sopra l'asse, e a terra non deve toccare
             for (auto* q : {&dietro, &fondo}) {
                 const double x = q == &dietro ? 0.5 * (f.x_posteriore + f.x_coda) : 0.5 * (f.x_coda + f.x_fine);
                 for (std::size_t i = 1; i < f.sezioni.size(); ++i)
@@ -105,6 +105,7 @@ struct Costruttore {
             p.schiaccia = 1.1e5, p.cda = {0.05, 0, 0}, p.gruppo = G, r.parte = ultimo();
             auto& c = agg("cofano" + del, Tipo::cofano, regge, {g.x - davanti * m.lungo, g.y, g.z}, s.masse.cofano, {g.x + davanti * 0.05, g.y, g.z - 0.10}, {m.lungo + 0.03, 0.27, 0.24}, l);
             c.cda = {0.03, 0.2, 0.2}, c.schiaccia = 9.0e3, c.gruppo = G;
+            if (s.gotha()) c.cg = {0.21, g.y, g.z - 0.42}, c.semi = {0.96, 0.40, 0.46};      // una gondola intera, dal radiatore alla coda, posata sull'ala [M]
             const double xm = g.x + davanti * (m.lungo + 0.16);
             r.sede.elica = {xm, g.y, g.z};
             agg("mozzo dell'elica" + (g.nome.empty() || g.nome.ends_with('e') ? suo : " " + g.nome.substr(0, g.nome.size() - 1) + "a"), Tipo::mozzo, r.parte, {xm - davanti * 0.12, g.y, g.z}, s.masse.elica * 0.25, {xm, g.y, g.z}, {0.10, 0.10, 0.10}, l).cda = {0.01, 0.02, 0.02};
@@ -358,6 +359,10 @@ struct Costruttore {
                         const double x = a.x_attacco - xa[t] * a.corda, x1 = b.x_attacco - xb[t] * b.corda;
                         asta(std::string("montante della trave") + quale[t] + lato_m(l), Tipo::cabana, centro_basso, {x1, l * s.travi.y, b.z}, {x, l * s.travi.y, a.z}, s.masse.cabane / 6, l, 0.014);
                         asta(std::string("montante della navicella") + quale[t] + lato_m(l), Tipo::cabana, centro_basso, {x1, l * 1.085 * s.fusoliera.semilarghezza, b.z}, {x, l * 1.085 * s.fusoliera.semilarghezza, a.z}, s.masse.cabane / 12, l, 0.012);
+                    } else if (n == 0 && s.gotha()) {      // un ritto davanti e uno dietro a ogni motore, e quattro corti dal dorso al mezzo dell'ala [M]
+                        const double x = a.x_attacco - xa[t] * a.corda, x1 = b.x_attacco - xb[t] * b.corda;
+                        asta(std::string("montante del motore") + quale[t] + lato_m(l), Tipo::cabana, centro_basso, {x1, l * s.gruppi[0].y, b.z}, {x, l * s.gruppi[0].y, a.z}, s.masse.cabane / 6, l, 0.014);
+                        asta(std::string("montante di cabana") + quale[t] + lato_m(l), Tipo::cabana, fus, {x, l * 0.86 * s.fusoliera.semilarghezza, 0.92 * s.fusoliera.semialtezza}, {x, l * 0.86 * s.fusoliera.semilarghezza, a.z}, s.masse.cabane / 12, l, 0.009);
                     } else if (n == 0 && s.bimotore()) {   // dalla spalla della fusoliera salgono di sbieco verso i motori; un'altra coppia, più sottile, si chiude in mezzo all'ala [F: disegno quotato francese]
                         const double x = a.x_attacco - xa[t] * a.corda, y = 0.98 * s.fusoliera.semilarghezza, su = 0.92 * s.fusoliera.semialtezza;
                         asta(std::string("montante di cabana") + quale[t] + lato_m(l), Tipo::cabana, fus, {x, l * y, su}, {x, l * 0.755 * a.semicentro, a.z}, s.masse.cabane / 6, l, 0.012);

@@ -13,8 +13,9 @@ viste = [
   { tipo = "aereo", che = "phonix_c1", come = "motore", testo = "Sul Phönix C.I: gli stessi cilindri, con sei silenziatori a tromba." },
   { tipo = "aereo", che = "ufag_c1", come = "moto", testo = "Lo Hiero si scalda a terra." },
   { tipo = "danno", che = "ufag_c1", come = "acqua", testo = "Forato il radiatore. Sta in alto, in piena aria: è un bersaglio facile." },
+  { tipo = "aereo", che = "gotha_g4", come = "motore", testo = "Sul Gotha, voltato: l'elica sta dietro." },
 ]
-vedi = ["phonix_d2", "ufag_c1", "hiero_200", "austro_daimler", "benz_bz4", "liquidi"]
+vedi = ["gotha_g4", "phonix_d2", "ufag_c1", "hiero_200", "austro_daimler", "benz_bz4", "liquidi"]
 fonti = [
   "Their Flying Machines, UFAG C.I (Grosz, Haddow e Schiemer; Keimel; Kondratiev; Hauke): flyingmachines.ru/Site2/Crafts/Craft224314.htm",
   "Dossier del progetto, docs/ricerca",
@@ -36,6 +37,12 @@ Dà quasi la stessa potenza del Benz del Brandenburg pesando quaranta chili in m
 titolo = "Sul caccia"
 testo = """
 Nell'estate del 1918 finì anche sul Phönix D.IIa, la serie 422. In salita si sente subito; circa un quinto di quegli aerei uscì però col motore da duecento.
+"""
+
+[[sezioni]]
+titolo = "Sul Gotha"
+testo = """
+Lì ce n'erano due, e metterli d'accordo non riuscì a nessuno: il carburatore non lasciava tenere gli stessi giri. Con castelli troppo deboli ed eliche sbagliate, le vibrazioni facevano il resto.
 """
 
 [[sezioni]]

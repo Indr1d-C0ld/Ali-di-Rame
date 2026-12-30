@@ -29,6 +29,7 @@ ufag_c1 = { nome = "UFAG C.I", vel = 190, dietro = 0.50, posti = 2, modello = "u
 albatros_d5 = { nome = "Albatros D.V", vel = 178, forza = 0.96, modello = "albatros_d5" }
 dfw_c5 = { nome = "DFW C.V", vel = 160, dietro = 0.60, posti = 2, modello = "dfw_c5" }
 aeg_g4 = { nome = "AEG G.IV", vel = 160, dietro = 0.60, posti = 3, kg = 300, notte = true, modello = "aeg_g4" }      # il 26 dicembre volò di giorno, e ne cadde uno [F]; di regola di notte [S]
+gotha_g4 = { nome = "Gotha G.IV", vel = 135, dietro = 0.60, posti = 3, kg = 300, notte = true, modello = "gotha_g4" }      # le Flik 101, 102 e 103/G, dalla primavera al settembre del 1918 [F, dossier 61]
 phonix_c1 = { nome = "Phönix C.I", vel = 175, dietro = 0.62, posti = 2, modello = "phonix_c1" }      # senza deriva, chi sta dietro spara quasi dappertutto [F]
 
 # --- i campi che la carta del teatro non ha ancora. Posizioni dei paesi, a memoria [S]
@@ -834,7 +835,7 @@ settore = "piave"
 piloti = 6
 voli = 0.6
 campi = [["1918-02-15", "Aviano"]]
-aerei = [["1918-02-15", "brandenburg_c1_notte"]]
+aerei = [["1918-02-15", "brandenburg_c1_notte"], ["1918-04-01", "gotha_g4"], ["1918-08-01", "brandenburg_c1_notte"]]      # il 28 luglio la contraerea abbatte il suo 08.16 [F]; da che giorno a che giorno, [S]
 comando = [["1918-02-15", "Hesse"]]
 [[reparto]]
 sigla = "103G"
@@ -845,7 +846,7 @@ settore = "piave"
 piloti = 6
 voli = 0.6
 campi = [["1918-04-01", "La Comina"]]
-aerei = [["1918-04-01", "brandenburg_c1_notte"]]
+aerei = [["1918-04-01", "gotha_g4"], ["1918-09-24", "brandenburg_c1_notte"]]      # la tempesta del 23 settembre ne distrugge cinque [F]; prima e dopo, [S]
 comando = [["1918-04-01", "Froreich"]]
 [[reparto]]
 sigla = "104G"
