@@ -31,6 +31,7 @@ struct SchedaAla {
     bool trapezia = false;             // l'estremità: tonda, o tagliata di sbieco verso dietro
     bool diritta = false;              // o quasi diritta, con gli angoli smussati e il bordo d'uscita che rientra
     bool squadrata = false;            // appena arrotondata agli angoli
+    double giro_dietro = 0.36;         // m, quanto prima della punta comincia l'angolo dietro, se è squadrata
     bool raccordata = false;           // lo SPAD XIII dei primi: un gran giro di legno curvato, e l'alettone che si allarga verso l'estremità
     bool sbieca = false;               // tagliata in fuori e all'indietro, con gli angoli tondi
     bool ellittica = false;            // un gran giro di legno curvato: la punta sta oltre metà corda, verso dietro
@@ -82,6 +83,8 @@ struct SchedaArma {
     double arretra = 0, alza = 0;      // m, di quanto: indietro, e in su perché la culatta esca dal dorso
     double cambio_s = 0;               // s che il pilota ci mette a cambiare il tamburo, ribaltando l'arma indietro; zero: non ci arriva
     double poppa_x = 0, poppa_z = 0;   // un secondo sostegno, fra i due posti, dove chi sta a prua porta l'arma per sparare indietro; zero: non c'è
+    bool facoltativa = false;          // c'è solo se il reparto la monta
+    double pesa = 0, pesa_nastro = 0;  // kg dell'arma e delle sue cartucce, se non sono quelli delle altre
 };
 // Un motore coi suoi annessi, sui plurimotori. Il primo è quello di [motore]; gli altri sono uguali, in un altro posto
 struct SchedaGruppo {
@@ -176,10 +179,12 @@ struct Scheda {
     struct { int quante = 0; double kg = 0, x = 0, y = 0, z = 0, resistenza = 0.02; bool pesata = true; } bombe{};       // quante: tutte; kg: del primo lotto; resistenza: m², col carico di regola; pesata: le prestazioni in [storia] sono con quel carico appeso
     struct { int quanti = 0; double tubo_kg = 0.6, resistenza = 0.006; } razzi{};      // Le Prieur sui montanti: quanti ne porta; kg di tubo e ganci, m² di resistenza per ognuno
     std::vector<SchedaCarico> carichi; // il primo è quello di regola
-    bool treppiede = false;            // il secondo sostegno di chi sta a prua, su chi ce l'ha di fabbrica o di officina: lo mette il reparto, un esemplare sì e uno no
+    bool aggiunta = false;             // quello che il reparto può montare in più: il secondo sostegno di chi sta a prua, o un'arma facoltativa. Un esemplare sì e uno no
     int carico = 0;                    // quale è appeso; -1 nessuno
     double portanza_nulla() const { return spinta() && !grande() ? 0.21 : 0; }      // rad, di quanto il muso sta sotto la rotta quando un'ala larga e molto calettata non porta più: chi richiama ne tiene conto [M sul banco]; agli altri basta la regola comune
     bool due_sostegni() const { for (const auto& a : armi) if (a.poppa_x != 0) return true; return false; }      // si può montare il secondo?
+    bool arma_in_piu() const { for (const auto& a : armi) if (a.facoltativa) return true; return false; }
+    bool ha_aggiunta() const { return due_sostegni() || arma_in_piu(); }
     void appendi(int quale);           // un altro carico, prima di costruire l'aereo; fuori dall'elenco: senza bombe
     const SchedaLotto& bomba(int n) const;      // la n-esima appesa, da zero
     bool tagliafiamma = false;         // una scatola forata in cima allo scarico: di notte la fiamma non si vede
@@ -191,6 +196,7 @@ struct Scheda {
     bool phonix_due() const { return fusoliera.stile == "phonix" && corno > 0; }      // il Phönix D.II
     Scheda al(int giorno) const;       // com'era quel giorno: lo stesso aereo, prima e dopo le modifiche dei parchi
     double z_vetro() const { return (biposto() ? 0.61 : fusoliera.stile == "aviatik" ? 0.66 : fusoliera.stile == "spad" || fusoliera.stile == "phonix" ? 0.62 : fusoliera.stile == "camel" ? 0.64 : fusoliera.stile == "sva" ? 0.65 : 0.58) + fusoliera.z_pilota; }      // il piede del parabrezza
+    bool nieuport27() const { return fusoliera.stile == "nieuport" && coda.corda_deriva > 0.2; }      // quello con la pinna fissa, il cofano chiuso e la Vickers
     bool spad13() const { return fusoliera.stile == "spad" && motore.riduzione != 1; }      // lo SPAD col motore a riduttore
     bool compensato() const { return fusoliera.stile == "compensato" || fusoliera.stile == "aviatik" || fusoliera.stile == "ufag" || fusoliera.stile == "phonix" || fusoliera.stile == "phonix_c" || fusoliera.stile == "pomilio" || fusoliera.stile == "sva" || fusoliera.stile == "dfw" || fusoliera.stile == "sia"; }      // la fusoliera è rivestita di legno, non di tela
     bool biposto() const { return fusoliera.x_osservatore != 0; }      // c'è chi osserva e spara: biposto o più

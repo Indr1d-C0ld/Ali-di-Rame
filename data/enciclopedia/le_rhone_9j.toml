@@ -18,10 +18,12 @@ viste = [
   { tipo = "foto", che = "rotativo_sezionato.bmp", come = "Museo della scienza e della tecnologia, Milano · CC BY-SA 4.0", testo = "Un rotativo Gnome et Rhône aperto per studio: si vedono i pistoni, e tre dei nove tubi di rame che portano la miscela." },
   { tipo = "danno", che = "hanriot_hd1", come = "olio", testo = "Tranciato il tubo dell'olio: quello che esce va addosso al pilota." },
   { tipo = "aereo", che = "hanriot_hd1", come = "moto", testo = "Al minimo e poi su di giri. Invio per ingrandire e sentirlo." },
+  { tipo = "aereo", che = "nieuport27", come = "muso", testo = "Sul Nieuport 27. Davanti a ogni cilindro c'è un'asta sola; i tubi di rame restano dietro." },
 ]
-vedi = ["hanriot_hd1", "liquidi", "suono"]
+vedi = ["hanriot_hd1", "nieuport27", "liquidi", "suono"]
 fonti = [
   "Wikipedia, Le Rhône 9J: en.wikipedia.org/wiki/Le_Rhone_9J",
+  "The Vintage Aviator, Le Rhône 9J: thevintageaviator.co.nz/projects/engines",
   "Wikipedia, Rotary engine: en.wikipedia.org/wiki/Rotary_engine",
   "HistoryNet, The Truth About Rotaries: historynet.com/the-truth-about-rotaries.htm",
 ]
@@ -35,7 +37,7 @@ In un motore rotativo l'albero sta fermo, imbullonato alla fusoliera, e sono i c
 [[sezioni]]
 titolo = "Come respira"
 testo = """
-La miscela di aria e benzina entra dall'albero cavo nel carter, e di lì sale alle teste per nove tubi di rame che si vedono sul davanti dei cilindri. Il pilota ha due leve: quella dell'aria e quella fine della benzina. A ogni cambio di quota o di giri vanno ritoccate insieme, altrimenti il motore tossisce o si spegne.
+La miscela di aria e benzina entra dall'albero cavo nel carter, e di lì sale alle teste per nove tubi di rame, che sul 9J stanno dietro i cilindri. Il pilota ha due leve: quella dell'aria e quella fine della benzina. A ogni cambio di quota o di giri vanno ritoccate insieme, altrimenti il motore tossisce o si spegne.
 
 Per rallentare in atterraggio si usa un bottone sulla barra, che toglie l'accensione: il motore tace, l'elica continua a girare per inerzia, si lascia il bottone e riparte.
 """

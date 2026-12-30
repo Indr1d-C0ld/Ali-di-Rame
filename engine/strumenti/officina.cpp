@@ -10,13 +10,20 @@ int main(int n, char** a) {
     if (n < 3) return std::puts("officina <ritratto|sotto|dietro|muso|fianco|ala|fuoco|flak|pancia|fori> <uscita.bmp> [aereo] [istante]"), 2;
     const std::string quale = a[1], aereo = n > 3 ? a[3] : "hanriot_hd1";
     const double ist = n > 4 ? std::atof(a[4]) : -1;
+    auto apri = [](std::string q) {      // «nieuport27+»: con quello che il reparto può montare in più
+        const bool piu = q.ends_with('+');
+        if (piu) q.pop_back();
+        Scheda s = leggi(q);
+        s.aggiunta = piu;
+        return s;
+    };
     Tela tela;
     const Tavolozza pal = Tavolozza::piave();
     Pittore p(tela, pal);
     const V3 luce{0.35, -0.70, 0.62};
     if (quale == "ala" || quale == "fuoco" || quale == "flak" || quale == "pancia" || quale == "fori" || quale == "segni" || quale == "segni_muso" || quale == "olio" || quale == "flette" || quale == "schizzi") {
         Set s(7, quale == "pancia" ? Terreno::vigneto : Terreno::prato);
-        const Scheda sc = leggi(aereo);
+        const Scheda sc = apri(aereo);
         Automatico pil;
         auto tieni = [&](Scena& z) { z.corpi[0].comandi = pil.comanda(z.corpi[0]); };
         if (quale == "ala") {
@@ -127,7 +134,7 @@ int main(int n, char** a) {
         tela.salva_bmp(a[2], pal);
         return 0;
     }
-    Velivolo v = Velivolo::costruisci(leggi(aereo), 3);
+    Velivolo v = Velivolo::costruisci(apri(aereo), 3);
     const Modello m = Modello::costruisci(v);
     v.pos = {0, 0, 1800}, v.q = Quat::assetto(0.0, 0.04, 0.0), v.motore.giri = 0;
     V3 da{6.0, -6.2, 1801.9};

@@ -1,0 +1,39 @@
+titolo = "Marziale Cerutti"
+occhiello = "UN SERGENTE CON L'ASSO DI BASTONI"
+capitolo = "Storia"
+ordine = 61
+dati = [
+  ["Nato a", "Brescia, il 10 marzo 1895", "F"],
+  ["Vittorie", "17", "F"],
+  ["Reparto", "79ª Squadriglia", "F"],
+  ["Grado", "sergente", "F"],
+  ["Aereo", "Nieuport 27, numero 19750", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "nieuport27", come = "fianco", testo = "Il fianco del 19750: «MIR» in bianco, e la carta." },
+  { tipo = "aereo", che = "nieuport27#lupa", come = "fianco", testo = "L'aereo di un compagno, con la lupa della squadriglia." },
+  { tipo = "campo", che = "S. Luca", come = "linea", testo = "San Luca, il campo della 79ª dalla primavera del 1918." },
+]
+vedi = ["nieuport27", "assi_italiani", "san_luca", "duelli"]
+fonti = [
+  "Their Flying Machines, Nieuport 17bis/24/27 (Davilla e Soltan; Davilla; Bruce; Gentilli; Stair; Digmayer): flyingmachines.ru/Site2/Crafts/Craft25463.htm",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Diciassette vittorie riconosciute, e il grado di sergente per tutta la guerra. Fu il migliore della 79ª, la squadriglia della lupa.
+"""
+
+[[sezioni]]
+titolo = "La carta"
+testo = """
+Sul fianco aveva dipinto una carta da gioco bianca. I libri inglesi la chiamano «ace of clubs», e chi traduce scrive asso di fiori. Ma nella fotografia si vede un randello con le foglie: è l'asso di bastoni delle carte italiane.
+"""
+
+[[sezioni]]
+titolo = "MIR"
+testo = """
+Verso la coda c'erano tre lettere bianche, alte mezzo metro. Che cosa volessero dire non l'abbiamo trovato.
+"""

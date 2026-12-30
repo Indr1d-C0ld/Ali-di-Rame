@@ -7,10 +7,11 @@ dati = [
   ["Il caccia più veloce", "SPAD S.XIII, 218 km/h a 2.000 m col motore da 220 CV", "F"],
   ["Il più leggero", "Nieuport 11, 515 kg", "F"],
   ["Il più potente", "Caproni Ca.3, tre motori da 150 CV", "F"],
-  ["Il più alto", "Aviatik D.I, 6.150 m", "F"],
+  ["Il più alto", "Nieuport 27, 6.850 m di tangenza", "F"],
   ["Chi porta più bombe", "Caproni Ca.3, 250 kg", "F"],
   ["CV per tonnellata, HD.1", "182", "C"],
   ["CV per tonnellata, Nieuport 11", "155", "C"],
+  ["CV per tonnellata, Nieuport 27", "210", "C"],
   ["CV per tonnellata, SPAD", "211", "C"],
   ["CV per tonnellata, SPAD XIII", "234", "C"],
   ["CV per tonnellata, Camel", "197", "C"],
@@ -35,7 +36,7 @@ viste = [
   { tipo = "grafico", che = "salita", testo = "Tempi di salita. Più la curva è ripida, più l'aereo sale." },
   { tipo = "grafico", che = "quote", testo = "Fin dove arrivano gli aerei, i palloni e i cannoni." },
 ]
-vedi = ["nieuport11", "pomilio_pe", "sia7b", "sp3", "re8", "sva5", "albatros_d5", "dfw_c5", "phonix_d2", "hanriot_hd1", "spad7", "spad13", "sopwith_camel", "albatros_d3_oef153", "aviatik_d1", "phonix_d1", "saml_s2", "brandenburg_c1", "ufag_c1", "phonix_c1", "caproni_ca3", "duello"]
+vedi = ["nieuport11", "nieuport27", "pomilio_pe", "sia7b", "sp3", "re8", "sva5", "albatros_d5", "dfw_c5", "phonix_d2", "hanriot_hd1", "spad7", "spad13", "sopwith_camel", "albatros_d3_oef153", "aviatik_d1", "phonix_d1", "saml_s2", "brandenburg_c1", "ufag_c1", "phonix_c1", "caproni_ca3", "duello"]
 fonti = [
   "Wikipedia, Hanriot HD.1: en.wikipedia.org/wiki/Hanriot_HD.1",
   "Their Flying Machines, SPAD S.VII (Davilla; Flight; Sheps; Shavrov): flyingmachines.ru, Craft25466",
@@ -61,43 +62,49 @@ titolo = "Hanriot contro Albatros"
 testo = """
 L'Hanriot vira più stretto e perde meno velocità girando. L'Albatros va più forte, picchia meglio e ha il doppio delle armi. Chi vola l'Hanriot cerca il cerchio stretto; chi vola l'Albatros arriva dall'alto, spara una volta e se ne va in salita.
 
-In quaranta duelli simulati fra piloti di uguale bravura, partendo alla stessa quota, l'Hanriot ne ha vinti ventidue e l'Albatros nove; nove non si sono decisi.
+Qui e più sotto i numeri vengono da quaranta duelli simulati per coppia, fra piloti di uguale bravura che partono alla stessa quota. L'Hanriot ne ha vinti dieci e l'Albatros due. Gli altri ventotto non si sono decisi, e succede quasi sempre: chi sa volare si fa mancare, o se ne va.
 """
 
 [[sezioni]]
 titolo = "L'Aviatik in mezzo"
 testo = """
-Sale meglio di tutti e due e vola più forte, ma non può richiamare a fondo in velocità finché non arrivano le ali rinforzate, nel luglio 1918. In quaranta duelli simulati contro l'Hanriot, fra piloti uguali e con le ali della prima serie, ne ha vinti otto e persi undici: chi accetta il cerchio stretto dell'Hanriot butta via il suo vantaggio, che è la salita.
+Sale meglio di tutti e due e vola più forte, ma non può richiamare a fondo in velocità finché non arrivano le ali rinforzate, nel luglio 1918. Con le ali della prima serie, contro l'Hanriot ne ha vinti sette e persi nove: chi accetta il cerchio stretto dell'Hanriot butta via il suo vantaggio, che è la salita.
 """
 
 [[sezioni]]
 titolo = "Lo SPAD, che non gira"
 testo = """
-Alla pari e alla stessa quota, in quaranta duelli simulati contro l'Albatros fra piloti uguali, ne ha vinti diciassette e persi sette; sedici non si sono decisi. Partendo cinquecento metri più in alto ne ha vinti cinque e persi nessuno, ma trentacinque sono finiti senza un vincitore: chi picchia, spara e risale rischia poco, e poco conclude se l'altro lo vede arrivare. Contro l'Aviatik, che sale quanto lui e gira meglio, ne ha vinti sette e persi undici.
+Alla pari e alla stessa quota, contro l'Albatros ne ha vinti quattro e persi nove. Partendo cinquecento metri più in alto ne ha vinti due e persi nessuno, ma trentasette sono finiti senza un vincitore: chi picchia, spara e risale rischia poco, e poco conclude se l'altro lo vede arrivare. Contro l'Aviatik, che sale quanto lui e gira meglio, ne ha vinti tre e persi undici.
 """
 
 [[sezioni]]
 titolo = "Il Phönix, che non si rompe"
 testo = """
-Sempre in quaranta duelli simulati alla pari, contro l'Hanriot ne ha vinti dodici e persi venti: nel cerchio stretto arriva tardi. Contro l'Albatros finisce alla pari, dieci a dieci. Contro lo SPAD ne ha vinti otto e persi tre, ma ventinove non si sono decisi: lo SPAD se ne va quando vuole.
+Contro l'Hanriot ne ha vinti tre e persi sette: nel cerchio stretto arriva tardi. Contro l'Albatros tre e sei, contro lo SPAD tre e nove. Batte l'Aviatik, undici a uno.
 """
 
 [[sezioni]]
 titolo = "Il D.II, un Phönix più svelto"
 testo = """
-In quaranta duelli simulati alla pari ne ha vinti tredici e persi sei contro lo SPAD VII, nove e sette contro il D.I suo fratello. Contro l'Hanriot ne ha vinti sei e persi undici, contro il Camel quattro e sedici: nel cerchio stretto resta un Phönix.
+Contro lo SPAD VII ne ha vinti cinque e persi tre, contro il D.I suo fratello quattro e tre: quasi alla pari. Contro l'Hanriot quattro e dieci, contro il Camel tre e undici: nel cerchio stretto resta un Phönix.
 """
 
 [[sezioni]]
 titolo = "Il Nieuport 11, fuori tempo"
 testo = """
-In quaranta duelli simulati alla pari contro l'Albatros non ne ha vinto nessuno e ne ha persi sei. Gli altri non si sono decisi: gira stretto e si fa mancare, ma per ogni colpo che mette ne prende otto. Si vola per i palloni, non per i caccia.
+Contro l'Albatros ne ha vinti due e persi quattro. Gli altri trentaquattro non si sono decisi: gira stretto e si fa mancare, ma con ottanta cavalli non raggiunge nessuno. Si vola per i palloni, non per i caccia.
+"""
+
+[[sezioni]]
+titolo = "Il Nieuport 27, che gira ancora"
+testo = """
+Ha vinto diciassette duelli e ne ha persi quattro contro l'Aviatik, tredici e due contro il Phönix. Con l'Albatros è finita tre a tre, con lo SPAD quattro a cinque. L'Hanriot invece l'ha battuto dieci a due.
 """
 
 [[sezioni]]
 titolo = "Il Camel, che gira e non perdona"
 testo = """
-In quaranta duelli simulati alla pari ne ha vinti ventuno e persi due contro il Phönix, quindici e cinque contro l'Albatros, quindici e otto contro l'Aviatik; gli altri non si sono decisi. Si parte però a milleottocento metri, dove il Camel è ancora a casa sua, e fra piloti che lo sanno tenere: in mano a chi non lo conosceva uccideva da solo.
+Ne ha vinti nove e persi due contro il Phönix, sette e due contro lo SPAD, otto e sei contro l'Aviatik, quattro e due contro l'Albatros. Si parte però a milleottocento metri, dove il Camel è ancora a casa sua, e fra piloti che lo sanno tenere: in mano a chi non lo conosceva uccideva da solo.
 """
 
 [[sezioni]]

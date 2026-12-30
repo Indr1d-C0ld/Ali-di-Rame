@@ -194,30 +194,31 @@ struct Costruttore {
         v.sede.olio = ultimo(), v.sede.radiatore = v.trova("radiatore");
         v.motore.olio_kg = v.motore.olio0 = s.masse.olio_l * OLIO, v.motore.olio_p0 = v.motore.olio_p = s.motore.rotativo ? 0.6 : 1.5, v.motore.acqua_kg = v.motore.acqua0 = s.masse.acqua_l;
         for (const auto& a : s.armi)
-            if (!a.mobile && !a.sopra_ala) arma(a, fus);
+            if (!a.mobile && !a.sopra_ala && (!a.facoltativa || s.aggiunta)) arma(a, fus);
     }
     void arma(const SchedaArma& a, int regge) {
         Arma w;
         w.nome = a.nome, w.colpi = a.colpi, w.cadenza = w.ritmo = a.cadenza, w.v0 = a.v0, w.massa = a.massa_g * 1e-3, w.sepolta = a.sepolta, w.cartucce = a.cartucce;
         w.calibro = a.calibro_mm * 1e-3, w.k = a.frena_km * 1e-3, w.sbanda = a.sbanda, w.giri_colpo = a.giri_colpo, w.giri_min = a.giri_min, w.giri_max = a.giri_max, w.gelo_da = a.gelo_da, w.gelo_a = a.gelo_a, w.incrocio = a.incrocio;
         w.alzo = a.alzo * GRADI, w.fuori_disco = a.sopra_ala || a.mobile, w.mobile = a.mobile, w.posto = a.posto, w.caricatore = a.caricatore, w.cambio = a.cambio_s, w.dentro = a.caricatore > 0 ? std::min(a.caricatore, a.colpi) : a.colpi;
-        auto& p = agg(a.nome, Tipo::arma, regge, {a.x - 0.2, a.y, a.z}, s.masse.arma, {a.x, a.y, a.z}, {0.52, 0.05, 0.07});
+        const double kg = a.pesa > 0 ? a.pesa : s.masse.arma, kg_nastro = a.pesa_nastro > 0 ? a.pesa_nastro : s.masse.munizioni;
+        auto& p = agg(a.nome, Tipo::arma, regge, {a.x - 0.2, a.y, a.z}, kg, {a.x, a.y, a.z}, {0.52, 0.05, 0.07});
         p.interna = a.sepolta, p.cda = {0.012, 0.03, 0.03};
         w.parte = ultimo(), w.bocca = {a.x + 0.62, a.y, a.z};
         if (a.mobile) {                // sul cerchio: riposa verso poppa, a canna un poco alta
             w.perno = {a.x, a.y, a.z}, w.raggio = a.cerchio, w.giro = a.posto == 1 && s.a_prua() ? 0.0 : PI, w.alzo = 0.20;
             if (a.poppa_x != 0) w.perni = {w.perno};
-            if (a.poppa_x != 0 && s.treppiede) p.massa += 4, w.perni.push_back({a.poppa_x, a.y, a.poppa_z});      // il treppiede in più: quattro chili di tubo [S]
+            if (a.poppa_x != 0 && s.aggiunta) p.massa += 4, w.perni.push_back({a.poppa_x, a.y, a.poppa_z});      // il treppiede in più: quattro chili di tubo [S]
             p.semi = {0.30, 0.30, 0.14}, p.giunto.pos = p.cg, p.cda = {0.05, 0.05, 0.02};
             w.bocca = w.culla() + w.asse() * 0.72;
             if (s.a_prua()) (a.posto == 2 ? v.comandi.mira_poppa : v.comandi.mira) = w.asse();      // finché nessuno la muove resta dov'è
         }
         const std::string dove = a.mobile ? (a.posto == 2 ? " del mitragliere" : " dell'osservatore") : a.sopra_ala ? " sull'ala" : a.y > 0 ? " sinistre" : a.y < 0 ? " destre" : "";
-        if (a.mobile) agg("munizioni" + dove, Tipo::munizioni, s.doppia() ? regge : abit, {a.x - 0.35, 0.20, s.grande() ? a.z - 0.95 : -0.25}, s.masse.munizioni, {a.x - 0.38, 0.22, s.grande() ? a.z - 0.92 : -0.22}, {0.14, 0.09, 0.12}).interna = true;
-        else if (a.cambio_s > 0) agg("munizioni" + dove, Tipo::munizioni, regge, {a.x - 0.04, a.y, a.z + 0.04}, s.masse.munizioni, {a.x - 0.04, a.y, a.z + 0.09}, {0.10, 0.10, 0.05});      // il tamburo, sopra la culatta
-        else if (a.sopra_ala) agg("munizioni" + dove, Tipo::munizioni, regge, {a.x - 0.1, a.y, a.z}, s.masse.munizioni, {a.x - 0.05, a.y + 0.10, a.z}, {0.12, 0.05, 0.09});
-        else agg("munizioni" + dove, Tipo::munizioni, regge, {a.x - 0.1, a.y, 0.05}, s.masse.munizioni, {a.x - 0.12, a.y * 0.8, 0.08}, {0.12, 0.10, 0.14}).interna = true;
-        w.nastro = ultimo(), w.pieni = a.colpi, w.pesa_piena = s.masse.munizioni;
+        if (a.mobile) agg("munizioni" + dove, Tipo::munizioni, s.doppia() ? regge : abit, {a.x - 0.35, 0.20, s.grande() ? a.z - 0.95 : -0.25}, kg_nastro, {a.x - 0.38, 0.22, s.grande() ? a.z - 0.92 : -0.22}, {0.14, 0.09, 0.12}).interna = true;
+        else if (a.cambio_s > 0) agg("munizioni" + dove, Tipo::munizioni, regge, {a.x - 0.04, a.y, a.z + 0.04}, kg_nastro, {a.x - 0.04, a.y, a.z + 0.09}, {0.10, 0.10, 0.05});      // il tamburo, sopra la culatta
+        else if (a.sopra_ala) agg("munizioni" + dove, Tipo::munizioni, regge, {a.x - 0.1, a.y, a.z}, kg_nastro, {a.x - 0.05, a.y + 0.10, a.z}, {0.12, 0.05, 0.09});
+        else agg("munizioni" + dove, Tipo::munizioni, regge, {a.x - 0.1, a.y, 0.05}, kg_nastro, {a.x - 0.12, a.y * 0.8, 0.08}, {0.12, 0.10, 0.14}).interna = true;
+        w.nastro = ultimo(), w.pieni = a.colpi, w.pesa_piena = kg_nastro;
         v.armi.push_back(std::move(w));
     }
 
@@ -414,7 +415,7 @@ struct Costruttore {
         const double zd = s.z_deriva, zc = zd + c.altezza / 2, cv = c.corda_deriva + c.corda_timone;
         agg("deriva", Tipo::deriva, coda, {c.x_deriva, 0, zd}, m * 0.08, {c.x_deriva, 0, zc - 0.05}, {c.corda_deriva / 2, 0.025, c.altezza * 0.42}).schiaccia = 2.0e3;
         const int d = ultimo();
-        agg("timone", Tipo::timone, coda, {c.x_deriva - c.corda_deriva / 2, 0, zd}, m * 0.18, {c.x_deriva - cv / 2, 0, zc}, {c.corda_timone / 2, 0.02, c.altezza * 0.55}).schiaccia = 1.5e3;
+        agg("timone", Tipo::timone, coda, {c.x_deriva - c.corda_deriva / 2, 0, zd}, m * 0.18, {c.x_deriva - cv / 2, 0, zc}, {c.corda_timone / 2, 0.02, c.altezza * (s.nieuport27() ? 0.42 : 0.55)}).schiaccia = 1.5e3;      // il mezzo cuore del 27 in basso si ritira: un rettangolo intero, a coda giù, toccherebbe l'erba
         const int tm = ultimo();
         Striscia t;
         t.piano = 3, t.coda = true, t.c = {1, 0, 0}, t.s = {0, 0, 1}, t.n = {0, 1, 0}, t.corda = cv;
@@ -653,7 +654,8 @@ struct Costruttore {
         else v.osservatore.presente = false;
         for (const auto& u : s.uomini) siede(u.posto), v.uomo(u.posto).presente = true;
         for (const auto& a : s.armi)
-            if (a.sopra_ala) arma(a, v.trova("piano centrale"));
+            if (a.facoltativa && !s.aggiunta) continue;
+            else if (a.sopra_ala) arma(a, v.trova("piano centrale"));
             else if (a.mobile) {
                 int regge = !s.doppia() ? abit : a.posto == 2 ? post : prua;
                 if (s.cerchio_tiene > 0) {          // il cerchio è un pezzo a sé: se si strappa, l'arma va con lui

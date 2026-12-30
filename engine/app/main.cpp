@@ -263,7 +263,7 @@ static int gioca(int n, char** a, bool& riavvia) try {
                 giorno = giorno_di(x / 10000, std::clamp(x / 100 % 100, 1, 12), std::clamp(x % 100, 1, 31));
                 if ((d = std::strchr(d + 1, ':'))) ora = std::atof(d + 1);
             }
-            const Ordine o = Ordine::scrivi(static_cast<Compito>(std::clamp(s[1] >= 'a' ? s[1] - 'a' + 10 : s[1] - '0', 0, COMPITI - 1)), s[2] >= 'a' ? s[2] - 'a' + 10 : s[2] - '0', s[3] - '0', s[4] - '0', s[5] == '1', static_cast<std::uint64_t>(std::atoi(s + 6)), giorno, ora, carico);
+            Ordine o = Ordine::scrivi(static_cast<Compito>(std::clamp(s[1] >= 'a' ? s[1] - 'a' + 10 : s[1] - '0', 0, COMPITI - 1)), s[2] >= 'a' ? s[2] - 'a' + 10 : s[2] - '0', s[3] - '0', s[4] - '0', s[5] == '1', static_cast<std::uint64_t>(std::atoi(s + 6)), giorno, ora, carico);
             if (s[0] == 'U') {
                 Ordini uff;
                 uff.imposta(o.aereo, o.compito, o.tempo, o.avversari, o.da_terra, o.seme, giorno, ora, carico);
@@ -280,6 +280,7 @@ static int gioca(int n, char** a, bool& riavvia) try {
                 uff.disegna(tela), tela.salva_bmp(a[2], uff.tavolozza());
                 return 0;
             }
+            o.allestimento.aggiunta = std::strchr(s, '+') != nullptr;      // «+» in fondo: con quello che si può aggiungere
             v.sortita(o), primo = 5;
         }
         if (n > 4 && a[4][0] == 'D' && a[4][1]) {          // «Dmareno:1»: uno scontro vero, dal secondo posto; «D@5»: la sfida al sesto della lista

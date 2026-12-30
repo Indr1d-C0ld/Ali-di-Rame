@@ -134,7 +134,7 @@ TEST_CASE("duelli: un pilota si sfida solo quando c'era, e il segno sta solo sul
             ++quanti;
             CAPTURE(p.nome);
             CHECK(o.da <= o.a); CHECK(volava(o.aereo, o.da));
-            CHECK(!pittura_di(p, o.aereo).empty());
+            CHECK((o.aereo == 22 && p.pittura == "mir") == pittura_di(p, o.aereo).empty());       // il 27 di Cerutti è già dipinto così di suo
         }
     CHECK(quanti > 40);
     CHECK(pittura_di(asso("Francesco Baracca"), 8) == "cavallino");

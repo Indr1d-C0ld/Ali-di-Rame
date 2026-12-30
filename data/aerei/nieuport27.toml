@@ -1,0 +1,204 @@
+# Nieuport 27. Fonti e conflitti: docs/ricerca/57_nieuport27.md
+# [F] fonte, [M] misura sul disegno quotato di Ian Stair (1994), confrontato con quello di Digmayer, [C] calcolo, [S] stima. x avanti, z in alto
+nome = "Nieuport 27"
+sigla = "Ni27"
+nazione = "italia"
+
+[storia]                                  # Davilla e Soltan; altre fonti danno 185 km/h e una tangenza di 5.500 o 5.600 m, ma a 5.000 metri questi tempi salgono ancora a due metri al secondo
+vmax_kmh = 172.0                          # [F]
+salita = [[2000.0, 340.0], [3000.0, 565.0], [4000.0, 880.0], [5000.0, 1290.0]]      # [F]
+tangenza = 6850.0                         # [F]
+
+[masse]                                   # vuoto 380 kg [F]; carico fra 535 e 585 [F], qui 571: coi 535 la benzina basterebbe per un'ora. La divisione fra i pezzi è [S]
+motore = 146.5                            # a secco [F]
+elica = 15.0
+cofano = 8.0
+castello = 8.0
+fusoliera = 59.5
+ala_superiore = 43.0
+ala_inferiore = 18.0
+montanti = 7.0
+cavi = 7.0                                # tiranti più grossi, chiesti dal comando francese il 6 settembre 1917 [F]
+cabane = 5.0
+impennaggi = 14.0                         # rivestiti di strisce di legno sagomate, non di tela [F]
+carrello = 24.0
+pattino = 2.0
+serbatoi = 12.0
+comandi = 11.0
+pilota = 80.0
+arma = 17.0
+munizioni = 15.0
+equipaggiamento = 5.0
+benzina_l = 85.0                          # [C]: un'ora e mezza a tutta manetta, che è la durata di Davilla; due ore e un quarto [F] tirandola
+olio_l = 13.0
+
+[limiti]
+rottura_g = 6.6                           # [S]: poco sotto il Bébé, che era più leggero
+rottura_g_negativi = 3.3                  # [S]
+picchiata_rottura_kmh = 325.0             # [S]: ala bassa a un longherone solo, come il Bébé; i tiranti grossi compensano il peso
+
+[leve]                                    # alettoni pieni a tubi, timone compensato [F]; i numeri sono [S]
+sforzo = [1.00, 0.98, 0.94]
+prontezza = 0.068
+
+[profilo]                                 # più grosso e meno curvo di quello del Bébé [M]; i coefficienti sono [S]
+pendenza = 5.70
+alfa0 = -3.6
+cl_max = 1.30
+cl_min = -0.80
+cd0 = 0.013
+cm0 = -0.062
+
+[ala_superiore]
+semiapertura = 4.10                       # 8,20 m [F, M]
+corda = 1.31                              # [F]
+semicentro = 0.37                         # fra le cabane [M]
+montante_y = 2.90                         # [M]
+x_attacco = 0.80
+z = 0.866                                 # [M]
+diedro = 0.0                              # [M]
+incidenza = 2.0                           # [S]
+freccia = 3.33                            # 3°20' [F]
+longheroni = [0.15, 0.70]                 # [M]
+alettoni = true
+inizio_alettone = 2.22                    # [M]
+corda_alettone = 0.36                     # [M]
+squadrata = true
+giro_dietro = 0.60                        # l'alettone finisce in un gran quarto di tondo [M]
+svaso = 0.46                              # [M]
+fondo_svaso = 0.38                        # [M]
+aste = true                               # tubi di torsione [F]
+piena = 0.95                              # a tornare coi 14,75 m² [F]
+
+[ala_inferiore]
+semiapertura = 3.90                       # 7,80 m [F]
+corda = 0.705                             # [F]
+semicentro = 0.42
+montante_y = 2.90
+x_attacco = 0.13                          # [M]
+z = -0.44                                 # [M]
+diedro = 2.5                              # [M]
+incidenza = 2.0
+freccia = 3.33
+longheroni = [0.32]                       # uno solo [F, M]: la V dei montanti ci si appoggia con un anello, ed è il punto più debole [F]
+alettoni = false
+squadrata = true
+
+[coda]                                    # tondeggiante, con una piccola pinna fissa davanti al palo [F, M]
+x_stabilizzatore = -3.165
+z_stabilizzatore = 0.384
+semiapertura = 1.39
+corda_stabilizzatore = 0.64
+corda_equilibratore = 0.515
+incidenza = 0.0
+x_deriva = -3.39
+altezza = 1.10
+corda_deriva = 0.50
+corda_timone = 0.83
+z_deriva = 0.06
+piena_deriva = 0.28                       # un quarto d'ovale: la cima del timone le passa davanti
+
+[fusoliera]                               # longheroni d'abete, centine e correnti, tela; davanti compensato e lamiera [F]
+stile = "nieuport"
+x_muso = 0.73
+x_abitacolo = 0.05
+x_posteriore = -0.95
+x_coda = -2.60
+x_fine = -3.64
+semilarghezza = 0.475
+semialtezza = 0.50
+z_pilota = 0.03                           # [S]: gli occhi poco sotto l'ala, dietro l'intaglio
+resistenza_perforata = 0.85
+sezioni = [                               # x, mezza larghezza, dorso, ventre, squadratura [M]
+  [0.73, 0.520, 0.540, -0.330, 2.1],
+  [0.45, 0.512, 0.540, -0.392, 2.2],
+  [0.10, 0.495, 0.540, -0.455, 2.3],
+  [-0.30, 0.475, 0.530, -0.486, 2.4],
+  [-0.72, 0.445, 0.600, -0.468, 2.3],
+  [-1.15, 0.390, 0.540, -0.400, 2.2],
+  [-1.46, 0.350, 0.480, -0.340, 2.2],
+  [-2.00, 0.265, 0.435, -0.227, 2.2],
+  [-2.60, 0.165, 0.398, -0.122, 2.2],
+  [-3.15, 0.090, 0.380, -0.036, 2.2],
+  [-3.64, 0.022, 0.366, 0.057, 2.4],
+]
+
+[carrello]                                # l'assale è in due pezzi, snodati in mezzo [F, M]
+x = 0.615                                 # [M]
+z_asse = -1.13
+semicarreggiata = 0.81
+raggio_ruota = 0.325
+corsa = 0.10
+discesa_rottura = 3.9
+z_pattino = -0.245
+x_pattino = -3.55
+gamba_davanti = 0.03
+gamba_dietro = -0.74
+
+[cabane]                                  # davanti due ritti; dietro una V rovesciata che si chiude in mezzeria [M]
+x_davanti = 0.63
+z_davanti = 0.36
+x_dietro = -0.11
+z_dietro = 0.36
+y = 0.36
+
+[motore]
+tipo = "rotativo"
+nome = "Le Rhône 9Jb"
+cilindri = 9
+cavalli = 120.0                           # [F, tre fonti]; Davilla scrive 130, il motore a terra ne dava 135. Coi 120 tornano insieme velocità e salita [C]
+giri = 1350.0                             # [F]
+inerzia = 11.5                            # [S]
+x = 0.94
+raggio = 0.495                            # Ø 100,5 cm, stretto nel cofano da 104 [F, M]
+diametro_elica = 2.40                     # [F]
+consumo_kg_h = 42.0                       # a tutta manetta [S]
+olio_kg_h = 5.6                           # ricino, a perdere [S]
+
+[[armi]]
+nome = "Vickers 7,7"
+colpi = 400                               # [S]: i nastri del tempo, come sull'Hanriot
+cadenza = 500.0
+v0 = 744.0
+massa_g = 11.3
+calibro_mm = 7.9
+frena_km = 0.9
+si_rovescia = 1.0
+giri_colpo = 2.7                          # [S]: 500 colpi a 1.350 giri
+fascia_giri = [350, 1650]                 # [S]
+gelo = [-16, -42]
+x = 0.18
+y = -0.11                                 # spostata a destra [M, su due viste]
+z = 0.606                                 # [M]
+sepolta = false
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante", "ordinaria"]
+
+[[armi]]                                  # «su alcuni francesi e italiani» [F, Stair]: si sceglie nel foglio di carico
+nome = "Lewis sull'ala"
+facoltativa = true
+pesa = 14.0                               # col castelletto [S]
+pesa_nastro = 9.0
+colpi = 194
+cadenza = 550.0
+v0 = 744.0
+massa_g = 11.3
+calibro_mm = 7.9
+frena_km = 0.9
+si_rovescia = 1.0
+gelo = [-18, -45]
+x = 0.0
+y = 0.0
+z = 1.34                                  # [M]: deve passare sopra il disco dell'elica
+sopra_ala = true
+alzo = 0.0
+caricatore = 97
+cambio_s = 9.0
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante", "ordinaria"]
+
+[razzi]                                   # una fotografia ne mostra quattro [F]
+quanti = 4
+tubo_kg = 0.6
+resistenza = 0.006
+
+[aspetto]
+livrea = "nieuport_79"

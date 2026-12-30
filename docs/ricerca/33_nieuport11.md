@@ -36,7 +36,7 @@ Fotografie guardate su flyingmachines.ru, solo per studio.
 
 - Salita entro il 4 % del foglio; tangenza pratica 5.000 m [M].
 - Picchiata diritta: vibra, poi l'ala inferiore cede in torsione a circa 300 km/h [M]. È il difetto noto dei sesquiplani: un longherone solo, dietro il centro di portanza [F il fatto, S la misura].
-- Quaranta duelli alla pari contro l'Albatros D.III: sei persi, nessuno vinto, trentaquattro indecisi; 122 colpi presi e 15 dati [M].
+- Quaranta duelli alla pari contro l'Albatros D.III: sei persi, nessuno vinto, trentaquattro indecisi; 122 colpi presi e 15 dati [M]. Rimisurati il 30/12/2026 con la versione 2.8.0: valgono i numeri del [dossier 57](57_nieuport27.md).
 
 ## 4. I tre attacchi
 

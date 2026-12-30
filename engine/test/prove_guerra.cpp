@@ -348,23 +348,33 @@ TEST_CASE("linea: nessuno resta dalla parte sbagliata, né cannoni né aerei né
 }
 
 TEST_CASE("linea: a destino aperto la testa di ponte dipende da chi le toglie il pane e da chi le toglie i cannoni davanti") {
-    double somma[3]{};
-    for (int caso = 0; caso < 3; ++caso)
-        for (int seme : {7, 42}) {
+    // Un seme solo non dice niente: basta un aereo più lento di 8 km/h per spostarlo del trenta per cento. Su venticinque, coi cannoni zittiti la testa di ponte
+    // cresce in ventuno, del sei per cento in media [M]: qui se ne guardano dodici. Le passerelle pesano molto di più, e ne bastano quattro.
+    double somma[3]{}, quattro = 0;
+    int cresce = 0;
+    for (int seme = 1; seme <= 12; ++seme) {
+        double di[3]{};
+        for (int caso = 0; caso < 3; ++caso) {
+            if (caso == 1 && seme > 4) continue;
             Fronte f(static_cast<std::uint64_t>(seme));
             for (int d = 14; d <= 25; ++d) {
                 const int g = giorno_di(1918, 6, d);
-                f.porta(g, 5), somma[caso] += linea::chilometri(f.linea(), false);
+                f.porta(g, 5), di[caso] += linea::chilometri(f.linea(), false);
                 Intervento i;
                 i.giorno = g, i.ora = 5;
                 if (caso == 1) for (std::size_t j = 0; j < passaggi().size(); ++j) if (i.voci.size() < 2 && guerra::su(f.terra(), static_cast<int>(j), g, 5)) i.voci.push_back({Cenno::Che::spezzata, VOI_ALLEATI, -1, 14, passaggi()[j].p, 10});
                 if (caso == 2) for (const auto& b : f.terra().v) if (i.voci.size() < 40 && b.nostra && !b.deposito && !b.finta && b.in_piedi() > 1 && b.settore <= 2 && b.linea < 7000) i.voci.push_back({Cenno::Che::colpita, VOI_IMPERIALI, -1, 100, b.p, 10});
                 if (caso) f.registra("", i);
             }
+            somma[caso] += di[caso];
         }
-    MESSAGE("km² per giorno: ", somma[0], " senza nessuno, ", somma[1], " con le passerelle spezzate, ", somma[2], " con i cannoni italiani zittiti");
-    CHECK(somma[1] < somma[0] * 0.95);
+        if (seme <= 4) quattro += di[0];
+        cresce += di[2] > di[0];
+    }
+    MESSAGE("km² per giorno: ", quattro, " senza nessuno e ", somma[1], " con le passerelle spezzate, in quattro semi; ", somma[0], " e ", somma[2], " con i cannoni italiani zittiti, in dodici; cresce in ", cresce);
+    CHECK(somma[1] < quattro * 0.95);
     CHECK(somma[2] > somma[0] * 1.03);
+    CHECK(cresce >= 8);
 }
 
 TEST_CASE("linea: gli ordini di volo la seguono") {
@@ -479,7 +489,7 @@ TEST_CASE("bollettini: ognuno dice il suo, e i numeri sono quelli del registro")
                 const std::string& x = b.testo[s];
                 CHECK((!x.empty() && x.back() == '.' && x.find("  ") == std::string::npos && x.size() < 700));
                 const int n = b.chieste[s] - b.palloni_di[s] + b.da_terra[s], persi = s ? b.imperiali_giu : b.alleati_giu;
-                if (n > 1 && b.voli) CHECK(x.find(std::string(bollettino::in_lettere(n)).substr(1) + " velivoli nemici") != std::string::npos);
+                if (n > 1 && b.voli) CHECK(x.find(bollettino::in_lettere(n).substr(1) + " velivoli nemici") != std::string::npos);
                 if (x.find("sono rientrati") != std::string::npos || x.find("tornati tutti") != std::string::npos) CHECK(persi == 0);
                 detti += n, veri += s ? b.alleati_giu : b.imperiali_giu;
             }

@@ -23,7 +23,7 @@ viste = [
   { tipo = "cabina", che = "nieuport11", testo = "L'abitacolo. La cappottina con la finestrella si vede in fotografia; la disposizione degli strumenti è una stima." },
   { tipo = "grafico", che = "salita:nieuport11", testo = "I tempi di salita degli aerei, dai fogli dei dati." },
 ]
-vedi = ["ancillotto", "le_rhone_9c", "lewis", "le_prieur", "drachen", "hanriot_hd1", "spad7", "confronto_aerei"]
+vedi = ["nieuport27", "ancillotto", "le_rhone_9c", "lewis", "le_prieur", "drachen", "hanriot_hd1", "spad7", "confronto_aerei"]
 fonti = [
   "Their Flying Machines, Nieuport 11/16 (Davilla e Soltan; Gentilli; Bruce; Shavrov): flyingmachines.ru/Site2/Crafts/Craft25458.htm",
   "Wikipedia, Nieuport 11: en.wikipedia.org/wiki/Nieuport_11",

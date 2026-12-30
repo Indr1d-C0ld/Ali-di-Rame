@@ -28,7 +28,7 @@ Costruiti: 48 (122.01–26, 222.01–14, 322.01–08) e 48 D.IIa (422.01–48) [
 
 Tutti [F]. Nel simulatore il D.IIa ha la tangenza del foglio a 6.800 m [S], e quella pratica misurata a 6.250 [M]: il foglio è ottimista, e lo si sa.
 
-Quaranta duelli alla pari, piloti uguali, vinti e persi [M]: contro lo SPAD VII 13 e 6, il Phönix D.I 9 e 7, l'Hanriot 6 e 11, il Camel 4 e 16; gli altri indecisi.
+Quaranta duelli alla pari, piloti uguali, vinti e persi [M]: contro lo SPAD VII 13 e 6, il Phönix D.I 9 e 7, l'Hanriot 6 e 11, il Camel 4 e 16; gli altri indecisi. Rimisurati il 30/12/2026 con la versione 2.8.0: valgono i numeri del [dossier 57](57_nieuport27.md).
 
 ## 3. I due difetti
 

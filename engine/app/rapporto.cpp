@@ -329,10 +329,10 @@ void Rapporto::scegli_lastra(int k) {
 void Rapporto::disegna_raggi(Tela& t) {
     const auto& x = raggi_[S(lastra_)];
     const double eta = vero_ - lastra_da_;
-    const bool corpo = quanto_ == SezioneX::Quanto::tutto && !x.corpi.empty(), macchina = x.che < Radiografia::Che::uomo && sagome_.contains(x.nome);
+    const bool corpo = quanto_ == SezioneX::Quanto::tutto && !x.corpi.empty(), macchina = x.che < Radiografia::Che::uomo && sagome_.contains(x.sagoma());
     ombra(t, LUCE, 4, 4), t.rettangolo_pieno(LUCE.x, LUCE.y, LUCE.w, LUCE.h, NERO.in(1));
     const int lui = !corpo ? 0 : macchina ? 236 : 330, sua = LUCE.w - 8 - (lui ? lui + 6 : 0);
-    if (macchina) sezione_.disegna(t, {LUCE.x + 4, LUCE.y + 4, sua, LUCE.h - 8}, x, &sagome_.at(x.nome), pal_, quanto_, eta);
+    if (macchina) sezione_.disegna(t, {LUCE.x + 4, LUCE.y + 4, sua, LUCE.h - 8}, x, &sagome_.at(x.sagoma()), pal_, quanto_, eta);
     if (corpo) sezione_corpo_.disegna(t, {macchina ? LUCE.x + LUCE.w - 4 - lui : LUCE.x + (LUCE.w - lui) / 2, LUCE.y + 4, lui, LUCE.h - 8}, x, nullptr, pal_, quanto_, eta, std::min(ferito_, static_cast<int>(x.corpi.size()) - 1));
 }
 
@@ -397,8 +397,9 @@ void Rapporto::avanza(double dt) {
 
 const Modello& Rapporto::modello(const Velivolo& v) {
     const auto& s = v.scheda();
-    auto i = modelli_.find(s.nome);
-    if (i == modelli_.end()) i = modelli_.emplace(s.nome, Modello::costruisci(Velivolo::costruisci(s))).first;
+    const std::string tipo = s.nome + (s.aggiunta ? "+" : "");
+    auto i = modelli_.find(tipo);
+    if (i == modelli_.end()) i = modelli_.emplace(tipo, Modello::costruisci(Velivolo::costruisci(s))).first;
     return i->second;
 }
 

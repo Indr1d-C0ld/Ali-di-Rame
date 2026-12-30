@@ -300,23 +300,25 @@ void Veduta::titolo() {
 
 void Veduta::aereo() {
     const std::size_t segno = f_.che.find('#');        // «albatros_d3_oef153#civetta»: coi segni di qualcuno
-    const Scheda sc = leggi(f_.che.substr(0, segno));
-    const std::string c = f_.come, insegna = segno == std::string::npos ? "" : f_.che.substr(segno + 1);
+    const bool aggiunta = f_.come == "aggiunta";       // l'arma che il reparto può montare in più
+    const Scheda sc = [&] { Scheda q = leggi(f_.che.substr(0, segno)); q.aggiunta = aggiunta; return q; }();
+    const std::string c = aggiunta ? "arma" : f_.come, insegna = segno == std::string::npos ? "" : f_.che.substr(segno + 1);
     const bool nudo = c == "nudo", fianco = c == "fianco", spara = c == "moschetto", volo = c == "volo" || c == "vira" || fianco || spara, moto = c == "moto";
     const bool grande = sc.grande();
+    const SchedaArma una = sc.armi.empty() ? SchedaArma{} : aggiunta ? sc.armi.back() : sc.armi[0];
     girevole_ = true, raggio_ = grande ? 1.52 * sc.superiore.semiapertura : 0.98 * sc.superiore.semiapertura + 2.7, pezzi_ = c == "pezzi" || nudo, suona_ = moto || volo;
     if (c == "muso") raggio_ *= 0.52, alza_ = 0.20, az_ = -0.80, ruota_ = 0.08;
     if (c == "coda") raggio_ *= 0.60, alza_ = 0.24, az_ = -2.45;
     if (grande && (c == "muso" || c == "coda")) raggio_ = c == "muso" ? 6.4 : 6.0;
     if (c == "motore") raggio_ = grande ? 4.3 : 3.2, alza_ = 0.16, az_ = 1.25, ruota_ = 0.05;
-    if (c == "arma") raggio_ = 2.7, alza_ = !sc.armi.empty() && sc.armi[0].sopra_ala ? 0.42 : 0.08, az_ = !sc.armi.empty() && sc.armi[0].sopra_ala ? -0.80 : -1.40, ruota_ = 0.04;
+    if (c == "arma") raggio_ = 2.7, alza_ = !sc.armi.empty() && una.sopra_ala ? 0.42 : 0.08, az_ = !sc.armi.empty() && una.sopra_ala ? -0.80 : -1.40, ruota_ = 0.04;
     const bool razzi = c == "razzi" && sc.razzi.quanti;
     if (razzi) raggio_ = 3.6, alza_ = 0.10, az_ = -0.95, ruota_ = 0.05;
     if (pezzi_) ruota_ = 0, scelto_ = 0, az_ = -0.92, alza_ = 0.36;
     if (volo) alza_ = 0.20, ruota_ = 0.10;
     if (spara) raggio_ = 3.5, alza_ = 0.20, az_ = 1.75, ruota_ = 0.03;
     if (fianco) raggio_ *= 0.66, alza_ = 0.10, az_ = 1.95, ruota_ = 0;           // di lato, a guardare che cosa c'è dipinto
-    mira_ = spara ? V3{sc.armi.back().x, sc.armi.back().y, sc.armi.back().z + 0.15} : razzi ? V3{0.0, -2.2, 0.35} : fianco ? V3{-1.35, 0, 0.1} : c == "arma" && !sc.armi.empty() ? V3{sc.armi[0].x - 0.45, 0.5 * sc.armi[0].y, sc.armi[0].z - 0.05} : c == "motore" ? (sc.motori() > 1 ? V3{-0.95, sc.travi.y, 0.45} : V3{0.8, 0, 0.1}) : c == "muso" ? (grande ? V3{1.7, 0, 0.45} : V3{0.9, 0, 0.2}) : c == "coda" ? (grande ? V3{-1.9, 0, 1.25} : sc.fusoliera.stile == "spad" ? V3{-2.75, 0, 0.30} : V3{-1.5, 0, 0.35}) : grande ? V3{-2.2, 0, 0.4} : V3{-0.3, 0, 0.1};
+    mira_ = spara ? V3{sc.armi.back().x, sc.armi.back().y, sc.armi.back().z + 0.15} : razzi ? V3{0.0, -2.2, 0.35} : fianco ? V3{-1.35, 0, 0.1} : c == "arma" && !sc.armi.empty() ? V3{una.x - 0.45, 0.5 * una.y, una.z - 0.05} : c == "motore" ? (sc.motori() > 1 ? V3{-0.95, sc.travi.y, 0.45} : V3{0.8, 0, 0.1}) : c == "muso" ? (grande ? V3{1.7, 0, 0.45} : V3{0.9, 0, 0.2}) : c == "coda" ? (grande ? V3{-1.9, 0, 1.25} : sc.fusoliera.stile == "spad" ? V3{-2.75, 0, 0.30} : V3{-1.5, 0, 0.35}) : grande ? V3{-2.2, 0, 0.4} : V3{-0.3, 0, 0.1};
     prepara_ = [=, this](Set& s) {
         Velivolo v = Velivolo::costruisci(sc, 3);
         v.pittura = insegna;

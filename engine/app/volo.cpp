@@ -427,7 +427,7 @@ void Volo::cambia_posto() {
     for (int p = posto_ + 1; p <= (grande ? 2 : 1); ++p) {
         if (!PostoDietro::sua(v, p) || !v.uomo(p).presente) { vuoto = grande ? (p == 1 ? "a prua non c'è più nessuno" : "a poppa non c'è più nessuno") : v.scheda().a_prua() ? "davanti non c'è più nessuno" : "dietro non c'è più nessuno"; continue; }
         siedi(p);
-        return cartello((!vuoto.empty() ? vuoto + ". " : std::string()) + (!grande && v.scheda().a_prua() ? (v.scheda().treppiede ? "a prua, all'arma: topo o frecce per la mira, spazio per il fuoco. Mirando indietro la si porta sul secondo treppiede" : "a prua, all'arma: topo o frecce per la mira, spazio per il fuoco. All'indietro non ci arriva") : !grande ? "all'arma dell'osservatore: topo o frecce per la mira, spazio per il fuoco" : p == 1 ? "a prua, in piedi nell'anello: topo o frecce per la mira, spazio per il fuoco" : "a poppa, nella gabbia dietro l'elica: topo o frecce per la mira, spazio per il fuoco"));
+        return cartello((!vuoto.empty() ? vuoto + ". " : std::string()) + (!grande && v.scheda().a_prua() ? (v.scheda().aggiunta ? "a prua, all'arma: topo o frecce per la mira, spazio per il fuoco. Mirando indietro la si porta sul secondo treppiede" : "a prua, all'arma: topo o frecce per la mira, spazio per il fuoco. All'indietro non ci arriva") : !grande ? "all'arma dell'osservatore: topo o frecce per la mira, spazio per il fuoco" : p == 1 ? "a prua, in piedi nell'anello: topo o frecce per la mira, spazio per il fuoco" : "a poppa, nella gabbia dietro l'elica: topo o frecce per la mira, spazio per il fuoco"));
     }
     if (!posto_) return cartello(vuoto.empty() ? "qui si vola da soli" : vuoto);
     posto_ = 0, vista_ = 2, manetta_ = v.comandi.manetta, cartello(auto_ ? "ai comandi; vola ancora l'automatico: {automatico} per la barra" : "ai comandi");
@@ -950,7 +950,7 @@ void Volo::disegna(Pittore& p) {
     for (int giro = 0; giro < 2; ++giro)
         for (const auto& c : z_->corpi) {
             if (c.lontano) continue;
-            const std::string tipo = c.scheda().nome + '#' + std::to_string(c.scheda().carico) + (c.scheda().treppiede ? "t" : "");       // con altre bombe appese è un altro modello
+            const std::string tipo = c.scheda().nome + '#' + std::to_string(c.scheda().carico) + (c.scheda().aggiunta ? "t" : "");       // con altre bombe appese è un altro modello
             if (!modelli_.contains(tipo)) modelli_.emplace(tipo, Modello::costruisci(Velivolo::costruisci(c.scheda())));
             if (giro == 0 && p.diretta < 0.3) continue;   // sotto le nubi niente ombre
             if (giro == 0) p.ombra_a_terra(c, modelli_.at(tipo), z_->terra(c.pos.x, c.pos.y));
@@ -1186,9 +1186,9 @@ void Volo::strumenti(Tela& t) {
 std::map<std::string, Sagoma> Volo::sagome(const Scena& z) {
     std::map<std::string, Sagoma> r;
     for (const auto& x : z.raggi.lastre) {
-        if (x.che >= Radiografia::Che::uomo || r.contains(x.nome)) continue;
+        if (x.che >= Radiografia::Che::uomo || r.contains(x.sagoma())) continue;
         for (const auto& c : z.corpi)
-            if (x.che == Radiografia::Che::aereo && c.scheda().nome == x.nome) { r.emplace(x.nome, Sagoma::di(Velivolo::costruisci(c.scheda()))); break; }
+            if (x.che == Radiografia::Che::aereo && c.scheda().nome == x.nome && (c.scheda().arma_in_piu() && c.scheda().aggiunta) == x.aggiunta) { r.emplace(x.sagoma(), Sagoma::di(Velivolo::costruisci(c.scheda()))); break; }
         for (const auto& m : z.mezzi)
             if (x.che == Radiografia::Che::mezzo && m.scheda().nome == x.nome) { r.emplace(x.nome, Sagoma::di(Mezzo::costruisci(m.scheda()))); break; }
     }
@@ -1205,8 +1205,8 @@ void Volo::sezioni(Tela& t, int y) {
     const Radiografia& x = z_->raggi.lastre.back();
     const double da = z_->t - x.ultimo;
     if (da > 6.5 * pref_.cartelli) return;
-    if (x.che < Radiografia::Che::uomo && !sagome_.contains(x.nome)) for (auto& [n, s] : sagome(*z_)) sagome_.try_emplace(n, std::move(s));
-    const auto s = sagome_.find(x.nome);
+    if (x.che < Radiografia::Che::uomo && !sagome_.contains(x.sagoma())) for (auto& [n, s] : sagome(*z_)) sagome_.try_emplace(n, std::move(s));
+    const auto s = sagome_.find(x.sagoma());
     const auto quanto = pref_.raggi > 1 ? SezioneX::Quanto::tutto : SezioneX::Quanto::macchine;
     int destra = LARGHEZZA_TELA - 14;
     if (s != sagome_.end() && x.che < Radiografia::Che::uomo) destra -= 224, sezione_.disegna(t, {destra, y, 224, 138}, x, &s->second, pal_, quanto, da), destra -= 6;

@@ -28,7 +28,7 @@ void svuota(Velivolo& v) { for (auto& m : v.armi) if (m.mobile) m.colpi = m.dent
 }  // namespace
 
 TEST_CASE("razzi: li porta solo chi ha la prova, pesano, e i tubi vuoti restano appesi") {
-    for (int a = 0; a < AEREI_IN_VOLO; ++a) { CAPTURE(a); CHECK((leggi(file_di(a)).razzi.quanti > 0) == (a == 8 || a == 14)); }
+    for (int a = 0; a < AEREI_IN_VOLO; ++a) { CAPTURE(a); CHECK((leggi(file_di(a)).razzi.quanti > 0) == (a == 8 || a == 14 || a == 22)); }
     Velivolo v = Velivolo::costruisci(leggi("spad7"), 3);
     const double nudo = v.massa();
     v.arma_razzi(99);

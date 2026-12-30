@@ -1,4 +1,5 @@
-// Il posto di pilotaggio del Nieuport 11. Non c'era una tavola: gli strumenti stavano sparsi, legati a una traversa e agli incastri; le manette a sinistra, la bussola in basso,
+// Il posto di pilotaggio del Nieuport 11, e del 27 che gli somiglia: niente cupolino, un parabrezza a mezzaluna, e la Vickers sul dorso [del 27 le fotografie mostrano il parabrezza e l'orlo; il resto è S, dossier 57].
+// Sul Bébé non c'era una tavola: gli strumenti stavano sparsi, legati a una traversa e agli incastri; le manette a sinistra, la bussola in basso,
 // il pulsatore di vetro sul circuito del ricino. Sul Ni.1625 della 77ª si vedono il cupolino di lamiera col suo vetro e un quadrante solo lì sotto.
 // È una ricostruzione: che cosa c'era viene dalle fonti, il posto esatto di ogni cosa è una stima [F, M, S; dossier 33]
 #include "cabina_comune.hpp"
@@ -20,7 +21,19 @@ void Cabina::dipingi_nieuport() {
                 if (i * i + j * j <= 9) metti(x + i, y + j, r.in(i == j ? 1 : std::clamp(5 - (i + j) / 2, 0, r.gradini - 1)));
     };
     // --- il cupolino visto da dietro: l'orlo arrotolato, la lamiera in ombra, il vetro nel suo telaio
-    for (int x = CX - CUPOLA; x <= CX + CUPOLA; ++x) {
+    if (ni27_) for (int x = CX - 212; x <= CX + 212; ++x) {      // la mezzaluna di celluloide nel suo filo di ferro, avvitata al dorso con quattro linguette
+        const double d = x - CX, b = bordo(x), k0 = std::max(0.0, 1 - std::pow(std::abs(d) / 212, 2.6)), su = b - 50 * std::pow(k0, 0.50);
+        for (int y = static_cast<int>(su); y < b + 2; ++y) {
+            const double lato = 212 - std::abs(d), q = std::min<double>(y - su, lato * 0.8);
+            if (q < 6) metti(x, y, tono(METALLO, std::clamp(0.34 + 0.44 * std::sin(PI * (q + 0.5) / 6.5) + 0.10 * (d < 0), 0.04, 0.95), x, y));      // il filo
+            else if (q < 8) metti(x, y, METALLO.in(1));
+            else if (b - y < 5) metti(x, y, tono(METALLO, 0.30 + 0.05 * (b - y), x, y));      // la staffa in basso
+            else if (q < 26 && ret(x, y) > 0.93 + 0.003 * q) metti(x, y, OCRA.in(7));      // ingiallita verso il bordo
+            else if (std::abs(std::remainder(d * 0.8 + y * 1.1, 151.0) - 30) < 1.4 && ret(x, y) > 0.45) metti(x, y, NUBE.in(9));
+            else if (std::abs(std::remainder(d * 0.8 + y * 1.1, 151.0) - 38) < 0.8 && ret(x, y) > 0.6) metti(x, y, NUBE.in(8));
+        }
+    }
+    else for (int x = CX - CUPOLA; x <= CX + CUPOLA; ++x) {
         const double d = x - CX, b = bordo(x), su = b - arco(d);
         for (int y = static_cast<int>(su); y < b + 2; ++y) {
             const double q = y - su, k = (b - y) / 74.0;
@@ -84,7 +97,7 @@ void Cabina::dipingi_nieuport() {
     lastra(578, 452, 588, 484, CUOIO, 0.50), lastra(624, 452, 634, 484, CUOIO, 0.50), vite(583, 458, OCRA), vite(629, 458, OCRA);
     lastra(474, 440, 486, 468, METALLO, 0.40);
     {
-        const char* q = "NIEUPORT-MACCHI";
+        const char* q = ni27_ ? "NIEUPORT  TYPE 27" : "NIEUPORT-MACCHI";
         static Tela prova;
         const int w = targhetta_.misura(q);
         lastra(CX - w / 2 - 6, 462, CX + w / 2 + 6, 477, OCRA, 0.60);
@@ -119,10 +132,11 @@ void Cabina::quadro_nieuport(Pittore& p, const Velivolo& v, std::vector<Capsula>
     static const char* const QUOTA[]{"0", "1", "2", "3", "4", nullptr};
     static const char* const ARIA[]{"0", "1", "2", "3"};
     static const char* const ORE[]{"12", "3", "6", "9", nullptr};
+    static const char* const PIENO[]{"0", "", "1/2", "", "1"};
     const int nsb = static_cast<int>(v.serbatoi.size()), rub = std::clamp(v.comandi.rubinetto, 0, std::max(0, nsb - 1));
     const double livello = nsb ? v.serbatoi[0].kg / v.serbatoi[0].capienza : 0, aria = nsb ? v.serbatoi[0].aria : 0;
     Q(1, 480, 424, 34, {true, -130, 130, 5, 4, GIRI, "GIRI", OCRA}, (giri - 400) / 1000, scossa);      // l'unico al suo posto certo: sotto il cupolino [M]
-    Q(0, 256, 466, 22, {false, -120, 120, 4, 2, BENZ, nullptr, OCRA}, livello, 0.012), targhetta(214, 465, "BENZ.", NERO.in(1));
+    Q(0, 256, 466, 22, {false, -120, 120, 4, 2, ni27_ ? PIENO : BENZ, nullptr, OCRA}, livello, 0.012), targhetta(214, 465, "BENZ.", NERO.in(1));
     Q(2, 606, 500, 40, {false, 0, -360, 5, 10, QUOTA, nullptr, METALLO, true}, std::clamp(v.pos.z / 5000, 0.0, 0.995));      // appeso alle cinghie, che la vibrazione non lo prenda
     {
         const double ora = 9.4 + v.tempo / 3600, cx = 712 + dx, cy = 466 + dy;

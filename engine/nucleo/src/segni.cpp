@@ -192,7 +192,9 @@ void Scena::brucia_la_terra(double dt) {
 
 namespace {
 bool rialza(Scena& z, const Orma& s, double fresca) {   // un aereo distrutto torna dov'era, coi pezzi che aveva
-    Velivolo v = Velivolo::costruisci(Scheda::carica(std::string(KOTS_DATI "/aerei/") + s.nome + ".toml"), 1);
+    Scheda sc = Scheda::carica(std::string(KOTS_DATI "/aerei/") + s.nome + ".toml");
+    Velivolo v = Velivolo::costruisci(sc, 1);
+    if (s.pezzi.size() != 3 * v.parti.size() && sc.arma_in_piu()) sc.aggiunta = true, v = Velivolo::costruisci(sc, 1);      // aveva la seconda arma
     if (s.pezzi.size() != 3 * v.parti.size()) return false;             // la scheda è cambiata: non è più quell'aereo
     for (std::size_t i = 0; i < v.parti.size(); ++i) {
         auto& p = v.parti[i];

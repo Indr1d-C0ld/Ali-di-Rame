@@ -35,6 +35,9 @@ constexpr std::array CODA_GRIFONE{P2{0.42, -0.30}, P2{0.66, -0.30}, P2{0.80, -0.
 constexpr std::array FALCO{P2{-0.97, 0.00}, P2{-0.87, 0.14}, P2{-0.70, 0.17}, P2{-0.50, 0.12}, P2{-0.34, 0.40}, P2{-0.06, 0.72}, P2{0.38, 0.94}, P2{0.31, 0.75}, P2{0.52, 0.73}, P2{0.37, 0.55}, P2{0.52, 0.48}, P2{0.31, 0.33}, P2{0.26, 0.12}, P2{0.60, 0.14}, P2{0.97, 0.28},
                            P2{0.88, 0.04}, P2{0.97, -0.16}, P2{0.56, -0.09}, P2{0.24, -0.14}, P2{0.31, -0.42}, P2{0.17, -0.37}, P2{0.11, -0.62}, P2{-0.02, -0.49}, P2{-0.14, -0.72}, P2{-0.26, -0.42}, P2{-0.40, -0.14}, P2{-0.60, -0.10}, P2{-0.80, -0.07}, P2{-0.89, -0.11}};
 
+// La lupa della 79ª, ricalcata dalla fotografia dello schieramento [F, dossier 57]: magra, il muso alzato, la coda bassa. È lunga più di due volte la sua altezza
+constexpr std::array LUPA{P2{-2.20, 0.55}, P2{-1.75, 0.78}, P2{-1.62, 1.02}, P2{-1.51, 0.84}, P2{-1.20, 0.85}, P2{-0.45, 0.79}, P2{0.31, 0.76}, P2{0.97, 0.78}, P2{1.33, 0.56}, P2{1.53, 0.13}, P2{1.95, -0.20}, P2{2.22, -0.24}, P2{2.16, -0.33}, P2{1.84, -0.33}, P2{1.47, -0.15}, P2{1.45, -0.40}, P2{1.60, -0.93}, P2{1.56, -1.00}, P2{1.35, -1.02}, P2{1.38, -0.89}, P2{1.24, -0.56}, P2{0.91, -0.18}, P2{0.20, -0.11}, P2{-0.20, -0.22}, P2{-0.33, -0.56}, P2{-0.25, -0.95}, P2{-0.27, -1.02}, P2{-0.47, -1.03}, P2{-0.45, -0.91}, P2{-0.56, -0.53}, P2{-0.82, -0.19}, P2{-1.18, 0.05}, P2{-1.40, 0.26}, P2{-1.76, 0.40}, P2{-2.07, 0.44}};
+
 int teschio(double x, double y, bool tibie) {        // 0 niente, 1 osso, 2 vuoto
     x = std::abs(x);
     const bool cranio = ovale(x, y, 0, 0.34, 0.54, 0.52) < 1, mascella = x < 0.30 && y > -0.38 && y < 0.05;
@@ -87,6 +90,7 @@ Fianco_ fianco_di(int tipo) {
         case 13: return {-1.85, 0.06, 0.27};
         case 8: return {-1.78, 0.085, 0.27};
         case 17: return {-2.14, -0.02, 0.24};
+        case 22: return {-1.98, 0.085, 0.205};      // [M] sulla fotografia
         default: return {-1.85, 0.06, 0.29};
     }
 }
@@ -215,7 +219,7 @@ void dipingi_mio(const Personale& m, int tipo, Pelle_ dove, V3 P, V3 N, Tinta& t
 }
 
 Insegna insegna_di(const std::string& k) {
-    static constexpr const char* N[]{"", "senza", "cavallino", "grifone", "teschio", "quattro_assi", "civetta", "falco", "lettera_l", "lettera_g", "brumowski", "anello", "tre_anelli", "numero_7", "numero_6", "astolfi", "corvo_bianco", "corvo_nero", "strisce", "diavolo", "sq28", "sq45", "sq66", "barker", "barker_139", "b5648", "b7283", "b6424", "d8101"};
+    static constexpr const char* N[]{"", "senza", "cavallino", "grifone", "teschio", "quattro_assi", "civetta", "falco", "lettera_l", "lettera_g", "brumowski", "anello", "tre_anelli", "numero_7", "numero_6", "astolfi", "corvo_bianco", "corvo_nero", "strisce", "diavolo", "lupa", "sq28", "sq45", "sq66", "barker", "barker_139", "b5648", "b7283", "b6424", "d8101"};
     for (std::size_t i = 0; i < std::size(N); ++i) if (k == N[i]) return static_cast<Insegna>(i);
     return Insegna::senza;
 }
@@ -257,6 +261,7 @@ void dipingi(Insegna i, int tipo, Pelle_ dove, V3 P, V3 N, double mpp, Tinta& t)
         case Insegna::corvo_bianco: case Insegna::corvo_nero:
             if (const int k = corvo(avanti / 1.25, y); k) k == 1 ? tinge(i == Insegna::corvo_nero ? NERO : BIANCO, i == Insegna::corvo_nero ? 0.02 : -0.03) : tinge(k == 2 ? OCRA : i == Insegna::corvo_nero ? BIANCO : NERO, 0.0);
             break;
+        case Insegna::lupa: if (dentro(LUPA, avanti, y)) tinge(NERO, 0.0); break;
         case Insegna::diavolo:
             if (const int k = diavolo(avanti, y); k) k == 1 ? tinge(ROSSO, 0.0) : k == 2 ? tinge(OCRA, 0.20) : k == 3 ? tinge(NERO, 0.0) : tinge(BIANCO, -0.03);
             break;

@@ -58,7 +58,7 @@ Segni: [F] fonte, [C] calcolo, [S] stima, [M] misurato sul disegno in tre viste,
 
 - 953 kg, 25,1 m². Massima 178 km/h al suolo, come il vero. 1.000 m in 177 s contro 185; 2.000 in 393 contro 420; 3.000 in 667 contro 735; 4.000 in 1.039 contro 1.119: fra il 4 e il 9 % più svelto del vero.
 - Atterra a 90 km/h con 0,9 m/s di caduta, e si ferma in 255 m.
-- Quaranta duelli alla pari, piloti uguali: contro l'Hanriot 12 vinti, 20 persi, 8 pari; contro l'Albatros 10, 10, 20; contro lo SPAD 8, 3, 29; contro l'Aviatik con le ali della prima serie 20, 3, 17.
+- Quaranta duelli alla pari, piloti uguali: contro l'Hanriot 12 vinti, 20 persi, 8 pari; contro l'Albatros 10, 10, 20; contro lo SPAD 8, 3, 29; contro l'Aviatik con le ali della prima serie 20, 3, 17. Rimisurati il 30/12/2026 con la versione 2.8.0: valgono i numeri del [dossier 57](57_nieuport27.md).
 
 **L'avversario ondeggiava.** Dietro al bersaglio chi pilotava il Phönix sbatteva la barra da una parte all'altra, e colpiva in 4 inseguimenti su 12: il gesto era tarato su macchine più pronte. Ora chi pilota un aereo lento a rispondere toglie barra prima, e i 12 inseguimenti riusciti sono 10. Cambia solo per il Phönix e il Caproni, gli unici coi comandi così lenti.
 

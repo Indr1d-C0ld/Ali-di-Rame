@@ -221,12 +221,12 @@ V3 ArmiDelPilota::occhio(const Velivolo& v) {
 }
 bool ArmiDelPilota::si_vede(const Scheda& s, const Arma& a) {
     const auto& f = s.fusoliera.stile;
-    return !a.mobile && !s.grande() && f != "phonix" && f != "phonix_c" && f != "ufag" && f != "nieuport" && !albatros(s);      // sotto il cofano non c'è niente da vedere
+    return !a.mobile && !s.grande() && f != "phonix" && f != "phonix_c" && f != "ufag" && !(f == "nieuport" && a.cambio > 0) && !albatros(s);      // sotto il cofano non c'è niente da vedere
 }
 
 ArmiDelPilota::ArmiDelPilota(const Scheda& s) {
     const auto& stile = s.fusoliera.stile;
-    const bool camel = stile == "camel", spad = stile == "spad", hanriot = e_italiana(s.nazione) && !s.biposto() && !camel && !spad && stile != "nieuport" && stile != "sva", sva = stile == "sva";      // la Lewis sull'ala è quella del modello intero: dall'abitacolo se ne vede il sotto
+    const bool camel = stile == "camel", spad = stile == "spad", hanriot = e_italiana(s.nazione) && !s.biposto() && !camel && !spad && (stile != "nieuport" || s.nieuport27()) && stile != "sva", sva = stile == "sva";      // la Lewis sull'ala è quella del modello intero: dall'abitacolo se ne vede il sotto
     dentro_ = albatros(s), anello_ = hanriot || spad || sva || s.fusoliera.tondo;
     const Velivolo v = Velivolo::costruisci(s);
     const V3 o = occhio(v);
@@ -288,7 +288,7 @@ V3 ArmiDelPilota::bocca(const Velivolo& v, int k) const {
     return v.parti[S(a.parte)].cg + q.da + Quat::asse({0, 1, 0}, -a.alzo).ruota(b);
 }
 V3 ArmiDelPilota::manovella(const Velivolo& v, int k, double tira) const {
-    if (k >= 0 && k < static_cast<int>(v.armi.size()) && v.armi[S(k)].parte >= 0 && v.scheda().fusoliera.stile == "nieuport") {      // sopra la testa: il tamburo mentre si cambia, la leva dell'otturatore quando si libera
+    if (k >= 0 && k < static_cast<int>(v.armi.size()) && v.armi[S(k)].parte >= 0 && v.scheda().fusoliera.stile == "nieuport" && v.armi[S(k)].cambio > 0) {      // sopra la testa: il tamburo mentre si cambia, la leva dell'otturatore quando si libera
         const Arma& a = v.armi[S(k)];
         const V3 cg = v.parti[S(a.parte)].cg, perno = cg + V3{-0.07, 0, -0.045}, dove = a.inceppata ? cg + V3{-0.16 - 0.06 * tira, -0.035, 0.0} : cg + V3{-0.12, 0.05, 0.075};
         return perno + Quat::asse(Y, -a.ribaltata()).ruota(dove - perno) - occhio(v);

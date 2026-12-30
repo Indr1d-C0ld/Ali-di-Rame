@@ -8,7 +8,7 @@
 hanriot_hd1 = { nome = "Hanriot HD.1", vel = 183, forza = 1.00, modello = "hanriot_hd1" }
 spad7 = { nome = "SPAD VII", vel = 193, forza = 1.05, modello = "spad7" }
 spad13 = { nome = "SPAD XIII", vel = 215, forza = 1.18, modello = "spad13" }
-nieuport27 = { nome = "Nieuport 27", vel = 180, forza = 0.92 }
+nieuport27 = { nome = "Nieuport 27", vel = 172, forza = 0.92, modello = "nieuport27" }
 camel = { nome = "Sopwith Camel", vel = 185, forza = 1.20, modello = "sopwith_camel" }
 bristol = { nome = "Bristol F.2b", vel = 195, forza = 0.95, dietro = 0.75, posti = 2 }
 re8 = { nome = "R.E.8", vel = 162, dietro = 0.45, posti = 2, modello = "re8" }

@@ -376,7 +376,7 @@ Comandi Avversario::comanda(const Velivolo& io, const Velivolo& lui, Scena& s) {
             if (raffica_ > 0) {
                 raffica_ -= dt, c.fuoco = mira < 2.2 * largo && l < 1.5 * tiro;
                 if (raffica_ <= 0) pausa_ = s.caso.uniforme(0.25, 0.9);
-            } else if (l < tiro * (io.scheda().armi.size() > 1 ? 1.15 : 1.0) && mira < largo && pausa_ <= 0) {
+            } else if (l < tiro * (io.armi.size() > 1 ? 1.15 : 1.0) && mira < largo && pausa_ <= 0) {
                 raffica_ = s.caso.uniforme(0.5, 1.1) + (occhio() > 0.6 && l < 80 ? 0.7 : 0.0), ++raffiche, diventa(Fa::spara), c.fuoco = true;
             } else if (fa == Fa::spara && da > 1.5) diventa(Fa::insegue);
         }

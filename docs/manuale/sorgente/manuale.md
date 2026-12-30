@@ -1,6 +1,6 @@
 # Per cominciare
 
-**Ali di Rame** è un simulatore di volo sul fronte italiano, dal novembre 1917 al novembre 1918. Si volano ventidue aerei, da soli o in pattuglia, dentro una guerra che va avanti anche quando non ci siete.
+**Ali di Rame** è un simulatore di volo sul fronte italiano, dal novembre 1917 al novembre 1918. Si volano ventitré aerei, da soli o in pattuglia, dentro una guerra che va avanti anche quando non ci siete.
 
 Ogni aereo è fatto di pezzi. Lo stesso pezzo pesa, porta, si colpisce, brucia e si stacca. Per questo un danno non toglie punti: cambia il modo in cui l'aereo vola.
 
@@ -87,7 +87,7 @@ Le note sotto il modulo spiegano il compito. Se una frase in rosso dice che lo c
 
 | Tasto | Pagina |
 |---|---|
-| `F1` | l'enciclopedia: 147 voci, con figure girate dal motore del gioco e fotografie d'archivio |
+| `F1` | l'enciclopedia: 149 voci, con figure girate dal motore del gioco e fotografie d'archivio |
 | `F2` | joystick e gamepad |
 | `F3` | i duelli storici e la sfida libera |
 | `F4` | l'albo: piloti, reparti, classifica, cronaca, bollettini, comandi |
@@ -102,7 +102,7 @@ Le note sotto il modulo spiegano il compito. Se una frase in rosso dice che lo c
 
 ## Il foglio di carico
 
-`F6` mostra che cosa si mette a bordo: benzina, nastri, tipo di cartucce, bombe, razzi, peso di chi pilota. Accanto si legge subito che cosa ne viene: corsa di decollo, salita, tangenza, minuti di benzina, carico di rottura, e dove cade il baricentro. Sull'SP.3 si sceglie anche il secondo treppiede. `R` rimette il carico di regola.
+`F6` mostra che cosa si mette a bordo: benzina, nastri, tipo di cartucce, bombe, razzi, peso di chi pilota. Accanto si legge subito che cosa ne viene: corsa di decollo, salita, tangenza, minuti di benzina, carico di rottura, e dove cade il baricentro. Sull'SP.3 si sceglie anche il secondo treppiede, sul Nieuport 27 una seconda mitragliatrice. `R` rimette il carico di regola.
 
 ![Il foglio di carico, coi razzi Le Prieur sullo SPAD VII](carico_razzi.png)
 
@@ -259,7 +259,7 @@ Senza una ruota, tenete su quell'ala finché c'è velocità. Senza carrello la p
 
 ![Il serbatoio scoppia in volo, e i rottami dopo l'urto](scoppio.png,schianto.png)
 
-# I ventidue aerei
+# I ventitré aerei
 
 I numeri delle schede sono quelli da cui parte il gioco, e vengono dai suoi file di dati. Velocità e salita storiche hanno una fonte; molti limiti di rottura sono stime. I commenti in `data/aerei/` dicono quali.
 
@@ -267,6 +267,11 @@ I numeri delle schede sono quelli da cui parte il gioco, e vengono dai suoi file
 Ottanta cavalli, un'ala e mezza, una Lewis sopra la testa. Nel 1917 era già vecchio.
 **Finito il tamburo** il pilota ribalta l'arma e lo cambia a mano: volate diritto finché non ha finito.
 In picchiata l'ala piccola vibra. Chi insiste la perde. Porta otto razzi contro i palloni.
+
+@aereo nieuport27
+Sale un po' meglio dell'Hanriot e gira stretto, ma in piano quasi tutti lo lasciano indietro. È l'aereo della 79ª fino all'armistizio.
+**Combattete girando.** Se il nemico se ne va in velocità, lasciatelo andare.
+Ha una Vickers sola. Nel foglio di carico si aggiunge una Lewis sopra l'ala: ventitré chili in più, due tamburi, e per cambiarli si vola diritto. Porta quattro razzi. In picchiata, come sul Nieuport 11, l'ala piccola vibra prima di cedere.
 
 @aereo hanriot_hd1
 Il caccia delle squadriglie italiane. Vira stretto, soprattutto a destra, e perdona molto.
@@ -657,7 +662,7 @@ Alcune cose che conviene sapere:
 
 - **Le altezze sono vere**, un punto ogni cento metri, ma contate dalla pianura vicina e non dal mare. Il vento non segue ancora le valli.
 - **I tedeschi** ci sono dal novembre 1917 al marzo 1918: si volano nelle sortite libere e nei duelli, non in carriera. Gli AEG stanno nell'albo, non nel cielo.
-- **Non ci sono tutti gli aerei.** Nieuport 27 e Bristol F.2b volano nell'albo, non nel cielo.
+- **Non ci sono tutti gli aerei.** Bristol F.2b e AEG G.IV volano nell'albo, non nel cielo.
 - **La carriera** usa gradi e medaglie documentati; quanto merito serva per averli è una stima. Lo stesso vale per i tempi dell'officina.
 - **Le tavole degli strumenti** di alcuni aerei austro-ungarici sono ricostruite per analogia, dove non abbiamo trovato fotografie.
 - **Missioni e piccoli episodi** delle due campagne sono inventati; date e fatti generali no.

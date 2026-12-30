@@ -19,7 +19,7 @@ def figura(nomi, dida):
     return f'<figure class="n{len(nomi.split(","))}">{im}<figcaption>{riga(dida)}</figcaption></figure>'
 
 SCHEDE = [   # file, immagine, abitacolo, chi lo volava
- ("nieuport11","nieuport11","cabina_nieuport"),("hanriot_hd1","hanriot_hd1","cabina_hanriot"),("spad7","spad7","cabina_spad"),("spad13","spad13","cabina_spad13"),("sopwith_camel","sopwith_camel","cabina_camel"),
+ ("nieuport11","nieuport11","cabina_nieuport"),("nieuport27","nieuport27","cabina_nieuport27"),("hanriot_hd1","hanriot_hd1","cabina_hanriot"),("spad7","spad7","cabina_spad"),("spad13","spad13","cabina_spad13"),("sopwith_camel","sopwith_camel","cabina_camel"),
  ("albatros_d3_oef153","albatros_d3","cabina_albatros"),("albatros_d5","albatros_d5","cabina_albatros_d5"),("aviatik_d1","aviatik_d1","cabina_aviatik"),("phonix_d1","phonix_d1","cabina_phonix"),("phonix_d2","phonix_d2","cabina_phonix_d2"),
  ("saml_s2","saml_s2","cabina_saml"),("pomilio_pe","pomilio_pe","cabina_pomilio"),("sia7b","sia7b","cabina_sia"),("sp3","sp3","cabina_sp3"),("re8","re8","cabina_re8"),("sva5","sva5","cabina_sva5"),("brandenburg_c1","brandenburg_c1","cabina_brandenburg"),("ufag_c1","ufag_c1","cabina_ufag"),("phonix_c1","phonix_c1","cabina_phonix_c"),("dfw_c5","dfw_c5","cabina_dfw"),("caproni_ca3","caproni_ca3","cabina_caproni"),("brandenburg_c1_notte","brandenburg_notte","fari_atterraggio")]
 
@@ -28,7 +28,7 @@ def aereo(nome, testo):
     f, im, cab = next(s for s in SCHEDE if s[0] == nome)
     d = tomllib.loads((RADICE / f"data/aerei/{f}.toml").read_text()); st, lim, mot = d["storia"], d["limiti"], d["motore"]
     quanti = len(d.get("gruppi", [])) or 1; quanti = 3 if f == "caproni_ca3" else 1
-    armi = ", ".join(f"{a['nome']} ({a['colpi']})" for a in d["armi"])
+    armi = ", ".join(f"{a['nome']} ({a['colpi']}{', a richiesta' if a.get('facoltativa') else ''})" for a in d["armi"])
     s = [("Motore", ("3 × " if quanti == 3 else "") + re.sub(r" \d+ CV$", "", mot["nome"]) + f", {num(mot['cavalli'])} CV"), ("Velocità", f"{num(st['vmax_kmh'])} km/h"), ("Tangenza", f"{num(st['tangenza'])} m"),
          ("A " + num(st["salita"][-1 if len(st['salita']) < 3 else 1][0]) + " m in", "{:.0f} min {:02.0f} s".format(*divmod(st["salita"][-1 if len(st['salita']) < 3 else 1][1], 60))),
          ("Carico di rottura", f"{lim['rottura_g']:.1f} g".replace(".", ",")), ("Picchiata, rottura", f"{num(lim['picchiata_rottura_kmh'])} km/h"), ("Benzina", f"{num(d['masse']['benzina_l'])} litri"), ("Armi (colpi)", armi)]
@@ -56,7 +56,7 @@ def corpo(md):
             while i + 1 < len(righe) and righe[i+1].strip(): i += 1; t.append(righe[i])
             out.append(aereo(n, t))
         elif r.strip() == "@obiettivi":
-            n, h = obiettivi(); assert n == 126, n; out.append(h)
+            n, h = obiettivi(); assert n == 127, n; out.append(h)
         elif r.startswith("> "): out.append(f'<aside>{riga(r[2:])}</aside>')
         elif r.startswith("|"):
             t = []

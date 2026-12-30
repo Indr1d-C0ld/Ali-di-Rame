@@ -16,7 +16,7 @@ using namespace kots;
 
 namespace {
 std::size_t S(int i) { return static_cast<std::size_t>(i); }
-Scheda leggi(int carico = -1, bool treppiede = false) { Scheda s = Scheda::carica(KOTS_DATI "/aerei/sp3.toml"); s.appendi(carico), s.treppiede = treppiede; return s; }
+Scheda leggi(int carico = -1, bool treppiede = false) { Scheda s = Scheda::carica(KOTS_DATI "/aerei/sp3.toml"); s.appendi(carico), s.aggiunta = treppiede; return s; }
 double giro_dell_arma(bool treppiede, double secondi) {        // chi osserva mira dritto all'indietro, un po' in alto: dove arriva la canna, in valore assoluto
     Scena z(4);
     z.metti(Velivolo::costruisci(leggi(-1, treppiede), 4), {0, 0, 2000}, 0, 33);
@@ -93,12 +93,12 @@ TEST_CASE("SP.3: chi arriva da dietro lo prende indifeso, chi gli passa davanti 
 
 TEST_CASE("SP.3: il secondo treppiede si sceglie nel carico, e gli altri aerei non ce l'hanno") {
     Allestimento a;
-    a.treppiede = true;
-    CHECK(corretto(a, leggi(), giorno_di(1917, 12, 1)).treppiede);
-    CHECK_FALSE(corretto(a, Scheda::carica(KOTS_DATI "/aerei/saml_s2.toml"), giorno_di(1917, 12, 1)).treppiede);
+    a.aggiunta = true;
+    CHECK(corretto(a, leggi(), giorno_di(1917, 12, 1)).aggiunta);
+    CHECK_FALSE(corretto(a, Scheda::carica(KOTS_DATI "/aerei/saml_s2.toml"), giorno_di(1917, 12, 1)).aggiunta);
     Ordine o = Ordine::scrivi(Compito::fotografie, 21, 0, 0, false, 5, giorno_di(1917, 12, 1), 10);
     CHECK(Sortita(o).apri()->corpi[0].armi.at(0).perni.size() == 1);
-    o.allestimento.treppiede = true;
+    o.allestimento.aggiunta = true;
     CHECK(Sortita(o).apri()->corpi[0].armi.at(0).perni.size() == 2);
 }
 

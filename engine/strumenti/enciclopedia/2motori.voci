@@ -12,12 +12,13 @@ V: aereo | hanriot_hd1 | muso | Il muso dell'Hanriot: dentro il cofano gira tutt
 V: foto | rotativo_sezionato.bmp | Museo della scienza e della tecnologia, Milano · CC BY-SA 4.0 | Un rotativo Gnome et Rhône aperto per studio: si vedono i pistoni, e tre dei nove tubi di rame che portano la miscela.
 V: danno | hanriot_hd1 | olio | Tranciato il tubo dell'olio: quello che esce va addosso al pilota.
 V: aereo | hanriot_hd1 | moto | Al minimo e poi su di giri. Invio per ingrandire e sentirlo.
-R: hanriot_hd1 liquidi suono
-F: 9j rot rothn
+V: aereo | nieuport27 | muso | Sul Nieuport 27. Davanti a ogni cilindro c'è un'asta sola; i tubi di rame restano dietro.
+R: hanriot_hd1 nieuport27 liquidi suono
+F: 9j 9jva rot rothn
 # 
 In un motore rotativo l'albero sta fermo, imbullonato alla fusoliera, e sono i cilindri a girare insieme all'elica. L'aria li raffredda da sola: niente radiatore, niente acqua, niente volano. Per questo pesa così poco: un in linea ad acqua della stessa epoca pesa più del doppio.
 # Come respira
-La miscela di aria e benzina entra dall'albero cavo nel carter, e di lì sale alle teste per nove tubi di rame che si vedono sul davanti dei cilindri. Il pilota ha due leve: quella dell'aria e quella fine della benzina. A ogni cambio di quota o di giri vanno ritoccate insieme, altrimenti il motore tossisce o si spegne.
+La miscela di aria e benzina entra dall'albero cavo nel carter, e di lì sale alle teste per nove tubi di rame, che sul 9J stanno dietro i cilindri. Il pilota ha due leve: quella dell'aria e quella fine della benzina. A ogni cambio di quota o di giri vanno ritoccate insieme, altrimenti il motore tossisce o si spegne.
 Per rallentare in atterraggio si usa un bottone sulla barra, che toglie l'accensione: il motore tace, l'elica continua a girare per inerzia, si lascia il bottone e riparte.
 # L'olio di ricino
 Nel carter c'è benzina, e la benzina scioglie gli oli minerali. Quello di ricino no. Dopo aver fatto il suo lavoro esce dagli scarichi e se ne va nel vento, tutto: quasi cinque chili l'ora. Il cofano serve anche a buttarlo sotto, lontano dal pilota. Una parte arriva comunque sul parabrezza, sugli occhiali e nei polmoni.
@@ -262,7 +263,7 @@ V: danno | nieuport11 | olio | Tranciato il tubo dell'olio.
 R: nieuport11 le_rhone_9j clerget_9b liquidi suono
 F: z12 z13 z6
 # 
-Il fratello minore del 9J dell'Hanriot: gli stessi nove cilindri che girano, gli stessi tubi di rame, quattro litri in meno. Nel 1916 ottanta cavalli bastavano per un caccia. Un anno e mezzo dopo erano meno della metà di quelli che aveva davanti.
+Il fratello minore del 9J dell'Hanriot: gli stessi nove cilindri che girano, i tubi di rame davanti ai cilindri invece che dietro, quattro litri in meno. Nel 1916 ottanta cavalli bastavano per un caccia. Un anno e mezzo dopo erano meno della metà di quelli che aveva davanti.
 # Il vantaggio di essere piccolo
 Pesa poco e trascina poco. La trottola si sente meno che sull'Hanriot o sul Camel, e a mezza forza beve una ventina di chili di benzina l'ora: con un serbatoio piccolo si resta in aria due ore e mezza.
 # Quando si guasta

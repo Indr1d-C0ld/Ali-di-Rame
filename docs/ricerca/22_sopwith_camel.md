@@ -56,7 +56,7 @@ Segni: [F] fonte, [C] calcolo, [S] stima, [M] misurato sul disegno, sulle fotogr
 | Secondi per piegarsi di 60° a 130 km/h | 1,55 | 1,50 | 1,70 | 1,80 | 1,93 |
 
 - Con la barra a un terzo, in dodici secondi fa 451 gradi a destra perdendo 81 metri, 390 a sinistra perdendone 3.
-- Quaranta duelli alla pari, vinti e persi: contro l'Albatros 15 e 5, l'Aviatik 15 e 8, il Phönix 21 e 2, l'Hanriot 9 e 2, lo SPAD 15 e 3.
+- Quaranta duelli alla pari, vinti e persi: contro l'Albatros 15 e 5, l'Aviatik 15 e 8, il Phönix 21 e 2, l'Hanriot 9 e 2, lo SPAD 15 e 3. Rimisurati il 30/12/2026 con la versione 2.8.0: valgono i numeri del [dossier 57](57_nieuport27.md).
 - Posa a 79 km/h con 1,1 m/s di caduta. Con mezza ala alta senza tela arriva a 90 e si ferma intero.
 
 ## 5. Che cosa si è corretto strada facendo

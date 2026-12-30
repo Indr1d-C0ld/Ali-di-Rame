@@ -74,14 +74,14 @@ Le case vicino al fronte sono rovine: muri, travi, mucchi di sassi. Sono un buon
 
 @@ san_luca | Campo di San Luca | UN CAMPO NASCOSTO A DIECI CHILOMETRI DAL FRONTE | Luoghi | 50
 D: Reparti da ricognizione | 115ª e 139ª, coi SAML | F
-D: Reparti da caccia | 78ª, con gli Hanriot, e 79ª | F
+D: Reparti da caccia | 78ª, con gli Hanriot, e 79ª, coi Nieuport 27 | F
 D: Tende | una per aereo, tipo Mercandino o Sarzotto | F
 D: Bombardato | il 22 giugno 1918 | F
 V: campo | S. Luca | linea | La linea degli aerei davanti alle tende.
 V: campo | S. Luca | tende | Le tende, una per aereo.
 V: campo | S. Luca | hangar | L'hangar grande di tela, tipo Bessonneau.
 V: campo | S. Luca | alto | Dall'alto: un prato qualunque, se non si sa che cosa guardare.
-R: avieri saml_s2 hanriot_hd1 motta istrana
+R: avieri saml_s2 hanriot_hd1 nieuport27 cerutti motta istrana
 F: fronte doss
 # 
 A nord di Treviso, a ridosso del Piave. La ricognizione stava sul lato ovest, i caccia sui lati est e nord-est. Ogni aereo aveva la sua tenda, sparsa fra gli alberi; c'era un solo hangar grande. Vasche d'acqua contro gli incendi e piazzole di cemento per le mitragliatrici.

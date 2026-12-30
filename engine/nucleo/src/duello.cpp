@@ -110,6 +110,7 @@ std::string segno_del_reparto(int aereo, const std::string& sigla) {
     if (sigla == "91a" && aereo == 12) return "";              // la livrea del XIII è già la sua
     if (((aereo == 8 || aereo == 14) && sigla == "77a") || (aereo == 9 && sigla == "30J") || (aereo == 6 && sigla == "74J") || (aereo == 13 && sigla == "68J")) return "";
     if (aereo == 18) return sigla == "J39" ? "corvo_nero" : "senza";      // la Jasta 39 il corvo, la 1 niente; della 31 si sa solo del diavolo di Boldt [dossier 46]
+    if (aereo == 22) return sigla == "79a" ? "lupa" : "senza";            // la lupa nera sul fianco di tutta la squadriglia [fotografia, dossier 57]
     return aereo == 10 && (sigla == "28" || sigla == "45" || sigla == "66") ? "sq" + sigla : "senza";
 }
 std::string pittura_di(const Persona& p, int aereo) {
@@ -118,6 +119,7 @@ std::string pittura_di(const Persona& p, int aereo) {
     if (p.pittura == "cavallino" || p.pittura == "teschio") return aereo == 8 || aereo == 12 ? p.pittura : "senza";       // le fonti li mettono sullo SPAD
     if (p.pittura.starts_with("corvo") || p.pittura == "strisce" || p.pittura == "diavolo") return aereo == 18 ? p.pittura : "senza";
     if (p.pittura == "brumowski") return aereo == 1 ? "brumowski" : "senza";
+    if (p.pittura == "mir") return aereo == 22 ? "" : "senza";            // la livrea del 27 è la macchina di Cerutti
     if (p.pittura == "barker") return aereo == 10 ? "barker" : "senza";
     return p.pittura;
 }

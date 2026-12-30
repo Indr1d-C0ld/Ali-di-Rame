@@ -132,7 +132,7 @@ std::vector<Dato> righe_di_scheda(const std::string& scheda, const std::string& 
         r.push_back({"Salita", sal, P("storia", "salita")});
         r.push_back({"Quota di tangenza", num(s.storia.tangenza) + " m", P("storia", "tangenza")});
         r.push_back({"Le ali cedono a", num(s.limiti.rottura_g, 1) + " g", P("limiti", "rottura_g")});
-        for (const auto& w : s.armi) r.push_back({w.mobile ? "Arma mobile" : "Arma fissa", w.nome + ", " + std::to_string(w.colpi) + " colpi", ' '});
+        for (const auto& w : s.armi) r.push_back({w.mobile ? "Arma mobile" : "Arma fissa", w.nome + ", " + std::to_string(w.colpi) + " colpi" + (w.facoltativa ? ", a richiesta" : ""), ' '});
         if (s.bombe.quante) r.push_back({"Bombe", std::to_string(s.bombe.quante) + " da " + num(s.bombe.kg) + " kg", P("bombe", "kg")});
         r.push_back({"Pezzi che si rompono", std::to_string(v.parti.size()) + ", e " + std::to_string(v.cavi.size()) + " fra funi e tubi", 'C'});
         return r;

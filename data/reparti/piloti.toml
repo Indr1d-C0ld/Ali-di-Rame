@@ -103,7 +103,8 @@ reparto = [["1917-11-10", "79a"]]
 grado = [["1917-11-10", "sergente"]]
 vittorie = 0
 totale = 17
-insegna = "l'asso di fiori e la sigla MIR"
+insegna = "l'asso di bastoni e la sigla MIR"
+pittura = "mir"
 tratti = { guida = 0.95, coraggio = 0.9 }
 nota = "Audace, esuberante. Sergente per tutta la guerra."
 [[pilota]]

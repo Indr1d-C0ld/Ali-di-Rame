@@ -91,6 +91,7 @@ double apertura(const Scheda& s, double x, double y) {
         return std::pow(std::pow(std::abs(q), 2.6) + std::pow(std::abs(y) / w, 2.6), 1 / 2.6);
     }
     if (f.stile == "camel") { const double q = (x - xp) / 0.275; return std::pow(std::pow(std::abs(q), 2.5) + std::pow(std::abs(y) / 0.235, 2.5), 1 / 2.5); }      // piccolo, incastrato fra le culatte e il serbatoio [M]
+    if (s.nieuport27()) { const double q = (x - xp + 0.02) / 0.275; return std::pow(std::pow(std::abs(q), 2.3) + std::pow(std::abs(y) / 0.255, 2.3), 1 / 2.3); }      // più corta e più tonda [M]
     if (f.stile == "nieuport") { const double q = (x - xp) / 0.33; return std::pow(std::pow(std::abs(q), 2.4) + std::pow(std::abs(y) / 0.255, 2.4), 1 / 2.4); }      // tondeggiante, sotto l'intaglio dell'ala [M]
     if (!s.biposto()) return std::sqrt(std::pow((x - xp) / 0.45, 2) + std::pow(y / 0.27, 2));
     const double davanti = xp + 0.44, dietro = f.x_osservatore - 0.46;
@@ -122,8 +123,8 @@ Pianta pianta(const SchedaAla& a, double y) {
         if (a.alettoni) p.dietro -= 0.050 * std::clamp((y - a.inizio_alettone) / (a.semiapertura - 0.5 - a.inizio_alettone), 0.0, 1.0);
         if (y < a.svaso) p.scavo = a.fondo_svaso * std::pow(1 - std::pow(y / a.svaso, 2.6), 0.75), p.dietro += p.scavo;
     } else if (a.squadrata) {          // lo SPAD: pianta rettangolare, gli angoli smussati, di più quello dietro [fotografie]; al centro lo scavo per il pilota
-        const double u = std::clamp((y - a.semiapertura + 0.17) / 0.17, 0.0, 1.0), s = std::clamp((y - a.semiapertura + 0.36) / 0.36, 0.0, 1.0);
-        p.avanti = 0.12 * (1 - std::sqrt(std::max(0.0, 1 - u * u))), p.dietro = 0.27 * (1 - std::sqrt(std::max(0.0, 1 - std::pow(s, 2.3)))), p.chiude = std::sqrt(std::max(0.0, 1 - std::pow(u, 6)));
+        const double u = std::clamp((y - a.semiapertura + 0.17) / 0.17, 0.0, 1.0), s = std::clamp((y - a.semiapertura + a.giro_dietro) / a.giro_dietro, 0.0, 1.0);
+        p.avanti = 0.12 * (1 - std::sqrt(std::max(0.0, 1 - u * u))), p.dietro = (a.giro_dietro > 0.5 ? 0.33 : 0.27) * (1 - std::sqrt(std::max(0.0, 1 - std::pow(s, 2.3)))), p.chiude = std::sqrt(std::max(0.0, 1 - std::pow(u, 6)));
         if (y < a.svaso) p.scavo = a.fondo_svaso * (1 - std::pow(y / a.svaso, 2.4)), p.dietro += p.scavo;
     } else if (a.diritta) {            // l'UFAG: bordo d'entrata diritto fin quasi in cima, estremità che piega indietro, e il bordo d'uscita scavato al centro [dal trittico]
         const double u = std::clamp((y - a.semiapertura + 0.28) / 0.28, 0.0, 1.0), s = std::clamp((y - a.semiapertura + 0.62) / 0.62, 0.0, 1.0);

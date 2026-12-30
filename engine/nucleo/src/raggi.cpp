@@ -49,7 +49,7 @@ Raggi::Prima Raggi::guarda(const Velivolo& v) {
 void Raggi::colpo(double t, const Velivolo& v, const Colpo& c, const Prima& p) {
     if (v.strada.empty()) return;
     Radiografia& r = lastra(t, Radiografia::Che::aereo, v.numero);
-    if (r.nome.empty()) r.nome = v.scheda().nome, r.carico = v.scheda().carico;
+    if (r.nome.empty()) r.nome = v.scheda().nome, r.carico = v.scheda().carico, r.aggiunta = v.scheda().arma_in_piu() && v.scheda().aggiunta;
     for (const auto& q : v.strada) {
         if (q.parte < 0) continue;
         auto k = std::find_if(r.pezzi.begin(), r.pezzi.end(), [&](const Radiografia::Pezzo& x) { return x.parte == q.parte; });

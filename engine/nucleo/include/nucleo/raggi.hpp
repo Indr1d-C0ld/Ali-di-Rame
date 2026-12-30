@@ -20,6 +20,8 @@ struct Radiografia {
     int numero = 0;                // di chi è stato colpito
     std::string nome;              // la scheda dell'aereo o del mezzo; di un uomo, chi è
     int carico = 0;                // bombe appese: cambiano il modello
+    bool aggiunta = false;         // la seconda arma, dove si può scegliere: sono pezzi in più
+    std::string sagoma() const { return aggiunta ? nome + '+' : nome; }
     struct Via {
         std::vector<Attraversato> tratti;            // assi di progetto
         Munizione tipo = Munizione::ordinaria;

@@ -54,7 +54,7 @@ FoglioDiCarico::FoglioDiCarico(const Ordine& o, bool comanda)
 
 Velivolo FoglioDiCarico::fatto(bool di_regola) const {
     Scheda s = s_;
-    s.appendi(o_.carico), s.treppiede = !di_regola && o_.allestimento.treppiede;
+    s.appendi(o_.carico), s.aggiunta = !di_regola && o_.allestimento.aggiunta;
     Velivolo v = Velivolo::costruisci(s, 1);
     if (!di_regola) allestisci(v, o_.allestimento);
     return v;
@@ -83,7 +83,7 @@ bool FoglioDiCarico::c_e(int v) const {
         case dietro: return mobili;
         case bombe: return comanda_ && sceglie_le_bombe(o_.compito, o_.aereo) && !carichi_di(o_.aereo).empty();
         case razzi: return s_.razzi.quanti > 0;
-        case sostegno: return s_.due_sostegni();
+        case sostegno: return s_.ha_aggiunta();
         default: return v < VOCI;
     }
 }
@@ -100,7 +100,7 @@ std::string FoglioDiCarico::valore(int v) const {
         case bombe: return carichi_di(o_.aereo).empty() ? "non ne porta" : o_.carico < 0 ? "nessuna" : carichi_di(o_.aereo)[S(o_.carico)].nome;
         case razzi: return s_.razzi.quanti == 0 ? "non ne porta" : a.razzi ? f("%.0f Le Prieur, sui montanti", a.razzi) : "nessuno";
         case pilota: return f("%.0f kg, vestito", a.pilota);
-        case sostegno: return a.treppiede ? "due treppiedi" : "solo a prua";
+        case sostegno: return s_.arma_in_piu() ? (a.aggiunta ? "montata" : "nessuna") : a.aggiunta ? "due treppiedi" : "solo a prua";
         default: return "";
     }
 }
@@ -129,7 +129,7 @@ void FoglioDiCarico::premi(Tasto k) {
         case bombe: { const int q = static_cast<int>(carichi_di(o_.aereo).size()) + 1; o_.carico = (o_.carico + 1 + d + q) % q - 1; break; }
         case razzi: a.razzi = a.razzi ? 0 : s_.razzi.quanti; break;
         case pilota: a.pilota += 5 * d; break;
-        case sostegno: a.treppiede = !a.treppiede; break;
+        case sostegno: a.aggiunta = !a.aggiunta; break;
         default: break;
     }
     a = corretto(a, s_, o_.giorno);
@@ -225,7 +225,7 @@ void FoglioDiCarico::disegna(Tela& t) {
         const int ry = PRIMA + k * PASSO_VOCI, vx = x0 + 104;
         const bool questa = k == voce_, si = c_e(k);
         if (questa) t.rettangolo_pieno(x0 - 6, ry - 6, x1 - x0 + 12, PASSO_VOCI - 2, TELA.in(8));
-        testo(t, piccolo_, x0, ry + 1, VOCE[k], questa ? rosso : grigio);
+        testo(t, piccolo_, x0, ry + 1, k == sostegno && s_.arma_in_piu() ? "LEWIS" : VOCE[k], questa ? rosso : grigio);
         for (int i = vx; i < x1; i += 3) t.pixel(i, ry + 12, TERRA.in(5));
         const std::string che = valore(k);
         const int posto = x1 - vx - 16;
@@ -252,7 +252,8 @@ void FoglioDiCarico::disegna(Tela& t) {
         note.push_back({"Contro i palloni. Partono sgranati in un secondo e mezzo: contatto a duecento metri, in picchiata, e la mira ferma finché non è partito l'ultimo. Oltre i centocinquanta metri non accendono più.", ink});
         if (o_.allestimento.razzi) note.push_back({f("Tubi, fili e bacchette tolgono %.1f km/h, e i tubi restano. Con la pioggia le micce fanno cilecca.", std::max(0.0, regola_pronta_ && scelta_pronta_ ? (regola_.vmax_2000 - scelta_.vmax_2000) * 3.6 : 0.0)), ink});
     }
-    if (voce_ == sostegno) note.push_back({"Un secondo treppiede fra i due posti: l'osservatore ci porta la mitragliatrice e spara all'indietro, ma solo in alto, sopra l'ala. Ci mette quasi tre secondi, e i tubi stanno davanti agli occhi di chi pilota.", ink});
+    if (voce_ == sostegno && s_.arma_in_piu()) note.push_back({"Una seconda arma sopra l'ala, fuori dal giro dell'elica. Due tamburi da 97 colpi: per cambiarlo la si ribalta indietro, e per nove secondi si vola con una mano sola. Ventitré chili, lassù, si sentono in salita.", ink});
+    else if (voce_ == sostegno) note.push_back({"Un secondo treppiede fra i due posti: l'osservatore ci porta la mitragliatrice e spara all'indietro, ma solo in alto, sopra l'ala. Ci mette quasi tre secondi, e i tubi stanno davanti agli occhi di chi pilota.", ink});
     if (voce_ == pilota) note.push_back({f("Pelliccia, stivali e casco compresi. Dieci chili, su %.0f, ", ora_->massa()) + (ora_->massa() < 900 ? "si sentono." : "si sentono poco."), ink});
     if (scelta_pronta_ && regola_pronta_) {
         const double cm = (scelta_.baricentro - regola_.baricentro) * 100;

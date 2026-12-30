@@ -205,12 +205,18 @@ void disegna_proietto(Tela& t, const std::string& quale, const Carattere& c) {
 void disegna_grafico(Tela& t, const std::string& quale, const Carattere& medio, const Carattere& c) {
     carta_da_disegno(t);
     const int w = t.larghezza(), h = t.altezza();
-    const std::uint8_t COL[]{VERDE.in(3), ROSSO.in(4), CIELO.in(2), OCRA.in(3), CUOIO.in(1), GRIGIOAZZURRO.in(1), FUOCO.in(6), ACQUA.in(2), NERO.in(4), PELLE.in(2), TERRA.in(4), OLIVA.in(5), ROSSO.in(7), VERDE.in(6), CUOIO.in(5), GRIGIOAZZURRO.in(5), OCRA.in(6), CIELO.in(5), PELLE.in(4), TERRA.in(2), COMPENSATO.in(5), LEGNO.in(4)};
+    const std::uint8_t COL[]{VERDE.in(3), ROSSO.in(4), CIELO.in(2), OCRA.in(3), CUOIO.in(1), GRIGIOAZZURRO.in(1), FUOCO.in(6), ACQUA.in(2), NERO.in(4), PELLE.in(2), TERRA.in(4), OLIVA.in(5), ROSSO.in(7), VERDE.in(6), CUOIO.in(5), GRIGIOAZZURRO.in(5), OCRA.in(6), CIELO.in(5), PELLE.in(4), TERRA.in(2), COMPENSATO.in(5), LEGNO.in(4), VERDE.in(2)};
     static_assert(std::size(COL) >= static_cast<std::size_t>(AEREI_IN_VOLO));
     const std::string tipo = quale.substr(0, quale.find(':')), di = quale.find(':') == std::string::npos ? "" : quale.substr(quale.find(':') + 1);
     std::vector<Scheda> s;
     if (tipo == "salita" || tipo == "velocita" || tipo == "quote") for (int a = 0; a < AEREI_IN_VOLO; ++a) s.push_back(leggi(file_di(a)));
-    const int x0 = 44, y0 = h - 26, x1 = w - 14, y1 = 26;
+    auto corto = [](std::string n) {      // «Hansa-Brandenburg C.I (169) notturno» → «Brandenburg notte»
+        const bool notte = n.ends_with(" notturno");
+        for (const char* via : {"Hansa-", "SAVOIA-", "Ansaldo ", "Sopwith "}) if (n.starts_with(via)) n.erase(0, std::string_view(via).size());
+        if (const auto k = n.find(" ("); k != std::string::npos) n.resize(k);
+        return notte ? n.substr(0, n.find(' ')) + " notte" : n;
+    };
+    const int x0 = 44, y0 = h - (h > 400 ? 72 : 26), x1 = w - (tipo == "salita" ? 126 : 14), y1 = h > 400 ? 44 : 26;      // la salita ha la legenda a destra; ingrandita, sopra ci sono i tasti e sotto il cartellino
     auto assi = [&](double mx, double px, const char* ux, double my, double py, const char* uy) {
         for (double v = 0; v <= my + 1e-6; v += py) { const int y = static_cast<int>(y0 - v / my * (y0 - y1)); for (int x = x0; x < x1; x += 4) t.pixel(x, y, TERRA.in(6)); c.disegna(t, x0 - 5, y - 3, f("%.0f", v), INK, Allinea::destra); }
         for (double v = 0; v <= mx + 1e-6; v += px) { const int x = static_cast<int>(x0 + v / mx * (x1 - x0)); for (int y = y1; y < y0; y += 4) t.pixel(x, y, TERRA.in(6)); c.disegna(t, x, y0 + 5, f("%.0f", v), INK, Allinea::centro); }
@@ -227,41 +233,47 @@ void disegna_grafico(Tela& t, const std::string& quale, const Carattere& medio, 
                 linea_spessa(t, px, py, x, y, COL[i], lui ? 2 : 1), t.rettangolo_pieno(static_cast<int>(x) - 1, static_cast<int>(y) - 1, 4, 4, INK), px = x, py = y;
             }
         }
-        // la legenda sta in basso a destra, dove le curve non passano: i nomi corti in cima, i lunghi sotto
+        // la legenda ha una colonna sua, da chi arriva prima a duemila metri a chi arriva ultimo
+        auto a_duemila = [](const Scheda& q) {
+            double z = 0, sec = 0;
+            for (const auto& p : q.storia.salita) { if (p[0] >= 2000) return sec + (p[1] - sec) * (2000 - z) / (p[0] - z); z = p[0], sec = p[1]; }
+            return z > 0 ? sec * 2000 / z : 1e9;
+        };
         std::vector<std::size_t> fila(s.size());
         for (std::size_t i = 0; i < s.size(); ++i) fila[i] = i;
-        std::stable_sort(fila.begin(), fila.end(), [&](std::size_t a, std::size_t b) { return c.misura(s[a].nome) < c.misura(s[b].nome); });
+        std::stable_sort(fila.begin(), fila.end(), [&](std::size_t a, std::size_t b) { return a_duemila(s[a]) < a_duemila(s[b]); });
+        const int passo = std::min(18, (h - y1 - 4) / static_cast<int>(fila.size()));
         for (std::size_t k = 0; k < fila.size(); ++k) {
             const std::size_t i = fila[k];
-            const int y = y0 - 10 - 10 * static_cast<int>(fila.size() - 1 - k);
+            const int y = y1 - 6 + static_cast<int>(k) * passo;
             const bool lui = di.empty() || di == file_di(static_cast<int>(i));
-            c.disegna(t, x1 - 12, y, s[i].nome, lui ? INK : CUOIO.in(3), Allinea::destra), linea_spessa(t, x1 - 9, y + 3, x1 - 2, y + 3, COL[i], 2);
+            linea_spessa(t, x1 + 12, y + 3, x1 + 19, y + 3, COL[i], 2), c.disegna(t, x1 + 24, y, corto(s[i].nome), lui ? INK : CUOIO.in(3));
         }
     } else if (tipo == "velocita") {
         medio.disegna(t, w / 2, 6, "Velocità massima, km/h", INK, Allinea::centro);
+        double cima = 1;
+        for (const auto& q : s) cima = std::max(cima, q.storia.vmax_kmh);
         for (std::size_t i = 0; i < s.size(); ++i) {
             // il nome a sinistra, la barra a destra: gli aerei crescono, e una riga per il nome e una per la barra non ci stanno più
-            const int passo = (h - y1 - 12) / static_cast<int>(s.size()), alto = std::min(16, passo - 4), y = y1 + 4 + static_cast<int>(i) * passo, xb = 180, L = static_cast<int>(s[i].storia.vmax_kmh / 200 * (w - xb - 14));
+            const int passo = (h - (h > 400 ? 46 : 0) - y1 - 12) / static_cast<int>(s.size()), alto = std::min(16, passo - 4), y = y1 + 4 + static_cast<int>(i) * passo, xb = 180, L = static_cast<int>(s[i].storia.vmax_kmh / cima * (w - xb - 34));
             const bool lui = di.empty() || di == file_di(static_cast<int>(i));
             c.disegna(t, xb - 6, y + alto / 2 - 4, s[i].nome, INK, Allinea::destra);
             for (int j = 0; j < alto; ++j) for (int x = 0; x < L; ++x) t.pixel(xb + x, y + j, lui || taglio(x, j, 3) ? COL[i] : TELA.in(8));
-            t.cornice(xb, y, L, alto, INK), medio.disegna(t, xb + L - 6, y + alto / 2 - 5, f("%.0f", s[i].storia.vmax_kmh), TELA.in(11), Allinea::destra);
+            t.cornice(xb, y, L, alto, INK), c.disegna(t, xb + L + 5, y + alto / 2 - 4, f("%.0f", s[i].storia.vmax_kmh), INK);      // fuori dalla barra, che è più bassa del numero
         }
     } else if (tipo == "quote") {      // chi arriva dove
         medio.disegna(t, w / 2, 6, "Fin dove si arriva, metri", INK, Allinea::centro);
-        const double cima = 6500;
-        auto Y = [&](double q) { return static_cast<int>(y0 + 12 - q / cima * (y0 + 12 - y1)); };
-        for (int q = 0; q <= 6000; q += 1000) { for (int x = 34; x < w - 8; x += 4) t.pixel(x, Y(q), TERRA.in(6)); c.disegna(t, 30, Y(q) - 3, f("%.0f", q), INK, Allinea::destra); }
         struct Barra { std::string n; double a; Rampa r; };
         std::vector<Barra> b{{"pallone", 700, NUBE}, {"M 5/8", LFA_M5_8.tangenza, NERO}, {"75/27 C.K.", CK_75_27.tangenza, NERO}, {"M.14 R.", M14_R.tangenza, NERO}};
-        for (std::size_t i = 0; i < s.size(); ++i) b.push_back({s[i].sigla.empty() ? s[i].nome : s[i].sigla, s[i].storia.tangenza, i % 2 ? GRIGIOAZZURRO : GRIGIOVERDE});
-        const int passo = (w - 48) / static_cast<int>(b.size());
+        for (std::size_t i = 0; i < s.size(); ++i) b.push_back({corto(s[i].nome), s[i].storia.tangenza, aereo_nostro(static_cast<int>(i)) ? GRIGIOVERDE : GRIGIOAZZURRO});
+        std::stable_sort(b.begin(), b.end(), [](const Barra& p, const Barra& q) { return p.a > q.a; });
+        // due colonne, dal più alto al più basso: in piedi, con ventisette barre, i nomi si accavallavano
+        const int righe = static_cast<int>(b.size() + 1) / 2, passo = (h - (h > 400 ? 46 : 0) - y1 - 10) / righe, alto = std::clamp(passo - 5, 4, 16), col = w / 2, xb = 104;      // ingrandita, in basso c'è il cartellino
         for (std::size_t i = 0; i < b.size(); ++i) {
-            const int x = 42 + static_cast<int>(i) * passo, l = passo - 12;
-            for (int y = Y(b[i].a); y < Y(0); ++y) for (int j = 0; j < l; ++j) t.pixel(x + j, y, tono(b[i].r, 0.62 - 0.30 * j / l, x + j, y));
-            t.cornice(x, Y(b[i].a), l, Y(0) - Y(b[i].a), INK), c.disegna(t, x + l / 2, Y(b[i].a) - 10, f("%.0f", b[i].a), INK, Allinea::centro);
-            int r = 0;
-            for (const auto& q : a_capo(c, b[i].n, passo - 2)) c.disegna(t, x + l / 2, Y(0) + 4 + 9 * r++, q, INK, Allinea::centro);
+            const int x = static_cast<int>(i) / righe * col + xb, y = y1 + 4 + static_cast<int>(i) % righe * passo, l = static_cast<int>(b[i].a / b[0].a * (col - xb - 36));
+            c.disegna(t, x - 6, y + alto / 2 - 4, b[i].n, INK, Allinea::destra);
+            for (int q = 0; q < alto; ++q) for (int k = 0; k < l; ++k) t.pixel(x + k, y + q, tono(b[i].r, 0.62 - 0.30 * q / alto, x + k, y + q));
+            t.cornice(x, y, l, alto, INK), c.disegna(t, x + l + 5, y + alto / 2 - 4, f("%.0f", b[i].a), INK);
         }
     } else if (tipo == "penetrazione") {   // dal modello, non da una tabella: la stessa funzione che fora i longheroni
         medio.disegna(t, w / 2, 6, "Quanto entra una palla da 7,7 mm", INK, Allinea::centro);

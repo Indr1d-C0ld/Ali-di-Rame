@@ -323,7 +323,7 @@ TEST_CASE("bombardamento: una passata dell'automatico, e il conto di quel che è
 }
 
 TEST_CASE("senza motore: ci si sceglie un campo, ci si arriva in asse e con le ali pari") {
-    const std::pair<const char*, const char*> chi[]{{"hanriot_hd1", "Istrana"}, {"saml_s2", "Istrana"}, {"sia7b", "Istrana"}, {"sp3", "S. Pietro in Gu"}, {"albatros_d3_oef153", "Ghirano"}, {"brandenburg_c1", "Ghirano"}, {"brandenburg_c1_notte", "La Comina"}, {"aviatik_d1", "S. Fior"}, {"ufag_c1", "Gajarine"}, {"phonix_c1", "Godega"}, {"spad7", "Marcon"}, {"spad13", "Quinto di Treviso"}, {"phonix_d1", "S. Pietro in Campo"}, {"sopwith_camel", "Grossa"}, {"pomilio_pe", "Marcon"}, {"re8", "Istrana"}, {"sva5", "S. Pelagio"}, {"albatros_d5", "S. Fior"}, {"dfw_c5", "Motta di Livenza"}};
+    const std::pair<const char*, const char*> chi[]{{"hanriot_hd1", "Istrana"}, {"saml_s2", "Istrana"}, {"sia7b", "Istrana"}, {"sp3", "S. Pietro in Gu"}, {"nieuport27", "S. Luca"}, {"albatros_d3_oef153", "Ghirano"}, {"brandenburg_c1", "Ghirano"}, {"brandenburg_c1_notte", "La Comina"}, {"aviatik_d1", "S. Fior"}, {"ufag_c1", "Gajarine"}, {"phonix_c1", "Godega"}, {"spad7", "Marcon"}, {"spad13", "Quinto di Treviso"}, {"phonix_d1", "S. Pietro in Campo"}, {"sopwith_camel", "Grossa"}, {"pomilio_pe", "Marcon"}, {"re8", "Istrana"}, {"sva5", "S. Pelagio"}, {"albatros_d5", "S. Fior"}, {"dfw_c5", "Motta di Livenza"}};
     int quante = 0, storte = 0, lunghe = 0;        // su settantadue planate, sei finiscono storte (tre su trentasei) o con un'ala negli alberi: l'autopilota smaltisce quota fino all'ultimo
     for (const auto& c : chi)
         for (int k = 0; k < 3; ++k) {
@@ -364,7 +364,7 @@ TEST_CASE("senza motore: ci si sceglie un campo, ci si arriva in asse e con le a
 }
 
 TEST_CASE("rientro: con mezza ala senza tela si arriva veloci, si tiene la coda alta e ci si ferma interi") {
-    const std::pair<const char*, const char*> chi[]{{"hanriot_hd1", "Istrana"}, {"saml_s2", "Istrana"}, {"sia7b", "Istrana"}, {"sp3", "S. Pietro in Gu"}, {"albatros_d3_oef153", "Ghirano"}, {"brandenburg_c1", "Ghirano"}, {"brandenburg_c1_notte", "La Comina"}, {"aviatik_d1", "S. Fior"}, {"ufag_c1", "Gajarine"}, {"phonix_c1", "Godega"}, {"spad7", "Marcon"}, {"spad13", "Quinto di Treviso"}, {"phonix_d1", "S. Pietro in Campo"}, {"sopwith_camel", "Grossa"}, {"pomilio_pe", "Marcon"}, {"re8", "Istrana"}, {"sva5", "S. Pelagio"}, {"albatros_d5", "S. Fior"}, {"dfw_c5", "Motta di Livenza"}};
+    const std::pair<const char*, const char*> chi[]{{"hanriot_hd1", "Istrana"}, {"saml_s2", "Istrana"}, {"sia7b", "Istrana"}, {"sp3", "S. Pietro in Gu"}, {"nieuport27", "S. Luca"}, {"albatros_d3_oef153", "Ghirano"}, {"brandenburg_c1", "Ghirano"}, {"brandenburg_c1_notte", "La Comina"}, {"aviatik_d1", "S. Fior"}, {"ufag_c1", "Gajarine"}, {"phonix_c1", "Godega"}, {"spad7", "Marcon"}, {"spad13", "Quinto di Treviso"}, {"phonix_d1", "S. Pietro in Campo"}, {"sopwith_camel", "Grossa"}, {"pomilio_pe", "Marcon"}, {"re8", "Istrana"}, {"sva5", "S. Pelagio"}, {"albatros_d5", "S. Fior"}, {"dfw_c5", "Motta di Livenza"}};
     for (const auto& c : chi)
         for (const int lato : {1, -1}) {
             const std::string aereo = c.first, casa = c.second;
@@ -390,7 +390,7 @@ TEST_CASE("rientro: con mezza ala senza tela si arriva veloci, si tiene la coda 
 }
 
 TEST_CASE("rientro: aerei sani posano piano, e l'ultima raffica di una nube non li accompagna fino a terra") {
-    const std::pair<const char*, const char*> chi[]{{"hanriot_hd1", "S. Luca"}, {"saml_s2", "S. Luca"}, {"sia7b", "Istrana"}, {"sp3", "S. Pietro in Gu"}, {"albatros_d3_oef153", "Ghirano"}, {"brandenburg_c1", "Motta di Livenza"}, {"brandenburg_c1_notte", "La Comina"}, {"aviatik_d1", "S. Fior"}, {"ufag_c1", "Gajarine"}, {"phonix_c1", "Godega"}, {"spad7", "Marcon"}, {"spad13", "Quinto di Treviso"}, {"phonix_d1", "S. Pietro in Campo"}, {"sopwith_camel", "Grossa"}, {"pomilio_pe", "Marcon"}, {"re8", "Istrana"}, {"sva5", "S. Pelagio"}, {"albatros_d5", "S. Fior"}, {"dfw_c5", "Motta di Livenza"}};
+    const std::pair<const char*, const char*> chi[]{{"hanriot_hd1", "S. Luca"}, {"saml_s2", "S. Luca"}, {"sia7b", "Istrana"}, {"sp3", "S. Pietro in Gu"}, {"nieuport27", "S. Luca"}, {"albatros_d3_oef153", "Ghirano"}, {"brandenburg_c1", "Motta di Livenza"}, {"brandenburg_c1_notte", "La Comina"}, {"aviatik_d1", "S. Fior"}, {"ufag_c1", "Gajarine"}, {"phonix_c1", "Godega"}, {"spad7", "Marcon"}, {"spad13", "Quinto di Treviso"}, {"phonix_d1", "S. Pietro in Campo"}, {"sopwith_camel", "Grossa"}, {"pomilio_pe", "Marcon"}, {"re8", "Istrana"}, {"sva5", "S. Pelagio"}, {"albatros_d5", "S. Fior"}, {"dfw_c5", "Motta di Livenza"}};
     for (const auto& c : chi) {
         const std::string aereo = c.first, casa = c.second;
         CAPTURE(aereo);

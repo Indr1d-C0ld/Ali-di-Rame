@@ -15,7 +15,7 @@ std::size_t S(int i) { return static_cast<std::size_t>(i); }
 Scheda leggi(const std::string& n) { return Scheda::carica(KOTS_DATI "/aerei/" + n + ".toml"); }
 Scheda guardaspalle(const std::string& n) {      // chi siede a prua spara all'indietro solo col secondo treppiede
     Scheda s = leggi(n);
-    s.treppiede = s.due_sostegni();
+    s.aggiunta = s.due_sostegni();
     return s;
 }
 const char* const BIPOSTO[]{"saml_s2", "brandenburg_c1", "brandenburg_c1_notte", "ufag_c1", "phonix_c1", "pomilio_pe", "re8", "dfw_c5", "sia7b", "sp3"};

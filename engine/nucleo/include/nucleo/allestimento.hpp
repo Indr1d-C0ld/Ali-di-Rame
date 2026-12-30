@@ -17,7 +17,7 @@ struct Allestimento {
     Nastro miscela = Nastro::regola;
     int pilota = 80;               // kg, vestito
     int razzi = 0;                 // contro i palloni, sui montanti: tutti quelli che ci stanno, o nessuno
-    bool treppiede = false;        // il secondo sostegno per l'arma di chi sta a prua: lo monta costruisci(), dalla scheda
+    bool aggiunta = false;         // il secondo sostegno per l'arma di chi sta a prua, o l'arma facoltativa: lo monta costruisci(), dalla scheda
     bool di_regola() const { return *this == Allestimento{}; }
     bool operator==(const Allestimento&) const = default;
 };

@@ -1,0 +1,70 @@
+titolo = "Nieuport 27"
+occhiello = "L'ULTIMO SESQUIPLANO"
+capitolo = "Aerei"
+ordine = 11
+scheda = "aerei/nieuport27"
+dati = [
+  ["Apertura alare", "8,21 m", "F"],
+  ["Superficie", "14,75 m²", "F"],
+  ["Peso a vuoto", "380 kg", "F"],
+  ["Motore", "Le Rhône 9Jb, da 120 a 130 CV secondo la fonte", "F"],
+  ["Velocità", "172 km/h; altre fonti dicono 185", "F"],
+  ["A 2.000 metri", "in 5'40\"", "F"],
+  ["Vickers", "400 colpi", "S"],
+  ["Alla 79ª, il 4 novembre 1918", "18", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "nieuport27", come = "campo", testo = "Il Nieuport 27 numero 19750 del sergente Marziale Cerutti, 79ª Squadriglia, San Luca 1918. Numero, sigla e carta vengono da una fotografia; le tinte sono una stima." },
+  { tipo = "aereo", che = "nieuport27", come = "volo", testo = "In volo. La fusoliera è tonda, la coda è un mezzo cuore." },
+  { tipo = "aereo", che = "nieuport27#lupa", come = "fianco", testo = "La lupa nera, che la 79ª dipingeva su tutti i suoi Nieuport. La sagoma è ricalcata da una fotografia dell'inverno 1917." },
+  { tipo = "aereo", che = "nieuport27", come = "muso", testo = "Il cofano gira tutt'intorno al motore, un Le Rhône da 120 cavalli." },
+  { tipo = "aereo", che = "nieuport27", come = "arma", testo = "La Vickers sta sul dorso, dieci centimetri a destra del centro, e spara attraverso l'elica." },
+  { tipo = "aereo", che = "nieuport27", come = "aggiunta", testo = "La Lewis in più, sopra l'ala, come si vede su qualche aereo francese e italiano." },
+  { tipo = "aereo", che = "nieuport27", come = "coda", testo = "Una piccola pinna fissa davanti al timone. È tutto rivestito di strisce di legno." },
+  { tipo = "aereo", che = "nieuport27", come = "nudo", testo = "Senza pelle. L'ala di sotto ha sempre un longherone solo, come sul Nieuport 11." },
+  { tipo = "danno", che = "nieuport27", come = "fori", testo = "Dopo un incontro andato male." },
+  { tipo = "cabina", che = "nieuport27", testo = "L'abitacolo. Il parabrezza a mezzaluna e l'orlo si vedono in fotografia; la disposizione degli strumenti è una stima." },
+  { tipo = "grafico", che = "salita:nieuport27", testo = "I tempi di salita degli aerei." },
+]
+vedi = ["nieuport11", "cerutti", "le_rhone_9j", "vickers", "lewis", "san_luca", "hanriot_hd1", "assi_italiani", "confronto_aerei"]
+fonti = [
+  "Their Flying Machines, Nieuport 17bis/24/27 (Davilla e Soltan; Davilla; Bruce; Gentilli; Stair; Digmayer): flyingmachines.ru/Site2/Crafts/Craft25463.htm",
+  "Wikipedia, Nieuport 27: en.wikipedia.org/wiki/Nieuport_27",
+  "Wikipedia, Nieuport 24: en.wikipedia.org/wiki/Nieuport_24",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+È l'ultimo di una famiglia cominciata col Bébé: un'ala larga sopra, una stretta sotto, un montante a V per parte. Arrivò nell'autunno del 1917, quando in Francia lo stavano già sostituendo con lo SPAD. In Italia ne vennero cento, o duecento: le fonti non concordano. La 79ª Squadriglia lo tenne fino all'armistizio.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+Pesa poco e gira stretto. Sale a duemila metri in cinque minuti e quaranta, un po' meglio di un Hanriot. In piano invece resta indietro: centosettanta all'ora, e gli Albatros, i Phönix e i Berg sono più svelti. Con lui si combatte girando. Se il nemico se ne va, lasciatelo andare.
+
+Il motore gira tutto insieme all'elica, e tira il muso di lato a ogni virata: da una parte vuole scendere, dall'altra salire. Ci si abitua, e poi si sfrutta.
+"""
+
+[[sezioni]]
+titolo = "Il punto debole"
+testo = """
+Il montante a V finisce in un anello attorno all'unico longherone dell'ala di sotto. È lì che cede. Nel settembre del 1917 i francesi ordinarono tiranti più grossi e un controllo degli attacchi dopo ogni volo. Il 5 maggio 1918 quello del sergente Giovanni Nicelli, otto vittorie, si spezzò in aria vicino al Montello.
+
+Qui le ali tengono in ogni manovra normale. In picchiata lunga prima vibrano, poi se ne vanno.
+"""
+
+[[sezioni]]
+titolo = "Una mitragliatrice, o due"
+testo = """
+Di fabbrica ha una Vickers sola, sincronizzata. Su alcuni aerei francesi e italiani se ne aggiungeva un'altra sull'ala, una Lewis coi tamburi. Si sceglie nel foglio di carico: sono ventitré chili in più, messi nel punto più alto dell'aereo. Una fotografia mostra anche quattro razzi Le Prieur sui montanti.
+"""
+
+[[sezioni]]
+titolo = "Che cosa è stimato"
+testo = """
+Quanta benzina portasse e quanti colpi avesse la Vickers non lo dice nessuna fonte: 85 litri e 400 colpi sono nostri. Il motore qui dà 120 cavalli, perché con quelli tornano insieme velocità e salita. I cruscotti di questi Nieuport non li abbiamo trovati in fotografia: strumenti e posti sono quelli del Nieuport 11, col parabrezza giusto.
+"""

@@ -4,7 +4,7 @@ capitolo = "Luoghi"
 ordine = 50
 dati = [
   ["Reparti da ricognizione", "115ª e 139ª, coi SAML", "F"],
-  ["Reparti da caccia", "78ª, con gli Hanriot, e 79ª", "F"],
+  ["Reparti da caccia", "78ª, con gli Hanriot, e 79ª, coi Nieuport 27", "F"],
   ["Tende", "una per aereo, tipo Mercandino o Sarzotto", "F"],
   ["Bombardato", "il 22 giugno 1918", "F"],
 ]
@@ -14,7 +14,7 @@ viste = [
   { tipo = "campo", che = "S. Luca", come = "hangar", testo = "L'hangar grande di tela, tipo Bessonneau." },
   { tipo = "campo", che = "S. Luca", come = "alto", testo = "Dall'alto: un prato qualunque, se non si sa che cosa guardare." },
 ]
-vedi = ["avieri", "saml_s2", "hanriot_hd1", "motta", "istrana"]
+vedi = ["avieri", "saml_s2", "hanriot_hd1", "nieuport27", "cerutti", "motta", "istrana"]
 fonti = [
   "Il Fronte del Cielo, solstizio, ultima estate, ricognizione: ilfrontedelcielo.it",
   "Dossier del progetto, docs/ricerca",

@@ -1,11 +1,12 @@
 titolo = "Assi italiani"
-occhiello = "BARACCA, SCARONI, BARACCHINI, REALI"
+occhiello = "BARACCA, SCARONI, BARACCHINI, CERUTTI"
 capitolo = "Storia"
 ordine = 60
 dati = [
   ["Francesco Baracca", "34 vittorie, 91ª squadriglia", "F"],
   ["Silvio Scaroni", "26 vittorie, 76ª, con l'Hanriot", "F"],
   ["Flavio Baracchini", "21 riconosciute su 31, 26ª, 76ª, 81ª", "F"],
+  ["Marziale Cerutti", "17, 79ª, col Nieuport 27", "F"],
   ["Antonio Reali", "11 ufficiali, 79ª", "F"],
   ["Giannino Ancillotto", "11, di cui tre palloni, 80ª e 77ª", "F"],
 ]
@@ -16,7 +17,7 @@ viste = [
   { tipo = "foto", che = "baracca_ruffo.bmp 0.05", come = "Attilio Prevost, 1917-1918 · CC BY 4.0", testo = "Baracca, primo da sinistra, e accanto a lui Ruffo di Calabria, dietro i resti di un aereo nemico: la scritta è in tedesco." },
   { tipo = "luogo", che = "45.823 12.18", come = "700 1500 320", testo = "Il versante del Montello dove cadde Baracca." },
 ]
-vedi = ["hanriot_hd1", "montello", "natale_1917", "assi_austroungarici", "duelli", "ancillotto", "le_prieur"]
+vedi = ["hanriot_hd1", "montello", "natale_1917", "assi_austroungarici", "duelli", "ancillotto", "cerutti", "le_prieur"]
 fonti = [
   "Wikipedia, Francesco Baracca: it.wikipedia.org/wiki/Francesco_Baracca",
   "Wikipedia, Silvio Scaroni: it.wikipedia.org/wiki/Silvio_Scaroni",
@@ -40,6 +41,12 @@ Nato a Brescia il 12 maggio 1893. Con l'Hanriot della 76ª squadriglia ottenne v
 titolo = "Flavio Baracchini"
 testo = """
 Nato a Villafranca in Lunigiana il 28 luglio 1895. Volò con la 26ª, la 76ª e la 81ª squadriglia. Delle trentuno vittorie dichiarate ne furono riconosciute ventuno. Morì nel 1928.
+"""
+
+[[sezioni]]
+titolo = "Marziale Cerutti"
+testo = """
+Nato a Brescia il 10 marzo 1895. Diciassette vittorie con la 79ª squadriglia, sempre da sergente. Ha una voce sua.
 """
 
 [[sezioni]]

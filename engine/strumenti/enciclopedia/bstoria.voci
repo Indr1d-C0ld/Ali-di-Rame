@@ -88,10 +88,11 @@ Da allora le strade verso la Livenza e il Tagliamento si riempirono di carri e d
 I ponti nascono e muoiono nelle ore che si conoscono. La campagna «Vittorio Veneto» (F7) ha sei missioni, dal 27 ottobre alle tre del pomeriggio del 4 novembre. Giorni e luoghi sono veri; voli, ore e bersagli sono nostri.
 L'armistizio fu firmato il 3 novembre a Villa Giusti e valse dalle tre del pomeriggio del giorno dopo.
 
-@@ assi_italiani | Assi italiani | BARACCA, SCARONI, BARACCHINI, REALI | Storia | 60
+@@ assi_italiani | Assi italiani | BARACCA, SCARONI, BARACCHINI, CERUTTI | Storia | 60
 D: Francesco Baracca | 34 vittorie, 91ª squadriglia | F
 D: Silvio Scaroni | 26 vittorie, 76ª, con l'Hanriot | F
 D: Flavio Baracchini | 21 riconosciute su 31, 26ª, 76ª, 81ª | F
+D: Marziale Cerutti | 17, 79ª, col Nieuport 27 | F
 D: Antonio Reali | 11 ufficiali, 79ª | F
 D: Giannino Ancillotto | 11, di cui tre palloni, 80ª e 77ª | F
 V: aereo | hanriot_hd1 | vira | L'Hanriot, l'aereo di Scaroni.
@@ -99,7 +100,7 @@ V: aereo | spad7#cavallino | fianco | Lo SPAD di Baracca: il cavallino a sinistr
 V: aereo | spad7#teschio | fianco | Lo SPAD di Ruffo di Calabria.
 V: foto | baracca_ruffo.bmp 0.05 | Attilio Prevost, 1917-1918 · CC BY 4.0 | Baracca, primo da sinistra, e accanto a lui Ruffo di Calabria, dietro i resti di un aereo nemico: la scritta è in tedesco.
 V: luogo | 45.823 12.18 | 700 1500 320 | Il versante del Montello dove cadde Baracca.
-R: hanriot_hd1 montello natale_1917 assi_austroungarici duelli ancillotto le_prieur
+R: hanriot_hd1 montello natale_1917 assi_austroungarici duelli ancillotto cerutti le_prieur
 F: bar sca bcc rea
 # Francesco Baracca
 Nato a Lugo il 9 maggio 1888, ufficiale di cavalleria. Ottenne trentaquattro vittorie, il numero più alto fra gli italiani, e dal maggio 1917 volò con la 91ª squadriglia. Cadde il 19 giugno 1918 sul Montello mentre mitragliava le trincee. Se lo colpì il fuoco da terra o l'osservatore di un biposto non è mai stato chiarito: le due versioni sono nella voce sui duelli.
@@ -107,12 +108,32 @@ Nato a Lugo il 9 maggio 1888, ufficiale di cavalleria. Ottenne trentaquattro vit
 Nato a Brescia il 12 maggio 1893. Con l'Hanriot della 76ª squadriglia ottenne ventisei vittorie, seconde solo a quelle di Baracca. Fu ferito il 12 luglio 1918. Morì a Milano nel 1977.
 # Flavio Baracchini
 Nato a Villafranca in Lunigiana il 28 luglio 1895. Volò con la 26ª, la 76ª e la 81ª squadriglia. Delle trentuno vittorie dichiarate ne furono riconosciute ventuno. Morì nel 1928.
+# Marziale Cerutti
+Nato a Brescia il 10 marzo 1895. Diciassette vittorie con la 79ª squadriglia, sempre da sergente. Ha una voce sua.
 # Antonio Reali
 Nato a Ozegna il 31 marzo 1891. Con la 79ª squadriglia ne ottenne undici ufficiali. Sul suo aereo era dipinto un fez. Morì a Fano nel 1975.
 # Giannino Ancillotto
 Nato a San Donà di Piave il 15 novembre 1896. Fra il 30 novembre e il 5 dicembre 1917 incendiò tre palloni coi razzi, da un Nieuport 11, e l'ultimo lo attraversò. Ha una voce sua. Morì in un incidente d'automobile nel 1924.
 # I conti
 Una vittoria andava confermata da testimoni a terra o da altri piloti, e dopo la guerra una commissione rivide gli elenchi. I numeri cambiano da un libro all'altro.
+
+@@ cerutti | Marziale Cerutti | UN SERGENTE CON L'ASSO DI BASTONI | Storia | 61
+D: Nato a | Brescia, il 10 marzo 1895 | F
+D: Vittorie | 17 | F
+D: Reparto | 79ª Squadriglia | F
+D: Grado | sergente | F
+D: Aereo | Nieuport 27, numero 19750 | F
+V: aereo | nieuport27 | fianco | Il fianco del 19750: «MIR» in bianco, e la carta.
+V: aereo | nieuport27#lupa | fianco | L'aereo di un compagno, con la lupa della squadriglia.
+V: campo | S. Luca | linea | San Luca, il campo della 79ª dalla primavera del 1918.
+R: nieuport27 assi_italiani san_luca duelli
+F: ni27 doss
+# 
+Diciassette vittorie riconosciute, e il grado di sergente per tutta la guerra. Fu il migliore della 79ª, la squadriglia della lupa.
+# La carta
+Sul fianco aveva dipinto una carta da gioco bianca. I libri inglesi la chiamano «ace of clubs», e chi traduce scrive asso di fiori. Ma nella fotografia si vede un randello con le foglie: è l'asso di bastoni delle carte italiane.
+# MIR
+Verso la coda c'erano tre lettere bianche, alte mezzo metro. Che cosa volessero dire non l'abbiamo trovato.
 
 @@ assi_austroungarici | Assi austro-ungarici | BRUMOWSKI, ARIGI, FIALA, LINKE-CRAWFORD | Storia | 70
 D: Godwin Brumowski | 35 vittorie, Flik 41/J | F

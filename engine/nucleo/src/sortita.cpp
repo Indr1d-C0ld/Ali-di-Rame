@@ -84,7 +84,7 @@ std::unique_ptr<Scena> Sortita::apri(const Orme* orme) {
     macchina = MacchinaAerea::di(noi), macchina.diaframma = std::clamp(static_cast<int>(std::lround(MacchinaAerea::luce(z.meteo, 2000))), 0, 5);     // regolata sul campo, per la luce di adesso
     const Base& b = z.basi[S(base)];
     Scheda s = scheda_di(ordine.aereo, ordine.giorno);
-    s.appendi(ordine.carico), s.treppiede = ordine.allestimento.treppiede;
+    s.appendi(ordine.carico), s.aggiunta = ordine.allestimento.aggiunta;
     const std::uint64_t seme = ordine.seme * 100;
     if (ordine.da_terra) {
         z.metti(Velivolo::costruisci(s, seme + 3), {}, 0, 0);
@@ -269,7 +269,7 @@ std::unique_ptr<Scena> Sortita::apri(const Orme* orme) {
 
 Sortita::Volante& Sortita::metti_volante(Scena& z, int aereo, V3 pos, double prua, Ruolo_ r, double bravura) {
     Scheda s = scheda_di(aereo, ordine.giorno);
-    s.treppiede = (ordine.seme + chi_.size()) % 2;      // metà degli esemplari fotografati ce l'ha [S]
+    s.aggiunta = s.arma_in_piu() ? (ordine.seme + chi_.size()) % 5 == 0 : (ordine.seme + chi_.size()) % 2;      // il treppiede dell'SP.3: metà degli esemplari fotografati ce l'ha; la Lewis sul Nieuport 27, pochi [S]
     const double tetto = z.meteo.nubi > 0.8 ? z.meteo.base - 100 : 1e9;
     pos.z = std::min(pos.z, tetto);
     Volante k;

@@ -7,7 +7,7 @@
 
 namespace kots {
 
-enum class Insegna : std::uint8_t { niente, senza, cavallino, grifone, teschio, quattro_assi, civetta, falco, lettera_l, lettera_g, brumowski, anello, tre_anelli, numero_7, numero_6, astolfi, corvo_bianco, corvo_nero, strisce, diavolo, sq28, sq45, sq66, barker, barker_139, b5648, b7283, b6424, d8101 };
+enum class Insegna : std::uint8_t { niente, senza, cavallino, grifone, teschio, quattro_assi, civetta, falco, lettera_l, lettera_g, brumowski, anello, tre_anelli, numero_7, numero_6, astolfi, corvo_bianco, corvo_nero, strisce, diavolo, lupa, sq28, sq45, sq66, barker, barker_139, b5648, b7283, b6424, d8101 };
 Insegna insegna_di(const std::string& chiave);     // «senza»: la livrea del tipo senza i segni di quel reparto e di quella matricola
 bool scritta(const char* testo, double u, double v);
 
