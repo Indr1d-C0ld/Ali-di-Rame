@@ -39,7 +39,7 @@ Allestimento corretto(Allestimento a, const Scheda& s, int giorno) {
     a.nastri = std::clamp(a.nastri, NASTRI_MINIMI, 100), a.dietro = std::clamp(a.dietro, NASTRI_MINIMI, 150), a.pilota = std::clamp(a.pilota, PILOTA_MINIMO, PILOTA_MASSIMO);
     if (std::none_of(s.armi.begin(), s.armi.end(), [](const SchedaArma& w) { return w.mobile; })) a.dietro = 100;
     if (std::all_of(s.armi.begin(), s.armi.end(), [](const SchedaArma& w) { return w.mobile; })) a.nastri = 100;
-    a.razzi = a.razzi > 0 ? s.razzi.quanti : 0;
+    a.razzi = a.razzi > 0 ? s.razzi.quanti : 0, a.treppiede = a.treppiede && s.due_sostegni();
     if (!ammesso(a.miscela, giorno, !e_italiana(s.nazione))) a.miscela = Allestimento::Nastro::regola;
     return a;
 }

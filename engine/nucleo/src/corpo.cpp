@@ -107,13 +107,13 @@ double Velivolo::trafitto(int parte, Palla& b, V3 entra, Ambiente& a) {
 }
 
 void Velivolo::alza_prua(double quanto) {      // si alza o si siede: con lui si sposta quello che un colpo può trovare
-    const double z = 0.55 * (quanto - ritto);
+    const double z = scheda_->alzata() * (quanto - ritto);
     ritto = quanto;
     for (auto& p : parti) if (p.tipo == Tipo::corpo && p.posto == 1) p.cg.z += z, p.giunto.pos.z += z;
 }
 
 void Velivolo::fisiologia(double dt, Ambiente& a) {
-    if (scheda_->grande() && osservatore.presente)
+    if (scheda_->a_prua() && osservatore.presente)
         if (const double vuole = in_piedi && in_se(1) ? 1.0 : 0.0; vuole != ritto) alza_prua(vuole > ritto ? std::min(vuole, ritto + dt / 0.9) : std::max(vuole, ritto - dt / 0.7));
     for (std::size_t k = 0; k < id.toraci.size(); ++k)
         if (k == 0 || id.toraci[k] >= 0) vive(uomo(static_cast<int>(k)), id.toraci[k], nome_uomo(static_cast<int>(k)), dt, a);

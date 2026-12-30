@@ -59,7 +59,7 @@ void Velivolo::fiamme(double dt, Ambiente& a) {
     // le fiamme dal davanti arrivano addosso al pilota, a meno di scivolare d'ala; chi sta dietro ne prende meno
     const double davanti = std::max(parti[S(id.fus)].attiva ? parti[S(id.fus)].fuoco : 0.0, parti[S(serbatoi[0].parte)].attiva ? parti[S(serbatoi[0].parte)].fuoco : 0.0) * fila * riparo;
     const double qui = parti[S(id.abitacolo)].attiva ? parti[S(id.abitacolo)].fuoco : 0.0;
-    if (!scheda_->grande()) {
+    if (!scheda_->doppia()) {
         scotta(pilota, "il pilota", davanti, qui, dt, a);
         if (id.torace2 >= 0) scotta(osservatore, "l'osservatore", 0.6 * davanti, qui, dt, a);
         return;

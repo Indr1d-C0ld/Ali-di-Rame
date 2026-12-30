@@ -124,6 +124,7 @@ const std::vector<Obiettivo>& Obiettivi::tutti() {
         {"a18", "Pressione alta", "Tornate a casa con l'Albatros D.V, e con tutte e due le ali basse.", 3, "casa18", 1, I::aereo, 1, 18},
         {"a19", "L'artiglio", "Tornate a casa col DFW C.V. Se il prato è corto, tirate la leva che gratta.", 3, "casa19", 1, I::aereo, 0, 19},
         {"a20", "Con le ali ancora attaccate", "Tornate a casa col SIA 7B. Più di un equipaggio le vide andar via tutte insieme.", 3, "casa20", 1, I::aereo, 1, 20},
+        {"a21", "Siamo perduti", "Tornate a casa con l'SP.3: si racconta che la sigla la leggessero così, perché alle spalle non si vedeva niente.", 3, "casa21", 1, I::aereo, 1, 21},
         {"tutti_gli_aerei", "Collaudatore", "Tornate a casa con tutti gli aerei del gioco.", 3, "aerei", AEREI_IN_VOLO, I::tenda, 2},
         // --- la pellaccia
         {"senza_motore", "Aliante", "Posatevi interi dopo almeno trenta secondi a motore spento.", 4, "planate", 1, I::elica_ferma, 1},

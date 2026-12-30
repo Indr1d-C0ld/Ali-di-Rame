@@ -1,0 +1,244 @@
+# SAVOIA-Pomilio SP.3, ricognitore e bombardiere leggero italiano. Fonti e misure: docs/ricerca/56_sp3.md
+# [F] fonte, [M] misurato su un disegno o una fotografia, [C] calcolato, [S] stima nostra.
+# L'origine è sull'asse dell'elica, al 35% della corda centrale. La navicella è quella della SIA, a fianchi piatti
+nome = "SAVOIA-Pomilio SP.3"
+sigla = "SP.3"
+nazione = "italia"
+
+[storia]
+vmax_kmh = 145.0                          # [F]
+salita = [[1000.0, 465.0], [2000.0, 870.0], [3000.0, 1500.0]]   # 7'45", 14'30", 25' [F]
+tangenza = 4400.0                         # [F Alegi]; 5000 secondo altri
+
+[masse]                                   # vuoto 1233 kg, carico 1683 [F]; la divisione fra i pezzi è [S]
+motore = 420.0                            # a secco 415 [F]
+elica = 30.0
+cofano = 18.0
+castello = 38.0
+fusoliera = 150.0                         # navicella di compensato e travi a traliccio
+ala_superiore = 130.0
+ala_inferiore = 124.0
+montanti = 44.0                           # tubi d'acciaio [F]
+cavi = 28.0
+cabane = 24.0
+impennaggi = 34.0
+carrello = 88.0
+pattino = 6.0
+serbatoi = 24.0
+comandi = 15.0
+pilota = 80.0
+osservatore = 80.0
+arma = 17.0
+munizioni = 12.0
+equipaggiamento = 15.0
+benzina_l = 251.0                         # [S]: nessuna fonte la dà; con questa le quattro ore [F] tornano
+olio_l = 27.0                             # [S]
+acqua_l = 45.0                            # [S]
+
+[limiti]
+rottura_g = 4.8                           # [S]
+rottura_g_negativi = 2.3
+picchiata_rottura_kmh = 225.0             # [S]
+
+[leve]                                    # pesante di comandi: è la lamentela di tutti i piloti [F]
+sforzo = [0.60, 0.72, 0.85]               # [S]
+prontezza = 0.14
+
+[profilo]
+pendenza = 5.4
+alfa0 = -4.4
+cl_max = 1.30
+cl_min = -0.78
+cd0 = 0.014
+cm0 = -0.080
+
+[ala_superiore]
+semiapertura = 7.25                       # 14,5 m sul disegno [M]; le fonti danno 14,41 e 14,71
+corda = 2.06                              # 2,03 al centro, 2,31 in punta, dove l'alettone si allarga [M]
+semicentro = 1.69                         # il tratto fra le travi [M]
+interno_y = 3.60                          # [M]: fra due disegni discordi hanno deciso le fotografie
+montante_y = 5.85                         # [M]
+x_attacco = 0.71                          # [M]
+z = 1.11
+diedro = 0.0                              # [M]
+incidenza = 5.0                           # rispetto all'asse dell'elica [M]
+longheroni = [0.113, 0.69]                # [M]
+alettoni = true                           # su tutte e quattro le ali [M]
+inizio_alettone = 4.26                    # [M]
+corda_alettone = 0.27
+allarga_alettone = 0.26                   # [M]
+passo_centine = 0.40                      # [M]
+trapezia = true                           # estremità di sbieco, più larghe dietro [M]
+
+[ala_inferiore]                           # uguale all'altra e giusto sotto [M]
+semiapertura = 7.25
+corda = 2.06
+semicentro = 1.69
+interno_y = 3.60
+montante_y = 5.85
+x_attacco = 0.71
+z = -0.84
+diedro = 0.0
+incidenza = 5.0
+longheroni = [0.113, 0.69]
+alettoni = true
+inizio_alettone = 4.26
+corda_alettone = 0.27
+allarga_alettone = 0.26
+passo_centine = 0.40
+trapezia = true
+
+[coda]                                    # un piano solo fra le travi e oltre, tre timoni con una pinnetta davanti [M]
+x_stabilizzatore = -6.43
+z_stabilizzatore = 0.17
+semiapertura = 2.90
+corda_stabilizzatore = 1.04
+corda_equilibratore = 0.50
+incidenza = 0.0                           # [S]
+x_deriva = -6.95                          # la cerniera dei timoni
+altezza = 1.47
+corda_deriva = 0.0
+corda_timone = 0.86
+
+[fusoliera]
+stile = "sp3"
+x_muso = 2.70                             # [M]
+x_abitacolo = 1.36                        # la tavola; il pilota siede mezzo metro dietro [S]
+x_osservatore = 1.96                      # davanti a chi pilota [M]
+z_osservatore = 0.46                      # in piedi; seduto sta quaranta centimetri più giù, con la testa e le spalle fuori [M]
+x_posteriore = 0.55
+x_coda = -4.20
+x_fine = -7.00
+semilarghezza = 0.437                     # [M]
+semialtezza = 0.43
+resistenza_perforata = 0.74
+sezioni = [                               # la navicella: x, mezza larghezza, dorso, ventre, squadratura [M]
+  [2.70, 0.012, 0.42, -0.26, 8.0],        # la prua è uno spigolo verticale, a tagliamare
+  [2.61, 0.105, 0.53, -0.29, 8.0],
+  [2.52, 0.200, 0.58, -0.32, 8.0],
+  [2.40, 0.320, 0.59, -0.35, 8.0],
+  [2.30, 0.420, 0.59, -0.38, 8.0],
+  [2.10, 0.465, 0.59, -0.40, 8.0],
+  [1.67, 0.437, 0.58, -0.40, 8.0],
+  [1.25, 0.437, 0.57, -0.40, 8.0],
+  [1.11, 0.437, 0.48, -0.40, 8.0],
+  [0.50, 0.437, 0.47, -0.40, 8.0],
+  [-0.10, 0.437, 0.40, -0.40, 8.0],
+  [-0.93, 0.400, 0.38, -0.39, 7.0],
+  [-1.31, 0.220, 0.22, -0.25, 4.0],
+  [-1.51, 0.100, 0.06, -0.06, 2.4],
+]
+
+[travi]                                   # quattro longheroni di mogano, ritti e croci di filo: niente pelle [F, M]
+traliccio = true
+y = 1.69
+x_muso = -0.78
+x_giunto = -4.20
+z = 0.145
+semilarghezza = 0.035
+semialtezza = 0.985
+z_coda = 0.51                             # il corrente alto scende piano, quello basso sale di molto [M]
+semilarghezza_coda = 0.030
+semialtezza_coda = 0.355
+x_navicella = -1.51
+
+[carrello]                                # due carrelli separati, con due ruote e un pattino ciascuno [M]
+x = 0.34
+z_asse = -1.78
+semicarreggiata = 0.295
+raggio_ruota = 0.385
+corsa = 0.12
+discesa_rottura = 3.0                     # [S]: negli atterraggi si rompeva spesso [F]
+z_pattino = -0.42
+x_pattino = -7.10
+
+[motore]
+tipo = "in_linea"
+nome = "Fiat A.12 260 CV"
+cilindri = 6
+cavalli = 260.0                           # [F]
+giri = 1550.0                             # [S]
+inerzia = 8.5                             # [S]
+x = -0.73
+raggio = 0.38
+lungo = 0.76
+diametro_elica = 2.90                     # [M]
+rende = 0.55                              # [S], perché velocità e salita siano quelle storiche
+stallo = 0.25
+consumo_kg_h = 53.0                       # lo stesso motore del SIA 7B
+olio_kg_h = 3.0
+valvole_h = 0.10
+
+[[gruppi]]                                # dietro i due uomini: spinge
+nome = ""
+x = -0.73
+y = 0.0
+z = 0.0
+spinge = true
+radiatore = [0.23, 0.565, 0.24, 0.17, 0.075, 0.60]      # due pacchi alti ai fianchi, come orecchie [M]
+due_radiatori = true
+olio = [-0.38, 0.0, -0.44]
+
+[[serbatoi]]                              # fra lo schienale del pilota e il motore: è il solo posto libero [S]
+nome = "serbatoio principale"
+x = 0.29
+y = 0.0
+z = -0.05
+sx = 0.24
+sy = 0.38
+sz = 0.31
+parte = 0.89
+pressione = true
+
+[[serbatoi]]                              # nello spessore dell'ala alta, a destra [M]
+nome = "serbatoio a caduta"
+x = -0.12
+y = -0.82
+z = 1.11
+sx = 0.50
+sy = 0.18
+sz = 0.06
+parte = 0.11
+nell_ala = true
+
+[bombe]                                   # una rastrelliera di traverso sotto l'ala bassa [M: fotografia del 4595]
+nome = "quattro da 10 kg"
+quante = 4                                # [M]
+kg = 10.0                                 # [S]: peso e tipo non si sanno
+x = 0.10
+y = 0.0
+z = -1.09
+tipo = "schegge"
+esplosivo = 0.18
+anche = [2, 7.0, "incendiaria", 0.0]      # i corpi scuri dietro le quattro ogive [S]
+
+[[carichi]]                               # il 16 giugno 1918 quattro SP.3 della 23ª buttarono sessanta bombe: quindici per uno [F, C]
+nome = "quindici spezzoni da 4 kg"
+bombe = [[15, 4.0, "schegge", 0.20]]
+
+[[carichi]]
+nome = "due torpedini da 15 kg"           # [S]
+bombe = [[2, 15.0, "mina", 0.57]]
+
+[[armi]]
+nome = "Fiat-Revelli di prua"
+colpi = 500                               # [S]
+cadenza = 450.0
+v0 = 645.0
+massa_g = 10.45
+calibro_mm = 6.8
+frena_km = 1.4
+si_rovescia = 0.3
+gelo = [-10, -30]
+x = 2.42                                  # un treppiede sul bordo davanti dell'anello [M]
+y = 0.0
+z = 0.98
+cerchio = 0.10
+poppa = [1.47, 1.12]                      # il secondo treppiede, fra i due posti [M: 4531, 6661, 6695]
+mobile = true
+posto = 1
+caricatore = 50
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante"]
+
+[aspetto]
+livrea = "sp3_33"                         # il 4659; «sp3_35» è il 4595 della 35ª, col trifoglio

@@ -52,6 +52,8 @@ std::vector<Bocca> scarichi_di(const Velivolo& v) {
     } else if (s.fusoliera.stile == "pomilio" || s.fusoliera.stile == "sia") {   // sei coppie corte, a destra, dalla spalla del cofano
         const double passo = (x1 - x0) / (d.cilindri - 1);
         for (int i = 0; i < d.cilindri; ++i) b.push_back({{x1 - passo * i - 0.02, -0.42, 0.575}, unita(V3{-0.30, -0.95, 0}), 0.036, 0});
+    } else if (s.fusoliera.stile == "sp3") {       // sei coppie corte, a sinistra, allo scoperto
+        for (int i = 0; i < d.cilindri; ++i) b.push_back({{d.x + 0.525 - 0.205 * i - 0.015, 0.18, 0.585}, unita(V3{-0.12, 0.98, 0.12}), 0.040, 0});
     } else if (s.fusoliera.stile == "sva") {       // sei, a destra, a filo del cofano
         for (int i = 0; i < d.cilindri; ++i) b.push_back({{1.33 - 0.17 * i, -0.40, 0.50}, unita(V3{-0.35, -0.93, 0.05}), 0.036, 0});
     } else if (s.fusoliera.stile == "re8") {       // due camini, uno per fila, che portano il fumo sopra l'ala

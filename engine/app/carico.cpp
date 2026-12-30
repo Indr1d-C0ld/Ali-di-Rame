@@ -19,7 +19,7 @@ namespace {
 std::size_t S(int i) { return static_cast<std::size_t>(i); }
 constexpr Rettangolo FOGLIO{12, 10, 392, 520}, DISEGNO{418, 10, 530, 276}, CONTI{418, 298, 530, 232};
 constexpr int PRIMA = FOGLIO.y + 103, PASSO_VOCI = 19;
-const char* const VOCE[]{"BENZINA", "NASTRI", "PALLOTTOLE", "OSSERVATORE", "BOMBE", "RAZZI", "CHI PILOTA"};
+const char* const VOCE[]{"BENZINA", "NASTRI", "PALLOTTOLE", "OSSERVATORE", "BOMBE", "RAZZI", "CHI PILOTA", "SOSTEGNI"};
 void testo(Tela& t, const Carattere& c, int x, int y, const std::string& s, std::uint8_t col, Allinea a = Allinea::sinistra) { c.disegna(t, x, y, s, col, a); }
 std::string f(const char* s, double a = 0, double b = 0, double c = 0) {
     char r[200];
@@ -54,7 +54,7 @@ FoglioDiCarico::FoglioDiCarico(const Ordine& o, bool comanda)
 
 Velivolo FoglioDiCarico::fatto(bool di_regola) const {
     Scheda s = s_;
-    s.appendi(o_.carico);
+    s.appendi(o_.carico), s.treppiede = !di_regola && o_.allestimento.treppiede;
     Velivolo v = Velivolo::costruisci(s, 1);
     if (!di_regola) allestisci(v, o_.allestimento);
     return v;
@@ -83,6 +83,7 @@ bool FoglioDiCarico::c_e(int v) const {
         case dietro: return mobili;
         case bombe: return comanda_ && sceglie_le_bombe(o_.compito, o_.aereo) && !carichi_di(o_.aereo).empty();
         case razzi: return s_.razzi.quanti > 0;
+        case sostegno: return s_.due_sostegni();
         default: return v < VOCI;
     }
 }
@@ -99,6 +100,7 @@ std::string FoglioDiCarico::valore(int v) const {
         case bombe: return carichi_di(o_.aereo).empty() ? "non ne porta" : o_.carico < 0 ? "nessuna" : carichi_di(o_.aereo)[S(o_.carico)].nome;
         case razzi: return s_.razzi.quanti == 0 ? "non ne porta" : a.razzi ? f("%.0f Le Prieur, sui montanti", a.razzi) : "nessuno";
         case pilota: return f("%.0f kg, vestito", a.pilota);
+        case sostegno: return a.treppiede ? "due treppiedi" : "solo a prua";
         default: return "";
     }
 }
@@ -127,6 +129,7 @@ void FoglioDiCarico::premi(Tasto k) {
         case bombe: { const int q = static_cast<int>(carichi_di(o_.aereo).size()) + 1; o_.carico = (o_.carico + 1 + d + q) % q - 1; break; }
         case razzi: a.razzi = a.razzi ? 0 : s_.razzi.quanti; break;
         case pilota: a.pilota += 5 * d; break;
+        case sostegno: a.treppiede = !a.treppiede; break;
         default: break;
     }
     a = corretto(a, s_, o_.giorno);
@@ -138,7 +141,7 @@ bool FoglioDiCarico::clicca(int x, int y) {
     if (x < FOGLIO.x || x >= FOGLIO.x + FOGLIO.w) return false;
     if (y >= FOGLIO.y + FOGLIO.h - 56) return true;
     const int r = (y - PRIMA + 5) / PASSO_VOCI;
-    if (y >= PRIMA - 5 && r < VOCI && c_e(r)) voce_ = r, premi(x < FOGLIO.x + 190 ? Tasto::prima : Tasto::dopo);
+    if (y >= PRIMA - 5 && r < righe() && c_e(r)) voce_ = r, premi(x < FOGLIO.x + 190 ? Tasto::prima : Tasto::dopo);
     return false;
 }
 
@@ -218,7 +221,7 @@ void FoglioDiCarico::disegna(Tela& t) {
     testo(t, titolo_, cx, FOGLIO.y + 34, "FOGLIO DI CARICO", aereo_britannico(a) ? CIELO.in(1) : aereo_nostro(a) ? VERDE.in(2) : GRIGIOAZZURRO.in(1), Allinea::centro);
     testo(t, macchina_, x0, FOGLIO.y + 72, s_.nome, ink), testo(t, macchina_, x1, FOGLIO.y + 72, o_.data, ink, Allinea::destra);
     t.linea_orizzontale(x0, x1, FOGLIO.y + 88, grigio), t.linea_orizzontale(x0, x1, FOGLIO.y + 90, grigio);
-    for (int k = 0; k < VOCI; ++k) {
+    for (int k = 0; k < righe(); ++k) {
         const int ry = PRIMA + k * PASSO_VOCI, vx = x0 + 104;
         const bool questa = k == voce_, si = c_e(k);
         if (questa) t.rettangolo_pieno(x0 - 6, ry - 6, x1 - x0 + 12, PASSO_VOCI - 2, TELA.in(8));
@@ -231,7 +234,7 @@ void FoglioDiCarico::disegna(Tela& t) {
         if (questa) for (int j = 0; j < 5; ++j) t.linea_verticale(vx - 9 + j, ry + 4 - j, ry + 4 + j, rosso), t.linea_verticale(x1 + 1 - j, ry + 4 - j, ry + 4 + j, rosso);
     }
     // --- che cosa comporta, detto dal capo motorista
-    int y = PRIMA + VOCI * PASSO_VOCI + 2;
+    int y = PRIMA + righe() * PASSO_VOCI + 2;
     t.linea_orizzontale(x0, x1, y, grigio), y += 9;
     std::vector<std::pair<std::string, std::uint8_t>> note;
     const double serve = benzina_per(s_, km_), c = ora_->benzina();
@@ -249,6 +252,7 @@ void FoglioDiCarico::disegna(Tela& t) {
         note.push_back({"Contro i palloni. Partono sgranati in un secondo e mezzo: contatto a duecento metri, in picchiata, e la mira ferma finché non è partito l'ultimo. Oltre i centocinquanta metri non accendono più.", ink});
         if (o_.allestimento.razzi) note.push_back({f("Tubi, fili e bacchette tolgono %.1f km/h, e i tubi restano. Con la pioggia le micce fanno cilecca.", std::max(0.0, regola_pronta_ && scelta_pronta_ ? (regola_.vmax_2000 - scelta_.vmax_2000) * 3.6 : 0.0)), ink});
     }
+    if (voce_ == sostegno) note.push_back({"Un secondo treppiede fra i due posti: l'osservatore ci porta la mitragliatrice e spara all'indietro, ma solo in alto, sopra l'ala. Ci mette quasi tre secondi, e i tubi stanno davanti agli occhi di chi pilota.", ink});
     if (voce_ == pilota) note.push_back({f("Pelliccia, stivali e casco compresi. Dieci chili, su %.0f, ", ora_->massa()) + (ora_->massa() < 900 ? "si sentono." : "si sentono poco."), ink});
     if (scelta_pronta_ && regola_pronta_) {
         const double cm = (scelta_.baricentro - regola_.baricentro) * 100;

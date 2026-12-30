@@ -30,7 +30,7 @@ void Avieri::schiera(Scena& s, int k, int b, std::uint64_t seme) {
     auto& v = s.corpi[S(k)];
     const bool it = e_italiana(v.scheda().nazione);
     v.tacchi = true, quale_ = 0;
-    const bool gr = v.scheda().grande();
+    const bool gr = v.scheda().doppia();
     if (gr) v.comandi.escluso = {true, true, true};      // i motori si danno uno alla volta
     const double pr = assetto_di(v.q).prua;
     for (int l = 0; l < 2; ++l) {
@@ -56,8 +56,8 @@ void Avieri::passo(Scena& s, double dt) {
     auto& v = s.corpi[S(aereo)];
     const auto& f = v.scheda().fusoliera;
     const V3 av = unita([&] { V3 a = v.q.ruota({1, 0, 0}); a.z = 0; return a; }()), si{-av.y, av.x, 0};
-    const double pr = std::atan2(av.y, av.x), lar = v.scheda().carrello.semicarreggiata + 1.9 + v.scheda().travi.y, xw = v.scheda().carrello.x + (v.scheda().grande() ? 1.05 : 0.0);
-    const bool gr = v.scheda().grande();
+    const double pr = std::atan2(av.y, av.x), lar = v.scheda().carrello.semicarreggiata + 1.9 + v.scheda().travi.y, xw = v.scheda().carrello.x + (v.scheda().doppia() ? 1.05 : 0.0);
+    const bool gr = v.scheda().doppia();
     auto terra = [&](V3 l) { V3 m = v.in_mondo(l); m.z = s.terra(m); return m; };
     auto uomo = [&](int i) -> Uomo& { return s.uomini[S(chi[S(i)])]; };
     auto in_gamba = [&](int i) { return chi[S(i)] >= 0 && uomo(i).abile() && uomo(i).allarme <= 0; };
@@ -145,7 +145,7 @@ void Avieri::passo(Scena& s, double dt) {
                         dice = "gira il " + v.sede_n(quale_).nome + ": avanti con il " + v.sede_n(quale_ + 1).nome, ++quale_, vai(Fase::all_elica);
                     if (gr && quale_ == 1) { const double w = v.scheda().travi.y + 3.6; strada_ = {{-3.4, 0.2, 0}, {-3.4, w - 1.6, 0}, {-2.4, w, 0}, {2.6, w, 0}, {3.4, v.scheda().travi.y + 0.4, 0}}; }
                     if (gr && quale_ == 2) strada_ = {{4.8, v.scheda().travi.y, 0}, {4.8, -v.scheda().travi.y, 0}, {3.4, -v.scheda().travi.y - 0.3, 0}};
-                    } else dice = gr ? "girano tutti e tre" : "il motore gira", vai(Fase::gira);
+                    } else dice = v.quanti_motori() > 1 ? "girano tutti e tre" : "il motore gira", vai(Fase::gira);
                 } else {
                     dice = mo.lanci > 2 ? "ancora niente: si riprova" : "non prende: si riprova", vai(Fase::all_elica);
                     if (gr) v.comandi.escluso[S(quale_)] = true;

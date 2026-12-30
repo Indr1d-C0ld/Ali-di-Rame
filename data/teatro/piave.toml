@@ -103,7 +103,7 @@ campi = [
   { nome = "S. Fior", punto = [45.922, 12.358], prua = 20, nostro = false, reparti = "Jasta 1, 31, 39; Flik 60/J, 72/J, 74/J" },
   { nome = "Portobuffolè", punto = [45.846, 12.520], prua = 60, nostro = false, reparti = "" },
   { nome = "Grossa", punto = [45.545, 11.640], prua = 20, nostro = true, reparti = "28, 45, 66 Sqn RFC" },      # inglese dal 28 novembre 1917 [F]; il punto è [S]
-  { nome = "S. Pietro in Gu", punto = [45.608, 11.672], prua = 40, nostro = true, reparti = "66 Sqn RAF" },      # il 66 dal 15 marzo 1918 [F]; il punto è [S]
+  { nome = "S. Pietro in Gu", punto = [45.608, 11.672], prua = 40, nostro = true, reparti = "33a Squadriglia, 66 Sqn RAF" },      # il 66 dal 15 marzo 1918 [F]; il punto è [S]
   { nome = "Mansuè", punto = [45.822, 12.540], prua = 30, nostro = false, reparti = "Flik 51/J" },      # attaccato il 30 marzo 1918 [F]; il punto è [S]
   { nome = "Padova", punto = [45.396, 11.848], prua = 30, nostro = true, reparti = "7a Squadriglia Caproni" },
   { nome = "La Comina", punto = [45.992, 12.636], prua = 60, nostro = false, reparti = "Flik 103/G, 104/G, 105/G" },      # la brughiera a nord di Pordenone, verso Roveredo

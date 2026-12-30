@@ -18,7 +18,7 @@ namespace kots {
 class FoglioDiCarico {
 public:
     enum class Tasto { su, giu, prima, dopo, regola };
-    enum Voce { benzina, nastri, miscela, dietro, bombe, razzi, pilota, VOCI };
+    enum Voce { benzina, nastri, miscela, dietro, bombe, razzi, pilota, sostegno, VOCI };
     explicit FoglioDiCarico(const Ordine& o, bool comanda = true);     // le bombe le decide chi comanda: un gregario porta quelle che gli danno
     void premi(Tasto k);
     bool clicca(int x, int y);         // vero: firmato, si torna indietro
@@ -52,6 +52,7 @@ private:
     void rumore(Specie s, double p, double f);
     bool c_e(int v) const;             // su quell'aereo, in quel compito, si può scegliere?
     std::string valore(int v) const;
+    int righe() const { return c_e(sostegno) ? VOCI : VOCI - 1; }      // il sostegno in più lo hanno in pochi: agli altri non se ne parla
     void rifai();
     void ritrai();
     void salita(Tela& t, int x, int y, int w, int h) const;     // quota e minuti: di regola, e così

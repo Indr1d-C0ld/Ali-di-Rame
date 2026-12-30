@@ -23,6 +23,7 @@ int biposto_di(bool nostro, const Ordine& o) {               // il ricognitore d
     if (!nostro && in_servizio(19, o.giorno) && (aereo_nostro(o.aereo) ? o.zona != Zona::altopiano && (o.seme * 7 + 2) % 5 < 2 : aereo_tedesco(o.aereo))) return 19;      // il DFW: sette Flieger-Abteilungen fino a marzo [F; la quota è S]; la caccia tedesca scorta i suoi
     if (nostro && o.giorno >= arrivo_di(16) && (o.seme * 3 + 1) % 5 == 4) return 16;      // l'R.E.8: due Squadron in inverno, uno fino all'autunno [F; la quota è S]
     if (nostro && o.giorno >= arrivo_di(15) && (o.seme * 3 + 1) % 5 < (o.giorno >= giorno_di(1918, 6, 24) ? 3u : 1u)) return 15;      // il Pomilio: un reparto solo in inverno, sette dall'estate [F; le quote sono S]
+    if (const auto q = (o.seme * 3 + 1) % 5; nostro && ((q == 2 && o.giorno < giorno_di(1918, 6, 1)) || (q == 3 && o.giorno < giorno_di(1918, 2, 15)))) return 21;      // l'SP.3: cinquantacinque al fronte il 20 novembre 1917, una quarantina in primavera, dieci da giugno [F; la quota è S]
     if (nostro && in_servizio(20, o.giorno) && (o.seme * 3 + 1) % 5 == 1) return 20;      // il SIA 7B: quattro squadriglie fra Istrana e il mare, fino al 24 giugno [F; la quota è S]
     if (!nostro && o.giorno >= arrivo_di(11) && (o.seme * 3 + 2) % 5 == 2) return 11;
     return !nostro && o.giorno >= arrivo_di(7) + 30 && (o.seme * 3 + 2) % 5 < 2 ? 7 : kots::biposto_di(nostro);
@@ -83,7 +84,7 @@ std::unique_ptr<Scena> Sortita::apri(const Orme* orme) {
     macchina = MacchinaAerea::di(noi), macchina.diaframma = std::clamp(static_cast<int>(std::lround(MacchinaAerea::luce(z.meteo, 2000))), 0, 5);     // regolata sul campo, per la luce di adesso
     const Base& b = z.basi[S(base)];
     Scheda s = scheda_di(ordine.aereo, ordine.giorno);
-    s.appendi(ordine.carico);
+    s.appendi(ordine.carico), s.treppiede = ordine.allestimento.treppiede;
     const std::uint64_t seme = ordine.seme * 100;
     if (ordine.da_terra) {
         z.metti(Velivolo::costruisci(s, seme + 3), {}, 0, 0);
@@ -99,11 +100,11 @@ std::unique_ptr<Scena> Sortita::apri(const Orme* orme) {
         z.metti(Velivolo::costruisci(s, seme + 3), ordine.duello->punto + c.posto, c.prua, c.velocita > 0 ? c.velocita : s.biposto() ? 38 : 44);
         decollato_ = true;
     } else if (ordine.scenario) {
-        z.metti(Velivolo::costruisci(s, seme + 3), ordine.scenario->p, ordine.scenario->prua, s.motore.rotativo ? 42 : s.grande() ? 33 : s.biposto() ? 38 : 46);
+        z.metti(Velivolo::costruisci(s, seme + 3), ordine.scenario->p, ordine.scenario->prua, s.motore.rotativo ? 42 : s.doppia() ? 33 : s.biposto() ? 38 : 46);
         decollato_ = true;
     } else {                       // già in quota, due chilometri e mezzo prima della linea
         const V3 a = ordine.tappe[0].p, via = unita(V3{b.campo->x - a.x, b.campo->y - a.y, 0});
-        z.metti(Velivolo::costruisci(s, seme + 3), a + via * (ordine.lavoro ? 2500 : 5200), std::atan2(-via.y, -via.x), s.motore.rotativo ? 42 : s.grande() ? 33 : s.biposto() ? 38 : 46);
+        z.metti(Velivolo::costruisci(s, seme + 3), a + via * (ordine.lavoro ? 2500 : 5200), std::atan2(-via.y, -via.x), s.motore.rotativo ? 42 : s.doppia() ? 33 : s.biposto() ? 38 : 46);
         decollato_ = true;
     }
     allestisci(z.corpi[0], corretto(ordine.allestimento, z.corpi[0].scheda(), ordine.giorno));
@@ -267,11 +268,12 @@ std::unique_ptr<Scena> Sortita::apri(const Orme* orme) {
 }
 
 Sortita::Volante& Sortita::metti_volante(Scena& z, int aereo, V3 pos, double prua, Ruolo_ r, double bravura) {
-    const Scheda s = scheda_di(aereo, ordine.giorno);
+    Scheda s = scheda_di(aereo, ordine.giorno);
+    s.treppiede = (ordine.seme + chi_.size()) % 2;      // metà degli esemplari fotografati ce l'ha [S]
     const double tetto = z.meteo.nubi > 0.8 ? z.meteo.base - 100 : 1e9;
     pos.z = std::min(pos.z, tetto);
     Volante k;
-    k.corpo = z.metti(Velivolo::costruisci(s, ordine.seme * 100 + 300 + static_cast<std::uint64_t>(chi_.size())), pos, prua, s.grande() ? 33 : s.biposto() ? 38 : 44);
+    k.corpo = z.metti(Velivolo::costruisci(s, ordine.seme * 100 + 300 + static_cast<std::uint64_t>(chi_.size())), pos, prua, s.doppia() ? 33 : s.biposto() ? 38 : 44);
     k.nostro = aereo_nostro(aereo) == aereo_nostro(ordine.aereo), k.ruolo = r;
     const bool italiano = aereo_nostro(aereo);
     k.a.bravura = bravura, k.a.prudenza = bravura > 0.8 ? 0.35 : 0.5, k.a.casa = italiano ? -2.4 : 0.6, k.r.casa = k.a.casa, k.r.nervi = 0.35 + 0.3 * bravura, k.m.bravura = k.m2.bravura = 0.25 + 0.3 * bravura, k.m2.posto = 2;

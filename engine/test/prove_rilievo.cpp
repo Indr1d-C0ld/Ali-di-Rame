@@ -183,7 +183,7 @@ TEST_CASE("dal prato fradicio un biposto lascia a terra le bombe che non servono
 }
 
 TEST_CASE("col vento di fianco i biposto atterrano interi") {
-    for (const char* n : {"dfw_c5", "phonix_c1", "ufag_c1", "pomilio_pe", "re8", "sva5", "sia7b"})
+    for (const char* n : {"dfw_c5", "phonix_c1", "ufag_c1", "pomilio_pe", "re8", "sva5", "sia7b", "sp3"})
         for (const V3 vento : {V3{-1.5, -1.9, 0}, V3{-3.0, 2.0, 0}}) {
             Scena z(1);
             z.ambienta(Teatro::piave());

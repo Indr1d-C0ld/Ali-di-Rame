@@ -1,6 +1,6 @@
 # Getting started
 
-**Ali di Rame** (Copper Wings) is a flight simulator of the Italian front, from November 1917 to November 1918: twenty-one aircraft, a career, and a war that carries on without you.
+**Ali di Rame** (Copper Wings) is a flight simulator of the Italian front, from November 1917 to November 1918: twenty-two aircraft, a career, and a war that carries on without you.
 
 The game is in Italian only for now. This guide covers what you need to fly, fight and find your way around.
 

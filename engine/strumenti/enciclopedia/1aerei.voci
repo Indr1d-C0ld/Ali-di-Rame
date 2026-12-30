@@ -431,6 +431,7 @@ D: CV per tonnellata, Phönix D.II | 222 | C
 D: CV per tonnellata, SAML | 215 | C
 D: CV per tonnellata, Pomilio PE | 169 | C
 D: CV per tonnellata, R.E.8 | 123 | C
+D: CV per tonnellata, SP.3 | 154 | C
 D: CV per tonnellata, SVA 5 | 195 | C
 D: CV per tonnellata, C.I | 167 | C
 D: CV per tonnellata, DFW C.V | 150 | C
@@ -440,7 +441,7 @@ D: CV per tonnellata, Caproni | 136 | C
 V: grafico | velocita |  | Velocità massima, dai fogli dei dati.
 V: grafico | salita |  | Tempi di salita. Più la curva è ripida, più l'aereo sale.
 V: grafico | quote |  | Fin dove arrivano gli aerei, i palloni e i cannoni.
-R: nieuport11 pomilio_pe sia7b re8 sva5 albatros_d5 dfw_c5 phonix_d2 hanriot_hd1 spad7 spad13 sopwith_camel albatros_d3_oef153 aviatik_d1 phonix_d1 saml_s2 brandenburg_c1 ufag_c1 phonix_c1 caproni_ca3 duello
+R: nieuport11 pomilio_pe sia7b sp3 re8 sva5 albatros_d5 dfw_c5 phonix_d2 hanriot_hd1 spad7 spad13 sopwith_camel albatros_d3_oef153 aviatik_d1 phonix_d1 saml_s2 brandenburg_c1 ufag_c1 phonix_c1 caproni_ca3 duello
 F: hd1 spad sp13ai cam18 herris avi phx saml brc capr mod
 # 
 Nessuno è il migliore in tutto. Il mestiere sta nel portare l'altro a combattere dove si è più forti.
@@ -572,6 +573,42 @@ Il 7 giugno 1918 le ali si staccano a un aereo della 24ª Squadriglia, il 22 a u
 La 36ª Squadriglia lo ebbe dalla fine di novembre del 1917, a Istrana e poi a Casoni. Lo ebbero anche la 22ª, la 28ª a Marcon e la 38ª sul basso Piave. La 28ª restò a terra dal 3 aprile all'11 maggio, per cambiare i cavi delle ali.
 # Che cosa è stimato
 Che gli attacchi cedessero lo raccontano le fonti; a quanti g no, e il nostro numero è una stima. Le mitragliatrici erano due, una sopra l'ala e una per l'osservatore. Quella di dietro stava su un braccio snodato poco comodo, che qui diventa un cerchio stretto. Il 7B2, col motore da trecento cavalli, non c'è.
+
+@@ sp3 | SP.3 | RICOGNITORE ITALIANO CON L'ELICA DIETRO | Aerei | 32 | aerei/sp3
+D: Costruiti | fra 270 e 350, secondo la fonte | F
+D: Superficie delle ali | 56 m²; le fonti dicono 55 o 60 | C
+D: Peso carico | 1.683 kg | F
+D: Motore | Fiat A.12, 260 CV, dietro ai due uomini | F
+D: Velocità | 145 km/h | F
+D: A 3.000 metri | in 25 minuti | F
+D: Al fronte il 20 novembre 1917 | 55 | F
+D: Alla 33ª, il 4 novembre 1918 | 6 pronti al volo | F
+V: aereo | sp3 | campo | L'SP.3 4659 della 33ª Squadriglia. Numero e triangolo vengono da una fotografia; le tinte sono una stima.
+V: aereo | sp3 | volo | In volo. Due travi a traliccio portano la coda, con tre timoni.
+V: aereo | sp3 | motore | Il motore è scoperto, coi radiatori ai lati come due orecchie. L'elica gira subito dietro l'ala.
+V: aereo | sp3 | coda | Un timone in mezzo e uno per trave, tutti e tre dipinti col tricolore.
+V: aereo | sp3 | nudo | Senza pelle: il serbatoio sta fra la schiena di chi pilota e il motore, un altro piccolo dentro l'ala alta.
+V: danno | sp3 | fori | Dopo un attacco da dietro: il motore fa da scudo ai due uomini, finché regge.
+V: danno | sp3 | acqua | Forato un radiatore, l'acqua se ne va.
+V: cabina | sp3 |  | L'abitacolo. Di dentro non c'è né fotografia né descrizione: la disposizione è una stima, gli strumenti sono quelli italiani del tempo.
+V: cabina | sp3 | dietro | Il posto dell'osservatore, a prua.
+V: grafico | salita:sp3 |  | I tempi di salita degli aerei.
+R: sia7b pomilio_pe saml_s2 caproni_ca3 fiat_a12 fiat_revelli osservatore fotografia reparti confronto_aerei
+F: sp3 sp3w sp3l siafc doss mod
+# 
+Nel novembre del 1917 al fronte ce n'erano cinquantacinque, ed erano già vecchi. Motore ed elica stavano dietro: davanti l'osservatore vedeva tutto, alle spalle quasi niente. I caccia attaccavano di lì.
+# Come vola
+È largo quattordici metri e mezzo, pesante di comandi e lento a salire. Le cronache gli rimproverano gli stalli e gli atterraggi rotti. Arrivate al campo con un po' di velocità in più, e posatelo piano: a coda bassa l'elica passa a una spanna da terra.
+# L'angolo cieco
+Con la sola arma di prua non c'è difesa contro chi arriva da dietro. Se vi attaccano, girate verso il nemico e datelo all'osservatore: davanti e ai lati spara quasi dappertutto. Restare diritti è la cosa peggiore.
+# Il secondo treppiede
+Alcuni esemplari ne avevano un altro fra i due posti. L'osservatore si alza, ci porta la mitragliatrice e spara all'indietro, sopra chi pilota. Deve tenere la canna alta: sotto i venti gradi c'è l'ala, e chi arriva dritto in coda resta al coperto. Lo si sceglie nel foglio di carico: pesa quattro chili, e i suoi tubi stanno davanti agli occhi del pilota.
+# Dove lo si incontra
+A novembre del 1917 lo hanno la 22ª e la 36ª a Istrana, la 23ª e la 28ª a Marcon, la 33ª dietro l'Altopiano. Quasi tutte lo cambiano col SIA 7B o col Pomilio. La 33ª se lo tiene fino alla fine: il 2 novembre 1918 bombarda ancora Levico.
+# Chi non tornò
+Il 18 novembre 1917 Botteghi ed Ettore, della 31ª, cadono in fiamme sul Monte Cengio. Il 24 febbraio Gaggero e Monti, della 26ª, sono abbattuti da Linke-Crawford a Cismon. Il 4659, quello che vedete qui, fu abbattuto il 28 gennaio con tutto l'equipaggio.
+# Che cosa è stimato
+Le fonti non concordano su apertura, lunghezza e peso: le misure vengono da un disegno in scala, e il peso è quello della fonte più coerente con sé stessa. Quanta benzina portasse non lo dice nessuno; duecentocinquanta litri danno le quattro ore che le fonti dichiarano. Anche il peso delle bombe è una stima.
 
 @@ phonix_d2 | Phönix D.II | CACCIA AUSTRO-UNGARICO, SERIE 122, 222 E 322 | Aerei | 28 | aerei/phonix_d2
 D: Costruiti | 48, più 48 D.IIa col motore da 230 CV | F

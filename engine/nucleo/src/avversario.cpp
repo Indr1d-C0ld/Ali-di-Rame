@@ -334,7 +334,7 @@ Comandi Avversario::comanda(const Velivolo& io, const Velivolo& lui, Scena& s) {
         const double v0 = io.armi.empty() ? 700 : io.armi[0].v0, ka = (io.armi.empty() ? 0.0011 : io.armi[0].k) * aria_rada(io.pos.z), tempo_ = (std::exp(ka * l) - 1) / (ka * (v0 + 5));
         const V3 davanti = r + (stima_v_ - io.vel) * tempo_ + V3{0, 0, 0.5 * G0 * tempo_ * tempo_};      // dove sarà, meno la caduta
         const double mira = std::acos(std::clamp(punto(unita(davanti), avanti), -1.0, 1.0));
-        const bool biposto = lui.scheda().biposto() && (lui.scheda().grande() ? lui.in_se(2) : lui.c_e_osservatore()) && bravura > 0.35;
+        const bool biposto = lui.scheda().biposto() && (lui.scheda().grande() ? lui.in_se(2) : lui.scheda().a_prua() ? false : lui.c_e_osservatore()) && bravura > 0.35;
         if (l > 420 && !(pesante && !biposto && passata_ != Passata::attacca)) {
             diventa(Fa::avvicina);
             // da lontano si guadagna quota, e si punta un poco dietro la coda

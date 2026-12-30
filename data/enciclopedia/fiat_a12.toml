@@ -17,8 +17,9 @@ viste = [
   { tipo = "danno", che = "saml_s2", come = "acqua", testo = "Il radiatore a cassetta sta di fronte all'aria e ai colpi." },
   { tipo = "aereo", che = "pomilio_pe", come = "motore", testo = "Sul Pomilio PE c'è il fratello minore, l'A.12 da 260 cavalli, chiuso nel cofano." },
   { tipo = "aereo", che = "sia7b", come = "motore", testo = "Lo stesso A.12 da 260 cavalli nel cofano del SIA 7B." },
+  { tipo = "aereo", che = "sp3", come = "motore", testo = "E sull'SP.3, dove sta dietro ai due uomini e spinge." },
 ]
-vedi = ["saml_s2", "pomilio_pe", "sia7b", "liquidi"]
+vedi = ["saml_s2", "pomilio_pe", "sia7b", "sp3", "liquidi"]
 fonti = [
   "Wikipedia, Fiat A.12: en.wikipedia.org/wiki/Fiat_A.12",
   "Aircraft Investigation, Fiat A.12 bis: aircraftinvestigation.info/airplanes/FIAT_A-12bis.html",

@@ -73,6 +73,7 @@ struct Parte {
     double porta = 1.0;            // ruote: che parte di mezzo aereo regge; una coppia su due, mezzo
     bool attiva = true;
     bool interna = false;          // dentro la fusoliera: niente aria, niente contatto
+    bool rada = false;             // un traliccio: la scatola è quasi tutta vuota
     double massa = 0.0;
     V3 cg, semi;                   // scatola orientata
     V3 ax{1, 0, 0}, ay{0, 1, 0}, az{0, 0, 1};
@@ -148,6 +149,10 @@ struct Arma {
     bool mobile = false;
     int posto = 1;                     // di chi la porta: 1 osservatore, 2 mitragliere di poppa
     V3 perno;                          // il centro del cerchio
+    std::vector<V3> perni;             // i sostegni di chi sta a prua: uno solo, e all'indietro non spara; due, e la sposta di peso dall'uno all'altro. Vuoto: gira tutto intorno
+    int sostegno = 0;                  // su quale sta
+    double porta = 0;                  // s che mancano a posarla sull'altro
+    bool arriva(double g) const { return perni.empty() || (sostegno ? std::abs(std::remainder(g - 3.14159265358979, 6.28318530717959)) < 1.75 : std::abs(g) < 2.05); }      // rad da prua: fin dove si gira stando in piedi lì [S]
     double raggio = 0.44;              // m, del cerchio: poggia sull'orlo della fusoliera, larga 0,93, e chi tiene l'arma ci sta dentro [S]
     int caricatore = 0, dentro = 0;    // colpi per caricatore, e in quello innestato
     bool coperta = false;              // il grilletto è premuto, ma davanti alla bocca c'è un pezzo del proprio aereo
@@ -536,7 +541,7 @@ public:
         return true;
     }
     void senza_equipaggio() { for (int k = 0; k < POSTI; ++k) uomo(k).presente = false; }
-    double sulle_ruote() const { return scheda_->grande() ? 0.09 - scheda_->carrello.z_asse + scheda_->carrello.raggio_ruota : 1.7; }      // quanto sta alto il baricentro quando le ruote toccano
+    double sulle_ruote() const { return scheda_->doppia() ? 0.09 - scheda_->carrello.z_asse + scheda_->carrello.raggio_ruota : 1.7; }      // quanto sta alto il baricentro quando le ruote toccano
     double malanno(double usa, double cala, double acqua) const;   // quanto stanno male i motori, in media: usura, compressione persa, acqua che se ne va
     bool perde_acqua(double oltre) const { for (int n = 0; n < quanti_motori(); ++n) if (motore_n(n).perdita_acqua > oltre) return true; return false; }
     bool perde_olio(double oltre) const { for (int n = 0; n < quanti_motori(); ++n) if (motore_n(n).perdita_olio > oltre) return true; return false; }

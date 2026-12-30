@@ -229,7 +229,7 @@ void Automatico::guarda_i_monti(const Velivolo& v) {
     const double basso = v.pos.z - sopra - 250, vista = sopra < 100 ? 1500 : 4200;      // chi gira attorno a un campo in una valle ha i monti davanti a ogni lato del giro: per lui conta solo quello vicino
     if (r.attorno(v.pos.x, v.pos.y, vista) < std::min(basso, quota - sopra)) { monte_ = {monte_.fra, -1e9, 0, 0}, scansa_ = false; return; }
     const double g0 = std::atan2(v.vel.y, v.vel.x), vuole = std::remainder(prua - g0, 2 * PI), corre = std::max(20.0, v.velocita);
-    const bool largo = v.scheda().grande();
+    const bool largo = v.scheda().doppia();
     const double raggio = corre * corre / (G0 * (largo ? 0.42 : 0.75)) + 0.9 * corre, sale = std::clamp(0.05 + (corre / std::max(1.0, stacco(v)) - 1.35) * 0.05, 0.03, 0.075);      // il raggio, col tempo che ci vuole a inclinarsi
     struct Via { double urto = 1e9, manca = -1e9, serve = -1e9; };
     auto prova = [&](double gira) {       // rad da girare, col segno: anche tutto un cerchio
@@ -291,7 +291,7 @@ Comandi Automatico::comanda(const Velivolo& v) {
     double dp = std::remainder(prua - a.prua, 2 * PI);
     if (zoppo > 0.6 && !tieni_rollio && std::abs(dp) > 0.5 && dp * storto_ > 0) dp -= std::copysign(2 * PI, dp);
     const double cauto = 0.30 + 0.70 * liscio(0.35, 0.90, v.regge());
-    const bool largo = v.scheda().grande();                                      // un bombardiere rolla piano e scivola in fuori: virate larghe, e il piede insieme al volante
+    const bool largo = v.scheda().doppia();                                      // un bombardiere rolla piano e scivola in fuori: virate larghe, e il piede insieme al volante
     const double tetto = largo ? 0.42 : stretto && v.velocita > 1.35 * stacco(v) ? 0.78 : 0.6;      // fra le pareti si stringe
     const double roll = cauto * (tieni_rollio ? rollio : std::clamp(-dp * (largo ? 0.9 : 1.4), -tetto * std::clamp(1.1 - 1.8 * std::max(0.0, storto_), 0.25, 1.0), tetto * std::clamp(1.1 + 1.8 * std::min(0.0, storto_), 0.25, 1.0)));   // un'ala ferita non regge la virata dalla sua parte
     // velocità angolari: beccheggio a cabrare = −w.y; rollio a destra = +w.x; imbardata a destra = −w.z
@@ -423,7 +423,7 @@ Comandi Automatico::rientra(const Velivolo& v, const Base& b) {
     }
     if (forte_) {                      // a raffiche non si galleggia aspettando lo stallo: si posano le ruote con velocità in mano, e la coda scende da sola
         if (!v.a_terra) {
-            const double vz = -std::clamp(0.35 + 0.24 * h, 0.35, 2.0), regge = 0.17 * std::min(1.2, vs * vs / std::max(60.0, v.velocita * v.velocita));
+            const double vz = -std::clamp(0.35 + 0.24 * h, 0.35, 2.0), nulla = v.scheda().portanza_nulla(), regge = (0.17 + nulla) * std::min(1.2, vs * vs / std::max(60.0, v.velocita * v.velocita)) - nulla;
             const double bec = std::clamp(regge - 0.03 + (vz - v.vel.z) * 0.065, -0.10, 0.16);
             c.beccheggio = std::clamp((bec - a.beccheggio) * 2.4 + v.w.y * 1.4 - std::max(0.0, v.alfa - 0.20) * 5 + peso_, -1.0, 1.0);
             if (h > 0.5 && ((v.velocita < (1.12 + 0.22 * zoppo) * vs && (v.vel.z < vz + 0.2 || (v.velocita < 1.04 * vs && v.vel.z < vz + 0.4))) || v.vel.z < vz - 0.7)) c.manetta = 0.7, c.contatto = true;      // una botta di motore se manca l'aria sotto; ma chi non scende più ha già abbastanza motore, e se ne mangia il campo
@@ -448,7 +448,7 @@ Comandi Automatico::atterra(const Velivolo& v, double terra, double mano) const 
         c.imbardata = std::clamp(v.w.z * 1.5 + std::remainder(a.prua - prua, 2 * PI) * 0.8, -1.0, 1.0);
     } else {
         // l'incidenza che regge il peso cresce man mano che la velocità cala: il muso sale piano, senza inseguire la quota
-        const double vs = std::clamp(v.scheda().storia.vmax_kmh / 3.6 * 0.42, stacco(v), 1.06 * stacco(v)), regge = 0.17 * std::min(1.3, vs * vs / std::max(60.0, v.velocita * v.velocita));
+        const double vs = std::clamp(v.scheda().storia.vmax_kmh / 3.6 * 0.42, stacco(v), 1.06 * stacco(v)), nulla = v.scheda().portanza_nulla(), regge = (0.17 + nulla) * std::min(1.3, vs * vs / std::max(60.0, v.velocita * v.velocita)) - nulla;
         const double vz = -std::clamp(0.35 + 0.35 * h, 0.35, 4.0), bec = std::clamp(regge - 0.02 + (vz - v.vel.z) * 0.035 * mano, -0.12, 0.23);
         c.beccheggio = std::clamp((bec - a.beccheggio) * 2.0 * mano + v.w.y * 1.5 * std::sqrt(mano), -1.0, 1.0);
         c.imbardata = std::clamp(-v.beta * 3.0 - a.rollio * 0.6, -1.0, 1.0);

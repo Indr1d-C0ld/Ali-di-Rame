@@ -24,19 +24,19 @@
 namespace kots {
 
 enum class Compito : std::uint8_t { caccia, scorta, pallone, colonna, campo, fotografie, artiglieria, ponte, agente, paracadute, segnali, piccioni, volantini, bombardamento };
-inline constexpr int COMPITI = 14, AEREI_IN_VOLO = 21;
+inline constexpr int COMPITI = 14, AEREI_IN_VOLO = 22;
 inline bool per_le_spie(Compito c) { return c >= Compito::agente && c <= Compito::piccioni; }        // il servizio informazioni
 inline bool al_bersaglio(Compito c) { return c == Compito::ponte || c == Compito::colonna || c == Compito::campo || c == Compito::bombardamento; }      // qualcosa da colpire a terra
 inline bool di_notte(Compito c) { return c == Compito::agente || c == Compito::paracadute || c == Compito::piccioni; }
 const char* nome_di(Compito c);
-const char* file_di(int aereo);                // 0 Hanriot, 1 Albatros, 2 SAML, 3 Brandenburg, 4 Caproni, 5 Brandenburg da bombardamento notturno, 6 Aviatik, 7 UFAG, 8 SPAD, 9 Phönix D.I, 10 Camel, 11 Phönix C.I, 12 SPAD XIII, 13 Phönix D.II, 14 Nieuport 11, 15 Pomilio PE, 16 R.E.8, 17 SVA 5, 18 Albatros D.V, 19 DFW C.V, 20 SIA 7B
+const char* file_di(int aereo);                // 0 Hanriot, 1 Albatros, 2 SAML, 3 Brandenburg, 4 Caproni, 5 Brandenburg da bombardamento notturno, 6 Aviatik, 7 UFAG, 8 SPAD, 9 Phönix D.I, 10 Camel, 11 Phönix C.I, 12 SPAD XIII, 13 Phönix D.II, 14 Nieuport 11, 15 Pomilio PE, 16 R.E.8, 17 SVA 5, 18 Albatros D.V, 19 DFW C.V, 20 SIA 7B, 21 SP.3
 const char* reparto_di(int aereo);             // chi lo vola, se non si dice altro
 const char* casa_di(int aereo);                // il campo del suo reparto
 int arrivo_di(int aereo);                      // da che giorno quel reparto ce l'ha
 int partenza_di(int aereo);                    // l'ultimo giorno che vola qui: i tedeschi tornano in Francia a marzo del 1918
 inline bool in_servizio(int aereo, int giorno) { return giorno >= arrivo_di(aereo) && giorno <= partenza_di(aereo); }
-inline bool aereo_nostro(int a) { return a == 0 || a == 2 || a == 4 || a == 8 || a == 10 || a == 12 || a == 14 || a == 15 || a == 16 || a == 17 || a == 20; }
-inline bool aereo_biposto(int a) { return (a >= 2 && a <= 5) || a == 7 || a == 11 || a == 15 || a == 16 || a == 19 || a == 20; }      // ha qualcuno oltre al pilota
+inline bool aereo_nostro(int a) { return a == 0 || a == 2 || a == 4 || a == 8 || a == 10 || a == 12 || a == 14 || a == 15 || a == 16 || a == 17 || a == 20 || a == 21; }
+inline bool aereo_biposto(int a) { return (a >= 2 && a <= 5) || a == 7 || a == 11 || a == 15 || a == 16 || a == 19 || a == 20 || a == 21; }      // ha qualcuno oltre al pilota
 inline bool aereo_grande(int a) { return a == 4; }       // tre motori e quattro uomini
 inline bool aereo_notturno(int a) { return a == 5; }     // il comando lo manda solo di notte
 const std::vector<SchedaCarico>& carichi_di(int aereo);  // che bombe può portare; vuoto per i caccia

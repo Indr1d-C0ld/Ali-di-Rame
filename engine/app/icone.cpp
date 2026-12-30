@@ -69,6 +69,7 @@ Forma forma_di(int a) {
         case 18: return {0.80, 0.150, 0.02, 0.17, 0.62, -0.60, 0.115, 0.27, 1, false};      // il guscio tondo
         case 19: return {0.94, 0.165, 0.00, 0.20, 0.60, -0.62, 0.095, 0.33, 1, false};      // l'ala grande, il piano di coda a cuore
         case 20: return {0.96, 0.165, 0.00, 0.18, 0.60, -0.62, 0.080, 0.27, 1, false};      // ali lunghe e diritte
+        case 21: return {0.98, 0.150, 0.00, 0.08, 0.40, -0.56, 0.095, 0.38, 1, true};       // due travi, la navicella in avanti
         case 17: return {0.84, 0.155, 0.00, 0.14, 0.66, -0.62, 0.085, 0.27, 1, false};      // lungo e sottile
         default: return {0.80, 0.160, 0.00, 0.26, 0.50, -0.54, 0.110, 0.25, 1, false};
     }
@@ -77,7 +78,7 @@ void aereo(Pennello& b, int quale) {
     const Q q = gira(b.p, 0.62);                    // sale verso destra
     const Forma f = forma_di(quale);
     const bool nostro = aereo_nostro(quale);
-    const Rampa tela = quale == 1 ? COMPENSATO : quale == 5 ? NERO : quale == 6 ? CUOIO : quale == 9 || quale == 11 ? OCRA : quale == 10 ? OLIVA : quale == 12 ? CUOIO : quale == 13 ? VERDE : quale == 14 ? OCRA : quale == 18 ? COMPENSATO : quale == 19 ? OLIVA : nostro ? (quale == 4 || quale == 20 ? TELA : VERDE) : TELA;
+    const Rampa tela = quale == 1 ? COMPENSATO : quale == 5 ? NERO : quale == 6 ? CUOIO : quale == 9 || quale == 11 ? OCRA : quale == 10 ? OLIVA : quale == 12 ? CUOIO : quale == 13 ? VERDE : quale == 14 ? OCRA : quale == 18 ? COMPENSATO : quale == 19 ? OLIVA : nostro ? (quale == 4 || quale == 20 || quale == 21 ? TELA : VERDE) : TELA;
     const double lu = quale == 5 ? 0.40 : quale == 6 ? 0.55 : quale == 10 ? 0.55 : quale == 12 ? 0.50 : quale == 19 ? 0.55 : quale == 0 || quale == 8 ? 0.62 : 0.74;
     if (f.doppia) for (int s : {1, -1}) b.figura(cassa(q, s * 0.26, -0.10, 0.055, 0.46, 0.03), tela, lu - 0.1);
     if (quale == 11) b.figura(asta(q, 0, f.coda - 0.02, 0, f.coda + 0.22, 0.20 * std::sqrt(std::clamp((f.coda + 0.36 - q.y) / 0.40, 0.0, 1.0))), tela, lu);      // il cuore del piano di coda
@@ -85,7 +86,11 @@ void aereo(Pennello& b, int quale) {
     if (!f.doppia) b.figura(asta(q, 0, f.coda, 0, f.muso - f.tozzo, f.tozzo * (q.y > 0 ? 1.0 : 1.0 + 0.75 * q.y / 0.7)), tela, lu + 0.10);
     const double freccia = f.x - f.apre * std::abs(q.x) * 1.6;
     b.figura(cassa(q, 0, freccia, f.a, f.b, 0.07), tela, lu, 0.35);
-    if (f.motori == 3) {
+    if (quale == 21) {                               // la navicella sta davanti, e l'elica dietro
+        b.figura(cassa(q, 0, 0.27, f.tozzo, 0.30, 0.07), tela, lu + 0.10), b.segno(cassa(q, 0, 0.06, 0.055, 0.07), METALLO, 0.45);
+        for (int s : {1, -1}) b.segno(cassa(q, s * 0.115, 0.20, 0.022, 0.05), METALLO, 0.80);
+        b.figura(cassa(q, 0, -0.10, 0.18, 0.020), LEGNO, 0.6), b.segno(cerchio(q, 0, 0.42, 0.055), NERO, 0.10);
+    } else if (f.motori == 3) {
         b.figura(cassa(q, 0, 0.12, 0.07, 0.26, 0.05), tela, lu + 0.10);
         for (int s : {1, -1}) b.figura(cassa(q, s * 0.26, 0.32, 0.05, 0.09, 0.03), METALLO, 0.8);
     } else {

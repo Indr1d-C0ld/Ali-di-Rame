@@ -13,7 +13,7 @@ camel = { nome = "Sopwith Camel", vel = 185, forza = 1.20, modello = "sopwith_ca
 bristol = { nome = "Bristol F.2b", vel = 195, forza = 0.95, dietro = 0.75, posti = 2 }
 re8 = { nome = "R.E.8", vel = 162, dietro = 0.45, posti = 2, modello = "re8" }
 saml_s2 = { nome = "SAML S.2", vel = 160, dietro = 0.45, posti = 2, modello = "saml_s2" }
-sp3 = { nome = "SP.3", vel = 145, dietro = 0.05, posti = 2 }
+sp3 = { nome = "SP.3", vel = 145, dietro = 0.05, posti = 2, modello = "sp3" }
 sia7b = { nome = "SIA 7B", vel = 187, dietro = 0.40, posti = 2, modello = "sia7b" }
 pomilio_pe = { nome = "Pomilio PE", vel = 190, dietro = 0.45, posti = 2, modello = "pomilio_pe" }
 sva = { nome = "SVA 5", vel = 230, forza = 0.55, modello = "sva5" }

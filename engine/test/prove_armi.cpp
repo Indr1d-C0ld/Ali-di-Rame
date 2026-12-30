@@ -37,7 +37,7 @@ TEST_CASE("armi: ogni colpo di un aereo lascia uno sparo, dalla bocca giusta e c
 }
 
 TEST_CASE("armi: le armi fisse hanno un modello solo dove dal posto si vedono") {
-    for (const char* n : {"hanriot_hd1", "spad7", "spad13", "sopwith_camel", "saml_s2", "pomilio_pe", "sia7b", "re8", "sva5", "albatros_d5", "dfw_c5", "albatros_d3_oef153", "aviatik_d1", "brandenburg_c1", "phonix_d1", "ufag_c1", "phonix_c1", "caproni_ca3"}) {
+    for (const char* n : {"hanriot_hd1", "spad7", "spad13", "sopwith_camel", "saml_s2", "pomilio_pe", "sia7b", "sp3", "re8", "sva5", "albatros_d5", "dfw_c5", "albatros_d3_oef153", "aviatik_d1", "brandenburg_c1", "phonix_d1", "ufag_c1", "phonix_c1", "caproni_ca3"}) {
         CAPTURE(n);
         const Scheda s = leggi(n);
         const Velivolo v = Velivolo::costruisci(s);

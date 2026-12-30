@@ -79,7 +79,7 @@ void Velivolo::aerodinamica(V3 vb, V3 wb, double rho, V3 vento_b, double dt) {
             const int lato = t.pos.y > 0 ? 0 : 1;
             clas[lato] += cla, piani[t.piano] = true;
             sb[lato] = std::max(sb[lato], std::abs(t.pos.y) + 0.5 * area / t.corda);
-        } else if (t.piano == 2) cla_coda += cla, semi_coda = scheda_->grande() ? 0.96 * scheda_->coda.semiapertura : std::max(semi_coda, std::abs(t.pos.y) * 2);
+        } else if (t.piano == 2) cla_coda += cla, semi_coda = scheda_->doppia() ? 0.96 * scheda_->coda.semiapertura : std::max(semi_coda, std::abs(t.pos.y) * 2);
         else cla_der += cla;
     }
     // Le impennate dell'UFAG: in salita, all'improvviso, e nessuna centratura le toglieva; oltre i quattromila balla anche in piano [dossier 18; i numeri sono S]
@@ -96,7 +96,7 @@ void Velivolo::aerodinamica(V3 vb, V3 wb, double rho, V3 vento_b, double dt) {
     for (int k = 0; k < 2; ++k) e[k] = std::clamp(2 * clas[k] / (PI * b * b * munk), -0.35, 0.35);
     const double em = 0.5 * (e[0] + e[1]);
     const double ec = std::clamp(cla_coda / (PI * 4 * semi_coda * semi_coda), -0.3, 0.3) + 1.45 * em;
-    const double h = scheda_->coda.altezza, ed = std::clamp(cla_der / (scheda_->grande() ? 3 : 1) / (PI * 1.7 * h * h), -0.35, 0.35);
+    const double h = scheda_->coda.altezza, ed = std::clamp(cla_der / (scheda_->doppia() ? 3 : 1) / (PI * 1.7 * h * h), -0.35, 0.35);
     for (auto& t : strisce) {
         const double m = t.piano < 2 ? 0.35 * em + 0.65 * e[t.pos.y > 0 ? 0 : 1] : t.piano == 2 ? ec : ed;
         const double k = dt < 0 ? 0.5 : std::min(1.0, dt * std::max(4.0, v) / (1.3 * t.corda));

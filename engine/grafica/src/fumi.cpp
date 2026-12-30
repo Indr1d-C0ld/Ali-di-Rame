@@ -111,7 +111,7 @@ void Fumi::emetti(const Velivolo& v, double dt) {
     }
     if (v.fumo_benzina > 0.003 && v.fuoco_massimo() < 0.2)
         for (int i = quante(std::min(50.0, 700 * v.fumo_benzina)); i-- > 0;)
-            s.push_back({v.in_mondo(v.scheda().grande() && !v.serbatoi.empty() ? v.parti[static_cast<std::size_t>(v.serbatoi[0].parte)].cg + V3{-0.5, caso_.uniforme(-0.7, 0.1), -0.9} : V3{0.2, caso_.uniforme(-0.2, 0.2), -0.5}), v.vel * 0.55, 0, caso_.uniforme(0.5, 1.3), 0.05, 0.42, 0.45, Fumo::benzina, id()});
+            s.push_back({v.in_mondo(v.scheda().doppia() && !v.serbatoi.empty() ? v.parti[static_cast<std::size_t>(v.serbatoi[0].parte)].cg + (v.scheda().grande() ? V3{-0.5, caso_.uniforme(-0.7, 0.1), -0.9} : V3{-0.35, caso_.uniforme(-0.3, 0.3), -0.42}) : V3{0.2, caso_.uniforme(-0.2, 0.2), -0.5}), v.vel * 0.55, 0, caso_.uniforme(0.5, 1.3), 0.05, 0.42, 0.45, Fumo::benzina, id()});
     for (int n = 0; n < v.quanti_motori(); ++n) {
         const int quale = v.parte_motore(n);
         if (quale < 0 || !v.parti[static_cast<std::size_t>(quale)].attiva) continue;

@@ -49,7 +49,7 @@ struct Fabbrica {
             const auto& id = (alta ? a.id.sup : a.id.inf)[k];
             for (int j = 0; j < w.pannelli(); ++j) {
                 // la centina di radice sta al filo del fianco: la pelle prosegue finché non è dentro la fusoliera, lungo tutta la corda
-                const double y0 = j == 0 && !alta && !s.grande() ? radice(w) : y[static_cast<std::size_t>(j)] - (alta || j > 0 ? 0.005 : 0.0), y1 = y[static_cast<std::size_t>(j) + 1], ia = w.inizio_alettone;
+                const double y0 = j == 0 && !alta && !s.doppia() ? radice(w) : y[static_cast<std::size_t>(j)] - (alta || j > 0 ? 0.005 : 0.0), y1 = y[static_cast<std::size_t>(j) + 1], ia = w.inizio_alettone;
                 const int p = id[static_cast<std::size_t>(j)];
                 if (!w.alettoni || y1 <= ia + 1e-6) pelle(p, y0, y1, l, 0, 1, true);
                 else if (y0 >= ia - 1e-6) pelle(p, y0, y1, l, 0, cerniera, true);
@@ -59,7 +59,7 @@ struct Fabbrica {
         }
         if (alta) {
             for (int l : {1, -1}) pelle(a.id.centro, 0, w.semicentro, l, 0, s.masse.acqua_l > 0 ? 0.98 : nieuport() ? 1.0 : 0.84, true);
-        } else if (s.grande())     // l'ala bassa è continua sotto la navicella e sotto le travi
+        } else if (s.doppia())     // l'ala bassa è continua sotto la navicella e sotto le travi
             for (int l : {1, -1}) pelle(a.trova("piano centrale inferiore"), 0, w.semicentro, l, 0, 1, true);
     }
 
@@ -865,8 +865,9 @@ struct Fabbrica {
         }
     }
     void trimotore();              // modello_trimotore.cpp
+    void spinta();                 // modello_sp3.cpp
     void tutto() {
-        if (s.grande()) return trimotore();
+        if (s.doppia()) return s.grande() ? trimotore() : spinta();
         sagoma(), ala(s.superiore, true), ala(s.inferiore, false), corpo(), motore(), coda(), interni(), resto(), faretti();
         if (spad()) squadre_spad();
         if (phonix()) minuzie_phonix();

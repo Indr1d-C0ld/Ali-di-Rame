@@ -30,7 +30,7 @@ void Volo::ricomincia(int aereo, bool campo) {
     fumi_ = std::make_unique<Fumi>(5);
     modelli_.clear(), visti_.clear();
     const Scheda s = leggi(aereo), n = leggi(aereo_nostro(aereo) ? 1 : 0);   // di là c'è sempre un caccia
-    z_->metti(Velivolo::costruisci(s, 3), {0, -1500, 1200}, 0.9, s.motore.rotativo ? 42 : s.grande() ? 33 : 46);
+    z_->metti(Velivolo::costruisci(s, 3), {0, -1500, 1200}, 0.9, s.motore.rotativo ? 42 : s.doppia() ? 33 : 46);
     z_->metti(Velivolo::costruisci(n, 4), {190, -1230, 1230}, 0.9, 44);
     pilota_ = Automatico{}, pilota_.quota = 1200, pilota_.prua = 0.9;
     altro_ = Automatico{}, altro_.quota = 1230, altro_.prua = 0.9;
@@ -40,7 +40,7 @@ void Volo::ricomincia(int aereo, bool campo) {
         const V3 a = loro + V3{-1050, -260, 230}, b = nostro + V3{-1500, 200, 230};
         const V3 da = loro - a, db = nostro - b;
         z_->corpi.clear(), modelli_.clear();
-        z_->metti(Velivolo::costruisci(s, 3), a, std::atan2(da.y, da.x), s.grande() ? 34 : 45), z_->metti(Velivolo::costruisci(n, 4), b, std::atan2(db.y, db.x), 45);
+        z_->metti(Velivolo::costruisci(s, 3), a, std::atan2(da.y, da.x), s.doppia() ? 34 : 45), z_->metti(Velivolo::costruisci(n, 4), b, std::atan2(db.y, db.x), 45);
         pilota_.quota = 230, pilota_.prua = std::atan2(da.y, da.x), altro_.quota = 190;
     }
     base_ = -1, avieri_ = {}, arredi_ = {}, rientra_ = tagliato_ = false;
@@ -425,9 +425,9 @@ void Volo::cambia_posto() {
     if (!posto_ && sor_ && sor_->agente == Sortita::Agente::a_bordo) return cartello("dietro siede il passeggero: quel posto è suo");
     std::string vuoto;
     for (int p = posto_ + 1; p <= (grande ? 2 : 1); ++p) {
-        if (!PostoDietro::sua(v, p) || !v.uomo(p).presente) { vuoto = grande ? (p == 1 ? "a prua non c'è più nessuno" : "a poppa non c'è più nessuno") : "dietro non c'è più nessuno"; continue; }
+        if (!PostoDietro::sua(v, p) || !v.uomo(p).presente) { vuoto = grande ? (p == 1 ? "a prua non c'è più nessuno" : "a poppa non c'è più nessuno") : v.scheda().a_prua() ? "davanti non c'è più nessuno" : "dietro non c'è più nessuno"; continue; }
         siedi(p);
-        return cartello((!vuoto.empty() ? vuoto + ". " : std::string()) + (!grande ? "all'arma dell'osservatore: topo o frecce per la mira, spazio per il fuoco" : p == 1 ? "a prua, in piedi nell'anello: topo o frecce per la mira, spazio per il fuoco" : "a poppa, nella gabbia dietro l'elica: topo o frecce per la mira, spazio per il fuoco"));
+        return cartello((!vuoto.empty() ? vuoto + ". " : std::string()) + (!grande && v.scheda().a_prua() ? (v.scheda().treppiede ? "a prua, all'arma: topo o frecce per la mira, spazio per il fuoco. Mirando indietro la si porta sul secondo treppiede" : "a prua, all'arma: topo o frecce per la mira, spazio per il fuoco. All'indietro non ci arriva") : !grande ? "all'arma dell'osservatore: topo o frecce per la mira, spazio per il fuoco" : p == 1 ? "a prua, in piedi nell'anello: topo o frecce per la mira, spazio per il fuoco" : "a poppa, nella gabbia dietro l'elica: topo o frecce per la mira, spazio per il fuoco"));
     }
     if (!posto_) return cartello(vuoto.empty() ? "qui si vola da soli" : vuoto);
     posto_ = 0, vista_ = 2, manetta_ = v.comandi.manetta, cartello(auto_ ? "ai comandi; vola ancora l'automatico: {automatico} per la barra" : "ai comandi");
@@ -861,7 +861,7 @@ Volo::Sguardo Volo::sguardo(bool con_lente) const {
         const V3 lui = k >= 0 ? z_->corpi[S(k)].pos : sor_ ? sor_->mira(*z_) : v.pos + v.q.ruota({100, 0, 0}), via = unita(norma(v.pos - lui) > 1 ? v.pos - lui : V3{-1, 0, 0});
         s.lente = con_lente ? std::clamp(norma(v.pos - lui) / 75, 1.0, 7.0) : 1.0;
         const V3 lato = std::abs(via.z) > 0.985 ? unita(vett(v.q.ruota({0, 0, 1}), via * -1.0)) : unita(vett(V3{0, 0, 1}, via * -1.0)), su = vett(via * -1.0, lato);
-        const double k_ = v.scheda().grande() ? 1.9 : 1.0;      // un trimotore è largo ventidue metri
+        const double k_ = v.scheda().grande() ? 1.9 : v.scheda().doppia() ? 1.3 : 1.0;      // un trimotore è largo ventidue metri, l'SP.3 quattordici e mezzo
         s.da = v.pos + via * (13.0 * k_ * s.lente) - lato * (5.2 * k_) + su * (3.4 * k_), s.a = lui;       // noi in basso a sinistra, lui in mezzo
     }
     s.da.z = std::max(s.da.z, z_->terra(s.da.x, s.da.y) + 0.8);
@@ -950,7 +950,7 @@ void Volo::disegna(Pittore& p) {
     for (int giro = 0; giro < 2; ++giro)
         for (const auto& c : z_->corpi) {
             if (c.lontano) continue;
-            const std::string tipo = c.scheda().nome + '#' + std::to_string(c.scheda().carico);       // con altre bombe appese è un altro modello
+            const std::string tipo = c.scheda().nome + '#' + std::to_string(c.scheda().carico) + (c.scheda().treppiede ? "t" : "");       // con altre bombe appese è un altro modello
             if (!modelli_.contains(tipo)) modelli_.emplace(tipo, Modello::costruisci(Velivolo::costruisci(c.scheda())));
             if (giro == 0 && p.diretta < 0.3) continue;   // sotto le nubi niente ombre
             if (giro == 0) p.ombra_a_terra(c, modelli_.at(tipo), z_->terra(c.pos.x, c.pos.y));
@@ -982,7 +982,7 @@ void Volo::disegna(Pittore& p) {
         luci_del_fronte(luci, punti, p.occhio(), z_->linea, z_->meteo, z_->t, z_->meteo.giorno < 0 ? 1.0 : 0.5 * (Fronte::battaglia(z_->meteo.giorno, true) + Fronte::battaglia(z_->meteo.giorno, false)));
         spari_.luci(luci, z_->colpi, z_->corpi, p.occhio().pos, z_->t);
         for (const auto& r : z_->razzi) if (r.arde() > 0.05) luci.push_back({r.p - r.d * 0.3, (r.spinge() ? 1.6 : 0.4) * r.arde()});
-        if (lume_ && !v.rottame) luci.push_back({v.in_mondo(dietro && v.scheda().grande() ? arma->culla() + V3{0, 0.35, 0.20} : V3{v.scheda().fusoliera.x_abitacolo + (posto_ ? -1.15 : 0.45), 0.10, 0.62}), 0.014});       // la lampada di bordo
+        if (lume_ && !v.rottame) luci.push_back({v.in_mondo(dietro && v.scheda().a_prua() ? arma->culla() + V3{0, 0.35, 0.20} : V3{v.scheda().fusoliera.x_abitacolo + (posto_ ? -1.15 : 0.45), 0.10, 0.62}), 0.014});       // la lampada di bordo
         for (const auto& c : z_->corpi) if (!c.lontano && norma(c.pos - p.occhio().pos) < 700) luci_di_bordo(luci, c, z_->t);
         for (const auto& i : z_->incendi) if (const double k = i.forza(z_->t); k > 0.05 && i.che != Scena::Incendio::Che::erba) luci.push_back({i.p + V3{0, 0, i.che == Scena::Incendio::Che::termite ? 1.6 : 2.5}, (i.che == Scena::Incendio::Che::termite ? 7.0 : 16.0 * i.r) * k});      // la composizione che brucia rischiara il prato
         illumina(p, luci), accese(p, *z_);

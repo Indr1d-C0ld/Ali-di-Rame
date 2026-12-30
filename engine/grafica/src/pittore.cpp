@@ -14,7 +14,7 @@ namespace kots {
 bool scritta(const char* testo, double u, double v) {
     static constexpr struct { char c; std::uint8_t r[7]; } F[]{
         {'0', {14, 17, 17, 17, 17, 17, 14}}, {'-', {0, 0, 0, 14, 0, 0, 0}}, {'1', {4, 12, 4, 4, 4, 4, 14}}, {'2', {14, 17, 1, 2, 4, 8, 31}}, {'3', {31, 2, 4, 2, 1, 17, 14}}, {'4', {2, 6, 10, 18, 31, 2, 2}}, {'C', {14, 17, 16, 16, 16, 17, 14}}, {'a', {0, 0, 14, 1, 15, 17, 15}}, {'5', {31, 16, 30, 1, 1, 17, 14}}, {'6', {6, 8, 16, 30, 17, 17, 14}},
-        {'7', {31, 1, 2, 4, 4, 8, 8}}, {'8', {14, 17, 17, 14, 17, 17, 14}}, {'9', {14, 17, 17, 15, 1, 2, 12}}, {'B', {30, 17, 17, 30, 17, 17, 30}}, {'A', {4, 10, 17, 17, 31, 17, 17}}, {'V', {17, 17, 17, 17, 17, 10, 4}}, {'D', {30, 17, 17, 17, 17, 17, 30}}, {'N', {17, 25, 21, 21, 19, 17, 17}}, {'S', {15, 16, 16, 14, 1, 1, 30}}, {'i', {4, 0, 12, 4, 4, 4, 14}}, {'M', {17, 27, 21, 21, 17, 17, 17}}, {'I', {14, 4, 4, 4, 4, 4, 14}}, {'Z', {31, 1, 2, 4, 8, 16, 31}}, {'.', {0, 0, 0, 0, 0, 12, 12}}};
+        {'7', {31, 1, 2, 4, 4, 8, 8}}, {'8', {14, 17, 17, 14, 17, 17, 14}}, {'9', {14, 17, 17, 15, 1, 2, 12}}, {'B', {30, 17, 17, 30, 17, 17, 30}}, {'A', {4, 10, 17, 17, 31, 17, 17}}, {'V', {17, 17, 17, 17, 17, 10, 4}}, {'D', {30, 17, 17, 17, 17, 17, 30}}, {'N', {17, 25, 21, 21, 19, 17, 17}}, {'S', {15, 16, 16, 14, 1, 1, 30}}, {'i', {4, 0, 12, 4, 4, 4, 14}}, {'P', {30, 17, 17, 30, 16, 16, 16}}, {'M', {17, 27, 21, 21, 17, 17, 17}}, {'I', {14, 4, 4, 4, 4, 4, 14}}, {'Z', {31, 1, 2, 4, 8, 16, 31}}, {'.', {0, 0, 0, 0, 0, 12, 12}}};
     if (v < 0 || v >= 1 || u < 0) return false;
     const int riga = 6 - static_cast<int>(v * 7), col = static_cast<int>(u * 7), n = col / 6, k = col % 6;
     for (int i = 0; testo[i]; ++i)
@@ -78,14 +78,15 @@ Tinta mimetica_oeffag(double x, double y) {   // pennellate a ricciolo, una sull
     return t;
 }
 
-bool bocca(const Scheda& s, V3 P) { return P.z > (s.grande() && P.x < -0.9 ? 0.08 : 0.30) && std::abs(P.y) < 1.2 && apertura(s, P.x, P.y) < 1; }
+bool bocca(const Scheda& s, V3 P) { return P.z > (s.doppia() && P.x < (s.grande() ? -0.9 : 0.0) ? 0.08 : 0.30) && std::abs(P.y) < 1.2 && apertura(s, P.x, P.y) < 1; }
 
-enum class Livrea : std::uint8_t { hanriot, oeffag, saml, brandenburg, brandenburg_notte, caproni, caproni_notte, aviatik, ufag, spad, phonix, camel, phonix_c, spad_91, phonix_due, nieuport, pomilio, re8, sva, albatros5, dfw, sia };
+enum class Livrea : std::uint8_t { hanriot, oeffag, saml, brandenburg, brandenburg_notte, caproni, caproni_notte, aviatik, ufag, spad, phonix, camel, phonix_c, spad_91, phonix_due, nieuport, pomilio, re8, sva, albatros5, dfw, sia, sp3 };
 Livrea livrea_di(const Scheda& s) {
     if (s.livrea == "oeffag_153") return Livrea::oeffag;
     if (s.livrea == "albatros_d5") return Livrea::albatros5;
     if (s.livrea == "dfw_204") return Livrea::dfw;
     if (s.livrea == "sia_36") return Livrea::sia;
+    if (s.livrea == "sp3_33" || s.livrea == "sp3_35") return Livrea::sp3;
     if (s.livrea == "aviatik_138") return Livrea::aviatik;
     if (s.livrea == "ufag_161") return Livrea::ufag;
     if (s.livrea == "phonix_128") return Livrea::phonix;
@@ -1751,6 +1752,7 @@ bool tinta_pomilio(const Pezza& q, const Scheda& s, Tinta& t) {
 #include "tinta_albatros5.inc"
 #include "tinta_dfw.inc"
 #include "tinta_sia.inc"
+#include "tinta_sp3.inc"
 
 Tinta tinta(const Pezza& q, const Scheda& s, Livrea come) {
     const V3& P = q.P;
@@ -1761,6 +1763,8 @@ Tinta tinta(const Pezza& q, const Scheda& s, Livrea come) {
         if (tinta_dfw(q, s, t)) return t;
     } else if (come == Livrea::sia) {
         if (tinta_sia(q, s, t)) return t;
+    } else if (come == Livrea::sp3) {
+        if (tinta_sp3(q, s, t)) return t;
     } else if (come == Livrea::aviatik) {
         if (tinta_aviatik(q, s, t)) return t;
     } else if (come == Livrea::ufag) {
@@ -2085,7 +2089,7 @@ void Pittore::aereo(const Velivolo& v, const Modello& m, const std::vector<int>&
     bool rapida[3]{};
     for (int n = 0; n < motori; ++n) qp[n] = Quat::asse({1, 0, 0}, v.fase_n(n)), mozzo[n] = v.parti[S(v.mozzo_n(n))].cg, rapida[n] = v.motore_n(n).giri > 25;
     auto suo = [&](const Parte& p) { return std::clamp(p.gruppo, 0, motori - 1); };      // di quale motore è un'elica
-    const bool compensato = !macchi, grande = v.scheda().grande();
+    const bool compensato = !macchi, grande = v.scheda().grande(), doppia = v.scheda().doppia();
     auto asse_y = [&](double y) { return grande && std::abs(y) > 1.2 ? std::copysign(v.scheda().travi.y, y) : 0.0; };      // attorno a che cosa gira la pelle: la navicella, o una trave
     std::vector<const Arma*> mobile(v.parti.size(), nullptr);
     for (const auto& a : v.armi)
@@ -2202,13 +2206,14 @@ void Pittore::aereo(const Velivolo& v, const Modello& m, const std::vector<int>&
             return vicino_apertura(v.scheda(), std::min({a, b, c}), std::max({a, b, c}));
         });
     if (std::any_of(rapida, rapida + motori, [](bool r) { return r; })) dischi_eliche(v);
-    if (grande) {                      // i tre timoni si muovono insieme: un filo fra una squadretta e l'altra
+    if (doppia) {                      // i tre timoni si muovono insieme: un filo fra una squadretta e l'altra
         const char* quale[]{"timone sinistro", "timone centrale", "timone destro"};
         for (int j = 0; j < 2; ++j) {
             const auto &p = v.parti[S(v.trova(quale[j]))], &q = v.parti[S(v.trova(quale[j + 1]))];
             if (!p.attiva || !q.attiva) continue;
-            const V3 d{-0.02, 0, 0.26};
-            filo(v.in_mondo(p.giunto.pos + qt.ruota(d + V3{0, -0.15, 0})), v.in_mondo(q.giunto.pos + qt.ruota(d + V3{0, 0.15, 0})));
+            const V3 d = grande ? V3{-0.02, 0, 0.26} : V3{-0.03, 0, 0.71 - p.giunto.pos.z};      // la quota delle squadrette
+            const double fuori = grande ? 0.15 : 0.235;
+            filo(v.in_mondo(p.giunto.pos + qt.ruota(d + V3{0, -fuori, 0})), v.in_mondo(q.giunto.pos + qt.ruota(d + V3{0, fuori, 0})));
         }
     }
     if (v.nastri && !v.a_terra) {      // i nastri di chi comanda, legati ai montanti più esterni [F: Piccio, Bishop]
@@ -2236,8 +2241,8 @@ void Pittore::aereo(const Velivolo& v, const Modello& m, const std::vector<int>&
         }
     for (const auto& c : v.cavi) {
         if (c.tipo == Fune::equilibratore || c.tipo == Fune::timone) {   // l'ultimo tratto dei rinvii esce dalla fusoliera e finisce sulla squadretta, che gira col piano mobile
-            const bool a_sinistra = grande ? c.lato > 0 : c.verso > 0;
-            const auto& su = v.parti[S(v.trova(c.tipo == Fune::timone ? (!grande ? "timone" : a_sinistra ? "timone sinistro" : "timone destro") : a_sinistra ? "equilibratore sinistro" : "equilibratore destro"))];
+            const bool a_sinistra = doppia ? c.lato > 0 : c.verso > 0;
+            const auto& su = v.parti[S(v.trova(c.tipo == Fune::timone ? (!doppia ? "timone" : a_sinistra ? "timone sinistro" : "timone destro") : a_sinistra ? "equilibratore sinistro" : "equilibratore destro"))];
             if (!su.attiva) continue;
             const V3 capo = su.giunto.pos + (c.tipo == Fune::timone ? qt : qe).ruota(c.punti.back() - su.giunto.pos), prima = c.punti[c.punti.size() - 2];
             if (c.integro) filo(v.in_mondo(prima), v.in_mondo(capo));

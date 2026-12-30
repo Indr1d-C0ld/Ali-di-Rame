@@ -88,7 +88,7 @@ La ricerca nel motore non dà niente per: cavalli e muli, ambulanze, ospedali co
 | **Salmson 2A2** | SAL 22 a Nove, estate 1918 [L] [Méchin](https://flyingmachines.ru/Site2/Arts/Art64147.htm) | Biposto francese moderno | Buona in generale [S]; numeri in Italia non trovati | media |
 | **Sopwith 1A2, Dorand AR** | SOP 36, 206, 214, 221; AR 14, 22, 44, 254; Castello di Godego e Verona, novembre 1917 – febbraio 1918 [L] (stesso Méchin) | Lenti; interessano come presenza francese | Buona per il Sopwith [S] | media |
 | **SP.4** | 61ª e 62ª; circa 150 costruiti; lanci di agenti [E] [musei.difesa.it, p. 106](https://musei.difesa.it/allegati/The%20Secret%20War%20on%20the%20Italian%20front%20WWI%201915-1918/files/basic-html/page106.html) (gli aerei per informatori, [L]) | Gli informatori già ci sono: darebbe loro l'aereo proprio | Scarsa: disegni quotati non trovati | grande |
-| **SP.3** | Cinque reparti del gioco a inizio campagna [P] | Spingente, nessuna difesa dietro: quasi solo bersaglio | Discreta [P] | media |
+| **SP.3** | Cinque reparti del gioco a inizio campagna [P] | Spingente, nessuna difesa dietro: quasi solo bersaglio. **Nel gioco**: [dossier 56](56_sp3.md) | Discreta [P] | media |
 | **SIA 7B** | Tolto dal fronte a giugno 1918 [E] [SIA 7b](https://linen.miraheze.org/wiki/SIA_7b); 28 giugno [P] | Veloce, ma perde le ali. **Nel gioco dal 30/12/2026**: [dossier 54](54_sia7b.md) | Discreta | media |
 | **Barca K** | 82 costruite, 29 in ottobre 1918 [L] [doppeladler](https://www.doppeladler.com/kuk/seeflieger.htm) | Bombardiere notturno della Marina | Discreta; attività sul basso Piave non trovata | grande |
 

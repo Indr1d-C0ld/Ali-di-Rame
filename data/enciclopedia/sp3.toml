@@ -1,0 +1,78 @@
+titolo = "SP.3"
+occhiello = "RICOGNITORE ITALIANO CON L'ELICA DIETRO"
+capitolo = "Aerei"
+ordine = 32
+scheda = "aerei/sp3"
+dati = [
+  ["Costruiti", "fra 270 e 350, secondo la fonte", "F"],
+  ["Superficie delle ali", "56 m²; le fonti dicono 55 o 60", "C"],
+  ["Peso carico", "1.683 kg", "F"],
+  ["Motore", "Fiat A.12, 260 CV, dietro ai due uomini", "F"],
+  ["Velocità", "145 km/h", "F"],
+  ["A 3.000 metri", "in 25 minuti", "F"],
+  ["Al fronte il 20 novembre 1917", "55", "F"],
+  ["Alla 33ª, il 4 novembre 1918", "6 pronti al volo", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "sp3", come = "campo", testo = "L'SP.3 4659 della 33ª Squadriglia. Numero e triangolo vengono da una fotografia; le tinte sono una stima." },
+  { tipo = "aereo", che = "sp3", come = "volo", testo = "In volo. Due travi a traliccio portano la coda, con tre timoni." },
+  { tipo = "aereo", che = "sp3", come = "motore", testo = "Il motore è scoperto, coi radiatori ai lati come due orecchie. L'elica gira subito dietro l'ala." },
+  { tipo = "aereo", che = "sp3", come = "coda", testo = "Un timone in mezzo e uno per trave, tutti e tre dipinti col tricolore." },
+  { tipo = "aereo", che = "sp3", come = "nudo", testo = "Senza pelle: il serbatoio sta fra la schiena di chi pilota e il motore, un altro piccolo dentro l'ala alta." },
+  { tipo = "danno", che = "sp3", come = "fori", testo = "Dopo un attacco da dietro: il motore fa da scudo ai due uomini, finché regge." },
+  { tipo = "danno", che = "sp3", come = "acqua", testo = "Forato un radiatore, l'acqua se ne va." },
+  { tipo = "cabina", che = "sp3", testo = "L'abitacolo. Di dentro non c'è né fotografia né descrizione: la disposizione è una stima, gli strumenti sono quelli italiani del tempo." },
+  { tipo = "cabina", che = "sp3", come = "dietro", testo = "Il posto dell'osservatore, a prua." },
+  { tipo = "grafico", che = "salita:sp3", testo = "I tempi di salita degli aerei." },
+]
+vedi = ["sia7b", "pomilio_pe", "saml_s2", "caproni_ca3", "fiat_a12", "fiat_revelli", "osservatore", "fotografia", "reparti", "confronto_aerei"]
+fonti = [
+  "Their Flying Machines, SAVOIA-Pomilio SP.3 (Davilla; Davilla e Soltan; Gentilli; Digmayer): flyingmachines.ru/Site2/Crafts/Craft25720.htm",
+  "Wikipedia, 22ª, 23ª, 26ª, 33ª e 36ª Squadriglia (da Gentilli e Varriale): it.wikipedia.org",
+  "Linen Miraheze, SAVOIA-Pomilio S.P.3 (da Alegi e Lamberton): linen.miraheze.org/wiki/Savoia-Pomilio_S.P.3",
+  "Il Fronte del Cielo, ricognizione e caduti per regione: ilfrontedelcielo.it",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Nel novembre del 1917 al fronte ce n'erano cinquantacinque, ed erano già vecchi. Motore ed elica stavano dietro: davanti l'osservatore vedeva tutto, alle spalle quasi niente. I caccia attaccavano di lì.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+È largo quattordici metri e mezzo, pesante di comandi e lento a salire. Le cronache gli rimproverano gli stalli e gli atterraggi rotti. Arrivate al campo con un po' di velocità in più, e posatelo piano: a coda bassa l'elica passa a una spanna da terra.
+"""
+
+[[sezioni]]
+titolo = "L'angolo cieco"
+testo = """
+Con la sola arma di prua non c'è difesa contro chi arriva da dietro. Se vi attaccano, girate verso il nemico e datelo all'osservatore: davanti e ai lati spara quasi dappertutto. Restare diritti è la cosa peggiore.
+"""
+
+[[sezioni]]
+titolo = "Il secondo treppiede"
+testo = """
+Alcuni esemplari ne avevano un altro fra i due posti. L'osservatore si alza, ci porta la mitragliatrice e spara all'indietro, sopra chi pilota. Deve tenere la canna alta: sotto i venti gradi c'è l'ala, e chi arriva dritto in coda resta al coperto. Lo si sceglie nel foglio di carico: pesa quattro chili, e i suoi tubi stanno davanti agli occhi del pilota.
+"""
+
+[[sezioni]]
+titolo = "Dove lo si incontra"
+testo = """
+A novembre del 1917 lo hanno la 22ª e la 36ª a Istrana, la 23ª e la 28ª a Marcon, la 33ª dietro l'Altopiano. Quasi tutte lo cambiano col SIA 7B o col Pomilio. La 33ª se lo tiene fino alla fine: il 2 novembre 1918 bombarda ancora Levico.
+"""
+
+[[sezioni]]
+titolo = "Chi non tornò"
+testo = """
+Il 18 novembre 1917 Botteghi ed Ettore, della 31ª, cadono in fiamme sul Monte Cengio. Il 24 febbraio Gaggero e Monti, della 26ª, sono abbattuti da Linke-Crawford a Cismon. Il 4659, quello che vedete qui, fu abbattuto il 28 gennaio con tutto l'equipaggio.
+"""
+
+[[sezioni]]
+titolo = "Che cosa è stimato"
+testo = """
+Le fonti non concordano su apertura, lunghezza e peso: le misure vengono da un disegno in scala, e il peso è quello della fonte più coerente con sé stessa. Quanta benzina portasse non lo dice nessuno; duecentocinquanta litri danno le quattro ore che le fonti dichiarano. Anche il peso delle bombe è una stima.
+"""

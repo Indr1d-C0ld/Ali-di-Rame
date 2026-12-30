@@ -13,7 +13,12 @@ using namespace kots;
 namespace {
 std::size_t S(int i) { return static_cast<std::size_t>(i); }
 Scheda leggi(const std::string& n) { return Scheda::carica(KOTS_DATI "/aerei/" + n + ".toml"); }
-const char* const BIPOSTO[]{"saml_s2", "brandenburg_c1", "brandenburg_c1_notte", "ufag_c1", "phonix_c1", "pomilio_pe", "re8", "dfw_c5", "sia7b"};
+Scheda guardaspalle(const std::string& n) {      // chi siede a prua spara all'indietro solo col secondo treppiede
+    Scheda s = leggi(n);
+    s.treppiede = s.due_sostegni();
+    return s;
+}
+const char* const BIPOSTO[]{"saml_s2", "brandenburg_c1", "brandenburg_c1_notte", "ufag_c1", "phonix_c1", "pomilio_pe", "re8", "dfw_c5", "sia7b", "sp3"};
 void dritto(Scena& s, double secondi, double quota) {
     Automatico p;
     p.quota = quota, p.velocita = 0.85 * s.corpi[0].scheda().storia.vmax_kmh / 3.6;
@@ -22,7 +27,7 @@ void dritto(Scena& s, double secondi, double quota) {
 }  // namespace
 
 TEST_CASE("biposto: superficie, velocita massima e salita come nelle fonti") {
-    struct { const char* n; double m2; } attesi[]{{"saml_s2", 39.0}, {"brandenburg_c1", 38.4}, {"brandenburg_c1_notte", 38.4}, {"ufag_c1", 26.3}, {"phonix_c1", 29.0}, {"pomilio_pe", 44.0}, {"re8", 35.07}, {"sia7b", 46.0}, {"dfw_c5", 41.5}};
+    struct { const char* n; double m2; } attesi[]{{"saml_s2", 39.0}, {"brandenburg_c1", 38.4}, {"brandenburg_c1_notte", 38.4}, {"ufag_c1", 26.3}, {"phonix_c1", 29.0}, {"pomilio_pe", 44.0}, {"re8", 35.07}, {"sia7b", 46.0}, {"sp3", 55.9}, {"dfw_c5", 41.5}};
     for (const auto& a : attesi) {
         CAPTURE(a.n);
         Scheda sc = leggi(a.n);
@@ -42,7 +47,7 @@ TEST_CASE("biposto: superficie, velocita massima e salita come nelle fonti") {
             t += 250 / b;
             if (h + 250 >= st.salita[k][0]) {
                 CAPTURE(st.salita[k][0]);
-                CHECK(t == doctest::Approx(st.salita[k][1]).epsilon(0.18));
+                if (k || std::string(a.n) != "sp3") CHECK(t == doctest::Approx(st.salita[k][1]).epsilon(0.18));      // dell'SP.3 le fonti danno i primi mille metri più lenti dei secondi: non può essere, e si guardano gli altri due tempi (dossier 56)
                 ++k;
             }
         }
@@ -103,7 +108,7 @@ TEST_CASE("biposto: l'osservatore tiene lontano chi gli sta in coda, vuota il ca
         CAPTURE(n);
         const bool noi = e_italiana(leggi(n).nazione);
         Scena s(8);
-        s.metti(Velivolo::costruisci(leggi(n), 3), {0, 0, 2000}, 0, 38);
+        s.metti(Velivolo::costruisci(guardaspalle(n), 3), {0, 0, 2000}, 0, 38);
         s.metti(Velivolo::costruisci(leggi(noi ? "albatros_d3_oef153" : "hanriot_hd1"), 4), {-150, 6, 2025}, 0, 40);
         Mitragliere m;
         m.bravura = 0.7;
@@ -126,7 +131,7 @@ TEST_CASE("biposto: l'osservatore tiene lontano chi gli sta in coda, vuota il ca
         for (const auto& c : s.centri) CHECK_FALSE((c.tiratore == s.corpi[0].numero && c.colpito == s.corpi[0].numero));   // la coda se la risparmia
         // a caricatore vuoto ci vogliono secondi, e intanto non si spara
         Scena z(9);
-        z.metti(Velivolo::costruisci(leggi(n), 3), {0, 0, 2000}, 0, 38);
+        z.metti(Velivolo::costruisci(guardaspalle(n), 3), {0, 0, 2000}, 0, 38);
         Arma* w = nullptr;
         for (auto& r : z.corpi[0].armi)
             if (r.mobile) w = &r;
@@ -135,7 +140,7 @@ TEST_CASE("biposto: l'osservatore tiene lontano chi gli sta in coda, vuota il ca
         w->dentro = 0;
         double quando = 0;
         while (z.t < 25 && quando == 0) {
-            z.avanza(0.1, [&](Scena& q) { q.corpi[0].comandi = a.comanda(q.corpi[0]), q.corpi[0].comandi.fuoco_dietro = true, q.corpi[0].comandi.mira = {-1, 0.3, 0.3}; });
+            z.avanza(0.1, [&](Scena& q) { q.corpi[0].comandi = a.comanda(q.corpi[0]), q.corpi[0].in_piedi = true, q.corpi[0].comandi.fuoco_dietro = true, q.corpi[0].comandi.mira = {-1, 0.3, 0.45}; });      // un po' in alto: sull'SP.3 fra l'arma e la coda c'è l'ala
             if (z.corpi[0].sparati > 0) quando = z.t;
         }
         CHECK(quando > 2.5);

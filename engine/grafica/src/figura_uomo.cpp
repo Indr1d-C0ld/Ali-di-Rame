@@ -504,7 +504,9 @@ Uomo osservatore(const Velivolo& v, double tempo, int posto) {
     double x = v.scheda().fusoliera.x_osservatore, z = v.scheda().fusoliera.z_osservatore, terra = -0.34;
     for (const auto& q : v.scheda().uomini) if (q.posto == posto) x = q.x, z = q.z, terra = 0.785;       // la piattaforma sopra il motore
     const double su_ = posto == 1 ? v.ritto : 1.0;       // il mitragliere di prua sta seduto finché non serve
-    z -= 0.55 * (1 - su_);
+    const bool stretto = v.scheda().a_prua() && !v.scheda().grande();      // l'SP.3: la prua è corta, e i piedi stanno sotto il seggiolino
+    if (stretto) terra = -0.29;
+    z -= v.scheda().a_prua() ? v.scheda().alzata() * (1 - su_) : 0.0;
     const double giro = m ? m->giro : PI, alzo = m ? m->alzo : 0;
     const bool sta = chi.vivo && chi.coscienza > 0.3, arma = m && v.parti[S(m->parte)].attiva;
     const V3 fuori{std::cos(giro), std::sin(giro), 0}, lato{-fuori.y, fuori.x, 0}, asse = m ? m->asse() : fuori;
@@ -541,7 +543,7 @@ Uomo osservatore(const Velivolo& v, double tempo, int posto) {
         i.sguardo = fra(sta ? V3{std::cos(g_), std::sin(g_), -0.12} : V3{0.5, 0.1, -0.9}, i.sguardo);
         for (int l = 0; l < 2; ++l) {
             const double s = l == 0 ? 1 : -1;
-            i.piede[S(l)] = fra({x + 0.38, s * 0.14, terra}, i.piede[S(l)]), i.mano[S(l)] = fra({x + 0.24, s * 0.15, z + 0.27}, i.mano[S(l)]);
+            i.piede[S(l)] = fra({x + (stretto ? 0.12 : 0.38), s * 0.14, terra}, i.piede[S(l)]), i.mano[S(l)] = fra({x + 0.24, s * 0.15, z + 0.27}, i.mano[S(l)]);
             i.ginocchio[S(l)] = fra({0.5, s * 0.15, 1}, i.ginocchio[S(l)]), i.gomito[S(l)] = fra({-0.4, s * 0.9, -0.5}, i.gomito[S(l)]);
         }
     }

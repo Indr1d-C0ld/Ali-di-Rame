@@ -1,6 +1,6 @@
 # Per cominciare
 
-**Ali di Rame** è un simulatore di volo sul fronte italiano, dal novembre 1917 al novembre 1918. Si volano ventuno aerei, da soli o in pattuglia, dentro una guerra che va avanti anche quando non ci siete.
+**Ali di Rame** è un simulatore di volo sul fronte italiano, dal novembre 1917 al novembre 1918. Si volano ventidue aerei, da soli o in pattuglia, dentro una guerra che va avanti anche quando non ci siete.
 
 Ogni aereo è fatto di pezzi. Lo stesso pezzo pesa, porta, si colpisce, brucia e si stacca. Per questo un danno non toglie punti: cambia il modo in cui l'aereo vola.
 
@@ -87,7 +87,7 @@ Le note sotto il modulo spiegano il compito. Se una frase in rosso dice che lo c
 
 | Tasto | Pagina |
 |---|---|
-| `F1` | l'enciclopedia: 146 voci, con figure girate dal motore del gioco e fotografie d'archivio |
+| `F1` | l'enciclopedia: 147 voci, con figure girate dal motore del gioco e fotografie d'archivio |
 | `F2` | joystick e gamepad |
 | `F3` | i duelli storici e la sfida libera |
 | `F4` | l'albo: piloti, reparti, classifica, cronaca, bollettini, comandi |
@@ -102,7 +102,7 @@ Le note sotto il modulo spiegano il compito. Se una frase in rosso dice che lo c
 
 ## Il foglio di carico
 
-`F6` mostra che cosa si mette a bordo: benzina, nastri, tipo di cartucce, bombe, razzi, peso di chi pilota. Accanto si legge subito che cosa ne viene: corsa di decollo, salita, tangenza, minuti di benzina, carico di rottura, e dove cade il baricentro. `R` rimette il carico di regola.
+`F6` mostra che cosa si mette a bordo: benzina, nastri, tipo di cartucce, bombe, razzi, peso di chi pilota. Accanto si legge subito che cosa ne viene: corsa di decollo, salita, tangenza, minuti di benzina, carico di rottura, e dove cade il baricentro. Sull'SP.3 si sceglie anche il secondo treppiede. `R` rimette il carico di regola.
 
 ![Il foglio di carico, coi razzi Le Prieur sullo SPAD VII](carico_razzi.png)
 
@@ -259,7 +259,7 @@ Senza una ruota, tenete su quell'ala finché c'è velocità. Senza carrello la p
 
 ![Il serbatoio scoppia in volo, e i rottami dopo l'urto](scoppio.png,schianto.png)
 
-# I ventuno aerei
+# I ventidue aerei
 
 I numeri delle schede sono quelli da cui parte il gioco, e vengono dai suoi file di dati. Velocità e salita storiche hanno una fonte; molti limiti di rottura sono stime. I commenti in `data/aerei/` dicono quali.
 
@@ -319,6 +319,11 @@ A tutto gas può bruciarsi una valvola. Togliete gas e tornate. In finale plana 
 Corre e sale quanto il Pomilio, e porta quattro ore di benzina. Lo volano la 36ª dalla fine di novembre 1917, la 22ª, la 28ª e la 38ª, fino al 24 giugno 1918.
 **Le ali si staccano tutte insieme** a chi strappa la barra oltre i 190 all'ora, e ogni aereo ha il suo limite. Virate dolci, richiamate lunghe: se vi attaccano, via diritto e spara l'osservatore.
 Il cofano è alto quasi quanto gli occhi: in finale sporgetevi di lato. Può portare quattro bombe da quindici chili.
+
+@aereo sp3
+L'elica spinge, da dietro. Davanti a tutti siede l'osservatore, con la mitragliatrice: vede ogni cosa, tranne quello che arriva alle spalle. La 33ª lo vola dal primo giorno all'armistizio.
+**Contro chi attacca da dietro** girate verso di lui, così l'osservatore può sparargli. Nel foglio di carico c'è il secondo treppiede: con quello spara anche all'indietro, ma solo in alto, sopra l'ala.
+Va posato piano e con un po' di velocità in più: il carrello è la prima cosa che si rompe. Porta quattro bombe da dieci chili e due incendiarie, oppure quindici spezzoni.
 
 @aereo re8
 Il biposto degli inglesi. Lento, stabile, ostinato; il motore è ad aria e non ha acqua da perdere.
@@ -652,7 +657,7 @@ Alcune cose che conviene sapere:
 
 - **Le altezze sono vere**, un punto ogni cento metri, ma contate dalla pianura vicina e non dal mare. Il vento non segue ancora le valli.
 - **I tedeschi** ci sono dal novembre 1917 al marzo 1918: si volano nelle sortite libere e nei duelli, non in carriera. Gli AEG stanno nell'albo, non nel cielo.
-- **Non ci sono tutti gli aerei.** SP.3 e Bristol F.2b volano nell'albo, non nel cielo.
+- **Non ci sono tutti gli aerei.** Nieuport 27 e Bristol F.2b volano nell'albo, non nel cielo.
 - **La carriera** usa gradi e medaglie documentati; quanto merito serva per averli è una stima. Lo stesso vale per i tempi dell'officina.
 - **Le tavole degli strumenti** di alcuni aerei austro-ungarici sono ricostruite per analogia, dove non abbiamo trovato fotografie.
 - **Missioni e piccoli episodi** delle due campagne sono inventati; date e fatti generali no.

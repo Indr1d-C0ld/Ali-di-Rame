@@ -145,13 +145,13 @@ Scheda Scheda::carica(const std::string& percorso) {
     }
     if (radice["travi"].is_table()) {
         const auto l = r.dentro("travi");
-        s.travi = {true, l.num("y"), l.num("x_muso"), l.num("x_giunto"), l.num("z"), l.num("semilarghezza"), l.num("semialtezza"), l.num("z_coda"), l.num("semilarghezza_coda"), l.num("semialtezza_coda"), l.num("x_navicella")};
+        s.travi = {true, l.num("y"), l.num("x_muso"), l.num("x_giunto"), l.num("z"), l.num("semilarghezza"), l.num("semialtezza"), l.num("z_coda"), l.num("semilarghezza_coda"), l.num("semialtezza_coda"), l.num("x_navicella"), l.t["traliccio"].value_or(false)};
     }
     if (const auto* v = radice["gruppi"].as_array())
         for (const auto& e : *v)
             if (const auto* t = e.as_table()) {
                 const Lettore l{*t, percorso + " [[gruppi]]"};
-                SchedaGruppo g{l.testo("nome"), l.num("x"), l.num("y"), l.num("z"), (*t)["spinge"].value_or(false), {}, {}};
+                SchedaGruppo g{l.testo("nome"), l.num("x"), l.num("y"), l.num("z"), (*t)["spinge"].value_or(false), {}, {}, (*t)["due_radiatori"].value_or(false)};
                 for (std::size_t i = 0; i < 6; ++i) g.radiatore[i] = (*t)["radiatore"][i].value_or(0.0);
                 for (std::size_t i = 0; i < 3; ++i) g.olio[i] = (*t)["olio"][i].value_or(0.0);
                 s.gruppi.push_back(std::move(g));
@@ -163,7 +163,7 @@ Scheda Scheda::carica(const std::string& percorso) {
                 s.uomini.push_back({static_cast<int>(l.num("posto")), l.num("x"), l.num("y"), l.num("z"), l.num("kg")});
                 if (s.uomini.back().posto < 2 || s.uomini.back().posto > 3) throw std::runtime_error(l.dove + ": posto 2 (mitragliere di poppa) o 3 (secondo pilota)");
             }
-    if (s.grande() != !s.gruppi.empty()) throw std::runtime_error(percorso + ": le travi e i gruppi vanno insieme");
+    if (s.doppia() != !s.gruppi.empty()) throw std::runtime_error(percorso + ": le travi e i gruppi vanno insieme");
     if (radice["radiatore"].is_table()) {
         const auto l = r.dentro("radiatore");
         s.radiatore = {l.num("x"), l.num("y"), l.num("z"), l.num("sx"), l.num("sy"), l.num("sz"), true};
@@ -262,7 +262,7 @@ Scheda Scheda::carica(const std::string& percorso) {
                 s.armi.push_back({l.testo("nome"), static_cast<int>(l.num("colpi")), l.num("cadenza"), l.num("v0"), l.num("massa_g"), l.num("x"), l.num("y"),
                                   l.num("z"), (*t)["sepolta"].value_or(false), std::move(nastro), (*t)["mobile"].value_or(false), (*t)["sopra_ala"].value_or(false), static_cast<int>(l.num("caricatore", 0.0)), l.num("alzo", 0.0),
                                   l.num("calibro_mm", 7.7), l.num("frena_km", 0.9), l.num("si_rovescia", 1.0), l.num("giri_colpo", 0.0), (*t)["fascia_giri"][0].value_or(0.0), (*t)["fascia_giri"][1].value_or(1e9),
-                                  (*t)["gelo"][0].value_or(-15.0), (*t)["gelo"][1].value_or(-40.0), l.num("incrocio_m", 0.0), static_cast<int>(l.num("posto", 1.0)), l.num("cerchio", 0.44), giorno((*t)["a_portata_dal"], l.dove), l.num("arretra", 0.0), l.num("alza", 0.0), l.num("cambio_s", 0.0)});
+                                  (*t)["gelo"][0].value_or(-15.0), (*t)["gelo"][1].value_or(-40.0), l.num("incrocio_m", 0.0), static_cast<int>(l.num("posto", 1.0)), l.num("cerchio", 0.44), giorno((*t)["a_portata_dal"], l.dove), l.num("arretra", 0.0), l.num("alza", 0.0), l.num("cambio_s", 0.0), (*t)["poppa"][0].value_or(0.0), (*t)["poppa"][1].value_or(0.0)});
                 if (s.armi.back().mobile && !s.biposto()) throw std::runtime_error(l.dove + ": un'arma mobile vuole un osservatore");
             }
     return s;

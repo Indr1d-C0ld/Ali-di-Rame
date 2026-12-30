@@ -22,7 +22,7 @@ namespace {
 std::size_t S(int i) { return static_cast<std::size_t>(i); }
 constexpr Rettangolo FOGLIO_CARTA{12, 10, 566, 408}, CARTA{22, 20, 546, 388}, FOGLIO{592, 12, 356, 516}, FOTO{366, 392, 212, 136}, CARTELLINO{12, 426, 342, 106};
 constexpr int PRIMA = FOGLIO.y + 101, PASSO_VOCI = 15;       // le voci da riempire
-const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III (Oef.)", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik (Berg) D.I", "UFAG C.I", "SPAD S.VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD S.XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5", "Albatros D.V", "DFW C.V", "SIA 7B"};
+const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III (Oef.)", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik (Berg) D.I", "UFAG C.I", "SPAD S.VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD S.XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5", "Albatros D.V", "DFW C.V", "SIA 7B", "SP.3"};
 static_assert(std::size(AEREO) == AEREI_IN_VOLO);
 static_assert(std::size(AEREO) == static_cast<std::size_t>(AEREI_IN_VOLO));
 const char* const TEMPO[]{"sempre sereno", "gelo, foschia", "tramontana", "pioggia, nubi basse", "afa", "quello del giorno"};
@@ -47,7 +47,8 @@ const char* const NOTA[]{"Un posto. Il rotativo lo fa virare stretto a destra; p
                          "Un posto. Lontano e in fretta: tre ore d'aria, le fotografie le fa da sé. Se vi attaccano non girate: manetta, e via diritto.",
                          "Un posto, della Jasta. Pesante e lento a girare, ma picchia e spara forte. Oltre i 270 l'ala bassa trema: rallentate, o si stacca.",
                          "Due posti, della Flieger-Abteilung. Docile e svelto a girare per la sua mole. Un artiglio sotto l'asse lo ferma sul prato.",
-                         "Due posti. Veloce, sale bene, ma il cofano copre la vista. E le ali, tutte insieme, si staccano dalla fusoliera: mai strappare."};
+                         "Due posti. Veloce, sale bene, ma il cofano copre la vista. E le ali, tutte insieme, si staccano dalla fusoliera: mai strappare.",
+                         "Due posti, e il motore dietro. Davanti si vede tutto e si spara dappertutto; dietro niente, e i caccia lo sanno. Pesante di comandi."};
 static_assert(std::size(NOTA) == std::size(AEREO));
 void testo(Tela& t, const Carattere& c, int x, int y, const std::string& s, std::uint8_t col, Allinea a = Allinea::sinistra) { c.disegna(t, x, y, s, col, a); }
 std::string piana(std::string s) {   // il carattere piccolo non ha l'accento circonflesso
@@ -223,6 +224,7 @@ std::vector<std::string> Ordini::foglio(const Carattere& con) const {
         if (q.nastri != 100) che += (che.empty() ? "" : ", ") + f("nastri al %.0f%%", q.nastri);
         if (q.miscela != Allestimento::Nastro::regola) che += (che.empty() ? "" : ", ") + std::string(nome_di(q.miscela));
         if (q.razzi) che += (che.empty() ? "" : ", ") + f("%.0f razzi Le Prieur sui montanti", q.razzi);
+        if (q.treppiede) che += (che.empty() ? "" : ", ") + std::string("secondo treppiede");
         for (auto& w : a_capo(con, "Caricato a vostro modo" + (che.empty() ? "." : ": " + che + "."), FOGLIO.w - 40)) r.push_back(w);
     }
     if (o_.compito == Compito::pallone && o_.allestimento.miscela == Allestimento::Nastro::regola) r.push_back("Nastro: incendiarie e traccianti.");

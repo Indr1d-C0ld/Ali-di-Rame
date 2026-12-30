@@ -81,6 +81,7 @@ struct SchedaArma {
     int a_portata_dal = -1;            // il giorno da cui le officine la montarono più indietro, dove il pilota ci arriva; −1: mai
     double arretra = 0, alza = 0;      // m, di quanto: indietro, e in su perché la culatta esca dal dorso
     double cambio_s = 0;               // s che il pilota ci mette a cambiare il tamburo, ribaltando l'arma indietro; zero: non ci arriva
+    double poppa_x = 0, poppa_z = 0;   // un secondo sostegno, fra i due posti, dove chi sta a prua porta l'arma per sparare indietro; zero: non c'è
 };
 // Un motore coi suoi annessi, sui plurimotori. Il primo è quello di [motore]; gli altri sono uguali, in un altro posto
 struct SchedaGruppo {
@@ -89,6 +90,7 @@ struct SchedaGruppo {
     bool spinge = false;               // l'elica sta dietro
     std::array<double, 6> radiatore{}; // centro e semilati
     std::array<double, 3> olio{};      // il suo serbatoio
+    bool due_radiatori = false;        // un altro uguale dall'altro lato
 };
 struct SchedaUomo { int posto = 2; double x = 0, y = 0, z = 0, kg = 80; };   // chi non è né il pilota né l'osservatore: 2 mitragliere di poppa, 3 secondo pilota
 // Che cosa c'è dentro una bomba: ghisa spessa che va in schegge; parete sottile e molto esplosivo; termite o liquido che brucia
@@ -147,7 +149,7 @@ struct Scheda {
         double artiglio = 0;       // il freno a uncino in mezzo all'asse: quanta parte del peso trattiene sull'erba, 0 non c'è
     } carrello{};
     // Le due travi che reggono la coda, coi motori in punta. In mezzo resta la navicella, che finisce a x_navicella
-    struct { bool ci_sono = false; double y = 0, x_muso = 0, x_giunto = 0, z = 0, semilarghezza = 0, semialtezza = 0, z_coda = 0, semilarghezza_coda = 0, semialtezza_coda = 0, x_navicella = 0; } travi{};
+    struct { bool ci_sono = false; double y = 0, x_muso = 0, x_giunto = 0, z = 0, semilarghezza = 0, semialtezza = 0, z_coda = 0, semilarghezza_coda = 0, semialtezza_coda = 0, x_navicella = 0; bool traliccio = false; } travi{};      // traliccio: due longheroni, ritti e croci di filo, senza pelle, attaccati alle ali
     struct {
         bool rotativo;
         std::string nome;
@@ -174,7 +176,10 @@ struct Scheda {
     struct { int quante = 0; double kg = 0, x = 0, y = 0, z = 0, resistenza = 0.02; bool pesata = true; } bombe{};       // quante: tutte; kg: del primo lotto; resistenza: m², col carico di regola; pesata: le prestazioni in [storia] sono con quel carico appeso
     struct { int quanti = 0; double tubo_kg = 0.6, resistenza = 0.006; } razzi{};      // Le Prieur sui montanti: quanti ne porta; kg di tubo e ganci, m² di resistenza per ognuno
     std::vector<SchedaCarico> carichi; // il primo è quello di regola
+    bool treppiede = false;            // il secondo sostegno di chi sta a prua, su chi ce l'ha di fabbrica o di officina: lo mette il reparto, un esemplare sì e uno no
     int carico = 0;                    // quale è appeso; -1 nessuno
+    double portanza_nulla() const { return spinta() && !grande() ? 0.21 : 0; }      // rad, di quanto il muso sta sotto la rotta quando un'ala larga e molto calettata non porta più: chi richiama ne tiene conto [M sul banco]; agli altri basta la regola comune
+    bool due_sostegni() const { for (const auto& a : armi) if (a.poppa_x != 0) return true; return false; }      // si può montare il secondo?
     void appendi(int quale);           // un altro carico, prima di costruire l'aereo; fuori dall'elenco: senza bombe
     const SchedaLotto& bomba(int n) const;      // la n-esima appesa, da zero
     bool tagliafiamma = false;         // una scatola forata in cima allo scarico: di notte la fiamma non si vede
@@ -190,7 +195,11 @@ struct Scheda {
     bool compensato() const { return fusoliera.stile == "compensato" || fusoliera.stile == "aviatik" || fusoliera.stile == "ufag" || fusoliera.stile == "phonix" || fusoliera.stile == "phonix_c" || fusoliera.stile == "pomilio" || fusoliera.stile == "sva" || fusoliera.stile == "dfw" || fusoliera.stile == "sia"; }      // la fusoliera è rivestita di legno, non di tela
     bool biposto() const { return fusoliera.x_osservatore != 0; }      // c'è chi osserva e spara: biposto o più
     double presa_alettoni() const { return superiore.presa_alettone + (inferiore.alettoni && !grande() ? inferiore.presa_alettone : 0.0); }      // tutti insieme: dice quanta ala storta c'è dietro una certa barra
-    bool grande() const { return travi.ci_sono; }
+    bool doppia() const { return travi.ci_sono; }      // la coda sta su due travi, e in mezzo c'è una navicella
+    bool grande() const { return gruppi.size() > 1; }  // un plurimotore, con quattro uomini a bordo
+    bool spinta() const { return !gruppi.empty() && gruppi[0].spinge; }      // l'elica del primo motore sta dietro
+    bool a_prua() const { return biposto() && fusoliera.x_osservatore > fusoliera.x_abitacolo; }      // chi osserva siede davanti a chi pilota
+    double alzata() const { return grande() ? 0.55 : 0.40; }      // m: di quanto sale chi sta a prua, quando si alza per sparare
     int motori() const { return gruppi.empty() ? 1 : static_cast<int>(gruppi.size()); }
 
     static Scheda carica(const std::string& percorso);   // lancia std::runtime_error, col nome della voce che manca

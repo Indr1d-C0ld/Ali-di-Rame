@@ -43,7 +43,7 @@ Fonti:
 | 25 maggio e 18 giugno 1916, Kostanjevica | Marzari, 25ª squadriglia Voisin | frecce incendiarie lanciate a mano su un Drachen | [F] A1 |
 | 10 ottobre 1916, Sdraussina | un aereo austro-ungarico | razzi incendiari e mitragliatrice contro un pallone italiano, colpito ma non incendiato | [F] A1 |
 | 19 ottobre 1917, Petrano | due aerei austro-ungarici | lo stesso, e il pallone resta su fino a sera | [F] A1 |
-| 19 novembre 1917, Soligo | cap. Lodi, 22ª squadriglia, SP.3 | in formazione coi razzi contro un pallone; li fermano cinque caccia | [F] A1 |
+| 19 novembre 1917, Soligo | cap. Lodi, 22ª squadriglia, SP.3 | in formazione coi razzi contro un pallone; li fermano cinque caccia. Un'altra fonte mette i razzi su un caccia, con l'SP.3 a fare da esca ([dossier 56](56_sp3.md)) | [F] A1 |
 | 30 novembre, 3 e 5 dicembre 1917 | Ancillotto, 77ª squadriglia, vecchio Nieuport 11 | tre palloni incendiati con razzi Le Prieur: Fossalta, San Polo, Rustignè. Attraversa il terzo e torna con brandelli di tela addosso. Medaglia d'oro | [F] A1, A2 |
 
 Il razzo Le Prieur [F-e] A3: tubo di cartone con 200 g di polvere nera, punta di legno con una lama triangolare, una bacchetta di circa tre metri infilata in un tubo sui montanti. Di regola otto per aereo, sei sullo SPAD VII. Accensione elettrica: partono uno dopo l'altro, con ritardi diversi, e bisogna tenere la mira fino all'ultimo. Si tira da 100–150 m, in picchiata a 45°, lungo il pallone e contro vento. Molto imprecisi. Calano dal 1917–18, quando arrivano le pallottole incendiarie.

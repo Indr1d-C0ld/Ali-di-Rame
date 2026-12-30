@@ -68,16 +68,23 @@ struct Costruttore {
             return ultimo();
         };
         const double w = f.semilarghezza, h = f.semialtezza;
-        fus = tronco("navicella centrale", -1, f.x_posteriore, f.x_posteriore, t.x_navicella + 1.15, 0, 0, w, h, 0.17 * m + 0.3 * s.masse.cavi + 0.2 * s.masse.castello, 0.03);
-        abit = tronco("abitacolo", fus, f.x_posteriore, f.x_abitacolo, f.x_posteriore, 0, 0, w, h, 0.12 * m + s.masse.comandi + s.masse.equipaggiamento, 0.05);
-        prua = tronco("prua della navicella", abit, f.x_abitacolo, f.x_muso, f.x_abitacolo, 0, 0, w * 0.96, h * 0.94, 0.10 * m, 0.17);
-        post = tronco("castello del motore centrale", fus, t.x_navicella + 1.15, t.x_navicella + 1.15, t.x_navicella, 0, -0.05, w * 0.80, h * 0.80, 0.07 * m + 0.4 * s.masse.castello, 0.05);
-        for (int k = 0; k < 2; ++k) {
-            const int l = k == 0 ? 1 : -1;
-            const std::size_t K = static_cast<std::size_t>(k);
-            trave_[K] = tronco(std::string("trave") + lato_f(l), fus, -0.10, t.x_muso, t.x_giunto, l * t.y, t.z, t.semilarghezza, t.semialtezza, 0.17 * m + 0.2 * s.masse.castello + 0.35 * s.masse.cavi, 0.09);
-            codetta_[K] = tronco(std::string("coda della trave") + lato_f(l), trave_[K], t.x_giunto, t.x_giunto, f.x_fine, l * t.y, t.z_coda, (t.semilarghezza + t.semilarghezza_coda) / 2, (t.semialtezza + t.semialtezza_coda) / 2, 0.10 * m, 0.02);
+        struct { double fus, abit, prua, post, trave, coda; } k = {0.17, 0.12, 0.10, 0.07, 0.17, 0.10};      // come si divide il peso: due travi di legno pieno, o due tralicci che pesano una ventina di chili l'uno [S]
+        if (t.traliccio) k = {0.22, 0.22, 0.20, 0.10, 0.08, 0.05};
+        const double fili = t.traliccio ? 0.25 : 0.0, regge = t.traliccio ? 0.2 : 0.0;      // sul traliccio non c'è nessun motore da reggere, e quasi tutti i fili stanno fra le ali
+        fus = tronco("navicella centrale", -1, f.x_posteriore, f.x_posteriore, t.x_navicella + 1.15, 0, 0, w, h, k.fus * m + (0.3 + 2 * fili) * s.masse.cavi + (0.2 + 2 * regge) * s.masse.castello, 0.03);
+        abit = tronco("abitacolo", fus, f.x_posteriore, f.x_abitacolo, f.x_posteriore, 0, 0, w, h, k.abit * m + s.masse.comandi + s.masse.equipaggiamento, 0.05);
+        prua = tronco("prua della navicella", abit, f.x_abitacolo, f.x_muso, f.x_abitacolo, 0, 0, w * 0.96, h * 0.94, k.prua * m, 0.17);
+        post = tronco("castello del motore centrale", fus, t.x_navicella + 1.15, t.x_navicella + 1.15, t.x_navicella, 0, -0.05, w * 0.80, h * 0.80, k.post * m + 0.4 * s.masse.castello, 0.05);
+        for (std::size_t K = 0; K < 2; ++K) {
+            const int l = K == 0 ? 1 : -1;
+            trave_[K] = tronco(std::string("trave") + lato_f(l), fus, t.traliccio ? t.x_muso : -0.10, t.x_muso, t.x_giunto, l * t.y, t.z, t.semilarghezza, t.semialtezza, k.trave * m + (0.2 - regge) * s.masse.castello + (0.35 - fili) * s.masse.cavi, 0.09);
+            codetta_[K] = tronco(std::string("coda della trave") + lato_f(l), trave_[K], t.x_giunto, t.x_giunto, f.x_fine, l * t.y, t.z_coda, (t.semilarghezza + t.semilarghezza_coda) / 2, (t.semialtezza + t.semialtezza_coda) / 2, k.coda * m, 0.02);
             v.parti[static_cast<std::size_t>(codetta_[K])].schiaccia = 2.0e4;
+            if (t.traliccio)            // quattro listelli, qualche ritto e i fili: al vento danno quel che danno loro, non la scatola
+                for (int i : {trave_[K], codetta_[K]}) {
+                    auto& p = v.parti[static_cast<std::size_t>(i)];
+                    p.rada = true, p.cda = {i == trave_[K] ? 0.055 : 0.035, 2 * p.semi.x * 0.16, 2 * p.semi.x * 0.07}, p.schiaccia = 1.6e4;
+                }
         }
         coda = codetta_[0];
     }
@@ -88,24 +95,28 @@ struct Costruttore {
         for (std::size_t n = 0; n < s.gruppi.size(); ++n) {
             const auto& g = s.gruppi[n];
             const int l = g.y > 0 ? 1 : g.y < 0 ? -1 : 0, regge = l > 0 ? trave_[0] : l < 0 ? trave_[1] : post, davanti = g.spinge ? -1 : 1, G = static_cast<int>(n);
-            const std::string suo = " " + g.nome;
+            const std::string suo = g.nome.empty() ? "" : " " + g.nome, del = g.nome.empty() ? "" : " del motore " + g.nome;
             Gruppo r;
             r.sede.nome = g.nome, r.sede.numero = G, r.sede.spinge = g.spinge, r.sede.dove = {g.x, g.y, g.z};
             auto& p = agg("motore" + suo, Tipo::motore, regge, {g.x - davanti * m.lungo, g.y, g.z}, s.masse.motore + 0.65 * s.masse.acqua_l - 14.0, {g.x, g.y, g.z + 0.02}, {m.lungo, 0.20, 0.36}, l);
             p.schiaccia = 1.1e5, p.cda = {0.05, 0, 0}, p.gruppo = G, r.parte = ultimo();
-            auto& c = agg("cofano del motore" + suo, Tipo::cofano, regge, {g.x - davanti * m.lungo, g.y, g.z}, s.masse.cofano, {g.x + davanti * 0.05, g.y, g.z - 0.10}, {m.lungo + 0.03, 0.27, 0.24}, l);
+            auto& c = agg("cofano" + del, Tipo::cofano, regge, {g.x - davanti * m.lungo, g.y, g.z}, s.masse.cofano, {g.x + davanti * 0.05, g.y, g.z - 0.10}, {m.lungo + 0.03, 0.27, 0.24}, l);
             c.cda = {0.03, 0.2, 0.2}, c.schiaccia = 9.0e3, c.gruppo = G;
             const double xm = g.x + davanti * (m.lungo + 0.16);
             r.sede.elica = {xm, g.y, g.z};
-            agg("mozzo dell'elica" + (g.nome.ends_with('e') ? suo : " " + g.nome.substr(0, g.nome.size() - 1) + "a"), Tipo::mozzo, r.parte, {xm - davanti * 0.12, g.y, g.z}, s.masse.elica * 0.25, {xm, g.y, g.z}, {0.10, 0.10, 0.10}, l).cda = {0.01, 0.02, 0.02};
+            agg("mozzo dell'elica" + (g.nome.empty() || g.nome.ends_with('e') ? suo : " " + g.nome.substr(0, g.nome.size() - 1) + "a"), Tipo::mozzo, r.parte, {xm - davanti * 0.12, g.y, g.z}, s.masse.elica * 0.25, {xm, g.y, g.z}, {0.10, 0.10, 0.10}, l).cda = {0.01, 0.02, 0.02};
             r.mozzo = ultimo(), v.parti.back().gruppo = G;
             for (int k = 0; k < 2; ++k) {
                 const double q = m.diametro_elica / 4.0;
-                auto& a = agg(std::string(k ? "pala 2" : "pala 1") + " del motore" + suo, Tipo::pala, r.mozzo, {xm, g.y, g.z}, s.masse.elica * 0.375, {xm, g.y, g.z + (k ? -q : q) * 0.85}, {0.05, 0.10, q}, l);
+                auto& a = agg(std::string(k ? "pala 2" : "pala 1") + del, Tipo::pala, r.mozzo, {xm, g.y, g.z}, s.masse.elica * 0.375, {xm, g.y, g.z + (k ? -q : q) * 0.85}, {0.05, 0.10, q}, l);
                 a.schiaccia = 3.0e3, a.cda = {0.0, 0.03, 0.03}, a.gruppo = G, r.pala[static_cast<std::size_t>(k)] = ultimo();
             }
             const auto& q = g.radiatore;
-            auto& ra = agg("radiatore" + suo, Tipo::radiatore, regge, {q[0], q[1], q[2] - q[5]}, 14.0 + 0.35 * s.masse.acqua_l, {q[0], q[1], q[2]}, {q[3], q[4], q[5]}, l);
+            if (g.due_radiatori) {
+                auto& altro = agg("radiatore destro", Tipo::radiatore, fus, {q[0], -q[1], q[2] - q[5]}, 7.0 + 0.175 * s.masse.acqua_l, {q[0], -q[1], q[2]}, {q[3], q[4], q[5]}, -1);
+                altro.cda = {3.2 * q[4] * q[5], 3.0 * q[3] * q[5], 3.0 * q[3] * q[4]}, altro.schiaccia = 6.0e3, altro.gruppo = G;
+            }
+            auto& ra = agg(g.due_radiatori ? "radiatore sinistro" : "radiatore" + suo, Tipo::radiatore, g.due_radiatori ? fus : regge, {q[0], q[1], q[2] - q[5]}, (g.due_radiatori ? 0.5 : 1.0) * (14.0 + 0.35 * s.masse.acqua_l), {q[0], q[1], q[2]}, {q[3], q[4], q[5]}, l);
             ra.cda = {3.2 * q[4] * q[5], 3.0 * q[3] * q[5], 3.0 * q[3] * q[4]}, ra.schiaccia = 6.0e3, ra.gruppo = G, r.sede.radiatore = ultimo();
             const V3 o{g.olio[0], g.olio[1], g.olio[2]};
             auto& so = agg("serbatoio dell'olio" + suo, Tipo::serbatoio_olio, regge, o, s.masse.serbatoi * 0.05 + s.masse.olio_l * OLIO, o, {0.16, 0.13, 0.14}, l);
@@ -175,9 +186,9 @@ struct Costruttore {
             if (c.nell_ala) continue;  // quando ci sarà l'ala
             tanica(c.nome.c_str(), {c.x, c.y, c.z}, {c.sx, c.sy, c.sz}, c.parte);
             v.serbatoi.back().pressione = c.pressione;
-            if (c.fuori) v.parti.back().interna = false, v.parti.back().cda = {(s.grande() ? 0.45 : 3.0) * c.sy * c.sz, 3.0 * c.sx * c.sz, 3.0 * c.sx * c.sy};      // sulla navicella stanno al riparo dei piloti
+            if (c.fuori) v.parti.back().interna = false, v.parti.back().cda = {(s.doppia() ? 0.45 : 3.0) * c.sy * c.sz, 3.0 * c.sx * c.sz, 3.0 * c.sx * c.sy};      // sulla navicella stanno al riparo dei piloti
         }
-        if (s.grande()) return;        // ognuno dei motori ha già il suo
+        if (s.doppia()) return;        // ognuno dei motori ha già il suo
         const V3 oo = s.olio.c_e ? V3{s.olio.x, s.olio.y, s.olio.z} : V3{xf - 0.10, 0.12, 0.22};
         agg("serbatoio dell'olio", Tipo::serbatoio_olio, fus, s.olio.c_e ? oo : V3{xf - 0.10, 0, 0.2}, mt * 0.15 + s.masse.olio_l * OLIO, oo, {0.09, 0.18, 0.14}).interna = true;
         v.sede.olio = ultimo(), v.sede.radiatore = v.trova("radiatore");
@@ -194,13 +205,15 @@ struct Costruttore {
         p.interna = a.sepolta, p.cda = {0.012, 0.03, 0.03};
         w.parte = ultimo(), w.bocca = {a.x + 0.62, a.y, a.z};
         if (a.mobile) {                // sul cerchio: riposa verso poppa, a canna un poco alta
-            w.perno = {a.x, a.y, a.z}, w.raggio = a.cerchio, w.giro = a.posto == 1 && s.grande() ? 0.0 : PI, w.alzo = 0.20;
+            w.perno = {a.x, a.y, a.z}, w.raggio = a.cerchio, w.giro = a.posto == 1 && s.a_prua() ? 0.0 : PI, w.alzo = 0.20;
+            if (a.poppa_x != 0) w.perni = {w.perno};
+            if (a.poppa_x != 0 && s.treppiede) p.massa += 4, w.perni.push_back({a.poppa_x, a.y, a.poppa_z});      // il treppiede in più: quattro chili di tubo [S]
             p.semi = {0.30, 0.30, 0.14}, p.giunto.pos = p.cg, p.cda = {0.05, 0.05, 0.02};
             w.bocca = w.culla() + w.asse() * 0.72;
-            if (s.grande()) (a.posto == 2 ? v.comandi.mira_poppa : v.comandi.mira) = w.asse();      // finché nessuno la muove resta dov'è
+            if (s.a_prua()) (a.posto == 2 ? v.comandi.mira_poppa : v.comandi.mira) = w.asse();      // finché nessuno la muove resta dov'è
         }
         const std::string dove = a.mobile ? (a.posto == 2 ? " del mitragliere" : " dell'osservatore") : a.sopra_ala ? " sull'ala" : a.y > 0 ? " sinistre" : a.y < 0 ? " destre" : "";
-        if (a.mobile) agg("munizioni" + dove, Tipo::munizioni, s.grande() ? regge : abit, {a.x - 0.35, 0.20, s.grande() ? a.z - 0.95 : -0.25}, s.masse.munizioni, {a.x - 0.38, 0.22, s.grande() ? a.z - 0.92 : -0.22}, {0.14, 0.09, 0.12}).interna = true;
+        if (a.mobile) agg("munizioni" + dove, Tipo::munizioni, s.doppia() ? regge : abit, {a.x - 0.35, 0.20, s.grande() ? a.z - 0.95 : -0.25}, s.masse.munizioni, {a.x - 0.38, 0.22, s.grande() ? a.z - 0.92 : -0.22}, {0.14, 0.09, 0.12}).interna = true;
         else if (a.cambio_s > 0) agg("munizioni" + dove, Tipo::munizioni, regge, {a.x - 0.04, a.y, a.z + 0.04}, s.masse.munizioni, {a.x - 0.04, a.y, a.z + 0.09}, {0.10, 0.10, 0.05});      // il tamburo, sopra la culatta
         else if (a.sopra_ala) agg("munizioni" + dove, Tipo::munizioni, regge, {a.x - 0.1, a.y, a.z}, s.masse.munizioni, {a.x - 0.05, a.y + 0.10, a.z}, {0.12, 0.05, 0.09});
         else agg("munizioni" + dove, Tipo::munizioni, regge, {a.x - 0.1, a.y, 0.05}, s.masse.munizioni, {a.x - 0.12, a.y * 0.8, 0.08}, {0.12, 0.10, 0.14}).interna = true;
@@ -247,7 +260,7 @@ struct Costruttore {
             centro = ultimo();
             for (int l : {1, -1}) striscia(centro, 0, a, 0.0, a.semicentro, l, 0.92, -1, 0);
         }
-        if (s.grande()) {              // anche l'ala bassa è continua fra le travi, sotto la navicella
+        if (s.doppia()) {              // anche l'ala bassa è continua fra le travi, sotto la navicella
             auto& p = agg("piano centrale inferiore", Tipo::ala, fus, {b.x_attacco - 0.4 * b.corda, 0, b.z}, s.masse.ala_inferiore * b.semicentro / b.semiapertura,
                           {b.x_attacco - 0.5 * b.corda, 0, b.z}, {b.corda / 2, b.semicentro, 0.035 * b.corda});
             const double i = b.incidenza * GRADI;
@@ -262,7 +275,7 @@ struct Costruttore {
                 const SchedaAla& w = quale == 0 ? a : b;
                 const std::string base = std::string(quale == 0 ? "ala superiore" : "ala inferiore") + lato_f(l);
                 const auto y = w.tratti();
-                const double m = (quale == 0 ? s.masse.ala_superiore * (1 - a.semicentro / a.semiapertura) : s.masse.ala_inferiore * (s.grande() ? 1 - b.semicentro / b.semiapertura : 1.0)) / 2;
+                const double m = (quale == 0 ? s.masse.ala_superiore * (1 - a.semicentro / a.semiapertura) : s.masse.ala_inferiore * (s.doppia() ? 1 - b.semicentro / b.semiapertura : 1.0)) / 2;
                 const int quanti = w.pannelli(), ultima = quanti - 1;
                 const char* nomi[4]{" interna", quanti == 4 ? " media" : " esterna", quanti == 4 ? " esterna" : " estremità", " estremità"};
                 int gen = quale == 0 ? centro : centro_basso >= 0 ? centro_basso : fus;
@@ -337,7 +350,11 @@ struct Costruttore {
                     asta("montante" + dove + quale[t] + lato_m(l), Tipo::montante, inf_[static_cast<std::size_t>(k)][N], punto_ala(b, yb[N + 1], l, xb[t]), punto_ala(a, ya[N + 1], l, xa[t]),
                          s.masse.montanti / (a.esterno_y > 0 ? 8 : 4) / campate, l, 0.016);
                     v.parti.back().capo = sup_[static_cast<std::size_t>(k)][N];
-                    if (n == 0 && s.grande()) {     // quattro ritti sulle travi, e quattro più sottili ai lati della navicella [misure sul trittico]
+                    if (n == 0 && s.travi.traliccio) {      // dall'ala bassa a quella alta, filati: quattro dove attaccano le travi, e quattro ai lati della navicella, che ci sta appesa in mezzo
+                        const double x = a.x_attacco - xa[t] * a.corda, x1 = b.x_attacco - xb[t] * b.corda;
+                        asta(std::string("montante della trave") + quale[t] + lato_m(l), Tipo::cabana, centro_basso, {x1, l * s.travi.y, b.z}, {x, l * s.travi.y, a.z}, s.masse.cabane / 6, l, 0.014);
+                        asta(std::string("montante della navicella") + quale[t] + lato_m(l), Tipo::cabana, centro_basso, {x1, l * 1.085 * s.fusoliera.semilarghezza, b.z}, {x, l * 1.085 * s.fusoliera.semilarghezza, a.z}, s.masse.cabane / 12, l, 0.012);
+                    } else if (n == 0 && s.grande()) {     // quattro ritti sulle travi, e quattro più sottili ai lati della navicella [misure sul trittico]
                         const double x = a.x_attacco - xa[t] * a.corda, su = s.travi.z + s.travi.semialtezza;
                         asta(std::string("montante della trave") + quale[t] + lato_m(l), Tipo::cabana, trave_[static_cast<std::size_t>(k)], {x, l * s.travi.y, su}, {x, l * s.travi.y, a.z}, s.masse.cabane / 6, l, 0.012);
                         asta(std::string("montante della navicella") + quale[t] + lato_m(l), Tipo::cabana, fus, {x, l * 0.95 * s.fusoliera.semilarghezza, s.fusoliera.semialtezza * 0.9}, {x, l * 1.05 * s.fusoliera.semilarghezza, a.z}, s.masse.cabane / 12, l, 0.008);
@@ -447,7 +464,7 @@ struct Costruttore {
         }
         for (int k = 0; k < 2; ++k) {
             const int l = k == 0 ? 1 : -1;
-            const double x = s.fusoliera.x_fine + 0.45, su = s.travi.z_coda - s.travi.semialtezza_coda, giu = s.carrello.z_pattino;
+            const double x = s.travi.traliccio ? s.x_pattino : s.fusoliera.x_fine + 0.45, su = s.travi.z_coda - s.travi.semialtezza_coda, giu = s.carrello.z_pattino;
             auto& p = agg(std::string("pattino di coda") + lato_m(l), Tipo::pattino, codetta_[static_cast<std::size_t>(k)], {x + 0.30, l * s.travi.y, su}, s.masse.pattino / 2, {x, l * s.travi.y, (su + giu) / 2}, {0.16, 0.035, (su - giu) / 2}, l);
             p.schiaccia = 1.4e4, p.cda = {0.008, 0.02, 0.01};
         }
@@ -461,19 +478,20 @@ struct Costruttore {
         for (int k = 0; k < 2; ++k) {
             const int l = k == 0 ? 1 : -1;
             const std::size_t K = static_cast<std::size_t>(k);
-            const V3 su{c.x - 0.10, l * t.y, t.z - t.semialtezza}, giu{c.x, l * t.y, c.z_asse};
-            auto& p = agg(std::string("gamba") + lato_f(l), Tipo::gamba, trave_[K], su, m * 0.10, (su + giu) * 0.5, {0.55, t.semilarghezza, norma(su - giu) / 2}, l);
+            const V3 su{c.x - 0.10, l * t.y, t.traliccio ? s.inferiore.z - 0.04 : t.z - t.semialtezza}, giu{c.x, l * t.y, c.z_asse};
+            auto& p = agg(std::string("gamba") + lato_f(l), Tipo::gamba, t.traliccio ? centro_basso : trave_[K], su, m * 0.10, (su + giu) * 0.5, {t.traliccio ? 0.45 : 0.55, t.traliccio ? 0.05 : t.semilarghezza, norma(su - giu) / 2}, l);
             p.cda = {0.05, 0.10, 0.05}, p.schiaccia = 2.6e4, v.id.gamba[K] = ultimo();
             agg(std::string("asse") + lato_m(l), Tipo::asse, v.id.gamba[K], giu, m * 0.06, giu, {0.05, c.semicarreggiata, 0.03}, l).cda = {0.02, 0.0, 0.05};
             const int as = ultimo();
             if (k == 0) v.id.asse = as;
             for (int f : {1, -1}) {             // la coppia di fuori e quella di dentro
                 const double y = l * (t.y + f * c.semicarreggiata);
-                auto& r = agg(std::string("ruote") + (l > 0 ? " sinistre" : " destre") + (f > 0 ? " esterne" : " interne"), Tipo::ruota, as, {c.x, y, c.z_asse}, m * 0.14, {c.x, y, c.z_asse}, {c.raggio_ruota, 0.12, c.raggio_ruota}, l);
-                r.cda = {0.075, 0.34, 0.09}, r.schiaccia = 3.4e4, r.porta = 0.5;
+                auto& r = agg(t.traliccio ? std::string("ruota") + lato_f(l) + (f > 0 ? " esterna" : " interna") : std::string("ruote") + (l > 0 ? " sinistre" : " destre") + (f > 0 ? " esterne" : " interne"), Tipo::ruota, as, {c.x, y, c.z_asse}, m * 0.14, {c.x, y, c.z_asse}, {c.raggio_ruota, t.traliccio ? 0.06 : 0.12, c.raggio_ruota}, l);
+                r.cda = t.traliccio ? V3{0.036, 0.30, 0.05} : V3{0.075, 0.34, 0.09}, r.schiaccia = 3.4e4, r.porta = 0.5;
                 if (f > 0) v.id.ruota[K] = ultimo();
             }
         }
+        if (c.x_prua == 0) return;
         const V3 su{c.x_prua - 0.45, 0, -0.75 * s.fusoliera.semialtezza}, giu{c.x_prua, 0, c.z_prua};
         auto& p = agg("gamba di prua", Tipo::gamba, prua, su, m * 0.05, (su + giu) * 0.5, {0.20, 0.30, norma(su - giu) / 2});
         p.cda = {0.03, 0.06, 0.02}, p.schiaccia = 1.4e4;
@@ -508,7 +526,7 @@ struct Costruttore {
         for (const auto& u : s.uomini) if (posto > 1 && u.posto == posto) x = u.x, su = {0, u.y, u.z}, k = u.kg / 80.0;
         static const char* const DI[]{"", " dell'osservatore", " del mitragliere", " del secondo pilota"};
         const std::string suo = DI[posto];
-        agg("seggiolino" + suo, Tipo::sedile, !s.grande() ? abit : posto == 1 ? prua : posto == 2 ? post : abit, V3{x - 0.1, 0, -0.07} + su - V3{0, 0, s.grande() && posto == 1 ? 0.55 : 0.0}, 3.0, V3{x - 0.06, 0, -0.07} + su - V3{0, 0, s.grande() && posto == 1 ? 0.55 : 0.0}, {0.20, 0.20, 0.04}).interna = true;
+        agg("seggiolino" + suo, Tipo::sedile, !s.doppia() ? abit : posto == 1 ? prua : posto == 2 ? post : abit, V3{x - 0.1, 0, -0.07} + su - V3{0, 0, s.a_prua() && posto == 1 ? s.alzata() : 0.0}, 3.0, V3{x - 0.06, 0, -0.07} + su - V3{0, 0, s.a_prua() && posto == 1 ? s.alzata() : 0.0}, {0.20, 0.20, 0.04}).interna = true;
         const int sed = ultimo();
         auto membro = [&](const std::string& nome, Membro q, int gen, V3 g, double m, V3 cg, V3 semi, int l = 0, bool dentro = true) {
             auto& p = agg((posto && nome.starts_with("gamba del pilota") ? "gamba" + nome.substr(16) : nome) + suo, Tipo::corpo, gen, g + su, m * k, cg + su, semi, l);
@@ -520,13 +538,14 @@ struct Costruttore {
         const int col = membro("collo", Membro::collo, tor, {x, 0, 0.57}, 1.2, {x, 0, 0.61}, {0.05, 0.06, 0.04}, 0, false);
         membro("testa", Membro::testa, col, {x, 0, 0.65}, 5.5, {x + 0.01, 0, 0.76}, {0.10, 0.08, 0.12}, 0, false);
         v.parti.back().cda = {0.030, 0.05, 0.05};
+        const double gx = posto == 1 && s.a_prua() && !s.grande() ? 0.55 : 1.0;      // in punta alla navicella dell'SP.3 le gambe non si stendono: il seggiolino è alto
         for (int l : {1, -1}) {
             const int br = membro(std::string("braccio") + lato_m(l), Membro::braccio, tor, {x, l * 0.20, 0.51}, 2.2, {x + 0.04, l * 0.23, 0.39}, {0.06, 0.05, 0.15}, l);
             const int av = membro(std::string("avambraccio") + lato_m(l), Membro::avambraccio, br, {x + 0.08, l * 0.23, 0.25}, 1.3, {x + 0.20, l * 0.16, 0.23}, {0.13, 0.05, 0.05}, l);
             membro(std::string("mano") + lato_f(l), Membro::mano, av, {x + 0.33, l * 0.08, 0.23}, 0.5, {x + 0.37, l * 0.06, 0.23}, {0.05, 0.04, 0.05}, l);
-            const int cs = membro(std::string("coscia") + lato_f(l), Membro::coscia, add, {x + 0.05, l * 0.10, 0.01}, 8.0, {x + 0.27, l * 0.12, 0.05}, {0.22, 0.08, 0.08}, l);
-            const int gb = membro(std::string("gamba del pilota") + lato_f(l), Membro::gamba, cs, {x + 0.50, l * 0.12, 0.05}, 3.6, {x + 0.60, l * 0.12, -0.11}, {0.14, 0.055, 0.18}, l);
-            membro(std::string("piede") + lato_m(l), Membro::piede, gb, {x + 0.72, l * 0.12, -0.28}, 1.1, {x + 0.78, l * 0.12, -0.31}, {0.12, 0.045, 0.04}, l);
+            const int cs = membro(std::string("coscia") + lato_f(l), Membro::coscia, add, {x + 0.05, l * 0.10, 0.01}, 8.0, {x + 0.27 * gx, l * 0.12, 0.05}, {0.22 * gx, 0.08, 0.08}, l);
+            const int gb = membro(std::string("gamba del pilota") + lato_f(l), Membro::gamba, cs, {x + 0.50 * gx, l * 0.12, 0.05}, 3.6, {x + 0.60 * gx, l * 0.12, -0.11}, {0.14 * gx, 0.055, 0.18}, l);
+            membro(std::string("piede") + lato_m(l), Membro::piede, gb, {x + 0.72 * gx, l * 0.12, -0.28}, 1.1, {x + 0.78 * gx, l * 0.12, -0.31}, {0.12, 0.045, 0.04}, l);
         }
     }
 
@@ -538,7 +557,7 @@ struct Costruttore {
             v.cavi.push_back(std::move(c));
         };
         const auto& b = s.inferiore;
-        if (s.grande()) return trasmissioni_doppie();
+        if (s.doppia()) return trasmissioni_doppie();
         for (int l : {1, -1}) {
             const std::size_t k = l > 0 ? 0 : 1;
             const V3 al = punto_ala(s.superiore, (s.superiore.inizio_alettone + s.superiore.semiapertura) / 2, l, 1 - s.superiore.corda_alettone);
@@ -594,19 +613,20 @@ struct Costruttore {
             cavo(std::string("cavo degli alettoni") + lato_m(l), Fune::alettone, l, l, {{xa, 0, -0.3}, {b.x_attacco - 0.5 * b.corda, l * b.semicentro, b.z}, punto_ala(b, b.montante_y, l, 0.5), al}, {fus, abit, inf_[k][0], inf_[k][2], sup_[k][2]});
             const double y = l * t.y, d = l * t.semilarghezza * 0.6;
             const std::vector<int> passa{abit, fus, trave_[k], codetta_[k]};
-            const V3 gira{-0.6, y, t.z - 0.10}, meta{t.x_giunto, y + d, t.z_coda};
+            const V3 gira = t.traliccio ? V3{xa + 0.10, l * (s.fusoliera.semilarghezza + 0.03), -0.28} : V3{-0.6, y, t.z - 0.10}, meta = t.traliccio ? V3{t.x_giunto, y - 0.42 * l, 0.02} : V3{t.x_giunto, y + d, t.z_coda};      // sul traliccio passano all'aperto, dalla squadra sul fianco della navicella alla coda
             cavo(std::string("cavo a cabrare") + lato_m(l), Fune::equilibratore, 1, l, {{xa, 0, -0.2}, gira, meta, {xe, y + 0.10 * l, zp + 0.14}}, passa);
             cavo(std::string("cavo a picchiare") + lato_m(l), Fune::equilibratore, -1, l, {{xa, 0, -0.3}, gira, meta + V3{0, -d, -0.15}, {xe, y + 0.10 * l, zp - 0.14}}, passa);
-            cavo(std::string("cavo del timone") + lato_m(l), Fune::timone, -l, l, {{xa + 0.4, l * 0.2, -0.3}, gira, meta + V3{0, 0, 0.08}, {c.x_deriva, y + 0.16 * l, zp + 0.30}}, passa);
+            cavo(std::string("cavo del timone") + lato_m(l), Fune::timone, -l, l, {{xa + 0.4, l * 0.2, -0.3}, gira, meta + V3{0, 0, 0.08}, t.traliccio ? V3{c.x_deriva - 0.03, y + 0.235 * l, 0.71} : V3{c.x_deriva, y + 0.16 * l, zp + 0.30}}, passa);
         }
         for (std::size_t n = 0; n < s.gruppi.size(); ++n) {
             const auto& g = s.gruppi[n];
             const int G = static_cast<int>(n), M = G == 0 ? v.id.motore : v.altri[n - 1].parte;
             const Alloggio& sd = v.sede_n(G);
             const V3 o = v.parti[static_cast<std::size_t>(sd.olio)].cg, r = v.parti[static_cast<std::size_t>(sd.radiatore)].cg, mm = sd.dove, da = v.parti[static_cast<std::size_t>(v.serbatoi[g.y < 0 ? 1 : 0].parte)].cg;
-            const std::string suo = " del motore " + g.nome;
+            const std::string suo = g.nome.empty() ? "" : " del motore " + g.nome;
             const int tr = v.parti[static_cast<std::size_t>(M)].genitore;
             cavo("tubo dell'olio" + suo, Fune::olio, 0, 0, {o + V3{0, 0, -0.10}, mm + V3{0, 0.06, -0.14}}, {sd.olio, M}, G);
+            if (g.due_radiatori) { const int d = v.trova("radiatore destro"); cavo("tubo dell'acqua di destra", Fune::acqua, 0, 0, {mm + V3{0.35, -0.10, 0.40}, v.parti[static_cast<std::size_t>(d)].cg + V3{0, 0, 0.45}}, {d, M}, G); }
             cavo("tubo dell'acqua" + suo, Fune::acqua, 0, 0, {mm + V3{-0.35 * (g.spinge ? -1 : 1), -0.06, 0.40}, r + V3{0, 0, 0.6 * v.parti[static_cast<std::size_t>(sd.radiatore)].semi.z}}, {sd.radiatore, M}, G);
             cavo("tubo della benzina" + suo, Fune::benzina, 0, 0, {da + V3{-0.3, 0, -0.22}, {-0.35, g.y * 0.6, -0.42}, mm + V3{-0.10, 0.05, -0.13}}, {fus, tr, M}, G);
         }
@@ -622,12 +642,12 @@ struct Costruttore {
         const double n = d.giri * d.riduzione / 60.0, D = d.diametro_elica, jd = s.storia.vmax_kmh / 3.6 / (n * D), x = 0.80, eta = d.rende;
         const double cpd = d.cavalli * 735.5 / (1.225 * n * n * n * std::pow(D, 5));
         m.j0 = jd / x, m.cp0 = cpd / (1 - 0.41 * x * x), m.ct0 = eta * cpd / jd / (1 - x * x), m.stallo = d.stallo;
-        if (s.grande()) m.olio_kg = m.olio0 = s.masse.olio_l * OLIO, m.olio_p0 = m.olio_p = 1.5, m.acqua_kg = m.acqua0 = s.masse.acqua_l;
+        if (s.doppia()) m.olio_kg = m.olio0 = s.masse.olio_l * OLIO, m.olio_p0 = m.olio_p = 1.5, m.acqua_kg = m.acqua0 = s.masse.acqua_l;
         for (auto& g : v.altri) g.motore = m;
     }
 
     void tutto() {
-        if (s.grande()) navicella(), gruppi(), impianti(), ali(), impennaggi_doppi(), carrelli(), siede(0);
+        if (s.doppia()) navicella(), gruppi(), impianti(), ali(), in_ala(), impennaggi_doppi(), carrelli(), siede(0);
         else fusoliera(), motore(), impianti(), ali(), in_ala(), impennaggi(), carrello(), siede(0);
         if (s.biposto()) siede(1), v.osservatore.presente = true;
         else v.osservatore.presente = false;
@@ -635,7 +655,7 @@ struct Costruttore {
         for (const auto& a : s.armi)
             if (a.sopra_ala) arma(a, v.trova("piano centrale"));
             else if (a.mobile) {
-                int regge = !s.grande() ? abit : a.posto == 2 ? post : prua;
+                int regge = !s.doppia() ? abit : a.posto == 2 ? post : prua;
                 if (s.cerchio_tiene > 0) {          // il cerchio è un pezzo a sé: se si strappa, l'arma va con lui
                     agg("cerchio dell'osservatore", Tipo::cofano, abit, {a.x, 0, a.z - 0.10}, 4.0, {a.x, 0, a.z - 0.10}, {a.cerchio, a.cerchio, 0.03}).schiaccia = 4.0e3;
                     v.id.cerchio = regge = ultimo();
@@ -655,24 +675,23 @@ struct Costruttore {
             }
         trasmissioni(), rotore();
         auto& i = v.id;
-        i.sup = sup_, i.inf = inf_, i.fus = fus, i.abitacolo = abit, i.motore = mot, i.trave = trave_, i.codetta = codetta_, i.prua = prua, i.castello = s.grande() ? post : -1;
+        i.sup = sup_, i.inf = inf_, i.fus = fus, i.abitacolo = abit, i.motore = mot, i.trave = trave_, i.codetta = codetta_, i.prua = prua, i.castello = s.doppia() ? post : -1;
         i.centro = v.trova("piano centrale"), i.torace = v.trova("torace"), i.torace2 = v.trova("torace dell'osservatore");
         i.toraci = {i.torace, i.torace2, v.trova("torace del mitragliere"), v.trova("torace del secondo pilota")};
-        if (s.grande()) v.alza_prua(0);      // a prua si comincia seduti
-        if (!s.grande()) {
+        if (!s.doppia()) {
             i.mozzo = v.trova("mozzo dell'elica"), i.asse = v.trova("asse"), i.pala = {v.trova("pala 1"), v.trova("pala 2")};
             v.sede.dove = v.parti[static_cast<std::size_t>(mot)].cg, v.sede.elica = v.parti[static_cast<std::size_t>(i.mozzo)].cg;
         }
         for (int k = 0; k < 2; ++k) {
             const std::size_t z = static_cast<std::size_t>(k);
             const int l = k == 0 ? 1 : -1;
-            if (!s.grande()) i.gamba[z] = v.trova(std::string("gamba") + lato_f(l)), i.ruota[z] = v.trova(std::string("ruota") + lato_f(l));
+            if (!s.doppia()) i.gamba[z] = v.trova(std::string("gamba") + lato_f(l)), i.ruota[z] = v.trova(std::string("ruota") + lato_f(l));
             for (std::size_t n = 0; n < 3; ++n) {
                 const std::string dove = quale_campata(static_cast<int>(n));
                 i.montante[z][n] = {-1, -1};
                 if (static_cast<int>(n) < s.superiore.campate()) i.montante[z][n] = {v.trova("montante" + dove + " anteriore" + lato_m(l)), v.trova("montante" + dove + " posteriore" + lato_m(l))};
             }
-            const std::string alto = s.grande() ? "montante della trave" : "montante di cabana";
+            const std::string alto = s.doppia() ? "montante della trave" : "montante di cabana";
             i.cabana[z] = {v.trova(alto + " anteriore" + lato_m(l)), v.trova(alto + " posteriore" + lato_m(l))};
         }
         for (auto& a : v.parti) a.massa = std::max(a.massa, 0.05);
@@ -685,6 +704,7 @@ Velivolo Velivolo::costruisci(const Scheda& s, std::uint64_t seme) {
     c.tutto();
     Velivolo v = std::move(c.v);
     v.scheda_ = std::move(tieni);
+    if (s.a_prua()) v.alza_prua(0);      // a prua si comincia seduti
     for (const auto& p : v.parti)                          // una misura storta nella scheda (di serie o di una mod) si dice subito: un pezzo a rovescio falsa urti e colpi
         if (!(p.semi.x >= 0 && p.semi.y >= 0 && p.semi.z >= 0 && std::isfinite(p.semi.x + p.semi.y + p.semi.z))) throw std::runtime_error(s.nome + ": «" + p.nome + "» viene con una misura negativa");
     for (const auto& t : v.strisce) v.parti[static_cast<std::size_t>(t.parte)].velo += t.area;

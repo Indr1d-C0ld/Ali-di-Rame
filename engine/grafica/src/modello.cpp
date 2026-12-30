@@ -60,6 +60,10 @@ double apertura(const Scheda& s, double x, double y) {
         return std::min({piloti, prua, motore});
     }
     const double xp = f.x_abitacolo - 0.52;
+    if (f.stile == "sp3") {            // davanti un ovale largo quanto la navicella; dietro la celluloide il posto del pilota, e sul motore non c'è coperchio [M]
+        const double prua = std::hypot((x - 2.10) / 0.42, y / 0.355), chi_pilota = std::pow(std::pow(std::abs(x - 0.84) / 0.30, 3.0) + std::pow(std::abs(y) / 0.33, 3.0), 1 / 3.0);
+        return std::min({prua, chi_pilota, std::pow(std::pow(std::abs(x + 0.73) / 0.66, 8) + std::pow(std::abs(y) / 0.20, 8), 1 / 8.0)});
+    }
     if (f.stile == "spad") return std::sqrt(std::pow((x - xp + 0.02) / 0.44, 2) + std::pow(y / 0.265, 2));
     if (f.stile == "phonix") { const double q = (x - xp) / 0.35; return std::pow(std::pow(std::abs(q), 2.6) + std::pow(std::abs(y) / (0.285 - 0.03 * q), 2.6), 1 / 2.6); }      // quasi un trapezio, più largo dietro [M]
     if (f.stile == "phonix_c") {       // il pilota in un'apertura corta e squadrata; dietro, il tondo del cerchio [M]
@@ -101,6 +105,7 @@ bool vicino_apertura(const Scheda& s, double x0, double x1) {
     const auto& f = s.fusoliera;
     if (s.grande()) return (x0 < f.x_osservatore + 0.42 && x1 > f.x_abitacolo - 1.02) || (x0 < -0.96 && x1 > -2.09);
     const double xp = f.x_abitacolo - 0.52;
+    if (f.stile == "sp3") return (x0 < 2.53 && x1 > 1.67) || (x0 < 1.15 && x1 > 0.53) || (x0 < -0.06 && x1 > -1.40);
     if (!s.biposto()) return x0 < xp + 0.45 && x1 > xp - 0.45;
     return x0 < xp + 0.46 && x1 > f.x_osservatore - 0.48;
 }
@@ -110,6 +115,7 @@ Pianta pianta(const SchedaAla& a, double y) {
     if (a.trapezia) {                  // tagliata di sbieco: il bordo d'entrata finisce un pezzo prima, e l'angolo dietro è appena smussato [dal trittico]
         const double taglio = 0.327 * a.corda, s = std::clamp((y - a.semiapertura + taglio) / taglio, 0.0, 1.0), u = std::clamp((y - a.semiapertura + 0.20) / 0.20, 0.0, 1.0);
         p.avanti = 0.68 * s * (0.86 + 0.14 * s), p.dietro = 0.13 * (1 - std::sqrt(std::max(0.0, 1 - u * u))), p.chiude = std::sqrt(std::max(0.0, 1 - std::pow(s, 9)));
+        if (a.alettoni && a.allarga_alettone > 0) p.dietro -= a.allarga_alettone / a.corda * std::clamp((y - a.inizio_alettone) / (a.semiapertura - taglio - a.inizio_alettone), 0.0, 1.0);
     } else if (a.raccordata) {         // lo SPAD XIII dei primi: davanti il giro comincia a mezzo metro dalla punta, dietro un po' prima; l'alettone si allarga verso l'estremità [dal trittico, A19]
         const double u = std::clamp((y - a.semiapertura + 0.50) / 0.50, 0.0, 1.0), s = std::clamp((y - a.semiapertura + 0.66) / 0.66, 0.0, 1.0);
         p.avanti = 0.46 * (1 - std::sqrt(std::max(0.0, 1 - std::pow(u, 2.2)))), p.dietro = 0.42 * (1 - std::sqrt(std::max(0.0, 1 - std::pow(s, 2.4)))), p.chiude = std::sqrt(std::max(0.0, 1 - std::pow(u, 8)));

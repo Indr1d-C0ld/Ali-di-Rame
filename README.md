@@ -13,16 +13,16 @@ Simulatore di volo della Grande Guerra sul **fronte italiano**, 1917–1918. C++
 
 ## Scaricare e installare
 
-Versione **2.6.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
+Versione **2.7.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
 
 | Sistema | File | Che cosa fare |
 |---|---|---|
-| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-2.6.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
-| Debian 13 e derivate, amd64 | `ali-di-rame_2.6.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
-| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-2.6.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
+| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-2.7.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
+| Debian 13 e derivate, amd64 | `ali-di-rame_2.7.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
+| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-2.7.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
 
 ```bash
-sudo apt install ./ali-di-rame_2.6.0_amd64.deb
+sudo apt install ./ali-di-rame_2.7.0_amd64.deb
 ```
 
 - Bastano tastiera e mouse; joystick e gamepad si configurano con F2. La rete non serve mai.
@@ -34,16 +34,17 @@ sudo apt install ./ali-di-rame_2.6.0_amd64.deb
 
 [Watch the trailer](https://timrouter.dns.army/scenario12/ali-di-rame/en.html#trailer) (captions in Italian).
 
-**Ali di Rame** ("Copper Wings") is a free, open-source flight simulator of the Italian front, 1917–1918, written in C++20 and SDL3: 960 × 540, 256 colours, every pixel computed by the program. Twenty-one aircraft are built from parts that carry weight, produce lift, get hit, burn and break off. Around them runs a war with 82 squadrons, over real mountains, with artillery, supply columns and a moving front line. A title page, a ten-lesson flight school and four difficulty levels ease you in. There's a career, fourteen historical duels, a mission editor, 35 joystick profiles, an encyclopedia and mod support. The game itself is in Italian only for now; the [quick guide](docs/manuale/Ali%20di%20Rame%20-%20Quick%20guide%20%28English%29.pdf) covers the keys and the first flight.
+**Ali di Rame** ("Copper Wings") is a free, open-source flight simulator of the Italian front, 1917–1918, written in C++20 and SDL3: 960 × 540, 256 colours, every pixel computed by the program. Twenty-two aircraft are built from parts that carry weight, produce lift, get hit, burn and break off. Around them runs a war with 82 squadrons, over real mountains, with artillery, supply columns and a moving front line. A title page, a ten-lesson flight school and four difficulty levels ease you in. There's a career, fourteen historical duels, a mission editor, 35 joystick profiles, an encyclopedia and mod support. The game itself is in Italian only for now; the [quick guide](docs/manuale/Ali%20di%20Rame%20-%20Quick%20guide%20%28English%29.pdf) covers the keys and the first flight.
 
 ## Che cosa c'è
 
 **Si vola**
-- **Ventuno aerei**: i caccia Nieuport 11, Hanriot HD.1, SPAD VII, SPAD XIII, Sopwith Camel, Albatros D.III (Oef.) serie 153, Albatros D.V, Aviatik (Berg) D.I serie 138, Phönix D.I serie 128 e D.II serie 222, i biposto SAML S.2, Hansa-Brandenburg C.I serie 169, UFAG C.I serie 161, Phönix C.I serie 121, Pomilio PE, SIA 7B, R.E.8 e DFW C.V, il ricognitore veloce Ansaldo SVA 5, il trimotore da bombardamento Caproni Ca.3, e il Brandenburg delle compagnie G, bombardiere notturno.
+- **Ventidue aerei**: i caccia Nieuport 11, Hanriot HD.1, SPAD VII, SPAD XIII, Sopwith Camel, Albatros D.III (Oef.) serie 153, Albatros D.V, Aviatik (Berg) D.I serie 138, Phönix D.I serie 128 e D.II serie 222, i biposto SAML S.2, Hansa-Brandenburg C.I serie 169, UFAG C.I serie 161, Phönix C.I serie 121, Pomilio PE, SIA 7B, SAVOIA-Pomilio SP.3, R.E.8 e DFW C.V, il ricognitore veloce Ansaldo SVA 5, il trimotore da bombardamento Caproni Ca.3, e il Brandenburg delle compagnie G, bombardiere notturno.
 - **Il Brandenburg notturno**: vernice scura, tagliafiamma, due fari d'atterraggio sotto l'ala (F5), fino a 240 kg di bombe. Vola solo al buio.
 - **L'Albatros D.V trema prima di rompersi**: due mitragliatrici, mano pesante, e un'ala di sotto con un longherone solo. Dai 290 all'ora vibra, e oltre i 330 bastano pochi secondi. È il caccia delle tre squadriglie tedesche scese per Caporetto; si vola fino al 24 marzo 1918.
 - **Il DFW C.V gratta la terra**: è il biposto tedesco, grande e docile. In mezzo alle ruote ha un freno ad artiglio, e la corsa d'atterraggio si dimezza.
 - **Il SIA 7B perde le ali**: corre e sale bene, ma gli attacchi alla fusoliera sono deboli e ogni aereo ha il suo limite. Chi strappa la barra oltre i 190 all'ora può restare senza ali, tutte insieme. Vola fino al 24 giugno 1918, quando fu vietato davvero.
+- **L'SP.3 non vede dietro**: motore ed elica alle spalle, l'osservatore davanti a tutti con la sua mitragliatrice. Il motore fa da scudo, ma chi arriva in coda lo trova indifeso. Nel foglio di carico si può aggiungere il secondo treppiede: l'osservatore ci porta l'arma e spara all'indietro, sopra l'ala. Va posato piano, perché il carrello si rompe facilmente.
 - **L'Aviatik cambia col calendario**: fino a metà luglio 1918 una richiamata troppo forte in velocità gli strappa le centine; poi arrivano le ali rinforzate. Dal primo luglio le armi sono a portata di mano, e il pilota le libera se si inceppano.
 - **L'UFAG è veloce e ha i suoi difetti**: in salita il muso si impenna da solo, la fusoliera soffre le posate dure, il cerchio di legno dell'osservatore si allenta e può strapparsi. In cambio ha i paracadute: Backspace due volte, e ci si lancia in due. Lo fanno anche gli equipaggi nemici.
 - **Il Phönix C.I è il suo contrario**: lento e fermo. I montanti a V reggono lo sbalzo dell'ala alta: persa la gamba di fuori, si torna a casa in volo piano, ma non si richiama più. Dietro non ha deriva, e l'osservatore spara quasi dappertutto.
@@ -101,7 +102,7 @@ sudo apt install ./ali-di-rame_2.6.0_amd64.deb
 
   ![Un compagno indica col braccio teso dove sono i nemici](docs/immagini/gesto_indica.png)
 - **L'aereo personale**: emblema, colore, fascia e muso, per chi ha cinque vittorie o una pattuglia. Il segno compare anche in volo.
-- **125 obiettivi**, ognuno con la sua icona in pixel art e l'avviso in gioco.
+- **126 obiettivi**, ognuno con la sua icona in pixel art e l'avviso in gioco.
 - **I duelli** (F3): quattordici scontri veri del 1917 e 1918, dai tre palloni di Ancillotto all'ultimo volo di Baracca, da rivolare dal posto di quasi tutti quelli che c'erano, da una parte e dall'altra. Ogni pagina dice che cosa viene dalle fonti e che cosa è stimato; com'era andata si legge dopo.
 - **La sfida libera**: si sceglie un pilota vero, il giorno, la quota, i gregari e chi comincia in vantaggio. Lo si incontra solo quando era al fronte, con l'aereo che volava.
 - **Ognuno combatte a modo suo**: Scaroni spara solo da vicino, Baracca aspetta in quota e scende, Barker viene dal sole. Baracca, Ruffo, Brumowski, Linke-Crawford e altri hanno i loro segni dipinti sull'aereo, anche nel fronte vivo.
@@ -141,7 +142,7 @@ sudo apt install ./ali-di-rame_2.6.0_amd64.deb
 **Sul tavolo**
 - **Le lastre sul tavolo**: tornati a casa si guardano a una a una con la lente, si contano le piazzole e si monta il mosaico. Il comando sa solo quello che si legge lì sopra.
 - **Rapporto di volo**: replay sulla carta del Piave, telemetrie, riquadri sui fatti notevoli e una cartolina per ciascuno.
-- **Enciclopedia** (F1): 146 voci con figure girate dal motore del gioco, dati e fonti. Ci sono anche 24 immagini d'archivio, quasi tutte degli anni di guerra, stampate in seppia nella tavolozza del gioco: si ingrandiscono, si avvicinano e portano il credito sul margine.
+- **Enciclopedia** (F1): 147 voci con figure girate dal motore del gioco, dati e fonti. Ci sono anche 24 immagini d'archivio, quasi tutte degli anni di guerra, stampate in seppia nella tavolozza del gioco: si ingrandiscono, si avvicinano e portano il credito sul margine.
 - **Editor di missioni** (F7, dalla scrivania): sulla carta del Piave si posano voli, batterie, ponti, palloni e depositi, si scrivono scopi ed eventi, si prova in volo e si torna alla carta. Ogni missione è un file che si salva, si esporta e si importa anche trascinandolo. Più missioni si legano in una campagna, con strade diverse se si riesce o si fallisce. Quattordici vengono col gioco: quattro formano la campagna «Solstizio», sei la campagna «Vittorio Veneto». La guida è in [data/missioni/GUIDA.md](data/missioni/GUIDA.md).
 - **Joystick e gamepad** (F2): 35 profili per joystick, manette, pedaliere e gamepad, fra cui il Thrustmaster TCA Sidestick Airbus Edition col suo quadrante; e poi Logitech, Saitek, VKB, VIRPIL, WinWing, Turtle Beach, CH. Se ne fanno di propri, con un nome: si copiano, si importano, si esportano, e una guida assegna i comandi uno alla volta. Ogni asse si calibra e si ritocca.
 - **Impostazioni** (F10, da ogni pagina e in volo): schermo, suono, comandi, tastiera, gioco, interfaccia. Ogni voce ha la sua spiegazione e una figura che mostra che cosa cambia. Vale subito, si salva da sé e con R torna di serie.
@@ -192,6 +193,7 @@ sudo apt install ./ali-di-rame_2.6.0_amd64.deb
 | ![](docs/immagini/phonix_c_coda.png) Il piano a cuore, il timone a virgola, nessuna deriva | ![](docs/immagini/phonix_c_osservatore.png) Dal cerchio dell'osservatore |
 | ![](docs/immagini/pomilio_pe.png) Pomilio PE | ![](docs/immagini/cabina_pomilio.png) Il suo abitacolo: gli scarichi a destra, il radiatore sull'ala |
 | ![](docs/immagini/sia7b.png) SIA 7B della 36ª Squadriglia | ![](docs/immagini/cabina_sia.png) Il suo abitacolo: davanti, il gradino e il cofano |
+| ![](docs/immagini/sp3.png) SAVOIA-Pomilio SP.3 della 33ª Squadriglia | ![](docs/immagini/cabina_sp3.png) Il suo abitacolo: davanti a chi pilota sta l'osservatore |
 | ![](docs/immagini/sva5.png) Ansaldo SVA 5 dell'87ª | ![](docs/immagini/cabina_sva5.png) Il suo abitacolo, da un cruscotto conservato |
 | ![](docs/immagini/ponte_fanti.png) Ottobre 1918: la fanteria passa il Piave | ![](docs/immagini/fanteria_marcia.png) Un plotone in marcia |
 | ![](docs/immagini/re8.png) R.E.8 del 34 Squadron | ![](docs/immagini/cabina_re8.png) L'abitacolo dell'R.E.8, fra i due camini di scarico |
@@ -441,7 +443,7 @@ engine/build/ali-di-rame --rapporto volo.volo
 | `engine/strumenti/enciclopedia/foto.py <originali> <cartella>` | dalle foto d'archivio alle stampe del libro, coi crediti (vuole Pillow) |
 | `engine/strumenti/enciclopedia/riprendi.py` | il contrario: dalle pagine corrette ai testi `.voci` |
 | `tools/suoni.py <spari> <colpi> data/suoni` | dalle riprese originali ai campioni del gioco (vuole numpy, scipy) |
-| `build/prove` | 564 prove automatiche (`engine/prove.sh`) |
+| `build/prove` | 575 prove automatiche (`engine/prove.sh`) |
 
 ## Quanto è vero
 
@@ -457,7 +459,7 @@ I dati stanno in `data/`, in file TOML che si leggono e si cambiano. Ogni valore
 
 ## Che cosa manca
 
-- **Aerei**: molti voli del giorno sono di aerei che non hanno ancora un modello (SP.3, Bristol F.2b). Nell'albo ci sono, nel cielo no.
+- **Aerei**: molti voli del giorno sono di aerei che non hanno ancora un modello (Nieuport 27, Bristol F.2b). Nell'albo ci sono, nel cielo no.
 - **Reparti** francesi e della marina. Dei tedeschi mancano gli AEG da bombardamento, che volano solo nell'albo, e la carriera.
 - **Rilievo**: un punto ogni cento metri, contato dalla pianura vicina e non dal mare; le creste più strette sono smussate. Il vento non segue le valli, e non ci sono teleferiche.
 - **Aviatik**: strumenti e scarico sono ricostruiti per analogia; mancano le serie 238 e 338.

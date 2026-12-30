@@ -174,10 +174,11 @@ void Velivolo::percorri(Palla& b, double corsa, Ambiente& a, Esito& es, int grad
                     static constexpr double POMILIO[7][2]{{-0.183, 0.36}, {0.087, 0.36}, {-0.087, 0.36}, {0.0, 0.404}, {9, 9}, {0.243, 0.354}, {0.183, 0.36}};
                     static constexpr double RE8[7][2]{{0.300, 0.301}, {0.151, 0.302}, {-0.323, 0.301}, {-0.266, 0.377}, {0.283, 0.394}, {0.060, 0.304}, {0.151, 0.399}};
                     static constexpr double SIA[7][2]{{-0.208, 0.360}, {0.0, 0.378}, {-0.119, 0.360}, {0.110, 0.360}, {9, 9}, {0.246, 0.354}, {0.187, 0.360}};
+                    static constexpr double SP3[7][2]{{-0.202, 0.353}, {0.111, 0.359}, {-0.111, 0.359}, {0.0, 0.384}, {9, 9}, {0.270, 0.340}, {0.202, 0.353}};
                     static constexpr double DFW[7][2]{{0.205, 0.364}, {0.095, 0.375}, {-0.095, 0.375}, {0.0, 0.340}, {-0.205, 0.364}, {-0.262, 0.360}, {0.262, 0.360}};
                     static constexpr double SVA[7][2]{{-0.157, 0.372}, {0.096, 0.388}, {0.000, 0.415}, {-0.081, 0.301}, {0.089, 0.294}, {0.166, 0.344}, {-0.088, 0.394}};
                     const bool gr = scheda_->grande(), camel = scheda_->fusoliera.stile == "camel";
-                    const double(*const quadro)[2] = gr ? CAPRONI : scheda_->fusoliera.stile == "sva" ? SVA : scheda_->fusoliera.stile == "dfw" ? DFW : scheda_->fusoliera.stile == "sia" ? SIA : scheda_->fusoliera.stile == "pomilio" ? POMILIO : scheda_->fusoliera.stile == "re8" ? RE8 : scheda_->fusoliera.stile == "ufag" ? UFAG : scheda_->fusoliera.stile == "aviatik" ? AVIATIK : scheda_->phonix_due() ? PHONIX_DUE : scheda_->fusoliera.stile == "phonix" ? PHONIX : scheda_->fusoliera.stile == "phonix_c" ? PHONIX_C : camel ? CAMEL : scheda_->spad13() ? SPAD13 : scheda_->motore.a_v ? SPAD : scheda_->biposto() ? (e_italiana(scheda_->nazione) ? SAML : BRANDENBURG) : scheda_->fusoliera.stile == "nieuport" ? NIEUPORT : scheda_->motore.rotativo ? HANRIOT : OEFFAG;
+                    const double(*const quadro)[2] = gr ? CAPRONI : scheda_->fusoliera.stile == "sva" ? SVA : scheda_->fusoliera.stile == "dfw" ? DFW : scheda_->fusoliera.stile == "sia" ? SIA : scheda_->fusoliera.stile == "sp3" ? SP3 : scheda_->fusoliera.stile == "pomilio" ? POMILIO : scheda_->fusoliera.stile == "re8" ? RE8 : scheda_->fusoliera.stile == "ufag" ? UFAG : scheda_->fusoliera.stile == "aviatik" ? AVIATIK : scheda_->phonix_due() ? PHONIX_DUE : scheda_->fusoliera.stile == "phonix" ? PHONIX : scheda_->fusoliera.stile == "phonix_c" ? PHONIX_C : camel ? CAMEL : scheda_->spad13() ? SPAD13 : scheda_->motore.a_v ? SPAD : scheda_->biposto() ? (e_italiana(scheda_->nazione) ? SAML : BRANDENBURG) : scheda_->fusoliera.stile == "nieuport" ? NIEUPORT : scheda_->motore.rotativo ? HANRIOT : OEFFAG;
                     fori_quadro.emplace_back(y, z);
                     for (std::size_t k = 0; k < (gr ? 13u : 7u); ++k) {
                         const auto& dove = quadro[k];
@@ -325,6 +326,18 @@ bool Velivolo::incontra(int i, Palla& b, V3 e0, V3 e1, V3 n, Ambiente& a, Esito&
             return true;
         }
         case Tipo::fusoliera: {
+            if (p.rada) {               // il traliccio: due listelli di mogano, alto e basso, e fra loro ritti sottili. Il resto è aria [S]
+                const double dz = (1 - std::abs(a0.z)) * p.semi.z;
+                const bool lungo = dz < 0.030 + b.foro() / 2;
+                if (!lungo && caso.uniforme() > 0.06) return true;
+                strato(Materia::frassino, 0.035, n), es.legno = true, segna(i, a0, b, Segno::scheggia, 0.010 + 0.5 * b.foro_lungo()), batti(Botta::Che::legno, i, p.cg + e0, dir, 1, a);
+                if (lungo) {
+                    const double k = std::min(2.5, b.foro_lungo() / 0.008);
+                    p.giunto.vivo[0] = std::max(0.05, p.giunto.vivo[0] * (1 - (1 - scheda_->fusoliera.resistenza_perforata) * k)), p.giunto.crepa[0] = std::min(1.0, p.giunto.crepa[0] + 0.12 * k);
+                    scrivi(std::string(k > 2 ? "tranciato" : "scheggiato") + " un longherone: " + p.nome);
+                } else p.sano = std::max(0.0, p.sano - 0.08), scrivi("scheggiato un ritto: " + p.nome, Evento::Peso::nota);
+                return true;
+            }
             const bool compensato = scheda_->compensato();
             const Passaggio r = compensato ? strato(Materia::compensato, 0.0030, n) : strato(Materia::tela, 0.0006, n);
             segna(i, a0, b, r.sorte != Sorte::passa ? Segno::ammacco : b.ribalta > 0.45 ? Segno::strappo : Segno::foro);
@@ -394,7 +407,7 @@ bool Velivolo::incontra(int i, Palla& b, V3 e0, V3 e1, V3 n, Ambiente& a, Esito&
             strato(Materia::ottone, 0.0030, n), strato(Materia::acqua, 0.04, n);
             motore.perdita_acqua += 0.055 * std::min(3.0, b.foro_lungo() / 0.007), segna(i, a0, b, Segno::foro), batti(Botta::Che::acqua, i, p.cg + e0, dir, 1.6, a);
             scrivi("bucato il radiatore" + suo(), Evento::Peso::grave);
-            if (!scheda_->grande() && std::abs(p.cg.y) < 0.10 && pilota.vivo) pilota.ustioni = std::min(1.0, pilota.ustioni + 0.02);
+            if (!scheda_->doppia() && std::abs(p.cg.y) < 0.10 && pilota.vivo) pilota.ustioni = std::min(1.0, pilota.ustioni + 0.02);
             return true;
         }
         case Tipo::serbatoio: {
@@ -621,9 +634,9 @@ void Velivolo::pressione(V3 centro, double kg, Ambiente& a) {
 
 // Un pezzo nostro sulla linea di tiro: la coda, i montanti, l'ala. Chi sta dietro lo sa a memoria, e lì non spara
 bool Velivolo::copre(V3 da, V3 verso, double gioco, int posto) const {
-    const int sta = !scheda_->grande() ? id.abitacolo : posto == 2 ? id.castello : id.prua;      // il tronco in cui è in piedi non gli dà noia
+    const int sta = !scheda_->doppia() ? id.abitacolo : posto == 2 ? id.castello : id.prua;      // il tronco in cui è in piedi non gli dà noia
     for (const auto& p : parti) {
-        if (!p.attiva || p.interna || p.tipo == Tipo::arma || p.tipo == Tipo::munizioni || (p.tipo == Tipo::corpo && p.posto == posto) || p.tipo == Tipo::sedile || static_cast<int>(&p - parti.data()) == sta) continue;
+        if (!p.attiva || p.interna || p.rada || p.tipo == Tipo::arma || p.tipo == Tipo::munizioni || (p.tipo == Tipo::corpo && p.posto == posto) || p.tipo == Tipo::sedile || static_cast<int>(&p - parti.data()) == sta) continue;
         const V3 r = da - p.cg, o{punto(r, p.ax), punto(r, p.ay), punto(r, p.az)}, d{punto(verso, p.ax), punto(verso, p.ay), punto(verso, p.az)};
         double t0 = 0, t1 = 12;
         const double oo[3]{o.x, o.y, o.z}, dd[3]{d.x, d.y, d.z}, ss[3]{p.semi.x + gioco, p.semi.y + gioco, p.semi.z + gioco};
@@ -644,7 +657,15 @@ void Velivolo::brandeggia(Arma& m, double dt, Ambiente& a) {
     const V3 mira = m.posto == 2 ? comandi.mira_poppa : comandi.mira;
     const double braccia = std::max(0.15, chi.forza_braccia()), svelto = 2.6 * braccia * chi.coscienza / (1 + 0.8 * std::max(0.0, std::abs(carico - 1) - 0.4)) * (1 - 0.35 * liscio(30, 55, velocita));   // rad/s: l'aria e i g pesano sulla canna [S]
     const V3 d = norma(mira) > 1e-6 ? unita(mira) : m.asse();
-    const double giro = std::atan2(d.y, d.x), alzo = std::clamp(std::asin(std::clamp(d.z, -1.0, 1.0)), -0.62, 1.30);
+    const double voluto = std::atan2(d.y, d.x), giro = m.perni.size() == 1 || (m.perni.size() == 2 && !m.sostegno && ritto <= 0.85) ? std::clamp(voluto, -2.05, 2.05) : voluto, alzo = std::clamp(std::asin(std::clamp(d.z, -1.0, 1.0)), -0.62, 1.30);      // con un treppiede solo, o da seduti, all'indietro non si va
+    if (m.porta > 0) {                 // due mani e quattordici chili, in piedi nel vento
+        if ((m.porta -= dt * braccia) > 0) return;
+        m.porta = 0, m.sostegno = 1 - m.sostegno, m.perno = m.perni[S(m.sostegno)], m.giro = m.sostegno ? PI : 0.0, m.alzo = 0.25;
+        parti[S(m.parte)].cg = m.perno, parti[S(m.parte)].giunto.pos = m.perno;
+    } else if (m.perni.size() == 2 && !m.arriva(giro) && ritto > 0.85) {
+        if (m.sostegno ? std::abs(giro) < 1.2 : true) m.porta = 2.6;
+        if (m.porta > 0 && a.cronaca) a.cronaca->scrivi(numero, std::string(nome_uomo(m.posto)) + (m.sostegno ? " riporta la mitragliatrice a prua" : " porta la mitragliatrice sul sostegno di dietro"), Evento::Peso::nota);
+    }
     m.giro = std::remainder(m.giro + std::clamp(std::remainder(giro - m.giro, 2 * PI), -svelto * dt, svelto * dt), 2 * PI);
     m.alzo += std::clamp(alzo - m.alzo, -0.8 * svelto * dt, 0.8 * svelto * dt);
     m.bocca = m.culla() + m.asse() * 0.72;
@@ -718,7 +739,7 @@ std::vector<Colpo> Velivolo::spara(double dt, Ambiente& a) {
                 if (a.cronaca) a.cronaca->scrivi(numero, "tamburo nuovo", Evento::Peso::nota);
             }
         }
-        const bool grilletto = m.mobile ? (m.posto == 2 ? comandi.fuoco_poppa : comandi.fuoco_dietro) && (m.posto != 1 || ritto > 0.85) && in_se(m.posto) && m.mani <= 0 && uomo(m.posto).forza_braccia() > 0.15 && !imbracciato(m.posto) && !(m.caricatore > 0 && m.dentro <= 0) : comandi.fuoco && comandabile() && pilota.forza_braccia() >= 0.15 && !(m.cambio > 0 && (m.dentro <= 0 || m.mani > 0));
+        const bool grilletto = m.mobile ? (m.posto == 2 ? comandi.fuoco_poppa : comandi.fuoco_dietro) && (m.posto != 1 || ritto > 0.85) && in_se(m.posto) && m.mani <= 0 && m.porta <= 0 && uomo(m.posto).forza_braccia() > 0.15 && !imbracciato(m.posto) && !(m.caricatore > 0 && m.dentro <= 0) : comandi.fuoco && comandabile() && pilota.forza_braccia() >= 0.15 && !(m.cambio > 0 && (m.dentro <= 0 || m.mani > 0));
         m.coperta = false;
         if (!grilletto || m.inceppata || m.colpi <= 0 || !parti[S(m.parte)].attiva) continue;
         if (m.mobile && (m.coperta = copre(m.bocca, m.asse(), 0.10, m.posto))) continue;   // davanti c'è roba nostra: il dito si ferma
