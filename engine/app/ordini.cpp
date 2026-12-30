@@ -22,7 +22,7 @@ namespace {
 std::size_t S(int i) { return static_cast<std::size_t>(i); }
 constexpr Rettangolo FOGLIO_CARTA{12, 10, 566, 408}, CARTA{22, 20, 546, 388}, FOGLIO{592, 12, 356, 516}, FOTO{366, 392, 212, 136}, CARTELLINO{12, 426, 342, 106};
 constexpr int PRIMA = FOGLIO.y + 101, PASSO_VOCI = 15;       // le voci da riempire
-const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III (Oef.)", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik (Berg) D.I", "UFAG C.I", "SPAD S.VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD S.XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5", "Albatros D.V", "DFW C.V"};
+const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III (Oef.)", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik (Berg) D.I", "UFAG C.I", "SPAD S.VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD S.XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5", "Albatros D.V", "DFW C.V", "SIA 7B"};
 static_assert(std::size(AEREO) == AEREI_IN_VOLO);
 static_assert(std::size(AEREO) == static_cast<std::size_t>(AEREI_IN_VOLO));
 const char* const TEMPO[]{"sempre sereno", "gelo, foschia", "tramontana", "pioggia, nubi basse", "afa", "quello del giorno"};
@@ -46,7 +46,8 @@ const char* const NOTA[]{"Un posto. Il rotativo lo fa virare stretto a destra; p
                          "Due posti. Stabile, lento, ostinato. Non fidatevi della planata: sotto i cento all'ora cade, e il serbatoio sta contro il motore.",
                          "Un posto. Lontano e in fretta: tre ore d'aria, le fotografie le fa da sé. Se vi attaccano non girate: manetta, e via diritto.",
                          "Un posto, della Jasta. Pesante e lento a girare, ma picchia e spara forte. Oltre i 270 l'ala bassa trema: rallentate, o si stacca.",
-                         "Due posti, della Flieger-Abteilung. Docile e svelto a girare per la sua mole. Un artiglio sotto l'asse lo ferma sul prato."};
+                         "Due posti, della Flieger-Abteilung. Docile e svelto a girare per la sua mole. Un artiglio sotto l'asse lo ferma sul prato.",
+                         "Due posti. Veloce, sale bene, ma il cofano copre la vista. E le ali, tutte insieme, si staccano dalla fusoliera: mai strappare."};
 static_assert(std::size(NOTA) == std::size(AEREO));
 void testo(Tela& t, const Carattere& c, int x, int y, const std::string& s, std::uint8_t col, Allinea a = Allinea::sinistra) { c.disegna(t, x, y, s, col, a); }
 std::string piana(std::string s) {   // il carattere piccolo non ha l'accento circonflesso
@@ -166,7 +167,7 @@ bool Ordini::clicca(int x, int y) {
 void Ordini::avanza(double dt) {
     vero_ += dt;
     std::size_t tutto = 0;
-    for (const auto& r : foglio()) tutto += r.size();
+    for (const auto& r : corpo().righe) tutto += r.size();
     battuto_ = std::min(battuto_ + dt * 150, static_cast<double>(tutto));
     if (battuto_ < static_cast<double>(tutto) && battuto_ - sentito_ > 10) sentito_ = battuto_, rumore(Specie::tasto, 0.16, 520);   // l'attendente batte svelto
     suono_.t = vero_, suono_.impulsi.swap(rumori_), rumori_.clear(), suono_.soffi.clear();
@@ -174,11 +175,36 @@ void Ordini::avanza(double dt) {
 }
 
 // Quello che c'è scritto a macchina, riga per riga
-std::vector<std::string> Ordini::foglio() const {
+// Il bollettino e il comando occupano quello che occupano; l'ordine si stringe finché sta sopra la firma: prima l'interlinea, poi il carattere
+Ordini::Corpo Ordini::corpo() const {
+    constexpr int LARGO = FOGLIO.w - 40, FIRMA = FOGLIO.y + FOGLIO.h - 78;
+    Corpo c;
+    std::string cielo = o_.tempo == DEL_GIORNO ? Clima::piave().bollettino(o_.giorno) : "";       // il bollettino: che tempo farà, e com'è il fiume
+    if (o_.al_buio()) {                // e di notte la luna: quando sorge, con l'orologio di chi vola
+        std::string l = luna_a_parole(o_.solare() < 12 ? o_.giorno - 1 : o_.giorno, o_.ora - o_.solare());
+        l[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(l[0])));
+        cielo += (cielo.empty() ? "" : " ") + l + ".";
+    }
+    if (!cielo.empty()) c.cielo = a_capo(piccolo_, cielo, LARGO);
+    if (c.cielo.size() > 4) c.cielo.resize(4);
+    if (const Disegno* w = com_e_del_ == o_.giorno ? vuole(o_.aereo) : nullptr) c.comando = a_capo(piccolo_, o_.voluto ? o_.perche : "Il comando: " + w->perche, LARGO);      // che cosa vuole il comando, e se è per questo che si parte
+    if (c.comando.size() > 2) c.comando.resize(2);
+    c.y = PRIMA + VOCI * PASSO_VOCI + 6;
+    const int da = c.y + 10 * static_cast<int>(c.cielo.size() + c.comando.size()) + (c.cielo.empty() ? 4 : 3);
+    struct Modo { const Carattere* con; int passo; };
+    for (const Modo m : {Modo{&macchina_, 13}, Modo{&macchina_, 12}, Modo{&macchina_, 11}, Modo{&piccolo_, 10}}) {
+        c.con = m.con, c.passo = m.passo, c.righe = foglio(*m.con), c.resta = FIRMA - da + (m.passo - 10);
+        for (const auto& q : c.righe) c.resta -= q.empty() ? 5 : m.passo;
+        if (c.resta >= 0) break;
+    }
+    return c;
+}
+
+std::vector<std::string> Ordini::foglio(const Carattere& con) const {
     std::vector<std::string> r;
     std::string tutto;
     for (const auto& q : o_.testo) tutto += (tutto.empty() ? "" : " ") + q;
-    for (auto& q : a_capo(macchina_, tutto, FOGLIO.w - 40)) r.push_back(q);
+    for (auto& q : a_capo(con, tutto, FOGLIO.w - 40)) r.push_back(q);
     r.push_back("");
     V3 p{Teatro::piave().campi.front().x, Teatro::piave().campi.front().y, 0};
     for (const auto& c : Teatro::piave().campi) if (c.nome == o_.casa) p = {c.x, c.y, 0};
@@ -197,10 +223,10 @@ std::vector<std::string> Ordini::foglio() const {
         if (q.nastri != 100) che += (che.empty() ? "" : ", ") + f("nastri al %.0f%%", q.nastri);
         if (q.miscela != Allestimento::Nastro::regola) che += (che.empty() ? "" : ", ") + std::string(nome_di(q.miscela));
         if (q.razzi) che += (che.empty() ? "" : ", ") + f("%.0f razzi Le Prieur sui montanti", q.razzi);
-        for (auto& w : a_capo(macchina_, "Caricato a vostro modo" + (che.empty() ? "." : ": " + che + "."), FOGLIO.w - 40)) r.push_back(w);
+        for (auto& w : a_capo(con, "Caricato a vostro modo" + (che.empty() ? "." : ": " + che + "."), FOGLIO.w - 40)) r.push_back(w);
     }
     if (o_.compito == Compito::pallone && o_.allestimento.miscela == Allestimento::Nastro::regola) r.push_back("Nastro: incendiarie e traccianti.");
-    if (o_.compito == Compito::ponte || ((aereo_biposto(o_.aereo) || aereo_britannico(o_.aereo) || aereo_solitario(o_.aereo)) && (o_.compito == Compito::colonna || o_.compito == Compito::campo || o_.compito == Compito::bombardamento))) for (auto& q : a_capo(macchina_, o_.carico < 0 ? "Senza bombe." : "Bombe: " + carichi_di(o_.aereo)[S(o_.carico)].nome + ".", FOGLIO.w - 40)) r.push_back(q);
+    if (o_.compito == Compito::ponte || ((aereo_biposto(o_.aereo) || aereo_britannico(o_.aereo) || aereo_solitario(o_.aereo)) && (o_.compito == Compito::colonna || o_.compito == Compito::campo || o_.compito == Compito::bombardamento))) for (auto& q : a_capo(con, o_.carico < 0 ? "Senza bombe." : "Bombe: " + carichi_di(o_.aereo)[S(o_.carico)].nome + ".", FOGLIO.w - 40)) r.push_back(q);
     if (o_.compito == Compito::fotografie) r.push_back("Carico: macchina fotografica, 12 lastre.");
     if (o_.compito == Compito::artiglieria) r.push_back("Carico: apparecchio radiotelegrafico.");
     if (o_.compito == Compito::agente) r.push_back("Al posto dell'osservatore, un passeggero.");
@@ -315,24 +341,18 @@ void Ordini::disegna(Tela& t) {
             for (int j = 0; j < 5; ++j) t.linea_verticale(vx - 9 + j, ry + 4 - j, ry + 4 + j, ROSSO.in(3)), t.linea_verticale(x1 + 1 - j, ry + 4 - j, ry + 4 + j, ROSSO.in(3));
     }
     y = PRIMA + VOCI * PASSO_VOCI + 5;
-    t.linea_orizzontale(x0, x1, y - 4, grigio), y += 1;
-    std::string cielo = o_.tempo == DEL_GIORNO ? Clima::piave().bollettino(o_.giorno) : "";       // il bollettino: che tempo farà, e com'è il fiume
-    if (o_.al_buio()) {                // e di notte la luna: quando sorge, con l'orologio di chi vola
-        std::string l = luna_a_parole(o_.solare() < 12 ? o_.giorno - 1 : o_.giorno, o_.ora - o_.solare());
-        l[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(l[0])));
-        cielo += (cielo.empty() ? "" : " ") + l + ".";
-    }
-    int riga = 0;
-    if (!cielo.empty()) for (const auto& q : a_capo(piccolo_, cielo, x1 - x0)) if (riga++ < 4) testo(t, piccolo_, x0, y, piana(q), CIELO.in(1)), y += 10;
-    if (const Disegno* w = com_e_del_ == o_.giorno ? vuole(a) : nullptr)      // che cosa vuole il comando, e se è per questo che si parte
-        for (int k = 0; const auto& q : a_capo(piccolo_, o_.voluto ? o_.perche : "Il comando: " + w->perche, x1 - x0)) if (k++ < 2) testo(t, piccolo_, x0, y, q, o_.voluto ? ROSSO.in(2) : CUOIO.in(1)), y += 10;
-    y += riga ? 3 : 4;
+    t.linea_orizzontale(x0, x1, y - 4, grigio);
+    const Corpo c = corpo();
+    y = c.y;
+    for (const auto& q : c.cielo) testo(t, piccolo_, x0, y, piana(q), CIELO.in(1)), y += 10;
+    for (const auto& q : c.comando) testo(t, piccolo_, x0, y, q, o_.voluto ? ROSSO.in(2) : CUOIO.in(1)), y += 10;
+    y += c.cielo.empty() ? 4 : 3;
     double resta = battuto_;
-    for (const auto& q : foglio()) {
+    for (const auto& q : c.righe) {
         if (resta <= 0) break;
         std::size_t n = std::min(q.size(), static_cast<std::size_t>(resta));
         while (n > 0 && n < q.size() && (static_cast<unsigned char>(q[n]) & 0xC0) == 0x80) --n;
-        testo(t, macchina_, x0, y, q.substr(0, n), ink), resta -= static_cast<double>(q.size()), y += q.empty() ? 5 : 13;
+        testo(t, *c.con, x0, y, q.substr(0, n), ink), resta -= static_cast<double>(q.size()), y += q.empty() ? 5 : c.passo;
     }
     // la firma del comandante, sempre la stessa, sempre illeggibile
     const int fy = FOGLIO.y + FOGLIO.h - 62;

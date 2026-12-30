@@ -6,6 +6,7 @@
 #include <memory>
 #include <vector>
 
+#include "nucleo/percorso.hpp"
 #include "nucleo/linea.hpp"
 #include "nucleo/bersagli.hpp"
 #include "nucleo/campagna.hpp"
@@ -26,6 +27,8 @@
 namespace kots {
 
 inline constexpr double PASSO = 1.0 / 480.0;
+
+constexpr int DA_BLINDATA = -5;           // Traccia::tiratore di chi spara da un'autoblindo
 
 struct Traccia {               // un proiettile in volo, per chi disegna
     Colpo c;
@@ -61,6 +64,10 @@ struct Drappello {             // uomini in marcia su due file, ai lati della st
     std::vector<int> uomini;
     V3 da, a;
     double avanti = 0, passo = 1.35, distanza = 1.9, larghezza = 3.4;
+    Percorso via;                  // la strada da seguire; vuota: dritti da `da` ad `a`
+    double lungo() const { return via.vuoto() ? norma(a - da) : via.lungo(); }
+    double metri(V3 p) const { return via.vuoto() ? punto(p - da, unita(a - da)) : via.metri(p); }
+    V3 posto(double s, V3& dir) const { if (!via.vuoto()) return via.a(s, &dir); dir = unita(a - da); return da + dir * s; }
 };
 
 class Scena {
@@ -209,6 +216,8 @@ public:
     int metti_uomo(Uomo u, V3 suolo, double prua);
     void equipaggia(int mezzo, bool truppa = true);        // un uomo per ogni posto
     int schiera(Divisa d, int quanti, V3 da, V3 a, std::uint64_t seme);   // un drappello in marcia
+    int schiera(Divisa d, int quanti, Percorso via, std::uint64_t seme);  // idem, lungo una strada
+    void manda(int mezzo, const Percorso& via, double velocita);          // chi guida segue la strada fino in fondo
     int metti_pallone(Pallone p);
     int metti_ponte(Ponte p);
     int metti_nido(V3 dove, bool nostro, double prua, std::uint64_t seme);
@@ -221,6 +230,7 @@ private:
     void urti(std::vector<Velivolo>& nuovi);   // urti.cpp
     double scontro_ = -1e9, ramo_ = -1e9;
     void serve_nidi(double dt);        // bersagli.cpp
+    void serve_blindate(double dt);    // blindata.cpp
     void volano_i_razzi();             // razzi.cpp
     void addosso_ai_palloni(double dt);
     void cose(double dt);

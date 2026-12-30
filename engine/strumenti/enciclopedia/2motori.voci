@@ -101,7 +101,8 @@ V: foto | fiat_a12bis.bmp 0.35 | «L'Année Aéronautique», 1921, Gallica · pu
 V: aereo | saml_s2 | moto | Il Fiat a terra, prima al minimo e poi su di giri.
 V: danno | saml_s2 | acqua | Il radiatore a cassetta sta di fronte all'aria e ai colpi.
 V: aereo | pomilio_pe | motore | Sul Pomilio PE c'è il fratello minore, l'A.12 da 260 cavalli, chiuso nel cofano.
-R: saml_s2 pomilio_pe liquidi
+V: aereo | sia7b | motore | Lo stesso A.12 da 260 cavalli nel cofano del SIA 7B.
+R: saml_s2 pomilio_pe sia7b liquidi
 F: a12 a12b saml
 # 
 Più di tre litri e mezzo per cilindro. La Fiat ne costruì oltre tredicimila, e finì su aerei italiani, francesi e britannici.

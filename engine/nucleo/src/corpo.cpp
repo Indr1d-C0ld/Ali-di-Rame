@@ -27,6 +27,10 @@ double Pilota::forza_gamba(int lato) const {
 }
 
 const char* gravita(double J) { return J > 380 ? "ferita grave" : J > 140 ? "ferita" : "ferita leggera"; }
+const char* gravita(double J, const Pilota& u) {
+    const double perde = u.lesioni.empty() ? 0.0 : static_cast<double>(u.lesioni.back().flusso);      // a 0,008 litri al secondo si sviene in quattro o cinque minuti
+    return perde > 0.008 ? "ferita grave" : perde > 0.003 && J <= 140 ? "ferita" : gravita(J);
+}
 
 const char* ferisci(Pilota& u, Membro m, int lato, double J, Casuale& c) {
     const double g = std::clamp(J / 600.0, 0.15, 1.4), x = c.uniforme();   // gravità
@@ -94,7 +98,7 @@ double Velivolo::trafitto(int parte, Palla& b, V3 entra, Ambiente& a) {
     b.p = prima;
     if (!t.preso) return -1;
     if (!u.presente || !u.vivo) return t.ceduta;
-    if (a.cronaca) a.cronaca->scrivi(numero, std::string(t.striscio ? "ferita leggera" : gravita(t.ceduta)) + (p.posto ? ": " : " del pilota: ") + p.nome + (t.peggio != -1 ? ", " + racconta(t, p.membro, p.lato) : ""), Evento::Peso::grave);
+    if (a.cronaca) a.cronaca->scrivi(numero, std::string(t.striscio ? "ferita leggera" : gravita(t.ceduta, u)) + (p.posto ? ": " : " del pilota: ") + p.nome + (t.peggio != -1 ? ", " + racconta(t, p.membro, p.lato) : ""), Evento::Peso::grave);
     if (t.fine) {
         u.vivo = false, u.coscienza = 0, u.causa = t.fine;
         if (a.cronaca) a.cronaca->scrivi(numero, std::string(nome_uomo(p.posto)) + " è morto: " + t.fine, Evento::Peso::fine);

@@ -34,7 +34,7 @@ viste = [
   { tipo = "grafico", che = "salita", testo = "Tempi di salita. Più la curva è ripida, più l'aereo sale." },
   { tipo = "grafico", che = "quote", testo = "Fin dove arrivano gli aerei, i palloni e i cannoni." },
 ]
-vedi = ["nieuport11", "pomilio_pe", "re8", "sva5", "albatros_d5", "dfw_c5", "phonix_d2", "hanriot_hd1", "spad7", "spad13", "sopwith_camel", "albatros_d3_oef153", "aviatik_d1", "phonix_d1", "saml_s2", "brandenburg_c1", "ufag_c1", "phonix_c1", "caproni_ca3", "duello"]
+vedi = ["nieuport11", "pomilio_pe", "sia7b", "re8", "sva5", "albatros_d5", "dfw_c5", "phonix_d2", "hanriot_hd1", "spad7", "spad13", "sopwith_camel", "albatros_d3_oef153", "aviatik_d1", "phonix_d1", "saml_s2", "brandenburg_c1", "ufag_c1", "phonix_c1", "caproni_ca3", "duello"]
 fonti = [
   "Wikipedia, Hanriot HD.1: en.wikipedia.org/wiki/Hanriot_HD.1",
   "Their Flying Machines, SPAD S.VII (Davilla; Flight; Sheps; Shavrov): flyingmachines.ru, Craft25466",
@@ -109,6 +109,12 @@ Il biposto è lento, ma ha gli occhi e un'arma dalla parte della coda. Il posto 
 titolo = "L'UFAG, che biposto sembra appena"
 testo = """
 Centonovanta all'ora: quanto un caccia. Da dietro, alla stessa quota, l'Hanriot non lo riprende. Va aspettato più in alto e di lato, sulla strada di casa. Più in alto dei quattromila il suo osservatore ha altro da fare che mirare.
+"""
+
+[[sezioni]]
+titolo = "SIA e Pomilio, due modi di correre"
+testo = """
+Hanno lo stesso motore e quasi la stessa velocità. Il SIA sale un po' meglio; il Pomilio corre un po' di più, e le ali reggono di più. Nessuno dei due va strappato in fondo a una picchiata, e il SIA meno dell'altro.
 """
 
 [[sezioni]]

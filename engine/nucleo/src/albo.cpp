@@ -169,6 +169,7 @@ Schieramento Schieramento::carica(const std::string& cartella) {
         coppie(t, "campi", [&](int g, const std::string& c, const toml::array&) { q.campi.push_back({g, s.luogo(c)}); });
         coppie(t, "aerei", [&](int g, const std::string& c, const toml::array&) { q.tipi.push_back({g, s.tipo(c)}); });
         coppie(t, "misti", [&](int g, const std::string& c, const toml::array& a) { q.misti.push_back({g, s.tipo(c), a.size() > 2 ? a[2].value_or(0.3) : 0.3}); });
+        coppie(t, "fermo", [&](int g, const std::string& c, const toml::array& a) { q.fermi.push_back({g, data_da(c), a.size() > 2 ? a.get(2)->value_or(std::string()) : std::string()}); });
         coppie(t, "comando", [&](int g, const std::string& c, const toml::array&) { q.comando.push_back({g, c}); });
         for (const auto& c : q.campi) if (c.quale < 0) throw std::runtime_error("reparti: " + q.sigla + " sta su un campo sconosciuto");
         for (const auto& c : q.misti) if (c.quale < 0) throw std::runtime_error("reparti: " + q.sigla + " vola anche su un tipo sconosciuto");

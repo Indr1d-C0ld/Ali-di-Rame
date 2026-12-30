@@ -54,6 +54,7 @@ struct Teatro {
     void in_geo(V3 p, double& lat, double& lon) const;
     Qui qui(double x, double y) const;
     Terreno terreno(double x, double y) const;       // per le ruote e per chi cade
+    Terreno terreno(double x, double y, const Qui& q) const;      // quando si sa già che cosa c'è lì
     // Il letto del fiume, uno solo per la vista, la carta e le ruote. riva: distanza dalla riva vera, mossa; canale: quanto si è lontani dal filo della corrente (sotto 1 è acqua)
     static double riva(const Qui& q, double x, double y);
     static double canale(const Qui& q);
@@ -74,7 +75,11 @@ private:
 class SuoloTeatro : public Suolo {
 public:
     explicit SuoloTeatro(const Teatro& t) : t_(t), r_(Rilievo::piave()) {}
-    PuntoSuolo in(double x, double y) const override { return {r_.quota(x, y), r_.normale(x, y), t_.terreno(x, y)}; }
+    PuntoSuolo in(double x, double y) const override {
+        const auto q = t_.qui(x, y);
+        const Terreno t = t_.terreno(x, y, q);
+        return {r_.quota(x, y), r_.normale(x, y), t, q.strada < 3.4 && t != Terreno::acqua};
+    }
 private:
     const Teatro& t_;
     const Rilievo& r_;

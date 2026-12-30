@@ -272,6 +272,10 @@ Volo::Sito Volo::schiera_campo(bool it, V3 o, int bersaglio, std::uint64_t seme)
             m.velocita_voluta = 1.42, m.meta = o + V3{1200, 0, 0}, m.ha_meta = true;
             if (i == 0) s.camion = k;
         }
+    if (it) {                                   // e davanti a tutti un'autoblindo
+        const int k = z_->metti_mezzo(mezzo("lancia_1zm", seme + 3), o + V3{52, 0, 0}, 0);
+        z_->equipaggia(k), z_->mezzi[S(k)].velocita_voluta = 1.42, z_->mezzi[S(k)].meta = o + V3{1200, 0, 0}, z_->mezzi[S(k)].ha_meta = true;
+    }
     std::vector<int> pezzi;
     for (int i = 0; i < 2; ++i) {
         const int k = z_->metti_mezzo(mezzo(it ? "autocannone_75_27_ck" : "cannone_8cm_m5_8", seme + 7 + static_cast<std::uint64_t>(i)), o + V3{34.0 + 26 * i, 24.0 + 5 * i, 0}, it ? 0.25 * (i ? 1 : -1) : 2.4);

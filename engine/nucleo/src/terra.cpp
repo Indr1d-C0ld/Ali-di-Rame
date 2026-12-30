@@ -13,7 +13,13 @@ constexpr int GIRO_UOMINI = 8;   // 60 volte al secondo bastano per le ossa
 int Scena::metti_mezzo(Mezzo m, V3 suolo_, double prua) {
     sgombra(suolo_, suolo_, 5.5);
     m.numero = 1001 + static_cast<int>(mezzi.size());
-    m.metti({suolo_.x, suolo_.y, terra(suolo_.x, suolo_.y)}, prua), m.italiano_ = e_italiana(m.scheda().nazione), m.fermo = false;
+    const V3 av{std::cos(prua), std::sin(prua), 0}, si{-av.y, av.x, 0};      // su un pendio si sta inclinati come il pendio, non in bolla con una ruota sottoterra
+    const double lp = m.scheda().misure.passo / 2, lc = 0.75;
+    auto h = [&](V3 d) { return terra(suolo_.x + d.x, suolo_.y + d.y); };
+    const double a0 = h(av * lp), a1 = h(av * -lp), b0 = h(si * lc), b1 = h(si * -lc);
+    const bool pari = m.scheda().fisso || (std::abs(a0 - a1) < 0.02 && std::abs(b0 - b1) < 0.02);
+    m.metti({suolo_.x, suolo_.y, pari ? terra(suolo_.x, suolo_.y) : (a0 + a1 + b0 + b1) / 4}, prua, pari ? V3{0, 0, 1} : unita(vett(av * (2 * lp) + V3{0, 0, a0 - a1}, si * (2 * lc) + V3{0, 0, b0 - b1})));
+    m.italiano_ = e_italiana(m.scheda().nazione), m.fermo = false;
     mezzi.push_back(std::move(m));
     return static_cast<int>(mezzi.size()) - 1;
 }
@@ -30,10 +36,10 @@ void Scena::equipaggia(int k, bool truppa) {
     for (std::size_t i = 0; i < m.posti.size(); ++i) {
         auto& p = m.posti[i];
         if (p.uomo >= 0 || (p.ruolo == Ruolo::truppa && !truppa)) continue;
-        const Divisa d = p.ruolo == Ruolo::truppa ? (it ? Divisa::fante_it : Divisa::fante_au) : p.ruolo <= Ruolo::passeggero ? Divisa::autiere_it : it ? Divisa::artigliere_it : Divisa::artigliere_au;
+        const Divisa d = m.blindata() ? Divisa::autiere_it : p.ruolo == Ruolo::truppa ? (it ? Divisa::fante_it : Divisa::fante_au) : p.ruolo <= Ruolo::passeggero ? Divisa::autiere_it : it ? Divisa::artigliere_it : Divisa::artigliere_au;
         const int u = metti_uomo(Uomo(d, m.seme * 1000 + i * 17 + 5), m.sede_moto(Moto::telaio).mondo(p.dove), m.prua());
         uomini[S(u)].mezzo = k, uomini[S(u)].posto = static_cast<int>(i), p.uomo = u;
-        if (p.ruolo <= Ruolo::passeggero) uomini[S(u)].elmetto = false;
+        if (p.ruolo <= Ruolo::passeggero || m.blindata()) uomini[S(u)].elmetto = false;
     }
     for (int g = 0; g < 2; ++g) {   // il primo giro dà i posti, il secondo compone le figure
         m.servizio(uomini, 0, {}, false);
@@ -54,6 +60,15 @@ int Scena::schiera(Divisa d, int quanti, V3 da, V3 a, std::uint64_t seme) {
     }
     drappelli.push_back(std::move(r));
     return static_cast<int>(drappelli.size()) - 1;
+}
+int Scena::schiera(Divisa d, int quanti, Percorso via, std::uint64_t seme) {
+    const int i = schiera(d, quanti, via.n[0], via.n[1], seme);
+    drappelli[S(i)].a = via.n.back(), drappelli[S(i)].via = std::move(via);
+    return i;
+}
+void Scena::manda(int k, const Percorso& via, double velocita) {
+    auto& m = mezzi[S(k)];
+    m.velocita_voluta = velocita, m.meta = via.n[1], m.ha_meta = true, m.dopo.assign(via.n.begin() + 2, via.n.end());
 }
 
 double Scena::per_terra(V3 p) const {
@@ -119,6 +134,7 @@ bool Scena::attraversa(Traccia& c, double corsa) {
             const bool vivo = u.corpo.vivo;
             if (u.colpisci(k, corsa + 2.0, amb) > 0) {   // tutto il corpo in una volta
                 if (nostro) raggi.colpo(t, u, c.c, ferite, vivo);
+                if (ferite == 0 && c.tiratore == DA_BLINDATA) u.dalla_blindata = true;
                 spruzza(u, ferite, dir);
                 c.uomo = w.uomo;
                 c.c.v = k.v;
@@ -200,7 +216,8 @@ void Scena::terra() {
             if (norma(m.pos - b.p) < 45 * std::cbrt(b.kg) + m.raggio()) m.pressione(b.p, b.kg, amb, botti);
         for (auto& u : uomini) {
             const double d = norma(u.centro() - b.p);
-            if (d < 60 * std::cbrt(b.kg)) u.onda(b.p, sovrapressione(d, b.kg), b.kg, amb), u.paura = std::max(u.paura, 1 - d / 80), u.allarme = std::max(u.allarme, 6.0);
+            const double chiuso = u.mezzo >= 0 && mezzi[S(u.mezzo)].blindata() && d > 1.5 ? 0.15 : 1.0;      // dietro sei millimetri di ferro l'onda arriva smorzata [S]
+            if (d < 60 * std::cbrt(b.kg)) u.onda(b.p, chiuso * sovrapressione(d, b.kg), b.kg, amb), u.paura = std::max(u.paura, 1 - d / 80), u.allarme = std::max(u.allarme, 6.0);
         }
         for (auto& v : corpi)
             if (norma(v.pos - b.p) < std::max(40.0, 16 * std::cbrt(b.kg))) v.pressione(b.p, b.kg, amb);
@@ -253,7 +270,7 @@ void Scena::terra() {
                 const V3 r = m.meta - m.pos;
                 const double err = std::remainder(std::atan2(r.y, r.x) - m.prua(), 2 * PI);
                 m.sterzo_voluto = std::clamp(err * 1.6, -0.55, 0.55);
-                if (std::hypot(r.x, r.y) < 6) m.ha_meta = false;
+                if (std::hypot(r.x, r.y) < 6) { if (m.dopo.empty()) m.ha_meta = false; else m.meta = m.dopo.front(), m.dopo.erase(m.dopo.begin()); }
             }
         }
         m.servizio(uomini, dt, occhio_a[im], paura);
@@ -319,10 +336,9 @@ void Scena::pensa() {
         int n = 0;
         for (int i : d.uomini)
             if (const auto& u = uomini[S(i)]; u.abile() && u.cammina_bene() && u.soccorso < 0) {
-                const V3 dir = unita(d.a - d.da);
-                indietro += d.avanti - (i ? 0.0 : 0.0) - (u.fila / 2) * d.distanza - (u.fila % 2) * 0.7 - punto(u.pos - d.da, dir), ++n;
+                indietro += d.avanti - (u.fila / 2) * d.distanza - (u.fila % 2) * 0.7 - d.metri(u.pos), ++n;
             }
-        if (n > 0 && indietro / n < 2.2 && d.avanti < norma(d.a - d.da)) d.avanti += d.passo * DT;
+        if (n > 0 && indietro / n < 2.2 && d.avanti < d.lungo()) d.avanti += d.passo * DT;
     }
     for (std::size_t i = 0; i < uomini.size(); ++i) {
         auto& u = uomini[i];
@@ -358,7 +374,7 @@ void Scena::pensa() {
         if (u.allarme > 0 && u.soccorso < 0 && u.fare != Fare::supino) {   // fuori dalla strada, a terra; qualcuno spara
             if (!u.riparato) {
                 V3 asse{1, 0, 0};
-                if (u.drappello >= 0) asse = unita(drappelli[S(u.drappello)].a - drappelli[S(u.drappello)].da);
+                if (u.drappello >= 0) { const auto& r = drappelli[S(u.drappello)]; r.posto(r.metri(u.pos), asse); }
                 double lato = u.fila % 2 ? -1 : 1;
                 if (u.drappello < 0)
                     for (const auto& m : mezzi)
@@ -416,12 +432,12 @@ void Scena::pensa() {
         }
         if (u.drappello >= 0) {
             const auto& r = drappelli[S(u.drappello)];
-            const V3 dir = unita(r.a - r.da), si{-dir.y, dir.x, 0};
-            const double mio = r.avanti - (u.fila / 2) * r.distanza - (u.fila % 2) * 0.7, qui = punto(u.pos - r.da, dir), manca = mio - qui;
-            const V3 posto = r.da + dir * mio + si * ((u.fila % 2 ? -0.5 : 0.5) * r.larghezza), sto = u.pos;
+            const double mio = r.avanti - (u.fila / 2) * r.distanza - (u.fila % 2) * 0.7, qui = r.metri(u.pos), manca = mio - qui;
+            V3 dir;
+            const V3 asse = r.posto(mio, dir), si{-dir.y, dir.x, 0}, posto = asse + si * ((u.fila % 2 ? -0.5 : 0.5) * r.larghezza), sto = u.pos;
             const double fuori = std::hypot(posto.x - sto.x, posto.y - sto.y);
-            if (r.avanti >= norma(r.a - r.da) && fuori < 0.6) u.ha_meta = false;
-            else if (manca > -1.5) u.meta = posto + dir * (r.avanti < norma(r.a - r.da) ? 2.6 : 0.0), u.ha_meta = true, u.passo_voluto = std::clamp(r.passo + 0.30 * manca, 0.7, fuori > 9 ? 2.9 : 2.0);
+            if (r.avanti >= r.lungo() && fuori < 0.6) u.ha_meta = false;
+            else if (manca > -1.5) u.meta = posto + dir * (r.avanti < r.lungo() ? 2.6 : 0.0), u.ha_meta = true, u.passo_voluto = std::clamp(r.passo + 0.30 * manca, 0.7, fuori > 9 ? 2.9 : 2.0);
             else u.ha_meta = false;
             if (u.fare == Fare::a_terra || u.fare == Fare::spara) u.imposta(Fare::fermo, 0.8);
         } else if (u.fare == Fare::a_terra || u.fare == Fare::spara) u.imposta(Fare::fermo, 0.8);

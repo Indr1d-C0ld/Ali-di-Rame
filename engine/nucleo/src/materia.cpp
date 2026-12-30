@@ -25,6 +25,7 @@ constexpr std::array<Sostanza, N> SOSTANZE{{
     {"olio", 950, 0.4e6, 0.30, false, false},
     {"acqua", 1000, 0.0, 0.20, false, false},
     {"terra", 1500, 22.9e6, 0.20, false, false},            // [C] da F13
+    {"acciaio al cromo-nichel", 7850, 9.5e9, 1.0, true, false},     // [C] sei millimetri tengono la palla di fucile a cento metri, non quella col nucleo d'acciaio: dossier 55, §2
 }};
 
 struct Freno { double a, k; };     // v² + a, e quanto cala per metro

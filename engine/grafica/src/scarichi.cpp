@@ -49,7 +49,7 @@ std::vector<Bocca> scarichi_di(const Velivolo& v) {
     } else if (s.fusoliera.stile == "phonix_c") {  // sei tromboncini, in fuori
         const double passo = (x1 - x0) / (d.cilindri - 1);
         for (int i = 0; i < d.cilindri; ++i) b.push_back({{x1 - passo * i - 0.145, 0.515, 0.68 - 0.11 - 0.023}, unita(V3{-0.36, 0.92, -0.16}), 0.050, 0});
-    } else if (s.fusoliera.stile == "pomilio") {   // sei coppie corte, a destra, dalla spalla del cofano
+    } else if (s.fusoliera.stile == "pomilio" || s.fusoliera.stile == "sia") {   // sei coppie corte, a destra, dalla spalla del cofano
         const double passo = (x1 - x0) / (d.cilindri - 1);
         for (int i = 0; i < d.cilindri; ++i) b.push_back({{x1 - passo * i - 0.02, -0.42, 0.575}, unita(V3{-0.30, -0.95, 0}), 0.036, 0});
     } else if (s.fusoliera.stile == "sva") {       // sei, a destra, a filo del cofano

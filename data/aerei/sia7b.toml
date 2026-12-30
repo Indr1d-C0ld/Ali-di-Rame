@@ -1,0 +1,264 @@
+# SIA 7B1, ricognitore italiano della Fiat. Fonti e misure: docs/ricerca/54_sia7b.md
+# [F] fonte, [M] misurato su un disegno, [C] calcolato, [S] stima nostra. Le quote delle ali vengono da un rilievo austro-ungarico di un aereo catturato.
+# L'origine è sull'asse dell'elica, al 35% della corda
+nome = "SIA 7B"
+sigla = "SIA"
+nazione = "italia"
+
+[storia]
+vmax_kmh = 187.0                          # a terra, prova americana [F]; altre fonti da 175 a 200
+salita = [[1000.0, 225.0], [2000.0, 500.0], [3000.0, 840.0]]   # 3'45", 8'20", 14' [F]
+tangenza = 5900.0                         # [S]: a 5000 arriva in 31' [F]; i 6750-7000 di altre tabelle sono il primato, con l'aereo alleggerito
+
+[masse]                                   # vuoto con l'acqua 1069 kg, carico 1568 [F]; la divisione fra i pezzi è [S]
+motore = 429.0                            # a secco 415 [F]
+elica = 29.0
+cofano = 48.0                             # col radiatore
+castello = 45.0
+fusoliera = 118.0                         # compensato su quattro correnti [F]
+ala_superiore = 102.0
+ala_inferiore = 92.0
+montanti = 20.0                           # tubi d'acciaio ovali [F]
+cavi = 12.0
+cabane = 10.0
+impennaggi = 25.0
+carrello = 62.0
+pattino = 4.0
+serbatoi = 28.0
+comandi = 17.0
+pilota = 80.0
+osservatore = 80.0
+arma = 17.0
+munizioni = 12.0
+equipaggiamento = 25.0
+benzina_l = 295.0                         # [F]
+olio_l = 50.0                             # [F]
+acqua_l = 42.0
+
+[limiti]
+rottura_g = 5.4                           # [S], come il Pomilio: a cedere prima erano gli attacchi, qui sotto
+rottura_g_negativi = 2.6
+picchiata_rottura_kmh = 290.0             # [S]
+
+[difetti]                                 # le ali si staccarono in volo più volte, tutte insieme e dalla fusoliera, e il 28 giugno 1918 il tipo fu vietato [F]
+attacchi_g = 4.5                          # [S]: i g sono una stima, che cosa cedeva no
+attacchi_varia = 0.12                     # da 4,0 a 5,0: la lavorazione era cattiva, e un aereo non era uguale al vicino [F; la misura è S]
+
+[profilo]
+pendenza = 5.6
+alfa0 = -4.6                              # sottile e molto incavato [M]
+cl_max = 1.30
+cl_min = -0.75
+cd0 = 0.012
+cm0 = -0.085
+
+[ala_superiore]
+semiapertura = 6.67                       # 13,34 m [F]; la sinistra era 8 cm più lunga, qui sono uguali
+corda = 1.81                              # [F]
+semicentro = 0.45
+interno_y = 2.85                          # [F]
+montante_y = 5.45                         # [F]
+x_attacco = 0.60                          # 8 cm più indietro di quella bassa [F]
+z = 1.12
+diedro = 0.0                              # [F]
+incidenza = 3.0                           # [M]
+longheroni = [0.12, 0.73]                 # [F]
+alettoni = true                           # solo qui [F]
+inizio_alettone = 3.87                    # lunghi 2,79 m [F]
+corda_alettone = 0.27                     # da 46 a 53 centimetri [F]
+allarga_alettone = 0.075
+angoli_tondi = 0.20                       # [F]
+passo_centine = 0.345                     # [F]
+svaso = 0.58                              # [M]
+fondo_svaso = 0.25
+
+[ala_inferiore]
+semiapertura = 6.635                      # [F]
+corda = 1.81
+semicentro = 0.395
+interno_y = 2.85
+montante_y = 5.45
+x_attacco = 0.68
+z = -0.62
+diedro = 3.0                              # [F]
+incidenza = 3.0
+longheroni = [0.12, 0.73]
+alettoni = false
+angoli_tondi = 0.20                       # [F]
+passo_centine = 0.36
+svaso = 0.845                             # [M]
+fondo_svaso = 0.23
+
+[coda]
+x_stabilizzatore = -5.69                  # [M]
+z_stabilizzatore = 0.02
+semiapertura = 1.64                       # [M]
+corda_stabilizzatore = 1.02
+corda_equilibratore = 0.70                # 0,78 agli spigoli [F]
+incidenza = 0.0
+x_deriva = -5.865
+altezza = 0.98
+corda_deriva = 0.70
+corda_timone = 0.72                       # 0,81 dove sporge di più [F]
+z_deriva = 0.02
+
+[fusoliera]
+stile = "sia"
+x_muso = 1.975                            # la faccia del radiatore [M]
+x_abitacolo = 0.11
+x_osservatore = -1.50                     # [M]
+z_osservatore = -0.06
+z_pilota = -0.05                          # gli occhi a filo del cofano, che è alto 76 centimetri: davanti si vede poco [M, F]
+x_posteriore = -2.12
+x_coda = -4.06
+x_fine = -6.215
+semilarghezza = 0.385
+semialtezza = 0.64
+resistenza_perforata = 0.68
+sezioni = [                               # x, mezza larghezza, dorso, ventre, squadratura [M]
+  [1.975, 0.32, 0.73, -0.15, 3.6],
+  [1.67, 0.36, 0.74, -0.46, 4.4],
+  [1.21, 0.38, 0.75, -0.61, 5.0],
+  [0.35, 0.385, 0.76, -0.71, 5.5],
+  [-0.02, 0.385, 0.51, -0.72, 6.0],
+  [-0.75, 0.385, 0.41, -0.71, 6.0],
+  [-1.45, 0.36, 0.40, -0.68, 6.0],
+  [-2.12, 0.33, 0.27, -0.64, 6.0],
+  [-3.13, 0.285, 0.18, -0.58, 6.0],
+  [-4.06, 0.24, 0.09, -0.53, 6.0],
+  [-5.15, 0.195, 0.01, -0.47, 6.0],
+  [-6.215, 0.022, 0.01, -0.42, 4.0],
+]
+
+[cabane]                                  # due V rovesce sulla mezzeria [F]; i montanti obliqui ai lati li disegna il modello
+x_davanti = 0.38
+z_davanti = 0.48
+x_dietro = -0.72
+z_dietro = 0.30
+y = 0.33
+
+[carrello]
+x = 0.635                                 # [M]
+z_asse = -1.49
+semicarreggiata = 0.87                    # [F]
+raggio_ruota = 0.405                      # da 810 o da 840 millimetri: la cifra non si legge
+corsa = 0.13
+discesa_rottura = 3.6
+z_pattino = -0.73                         # [M]
+x_pattino = -5.83
+gamba_davanti = 0.485                     # [M]
+gamba_dietro = -1.185
+
+[motore]
+tipo = "in_linea"
+nome = "Fiat A.12 260 CV"
+cilindri = 6
+cavalli = 260.0                           # da 245 a 260 secondo la fonte
+giri = 1700.0
+inerzia = 8.5                             # [S]
+x = 1.12
+raggio = 0.38
+lungo = 0.76
+diametro_elica = 2.80                     # [F]
+rende = 0.70                              # [S], perché velocità e salita siano quelle storiche
+stallo = 0.25
+consumo_kg_h = 53.0                       # 295 litri per quattro ore [F]
+olio_kg_h = 3.0
+valvole_h = 0.10                          # lo stesso motore del Pomilio [S]
+
+[radiatore]                               # da automobile, ma solo nella metà alta del muso [M]
+x = 1.965
+y = 0.0
+z = 0.26
+sx = 0.05
+sy = 0.315
+sz = 0.26
+
+[[serbatoi]]                              # 200 litri fra pilota e osservatore, 95 dietro il motore [F]. Il disegno mostra il primo sotto il sedile del pilota, da 20 a 93 centimetri dietro l'origine [M]
+nome = "serbatoio principale"
+x = -0.565
+y = 0.0
+z = -0.50
+sx = 0.365
+sy = 0.325
+sz = 0.19
+parte = 0.60
+pressione = true
+
+[[serbatoi]]                              # dietro il motore, sopra le ginocchia di chi pilota
+nome = "serbatoio anteriore"
+x = 0.21
+y = 0.0
+z = 0.30
+sx = 0.13
+sy = 0.33
+sz = 0.27
+parte = 0.31
+pressione = true
+
+[[serbatoi]]                              # a sinistra della mezzeria, infilato nell'ala alta [M]; la capienza, una trentina di litri, è [C]
+nome = "serbatoio a caduta"
+x = -0.14
+y = 0.55
+z = 1.12
+sx = 0.48
+sy = 0.15
+sz = 0.075
+parte = 0.09
+fuori = true
+
+[bombe]
+nome = "quattro da 15 kg"
+quante = 4                                # 60 kg [F]; quattro torpedini da 15 tornano [C]
+kg = 15.0
+x = -0.20
+y = 0.0
+z = -0.80
+tipo = "mina"
+esplosivo = 0.57
+resistenza = 0.03
+nelle_prestazioni = false
+a_richiesta = true
+
+[[carichi]]
+nome = "quattro incendiarie da 13 kg"
+bombe = [[4, 13.5, "incendiaria", 0.0]]   # [S]
+
+[[armi]]
+nome = "Fiat-Revelli sull'ala"            # sulla mezzeria, canna in su di cinque o sei gradi: passa sopra il disco dell'elica [M]
+colpi = 300                               # [S]
+cadenza = 450.0
+v0 = 645.0
+massa_g = 10.45
+calibro_mm = 6.8
+frena_km = 1.4                            # palla tonda [C]
+si_rovescia = 0.3
+gelo = [-10, -30]
+x = -1.00
+y = 0.0
+z = 1.27
+sopra_ala = true
+alzo = 5.5
+caricatore = 50
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante"]   # [S]
+
+[[armi]]
+nome = "Fiat-Revelli dell'osservatore"
+colpi = 500                               # [S]
+cadenza = 450.0
+v0 = 645.0
+massa_g = 10.45
+calibro_mm = 6.8
+frena_km = 1.4
+si_rovescia = 0.3
+gelo = [-10, -30]
+x = -1.62
+y = 0.0
+z = 0.52
+cerchio = 0.36                            # era un montante snodato, non un anello, e i reparti lo trovavano poco mobile [F]; il cerchio stretto lo imita [S]
+mobile = true
+caricatore = 50
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante"]
+
+[aspetto]
+livrea = "sia_36"

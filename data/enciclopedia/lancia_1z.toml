@@ -1,0 +1,47 @@
+titolo = "Lancia 1Z"
+occhiello = "L'AUTOBLINDO CON DUE TORRETTE"
+capitolo = "Mezzi"
+ordine = 41
+scheda = "mezzi/lancia_1z"
+dati = [
+  ["Costruite, prima e seconda serie", "trentasette", "F"],
+  ["In grado di muovere dopo la ritirata", "ventotto, secondo una fonte", "F"],
+  ["Colore", "grigioverde", "S"],
+]
+viste = [
+  { tipo = "mezzo", che = "lancia_1z", testo = "La 1Z: una torretta piccola sopra quella grande, e nessuna fascia tricolore." },
+  { tipo = "mezzo", che = "lancia_1z", come = "servizio", testo = "In moto, con l'equipaggio ai suoi posti. Invio per ingrandire e sentirla." },
+]
+vedi = ["lancia_1zm", "caporetto", "colonna", "fante_it"]
+fonti = [
+  "Tank Encyclopedia, Lancia 1ZM (da Pignato): tanks-encyclopedia.com/ww1/italy/lancia-1zm",
+  "Wikipedia, Lancia 1ZM: it.wikipedia.org/wiki/Lancia_1ZM e en.wikipedia.org/wiki/Lancia_1ZM",
+  "Albo d'onore del Servizio della Motorizzazione, 1966, le motivazioni delle medaglie: pechino-parigi.it/files/albodonore.pdf",
+  "Dossier 55 del progetto, docs/ricerca, con le fonti di ogni dato",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+La prima Lancia blindata, del 1915. Due mitragliatrici nella torretta grande e una in quella piccola, che le sta sopra: tutt'e due girano per conto loro. È alta due metri e novanta, e si vede da lontano.
+
+Le prime sette montavano Maxim tedesche, trovate nella stiva di un piroscafo catturato; le altre le Vickers-Maxim da 6,5.
+"""
+
+[[sezioni]]
+titolo = "Nella ritirata"
+testo = """
+Fra il Tagliamento e il Piave, nel novembre 1917, le squadriglie rimaste fecero da retroguardia. Le medaglie raccontano di macchine accerchiate nei paesi, di un ponte crollato sotto una di loro, di un varco aperto a Pianzano l'8 novembre mentre il nemico aggirava le colonne.
+"""
+
+[[sezioni]]
+titolo = "Quando la si incontra"
+testo = """
+Fino alla fine di febbraio del 1918 le colonne italiane hanno questa. Poi arrivano le 1ZM, con una torretta sola: più basse, e con un'arma che guarda indietro.
+"""
+
+[[sezioni]]
+titolo = "Dove le fonti non bastano"
+testo = """
+L'altezza della torretta piccola cambia da un disegno all'altro. Il peso dei singoli pezzi è stimato in modo che la macchina carica faccia le 4,2 tonnellate della fonte.
+"""

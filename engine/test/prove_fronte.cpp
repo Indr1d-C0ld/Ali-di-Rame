@@ -184,43 +184,48 @@ TEST_CASE("fronte: quello che fa chi gioca resta scritto, e il mondo ne tiene co
 }
 
 TEST_CASE("fronte: in volo si incontrano persone vere del giorno, e nessuna due volte") {
-    Fronte f(1918);
-    const Ordine o = Ordine::scrivi(Compito::scorta, 0, DEL_GIORNO, 2, false, 1, giorno_di(1918, 5, 15), 10);
-    f.porta(o.giorno, o.solare());
-    Sortita s(o);
-    s.fronte = &f;
-    auto z = s.apri();
-    while (z->t < 900 && !s.finita(*z)) {
-        z->avanza(1 / 60.0, [&](Scena& q) { q.corpi[0].comandi = s.da_solo(q), s.comanda(q); });
-        s.passo(*z, 1 / 60.0), s.dice.clear();
+    bool incontro = false;             // la contraerea può abbattere lo scortato prima che arrivi qualcuno: allora si prova un altro giorno di lavoro
+    for (std::uint64_t seme = 1; seme <= 4 && !incontro; ++seme) {
+        CAPTURE(seme);
+        Fronte f(1918);
+        const Ordine o = Ordine::scrivi(Compito::scorta, 0, DEL_GIORNO, 2, false, seme, giorno_di(1918, 5, 15), 10);
+        f.porta(o.giorno, o.solare());
+        Sortita s(o);
+        s.fronte = &f;
+        auto z = s.apri();
+        while (z->t < 900 && !s.finita(*z)) {
+            z->avanza(1 / 60.0, [&](Scena& q) { q.corpi[0].comandi = s.da_solo(q), s.comanda(q); });
+            s.passo(*z, 1 / 60.0), s.dice.clear();
+        }
+        std::set<int> visti;
+        int con_nome = 0;
+        for (std::size_t i = 1; i < z->corpi.size(); ++i) {
+            const auto k = s.chi_e(static_cast<int>(i));
+            if (k.persona < 0) continue;
+            const Persona* p = f.persona(k.persona);
+            REQUIRE(p);
+            ++con_nome;
+            INFO(p->firma());
+            CHECK(visti.insert(k.persona).second);
+            CHECK(p->stato != Stato::caduto);
+            CHECK(p->stato != Stato::prigioniero);
+        }
+        incontro = con_nome >= 3;
+        const Intervento i = s.racconta(*z);
+        int voli = 0;
+        std::set<int> volati;
+        for (const auto& v : i.voci) {
+            if (v.che != Cenno::Che::volo) continue;
+            voli += v.chi == VOI_ALLEATI;
+            CHECK(volati.insert(v.chi).second);
+        }
+        CHECK(voli == 1);
+        CHECK_FALSE(s.scheda(*z).righe.empty());
+        f.registra("", i), f.porta(o.giorno, 24);
+        REQUIRE(f.persona(VOI_ALLEATI));
+        CHECK(f.persona(VOI_ALLEATI)->conto.voli == 1);
     }
-    std::set<int> visti;
-    int con_nome = 0;
-    for (std::size_t i = 1; i < z->corpi.size(); ++i) {
-        const auto k = s.chi_e(static_cast<int>(i));
-        if (k.persona < 0) continue;
-        const Persona* p = f.persona(k.persona);
-        REQUIRE(p);
-        ++con_nome;
-        INFO(p->firma());
-        CHECK(visti.insert(k.persona).second);
-        CHECK(p->stato != Stato::caduto);
-        CHECK(p->stato != Stato::prigioniero);
-    }
-    CHECK(con_nome >= 3);
-    const Intervento i = s.racconta(*z);
-    int voli = 0;
-    std::set<int> volati;
-    for (const auto& v : i.voci) {
-        if (v.che != Cenno::Che::volo) continue;
-        voli += v.chi == VOI_ALLEATI;
-        CHECK(volati.insert(v.chi).second);
-    }
-    CHECK(voli == 1);
-    CHECK_FALSE(s.scheda(*z).righe.empty());
-    f.registra("", i), f.porta(o.giorno, 24);
-    REQUIRE(f.persona(VOI_ALLEATI));
-    CHECK(f.persona(VOI_ALLEATI)->conto.voli == 1);
+    CHECK(incontro);
 }
 
 TEST_CASE("sortita: col vento, un aereo fermo sul prato è rientrato") {

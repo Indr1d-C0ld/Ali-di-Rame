@@ -263,6 +263,7 @@ void Velivolo::carichi(double dt, Ambiente* a, std::vector<Velivolo>* nuovi) {
         else if (p.tipo == Tipo::motore && motore_n(p.gruppo).sbilancio > 5e3) perche = "strappato dalle vibrazioni";
         else if (p.tipo == Tipo::motore && scheda_->difetti.castello_g > 0) perche = "cede il castello non rinforzato";
         else if (p.tipo == Tipo::ala && p.piano > 0 && p.tratto >= scheda_->superiore.campate() && scheda_->difetti.punte_g > 0) perche = "l'estremità si ripiega";
+        else if (p.tipo == Tipo::ala && p.tratto == 0 && scheda_->difetti.attacchi_g > 0) perche = "cedono gli attacchi alla fusoliera";
         else if (p.tipo == Tipo::ala && p.giunto.rb / (p.giunto.t * std::max(0.01, p.giunto.vivo[p.giunto.due ? 1 : 0])) >= 0.98 * p.giunto.uso) perche = p.giunto.due ? "cede il longherone posteriore" : "cede in torsione";
         else if (p.tipo == Tipo::ala && p.tratto >= 0) perche = p.giunto.due ? "cede il longherone anteriore" : "cede il longherone";
         else perche = a_terra ? "ceduto nell'urto" : "ceduto per il carico";
@@ -359,7 +360,7 @@ void Velivolo::tara() {
             // oltre il montante il longherone cala poco di sezione mentre il momento cala col quadrato: l'estremità ha margine da vendere, e regge anche il rollio [C]
             const int cam = scheda_->superiore.campate();
             const bool molle = p.piano > 0 && p.tratto >= cam && scheda_->difetti.punte_g > 0;      // le punte del Phönix D.II prima del rinforzo
-            const double k = molle ? scheda_->difetti.punte_g / n : p.tratto == 0 ? 1.03 : p.tratto < cam ? 1.08 : p.tratto == 1 ? 1.20 : 2.40;
+            const double k = molle ? scheda_->difetti.punte_g / n : p.tratto == 0 && scheda_->difetti.attacchi_g > 0 ? scheda_->difetti.attacchi_g / n : p.tratto == 0 ? 1.03 : p.tratto < cam ? 1.08 : p.tratto == 1 ? 1.20 : 2.40;
             g.m = std::max(60.0, ra[i] * k), g.t = std::max(60.0, rb[i] * k);
             if (g.due && !scheda_->grande()) g.t = std::max(g.t, 0.65 * g.m);      // il longherone di dietro è dello stesso abete: con un profilo che non torce lavora meno, ma sottile non lo fanno
             continue;

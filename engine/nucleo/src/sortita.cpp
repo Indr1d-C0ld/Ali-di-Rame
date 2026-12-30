@@ -1,5 +1,6 @@
 // La sortita: mette in scena l'ordine, fa volare tutti gli altri, e tiene il conto di quello che è successo davvero.
 
+#include "nucleo/guerra.hpp"
 #include "nucleo/sortita.hpp"
 #include "nucleo/clima.hpp"
 
@@ -22,6 +23,7 @@ int biposto_di(bool nostro, const Ordine& o) {               // il ricognitore d
     if (!nostro && in_servizio(19, o.giorno) && (aereo_nostro(o.aereo) ? o.zona != Zona::altopiano && (o.seme * 7 + 2) % 5 < 2 : aereo_tedesco(o.aereo))) return 19;      // il DFW: sette Flieger-Abteilungen fino a marzo [F; la quota è S]; la caccia tedesca scorta i suoi
     if (nostro && o.giorno >= arrivo_di(16) && (o.seme * 3 + 1) % 5 == 4) return 16;      // l'R.E.8: due Squadron in inverno, uno fino all'autunno [F; la quota è S]
     if (nostro && o.giorno >= arrivo_di(15) && (o.seme * 3 + 1) % 5 < (o.giorno >= giorno_di(1918, 6, 24) ? 3u : 1u)) return 15;      // il Pomilio: un reparto solo in inverno, sette dall'estate [F; le quote sono S]
+    if (nostro && in_servizio(20, o.giorno) && (o.seme * 3 + 1) % 5 == 1) return 20;      // il SIA 7B: quattro squadriglie fra Istrana e il mare, fino al 24 giugno [F; la quota è S]
     if (!nostro && o.giorno >= arrivo_di(11) && (o.seme * 3 + 2) % 5 == 2) return 11;
     return !nostro && o.giorno >= arrivo_di(7) + 30 && (o.seme * 3 + 2) % 5 < 2 ? 7 : kots::biposto_di(nostro);
 }
@@ -141,19 +143,37 @@ std::unique_ptr<Scena> Sortita::apri(const Orme* orme) {
             break;
         case Compito::colonna: {
             const int u0 = static_cast<int>(z.uomini.size());
-            if (noi) for (int i = 0; i < 3; ++i) z.schiera(Divisa::fante_au, 14, m + d * (-34.0 * i), mb, seme + 5 + static_cast<std::uint64_t>(i));
+            Percorso via{guerra::strada(m - d * 200, mb)};           // la strada vera, con le sue curve; se la carta ci porterebbe altrove, dritti
+            if (via.vuoto() || via.lungo() > 1.2 * piano(m, mb) + 500 || piano(via.a(via.metri(m)), m) > 40) via.n = {m - d * 200, mb};
+            const double qui = via.metri(m);
+            auto manda = [&](int k, double metri, double v) { z.manda(k, via.da(metri), v); };
+            auto sulla = [&](Mezzo x, double metri) { V3 u; const V3 p = via.a(metri, &u); return z.metti_mezzo(std::move(x), p, std::atan2(u.y, u.x)); };
+            if (noi) for (int i = 0; i < 3; ++i) z.schiera(Divisa::fante_au, 14, via.da(qui - 34.0 * i), seme + 5 + static_cast<std::uint64_t>(i));
             else {
-                z.schiera(Divisa::fante_it, 14, m, mb, seme + 5), z.schiera(Divisa::fante_it, 14, m - d * 92, mb, seme + 6);
+                z.schiera(Divisa::fante_it, 14, via.da(qui), seme + 5), z.schiera(Divisa::fante_it, 14, via.da(qui - 92), seme + 6);
                 for (int i = 0; i < 4; ++i) {
-                    const int k = z.metti_mezzo(mezzo_di("fiat_18bl", seme + 20 + static_cast<std::uint64_t>(i), i % 2 == 0 ? 0 : i == 1 ? 2 : 1), m - d * (32.0 + 14 * i), std::atan2(d.y, d.x));
-                    z.equipaggia(k, i % 2 == 0), z.mezzi[S(k)].velocita_voluta = 1.40, z.mezzi[S(k)].meta = mb, z.mezzi[S(k)].ha_meta = true, mezzi_.push_back(k);
+                    const int k = sulla(mezzo_di("fiat_18bl", seme + 20 + static_cast<std::uint64_t>(i), i % 2 == 0 ? 0 : i == 1 ? 2 : 1), qui - (32.0 + 14 * i));
+                    z.equipaggia(k, i % 2 == 0), manda(k, qui - (32.0 + 14 * i), 1.40), mezzi_.push_back(k);
                 }
-                const V3 q = m - d * 122;                  // in coda, staccata: le sezioni di sanità seguono le truppe [F]; la distanza è [S]
-                const int a = z.metti_mezzo(mezzo_di("fiat_15ter_sanita", seme + 31), q, std::atan2(d.y, d.x));
-                z.equipaggia(a, false), z.mezzi[S(a)].velocita_voluta = 1.40, z.mezzi[S(a)].meta = mb, z.mezzi[S(a)].ha_meta = true;
+                const int a = sulla(mezzo_di("fiat_15ter_sanita", seme + 31), qui - 122);      // in coda, staccata: le sezioni di sanità seguono le truppe [F]; la distanza è [S]
+                z.equipaggia(a, false), manda(a, qui - 122, 1.40);
             }
             truppe_ = {u0, static_cast<int>(z.uomini.size())};
             nido(m + d * 260 + l * 26, std::atan2(-l.y, -l.x), 1);
+            Percorso contro = via;                                    // le nostre vengono dalla linea: incontro a chi ci va, alle spalle di chi se ne va
+            if (noi && std::abs(ordine.linea.dal(m.x, m.y)) < std::abs(ordine.linea.dal(mb.x, mb.y))) {
+                contro.n = guerra::strada(m - d * 1600, mb);
+                if (contro.vuoto() || contro.lungo() > 1.3 * piano(m, mb) + 2600 || piano(contro.a(contro.metri(m)), m) > 40) contro.n = {m - d * 1600, mb};
+            } else std::reverse(contro.n.begin(), contro.n.end());
+            const double partono = std::max(0.0, contro.metri(m) - 1700);
+            for (int i = 0, n = blindate_di(ordine); i < n; ++i) {       // dalla parte italiana una apre e una chiude; le nostre vanno a trecento metri l'una dall'altra [F la distanza]
+                const Percorso& v = noi ? contro : via;
+                const double metri = noi ? partono + 300.0 * (n - 1 - i) : qui + (i ? -150.0 : 34.0);
+                V3 u;
+                const V3 p = v.a(metri, &u);
+                const int k = z.metti_mezzo(mezzo_di(blindata_di(ordine.giorno), seme + 33 + static_cast<std::uint64_t>(i)), p, std::atan2(u.y, u.x));
+                z.equipaggia(k), z.manda(k, v.da(metri), noi ? 0 : 1.40), blindate_.push_back(k);
+            }
             break;
         }
         case Compito::campo: {
@@ -366,6 +386,7 @@ void Sortita::fa_gli_sconti(Scena& z) {
         if (auto& b = z.batterie[sconti_fuoco_]; !batterie_[sconti_fuoco_] && c != 1) b.err_mira /= c, b.err_quota /= c, b.err_velocita /= c, b.err_rotta /= c, b.err_spoletta /= std::sqrt(c), b.ritardo /= std::sqrt(c);
     for (; sconti_nidi_ < z.nidi.size(); ++sconti_nidi_)
         if (auto& q = z.nidi[sconti_nidi_]; q.nostro != aereo_nostro(ordine.aereo)) q.imprecisa = 1 / c;
+    if (!aereo_nostro(ordine.aereo)) for (const int k : blindate_) z.mezzi[S(k)].imprecisa = 1 / c;
 }
 
 void Sortita::comanda(Scena& z) {
@@ -632,6 +653,19 @@ void Sortita::guarda_croci(const Scena& z) {
     fatti.push_back({Azione::bersaglio, 2, "Colpita la Croce Rossa", !casa ? "un'ambulanza" : "un ospedale da campo"});
 }
 
+// Un'autoblindo è fuori combattimento quando brucia, quando non va più, o quando dentro non c'è più nessuno in piedi
+bool Sortita::blindata_ferma(const Scena& z, int k) {
+    const auto& m = z.mezzi[S(k)];
+    return m.fuoco_massimo() > 0.15 || !m.puo_andare() || m.zoppo() || std::none_of(m.posti.begin(), m.posti.end(), [&](const auto& p) { return p.uomo >= 0 && z.uomini[S(p.uomo)].abile(); });
+}
+std::string Sortita::colpiti_in_strada() const {      // «sei uomini, un autocarro e un'autoblindo»
+    const std::string blinde = blinde_fuori_ == 0 ? "" : blinde_fuori_ == 1 ? "un'autoblindo" : f("%.0f autoblindo", blinde_fuori_);
+    if (blinde.empty()) return elenco(fuori_, "un uomo", "uomini", mezzi_fuori_, "un autocarro", "autocarri");
+    if (fuori_ && mezzi_fuori_) return elenco(fuori_, "un uomo", "uomini", 0, "", "") + ", " + elenco(mezzi_fuori_, "un autocarro", "autocarri", 0, "", "") + " e " + blinde;
+    const std::string a = elenco(fuori_, "un uomo", "uomini", mezzi_fuori_, "un autocarro", "autocarri");
+    return a.empty() ? blinde : a + " e " + blinde;
+}
+
 void Sortita::conta(Scena& z) {
     guarda_croci(z);
     const auto& io = z.corpi[0];
@@ -640,16 +674,32 @@ void Sortita::conta(Scena& z) {
         int n = 0;
         for (int i = truppe_[0]; i < truppe_[1]; ++i) {
             const auto& u = z.uomini[S(i)];
-            n += !u.corpo.vivo || !u.macchie.empty();
+            n += (!u.corpo.vivo || !u.macchie.empty()) && !u.dalla_blindata;
         }
         return n;
     };
     if (ordine.compito == Compito::colonna) {
         int rotti = 0;
         for (int k : mezzi_) rotti += z.mezzi[S(k)].fuoco_massimo() > 0.1 || !z.mezzi[S(k)].puo_andare();
+        const bool noi = aereo_nostro(ordine.aereo);
+        if (!noi) {
+            const int n = static_cast<int>(std::count_if(blindate_.begin(), blindate_.end(), [&](int k) { return blindata_ferma(z, k); }));
+            if (n > blinde_fuori_) fatti.push_back({Azione::bersaglio, 3, n > 1 ? "Ferme tutte e due le autoblindo" : "Autoblindo fuori combattimento", "sei millimetri di corazza non sono bastati"});
+            blinde_fuori_ = std::max(blinde_fuori_, n);
+        } else if (!blindate_.empty() && !blindate_via_ && piano(io.pos, ordine.meta) < 4200) {      // si muovono quando sentono i motori: l'attacco è insieme
+            blindate_via_ = true;
+            for (const int k : blindate_) z.mezzi[S(k)].velocita_voluta = 12;
+        } else if (blindate_via_)                   // a duecento metri dagli ultimi si fermano e tirano
+            for (const int k : blindate_) {
+                auto& b = z.mezzi[S(k)];
+                double q = 1e9;
+                for (int i = truppe_[0]; i < truppe_[1]; i += 3) if (const auto& u = z.uomini[S(i)]; u.abile()) q = std::min(q, piano(u.pos, b.pos));
+                b.velocita_voluta = q < 200 ? 0 : q < 420 ? 3 : 12;
+            }
         fuori_ = fuori(), mezzi_fuori_ = std::max(mezzi_fuori_, rotti);
-        fatto_ = std::min(1.0, fuori_ / 5.0 + mezzi_fuori_ / 2.0);
-        if (!compiuto_ && fatto_ >= 1) compi("Colonna dispersa", elenco(fuori_, "un uomo", "uomini", mezzi_fuori_, "un autocarro", "autocarri") + " fuori combattimento", Azione::bersaglio);
+        const auto loro_ = noi ? static_cast<double>(std::count_if(z.uomini.begin() + truppe_[0], z.uomini.begin() + truppe_[1], [](const Uomo& u) { return u.dalla_blindata; })) : 0.0;
+        fatto_ = std::min(1.0, fuori_ / 5.0 + mezzi_fuori_ / 2.0 + blinde_fuori_ / 2.0 + std::min(0.4, loro_ / 25));      // quello che fanno le autoblindo aiuta, ma non basta da solo
+        if (!compiuto_ && fatto_ >= 1) compi("Colonna dispersa", colpiti_in_strada() + " fuori combattimento", Azione::bersaglio);
     }
     if (ordine.compito == Compito::campo) {
         int n = 0, tele = 0;
@@ -1004,7 +1054,7 @@ Esito Sortita::esito(const Scena& z) const {
             riga(compiuto_ ? "Il ricognitore non ha portato a casa le sue lastre." : fallito_ ? "Il ricognitore ha fotografato ed è rientrato." : spia_messa_ ? "Il ricognitore era ancora al lavoro." : "Nessun incontro."); break;
         case Compito::scorta: riga(compiuto_ ? "Il biposto è rientrato con le sue lastre." : fallito_ ? (persi_ ? "Il biposto è perduto." : "Il biposto ha dovuto tornare senza lastre.") : "Il biposto era ancora in volo."); break;
         case Compito::pallone: riga(compiuto_ ? std::string(!z.palloni.empty() && z.palloni[0].da_razzo ? "Il pallone è distrutto: lo ha acceso un razzo Le Prieur." : "Il pallone è distrutto.") : f("Il pallone è ancora su, con %.0f fori nella seta.", z.palloni.empty() ? 0 : z.palloni[0].fori)); break;
-        case Compito::colonna: riga(fuori_ + mezzi_fuori_ < 1 ? "Nessun danno alla colonna." : maiuscola(elenco(fuori_, "un uomo", "uomini", mezzi_fuori_, "un autocarro", "autocarri")) + " fuori combattimento."); break;
+        case Compito::colonna: riga(fuori_ + mezzi_fuori_ + blinde_fuori_ < 1 ? "Nessun danno alla colonna." : maiuscola(colpiti_in_strada()) + " fuori combattimento."); break;
         case Compito::campo: riga(aerei_fuori_ + tele_fuori_ < 1 ? "Nessun danno al campo." : maiuscola(elenco(aerei_fuori_, "un aereo a terra", "aerei a terra", tele_fuori_, "un hangar", "fra hangar e tende")) + " fuori uso."); break;
         case Compito::fotografie: {
             const auto buone = static_cast<double>(std::count_if(lastre.begin(), lastre.end(), [](const Lastra& l) { return l.buona(); }));

@@ -291,7 +291,7 @@ void Sortita::danni_a_terra(const Scena& z, const std::function<void(Cenno::Che,
         const V3 q = (k.a + k.b) * 0.5;
         if (const int n = k.rotte() - gia_rotti_[i]; n > 0 && k.nostro != noi && std::any_of(z.colpiti_da_te.begin(), z.colpiti_da_te.end(), [&](V3 w) { return std::hypot(w.x - q.x, w.y - q.y) < 90; })) metti(Cenno::Che::spezzata, n, q, -1);
     }
-    if (ordine.compito == Compito::colonna && mezzi_fuori_ > 0) metti(Cenno::Che::carri, mezzi_fuori_, ordine.meta, 0);
+    if (ordine.compito == Compito::colonna && mezzi_fuori_ + blinde_fuori_ > 0) metti(Cenno::Che::carri, mezzi_fuori_ + blinde_fuori_, ordine.meta, 0);
     if (ordine.compito == Compito::ponte && campate_ > 0) metti(Cenno::Che::spezzata, campate_, (ordine.meta + ordine.meta_b) * 0.5, -1);
     if (!lastre.empty() && tornati_)
         for (const auto& a : leggi_lastre(lastre, z.retrovie, noi))

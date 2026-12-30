@@ -9,7 +9,7 @@ viste = [
   { tipo = "mezzo", che = "fiat_18bl", come = "truppa", testo = "Lo stesso, con i soldati sul cassone." },
   { tipo = "mezzo", che = "fiat_18bl", come = "servizio", testo = "In moto. Invio per ingrandire e sentirlo." },
 ]
-vedi = ["colonna", "autiere_it", "autocannone_75_27_ck"]
+vedi = ["colonna", "autiere_it", "autocannone_75_27_ck", "lancia_1zm"]
 fonti = [
   "Wikipedia, Fiat 18: en.wikipedia.org/wiki/Fiat_18",
   "Dossier del progetto, docs/ricerca",

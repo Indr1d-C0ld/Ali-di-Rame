@@ -1,6 +1,6 @@
 # Getting started
 
-**Ali di Rame** (Copper Wings) is a flight simulator of the Italian front, from November 1917 to November 1918: twenty aircraft, a career, and a war that carries on without you.
+**Ali di Rame** (Copper Wings) is a flight simulator of the Italian front, from November 1917 to November 1918: twenty-one aircraft, a career, and a war that carries on without you.
 
 The game is in Italian only for now. This guide covers what you need to fly, fight and find your way around.
 
@@ -83,6 +83,7 @@ These are the defaults. You can change them under `F10`, page *Tastiera*.
 - **Before a crash landing** switch the ignition off, and come in as flat as you can.
 - **Mountains** are solid. The altimeter counts from the plain, so on the Asiago plateau 1,000 metres can mean 100 under your wheels. Climb early, and keep to one side of a valley so you have room to turn.
 - **Dead engine:** nose down first. Every 100 metres of height is worth about 700 metres of ground.
+- **Armoured cars** lead and close some Italian columns. Ordinary bullets bounce off the sides; the thin roof gives way only up close, in a steep dive. A light bomb next to one usually does it. Their guns can't point straight up.
 - **Hospitals** carry a red cross on the roof. They aren't targets.
 
 ## Know your aircraft

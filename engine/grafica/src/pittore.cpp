@@ -13,7 +13,7 @@ namespace kots {
 // Le matricole a mano, cinque per sette. u, v in altezze di lettera, da sinistra e dal basso
 bool scritta(const char* testo, double u, double v) {
     static constexpr struct { char c; std::uint8_t r[7]; } F[]{
-        {'0', {14, 17, 17, 17, 17, 17, 14}}, {'1', {4, 12, 4, 4, 4, 4, 14}}, {'2', {14, 17, 1, 2, 4, 8, 31}}, {'3', {31, 2, 4, 2, 1, 17, 14}}, {'4', {2, 6, 10, 18, 31, 2, 2}}, {'C', {14, 17, 16, 16, 16, 17, 14}}, {'a', {0, 0, 14, 1, 15, 17, 15}}, {'5', {31, 16, 30, 1, 1, 17, 14}}, {'6', {6, 8, 16, 30, 17, 17, 14}},
+        {'0', {14, 17, 17, 17, 17, 17, 14}}, {'-', {0, 0, 0, 14, 0, 0, 0}}, {'1', {4, 12, 4, 4, 4, 4, 14}}, {'2', {14, 17, 1, 2, 4, 8, 31}}, {'3', {31, 2, 4, 2, 1, 17, 14}}, {'4', {2, 6, 10, 18, 31, 2, 2}}, {'C', {14, 17, 16, 16, 16, 17, 14}}, {'a', {0, 0, 14, 1, 15, 17, 15}}, {'5', {31, 16, 30, 1, 1, 17, 14}}, {'6', {6, 8, 16, 30, 17, 17, 14}},
         {'7', {31, 1, 2, 4, 4, 8, 8}}, {'8', {14, 17, 17, 14, 17, 17, 14}}, {'9', {14, 17, 17, 15, 1, 2, 12}}, {'B', {30, 17, 17, 30, 17, 17, 30}}, {'A', {4, 10, 17, 17, 31, 17, 17}}, {'V', {17, 17, 17, 17, 17, 10, 4}}, {'D', {30, 17, 17, 17, 17, 17, 30}}, {'N', {17, 25, 21, 21, 19, 17, 17}}, {'S', {15, 16, 16, 14, 1, 1, 30}}, {'i', {4, 0, 12, 4, 4, 4, 14}}, {'M', {17, 27, 21, 21, 17, 17, 17}}, {'I', {14, 4, 4, 4, 4, 4, 14}}, {'Z', {31, 1, 2, 4, 8, 16, 31}}, {'.', {0, 0, 0, 0, 0, 12, 12}}};
     if (v < 0 || v >= 1 || u < 0) return false;
     const int riga = 6 - static_cast<int>(v * 7), col = static_cast<int>(u * 7), n = col / 6, k = col % 6;
@@ -80,11 +80,12 @@ Tinta mimetica_oeffag(double x, double y) {   // pennellate a ricciolo, una sull
 
 bool bocca(const Scheda& s, V3 P) { return P.z > (s.grande() && P.x < -0.9 ? 0.08 : 0.30) && std::abs(P.y) < 1.2 && apertura(s, P.x, P.y) < 1; }
 
-enum class Livrea : std::uint8_t { hanriot, oeffag, saml, brandenburg, brandenburg_notte, caproni, caproni_notte, aviatik, ufag, spad, phonix, camel, phonix_c, spad_91, phonix_due, nieuport, pomilio, re8, sva, albatros5, dfw };
+enum class Livrea : std::uint8_t { hanriot, oeffag, saml, brandenburg, brandenburg_notte, caproni, caproni_notte, aviatik, ufag, spad, phonix, camel, phonix_c, spad_91, phonix_due, nieuport, pomilio, re8, sva, albatros5, dfw, sia };
 Livrea livrea_di(const Scheda& s) {
     if (s.livrea == "oeffag_153") return Livrea::oeffag;
     if (s.livrea == "albatros_d5") return Livrea::albatros5;
     if (s.livrea == "dfw_204") return Livrea::dfw;
+    if (s.livrea == "sia_36") return Livrea::sia;
     if (s.livrea == "aviatik_138") return Livrea::aviatik;
     if (s.livrea == "ufag_161") return Livrea::ufag;
     if (s.livrea == "phonix_128") return Livrea::phonix;
@@ -1749,6 +1750,7 @@ bool tinta_pomilio(const Pezza& q, const Scheda& s, Tinta& t) {
 #include "tinta_sva.inc"
 #include "tinta_albatros5.inc"
 #include "tinta_dfw.inc"
+#include "tinta_sia.inc"
 
 Tinta tinta(const Pezza& q, const Scheda& s, Livrea come) {
     const V3& P = q.P;
@@ -1757,6 +1759,8 @@ Tinta tinta(const Pezza& q, const Scheda& s, Livrea come) {
         if (tinta_albatros5(q, s, t)) return t;
     } else if (come == Livrea::dfw) {
         if (tinta_dfw(q, s, t)) return t;
+    } else if (come == Livrea::sia) {
+        if (tinta_sia(q, s, t)) return t;
     } else if (come == Livrea::aviatik) {
         if (tinta_aviatik(q, s, t)) return t;
     } else if (come == Livrea::ufag) {
@@ -1783,7 +1787,7 @@ Tinta tinta(const Pezza& q, const Scheda& s, Livrea come) {
     } else if (come >= Livrea::caproni) {
         if (tinta_caproni(q, s, come == Livrea::caproni_notte, t)) return t;
     } else if (come >= Livrea::saml && tinta_biposto(q, s, come == Livrea::saml, come == Livrea::brandenburg_notte, t)) return t;
-    const bool macchi = come == Livrea::hanriot || come == Livrea::saml || come == Livrea::spad || come == Livrea::spad_91 || come == Livrea::camel || come == Livrea::nieuport || come == Livrea::pomilio || come == Livrea::re8 || come == Livrea::sva;
+    const bool macchi = come == Livrea::hanriot || come == Livrea::saml || come == Livrea::spad || come == Livrea::spad_91 || come == Livrea::camel || come == Livrea::nieuport || come == Livrea::pomilio || come == Livrea::re8 || come == Livrea::sva || come == Livrea::sia;
     auto tela_ = [&](double y, bool sotto) {   // centine sotto la tela
         const double f = std::remainder(y, 0.32), passo_ = 0.32;
         if (q.mpp < 0.055) {
@@ -2067,7 +2071,7 @@ void Pittore::aereo(const Velivolo& v, const Modello& m, const std::vector<int>&
     Insegna segno = mio.c_e ? mio.sotto : insegna_di(v.pittura);
     if (come == Livrea::spad_91 && segno == Insegna::niente) segno = mio.c_e && mio.emblema >= 0 ? Insegna::niente : Insegna::grifone;      // la livrea del XIII è quella della 91ª, col suo grifone
     const int tipo = come == Livrea::hanriot ? 0 : come == Livrea::oeffag ? 1 : come == Livrea::aviatik ? 6 : come == Livrea::spad ? 8 : come == Livrea::spad_91 ? 12 : come == Livrea::phonix ? 9 : come == Livrea::phonix_due ? 13 : come == Livrea::camel ? 10 : come == Livrea::nieuport ? 14 : come == Livrea::sva ? 17 : come == Livrea::albatros5 ? 18 : come == Livrea::dfw ? 19 : -1;
-    const bool macchi = come == Livrea::hanriot || come == Livrea::saml || come == Livrea::spad || come == Livrea::spad_91 || come == Livrea::camel || come == Livrea::nieuport || come == Livrea::pomilio || come == Livrea::re8 || come == Livrea::sva;
+    const bool macchi = come == Livrea::hanriot || come == Livrea::saml || come == Livrea::spad || come == Livrea::spad_91 || come == Livrea::camel || come == Livrea::nieuport || come == Livrea::pomilio || come == Livrea::re8 || come == Livrea::sva || come == Livrea::sia;
     // posizioni mosse: superfici mobili, elica, stella dei cilindri
     static thread_local std::vector<Vertice> w;
     static thread_local std::vector<bool> fatto;

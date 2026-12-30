@@ -677,7 +677,7 @@ int Uomo::colpisci(Colpo& c, double corsa, Ambiente& a) {
         const bool era = corpo.vivo;
         const char* fine = t.fine;
         paura = 1, scossa_ = 1, scossa_dir_ = dir;
-        if (era && a.cronaca && (corpo.lesioni.size() <= 1 || corpo.lesioni.back().quando - corpo.lesioni.front().quando > 5)) a.cronaca->scrivi(numero, chi() + ": " + (t.striscio ? "ferita leggera" : gravita(cede)) + ", " + racconta(t, k.s->membro, k.s->lato), Evento::Peso::danno);
+        if (era && a.cronaca && (corpo.lesioni.size() <= 1 || corpo.lesioni.back().quando - corpo.lesioni.front().quando > 5)) a.cronaca->scrivi(numero, chi() + ": " + (t.striscio ? "ferita leggera" : gravita(cede, corpo)) + ", " + racconta(t, k.s->membro, k.s->lato), Evento::Peso::danno);
         if (fine && era) {
             corpo.vivo = false, corpo.coscienza = 0, corpo.causa = fine;
             if (a.cronaca) a.cronaca->scrivi(numero, chi() + ": morto, " + fine, Evento::Peso::fine);

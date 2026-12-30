@@ -227,8 +227,8 @@ double Teatro::canale(const Qui& q) {
     return std::abs(nuvole(q.corso / 620 + q.asse / 900, q.asse / 210, 72, 3) - 0.5) / (0.030 + 0.030 * q.intreccio) + 1.6 * liscio(-70, -8, q.fiume);   // verso l'argine i rami si perdono nella ghiaia
 }
 
-Terreno Teatro::terreno(double x, double y) const {
-    const Qui q = qui(x, y);
+Terreno Teatro::terreno(double x, double y) const { return terreno(x, y, qui(x, y)); }
+Terreno Teatro::terreno(double x, double y, const Qui& q) const {
     if (q.area >= 0 && q.area < 100 && !(q.paese >= 0 && q.paese_d < 1)) return Terreno::acqua;
     if (q.fiume < 40 && riva(q, x, y) < 0) return canale(q) < 1 ? Terreno::acqua : Terreno::ghiaia;   // nel greto l'acqua occupa pochi canali, il resto è ghiaia
     if (q.campo >= 0) return Terreno::prato;

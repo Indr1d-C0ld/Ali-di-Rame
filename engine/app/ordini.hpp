@@ -24,6 +24,7 @@ public:
     void avanza(double dt);
     void disegna(Tela& t);
     const Ordine& ordine() const { return o_; }
+    int spazio() const { return corpo().resta; }      // pixel fra l'ultima riga e la firma del comandante: mai sotto zero
     void scegli(Voce v, int d);    // cambia una voce di d posti
     void imposta(int a, Compito c, int cielo, int chi, bool da_terra, std::uint64_t seme, int giorno = -1, double ora = -1, int carico = CARICO_DEL_COMANDO, Zona zona = Zona::piave);
     void guarda(std::vector<Retrovia> r, int giorno, std::vector<Disegno> comandi = {}, const Linea& linea = {});              // com'è il fronte quel giorno: i bersagli sono quelli che ci sono
@@ -55,7 +56,9 @@ private:
     void riscrivi(Compito c, int a, int t, int n, bool terra, std::uint64_t seme, int giorno, double ora, int carico = CARICO_DEL_COMANDO);
     const Tela& foto(int a);
     void inquadra();
-    std::vector<std::string> foglio() const;
+    struct Corpo { std::vector<std::string> cielo, comando, righe; const Carattere* con = nullptr; int y = 0, passo = 13, resta = 0; };      // come si impagina l'ordine: resta è lo spazio libero sopra la firma
+    Corpo corpo() const;
+    std::vector<std::string> foglio(const Carattere& con) const;
 };
 
 }  // namespace kots

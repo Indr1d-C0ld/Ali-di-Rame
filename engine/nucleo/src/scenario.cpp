@@ -30,7 +30,7 @@ using Innesco = Scenario::Evento;
 std::size_t S(int i) { return static_cast<std::size_t>(i); }
 constexpr int FORMATO = 1;
 constexpr const char* FA[]{"caccia", "rotta", "scorta", "assalto"};
-constexpr const char* CHE[]{"batteria", "contraerea", "pallone", "nido", "deposito", "accampamento", "parco", "treno", "ospedale", "ponte", "colonna", "fanteria"};
+constexpr const char* CHE[]{"batteria", "contraerea", "pallone", "nido", "deposito", "accampamento", "parco", "treno", "ospedale", "ponte", "colonna", "fanteria", "blindate"};
 constexpr const char* SCOPO[]{"abbatti", "distruggi", "proteggi", "raggiungi", "resisti", "torna", "rifornisci"};
 constexpr const char* QUANDO[]{"tempo", "vicino", "scopo", "perduto"};
 static_assert(std::size(FA) == static_cast<std::size_t>(Volo::Fa::FA) && std::size(CHE) == static_cast<std::size_t>(Roba::Che::CHE) && std::size(SCOPO) == static_cast<std::size_t>(Scopo::Che::CHE) && std::size(QUANDO) == static_cast<std::size_t>(Innesco::Quando::QUANDO));
@@ -174,7 +174,7 @@ const char* nome_di(Volo::Fa f_) {
     return N[static_cast<std::size_t>(f_)];
 }
 const char* nome_di(Roba::Che c) {
-    static constexpr const char* N[]{"batteria", "contraerea", "pallone frenato", "nido di mitragliatrice", "deposito di munizioni", "accampamento", "parco di carri", "treno", "ospedale da campo", "passerella", "colonna di carri", "fanteria in marcia"};
+    static constexpr const char* N[]{"batteria", "contraerea", "pallone frenato", "nido di mitragliatrice", "deposito di munizioni", "accampamento", "parco di carri", "treno", "ospedale da campo", "passerella", "colonna di carri", "fanteria in marcia", "autoblindo"};
     return N[static_cast<std::size_t>(c)];
 }
 const char* nome_di(Scopo::Che c) {
@@ -187,7 +187,7 @@ const char* nome_di(Innesco::Quando q) {
 }
 
 int Scenario::massimo(Roba::Che c) {
-    static constexpr int N[]{8, 8, 1, 1, 30, 60, 40, 20, 12, 1, 24, 24};
+    static constexpr int N[]{8, 8, 1, 1, 30, 60, 40, 20, 12, 1, 24, 24, 6};
     return N[static_cast<std::size_t>(c)];
 }
 
@@ -519,6 +519,7 @@ std::vector<Scenario::Guasto> Scenario::guasti() const {
             const V3 m = (x.p + x.b) * 0.5;
             if (te.terreno(m.x, m.y) != Terreno::acqua) dice(false, n + " non passa sopra l'acqua", ROBA, i);
         } else if (in_marcia(x.che)) {
+            if (x.che == Roba::Che::blindate && !x.nostra) dice(true, n + ": sul Piave le autoblindo le aveva solo il Regio Esercito", ROBA, i);
             if (piano(x.p, x.b) < 400) dice(true, n + " arriva dove è già: dategli almeno quattrocento metri di strada", ROBA, i);
         } else if (x.che == Roba::Che::treno) {
             if (te.qui(x.p.x, x.p.y).ferro > 6) dice(false, n + " è fuori dai binari", ROBA, i);
@@ -546,7 +547,7 @@ std::vector<Scenario::Guasto> Scenario::guasti() const {
             else if (robe[S(s.chi)].che == Roba::Che::contraerea) dice(true, n + ": la contraerea si può solo evitare", SCOPO_, i);
             else if (robe[S(s.chi)].che == Roba::Che::ospedale) dice(true, n + ": un ospedale non è un bersaglio", SCOPO_, i);
             else if (s.quanti > (a_gruppi(robe[S(s.chi)].che) ? robe[S(s.chi)].quanti : 1)) dice(true, n + " chiede più pezzi di quanti ce ne sono", SCOPO_, i);
-            else if (const auto genere = robe[S(s.chi)].che; carico == SENZA_BOMBE && !razzi && genere != Roba::Che::nido && genere != Roba::Che::pallone && !in_marcia(genere)) dice(false, n + ": con le sole mitragliatrici «" + robe[S(s.chi)].nome + "» non si distrugge. Servono le bombe", SCOPO_, i);
+            else if (const auto genere = robe[S(s.chi)].che; carico == SENZA_BOMBE && !razzi && genere != Roba::Che::nido && genere != Roba::Che::pallone && (!in_marcia(genere) || genere == Roba::Che::blindate)) dice(false, n + ": con le sole mitragliatrici «" + robe[S(s.chi)].nome + "» non si distrugge. Servono le bombe", SCOPO_, i);
         }
         if (s.che == Scopo::Che::rifornisci && s.quanti > ceste_di(aereo)) dice(true, n + f(": il vostro aereo porta %.0f ceste", ceste_di(aereo)), SCOPO_, i);
         if ((s.che == Scopo::Che::raggiungi || s.che == Scopo::Che::rifornisci) && fuori(s.p)) dice(true, n + " è fuori dalla carta", SCOPO_, i);

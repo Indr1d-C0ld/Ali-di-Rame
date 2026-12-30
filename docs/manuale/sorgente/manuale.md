@@ -1,6 +1,6 @@
 # Per cominciare
 
-**Ali di Rame** è un simulatore di volo sul fronte italiano, dal novembre 1917 al novembre 1918. Si volano venti aerei, da soli o in pattuglia, dentro una guerra che va avanti anche quando non ci siete.
+**Ali di Rame** è un simulatore di volo sul fronte italiano, dal novembre 1917 al novembre 1918. Si volano ventuno aerei, da soli o in pattuglia, dentro una guerra che va avanti anche quando non ci siete.
 
 Ogni aereo è fatto di pezzi. Lo stesso pezzo pesa, porta, si colpisce, brucia e si stacca. Per questo un danno non toglie punti: cambia il modo in cui l'aereo vola.
 
@@ -87,7 +87,7 @@ Le note sotto il modulo spiegano il compito. Se una frase in rosso dice che lo c
 
 | Tasto | Pagina |
 |---|---|
-| `F1` | l'enciclopedia: 143 voci, con figure girate dal motore del gioco e fotografie d'archivio |
+| `F1` | l'enciclopedia: 146 voci, con figure girate dal motore del gioco e fotografie d'archivio |
 | `F2` | joystick e gamepad |
 | `F3` | i duelli storici e la sfida libera |
 | `F4` | l'albo: piloti, reparti, classifica, cronaca, bollettini, comandi |
@@ -259,7 +259,7 @@ Senza una ruota, tenete su quell'ala finché c'è velocità. Senza carrello la p
 
 ![Il serbatoio scoppia in volo, e i rottami dopo l'urto](scoppio.png,schianto.png)
 
-# I venti aerei
+# I ventuno aerei
 
 I numeri delle schede sono quelli da cui parte il gioco, e vengono dai suoi file di dati. Velocità e salita storiche hanno una fonte; molti limiti di rottura sono stime. I commenti in `data/aerei/` dicono quali.
 
@@ -314,6 +314,11 @@ L'osservatore ha una Revelli sull'anello, il pilota la sua sopra l'ala.
 Grande e svelto: corre quasi come un caccia, sale bene, e spesso va senza scorta. Lo volano la 23ª e altre squadriglie dal febbraio 1918.
 **Non strappate** in fondo a una picchiata: gli attacchi delle ali cedono.
 A tutto gas può bruciarsi una valvola. Togliete gas e tornate. In finale plana a lungo: arrivate bassi.
+
+@aereo sia7b
+Corre e sale quanto il Pomilio, e porta quattro ore di benzina. Lo volano la 36ª dalla fine di novembre 1917, la 22ª, la 28ª e la 38ª, fino al 24 giugno 1918.
+**Le ali si staccano tutte insieme** a chi strappa la barra oltre i 190 all'ora, e ogni aereo ha il suo limite. Virate dolci, richiamate lunghe: se vi attaccano, via diritto e spara l'osservatore.
+Il cofano è alto quasi quanto gli occhi: in finale sporgetevi di lato. Può portare quattro bombe da quindici chili.
 
 @aereo re8
 Il biposto degli inglesi. Lento, stabile, ostinato; il motore è ad aria e non ha acqua da perdere.
@@ -376,6 +381,10 @@ Vola soltanto al buio. Carico, sale adagio.
 | Piccioni per un informatore | lasciare le ceste | bassi: il filo segna dove cadranno |
 | Lancio di manifestini | spargerli su un paese | da più in alto si allargano di più |
 | Bombardamento delle retrovie | depositi, treni, accampamenti | lungo il bersaglio, a intervalli, in due o tre passate |
+
+**Le autoblindo.** Certe colonne italiane hanno una Lancia in testa e una in coda. Le pallottole ordinarie non bucano i fianchi; il tetto, più sottile, cede solo da vicino e in picchiata ripida. Le perforanti entrano da più lontano, e una bomba leggera a un paio di metri di solito la ferma. Le sue mitragliatrici non si alzano oltre i 35 gradi: scendetele addosso dall'alto. Negli ultimi giorni di guerra, volando con gli italiani, le Lancia sono dalla vostra: risalgono la strada dietro alla colonna in ritirata.
+
+![La 1ZM del 1918, e la 1Z con due torrette](lancia_1zm.png,lancia_1z.png)
 
 Dopo il lavoro bisogna tornare. Quello che avete visto e fotografato vale solo se arriva a casa.
 
@@ -525,13 +534,13 @@ Finito il volo, `Invio` lo ripercorre sulla carta. `Spazio` ferma e riprende, le
 1. **Missione**: titolo, racconto, giorno, ora, tempo, che cosa segue.
 2. **Voi**: aereo, partenza, rotta, compagni, bombe.
 3. **Voli**: chi altro è in aria, e che cosa fa: caccia, rotta, scorta, assalto.
-4. **A terra**: batterie, contraerea, palloni, nidi, depositi, accampamenti, treni, ponti, colonne di carri e fanteria in marcia.
+4. **A terra**: batterie, contraerea, palloni, nidi, depositi, accampamenti, treni, ponti, colonne di carri, autoblindo e fanteria in marcia.
 5. **Scopi**: abbattere, distruggere, proteggere un volo o una cosa a terra, raggiungere, rifornire, resistere, tornare.
 6. **Eventi**: dopo un certo tempo, vicino a un punto o raggiunto uno scopo compare un volo, o si legge una frase.
 
 Le cose si trascinano sulla carta, la rotella avvicina. In basso a destra il gioco dice subito che cosa non va. `F5` prova la missione in volo e poi riporta alla carta. `Ctrl+Z` torna indietro, `Ctrl+S` salva.
 
-> Con le sole mitragliatrici si mettono fuori uso i nidi, si incendiano i palloni, si fermano i carri e si disperde la fanteria. Per cataste, ponti, batterie e treni servono le bombe.
+> Con le sole mitragliatrici si mettono fuori uso i nidi, si incendiano i palloni, si fermano i carri e si disperde la fanteria. Per autoblindo, cataste, ponti, batterie e treni servono le bombe.
 
 ## I viveri
 
@@ -631,7 +640,7 @@ Nel **volo libero** (`G` dalla scrivania) le cifre rompono un pezzo, `B` sceglie
 
 # Gli obiettivi
 
-Sono 124, in sette gruppi. Il cerchio di bronzo, argento o oro dice quanto è difficile. Contano i voli finiti, in carriera e fuori; un volo lasciato a metà non conta.
+Sono 125, in sette gruppi. Il cerchio di bronzo, argento o oro dice quanto è difficile. Contano i voli finiti, in carriera e fuori; un volo lasciato a metà non conta.
 
 @obiettivi
 
@@ -643,7 +652,7 @@ Alcune cose che conviene sapere:
 
 - **Le altezze sono vere**, un punto ogni cento metri, ma contate dalla pianura vicina e non dal mare. Il vento non segue ancora le valli.
 - **I tedeschi** ci sono dal novembre 1917 al marzo 1918: si volano nelle sortite libere e nei duelli, non in carriera. Gli AEG stanno nell'albo, non nel cielo.
-- **Non ci sono tutti gli aerei.** SP.3 e SIA 7B volano nell'albo, non nel cielo.
+- **Non ci sono tutti gli aerei.** SP.3 e Bristol F.2b volano nell'albo, non nel cielo.
 - **La carriera** usa gradi e medaglie documentati; quanto merito serva per averli è una stima. Lo stesso vale per i tempi dell'officina.
 - **Le tavole degli strumenti** di alcuni aerei austro-ungarici sono ricostruite per analogia, dove non abbiamo trovato fotografie.
 - **Missioni e piccoli episodi** delle due campagne sono inventati; date e fatti generali no.

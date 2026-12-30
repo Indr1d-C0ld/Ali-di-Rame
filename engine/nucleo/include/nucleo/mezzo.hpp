@@ -20,7 +20,12 @@ struct SchedaMezzo {
     struct { double telaio = 0, motore = 0, cambio = 0, radiatore = 0, cofano = 0, cabina = 0, serbatoio = 0, assale_a = 0, assale_p = 0, ruota_a = 0, ruota_p = 0, cassone = 0, telone = 0, carico = 0; } masse;
     struct { std::string nome; int cilindri = 0; double cavalli = 0, giri = 1300, kmh = 0, benzina_l = 0, acqua_l = 0, consumo_kg_h = 0; std::vector<double> marce; } motore;
     struct { bool c_e = false, bronzo = false; std::string nome; double calibro = 0, canna = 0, granata_kg = 0, v0 = 0, cadenza = 0, tangenza = 0, el_min = 0, el_max = 0, massa_canna = 0, massa_affusto = 0, rinculo = 0, orecchioni = 0, x = 0; int colpi = 0; } cannone;
+    // --- l'autoblindo (nucleo/src/blindata.cpp): lo spessore delle lastre in millimetri, lo scafo, le torrette e le armi
+    struct { double fianchi = 0, torretta = 0, fondo = 0, serbatoio = 0, tetto = 0; } corazza;
+    struct { double fondo = 0, tetto = 0, torretta_d = 0, torretta_h = 0, torretta_x = 0, torrettina_d = 0, torrettina_h = 0, lamiere_kg = 0, torretta_kg = 0, tagliafili_kg = 0, scorte_kg = 0; } scafo;
+    struct { std::string nome; int torretta = 0, torrettina = 0, coda = 0, colpi = 0, nastro = 250; double calibro = 0, palla_kg = 0, v0 = 0, cadenza = 0, massa = 0, el_min = 0, el_max = 0, settore = 0, inceppa = 0; } mitragliatrici;
     int equipaggio = 0, cassone = 0;
+    bool blindata() const { return corazza.fianchi > 0; }
     bool sanita() const { return stile == "fiat_15ter_sanita"; }      // porta la croce rossa
     static SchedaMezzo carica(const std::string& percorso);
 };
@@ -28,10 +33,11 @@ struct SchedaMezzo {
 enum class Organo : std::uint8_t {
     telaio, longherone, motore, cofano, radiatore, serbatoio, marmitta, cruscotto, volante, sedile, cambio, albero, catena, balestra, assale, ruota, parafango, pedana,
     pianale, sponda, centina, telone, faro, martinetto, carico, riservetta, sacchi,
-    suola, piedistallo, affusto, culla, ricuperatore, canna, otturatore, volantino, mirino
+    suola, piedistallo, affusto, culla, ricuperatore, canna, otturatore, volantino, mirino,
+    piastra, mitragliatrice, tagliafili
 };
 // Con che cosa si muove un componente: è ciò che lo porta dal disegno al mondo
-enum class Moto : std::uint8_t { telaio, ruota, volante, torretta, culla, canna, terra };
+enum class Moto : std::uint8_t { telaio, ruota, volante, torretta, culla, canna, terra, torre, arma };
 
 struct Componente {
     std::string nome;
@@ -43,6 +49,8 @@ struct Componente {
     double sano = 1, pelle = 1;    // struttura; superficie (tela, lamiera, assi)
     double fuoco = 0, bruciato = 0, regge = 1;   // regge: quanto resiste a colpi e scoppi (1 = lamiera)
     int resto = -1;                // −1 al suo posto; altrimenti quale rottame lo porta
+    int gira = -1;                 // quale torre o quale mitragliatrice lo muove
+    int lamiera = -1;              // se è una lastra piana, quale: si colpisce lei, non la scatola che la contiene
     std::vector<Foro> fori;
 };
 
@@ -91,7 +99,33 @@ struct PezzoArt {
     double fumo = 0;
 };
 
-enum class Ruolo : std::uint8_t { autista, passeggero, truppa, comandante, puntatore, brandeggio, otturatorista, caricatore, graduatore };
+// --- l'autoblindo
+struct Lamiera {                   // quattro angoli su un piano, assi del disegno
+    std::array<V3, 4> a{};
+    V3 n{1, 0, 0}, centro;         // la normale, verso fuori; il centro del tondo
+    double spessore = 0.006;       // m
+    double dentro = 1e9, fuori = 0;    // solo fra questi raggi attorno al centro: il cielo di una torretta, il buco nel tetto sotto di lei
+    double aperta = 0;             // quanta parte è feritoia o vuoto fra le lamelle
+    bool taglia(V3 o, V3 d, double& t) const;
+};
+struct Scafo {                    // lo scafo a fette, da prua a poppa
+    struct Fascia { double x, y, z0, z1, feritoia; bool scivolo; std::string nome, tetto; };      // y: mezza larghezza; il nome è della lastra che va da qui alla fetta dopo
+    std::vector<Fascia> fasce;
+    double parabrezza = 0, coda = 0, rotaia = 0, mezza = 0.75;
+};
+Scafo scafo_blindata(const SchedaMezzo& s);
+struct Torre { V3 perno; double raggio = 0.7, az = 0, voluto = 0, v = 0; };     // gira a braccia
+struct Mitragliera {
+    int pezzo = -1, posto = -1, torre = -1;     // il componente, chi la serve, la torre che la porta (−1: la coda)
+    V3 perno;                      // dove la canna passa la lamiera, disegno
+    double prua0 = 0, az = 0, el = 0;           // il mezzo della sua finestra; quanto se ne scosta; alzo
+    int colpi = 300, sparati = 0;
+    double attesa = 0.6, raffica = 0, ricarica = 0, inceppata = 0, sbaglia = 0;
+    V3 err;
+    int uomo = -1;                 // il fante che ha preso di mira
+};
+
+enum class Ruolo : std::uint8_t { autista, passeggero, truppa, comandante, puntatore, brandeggio, otturatorista, caricatore, graduatore, mitragliere, servente };
 struct Posto {
     Ruolo ruolo = Ruolo::passeggero;
     V3 dove;                       // sedile o piedi, disegno
@@ -133,6 +167,11 @@ public:
     std::vector<Resto> resti;
     std::vector<Posto> posti;
     PezzoArt art;
+    std::vector<Lamiera> lamiere;
+    std::vector<Torre> torri;
+    std::vector<Mitragliera> armi;
+    int cartucce = 0, volante_vuoto = 0;        // quelle ancora nelle cassette; da quanti secondi nessuno guida
+    double cambio_posto = 1, imprecisa = 1;     // ogni secondo si guarda chi manca; quanto sbagliano più del solito (nucleo/grado.hpp)
     bool carburante = false;       // o fusti di benzina, sei
     bool munizioni = false;        // il cassone porta casse di granate
     // --- marcia ---
@@ -153,6 +192,7 @@ public:
     bool italiano_ = true;
     V3 meta;                       // dove va chi guida
     bool ha_meta = false;
+    std::vector<V3> dopo;          // i punti che vengono dopo, se la strada gira
 
     void passo(double dt, Ambiente& a, std::vector<Botto>& botti);
     // Colpi: i tagli di un tratto o + d·t con i componenti; poi l'effetto di uno di essi. Rende l'energia spesa
@@ -167,10 +207,13 @@ public:
     bool pronto() const;           // carico, servito, sul bersaglio
     void punta(V3 dir_mondo);      // la direzione voluta della canna
     V3 verso_canna() const;
+    V3 verso_arma(int i) const;    // la canna di una mitragliatrice, mondo
+    V3 bocca_arma(int i) const;
     V3 bocca() const;
     V3 culatta() const;
     Sede sede(int pezzo) const { return sede_[static_cast<std::size_t>(posa_[static_cast<std::size_t>(pezzo)])]; }
     Sede sede_moto(Moto m) const;
+    Sede sede_moto_torre(int i) const;
     void aggiorna();               // ricalcola le sedi
     int trova(const std::string& nome) const;
     int trova(Organo t, int lato = 0, int indice = 0) const;
@@ -186,11 +229,12 @@ public:
     V3 in_mondo(V3 p) const { return pos + q.ruota(p - cg_); }
     V3 velocita_punto(V3 mondo) const { return vel + q.ruota(vett(w, q.inversa(mondo - pos))); }
     double prua() const { return assetto_di(q).prua; }
-    void metti(V3 suolo, double prua);
+    void metti(V3 suolo, double prua, V3 su = {0, 0, 1});
 
     // Chi serve al pezzo o siede a bordo: gli dice dove mettere mani, piedi e occhi
     void servizio(std::vector<Uomo>& uomini, double dt, V3 bersaglio, bool minaccia);
     double piano_sotto(V3 disegno) const;   // il pavimento sotto un punto, o −1e9
+    bool blindata() const { return scheda_->blindata(); }
 
 private:
     friend struct CantiereM;
@@ -198,7 +242,7 @@ private:
     double massa_ = 1, raggio_ = 3;
     V3 cg_;
     Inerzia in_;
-    std::vector<Sede> sede_;       // telaio, torretta, culla, canna, volante, ruote…, resti…
+    std::vector<Sede> sede_;       // telaio, torretta, culla, canna, volante, terra, ruote…, torri…, mitragliatrici…, resti…
     std::vector<int> posa_;        // componente → sede
     double quieto_ = 0;
     void ricalcola();
@@ -207,6 +251,8 @@ private:
     void fiamme(double dt, Ambiente& a, std::vector<Botto>& botti);
     void artiglieria(double dt, Ambiente& a);
     void rottami(double dt, const Suolo& s);
+    void blinda();                 // blindata.cpp: monta l'autoblindo
+    void a_bordo(std::vector<Uomo>& uomini);     // blindata.cpp: chi ci sta dentro, e come
 };
 
 double sovrapressione(double distanza, double kg);   // kPa, Sadovskij

@@ -420,6 +420,7 @@ std::vector<Uscita> Fronte::piano(const Mondo& m, int g) const {
         return b ? b->p : V3{};
     };
     auto quanto_lavora = [&](int rep) {                 // la consegna del comandante [S]
+        if (sc.reparti[S(rep)].fermo(g)) return 0.0;
         const auto i = m.consegne.find(rep);
         if (i == m.consegne.end()) return 1.0;
         return i->second == Consegna::spingere ? 1.35 : i->second == Consegna::risparmiare ? 0.65 : i->second == Consegna::fermi ? 0.0 : i->second == Consegna::addestrare ? 0.6 : 1.0;
@@ -1168,7 +1169,7 @@ std::vector<int> Fronte::chiama(bool alleati, const std::string& modello, int qu
     std::vector<std::pair<double, int>> v;
     for (std::size_t i = 0; i < sc.reparti.size(); ++i) {
         const Reparto& r = sc.reparti[i];
-        if (!r.c_e(visto_.giorno) || alleata(r.parte) != alleati || campo(static_cast<int>(i)) < 0 || (sc.tipi[S(r.tipo(visto_.giorno))].modello != modello && !(r.misto(visto_.giorno) && sc.tipi[S(r.misto(visto_.giorno)->quale)].modello == modello))) continue;
+        if (!r.c_e(visto_.giorno) || r.fermo(visto_.giorno) || alleata(r.parte) != alleati || campo(static_cast<int>(i)) < 0 || (sc.tipi[S(r.tipo(visto_.giorno))].modello != modello && !(r.misto(visto_.giorno) && sc.tipi[S(r.misto(visto_.giorno)->quale)].modello == modello))) continue;
         v.push_back({piano_(sc.luoghi[S(campo_di(visto_.terra.linea, r, visto_.giorno))].p, dove) + k.uniforme(0, 14000), static_cast<int>(i)});
     }
     std::sort(v.begin(), v.end());

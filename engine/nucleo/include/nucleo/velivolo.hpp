@@ -318,6 +318,7 @@ struct Pilota {
 // Una ferita: J joule ceduti in un membro. Rende la causa se uccide, altrimenti nullptr. Le regole sono le stesse per chi vola e per chi sta a terra
 const char* ferisci(Pilota& u, Membro m, int lato, double J, Casuale& c);
 const char* gravita(double J);
+const char* gravita(double J, const Pilota& u);      // conta anche quanto sangue perde l'ultima ferita: una scheggia lenta nell'aorta non è «leggera»
 // Sangue e coscienza in un passo. `aiuto`: quanto si coagula in fretta (1 da solo, di più se qualcuno fascia). Vero se in questo passo perde i sensi
 enum class Esito_f : std::uint8_t { niente, sviene, muore };
 Esito_f dissangua(Pilota& u, double dt, double meta, double aiuto = 1.0);

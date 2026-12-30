@@ -3,7 +3,7 @@ V: mezzo | fiat_18bl |  | Il 18 BL carico, col telone tirato.
 V: foto | colonna_18bl.bmp 0.95 | Autore ignoto, 1915-1918 · pubblico dominio | Una colonna di 18 BL carica di tavole, su una strada di montagna.
 V: mezzo | fiat_18bl | truppa | Lo stesso, con i soldati sul cassone.
 V: mezzo | fiat_18bl | servizio | In moto. Invio per ingrandire e sentirlo.
-R: colonna autiere_it autocannone_75_27_ck
+R: colonna autiere_it autocannone_75_27_ck lancia_1zm
 F: f18 doss
 # 
 Tre tonnellate e mezzo di carico a venticinque chilometri all'ora, con quattro marce e la trasmissione a catena. Entrò in servizio nel 1915, e nel settembre 1918 l'esercito ne aveva più di cinquemila, contando anche la versione BLR.
@@ -34,7 +34,7 @@ V: uomo | fante_it | marcia | Fanti in marcia: se un aereo si avvicina si buttan
 V: foto | colonna_18bl.bmp 0.3 | Autore ignoto, 1915-1918 · pubblico dominio | Autocarri a distanza regolare: dall'alto una colonna si riconosce così.
 V: uomo | fante_au | marcia | Una colonna austro-ungarica.
 V: mezzo | fiat_18bl |  | Un autocarro sulla strada.
-R: ambulanza fiat_18bl fante_au fante_it bombe
+R: ambulanza fiat_18bl lancia_1zm fante_au fante_it bombe
 F: mod doss
 # 
 Di giorno, vicino al fronte, una strada bianca con della polvere sopra si vede da dieci chilometri. Per questo si marciava di notte, o distanziati, o dietro stuoie appese ai pali.
@@ -63,3 +63,43 @@ La Convenzione di Ginevra del 1906 la protegge. Nelle colonne viaggia in coda, s
 # Dall'altra parte
 Che marca di ambulanze a motore usassero gli austro-ungarici sul Piave non siamo riusciti a trovarlo. Per questo non ne abbiamo messe.
 
+@@ lancia_1zm | Lancia 1ZM | L'AUTOBLINDO CON UNA TORRETTA | Mezzi | 40 | mezzi/lancia_1zm
+D: Costruite della terza serie | un centinaio | F
+D: Una squadriglia | sei macchine, e una di riserva | F
+D: Equipaggio | pilota, comandante, tre mitraglieri, un servente | F
+D: Colore | grigioverde | S
+V: mezzo | lancia_1zm |  | La 1ZM: una torretta sola, con la fascia tricolore.
+V: mezzo | lancia_1zm | servizio | In moto, con l'equipaggio ai suoi posti. Invio per ingrandire e sentirla.
+R: lancia_1z colonna fante_it fiat_18bl vittorio_veneto solstizio
+F: lanct lancw albom alcov fdpd z55
+# 
+Un telaio di autocarro leggero chiuso in lastre da sei millimetri. Le 1ZM vennero ordinate dopo Caporetto, per rimpiazzare le macchine perse nella ritirata: le prime sedici furono pronte nel gennaio 1918.
+Portava tre mitragliatrici St. Étienne: due nella torretta, ciascuna nella sua finestra, e una in coda per coprirsi le spalle. Quindicimila cartucce a bordo. Che quelle armi si inceppassero spesso lo dicono tutti.
+# Dentro
+Sei uomini in uno spazio lungo tre metri e mezzo. Il pilota guida a destra, e vede la strada da una feritoia. I mitraglieri della torretta stanno in piedi e girano con lei. In mezzo c'è il serbatoio, corazzato anche lui: cento litri di benzina fra le gambe di tutti.
+Le due rotaie sopra il cofano servono a tagliare i fili tesi attraverso la strada.
+# Dove la si incontra
+Nei mesi fermi restò quasi sempre indietro: strade rotte, fossi e fiumi non la lasciavano passare. Nel giugno 1918 cinque squadriglie combatterono fra il Montello, San Biagio e Fossalta. Dal 30 ottobre inseguirono gli austro-ungarici verso il Tagliamento, davanti alla fanteria.
+# Attaccarla dall'alto
+Le pallottole ordinarie rimbalzano sui fianchi. Sul tetto, più sottile, passano solo da vicino e in picchiata ripida; quelle perforanti entrano anche da più lontano. Una bomba leggera che cade accanto, o un cratere sulla strada, conta più di una lunga raffica: le gomme, il radiatore e le ruote restano scoperti.
+Le sue armi si alzano di trentacinque gradi. Può sparare a un aereo che passa basso e lontano, non a quello che le scende addosso dalla verticale.
+# Dove le fonti non bastano
+Nessuna fonte dice quanto fosse spesso il tetto: quattro millimetri sono una stima. Sulla potenza del motore si va da 35 a 70 cavalli. Un diario del 31 dicembre 1917 racconta di autoblindo che sparano agli aerei; non ho trovato invece nessuna Lancia colpita da un aereo, né un aereo abbattuto da una Lancia.
+
+@@ lancia_1z | Lancia 1Z | L'AUTOBLINDO CON DUE TORRETTE | Mezzi | 41 | mezzi/lancia_1z
+D: Costruite, prima e seconda serie | trentasette | F
+D: In grado di muovere dopo la ritirata | ventotto, secondo una fonte | F
+D: Colore | grigioverde | S
+V: mezzo | lancia_1z |  | La 1Z: una torretta piccola sopra quella grande, e nessuna fascia tricolore.
+V: mezzo | lancia_1z | servizio | In moto, con l'equipaggio ai suoi posti. Invio per ingrandire e sentirla.
+R: lancia_1zm caporetto colonna fante_it
+F: lanct lancw albom z55
+# 
+La prima Lancia blindata, del 1915. Due mitragliatrici nella torretta grande e una in quella piccola, che le sta sopra: tutt'e due girano per conto loro. È alta due metri e novanta, e si vede da lontano.
+Le prime sette montavano Maxim tedesche, trovate nella stiva di un piroscafo catturato; le altre le Vickers-Maxim da 6,5.
+# Nella ritirata
+Fra il Tagliamento e il Piave, nel novembre 1917, le squadriglie rimaste fecero da retroguardia. Le medaglie raccontano di macchine accerchiate nei paesi, di un ponte crollato sotto una di loro, di un varco aperto a Pianzano l'8 novembre mentre il nemico aggirava le colonne.
+# Quando la si incontra
+Fino alla fine di febbraio del 1918 le colonne italiane hanno questa. Poi arrivano le 1ZM, con una torretta sola: più basse, e con un'arma che guarda indietro.
+# Dove le fonti non bastano
+L'altezza della torretta piccola cambia da un disegno all'altro. Il peso dei singoli pezzi è stimato in modo che la macchina carica faccia le 4,2 tonnellate della fonte.

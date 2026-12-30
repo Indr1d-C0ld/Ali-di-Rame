@@ -245,3 +245,10 @@ TEST_CASE("colpi in acqua e nel fango: si riconosce dove cadono, e schegge e sch
     f.avanza(10, {}, nullptr);
     CHECK(f.specchi.empty());
 }
+
+TEST_CASE("ferite: nel diario la gravità conta anche il sangue, non solo l'urto") {
+    Pilota u;
+    CHECK(std::string(gravita(60, u)) == "ferita leggera");
+    u.annota({Membro::torace, 1, {}, {}, 0.004f, 60.0f, 0, Munizione::ordinaria, false, false, 0, 0.05f});
+    CHECK(std::string(gravita(60, u)) == "ferita grave");
+}

@@ -13,7 +13,7 @@ namespace kots {
 enum class Munizione : std::uint8_t { ordinaria, perforante, tracciante, incendiaria, palletta, scheggia, esplosiva };
 
 enum class Materia : std::uint8_t {
-    tela, abete, frassino, compensato, alluminio, acciaio, corazza, ghisa, ottone, gomma, cuoio, celluloide, carne, osso, benzina, olio, acqua, terra, QUANTE
+    tela, abete, frassino, compensato, alluminio, acciaio, corazza, ghisa, ottone, gomma, cuoio, celluloide, carne, osso, benzina, olio, acqua, terra, blindatura, QUANTE
 };
 struct Sostanza {
     const char* nome;

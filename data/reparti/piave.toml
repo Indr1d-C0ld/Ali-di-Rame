@@ -14,7 +14,7 @@ bristol = { nome = "Bristol F.2b", vel = 195, forza = 0.95, dietro = 0.75, posti
 re8 = { nome = "R.E.8", vel = 162, dietro = 0.45, posti = 2, modello = "re8" }
 saml_s2 = { nome = "SAML S.2", vel = 160, dietro = 0.45, posti = 2, modello = "saml_s2" }
 sp3 = { nome = "SP.3", vel = 145, dietro = 0.05, posti = 2 }
-sia7b = { nome = "SIA 7B", vel = 187, dietro = 0.40, posti = 2 }
+sia7b = { nome = "SIA 7B", vel = 187, dietro = 0.40, posti = 2, modello = "sia7b" }
 pomilio_pe = { nome = "Pomilio PE", vel = 190, dietro = 0.45, posti = 2, modello = "pomilio_pe" }
 sva = { nome = "SVA 5", vel = 230, forza = 0.55, modello = "sva5" }
 caproni3 = { nome = "Caproni Ca.3", vel = 140, dietro = 0.60, posti = 4, modello = "caproni_ca3" }
@@ -315,7 +315,7 @@ settore = "montello"
 piloti = 8
 voli = 0.8
 campi = [["1917-11-10", "Istrana"], ["1918-02-25", "Casoni"], ["1918-05-15", "Istrana"]]
-aerei = [["1917-11-10", "sp3"], ["1918-02-15", "sia7b"], ["1918-06-24", "pomilio_pe"]]
+aerei = [["1917-11-10", "sp3"], ["1917-12-10", "sia7b"], ["1918-06-24", "pomilio_pe"]]      # quattro SIA nel dicembre 1917 [F]; il giorno è S
 comando = [["1917-11-10", "Lodi"], ["1917-12-20", "Volontè"], ["1918-07-12", "Faccenda"]]
 [[reparto]]
 sigla = "23a"
@@ -338,6 +338,7 @@ piloti = 9
 voli = 0.9
 campi = [["1917-11-10", "Marcon"], ["1918-07-24", "Malcontenta"]]
 aerei = [["1917-11-10", "sp3"], ["1918-02-03", "sia7b"], ["1918-07-05", "pomilio_pe"]]
+fermo = [["1918-04-03", "1918-05-11", "Si ispezionano i SIA 7B e si cambiano i cavi delle ali."], ["1918-06-24", "1918-07-05", "I SIA 7B non volano più, e i Pomilio non sono ancora arrivati."]]      # [F]
 comando = [["1917-12-15", "Valsecchi"], ["1917-12-28", "Bardella"], ["1918-04-04", "Russo"]]
 [[reparto]]
 sigla = "33a"
@@ -358,7 +359,7 @@ settore = "grappa"
 piloti = 8
 voli = 0.8
 campi = [["1917-11-10", "Istrana"], ["1918-02-25", "Casoni"]]
-aerei = [["1917-11-10", "sp3"], ["1917-11-28", "sia7b"], ["1918-06-28", "pomilio_pe"]]
+aerei = [["1917-11-10", "sp3"], ["1917-11-28", "sia7b"], ["1918-06-24", "pomilio_pe"]]      # i voli coi SIA furono sospesi il 24 giugno [F]; che valesse anche qui è S
 comando = [["1917-12-10", "Gori"], ["1918-10-01", "Robino"]]
 [[reparto]]
 sigla = "38a"
@@ -369,7 +370,7 @@ settore = "mare"
 piloti = 10
 voli = 1.0
 campi = [["1917-11-10", "Tessera"], ["1918-05-28", "Malcontenta"]]
-aerei = [["1917-11-10", "sia7b"], ["1918-06-28", "pomilio_pe"]]
+aerei = [["1917-11-10", "sia7b"], ["1918-06-24", "pomilio_pe"]]
 comando = [["1917-11-15", "Rizzani"], ["1918-07-07", "Panizzera"], ["1918-10-25", "Colombo"]]
 
 # --- bombardieri: quattro o sette uomini per aereo, qui si contano i piloti [S]

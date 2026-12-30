@@ -29,7 +29,9 @@ enum class Stoffa : std::uint8_t {
     // sanità
     telo_corsia, muro_villa, muro_barchessa, tegole, pietra_bianca, bandiera, furgone,
     // chi rifornisce
-    mantello, criniera, finimento, panno, volto
+    mantello, criniera, finimento, panno, volto,
+    // l'autoblindo
+    blindo, blindo_dentro, pneumatico, lamella, buio
 };
 
 struct Soggetto {

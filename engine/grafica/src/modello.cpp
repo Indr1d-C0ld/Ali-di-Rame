@@ -74,6 +74,10 @@ double apertura(const Scheda& s, double x, double y) {
         const double q = (x - xp + 0.03) / 0.25, d = q > 0 ? 5.0 : 2.2, a = std::pow(std::pow(std::abs(q), d) + std::pow(std::abs(y) / 0.31, d), 1 / d);
         return std::min(a, std::hypot((x - f.x_osservatore) / 0.37, y / 0.345));
     }
+    if (f.stile == "sia") {            // il pilota in un tondo sotto l'ala; dietro una goccia lunga, larga davanti e stretta verso il supporto dell'arma [M]
+        const double a = std::pow(std::pow(std::abs(x + 0.34) / 0.29, 2.4) + std::pow(std::abs(y) / 0.265, 2.4), 1 / 2.4), q = (x + 1.42) / 0.63;
+        return std::min(a, std::pow(std::pow(std::abs(q), 2.6) + std::pow(std::abs(y) / misto(0.17, 0.285, liscio(-1.0, 0.1, q)), 2.6), 1 / 2.6));
+    }
     if (f.stile == "dfw") {            // un ovale per il pilota sotto l'ala, e dietro il tondo del cerchio [S]
         const double a = std::hypot((x - xp) / 0.42, y / 0.29), b = std::hypot(x - f.x_osservatore, y) / 0.40;
         return std::min(a, b);
@@ -136,6 +140,11 @@ Pianta pianta(const SchedaAla& a, double y) {
         p.avanti = 0.10 * (1 - std::sqrt(std::max(0.0, 1 - u * u))) + 0.80 * std::pow(h, 1.05), p.dietro = 0.09 * (1 - std::sqrt(std::max(0.0, 1 - g * g))), p.chiude = std::sqrt(std::max(0.0, 1 - std::pow(std::max(0.5 * u, h), 6)));
         if (a.alettoni) p.dietro -= 0.170 * liscio(a.inizio_alettone - 0.05, a.semiapertura - 0.15, y);
         if (y < a.svaso) p.scavo = a.fondo_svaso * std::sqrt(std::max(0.0, 1 - std::pow(y / a.svaso, 2.4))), p.dietro += p.scavo;
+    } else if (a.angoli_tondi > 0) {   // diritta fino in cima, gli angoli tondi; l'alettone si allarga verso l'estremità, e al centro uno scavo tondo per guardare in su
+        const double r = a.angoli_tondi, u = std::clamp((y - a.semiapertura + r) / r, 0.0, 1.0), k = 1 - std::sqrt(std::max(0.0, 1 - u * u));
+        p.avanti = 0.92 * r / a.corda * k, p.dietro = 1.25 * r / a.corda * k, p.chiude = std::sqrt(std::max(0.0, 1 - std::pow(u, 6)));
+        if (a.alettoni) p.dietro -= a.allarga_alettone / a.corda * std::clamp((y - a.inizio_alettone) / (a.semiapertura - r - a.inizio_alettone), 0.0, 1.0);
+        if (y < a.svaso) p.scavo = a.fondo_svaso * std::sqrt(std::max(0.0, 1 - std::pow(y / a.svaso, 2.4))), p.dietro += p.scavo;
     } else if (a.sbieca) {             // il Camel: l'angolo davanti è tondo, poi l'estremità va indietro e in fuori quasi diritta; la punta sta vicino al bordo d'uscita [fotografie]
         const double s = std::clamp((y - a.semiapertura + 0.46) / 0.46, 0.0, 1.0), h = std::max(0.0, (s - 0.45) / 0.55);
         p.avanti = 0.66 * std::pow(s, 2.1), p.dietro = 0.20 * (1 - std::sqrt(std::max(0.0, 1 - h * h))), p.chiude = std::sqrt(std::max(0.0, 1 - std::pow(s, 9)));
@@ -144,7 +153,7 @@ Pianta pianta(const SchedaAla& a, double y) {
         const double s = std::min(1.0, (y - inizio) / (a.semiapertura - inizio)), k = 1 - std::sqrt(std::max(0.0, 1 - s * s));
         p.avanti = 0.42 * k, p.dietro = 0.34 * k, p.chiude = std::sqrt(std::max(0.0, 1 - std::pow(s, 8)));
     }
-    p.festone = (a.festonata ? 0.024 + 0.030 * liscio(2.9, 5.1, y) : a.sva ? 0.022 : 0.016) / a.corda * std::abs(std::sin(PI * y / a.centina()));   // il filo del bordo d'uscita tira fra una centina e l'altra
+    p.festone = (a.angoli_tondi > 0 ? 0.030 : a.festonata ? 0.024 + 0.030 * liscio(2.9, 5.1, y) : a.sva ? 0.022 : 0.016) / a.corda * std::abs(std::sin(PI * y / a.centina()));   // il filo del bordo d'uscita tira fra una centina e l'altra
     return p;
 }
 

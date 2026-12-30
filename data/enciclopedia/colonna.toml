@@ -8,7 +8,7 @@ viste = [
   { tipo = "uomo", che = "fante_au", come = "marcia", testo = "Una colonna austro-ungarica." },
   { tipo = "mezzo", che = "fiat_18bl", testo = "Un autocarro sulla strada." },
 ]
-vedi = ["ambulanza", "fiat_18bl", "fante_au", "fante_it", "bombe"]
+vedi = ["ambulanza", "fiat_18bl", "lancia_1zm", "fante_au", "fante_it", "bombe"]
 fonti = [
   "Calcolo della simulazione",
   "Dossier del progetto, docs/ricerca",

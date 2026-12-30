@@ -24,19 +24,19 @@
 namespace kots {
 
 enum class Compito : std::uint8_t { caccia, scorta, pallone, colonna, campo, fotografie, artiglieria, ponte, agente, paracadute, segnali, piccioni, volantini, bombardamento };
-inline constexpr int COMPITI = 14, AEREI_IN_VOLO = 20;
+inline constexpr int COMPITI = 14, AEREI_IN_VOLO = 21;
 inline bool per_le_spie(Compito c) { return c >= Compito::agente && c <= Compito::piccioni; }        // il servizio informazioni
 inline bool al_bersaglio(Compito c) { return c == Compito::ponte || c == Compito::colonna || c == Compito::campo || c == Compito::bombardamento; }      // qualcosa da colpire a terra
 inline bool di_notte(Compito c) { return c == Compito::agente || c == Compito::paracadute || c == Compito::piccioni; }
 const char* nome_di(Compito c);
-const char* file_di(int aereo);                // 0 Hanriot, 1 Albatros, 2 SAML, 3 Brandenburg, 4 Caproni, 5 Brandenburg da bombardamento notturno, 6 Aviatik, 7 UFAG, 8 SPAD, 9 Phönix D.I, 10 Camel, 11 Phönix C.I, 12 SPAD XIII, 13 Phönix D.II, 14 Nieuport 11, 15 Pomilio PE, 16 R.E.8, 17 SVA 5, 18 Albatros D.V, 19 DFW C.V
+const char* file_di(int aereo);                // 0 Hanriot, 1 Albatros, 2 SAML, 3 Brandenburg, 4 Caproni, 5 Brandenburg da bombardamento notturno, 6 Aviatik, 7 UFAG, 8 SPAD, 9 Phönix D.I, 10 Camel, 11 Phönix C.I, 12 SPAD XIII, 13 Phönix D.II, 14 Nieuport 11, 15 Pomilio PE, 16 R.E.8, 17 SVA 5, 18 Albatros D.V, 19 DFW C.V, 20 SIA 7B
 const char* reparto_di(int aereo);             // chi lo vola, se non si dice altro
 const char* casa_di(int aereo);                // il campo del suo reparto
 int arrivo_di(int aereo);                      // da che giorno quel reparto ce l'ha
 int partenza_di(int aereo);                    // l'ultimo giorno che vola qui: i tedeschi tornano in Francia a marzo del 1918
 inline bool in_servizio(int aereo, int giorno) { return giorno >= arrivo_di(aereo) && giorno <= partenza_di(aereo); }
-inline bool aereo_nostro(int a) { return a == 0 || a == 2 || a == 4 || a == 8 || a == 10 || a == 12 || a == 14 || a == 15 || a == 16 || a == 17; }
-inline bool aereo_biposto(int a) { return (a >= 2 && a <= 5) || a == 7 || a == 11 || a == 15 || a == 16 || a == 19; }      // ha qualcuno oltre al pilota
+inline bool aereo_nostro(int a) { return a == 0 || a == 2 || a == 4 || a == 8 || a == 10 || a == 12 || a == 14 || a == 15 || a == 16 || a == 17 || a == 20; }
+inline bool aereo_biposto(int a) { return (a >= 2 && a <= 5) || a == 7 || a == 11 || a == 15 || a == 16 || a == 19 || a == 20; }      // ha qualcuno oltre al pilota
 inline bool aereo_grande(int a) { return a == 4; }       // tre motori e quattro uomini
 inline bool aereo_notturno(int a) { return a == 5; }     // il comando lo manda solo di notte
 const std::vector<SchedaCarico>& carichi_di(int aereo);  // che bombe può portare; vuoto per i caccia
@@ -48,6 +48,9 @@ inline bool aereo_solitario(int a) { return a == 17; }   // un ricognitore lonta
 inline bool servono_le_bombe(Compito c) { return c == Compito::bombardamento || c == Compito::ponte || c == Compito::colonna || c == Compito::campo; }
 inline bool sceglie_le_bombe(Compito c, int a) { return a == 10 ? c == Compito::colonna || c == Compito::campo : (aereo_biposto(a) || aereo_solitario(a)) && !(c >= Compito::agente && c <= Compito::volantini); }      // per il servizio informazioni e coi manifestini il carico è un altro
 bool adatto(Compito c, int aereo);
+struct Ordine;
+const char* blindata_di(int giorno);           // la Lancia di quel giorno: due torrette fino a febbraio 1918, poi una
+int blindate_di(const Ordine& o);              // quante autoblindo sulla strada: con la colonna italiana, o alle calcagna di quella austriaca
 inline int biposto_di(bool nostro) { return nostro ? 2 : 3; }     // il ricognitore da scortare, o da cacciare
 inline int gregario_di(int a) { return aereo_biposto(a) ? (aereo_britannico(a) ? 10 : aereo_nostro(a) ? 0 : aereo_tedesco(a) ? 18 : 1) : a; }       // la scorta di un biposto, o un compagno del proprio reparto
 inline constexpr int DEL_GIORNO = 5;           // il tempo che faceva davvero quel giorno (nucleo/clima.hpp)
@@ -281,9 +284,13 @@ private:
     std::string dove_;                         // dove si è atterrati
     std::vector<bool> batterie_;               // di chi è ogni batteria: vero se di chi gioca
     std::array<int, 2> truppe_{0, 0};          // gli uomini della colonna, da … a
+    std::vector<int> blindate_;                // le autoblindo, da qualunque parte stiano
+    static bool blindata_ferma(const Scena& z, int k);
+    std::string colpiti_in_strada() const;
+    bool blindate_via_ = false;                // le nostre partono quando arriva chi gioca
     std::vector<int> mezzi_, parcheggiati_, crivelli_;    // crivelli_: i colpi presi da ciascun aereo in fila
     std::size_t centri_ = 0;
-    int fuori_ = 0, mezzi_fuori_ = 0, aerei_fuori_ = 0, tele_fuori_ = 0, campate_ = 0, gia_tele_ = 0, gia_campate_ = 0, caduti_ = 0, persi_ = 0, interi_ = 0;
+    int fuori_ = 0, mezzi_fuori_ = 0, blinde_fuori_ = 0, aerei_fuori_ = 0, tele_fuori_ = 0, campate_ = 0, gia_tele_ = 0, gia_campate_ = 0, caduti_ = 0, persi_ = 0, interi_ = 0;
     std::vector<int> gia_rotti_;       // per ogni ponte: le campate che mancavano già
     std::array<bool, 12> prese_{};
     bool mani_mie_ = false;                    // almeno una lastra l'ha fatta chi gioca

@@ -17,9 +17,9 @@ namespace {
 struct Luogo { double lat, lon; const char* nome; };
 constexpr const char* COMPITO[COMPITI]{"Caccia al ricognitore", "Scorta a un ricognitore", "Attacco a un pallone", "Mitragliamento di una colonna", "Incursione su un campo", "Ricognizione fotografica", "Direzione del tiro", "Bombardamento di una passerella",
                                            "Un informatore da posare di là", "Un informatore col paracadute", "Lettura dei teli", "Piccioni per un informatore", "Lancio di manifestini", "Bombardamento delle retrovie"};
-constexpr const char* FILE_[AEREI_IN_VOLO]{"hanriot_hd1", "albatros_d3_oef153", "saml_s2", "brandenburg_c1", "caproni_ca3", "brandenburg_c1_notte", "aviatik_d1", "ufag_c1", "spad7", "phonix_d1", "sopwith_camel", "phonix_c1", "spad13", "phonix_d2", "nieuport11", "pomilio_pe", "re8", "sva5", "albatros_d5", "dfw_c5"};
-constexpr const char* CASA[AEREI_IN_VOLO]{"S. Luca", "Ghirano", "S. Luca", "Motta di Livenza", "Padova", "La Comina", "S. Fior", "Gajarine", "Marcon", "S. Pietro in Campo", "Grossa", "Godega", "Quinto di Treviso", "Colle Umberto", "Marcon", "Marcon", "Istrana", "S. Pelagio", "S. Fior", "Motta di Livenza"};
-constexpr const char* REPARTO[AEREI_IN_VOLO]{"78a Squadriglia", "Flik 51/J", "115a Squadriglia", "Flik 19", "7a Squadriglia Caproni", "Flik 105/G", "Flik 74/J", "Flik 4/D", "77a Squadriglia", "Flik 30/J", "28 Squadron", "Flik 28/D", "91a Squadriglia", "Flik 68/J", "77a Squadriglia", "23a Squadriglia", "34 Squadron", "87a Squadriglia", "Jasta 39", "FA(A) 204"};      // la 105/G, che era la 33, stava fra La Comina e Aviano [F, dossier 16]; la 7a stava a Padova dal 4 gennaio al 22 luglio 1918 [F, dossier 9]
+constexpr const char* FILE_[AEREI_IN_VOLO]{"hanriot_hd1", "albatros_d3_oef153", "saml_s2", "brandenburg_c1", "caproni_ca3", "brandenburg_c1_notte", "aviatik_d1", "ufag_c1", "spad7", "phonix_d1", "sopwith_camel", "phonix_c1", "spad13", "phonix_d2", "nieuport11", "pomilio_pe", "re8", "sva5", "albatros_d5", "dfw_c5", "sia7b"};
+constexpr const char* CASA[AEREI_IN_VOLO]{"S. Luca", "Ghirano", "S. Luca", "Motta di Livenza", "Padova", "La Comina", "S. Fior", "Gajarine", "Marcon", "S. Pietro in Campo", "Grossa", "Godega", "Quinto di Treviso", "Colle Umberto", "Marcon", "Marcon", "Istrana", "S. Pelagio", "S. Fior", "Motta di Livenza", "Istrana"};
+constexpr const char* REPARTO[AEREI_IN_VOLO]{"78a Squadriglia", "Flik 51/J", "115a Squadriglia", "Flik 19", "7a Squadriglia Caproni", "Flik 105/G", "Flik 74/J", "Flik 4/D", "77a Squadriglia", "Flik 30/J", "28 Squadron", "Flik 28/D", "91a Squadriglia", "Flik 68/J", "77a Squadriglia", "23a Squadriglia", "34 Squadron", "87a Squadriglia", "Jasta 39", "FA(A) 204", "36a Squadriglia"};      // la 105/G, che era la 33, stava fra La Comina e Aviano [F, dossier 16]; la 7a stava a Padova dal 4 gennaio al 22 luglio 1918 [F, dossier 9]
 constexpr int MESE[5]{5, 1, 3, 6, 7};            // del 1918: quando un tempo scelto a piacere è di casa
 // dove, di là e di qua: il punto sta quattro o cinque chilometri dietro la linea
 constexpr Luogo DI_LA[]{{45.742, 12.503, "le batterie a oriente di Ponte di Piave"}, {45.668, 12.592, "i depositi presso S. Donà"}, {45.868, 12.262, "le riserve fra Susegana e Conegliano"}, {45.802, 12.402, "gli accantonamenti a nord di Cimadolmo"}};
@@ -85,8 +85,8 @@ const char* nome_di(Compito c) { return COMPITO[static_cast<std::size_t>(c)]; }
 const char* file_di(int a) { return FILE_[static_cast<std::size_t>(a)]; }
 const char* reparto_di(int a) { return REPARTO[static_cast<std::size_t>(a)]; }
 const char* casa_di(int a) { return CASA[static_cast<std::size_t>(a)]; }
-int arrivo_di(int a) { return a == 6 ? giorno_di(1918, 1, 23) : a == 7 ? giorno_di(1918, 6, 1) : a == 9 ? giorno_di(1918, 6, 10) : a == 10 ? giorno_di(1917, 11, 28) : a == 11 ? giorno_di(1918, 5, 20) : a == 12 ? giorno_di(1918, 3, 11) : a == 13 ? giorno_di(1918, 6, 5) : a == 15 ? giorno_di(1918, 2, 15) : a == 16 ? giorno_di(1917, 11, 28) : a == 17 ? giorno_di(1918, 5, 20) : a == 18 ? giorno_di(1917, 11, 12) : primo_giorno(); }      // la 74/J nasce a S. Fior con gli Aviatik [F, dossier 9]
-int partenza_di(int a) { return a == 18 ? giorno_di(1918, 3, 24) : a == 19 ? giorno_di(1918, 3, 14) : armistizio(); }      // la Jasta 1 passa al fronte occidentale il 25 marzo [F]; l'ultima Flieger-Abteilung va via fra metà febbraio e metà marzo [C, dossier 46]
+int arrivo_di(int a) { return a == 6 ? giorno_di(1918, 1, 23) : a == 7 ? giorno_di(1918, 6, 1) : a == 9 ? giorno_di(1918, 6, 10) : a == 10 ? giorno_di(1917, 11, 28) : a == 11 ? giorno_di(1918, 5, 20) : a == 12 ? giorno_di(1918, 3, 11) : a == 13 ? giorno_di(1918, 6, 5) : a == 15 ? giorno_di(1918, 2, 15) : a == 16 ? giorno_di(1917, 11, 28) : a == 17 ? giorno_di(1918, 5, 20) : a == 18 ? giorno_di(1917, 11, 12) : a == 20 ? giorno_di(1917, 11, 28) : primo_giorno(); }      // la 74/J nasce a S. Fior con gli Aviatik [F, dossier 9]
+int partenza_di(int a) { return a == 18 ? giorno_di(1918, 3, 24) : a == 19 ? giorno_di(1918, 3, 14) : a == 20 ? giorno_di(1918, 6, 24) : armistizio(); }      // la Jasta 1 passa al fronte occidentale il 25 marzo [F]; l'ultima Flieger-Abteilung va via fra metà febbraio e metà marzo [C, dossier 46]
 const std::vector<SchedaCarico>& carichi_di(int a) {
     static const auto tutti = [] {
         std::vector<std::vector<SchedaCarico>> v;
@@ -122,6 +122,16 @@ bool adatto(Compito c, int a) {
     }
 }
 Meteo tempo_numero(int k) { return k == 1 ? Meteo::inverno() : k == 2 ? Meteo::tramontana() : k == 3 ? Meteo::pioggia_di_giugno() : k == 4 ? Meteo::afa() : Meteo::sereno(); }
+constexpr const char* BLINDATE = "Due autoblindo: non sparano sopra di sé. Lasciarle a chi ha bombe.";
+// Le Lancia sulla nostra carta: il Solstizio e l'inseguimento sono documentati giorno per giorno; negli altri mesi stavano ferme, e una volta su sei qualcuna si muove [F le date, dossier 55 §6; la quota è S]
+const char* blindata_di(int giorno) { return giorno < giorno_di(1918, 3, 1) ? "lancia_1z" : "lancia_1zm"; }
+int blindate_di(const Ordine& o) {
+    if (o.compito != Compito::colonna || o.zona == Zona::altopiano || o.scenario) return 0;
+    const int g = o.giorno;
+    if (aereo_nostro(o.aereo)) return g >= giorno_di(1918, 10, 30) ? 2 : 0;       // l'inseguimento: le squadriglie sono passate di là dal Piave
+    if ((g >= giorno_di(1918, 6, 15) && g <= giorno_di(1918, 6, 23)) || g >= giorno_di(1918, 10, 24)) return 2;
+    return (o.seme * 5 + static_cast<std::uint64_t>(g)) % 6 == 0 ? 2 : 0;
+}
 int primo_giorno() { return giorno_di(1917, 11, 10); }
 int armistizio() { return giorno_di(1918, 11, 4); }
 int ultimo_giorno() { return giorno_di(1918, 10, 29); }              // a tirare a sorte
@@ -279,9 +289,11 @@ Ordine Ordine::scrivi(Compito c, int aereo, int tempo, int avversari, bool da_te
             if (o.linea.dal(o.meta.x, o.meta.y) * lato < std::abs(te.dal_fronte(o.meta.x, o.meta.y)) - 2500) {      // la linea gli viene addosso: non marciano più verso il fronte, se ne vanno
                 std::swap(o.meta, o.meta_b);
                 o.testo = {"Colonne in ritirata, " + o.luogo + ".", "Uomini, carri e pezzi su una strada sola: fermare la testa e la strada è chiusa. Attaccare", "lungo la colonna, non di traverso. Le retroguardie hanno mitragliatrici."};
+                if (blindate_di(o)) o.testo.push_back(noi ? "Due nostre autoblindo li inseguono: hanno il tricolore sulla torretta." : BLINDATE);
                 break;
             }
             o.testo = {"Truppe in marcia verso la linea, " + o.luogo + ".", "Sorprenderle sulla strada e disperderle. Attaccare lungo la colonna, non di traverso,", "e non tornare due volte dalla stessa parte: hanno mitragliatrici."};
+            if (blindate_di(o)) o.testo.push_back(noi ? "Due nostre autoblindo li inseguono: hanno il tricolore sulla torretta." : BLINDATE);
             break;
         }
         case Compito::campo: {

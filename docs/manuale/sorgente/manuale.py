@@ -21,7 +21,7 @@ def figura(nomi, dida):
 SCHEDE = [   # file, immagine, abitacolo, chi lo volava
  ("nieuport11","nieuport11","cabina_nieuport"),("hanriot_hd1","hanriot_hd1","cabina_hanriot"),("spad7","spad7","cabina_spad"),("spad13","spad13","cabina_spad13"),("sopwith_camel","sopwith_camel","cabina_camel"),
  ("albatros_d3_oef153","albatros_d3","cabina_albatros"),("albatros_d5","albatros_d5","cabina_albatros_d5"),("aviatik_d1","aviatik_d1","cabina_aviatik"),("phonix_d1","phonix_d1","cabina_phonix"),("phonix_d2","phonix_d2","cabina_phonix_d2"),
- ("saml_s2","saml_s2","cabina_saml"),("pomilio_pe","pomilio_pe","cabina_pomilio"),("re8","re8","cabina_re8"),("sva5","sva5","cabina_sva5"),("brandenburg_c1","brandenburg_c1","cabina_brandenburg"),("ufag_c1","ufag_c1","cabina_ufag"),("phonix_c1","phonix_c1","cabina_phonix_c"),("dfw_c5","dfw_c5","cabina_dfw"),("caproni_ca3","caproni_ca3","cabina_caproni"),("brandenburg_c1_notte","brandenburg_notte","fari_atterraggio")]
+ ("saml_s2","saml_s2","cabina_saml"),("pomilio_pe","pomilio_pe","cabina_pomilio"),("sia7b","sia7b","cabina_sia"),("re8","re8","cabina_re8"),("sva5","sva5","cabina_sva5"),("brandenburg_c1","brandenburg_c1","cabina_brandenburg"),("ufag_c1","ufag_c1","cabina_ufag"),("phonix_c1","phonix_c1","cabina_phonix_c"),("dfw_c5","dfw_c5","cabina_dfw"),("caproni_ca3","caproni_ca3","cabina_caproni"),("brandenburg_c1_notte","brandenburg_notte","fari_atterraggio")]
 
 def num(x): return f"{x:.0f}"
 def aereo(nome, testo):
@@ -56,7 +56,7 @@ def corpo(md):
             while i + 1 < len(righe) and righe[i+1].strip(): i += 1; t.append(righe[i])
             out.append(aereo(n, t))
         elif r.strip() == "@obiettivi":
-            n, h = obiettivi(); assert n == 124, n; out.append(h)
+            n, h = obiettivi(); assert n == 125, n; out.append(h)
         elif r.startswith("> "): out.append(f'<aside>{riga(r[2:])}</aside>')
         elif r.startswith("|"):
             t = []

@@ -43,7 +43,7 @@ struct Costruttore {
         fus = tronco("fusoliera anteriore", -1, f.x_muso, f.x_abitacolo, w, h, 0.0, 0.34 * m + s.masse.castello + 0.3 * s.masse.cavi, 0.07);
         abit = tronco("abitacolo", fus, f.x_abitacolo, f.x_posteriore, w, h, 0.0, 0.26 * m + s.masse.comandi + s.masse.equipaggiamento, 0.05);
         struct { double w, h, z; } dietro{w * 0.78, h * 0.80, 0.02}, fondo{w * 0.42, h * 0.50, 0.05};
-        if (f.stile == "ufag" || f.stile == "spad" || f.stile == "phonix" || f.stile == "phonix_c" || f.stile == "camel" || f.stile == "nieuport" || f.stile == "pomilio" || f.stile == "re8" || f.stile == "sva" || f.stile == "dfw")         // il dorso è dritto e il ventre sale: la coda sta tutta sopra l'asse, e a terra non deve toccare
+        if (f.stile == "ufag" || f.stile == "spad" || f.stile == "phonix" || f.stile == "phonix_c" || f.stile == "camel" || f.stile == "nieuport" || f.stile == "pomilio" || f.stile == "re8" || f.stile == "sva" || f.stile == "dfw" || f.stile == "sia")         // il dorso è dritto e il ventre sale: la coda sta tutta sopra l'asse, e a terra non deve toccare
             for (auto* q : {&dietro, &fondo}) {
                 const double x = q == &dietro ? 0.5 * (f.x_posteriore + f.x_coda) : 0.5 * (f.x_coda + f.x_fine);
                 for (std::size_t i = 1; i < f.sezioni.size(); ++i)
@@ -343,7 +343,7 @@ struct Costruttore {
                         asta(std::string("montante della navicella") + quale[t] + lato_m(l), Tipo::cabana, fus, {x, l * 0.95 * s.fusoliera.semilarghezza, s.fusoliera.semialtezza * 0.9}, {x, l * 1.05 * s.fusoliera.semilarghezza, a.z}, s.masse.cabane / 12, l, 0.008);
                     } else if (n == 0)
                         asta(std::string("montante di cabana") + quale[t] + lato_m(l), Tipo::cabana, fus, s.piedi_cabane.y > 0 ? V3{t ? s.piedi_cabane.x_dietro : s.piedi_cabane.x_davanti, l * s.piedi_cabane.y, t ? s.piedi_cabane.z_dietro : s.piedi_cabane.z_davanti} : V3{a.x_attacco - xa[t] * a.corda, l * (s.motore.rotativo ? 0.32 : 0.37), s.fusoliera.semialtezza * (s.motore.rotativo ? 0.9 : 0.54)},
-                             {a.x_attacco - xa[t] * a.corda, (s.fusoliera.stile == "nieuport" && t) || s.fusoliera.stile == "pomilio" || s.fusoliera.stile == "sva" ? l * 0.02 : l * a.semicentro * (s.motore.rotativo ? 0.9 : 0.98), a.z}, s.masse.cabane / 4, l, 0.009);   // l'Albatros le ha divaricate [F25]
+                             {a.x_attacco - xa[t] * a.corda, (s.fusoliera.stile == "nieuport" && t) || s.fusoliera.stile == "pomilio" || s.fusoliera.stile == "sva" || s.fusoliera.stile == "sia" ? l * 0.02 : l * a.semicentro * (s.motore.rotativo ? 0.9 : 0.98), a.z}, s.masse.cabane / 4, l, 0.009);   // l'Albatros le ha divaricate [F25]
                     const V3 basso = n == 0 ? V3{b.x_attacco - xb[t] * b.corda, l * b.semicentro, b.z} : punto_ala(b, yb[N], l, xb[t]), alto = punto_ala(a, ya[N + 1], l, xa[t]);
                     if (a.rigida) {                 // dal fianco della fusoliera un puntone di tubo sale alla prima testa della W: tira in volo e spinge a terra, da solo
                         Cavo c;
@@ -696,6 +696,11 @@ Velivolo Velivolo::costruisci(const Scheda& s, std::uint64_t seme) {
     for (auto& p : v.parti) {
         const double k = 1.0 + 0.06 * (caso.uniforme() + caso.uniforme() - 1.0);
         p.giunto.f *= k, p.giunto.m *= k, p.giunto.t *= k;
+    }
+    if (s.difetti.attacchi_g > 0) {                        // gli attacchi li fece male l'officina: un aereo è diverso dal vicino, e i quattro dello stesso sono fratelli
+        Casuale fatto(seme * 0x9e3779b97f4a7c15ull + 71);
+        const double k = 1.0 + s.difetti.attacchi_varia * (2 * fatto.uniforme() - 1);
+        for (auto& p : v.parti) if (p.tipo == Tipo::ala && p.tratto == 0) p.giunto.m *= k, p.giunto.t *= k;
     }
     v.porta_moschetti();
     return v;

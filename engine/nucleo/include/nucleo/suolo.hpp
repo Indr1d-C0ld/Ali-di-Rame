@@ -16,6 +16,7 @@ struct PuntoSuolo {
     double quota = 0.0;
     V3 normale{0, 0, 1};
     Terreno tipo = Terreno::prato;
+    bool strada = false;           // massicciata di ghiaia battuta: sotto le ruote non c'è il campo che le sta attorno
 };
 
 class Suolo {
@@ -64,5 +65,7 @@ inline Attrito attrito(Terreno t) {
     }
     return {0.06, 0.65, 0.5, 0.02};
 }
+
+inline Attrito massicciata() { return {0.04, 0.62, 0.52, 0.02}; }      // ghiaia battuta e asciutta, gomme piene [S]
 
 }  // namespace kots

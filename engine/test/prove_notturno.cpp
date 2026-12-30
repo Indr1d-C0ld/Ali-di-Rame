@@ -92,11 +92,11 @@ TEST_CASE("scarichi: di notte la fiamma tradisce, il tagliafiamma no; di giorno 
     CHECK(notte.second < 0.2 * giorno.second);
     CHECK(piano.second < 0.6 * giorno.second);
     CHECK(giorno.first > 1.3 * notte.first);
-    for (const char* n : {"hanriot_hd1", "albatros_d3_oef153", "saml_s2", "brandenburg_c1", "caproni_ca3", "brandenburg_c1_notte", "aviatik_d1", "ufag_c1", "phonix_c1", "spad7", "spad13", "phonix_d1", "sopwith_camel", "pomilio_pe", "re8", "albatros_d5", "dfw_c5"}) {
+    for (const char* n : {"hanriot_hd1", "albatros_d3_oef153", "saml_s2", "brandenburg_c1", "caproni_ca3", "brandenburg_c1_notte", "aviatik_d1", "ufag_c1", "phonix_c1", "spad7", "spad13", "phonix_d1", "sopwith_camel", "pomilio_pe", "sia7b", "re8", "albatros_d5", "dfw_c5"}) {
         CAPTURE(n);
         const Velivolo v = Velivolo::costruisci(leggi(n), 3);
         const auto b = scarichi_di(v);
-        CHECK(b.size() == (v.quanti_motori() > 1 ? 18u : v.scheda().motore.rotativo ? 3u : std::string(n) == "ufag_c1" || std::string(n) == "phonix_c1" || std::string(n) == "phonix_d1" || std::string(n) == "pomilio_pe" || std::string(n) == "sva5" ? 6u : v.scheda().fusoliera.stile == "spad" || v.scheda().fusoliera.stile == "re8" ? 2u : 1u));
+        CHECK(b.size() == (v.quanti_motori() > 1 ? 18u : v.scheda().motore.rotativo ? 3u : std::string(n) == "ufag_c1" || std::string(n) == "phonix_c1" || std::string(n) == "phonix_d1" || std::string(n) == "pomilio_pe" || std::string(n) == "sia7b" || std::string(n) == "sva5" ? 6u : v.scheda().fusoliera.stile == "spad" || v.scheda().fusoliera.stile == "re8" ? 2u : 1u));
         for (const auto& q : b) {
             CHECK(norma(q.p - v.sede_n(q.motore).dove) < 2.4);        // i tubi dello SPAD passano l'abitacolo
             CHECK(norma(q.d) == doctest::Approx(1.0));

@@ -89,7 +89,7 @@ La ricerca nel motore non dà niente per: cavalli e muli, ambulanze, ospedali co
 | **Sopwith 1A2, Dorand AR** | SOP 36, 206, 214, 221; AR 14, 22, 44, 254; Castello di Godego e Verona, novembre 1917 – febbraio 1918 [L] (stesso Méchin) | Lenti; interessano come presenza francese | Buona per il Sopwith [S] | media |
 | **SP.4** | 61ª e 62ª; circa 150 costruiti; lanci di agenti [E] [musei.difesa.it, p. 106](https://musei.difesa.it/allegati/The%20Secret%20War%20on%20the%20Italian%20front%20WWI%201915-1918/files/basic-html/page106.html) (gli aerei per informatori, [L]) | Gli informatori già ci sono: darebbe loro l'aereo proprio | Scarsa: disegni quotati non trovati | grande |
 | **SP.3** | Cinque reparti del gioco a inizio campagna [P] | Spingente, nessuna difesa dietro: quasi solo bersaglio | Discreta [P] | media |
-| **SIA 7B** | Tolto dal fronte a giugno 1918 [E] [SIA 7b](https://linen.miraheze.org/wiki/SIA_7b); 28 giugno [P] | Veloce, ma perde le ali | Discreta | media |
+| **SIA 7B** | Tolto dal fronte a giugno 1918 [E] [SIA 7b](https://linen.miraheze.org/wiki/SIA_7b); 28 giugno [P] | Veloce, ma perde le ali. **Nel gioco dal 30/12/2026**: [dossier 54](54_sia7b.md) | Discreta | media |
 | **Barca K** | 82 costruite, 29 in ottobre 1918 [L] [doppeladler](https://www.doppeladler.com/kuk/seeflieger.htm) | Bombardiere notturno della Marina | Discreta; attività sul basso Piave non trovata | grande |
 
 ---
@@ -119,7 +119,7 @@ Totali in linea, **in conflitto**: per il Solstizio 5.000 pezzi austro-ungarici 
 
 | Mezzo | Presenza | Nel gioco | Fatica |
 |---|---|---|---|
-| **Lancia-Ansaldo 1Z e 1ZM** | 1Z: dieci. 1ZM: 110 ordinati nel 1917, consegnati entro fine 1918 [L][W] [Lancia 1ZM](https://en.wikipedia.org/wiki/Lancia_1ZM). Un'altra fonte: 28 rimaste dopo la ritirata, 88 nuove a ottobre 1918, squadriglie 3ª–15ª, inseguimento finale [E] [weaponsandwarfare](https://weaponsandwarfare.com/?p=18138) (non apribile). 3,7 t, 5,40 × 1,82 × 2,40 m, sei uomini, 60 km/h | Ritirata del novembre 1917 e inseguimento dal 30 ottobre 1918. Quasi niente in mezzo | piccola |
+| **Lancia-Ansaldo 1Z e 1ZM** | 1Z: dieci. 1ZM: 110 ordinati nel 1917, consegnati entro fine 1918 [L][W] [Lancia 1ZM](https://en.wikipedia.org/wiki/Lancia_1ZM). Un'altra fonte: 28 rimaste dopo la ritirata, 88 nuove a ottobre 1918, squadriglie 3ª–15ª, inseguimento finale [E] [weaponsandwarfare](https://weaponsandwarfare.com/?p=18138) (non apribile). 3,7 t, 5,40 × 1,82 × 2,40 m, sei uomini, 60 km/h | Ritirata del novembre 1917, **Solstizio** (il loro impiego più fitto dentro la carta) e inseguimento dal 30 ottobre 1918. **Nel gioco dal 30/12/2026**, dati e correzioni nel [dossier 55](55_lancia_1zm.md): le 1Z sono 37, non dieci | piccola |
 | **Panzerautozug 1** (Romfell, Junovicz, prede) | Udine, dal 1° giugno 1918, poco o niente impiego [L][W] [Romfell](https://en.wikipedia.org/wiki/Romfell_armoured_car) | Udine è oltre il bordo est della carta | non conviene |
 | **Treni armati della Marina** | Linea adriatica, pezzi di nave [E] [Marinai d'Italia](https://www.marinaiditalia.com/wp-content/uploads/2026/03/RaccontiRicordi_20260304_Un-marinaio-ferroviere.pdf). Numero, calibri, impiego dietro il Piave: **non trovati** | Da non costruire finché non c'è un documento per questo settore | media |
 | **Pontoni armati** | *Robusto*, *Valente*, *Tigre*, *Maggiore de Rosa* fra laguna e Piave [L] [Panorama](https://www.panorama.it/la-grande-guerra-delle-chiatte-pontoni-armati-nella-laguna-veneta-1917-18). Date nave per nave: non trovate | Batterie galleggianti nei canali: bersaglio originale | media |
@@ -233,6 +233,6 @@ Rimandati: teleferiche (dopo il rilievo), Decauville (serve un tracciato), 30,5 
 - **Numeri al fronte nel 1918** per Pomilio, SVA, R.E.8, DFW, AEG; pezzi italiani calibro per calibro; quadrupedi, ambulanze e trattori italiani.
 - **Sul posto**: tracciati Decauville, teleferiche del Grappa, tipi di hangar campo per campo, apparecchi d'ascolto, fonotelemetria, treni armati dietro il Piave, batterie da 30,5.
 - **Nieuport 27**: circa 100 o circa 200 comprati. Nella stessa fonte la 81ª e la 78ª li avevano a giugno 1918: da confrontare con `data/reparti/piave.toml` prima di toccarlo.
-- **Lancia 1ZM a ottobre 1918**: 88 nuove e squadriglie 3ª–15ª vengono da un estratto; la pagina rimanda altrove.
+- **Lancia 1ZM a ottobre 1918**: 88 nuove e squadriglie 3ª–15ª vengono da un estratto; la pagina rimanda altrove. Le altre fonti sono nel [dossier 55](55_lancia_1zm.md).
 - **Libri non consultati** e decisivi: Gentilli-Varriale, *I reparti dell'aviazione italiana nella Grande Guerra*; Callegari, *Il fronte del cielo*; Farndale, *The Forgotten Fronts*; Pignato-Cappellano, *Gli autoveicoli da combattimento dell'Esercito Italiano*.
 - Le pagine di flyingmachines.ru riportano libri scansiti; alcune erano troppo lunghe e sono state lette solo in parte (DFW, Nieuport, Bristol).

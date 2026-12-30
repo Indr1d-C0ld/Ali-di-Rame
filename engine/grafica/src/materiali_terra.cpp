@@ -397,6 +397,68 @@ Tinta tinta_furgone(const V3& P, const V3& N, double mpp, double x0, double xc, 
 
 // ---------------------------------------------------------------- mezzi
 
+// Le lastre dell'autoblindo: file di chiodi lungo i bordi, il contorno delle porte, la fascia tricolore attorno alla torretta
+template <class V>
+void tinta_blindo(V3 P, V3 N, const Mezzo& k, const Componente& p, double mpp, double tratto, const V& vernice, Tinta& t) {
+    const auto& s = k.scheda();
+    const auto& h = s.scafo;
+    vernice(0.02);
+    if (t.r.base == TERRA.base && trama(P.x * 2.3 + P.y, P.z * 2.1 - P.y * 1.3, 363) < 0.62) t.r = GRIGIOVERDE, t.alb = -0.02, t.lucido = 0.34;      // nichel e cromo: arrugginisce poco
+    const double chiodo = std::max(0.0085, 0.42 * mpp);
+    auto fila = [&](double da_bordo, double lungo, double passo_) {      // la testa tonda del chiodo: luce sopra, ombra sotto
+        if (mpp > 0.022) { if (std::abs(da_bordo - 0.032) < 0.012) t.alb += 0.035; return; }
+        const double a = std::remainder(lungo, passo_), b = da_bordo - 0.032, r = std::hypot(a, b);
+        if (r < chiodo) t.alb += 0.13, t.lucido = 0.6;
+        else if (r < chiodo * 1.7) t.alb -= 0.09;
+    };
+    if (p.moto == Moto::torre && p.gira >= 0) {             // una torretta (nelle mitragliatrici «gira» è il numero dell'arma)
+        const auto& T = k.torri[S(p.gira)];
+        const double alta = p.gira == 0 ? h.torretta_h : h.torrettina_h, z = P.z - T.perno.z, g = std::atan2(P.y - T.perno.y, P.x - T.perno.x), R = T.raggio, r = std::hypot(P.x - T.perno.x, P.y - T.perno.y);
+        if (std::abs(N.z) < 0.6 && r > R - 0.005) {
+            if (p.gira == 0 && s.stile == "lancia_1zm" && z > 0.075 && z < alta - 0.075) {      // verde in alto, bianco, rosso in basso [F: la macchina di Trieste]
+                const int f = std::clamp(static_cast<int>((z - 0.075) / (alta - 0.150) * 3), 0, 2);
+                const double usura = trama(g * 5, P.z * 9, 361);
+                t.r = f == 2 ? VERDE : f == 1 ? BIANCO : ROSSO, t.alb = (f == 1 ? -0.03 : 0.0) + 0.09 * (usura - 0.5), t.lucido = 0.28;
+                if (usura > 0.80) t.r = GRIGIOVERDE, t.alb = 0.0;
+                if (std::abs(z - 0.075) < tratto * 0.6 || std::abs(z - alta + 0.075) < tratto * 0.6) t.alb -= 0.08;
+            }
+            fila(std::min(z, alta - z), g * R, 0.062);
+            const double giunto = std::abs(std::remainder(g - PI / 10, 2 * PI / 5)) * R;      // le lastre curve sono cinque: un coprigiunto per ciascuna
+            if (giunto < 0.004 + tratto * 0.4) t.alb -= 0.12;
+            if (z > 0.05 && z < alta - 0.05) fila(giunto + 0.004, z, 0.062);
+        } else {
+            fila(R - r, g * R, 0.070);
+            if (const double q = std::remainder(g, PI / 2) * r; r < R * 0.98 && std::abs(q) < 0.003 + tratto * 0.4) t.alb -= 0.08;
+        }
+        return;
+    }
+    if (p.lamiera < 0) return;
+    const Lamiera& L = k.lamiere[S(p.lamiera)];
+    double vicino = 1e9, lungo = 0;
+    for (std::size_t i = 0; i < 4; ++i) {
+        const V3 e = L.a[(i + 1) % 4] - L.a[i];
+        const double n = norma(e);
+        if (n < 1e-6) continue;
+        const V3 u = e * (1 / n), r = P - L.a[i];
+        const double x = punto(r, u), d = norma(r - u * x);
+        if (d < vicino) vicino = d, lungo = x;
+    }
+    fila(vicino, lungo, 0.068);
+    if (vicino < 0.003 + tratto * 0.4) t.alb -= 0.14;
+    if (p.nome.starts_with("fiancata di guida")) {              // la porta: il suo bordo in ombra, i chiodi attorno
+        const double x0 = -0.30, x1 = 0.16, z0 = 0.60, z1 = 1.30 + (s.misure.x_muso - 1.08 - P.x) / 1.18 * 0.60 - 0.10;
+        const double d = std::min({P.x - x0, x1 - P.x, P.z - z0, z1 - P.z});
+        if (std::abs(d) < 0.003 + tratto * 0.5) t.alb -= 0.20;
+        else if (d < 0) { if (P.x > x0 - 0.06 && P.x < x1 + 0.06 && P.z > z0 - 0.06 && P.z < z1 + 0.06) fila(-d, P.x + P.z, 0.075); }
+        else if (d < 0.02) t.alb += 0.05;
+    }
+    if (p.nome.starts_with("fiancata del cofano") && P.z > 0.80 && P.z < 1.08 && P.x < s.misure.x_muso - 0.26 && P.x > s.misure.x_muso - 0.92) {      // le prese d'aria del cofano
+        const double f = (P.x - s.misure.x_muso) / 0.075 - std::floor((P.x - s.misure.x_muso) / 0.075);
+        if (mpp < 0.026) t.alb += f < 0.34 ? -0.24 : f < 0.52 ? 0.12 : 0.0;
+        else t.alb -= 0.05;
+    }
+}
+
 Tinta tinta_mezzo(const Punto& q, const Mezzo& k, int parte) {
     const V3 &P = q.P, &N = q.N;
     const Componente& p = k.pezzi[S(parte)];
@@ -572,6 +634,11 @@ Tinta tinta_mezzo(const Punto& q, const Mezzo& k, int parte) {
         case Stoffa::volantino: t.r = p.tipo == Organo::volante ? LEGNO : METALLO, t.alb = p.tipo == Organo::volante ? -0.14 : -0.18, t.lucido = 0.6; break;
         case Stoffa::granata: t.r = GRIGIOAZZURRO, t.alb = -0.08, t.lucido = 0.5; break;
         case Stoffa::spoletta: t.r = OCRA, t.alb = 0.05, t.lucido = 1.0; break;
+        case Stoffa::blindo: tinta_blindo(P, N, k, p, q.mpp, tratto, [&](double c) { vernice(c); }, t); fango(basso * 0.75); break;
+        case Stoffa::blindo_dentro: t.r = BIANCO, t.alb = -0.10 + 0.08 * (gr1 - 0.5), t.lucido = 0.15; break;      // dentro era dipinta di chiaro [F]
+        case Stoffa::lamella: vernice(-0.01), t.lucido = 0.25; fango(basso * 0.8); break;
+        case Stoffa::pneumatico: t.r = BIANCO, t.alb = -0.19 + 0.10 * (gr2 - 0.5) + 0.05 * (gr1 - 0.5), t.lucido = 0.10; fango(0.42); break;      // gomma chiara, senza nerofumo: nelle fotografie è quasi bianca [F]
+        case Stoffa::buio: t.r = NERO, t.alb = -0.12, t.lucido = 0; break;
         default: t.r = METALLO;
     }
     // ---- danni

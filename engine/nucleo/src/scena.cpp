@@ -154,6 +154,7 @@ void Scena::passo() {
         }
         if (!palloni.empty()) addosso_ai_palloni(DT);
         if (!nidi.empty()) serve_nidi(DT);
+        if (std::any_of(mezzi.begin(), mezzi.end(), [](const Mezzo& m) { return !m.armi.empty(); })) serve_blindate(DT);
         if (!basi.empty() || !retrovie.empty()) cose(DT);
         if (!case_accese.empty()) ardono_le_case(DT);
         if (!incendi.empty()) cammina_il_fuoco(DT);

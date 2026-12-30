@@ -44,7 +44,7 @@ SchedaAla ala(const Lettore& l) {
     if (a.longheroni.empty() || a.longheroni.size() > 2) throw std::runtime_error(l.dove + ": servono uno o due longheroni");
     a.alettoni = l.t["alettoni"].value_or(false);
     a.inizio_alettone = l.num("inizio_alettone", a.montante_y), a.corda_alettone = l.num("corda_alettone", 0.25), a.presa_alettone = l.num("presa_alettone", 1.0), a.trapezia = l.t["trapezia"].value_or(false), a.diritta = l.t["diritta"].value_or(false), a.raccordata = l.t["raccordata"].value_or(false), a.svaso = l.num("svaso", 0.0), a.fondo_svaso = l.num("fondo_svaso", 0.36), a.ausiliario_y = l.num("ausiliario_y", 0.0), a.esterno_y = l.num("esterno_y", 0.0), a.aste = l.t["aste"].value_or(false), a.freccia = l.num("freccia", 0.0), a.squadrata = l.t["squadrata"].value_or(false), a.ellittica = l.t["ellittica"].value_or(false), a.sbieca = l.t["sbieca"].value_or(false), a.interno_y = l.num("interno_y", 0.0), a.medio_y = l.num("medio_y", 0.0);
-    a.rastremata = l.t["rastremata"].value_or(false), a.festonata = l.t["festonata"].value_or(false), a.sva = l.t["sva"].value_or(false), a.rigida = l.t["rigida"].value_or(false), a.passo_centine = l.num("passo_centine", 0.0);
+    a.rastremata = l.t["rastremata"].value_or(false), a.festonata = l.t["festonata"].value_or(false), a.sva = l.t["sva"].value_or(false), a.rigida = l.t["rigida"].value_or(false), a.passo_centine = l.num("passo_centine", 0.0), a.angoli_tondi = l.num("angoli_tondi", 0.0), a.allarga_alettone = l.num("allarga_alettone", 0.0);
     if (a.interno_y > 0 && (a.interno_y <= a.semicentro || a.interno_y >= a.montante_y)) throw std::runtime_error(l.dove + ": i montanti interni stanno fra il piano centrale e quelli esterni");
     if (a.esterno_y > 0 && (a.esterno_y <= a.montante_y || a.esterno_y >= a.semiapertura)) throw std::runtime_error(l.dove + ": la gamba esterna della V sta fra il montante e l'estremità");
     if (a.medio_y > 0 && (a.medio_y <= a.interno_y || a.medio_y >= a.montante_y)) throw std::runtime_error(l.dove + ": i montanti di mezzo stanno fra gli interni e gli esterni");
@@ -239,7 +239,8 @@ Scheda Scheda::carica(const std::string& percorso) {
     }
     if (radice["difetti"].is_table()) {
         const auto l = r.dentro("difetti");
-        s.difetti = {l.num("castello_g", 0.0), l.num("punte_g", 0.0), giorno(l.t["castello_rinforzato_dal"], l.dove), giorno(l.t["punte_rinforzate_dal"], l.dove)};
+        s.difetti = {l.num("castello_g", 0.0), l.num("punte_g", 0.0), giorno(l.t["castello_rinforzato_dal"], l.dove), giorno(l.t["punte_rinforzate_dal"], l.dove), l.num("attacchi_g", 0.0), l.num("attacchi_varia", 0.0)};
+        if (s.difetti.attacchi_varia < 0 || s.difetti.attacchi_varia > 0.5) throw std::runtime_error(l.dove + ": «attacchi_varia» sta fra 0 e 0.5");
     }
     if (radice["faretti"].is_table()) {
         const auto l = r.dentro("faretti");

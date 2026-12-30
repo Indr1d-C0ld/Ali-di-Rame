@@ -1,0 +1,60 @@
+titolo = "Lancia 1ZM"
+occhiello = "L'AUTOBLINDO CON UNA TORRETTA"
+capitolo = "Mezzi"
+ordine = 40
+scheda = "mezzi/lancia_1zm"
+dati = [
+  ["Costruite della terza serie", "un centinaio", "F"],
+  ["Una squadriglia", "sei macchine, e una di riserva", "F"],
+  ["Equipaggio", "pilota, comandante, tre mitraglieri, un servente", "F"],
+  ["Colore", "grigioverde", "S"],
+]
+viste = [
+  { tipo = "mezzo", che = "lancia_1zm", testo = "La 1ZM: una torretta sola, con la fascia tricolore." },
+  { tipo = "mezzo", che = "lancia_1zm", come = "servizio", testo = "In moto, con l'equipaggio ai suoi posti. Invio per ingrandire e sentirla." },
+]
+vedi = ["lancia_1z", "colonna", "fante_it", "fiat_18bl", "vittorio_veneto", "solstizio"]
+fonti = [
+  "Tank Encyclopedia, Lancia 1ZM (da Pignato): tanks-encyclopedia.com/ww1/italy/lancia-1zm",
+  "Wikipedia, Lancia 1ZM: it.wikipedia.org/wiki/Lancia_1ZM e en.wikipedia.org/wiki/Lancia_1ZM",
+  "Albo d'onore del Servizio della Motorizzazione, 1966, le motivazioni delle medaglie: pechino-parigi.it/files/albodonore.pdf",
+  "F. T. Marinetti, L'alcòva d'acciaio, romanzo di un testimone: gutenberg.org/ebooks/29035",
+  "Fronte del Piave, diario del dicembre 1917: frontedelpiave.info",
+  "Dossier 55 del progetto, docs/ricerca, con le fonti di ogni dato",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Un telaio di autocarro leggero chiuso in lastre da sei millimetri. Le 1ZM vennero ordinate dopo Caporetto, per rimpiazzare le macchine perse nella ritirata: le prime sedici furono pronte nel gennaio 1918.
+
+Portava tre mitragliatrici St. Étienne: due nella torretta, ciascuna nella sua finestra, e una in coda per coprirsi le spalle. Quindicimila cartucce a bordo. Che quelle armi si inceppassero spesso lo dicono tutti.
+"""
+
+[[sezioni]]
+titolo = "Dentro"
+testo = """
+Sei uomini in uno spazio lungo tre metri e mezzo. Il pilota guida a destra, e vede la strada da una feritoia. I mitraglieri della torretta stanno in piedi e girano con lei. In mezzo c'è il serbatoio, corazzato anche lui: cento litri di benzina fra le gambe di tutti.
+
+Le due rotaie sopra il cofano servono a tagliare i fili tesi attraverso la strada.
+"""
+
+[[sezioni]]
+titolo = "Dove la si incontra"
+testo = """
+Nei mesi fermi restò quasi sempre indietro: strade rotte, fossi e fiumi non la lasciavano passare. Nel giugno 1918 cinque squadriglie combatterono fra il Montello, San Biagio e Fossalta. Dal 30 ottobre inseguirono gli austro-ungarici verso il Tagliamento, davanti alla fanteria.
+"""
+
+[[sezioni]]
+titolo = "Attaccarla dall'alto"
+testo = """
+Le pallottole ordinarie rimbalzano sui fianchi. Sul tetto, più sottile, passano solo da vicino e in picchiata ripida; quelle perforanti entrano anche da più lontano. Una bomba leggera che cade accanto, o un cratere sulla strada, conta più di una lunga raffica: le gomme, il radiatore e le ruote restano scoperti.
+
+Le sue armi si alzano di trentacinque gradi. Può sparare a un aereo che passa basso e lontano, non a quello che le scende addosso dalla verticale.
+"""
+
+[[sezioni]]
+titolo = "Dove le fonti non bastano"
+testo = """
+Nessuna fonte dice quanto fosse spesso il tetto: quattro millimetri sono una stima. Sulla potenza del motore si va da 35 a 70 cavalli. Un diario del 31 dicembre 1917 racconta di autoblindo che sparano agli aerei; non ho trovato invece nessuna Lancia colpita da un aereo, né un aereo abbattuto da una Lancia.
+"""

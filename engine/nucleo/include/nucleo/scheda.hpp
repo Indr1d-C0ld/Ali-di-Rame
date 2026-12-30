@@ -45,6 +45,8 @@ struct SchedaAla {
     bool festonata = false;            // il Pomilio: l'estremità scappa in fuori verso dietro, e il bordo d'uscita si allarga dove comincia l'alettone
     bool rastremata = false;           // l'R.E.8: angolo davanti tondo, poi l'estremità scappa in fuori quasi diritta; gli incavi dietro hanno i fianchi di sbieco
     bool sva = false;                  // lo SVA: estremità tagliate di sbieco in fuori e all'indietro, e gli alettoni che si allargano oltre il bordo d'uscita
+    double angoli_tondi = 0;           // m: ala diritta fino in cima, coi due angoli raccordati con questo raggio; zero: non è così
+    double allarga_alettone = 0;       // m: di quanto l'alettone è più largo in punta che alla radice
     bool rigida = false;               // travatura Warren: i montanti fanno una W, e al posto dei tiranti ci sono puntoni di tubo
     double centina() const { return passo_centine > 0 ? passo_centine : trapezia ? 0.27 : 0.32; }     // m, da una centina all'altra
     double interno_y = 0;              // i montanti interni, se le campate sono due
@@ -179,13 +181,13 @@ struct Scheda {
     SchedaFaretto faretto{};           // forza zero: non ne ha
     std::vector<SchedaArma> armi;
     struct { double tenuta = 0, scarico = 1, rinforzo = 1; int rinforzate_dal = -1; } centine{};      // N/m² che le centine reggono prima di cedere (zero: più dei longheroni); quanto meno dal lato dello scarico; quanto di più dopo la modifica
-    struct { double castello_g = 0, punte_g = 0; int castello_dal = -1, punte_dal = -1; } difetti{};      // i g a cui cedevano il castello del motore e le punte dell'ala alta (zero: non cedono prima del resto), e il giorno dei rinforzi
-    double tirabile() const { return std::min({limiti.rottura_g, difetti.castello_g > 0 ? difetti.castello_g : 1e9, difetti.punte_g > 0 ? difetti.punte_g : 1e9}); }      // g oltre i quali qualcosa se ne va: chi ci vola lo sa
+    struct { double castello_g = 0, punte_g = 0; int castello_dal = -1, punte_dal = -1; double attacchi_g = 0, attacchi_varia = 0; } difetti{};      // i g a cui cedevano il castello del motore, le punte dell'ala alta e gli attacchi delle ali alla fusoliera (zero: non cedono prima del resto), e il giorno dei rinforzi. attacchi_varia: quanto cambia da un esemplare all'altro, in più o in meno
+    double tirabile() const { return std::min({limiti.rottura_g, difetti.castello_g > 0 ? difetti.castello_g : 1e9, difetti.punte_g > 0 ? difetti.punte_g : 1e9, difetti.attacchi_g > 0 ? difetti.attacchi_g : 1e9}); }      // g oltre i quali qualcosa se ne va: chi ci vola lo sa
     bool phonix_due() const { return fusoliera.stile == "phonix" && corno > 0; }      // il Phönix D.II
     Scheda al(int giorno) const;       // com'era quel giorno: lo stesso aereo, prima e dopo le modifiche dei parchi
     double z_vetro() const { return (biposto() ? 0.61 : fusoliera.stile == "aviatik" ? 0.66 : fusoliera.stile == "spad" || fusoliera.stile == "phonix" ? 0.62 : fusoliera.stile == "camel" ? 0.64 : fusoliera.stile == "sva" ? 0.65 : 0.58) + fusoliera.z_pilota; }      // il piede del parabrezza
     bool spad13() const { return fusoliera.stile == "spad" && motore.riduzione != 1; }      // lo SPAD col motore a riduttore
-    bool compensato() const { return fusoliera.stile == "compensato" || fusoliera.stile == "aviatik" || fusoliera.stile == "ufag" || fusoliera.stile == "phonix" || fusoliera.stile == "phonix_c" || fusoliera.stile == "pomilio" || fusoliera.stile == "sva" || fusoliera.stile == "dfw"; }      // la fusoliera è rivestita di legno, non di tela
+    bool compensato() const { return fusoliera.stile == "compensato" || fusoliera.stile == "aviatik" || fusoliera.stile == "ufag" || fusoliera.stile == "phonix" || fusoliera.stile == "phonix_c" || fusoliera.stile == "pomilio" || fusoliera.stile == "sva" || fusoliera.stile == "dfw" || fusoliera.stile == "sia"; }      // la fusoliera è rivestita di legno, non di tela
     bool biposto() const { return fusoliera.x_osservatore != 0; }      // c'è chi osserva e spara: biposto o più
     double presa_alettoni() const { return superiore.presa_alettone + (inferiore.alettoni && !grande() ? inferiore.presa_alettone : 0.0); }      // tutti insieme: dice quanta ala storta c'è dietro una certa barra
     bool grande() const { return travi.ci_sono; }

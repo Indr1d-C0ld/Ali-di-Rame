@@ -27,7 +27,7 @@ std::size_t S(int i) { return static_cast<std::size_t>(i); }
 template <class T> int N(const std::vector<T>& v) { return static_cast<int>(v.size()); }
 constexpr Rettangolo CARTA{12, 40, 604, 432}, SOTTO{12, 480, 604, 48}, PANNO{628, 12, 320, 516}, LISTA{12, 40, 452, 488}, SCHEDA{476, 12, 472, 516}, PICCOLA{492, 64, 440, 208};
 constexpr int X0 = PANNO.x + 12, X1 = PANNO.x + PANNO.w - 12, RIGHE_Y = 78, PASSO_R = 16, IN_VISTA = 17, SPIEGA_Y = 358, GUASTI_Y = 412, VOCI_IN_VISTA = 16, PASSO_V = 28;
-const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik D.I", "UFAG C.I", "SPAD VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5", "Albatros D.V", "DFW C.V"};
+const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik D.I", "UFAG C.I", "SPAD VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5", "Albatros D.V", "DFW C.V", "SIA 7B"};
 static_assert(std::size(AEREO) == AEREI_IN_VOLO);
 const char* const TEMPO[]{"sempre sereno", "gelo, foschia", "tramontana", "pioggia, nubi basse", "afa", "quello del giorno"};
 const char* const LINGUE[]{"Missione", "Voi", "Voli", "A terra", "Scopi", "Eventi"};
@@ -69,7 +69,8 @@ void segno(Tela& t, const Rettangolo& r, int x, int y, Roba::Che c, std::uint8_t
         {"...........", "....###....", "....###....", "....###....", ".#########.", ".#########.", ".#########.", "....###....", "....###....", "....###....", "..........."},
         {"...........", "..........#", "#........##", "##......##.", ".########..", "..#.##.#...", "..########.", ".##......##", "##........#", "#..........", "..........."},
         {"...........", "..........#", ".........##", "........#.#", "...........", "####.####..", "####.####..", ".##...##...", "...........", "...........", "..........."},
-        {"...........", "..#..#..#..", "..#..#..#..", ".###.###.##", "..#..#..#..", ".#.##.##.#.", "...........", "......#....", "#######....", "......#....", "..........."}};
+        {"...........", "..#..#..#..", "..#..#..#..", ".###.###.##", "..#..#..#..", ".#.##.##.#.", "...........", "......#....", "#######....", "......#....", "..........."},
+        {"...........", "....###....", "....#####..", "...#####...", "..#######..", ".#########.", "##########.", "##########.", ".##....##..", ".##....##..", "..........."}};
     const auto& d = D[static_cast<std::size_t>(c)];
     for (int giro = 0; giro < 2; ++giro)       // prima un orlo del colore della carta: si stacca da strade e curve
         for (int j = 0; j < 11; ++j) for (int i = 0; i < 11; ++i) if (d[j][i] == '#')
@@ -338,6 +339,7 @@ void TavoloMissioni::sposta(const Preso& q, V3 p) {
 void TavoloMissioni::sistema(Roba& r, bool nuova_) {
     const Teatro& te = Teatro::piave();
     if (nuova_) r.nostra = te.nostra(r.p.x, r.p.y);
+    if (r.che == Roba::Che::blindate) r.nostra = true;                 // le aveva solo il Regio Esercito
     if (r.che == Roba::Che::treno) { if (!sui_binari(te, r.p, r.prua, 2500)) avvisa("qui vicino non passa nessun binario"); return; }
     if (r.che == Roba::Che::ponte) { if (!attraversa(te, r.p, r.nostra, r.p, r.b)) r.b = r.p + V3{80, 0, 0}, avvisa("qui non c'è un braccio d'acqua da passare"); return; }
     if (Scenario::in_marcia(r.che)) {          // cammina: gli serve un posto dove andare
@@ -466,8 +468,8 @@ std::vector<TavoloMissioni::Riga> TavoloMissioni::righe() {
             if (x.nome.rfind(prima + " ", 0) == 0) x.nome.clear(), x.nome = libero(std::string(nome_di(x.che)) + " ", m_.robe);
             x.quanti = std::clamp(x.quanti, 1, Scenario::massimo(x.che)), sistema(x, false);
         });
-        scelta("di chi", q.nostra ? "italiana" : "austro-ungarica", "Chi la tiene, e a chi spara.", [&q](int) { q.nostra = !q.nostra; });
-        if (Scenario::massimo(q.che) > 1) scelta("quanti", std::to_string(q.quanti), "Pezzi, tende, cataste, carri, vagoni o plotoni.", [&q](int d) { q.quanti = std::clamp(q.quanti + d, 1, Scenario::massimo(q.che)); });
+        scelta("di chi", q.nostra ? "italiana" : "austro-ungarica", "Chi la tiene, e a chi spara.", [&q](int) { q.nostra = !q.nostra || q.che == Roba::Che::blindate; });
+        if (Scenario::massimo(q.che) > 1) scelta("quanti", std::to_string(q.quanti), "Pezzi, tende, cataste, carri, vagoni, plotoni o autoblindo.", [&q](int d) { q.quanti = std::clamp(q.quanti + d, 1, Scenario::massimo(q.che)); });
         if (q.che == Roba::Che::pallone) scelta("cavo", f("%.0f m", q.quota), "Quanto è alto sopra il verricello.", [&q](int d) { q.quota = std::clamp(q.quota + 50 * d, 100.0, 1500.0); });
         else if (q.che != Roba::Che::ponte && q.che != Roba::Che::treno && !Scenario::in_marcia(q.che)) scelta("prua", bussola(q.prua), "Verso dove è rivolta.", [&q](int d) { q.prua = gira_prua(q.prua, d); });
     }
@@ -587,7 +589,7 @@ void TavoloMissioni::posa(V3 p) {
     } else if (posa_ == Posa::roba) {
         tocca(), posa_ = Posa::no;
         Roba r;
-        r.che = ultima_roba_, r.p = {p.x, p.y, 0}, r.quanti = std::min(r.che == Roba::Che::deposito ? 12 : r.che == Roba::Che::accampamento ? 24 : r.che == Roba::Che::parco ? 14 : r.che == Roba::Che::treno ? 9 : Scenario::in_marcia(r.che) ? 10 : 4, Scenario::massimo(r.che));
+        r.che = ultima_roba_, r.p = {p.x, p.y, 0}, r.quanti = std::min(r.che == Roba::Che::deposito ? 12 : r.che == Roba::Che::accampamento ? 24 : r.che == Roba::Che::parco ? 14 : r.che == Roba::Che::treno ? 9 : r.che == Roba::Che::blindate ? 2 : Scenario::in_marcia(r.che) ? 10 : 4, Scenario::massimo(r.che));
         r.nome = libero(std::string(nome_di(r.che)) + " ", m_.robe), sistema(r, true);
         m_.robe.push_back(std::move(r)), scelto(terra) = N(m_.robe) - 1, riga_ = 2;
     }

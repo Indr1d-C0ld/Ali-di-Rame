@@ -150,6 +150,14 @@ std::vector<Dato> righe_di_scheda(const std::string& scheda, const std::string& 
             r.push_back({"Velocità", num(s.motore.kmh) + " km/h, " + std::to_string(s.motore.marce.size()) + " marce", P("motore", "kmh")});
             r.push_back({"Benzina", num(s.motore.benzina_l) + " litri", P("motore", "benzina_l")});
         }
+        if (s.blindata()) {
+            const auto& a = s.mitragliatrici;
+            r.push_back({"Corazza, fianchi e tetto", num(s.corazza.fianchi, 1) + " e " + num(s.corazza.tetto, 1) + " mm", P("corazza", "tetto")});
+            r.push_back({"Mitragliatrici", std::to_string(a.torretta + a.torrettina + a.coda) + " " + a.nome, P("armi", "nome")});
+            r.push_back({"Dove", std::to_string(a.torretta) + " nella torretta" + (a.torrettina ? ", " + std::to_string(a.torrettina) + " sopra" : "") + (a.coda ? ", " + std::to_string(a.coda) + " in coda" : ""), P("armi", "torretta")});
+            r.push_back({"Calibro, cartucce", num(a.calibro * 1000, 1) + " mm, " + num(a.colpi), P("armi", "colpi")});
+            r.push_back({"Si alzano di", num(a.el_max) + " gradi", P("armi", "el_max")});
+        }
         if (s.cannone.c_e) {
             r.push_back({"Bocca da fuoco", s.cannone.nome, ' '});
             r.push_back({"Calibro, canna", num(s.cannone.calibro * 1000, 1) + " mm, lunga " + num(s.cannone.canna, 2) + " m", P("cannone", "calibro")});

@@ -55,22 +55,37 @@ SchedaMezzo SchedaMezzo::carica(const std::string& percorso) {
     SchedaMezzo s;
     s.archivio = std::filesystem::path(percorso).stem().string();
     s.nome = testo("nome"), s.sigla = testo("sigla"), s.nazione = testo("nazione"), s.stile = testo("stile"), s.fisso = r["fisso"].value_or(false);
-    if (!s.fisso) {
+    if (r["corazza"].is_table()) {
+        auto m = [&](const char* k) { return num("misure", k); };
+        auto k = [&](const char* v) { return num("masse", v); };
+        auto c = [&](const char* v) { return num("corazza", v); };
+        auto a = [&](const char* v) { return num("armi", v); };
+        s.misure = {m("lunghezza"), m("larghezza"), m("passo"), m("x_muso"), m("fondo"), 0, m("carreggiata_a"), m("carreggiata_p"), m("raggio_a"), m("raggio_p"), m("largo_a"), m("largo_p"), 0, 0, 0};
+        s.masse.telaio = k("telaio"), s.masse.motore = k("motore"), s.masse.cambio = k("cambio"), s.masse.radiatore = k("radiatore"), s.masse.serbatoio = k("serbatoio");
+        s.masse.assale_a = k("assale_a"), s.masse.assale_p = k("assale_p"), s.masse.ruota_a = k("ruota_a"), s.masse.ruota_p = k("ruota_p");
+        s.corazza = {c("fianchi"), c("torretta"), c("fondo"), c("serbatoio"), c("tetto")};
+        s.scafo = {m("fondo"), m("tetto"), m("torretta_diametro"), m("torretta_altezza"), m("torretta_x"), r["misure"]["torrettina_diametro"].value_or(0.0), r["misure"]["torrettina_altezza"].value_or(0.0), k("lamiere"), k("torretta"), k("tagliafili"), k("scorte")};
+        s.mitragliatrici = {r["armi"]["nome"].value_or(std::string()), static_cast<int>(a("torretta")), static_cast<int>(a("torrettina")), static_cast<int>(a("coda")), static_cast<int>(a("colpi")), static_cast<int>(a("nastro")),
+                            a("calibro") / 1000, a("palla") / 1000, a("v0"), a("cadenza"), a("massa"), a("el_min"), a("el_max"), a("settore"), a("inceppa")};
+        if (s.corazza.fianchi <= 0 || s.scafo.torretta_d <= 0 || s.mitragliatrici.nastro <= 0) throw std::runtime_error(percorso + ": corazza, torretta e nastro devono essere più di zero");
+    } else if (!s.fisso) {
         auto m = [&](const char* k) { return num("misure", k); };
         s.misure = {m("lunghezza"), m("larghezza"), m("passo"), m("x_muso"), m("altezza_pianale"), m("altezza_sponda"), m("carreggiata_a"), m("carreggiata_p"), m("raggio_a"), m("raggio_p"), m("largo_a"), m("largo_p"), 0, 0, static_cast<int>(m("razze"))};
         auto k = [&](const char* v) { return num("masse", v); };
         s.masse = {k("telaio"), k("motore"), k("cambio"), k("radiatore"), k("cofano"), k("cabina"), k("serbatoio"), k("assale_a"), k("assale_p"), k("ruota_a"), k("ruota_p"), k("cassone"), k("telone"), k("carico")};
+    } else s.misure.raggio_piazzola = num("misure", "raggio_piazzola"), s.misure.altezza_parapetto = num("misure", "altezza_parapetto");
+    if (!s.fisso) {
         auto d = [&](const char* v) { return num("motore", v); };
         s.motore = {r["motore"]["nome"].value_or(std::string()), static_cast<int>(d("cilindri")), d("cavalli"), d("giri"), d("kmh"), d("benzina_l"), d("acqua_l"), d("consumo_kg_h"), {}};
         if (const auto* v = r["motore"]["marce"].as_array())
             for (const auto& e : *v) s.motore.marce.push_back(e.value_or(1.0));
         if (s.motore.marce.empty()) throw std::runtime_error(percorso + " [motore]: mancano le marce");
-    } else s.misure.raggio_piazzola = num("misure", "raggio_piazzola"), s.misure.altezza_parapetto = num("misure", "altezza_parapetto");
+    }
     if (r["cannone"].is_table()) {
         auto c = [&](const char* v) { return num("cannone", v); };
         s.cannone = {true, r["cannone"]["bronzo"].value_or(false), r["cannone"]["nome"].value_or(std::string()), c("calibro"), c("canna"), c("granata_kg"), c("v0"), c("cadenza"), c("tangenza"), c("el_min"), c("el_max"), c("massa_canna"), c("massa_affusto"), c("rinculo"), c("orecchioni"), c("x"), static_cast<int>(c("colpi"))};
     }
-    s.equipaggio = static_cast<int>(num("uomini", "equipaggio")), s.cassone = static_cast<int>(num("uomini", "cassone"));
+    s.equipaggio = static_cast<int>(num("uomini", "equipaggio")), s.cassone = r["uomini"]["cassone"].value_or(0);
     return s;
 }
 
@@ -225,6 +240,7 @@ Mezzo Mezzo::costruisci(const SchedaMezzo& s, std::uint64_t seme_, bool mun, boo
     CantiereM c{s, {}};
     c.m.scheda_ = std::make_shared<const SchedaMezzo>(s), c.m.seme = seme_, c.m.munizioni = mun, c.m.carburante = benz;
     if (s.fisso) c.piazzola();
+    else if (s.blindata()) c.m.blinda();
     else c.autotelaio();
     Mezzo m = std::move(c.m);
     m.art.dati.nome = m.scheda_->cannone.nome.c_str(), m.art.dati.giberna = e_italiana(m.scheda_->nazione) ? &ITALIANA : &AUSTRIACA;
@@ -255,14 +271,16 @@ void Mezzo::ricalcola() {
     if (art.c_e) raggio_ = std::max(raggio_, norma(art.perno - cg_) + art.canna);
 }
 
-void Mezzo::metti(V3 suolo, double pr) {
-    q = Quat::assetto(pr, 0, 0), pos = suolo + q.ruota(cg_), vel = w = {};
+void Mezzo::metti(V3 suolo, double pr, V3 su) {
+    q = Quat::assetto(pr, 0, 0);
+    if (const V3 asse = vett({0, 0, 1}, su); norma(asse) > 1e-6) q = Quat::asse(unita(asse), std::atan2(norma(asse), su.z)) * q;
+    pos = suolo + q.ruota(cg_), vel = w = {};
     aggiorna();
 }
 
 void Mezzo::aggiorna() {
-    const std::size_t nr = ruote.size();
-    sede_.resize(static_cast<std::size_t>(S_RUOTE) + nr + resti.size());
+    const std::size_t nr = ruote.size(), nt = torri.size(), na = armi.size(), da_torri = static_cast<std::size_t>(S_RUOTE) + nr, da_armi = da_torri + nt, da_resti = da_armi + na;
+    sede_.resize(da_resti + resti.size());
     const Sede t{q, pos - q.ruota(cg_)};
     sede_[S_TELAIO] = sede_[S_TERRA] = t;
     if (art.c_e) {
@@ -277,12 +295,17 @@ void Mezzo::aggiorna() {
         const Sede a{t.q, t.mondo({0, 0, std::clamp(r.corsa, -0.10, 0.16)})};
         sede_[S_RUOTE + i] = attorno(a, r.attacco, Quat::asse({0, 0, 1}, r.sterzo) * Quat::asse({0, 1, 0}, r.giro));
     }
-    for (std::size_t i = 0; i < resti.size(); ++i) sede_[S_RUOTE + nr + i] = {resti[i].q, resti[i].pos - resti[i].q.ruota(resti[i].cg)};
+    for (std::size_t i = 0; i < nt; ++i) sede_[da_torri + i] = attorno(t, torri[i].perno, Quat::asse({0, 0, 1}, torri[i].az));
+    for (std::size_t i = 0; i < na; ++i) {              // la canna è disegnata in avanti: la finestra la volta dalla sua parte
+        const auto& a = armi[i];
+        sede_[da_armi + i] = attorno(a.torre >= 0 ? sede_[da_torri + S(a.torre)] : t, a.perno, Quat::asse({0, 0, 1}, a.prua0 + a.az) * Quat::asse({0, 1, 0}, -a.el));
+    }
+    for (std::size_t i = 0; i < resti.size(); ++i) sede_[da_resti + i] = {resti[i].q, resti[i].pos - resti[i].q.ruota(resti[i].cg)};
     posa_.resize(pezzi.size());
     for (std::size_t i = 0; i < pezzi.size(); ++i) {
         const auto& p = pezzi[i];
         int k = S_TELAIO;
-        if (p.resto >= 0) k = S_RUOTE + static_cast<int>(nr) + p.resto;
+        if (p.resto >= 0) k = static_cast<int>(da_resti) + p.resto;
         else switch (p.moto) {
             case Moto::telaio: k = S_TELAIO; break;
             case Moto::torretta: k = S_TORRETTA; break;
@@ -290,6 +313,8 @@ void Mezzo::aggiorna() {
             case Moto::canna: k = S_CANNA; break;
             case Moto::volante: k = S_VOLANTE; break;
             case Moto::terra: k = S_TERRA; break;
+            case Moto::torre: k = static_cast<int>(da_torri) + p.gira; break;
+            case Moto::arma: k = static_cast<int>(da_armi) + p.gira; break;
             case Moto::ruota:
                 for (std::size_t j = 0; j < nr; ++j)
                     if (ruote[j].pezzo == static_cast<int>(i)) k = S_RUOTE + static_cast<int>(j);
@@ -306,6 +331,8 @@ Sede Mezzo::sede_moto(Moto m) const {
         default: return sede_[S_TELAIO];
     }
 }
+
+Sede Mezzo::sede_moto_torre(int i) const { return sede_[static_cast<std::size_t>(S_RUOTE) + ruote.size() + S(i)]; }
 
 int Mezzo::trova(const std::string& n) const {
     for (std::size_t i = 0; i < pezzi.size(); ++i)
@@ -400,7 +427,9 @@ void Mezzo::passo(double dt, Ambiente& a, std::vector<Botto>& botti) {
             int vivi = 0;
             for (bool c : cilindri) vivi += c;
             if (vuole) {
-                const double serve = massa_ * std::clamp((velocita_voluta - v) * 0.8, -2.2, 0.7) + 0.05 * totale, puo = marcia_t > 0 ? 0.0 : std::min(12500.0, scheda_->motore.cavalli * 735.5 * 0.72 / std::max(0.8, std::abs(v))) * vivi / std::max(1, scheda_->motore.cilindri);
+                const PuntoSuolo sotto = su.in(pos.x, pos.y);           // chi guida dà il gas che serve su quel fondo, fin dove la macchina arriva
+                const double frena = std::min(0.13, 0.7 * (sotto.strada ? massicciata() : attrito(sotto.tipo)).rotola);
+                const double serve = massa_ * std::clamp((velocita_voluta - v) * 0.8, -2.2, 0.7) + frena * totale + massa_ * G0 * av.z, puo = marcia_t > 0 ? 0.0 : std::min(12500.0, scheda_->motore.cavalli * 735.5 * 0.72 / std::max(0.8, std::abs(v))) * vivi / std::max(1, scheda_->motore.cilindri);
                 gas = std::clamp(serve / std::max(1.0, puo), 0.0, 1.0), spinta = std::clamp(serve, 0.0, puo), freno_ = std::max(0.0, -serve);
             } else gas = 0, freno_ = std::abs(velocita_voluta) < 0.05 || storpio ? massa_ * 2.0 : 0;   // senza motore si va a ruota libera
             for (std::size_t i = 0; i < ruote.size(); ++i) {
@@ -411,7 +440,7 @@ void Mezzo::passo(double dt, Ambiente& a, std::vector<Botto>& botti) {
                 r.sterzo = r.sterza ? sterzo : 0;
                 const V3 H = in_mondo(r.attacco);
                 const PuntoSuolo g = su.in(H.x, H.y);
-                const Attrito at = attrito(g.tipo);
+                const Attrito at = g.strada ? massicciata() : attrito(g.tipo);
                 const double ruvido = 0.10 * at.rotola + 0.006;   // le buche non si disegnano, ma le balestre le sentono
                 const double x = rag - (H.z - g.quota) + ruvido * (std::sin(H.x * 2.1 + 1.7 * std::sin(H.y * 0.9)) + 0.7 * std::sin(H.y * 2.7 + H.x * 0.63 + 2) + 0.5 * std::sin(H.x * 5.3 + H.y * 4.1)) * std::min(1.0, std::abs(v) * 0.7);
                 const double mo = r.balestra >= 0 && intero(r.balestra) ? pezzi[S(r.balestra)].sano : 0.0, k = r.carico / 0.065 * misto(2.5, 1.0, mo), c = 2 * 0.32 * std::sqrt(k * r.carico / G0);
@@ -468,7 +497,9 @@ void Mezzo::passo(double dt, Ambiente& a, std::vector<Botto>& botti) {
             const V3 wm = q.ruota(w);
             const double wn = norma(wm);
             if (wn > 1e-9) q = Quat::asse(wm, wn * dt) * q, q.normalizza();
-            if (!vuole && art.v_rinculo == 0 && norma(vel) < 0.02 && norma(w) < 0.01) {
+            const V3 su_ = q.ruota({0, 0, 1});
+            const double pende = su_.z > 0.9 && std::abs(velocita_voluta) < 0.05 ? std::hypot(su_.x, su_.y) : 0.0;      // col freno tirato su una salita non si scivola piano piano: l'attrito fermo tiene
+            if (!vuole && art.v_rinculo == 0 && norma(vel) < 0.02 + 0.45 * pende && norma(w) < 0.01) {
                 if ((quieto_ += dt) > 0.6) fermo = true, vel = w = {};
             } else quieto_ = 0;
         }
@@ -611,13 +642,16 @@ Fatto fatto(Organo t) {
         case Organo::affusto: case Organo::culla: return {Materia::acciaio, 0.0070, 2};
         case Organo::ricuperatore: return {Materia::acciaio, 0.0060, 2};
         case Organo::canna: case Organo::otturatore: return {Materia::corazza, 0.045, 1};
+        case Organo::piastra: return {Materia::blindatura, 0.006, 1};
+        case Organo::mitragliatrice: return {Materia::corazza, 0.012, 1};
+        case Organo::tagliafili: return {Materia::acciaio, 0.0080, 1};
     }
     return {Materia::frassino, 0.02, 1};
 }
 bool bucherella(Organo t) {   // dove il foro si vede
     switch (t) {
         case Organo::cofano: case Organo::radiatore: case Organo::serbatoio: case Organo::cruscotto: case Organo::parafango: case Organo::pedana: case Organo::pianale: case Organo::sponda:
-        case Organo::telone: case Organo::carico: case Organo::riservetta: case Organo::sedile: case Organo::marmitta: case Organo::sacchi: case Organo::ruota: case Organo::affusto: case Organo::culla: case Organo::ricuperatore: case Organo::piedistallo: return true;
+        case Organo::telone: case Organo::carico: case Organo::riservetta: case Organo::sedile: case Organo::marmitta: case Organo::sacchi: case Organo::ruota: case Organo::affusto: case Organo::culla: case Organo::piastra: case Organo::ricuperatore: case Organo::piedistallo: return true;
         default: return false;
     }
 }
@@ -630,7 +664,9 @@ void Mezzo::tagli(V3 o, V3 d, std::vector<Taglio>& via) const {
         const auto k = static_cast<std::size_t>(posa_[i]);
         if (k != ultima) ultima = k, ol = sede_[k].dentro(o), dl = sede_[k].q.inversa(d);
         double t0, t1;
-        if (taglia_scatola(ol, dl, pezzi[i].cg, pezzi[i].semi, t0, t1) && t0 > 0 && t0 <= 1) via.push_back({t0, t1, static_cast<int>(i)});
+        if (pezzi[i].lamiera >= 0) {
+            if (lamiere[S(pezzi[i].lamiera)].taglia(ol, dl, t0) && t0 > 0 && t0 <= 1) via.push_back({t0, t0 + 0.002 / std::max(0.002, norma(dl)), static_cast<int>(i)});
+        } else if (taglia_scatola(ol, dl, pezzi[i].cg, pezzi[i].semi, t0, t1) && t0 > 0 && t0 <= 1) via.push_back({t0, t1, static_cast<int>(i)});
     }
 }
 
@@ -657,7 +693,17 @@ double Mezzo::trapassa(const Taglio& t, V3 o, V3 d, const Colpo& c, double E, Am
         if (fy <= fx && fy <= fz) faccia = {0, 1, 0};
         else if (fz <= fx) faccia = {0, 0, 1};
     }
-    const Fatto di = fatto(p.tipo);
+    Fatto di = fatto(p.tipo);
+    double aperta = 0;
+    if (p.lamiera >= 0) {          // lo spessore è il suo, e l'angolo quello vero della lastra
+        const Lamiera& l = lamiere[S(p.lamiera)];
+        di = {Materia::blindatura, l.spessore, 1}, faccia = l.n, aperta = l.aperta;
+    } else if (p.tipo == Organo::serbatoio && scheda_->blindata()) di = {Materia::blindatura, scheda_->corazza.serbatoio / 1000, 2};
+    if (aperta > 0 && caso.uniforme() < aperta) {      // ha trovato la feritoia: passa di striscio, spezzata
+        buca(a0);
+        scrivi("un colpo entra dalle feritoie: " + p.nome, Evento::Peso::grave);
+        return E * caso.uniforme(0.45, 0.80);
+    }
     Sorte sorte = Sorte::passa;
     double grado = 0;
     for (int g = 0; g < di.volte && sorte == Sorte::passa; ++g) {
@@ -713,7 +759,11 @@ double Mezzo::trapassa(const Taglio& t, V3 o, V3 d, const Colpo& c, double E, Am
         case Organo::faro:
             if (p.sano > 0.1) p.sano = 0, scrivi("in frantumi il " + p.nome, Evento::Peso::nota);
             break;
-        case Organo::ruota: logora(0.035); break;
+        case Organo::ruota:
+            if (scheda_->blindata()) {           // pneumatico ad alta pressione: si affloscia, non si spezza
+                if (prima > 0.34 && caso.uniforme() < 0.45) p.sano = p.tipo == Organo::ruota && p.indice == 1 && prima > 0.7 ? 0.65 : 0.30, scrivi("forata la " + p.nome, Evento::Peso::danno);      // dietro sono due: la prima non la ferma
+            } else logora(0.035);
+            break;
         case Organo::balestra: logora(0.12); break;
         case Organo::martinetto: logora(0.06); break;
         case Organo::telaio: case Organo::longherone: case Organo::cambio: case Organo::albero: case Organo::assale: logora(0.03); break;
@@ -728,6 +778,14 @@ double Mezzo::trapassa(const Taglio& t, V3 o, V3 d, const Colpo& c, double E, Am
             break;
         case Organo::sacchi: logora(0.002); break;
         case Organo::suola: case Organo::piedistallo: logora(0.004); break;
+        case Organo::tagliafili: logora(0.02); break;
+        case Organo::piastra:
+            if (sorte == Sorte::passa) passa(), logora(0.01), scrivi("bucata la corazza: " + p.nome, Evento::Peso::grave);
+            else if (sorte == Sorte::rimbalza && p.fori.size() % 12 == 1) scrivi("i colpi rimbalzano sulla corazza", Evento::Peso::nota);
+            break;
+        case Organo::mitragliatrice:
+            if (sorte != Sorte::rimbalza && p.sano > 0.1 && caso.uniforme() < 0.5) p.sano = 0, scrivi("fuori uso la " + p.nome, Evento::Peso::grave);
+            break;
         case Organo::affusto: case Organo::culla: logora(0.02); break;
         case Organo::ricuperatore:
             if (sorte == Sorte::passa) art.freno = std::max(0.0, art.freno - 0.30 * k), scrivi("bucato il ricuperatore, perde liquido", Evento::Peso::grave);

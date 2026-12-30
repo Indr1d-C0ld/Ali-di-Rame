@@ -78,6 +78,18 @@ void Sortita::prepara_a_terra(Scena& z) {
                 frenati_.push_back({roba_[i], -1});
                 break;
             case Che::ponte: roba_[i] = z.metti_ponte(Ponte::getta(r.p, r.b, r.nostra)); break;
+            case Che::blindate: {                      // in fila sulla strada, a quaranta metri l'una dall'altra; l'ultima è al punto di partenza
+                const Percorso via{guerra::strada(r.p, r.b)};
+                roba_[i] = static_cast<int>(z.mezzi.size());
+                for (int j = 0; j < quanti; ++j) {
+                    const double s0 = 40.0 * (quanti - 1 - j);
+                    V3 u;
+                    const V3 p = via.a(s0, &u);
+                    const int k = z.metti_mezzo(Mezzo::costruisci(SchedaMezzo::carica(std::string(KOTS_DATI "/mezzi/") + blindata_di(ordine.giorno) + ".toml"), seme + 33 + 7 * i + S(j)), p, std::atan2(u.y, u.x));
+                    z.equipaggia(k), z.manda(k, via.da(s0), 4), blindate_.push_back(k);
+                }
+                break;
+            }
             default: {
                 Retrovia x;
                 x.tipo = retro_di(r.che), x.p = r.p, x.prua = r.prua, x.nostra = r.nostra, x.quanti = quanti, x.seme = static_cast<std::uint32_t>(seme + 7 * i + 11);
@@ -164,6 +176,11 @@ int Sortita::guasta(const Scena& z, int roba) const {
         case Che::pallone: return !z.palloni[S(i)].vivo();
         case Che::ponte: return z.ponti[S(i)].rotte() > 0;
         case Che::nido: return std::none_of(z.nidi[S(i)].chi.begin(), z.nidi[S(i)].chi.end(), [&](int u) { return z.uomini[S(u)].abile(); });
+        case Che::blindate: {
+            int n = 0;
+            for (int k = i, fine = i + std::min(ordine.scenario->robe[S(roba)].quanti, Scenario::massimo(Che::blindate)); k < fine; ++k) n += blindata_ferma(z, k);
+            return n;
+        }
         default: break;
     }
     const auto& r = z.retrovie[S(i)];
@@ -181,6 +198,11 @@ V3 Sortita::pezzo_vicino(const Scena& z, int roba) const {
     V3 m = s.p;
     if (s.che == Che::contraerea || s.che == Che::nido) return m;
     double d = 1e18;
+    if (s.che == Che::blindate) {
+        m = z.mezzi[S(i)].pos;
+        for (int k = i, fine = i + std::min(s.quanti, Scenario::massimo(s.che)); k < fine; ++k) if (!blindata_ferma(z, k)) if (const double q = piano(z.mezzi[S(k)].pos, z.corpi[0].pos); q < d) d = q, m = z.mezzi[S(k)].pos;
+        return m;
+    }
     if (const auto& r = z.retrovie[S(i)]; r.tipo == Retro::convoglio) {      // cammina: si mira al mezzo di quelli ancora in fila
         V3 somma{};
         int n = 0;

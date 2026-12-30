@@ -1,0 +1,78 @@
+titolo = "SIA 7B"
+occhiello = "RICOGNITORE ITALIANO"
+capitolo = "Aerei"
+ordine = 31
+scheda = "aerei/sia7b"
+dati = [
+  ["Costruiti", "501, più 71 del 7B2", "F"],
+  ["Superficie delle ali", "46 m², dalle quote del rilievo austro-ungarico", "C"],
+  ["Peso carico", "1.568 kg", "F"],
+  ["Motore", "Fiat A.12, 260 CV", "F"],
+  ["Velocità", "187 km/h", "F"],
+  ["A 3.000 metri", "in 14 minuti", "F"],
+  ["Bombe, a richiesta", "60 kg", "F"],
+  ["Al fronte", "dal novembre 1917 al 24 giugno 1918", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "sia7b", come = "campo", testo = "Il SIA 7B 5803 della 36ª Squadriglia a Istrana. Numero, insegna e scritte vengono da due fotografie della squadriglia; le tinte sono una stima." },
+  { tipo = "aereo", che = "sia7b", come = "volo", testo = "In volo. L'ala alta sta un poco più indietro di quella bassa: di solito è il contrario." },
+  { tipo = "aereo", che = "sia7b", come = "motore", testo = "Il radiatore occupa solo la metà alta del muso. A destra dodici tronchetti di scarico, a coppie." },
+  { tipo = "aereo", che = "sia7b", come = "coda", testo = "La punta del timone sporge davanti al suo asse: aiuta il piede a girarlo." },
+  { tipo = "aereo", che = "sia7b", come = "nudo", testo = "Senza pelle: un serbatoio sotto chi pilota, uno davanti alle sue ginocchia, uno piccolo infilato nell'ala alta." },
+  { tipo = "danno", che = "sia7b", come = "fori", testo = "Dopo un attacco da dietro." },
+  { tipo = "danno", che = "sia7b", come = "acqua", testo = "Forato il radiatore, l'acqua se ne va dal muso." },
+  { tipo = "cabina", che = "sia7b", testo = "L'abitacolo. Della tavola non c'è né fotografia né descrizione: la disposizione è una stima, gli strumenti sono quelli italiani del tempo." },
+  { tipo = "cabina", che = "sia7b", come = "dietro", testo = "Il posto dell'osservatore." },
+  { tipo = "grafico", che = "salita:sia7b", testo = "I tempi di salita degli aerei." },
+]
+vedi = ["pomilio_pe", "saml_s2", "fiat_a12", "fiat_revelli", "osservatore", "fotografia", "reparti", "struttura", "confronto_aerei"]
+fonti = [
+  "Their Flying Machines, SIA 7B (Davilla; Gentilli; Kondratiev; Swanborough; Jane's; rilievo austro-ungarico): flyingmachines.ru/Site2/Crafts/Craft25549.htm",
+  "Wikipedia, SIA 7: it.wikipedia.org/wiki/SIA_7 e en.wikipedia.org/wiki/SIA_7",
+  "World War I, SIA 7B1, da un manoscritto ufficiale italiano del 1923: worldwar1.com/dbc/sia7b1.htm",
+  "Il Fronte del Cielo, ricognizione e caduti per regione: ilfrontedelcielo.it",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Correva, saliva bene e andava lontano: nell'agosto del 1917 uno, con serbatoi in più, volò da Torino a Napoli e ritorno in dieci ore e mezza. A dicembre un altro, alleggerito, passò i settemila metri. Ne furono costruiti cinquecento. In sette mesi al fronte gli equipaggi impararono ad averne paura.
+"""
+
+[[sezioni]]
+titolo = "Le ali che se ne vanno"
+testo = """
+A cedere erano gli attacchi alla fusoliera. Le ali non si spezzavano: si staccavano tutte insieme. Succedeva in combattimento, richiamando da una picchiata, scartando per la contraerea. Il 4 ottobre 1917 uno le perse durante un volo di consegna, senza nessuno che gli sparasse.
+"""
+
+[[sezioni]]
+titolo = "Un aereo non è uguale all'altro"
+testo = """
+La lavorazione era cattiva. In primavera si rinforzarono gli attacchi nei reparti, ma i fori non combaciavano e i perni entravano a forza. Nel simulatore ogni SIA 7B ha attacchi un po' più o un po' meno buoni, fra quattro e cinque volte il peso. Quale vi sia toccato non lo dice nessuno strumento.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+È veloce quasi come un caccia, e scappa meglio di come combatte: tenete la quota, andate diritto, lasciate fare all'osservatore. Alcuni equipaggi, attaccati, non manovravano più per niente. Chi pilota ha davanti un cofano alto quasi quanto gli occhi: in finale ci si sporge di lato.
+"""
+
+[[sezioni]]
+titolo = "La fine"
+testo = """
+Il 7 giugno 1918 le ali si staccano a un aereo della 24ª Squadriglia, il 22 a uno della 32ª sul Grappa. Il 23, sopra Arcade, muore così il capitano Ottorino Mutti, che comandava un gruppo. Il 24 le squadriglie smettono di volarci, il 28 una circolare lo vieta. Gli aerei furono bruciati.
+"""
+
+[[sezioni]]
+titolo = "Dove lo si incontra"
+testo = """
+La 36ª Squadriglia lo ebbe dalla fine di novembre del 1917, a Istrana e poi a Casoni. Lo ebbero anche la 22ª, la 28ª a Marcon e la 38ª sul basso Piave. La 28ª restò a terra dal 3 aprile all'11 maggio, per cambiare i cavi delle ali.
+"""
+
+[[sezioni]]
+titolo = "Che cosa è stimato"
+testo = """
+Che gli attacchi cedessero lo raccontano le fonti; a quanti g no, e il nostro numero è una stima. Le mitragliatrici erano due, una sopra l'ala e una per l'osservatore. Quella di dietro stava su un braccio snodato poco comodo, che qui diventa un cerchio stretto. Il 7B2, col motore da trecento cavalli, non c'è.
+"""

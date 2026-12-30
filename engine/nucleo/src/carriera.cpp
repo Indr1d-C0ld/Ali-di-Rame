@@ -582,6 +582,7 @@ const std::vector<Carriera::Foglio>& Carriera::ordini() {
     if (p.stato == Stato::licenza) return niente_ = "Siete in licenza fino " + al_giorno(p.fino) + ".", fogli_;
     if (p.stato == Stato::prigioniero) return niente_ = "Siete prigioniero.", fogli_;
     if (A < 0) return niente_ = "Il reparto aspetta gli aerei.", fogli_;
+    if (const auto* f = reparto().fermo(giorno_)) return niente_ = "Gli aerei del reparto restano a terra per ordine, fino " + al_giorno(f->al - 1) + ". " + f->perche, fogli_;
     if (giorno_ > ultimo_volo()) return niente_ = "La linea è oltre la Livenza e il Tagliamento, fuori dalla carta: di qui non c'è più nessuno da cercare. Si aspetta la fine.", fogli_;
     if (campo_oggi().empty()) return niente_ = "Il reparto è in ritirata, e gli aerei sono rimasti indietro: non c'è un campo da cui volare.", fogli_;
     if (macchina() == 0) { const Macchina* m = officina_.sua(id()); return niente_ = "Non c'è una macchina per voi. " + (m ? "La vostra, la numero " + std::to_string(m->numero) + ", è pronta " + il_giorno(m->pronta) + ": " + m->guaio + "." : std::string("Si aspetta il deposito.")), fogli_; }

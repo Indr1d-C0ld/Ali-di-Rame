@@ -1,12 +1,12 @@
 # Inventario per le prossime revisioni
 
-27 dicembre 2026. Scritto dopo la versione 1.0.0, aggiornato con la 2.5.0. Raccoglie i «che cosa manca» dei [dossier](ricerca/) e quello che non abbiamo potuto provare.
+27 dicembre 2026. Scritto dopo la versione 1.0.0, aggiornato con la 2.6.0. Raccoglie i «che cosa manca» dei [dossier](ricerca/) e quello che non abbiamo potuto provare.
 
 **Tipo**: *provare* (c'è già, va controllato dal vero), *studiare* (servono fonti o una scelta), *fare*, *migliorare*. **Peso** (alto, medio, basso) è quanto cambia per chi gioca. **Fatica** (piccola, media, grande) è un giudizio, senza tempi.
 
 ## 1. Da provare dal vero
 
-Il gioco si controlla da solo con 533 prove, ma senza finestra, senza altoparlanti e senza apparecchi.
+Il gioco si controlla da solo con 564 prove, ma senza finestra, senza altoparlanti e senza apparecchi.
 
 | Che cosa | Peso | Fatica | Che cosa guardare |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Oggi molti voli del fronte non si vedono, perché il loro aereo non ha un modell
 | Che cosa | Peso | Fatica | Perché |
 |---|---|---|---|
 | Bristol F.2b | medio | media | un biposto che attacca |
-| Nieuport 27, SP.3, SIA 7B | medio | media | reparti italiani e francesi |
+| Nieuport 27, SP.3 | medio | media | reparti italiani e francesi |
 | Voisin | medio | media | l'aereo vero degli informatori: oggi lo sostituisce il SAML |
 | Macchi M.5 e reparti di marina | medio | grande | un mestiere nuovo, ma chiede acqua e laguna |
 | AEG G.IV, Gotha, Ca.5 | medio | grande | la notte dalle due parti |
@@ -70,7 +70,7 @@ Oggi molti voli del fronte non si vedono, perché il loro aereo non ha un modell
 |---|---|---|---|
 | 105/28, 149/12, 102/35 su autocarro, obice da 30,5 cm; pezzi britannici | medio | media | completano le batterie; quante fossero va trovato |
 | Trattori e pariglie che portano via i cannoni | medio | media | oggi una batteria cambia posto senza farsi vedere |
-| Lancia 1ZM, motociclette, ciclisti | medio | piccola | ritirata e inseguimento |
+| Motociclette e bersaglieri ciclisti | medio | piccola | ritirata e inseguimento, accanto alle autoblindo ([dossier 55](ricerca/55_lancia_1zm.md), §8) |
 | Hangar Bessonneau e campi diversi fra loro; campi abbandonati senza tende | medio | piccola | si vedono a ogni decollo |
 | Carri dei feriti e posti di medicazione | medio | piccola | completano la sanità |
 

@@ -110,6 +110,9 @@ struct Reparto {
     std::vector<Misto> misti;
     struct Capo { int giorno; std::string chi; };
     std::vector<Capo> comando;
+    struct Fermo { int dal, al; std::string perche; };      // giorni in cui il tipo non vola per ordine; al: il primo in cui si riprende
+    std::vector<Fermo> fermi;
+    const Fermo* fermo(int g) const { for (const auto& x : fermi) if (g >= x.dal && g < x.al) return &x; return nullptr; }
     std::string il() const;                // «la 78ª Squadriglia», «l'82ª», «il 66 Squadron», «la Flik 51/J»
     std::string del() const;               // «della», «dell'», «del»
     int nasce() const { return campi.empty() ? 1 << 20 : campi.front().giorno; }

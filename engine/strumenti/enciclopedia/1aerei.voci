@@ -440,7 +440,7 @@ D: CV per tonnellata, Caproni | 136 | C
 V: grafico | velocita |  | Velocità massima, dai fogli dei dati.
 V: grafico | salita |  | Tempi di salita. Più la curva è ripida, più l'aereo sale.
 V: grafico | quote |  | Fin dove arrivano gli aerei, i palloni e i cannoni.
-R: nieuport11 pomilio_pe re8 sva5 albatros_d5 dfw_c5 phonix_d2 hanriot_hd1 spad7 spad13 sopwith_camel albatros_d3_oef153 aviatik_d1 phonix_d1 saml_s2 brandenburg_c1 ufag_c1 phonix_c1 caproni_ca3 duello
+R: nieuport11 pomilio_pe sia7b re8 sva5 albatros_d5 dfw_c5 phonix_d2 hanriot_hd1 spad7 spad13 sopwith_camel albatros_d3_oef153 aviatik_d1 phonix_d1 saml_s2 brandenburg_c1 ufag_c1 phonix_c1 caproni_ca3 duello
 F: hd1 spad sp13ai cam18 herris avi phx saml brc capr mod
 # 
 Nessuno è il migliore in tutto. Il mestiere sta nel portare l'altro a combattere dove si è più forti.
@@ -463,6 +463,8 @@ In quaranta duelli simulati alla pari ne ha vinti ventuno e persi due contro il 
 Il biposto è lento, ma ha gli occhi e un'arma dalla parte della coda. Il posto migliore per attaccarlo è dietro e sotto, dove l'osservatore non arriva a sparare senza colpire la propria coda. Di fianco e alla stessa quota si prende un caricatore intero.
 # L'UFAG, che biposto sembra appena
 Centonovanta all'ora: quanto un caccia. Da dietro, alla stessa quota, l'Hanriot non lo riprende. Va aspettato più in alto e di lato, sulla strada di casa. Più in alto dei quattromila il suo osservatore ha altro da fare che mirare.
+# SIA e Pomilio, due modi di correre
+Hanno lo stesso motore e quasi la stessa velocità. Il SIA sale un po' meglio; il Pomilio corre un po' di più, e le ali reggono di più. Nessuno dei due va strappato in fondo a una picchiata, e il SIA meno dell'altro.
 # Il Phönix C.I, che sta fermo
 È l'opposto: si raggiunge quando si vuole. Ma dietro non ha deriva, e chi si mette in coda alla stessa quota, o risale davanti a lui dopo una picchiata, resta a lungo davanti alla canna. Bisogna venire da sotto, e uscire di sotto.
 # Un caccia contro un bombardiere
@@ -534,6 +536,42 @@ Quello grande sta fra il motore e il pilota, e vuole pressione. L'altro è fatto
 La 139ª lo ebbe nel novembre 1917, la 23ª dal 15 febbraio 1918, prima a Marcon e poi a Istrana. Il 24 luglio 1918 la 28ª perse in un colpo solo un hangar e sette aerei.
 # Che cosa è stimato
 Le fonti danno alle ali superfici diverse. Noi le abbiamo misurate sul disegno in tre viste: tornano quarantaquattro metri quadri, non i trentaquattro e mezzo di qualche tabella. Tavola degli strumenti, tinte e frequenza dei guasti sono stime.
+
+@@ sia7b | SIA 7B | RICOGNITORE ITALIANO | Aerei | 31 | aerei/sia7b
+D: Costruiti | 501, più 71 del 7B2 | F
+D: Superficie delle ali | 46 m², dalle quote del rilievo austro-ungarico | C
+D: Peso carico | 1.568 kg | F
+D: Motore | Fiat A.12, 260 CV | F
+D: Velocità | 187 km/h | F
+D: A 3.000 metri | in 14 minuti | F
+D: Bombe, a richiesta | 60 kg | F
+D: Al fronte | dal novembre 1917 al 24 giugno 1918 | F
+V: aereo | sia7b | campo | Il SIA 7B 5803 della 36ª Squadriglia a Istrana. Numero, insegna e scritte vengono da due fotografie della squadriglia; le tinte sono una stima.
+V: aereo | sia7b | volo | In volo. L'ala alta sta un poco più indietro di quella bassa: di solito è il contrario.
+V: aereo | sia7b | motore | Il radiatore occupa solo la metà alta del muso. A destra dodici tronchetti di scarico, a coppie.
+V: aereo | sia7b | coda | La punta del timone sporge davanti al suo asse: aiuta il piede a girarlo.
+V: aereo | sia7b | nudo | Senza pelle: un serbatoio sotto chi pilota, uno davanti alle sue ginocchia, uno piccolo infilato nell'ala alta.
+V: danno | sia7b | fori | Dopo un attacco da dietro.
+V: danno | sia7b | acqua | Forato il radiatore, l'acqua se ne va dal muso.
+V: cabina | sia7b |  | L'abitacolo. Della tavola non c'è né fotografia né descrizione: la disposizione è una stima, gli strumenti sono quelli italiani del tempo.
+V: cabina | sia7b | dietro | Il posto dell'osservatore.
+V: grafico | salita:sia7b |  | I tempi di salita degli aerei.
+R: pomilio_pe saml_s2 fiat_a12 fiat_revelli osservatore fotografia reparti struttura confronto_aerei
+F: sia siaw siawi siafc doss mod
+# 
+Correva, saliva bene e andava lontano: nell'agosto del 1917 uno, con serbatoi in più, volò da Torino a Napoli e ritorno in dieci ore e mezza. A dicembre un altro, alleggerito, passò i settemila metri. Ne furono costruiti cinquecento. In sette mesi al fronte gli equipaggi impararono ad averne paura.
+# Le ali che se ne vanno
+A cedere erano gli attacchi alla fusoliera. Le ali non si spezzavano: si staccavano tutte insieme. Succedeva in combattimento, richiamando da una picchiata, scartando per la contraerea. Il 4 ottobre 1917 uno le perse durante un volo di consegna, senza nessuno che gli sparasse.
+# Un aereo non è uguale all'altro
+La lavorazione era cattiva. In primavera si rinforzarono gli attacchi nei reparti, ma i fori non combaciavano e i perni entravano a forza. Nel simulatore ogni SIA 7B ha attacchi un po' più o un po' meno buoni, fra quattro e cinque volte il peso. Quale vi sia toccato non lo dice nessuno strumento.
+# Come vola
+È veloce quasi come un caccia, e scappa meglio di come combatte: tenete la quota, andate diritto, lasciate fare all'osservatore. Alcuni equipaggi, attaccati, non manovravano più per niente. Chi pilota ha davanti un cofano alto quasi quanto gli occhi: in finale ci si sporge di lato.
+# La fine
+Il 7 giugno 1918 le ali si staccano a un aereo della 24ª Squadriglia, il 22 a uno della 32ª sul Grappa. Il 23, sopra Arcade, muore così il capitano Ottorino Mutti, che comandava un gruppo. Il 24 le squadriglie smettono di volarci, il 28 una circolare lo vieta. Gli aerei furono bruciati.
+# Dove lo si incontra
+La 36ª Squadriglia lo ebbe dalla fine di novembre del 1917, a Istrana e poi a Casoni. Lo ebbero anche la 22ª, la 28ª a Marcon e la 38ª sul basso Piave. La 28ª restò a terra dal 3 aprile all'11 maggio, per cambiare i cavi delle ali.
+# Che cosa è stimato
+Che gli attacchi cedessero lo raccontano le fonti; a quanti g no, e il nostro numero è una stima. Le mitragliatrici erano due, una sopra l'ala e una per l'osservatore. Quella di dietro stava su un braccio snodato poco comodo, che qui diventa un cerchio stretto. Il 7B2, col motore da trecento cavalli, non c'è.
 
 @@ phonix_d2 | Phönix D.II | CACCIA AUSTRO-UNGARICO, SERIE 122, 222 E 322 | Aerei | 28 | aerei/phonix_d2
 D: Costruiti | 48, più 48 D.IIa col motore da 230 CV | F

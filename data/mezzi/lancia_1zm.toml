@@ -1,0 +1,76 @@
+# Autoblindo Lancia-Ansaldo 1ZM, terza serie. [F] fonte, [C] calcolato, [S] stima dichiarata. Fonti in docs/ricerca/55_lancia_1zm.md
+nome = "Autoblindo Lancia 1ZM"
+sigla = "1ZM"
+nazione = "italia"
+stile = "lancia_1zm"
+fisso = false
+
+[misure]                    # metri
+lunghezza = 5.40            # [F]
+larghezza = 1.82            # [F]
+passo = 3.35                # [F]
+x_muso = 1.87               # [C] mezzo passo e diciannove centimetri
+carreggiata_a = 1.50        # [S]
+carreggiata_p = 1.50        # [S]
+raggio_a = 0.467            # [F] pneumatico 135 x 935
+raggio_p = 0.467            # [F]
+largo_a = 0.135             # [F]
+largo_p = 0.31              # [S] due gomme affiancate
+fondo = 0.49                # [C] lo scafo, dal suolo
+tetto = 1.91                # [C]
+torretta_diametro = 1.43    # [C]
+torretta_altezza = 0.46     # [C]
+torretta_x = -1.105         # [C] dal centro del passo
+
+[masse]                     # kg: con sei uomini e la benzina fanno le 3,95 t della fonte
+telaio = 520                # [S]
+motore = 170                # [F]
+cambio = 110                # [S]
+radiatore = 45              # [S]
+serbatoio = 45              # [S]
+assale_a = 120              # [S]
+assale_p = 220              # [S]
+ruota_a = 45                # [S]
+ruota_p = 90                # [S] la coppia
+lamiere = 965               # [C] cofano, camera e coda da sei millimetri, il fondo da due e mezzo
+torretta = 230              # [C]
+tagliafili = 40             # [S]
+scorte = 70                 # [S]
+
+[corazza]                   # millimetri
+fianchi = 6.0               # [F]
+torretta = 6.0              # [S] nessuna fonte la distingue dai fianchi
+fondo = 2.5                 # [F]
+serbatoio = 5.0             # [F]
+tetto = 4.0                 # [S] nessuna fonte lo dice
+
+[motore]
+nome = "Lancia 1Z, 4940 cm3"
+cilindri = 4                # [F]
+cavalli = 60                # [F] altre fonti 35-40, o 70
+giri = 2200                 # [F]
+kmh = 60                    # [F] a fatica, su buona strada
+marce = [5.0, 2.9, 1.7, 1.0] # [S] rapporti; quattro marce [F]
+benzina_l = 100             # [F]
+acqua_l = 25                # [S]
+consumo_kg_h = 15           # [C] cento litri in trecento chilometri
+
+[armi]
+nome = "St. Étienne 1907"   # [F]
+torretta = 2                # [F]
+torrettina = 0
+coda = 1                    # [F]
+colpi = 15000               # [F]
+nastro = 300                # [F]
+calibro = 8.0               # [F] millimetri
+palla = 12.8                # [F] grammi, palla D
+v0 = 700                    # [F] m/s
+cadenza = 450               # [S] regolabile: tenuta bassa perché scalda
+massa = 26                  # [F]
+el_min = -15                # [F]
+el_max = 35                 # [F]
+settore = 42                # [F] gradi, ciascuna, a torretta ferma
+inceppa = 0.0025            # [S] a ogni colpo: che si inceppi lo dicono tutti, quanto spesso nessuno
+
+[uomini]
+equipaggio = 6              # [F]

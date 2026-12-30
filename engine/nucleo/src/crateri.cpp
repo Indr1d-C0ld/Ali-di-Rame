@@ -253,7 +253,7 @@ PuntoSuolo SuoloScavato::in(double x, double y) const {
     s.quota += h;
     const V3 n = buche->pendenza(x, y);
     s.normale = unita(V3{s.normale.x + n.x, s.normale.y + n.y, s.normale.z * n.z});
-    if (s.tipo != Terreno::ghiaia && buche->dentro(x, y)) s.tipo = Terreno::trincee;                  // terra smossa: ci si affonda
+    if (s.tipo != Terreno::ghiaia && buche->dentro(x, y)) s.tipo = Terreno::trincee, s.strada = false;                  // terra smossa: ci si affonda
     return s;
 }
 

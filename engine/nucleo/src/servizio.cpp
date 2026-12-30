@@ -26,6 +26,7 @@ double Mezzo::piano_sotto(V3 l) const {
 
 void Mezzo::servizio(std::vector<Uomo>& uomini, double dt, V3 bersaglio, bool minaccia) {
     granate.clear();
+    if (blindata()) return a_bordo(uomini);
     const Sede T = sede_moto(Moto::telaio);
     const double pr = prua(), c = art.ciclo, gz = art.el;
     // chi non regge lascia il posto; i posti che contano si coprono con gli uomini degli altri
