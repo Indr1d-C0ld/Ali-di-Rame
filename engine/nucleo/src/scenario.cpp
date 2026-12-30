@@ -31,6 +31,7 @@ std::size_t S(int i) { return static_cast<std::size_t>(i); }
 constexpr int FORMATO = 1;
 constexpr const char* FA[]{"caccia", "rotta", "scorta", "assalto"};
 constexpr const char* CHE[]{"batteria", "contraerea", "pallone", "nido", "deposito", "accampamento", "parco", "treno", "ospedale", "ponte", "colonna", "fanteria", "blindate", "ciclisti"};
+static_assert(std::size(CHE) == static_cast<std::size_t>(Roba::Che::CHE));
 constexpr const char* SCOPO[]{"abbatti", "distruggi", "proteggi", "raggiungi", "resisti", "torna", "rifornisci"};
 constexpr const char* QUANDO[]{"tempo", "vicino", "scopo", "perduto"};
 static_assert(std::size(FA) == static_cast<std::size_t>(Volo::Fa::FA) && std::size(CHE) == static_cast<std::size_t>(Roba::Che::CHE) && std::size(SCOPO) == static_cast<std::size_t>(Scopo::Che::CHE) && std::size(QUANDO) == static_cast<std::size_t>(Innesco::Quando::QUANDO));
@@ -175,6 +176,7 @@ const char* nome_di(Volo::Fa f_) {
 }
 const char* nome_di(Roba::Che c) {
     static constexpr const char* N[]{"batteria", "contraerea", "pallone frenato", "nido di mitragliatrice", "deposito di munizioni", "accampamento", "parco di carri", "treno", "ospedale da campo", "passerella", "colonna di carri", "fanteria in marcia", "autoblindo", "bersaglieri ciclisti"};
+    static_assert(std::size(N) == static_cast<std::size_t>(Roba::Che::CHE));
     return N[static_cast<std::size_t>(c)];
 }
 const char* nome_di(Scopo::Che c) {
@@ -188,6 +190,7 @@ const char* nome_di(Innesco::Quando q) {
 
 int Scenario::massimo(Roba::Che c) {
     static constexpr int N[]{8, 8, 1, 1, 30, 60, 40, 20, 12, 1, 24, 24, 6, 12};
+    static_assert(std::size(N) == static_cast<std::size_t>(Roba::Che::CHE));
     return N[static_cast<std::size_t>(c)];
 }
 
