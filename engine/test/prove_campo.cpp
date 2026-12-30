@@ -84,6 +84,7 @@ TEST_CASE("campo: il SIA 7B mette in moto, decolla da Istrana e ci torna intero"
 TEST_CASE("campo: l'SP.3 mette in moto, decolla da S. Pietro in Gu e ci torna intero") { va_e_torna("sp3", "S. Pietro in Gu", Meteo::sereno(), 420); }
 TEST_CASE("campo: il Nieuport 27 mette in moto, decolla da S. Luca e ci torna intero") { va_e_torna("nieuport27", "S. Luca", Meteo::sereno(), 420); }
 TEST_CASE("campo: il Bristol mette in moto, decolla da Villaverla e ci torna intero") { va_e_torna("bristol_f2b", "Villaverla", Meteo::sereno(), 420); }
+TEST_CASE("campo: l'AEG mette in moto, decolla dalla Comina e ci torna intero") { va_e_torna("aeg_g4", "La Comina", Meteo::sereno(), 460); }
 TEST_CASE("campo: il Pomilio mette in moto, decolla da Marcon e ci torna intero") { va_e_torna("pomilio_pe", "Marcon", Meteo::sereno(), 420); }
 TEST_CASE("campo: l'R.E.8 mette in moto, decolla da Istrana e ci torna intero") { va_e_torna("re8", "Istrana", Meteo::sereno(), 420); }
 TEST_CASE("campo: l'Albatros D.V mette in moto, decolla da S. Fior e ci torna intero") { va_e_torna("albatros_d5", "S. Fior", Meteo::sereno(), 380); }

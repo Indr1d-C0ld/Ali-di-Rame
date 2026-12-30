@@ -11,6 +11,7 @@ namespace kots {
 
 enum class Mat : std::uint8_t { ala_sopra, ala_sotto, fusoliera, cofano, metallo, cilindro, legno, scheletro, gomma, disco, coda, timone, cuoio, pelle, testa, sciarpa, abito, pala, ogiva, radiatore, arma, vetro, persiana };
 
+inline constexpr double persiana_aeg = 0.049;      // passo delle quattro stecche di ogni mezzo radiatore dell'AEG
 struct Vertice {
     V3 p, n;                       // assi di progetto
 };

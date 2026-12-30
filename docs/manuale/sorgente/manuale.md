@@ -1,6 +1,6 @@
 # Per cominciare
 
-**Ali di Rame** è un simulatore di volo sul fronte italiano, dal novembre 1917 al novembre 1918. Si volano ventiquattro aerei, da soli o in pattuglia, dentro una guerra che va avanti anche quando non ci siete.
+**Ali di Rame** è un simulatore di volo sul fronte italiano, dal novembre 1917 al novembre 1918. Si volano venticinque aerei, da soli o in pattuglia, dentro una guerra che va avanti anche quando non ci siete.
 
 Ogni aereo è fatto di pezzi. Lo stesso pezzo pesa, porta, si colpisce, brucia e si stacca. Per questo un danno non toglie punti: cambia il modo in cui l'aereo vola.
 
@@ -87,7 +87,7 @@ Le note sotto il modulo spiegano il compito. Se una frase in rosso dice che lo c
 
 | Tasto | Pagina |
 |---|---|
-| `F1` | l'enciclopedia: 151 voci, con figure girate dal motore del gioco e fotografie d'archivio |
+| `F1` | l'enciclopedia: 153 voci, con figure girate dal motore del gioco e fotografie d'archivio |
 | `F2` | joystick e gamepad |
 | `F3` | i duelli storici e la sfida libera |
 | `F4` | l'albo: piloti, reparti, classifica, cronaca, bollettini, comandi |
@@ -259,7 +259,7 @@ Senza una ruota, tenete su quell'ala finché c'è velocità. Senza carrello la p
 
 ![Il serbatoio scoppia in volo, e i rottami dopo l'urto](scoppio.png,schianto.png)
 
-# I ventiquattro aerei
+# I venticinque aerei
 
 I numeri delle schede sono quelli da cui parte il gioco, e vengono dai suoi file di dati. Velocità e salita storiche hanno una fonte; molti limiti di rottura sono stime. I commenti in `data/aerei/` dicono quali.
 
@@ -378,6 +378,12 @@ Con un motore fermo si torna a casa, più bassi. Se il pilota è ferito, il vola
 @aereo brandenburg_c1_notte
 Vernice scura, scarichi senza fiamma, due fari sotto l'ala (`F5`), fino a 240 kg di bombe.
 Vola soltanto al buio. Carico, sale adagio.
+
+@aereo aeg_g4
+Il bombardiere del gruppo 4 tedesco, dall'8 dicembre 1917 al 25 marzo 1918. Tre uomini e due motori; parte dalla Comina, **di notte**.
+**In atterraggio il comando di quota è nervoso**: correzioni piccole e per tempo, il prato arriva a centoventi all'ora. I due fari stanno nel muso.
+Con un motore fermo tenete **centoquindici all'ora**, piede dalla parte del motore buono e quell'ala appena bassa. Si scende adagio; chi rallenta per restare in quota si avvita. `Y` comanda una manetta alla volta.
+Il mitragliere di poppa copre anche sotto la coda; a prua sta il comandante, che sgancia. Porta sei mine da 50 chili, oppure bombe più piccole o tre da 100.
 
 # I compiti
 
@@ -636,9 +642,9 @@ Sono quelli di serie. Restano fissi `Esc`, `Invio`, le cifre, `F1`, `F2`, `F4`, 
 | mouse | lo sguardo, o l'arma dal posto dietro; sinistro: fuoco; destro: di nuovo davanti |
 | `T` | cambia posto |
 | `C` | dal posto dietro: dall'arma al foro nel pavimento |
-| `Y` | sul Caproni una manetta alla volta; dal posto dietro il moschetto |
+| `Y` | su Caproni e AEG una manetta alla volta; dal posto dietro il moschetto |
 | `F5` | luci d'atterraggio |
-| `F6` `F7` | SPAD e Bristol: persiane; Camel: miscela |
+| `F6` `F7` | SPAD, Bristol e AEG: persiane; Camel: miscela |
 | `F8` due volte | SPAD: via il serbatoio principale |
 | `Backspace` due volte | ci si lancia, dove c'è il paracadute |
 | `U` | lampada sugli strumenti |
@@ -667,8 +673,8 @@ Ogni numero dei file di dati porta un segno: **F** se ha una fonte, **C** se è 
 Alcune cose che conviene sapere:
 
 - **Le altezze sono vere**, un punto ogni cento metri, ma contate dalla pianura vicina e non dal mare. Il vento non segue ancora le valli.
-- **I tedeschi** ci sono dal novembre 1917 al marzo 1918: si volano nelle sortite libere e nei duelli, non in carriera. Gli AEG stanno nell'albo, non nel cielo.
-- **Non ci sono tutti gli aerei.** Gli AEG G.IV volano nell'albo, non nel cielo.
+- **I tedeschi** ci sono dal novembre 1917 al marzo 1918: si volano nelle sortite libere e nei duelli, non in carriera.
+- **Non ci sono tutti gli aerei.** Mancano per esempio i Gotha austro-ungarici.
 - **La carriera** usa gradi e medaglie documentati; quanto merito serva per averli è una stima. Lo stesso vale per i tempi dell'officina.
 - **Le tavole degli strumenti** di alcuni aerei austro-ungarici sono ricostruite per analogia, dove non abbiamo trovato fotografie.
 - **Missioni e piccoli episodi** delle due campagne sono inventati; date e fatti generali no.

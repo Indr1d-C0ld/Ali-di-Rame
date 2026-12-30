@@ -43,7 +43,7 @@ SchedaAla ala(const Lettore& l) {
         for (const auto& e : *v) a.longheroni.push_back(e.value_or(0.3));
     if (a.longheroni.empty() || a.longheroni.size() > 2) throw std::runtime_error(l.dove + ": servono uno o due longheroni");
     a.alettoni = l.t["alettoni"].value_or(false);
-    a.inizio_alettone = l.num("inizio_alettone", a.montante_y), a.corda_alettone = l.num("corda_alettone", 0.25), a.presa_alettone = l.num("presa_alettone", 1.0), a.giro_dietro = l.num("giro_dietro", 0.36), a.trapezia = l.t["trapezia"].value_or(false), a.diritta = l.t["diritta"].value_or(false), a.raccordata = l.t["raccordata"].value_or(false), a.svaso = l.num("svaso", 0.0), a.fondo_svaso = l.num("fondo_svaso", 0.36), a.ausiliario_y = l.num("ausiliario_y", 0.0), a.esterno_y = l.num("esterno_y", 0.0), a.aste = l.t["aste"].value_or(false), a.freccia = l.num("freccia", 0.0), a.squadrata = l.t["squadrata"].value_or(false), a.ellittica = l.t["ellittica"].value_or(false), a.sbieca = l.t["sbieca"].value_or(false), a.interno_y = l.num("interno_y", 0.0), a.medio_y = l.num("medio_y", 0.0);
+    a.inizio_alettone = l.num("inizio_alettone", a.montante_y), a.corda_alettone = l.num("corda_alettone", 0.25), a.presa_alettone = l.num("presa_alettone", 1.0), a.giro_dietro = l.num("giro_dietro", 0.36), a.trapezia = l.t["trapezia"].value_or(false), a.diritta = l.t["diritta"].value_or(false), a.raccordata = l.t["raccordata"].value_or(false), a.svaso = l.num("svaso", 0.0), a.fondo_svaso = l.num("fondo_svaso", 0.36), a.ausiliario_y = l.num("ausiliario_y", 0.0), a.esterno_y = l.num("esterno_y", 0.0), a.aste = l.t["aste"].value_or(false), a.freccia = l.num("freccia", 0.0), a.freccia_da = l.num("freccia_da", 0.0), a.aeg = l.t["punta_aeg"].value_or(false), a.squadrata = l.t["squadrata"].value_or(false), a.ellittica = l.t["ellittica"].value_or(false), a.sbieca = l.t["sbieca"].value_or(false), a.interno_y = l.num("interno_y", 0.0), a.medio_y = l.num("medio_y", 0.0);
     a.rastremata = l.t["rastremata"].value_or(false), a.festonata = l.t["festonata"].value_or(false), a.sva = l.t["sva"].value_or(false), a.rigida = l.t["rigida"].value_or(false), a.passo_centine = l.num("passo_centine", 0.0), a.angoli_tondi = l.num("angoli_tondi", 0.0), a.allarga_alettone = l.num("allarga_alettone", 0.0);
     if (a.interno_y > 0 && (a.interno_y <= a.semicentro || a.interno_y >= a.montante_y)) throw std::runtime_error(l.dove + ": i montanti interni stanno fra il piano centrale e quelli esterni");
     if (a.esterno_y > 0 && (a.esterno_y <= a.montante_y || a.esterno_y >= a.semiapertura)) throw std::runtime_error(l.dove + ": la gamba esterna della V sta fra il montante e l'estremità");
@@ -117,7 +117,7 @@ Scheda Scheda::carica(const std::string& percorso) {
         const auto l = r.dentro("coda");
         s.coda = {l.num("x_stabilizzatore"), l.num("z_stabilizzatore"), l.num("semiapertura"), l.num("corda_stabilizzatore"), l.num("corda_equilibratore"),
                   l.num("incidenza"), l.num("x_deriva"), l.num("altezza"), l.num("corda_deriva"), l.num("corda_timone")};
-        s.z_deriva = l.num("z_deriva", 0.2), s.piena_deriva = l.num("piena_deriva", 0.8), s.x_punta = l.num("x_punta", 0.0), s.corno = l.num("corno", 0.0);
+        s.z_deriva = l.num("z_deriva", 0.2), s.piena_deriva = l.num("piena_deriva", 0.8), s.piena_coda = l.num("piena", 0.90), s.x_punta = l.num("x_punta", 0.0), s.corno = l.num("corno", 0.0);
     }
     {
         const auto l = r.dentro("fusoliera");
@@ -131,7 +131,7 @@ Scheda Scheda::carica(const std::string& percorso) {
     {
         const auto l = r.dentro("carrello");
         s.x_pattino = l.num("x_pattino", s.fusoliera.x_fine + 0.35);
-        s.carrello = {l.num("x"), l.num("z_asse"), l.num("semicarreggiata"), l.num("raggio_ruota"), l.num("corsa"), l.num("discesa_rottura"), l.num("z_pattino"), l.num("x_prua", 0.0), l.num("z_prua", 0.0), l.num("raggio_prua", 0.0), l.num("artiglio", 0.0)};
+        s.carrello = {l.num("x"), l.num("z_asse"), l.num("semicarreggiata"), l.num("raggio_ruota"), l.num("corsa"), l.num("discesa_rottura"), l.num("z_pattino"), l.num("x_prua", 0.0), l.num("z_prua", 0.0), l.num("raggio_prua", 0.0), l.num("artiglio", 0.0), l.num("y", 0.0)};
     }
     {
         const auto l = r.dentro("motore");
@@ -151,7 +151,7 @@ Scheda Scheda::carica(const std::string& percorso) {
         for (const auto& e : *v)
             if (const auto* t = e.as_table()) {
                 const Lettore l{*t, percorso + " [[gruppi]]"};
-                SchedaGruppo g{l.testo("nome"), l.num("x"), l.num("y"), l.num("z"), (*t)["spinge"].value_or(false), {}, {}, (*t)["due_radiatori"].value_or(false)};
+                SchedaGruppo g{l.testo("nome"), l.num("x"), l.num("y"), l.num("z"), (*t)["spinge"].value_or(false), {}, {}, (*t)["due_radiatori"].value_or(false), (*t)["contrario"].value_or(false)};
                 for (std::size_t i = 0; i < 6; ++i) g.radiatore[i] = (*t)["radiatore"][i].value_or(0.0);
                 for (std::size_t i = 0; i < 3; ++i) g.olio[i] = (*t)["olio"][i].value_or(0.0);
                 s.gruppi.push_back(std::move(g));
@@ -163,7 +163,7 @@ Scheda Scheda::carica(const std::string& percorso) {
                 s.uomini.push_back({static_cast<int>(l.num("posto")), l.num("x"), l.num("y"), l.num("z"), l.num("kg")});
                 if (s.uomini.back().posto < 2 || s.uomini.back().posto > 3) throw std::runtime_error(l.dove + ": posto 2 (mitragliere di poppa) o 3 (secondo pilota)");
             }
-    if (s.doppia() != !s.gruppi.empty()) throw std::runtime_error(percorso + ": le travi e i gruppi vanno insieme");
+    if (s.doppia() ? s.gruppi.empty() : !s.gruppi.empty() && (s.gruppi.size() != 2 || s.carrello.y <= 0)) throw std::runtime_error(percorso + ": con le travi ci vogliono i gruppi; senza, i gruppi sono due e ogni carrello ha la sua «y»");
     if (radice["radiatore"].is_table()) {
         const auto l = r.dentro("radiatore");
         s.radiatore = {l.num("x"), l.num("y"), l.num("z"), l.num("sx"), l.num("sy"), l.num("sz"), true};

@@ -236,6 +236,7 @@ struct Gruppo {
     double fase = 0.0;
     std::vector<std::pair<double, double>> buchi_olio;
     double olio_addosso = 0.0, olio_perso = 0.0;
+    bool contrario = false;        // la sua elica gira all'incontrario
 };
 
 struct Serbatoio {
@@ -541,7 +542,7 @@ public:
         return true;
     }
     void senza_equipaggio() { for (int k = 0; k < POSTI; ++k) uomo(k).presente = false; }
-    double sulle_ruote() const { return scheda_->doppia() ? 0.09 - scheda_->carrello.z_asse + scheda_->carrello.raggio_ruota : 1.7; }      // quanto sta alto il baricentro quando le ruote toccano
+    double sulle_ruote() const { return scheda_->larga() ? 0.09 - scheda_->carrello.z_asse + scheda_->carrello.raggio_ruota : 1.7; }      // quanto sta alto il baricentro quando le ruote toccano
     double malanno(double usa, double cala, double acqua) const;   // quanto stanno male i motori, in media: usura, compressione persa, acqua che se ne va
     bool perde_acqua(double oltre) const { for (int n = 0; n < quanti_motori(); ++n) if (motore_n(n).perdita_acqua > oltre) return true; return false; }
     bool perde_olio(double oltre) const { for (int n = 0; n < quanti_motori(); ++n) if (motore_n(n).perdita_olio > oltre) return true; return false; }

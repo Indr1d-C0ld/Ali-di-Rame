@@ -411,13 +411,53 @@ Quello che si vede qui porta le stelle azzurre della 7ª squadriglia. I reparti 
 # Dove le fonti litigano
 I cavalli per motore sono 150 o 190; i mille metri si raggiungono in otto minuti o in tredici. Il simulatore usa 150 cavalli, e in salita è un poco più lento della prova migliore. Della tavola degli strumenti si conoscono la bussola, i contagiri e il manometro della benzina: la disposizione che si vede qui è una ricostruzione nostra. Sono veri i due volantini con la catena in vista, i sedili di lamiera, la pompa a mano sul pavimento.
 
+@@ aeg_g4 | AEG G.IV | BOMBARDIERE TEDESCO, DUE MOTORI | Aerei | 46 | aerei/aeg_g4
+D: Apertura e lunghezza | 18,40 e 9,70 m | F
+D: Superficie delle ali | 67,86 m² | F
+D: Peso a vuoto e carico | 2.400 e 3.635 kg | F
+D: Motori | due Mercedes D.IVa da 260 CV, ad acqua | F
+D: Velocità al suolo | 165 km/h; 145 secondo gli inglesi | F
+D: Ai mille metri | in 5 minuti | F
+D: Ai tremila metri | in 21 minuti | F
+D: Tangenza | 4.500 m | F
+D: Bombe | 300 kg | F
+D: Al fronte italiano | dal dicembre 1917 alla primavera 1918 | F
+V: aereo | aeg_g4 | campo | L'AEG del gruppo 4 all'inizio del 1918: nuvole scure sul grigio azzurro, croci bordate di bianco, una fascia bianca di sbieco. Così è in una fotografia.
+V: aereo | aeg_g4 | volo | In volo. Le due eliche girano una al contrario dell'altra.
+V: aereo | aeg_g4 | muso | La torretta di prua, coi vetri dei due fari nel ventre del muso. Lì davanti sta chi sgancia.
+V: aereo | aeg_g4 | motore | Il cofano è aperto in cima: i reparti toglievano la lamiera sopra le teste dei cilindri. Lo scarico finisce in una campana.
+V: aereo | aeg_g4 | coda | Un timone solo, alto. Con un motore fermo deve bastare lui.
+V: aereo | aeg_g4 | nudo | Senza pelle: tubo d'acciaio saldato dappertutto, anche nelle ali.
+V: danno | aeg_g4 | fori | Dopo i proiettori e la contraerea.
+V: cabina | aeg_g4 |  | L'abitacolo, da una fotografia del 1918. I contagiri sono due, il termometro uno. Il posto di alcuni strumenti è una stima. | 0.296; 0.815; altimetro, km | 0.365; 0.822; contagiri | 0.52; 0.944; bussola | 0.704; 0.826; acqua | 0.861; 0.826; rubinetti
+V: cabina | aeg_g4 | dietro | In piedi nella torretta di prua, davanti a tutto.
+V: grafico | salita:aeg_g4 |  | I tempi di salita: i quattromila metri li fa in quaranta minuti, come il Caproni.
+R: mercedes_d4a caproni_ca3 brandenburg_c1_notte dfw_c5 bombardamento bombe traguardo notte atterraggio_emergenza confronto_aerei
+F: aeg pav doss mod
+# 
+Il bombardiere tedesco dell'inverno del 1918. Meno lontano e meno carico di un Gotha, ma robusto e più facile da portare. Sul nostro fronte lo ebbe un solo gruppo, il quarto.
+# Com'è fatto
+Acciaio: la fusoliera è un pezzo unico di tubi saldati, e di tubo sono anche i longheroni delle ali. Il muso è coperto di compensato, il resto di tela. I due Mercedes stanno fra le ali e tirano; quasi tutti gli altri bombardieri tedeschi avevano le eliche dietro. I serbatoi grandi sono sotto i sedili, due piccoli stanno nell'ala alta e mandano la benzina per caduta.
+# Gli uomini
+Di solito tre. Il comandante sta a prua, con la mitragliatrice, il traguardo e la leva delle bombe. Il pilota siede a sinistra; accanto ha un sedile pieghevole e un passaggio a destra, da cui si va carponi fino al muso. In fondo c'è il mitragliere, con un'arma che scorre su una rotaia e una botola nel pavimento per guardare sotto la coda.
+A prua qualcuno ci deve stare sempre: senza quel peso davanti l'aereo si governa male.
+# Come vola
+Di lato risponde bene. L'equilibratore invece è nervoso, e peggiora quando si rallenta per atterrare. Il rapporto inglese dà una velocità di atterraggio di centoventi chilometri all'ora e più: il prato arriva in fretta.
+# Con un motore solo
+Il motore che resta tira tutto da una parte, e il timone è uno. La fabbrica provò anche una coda con due timoni, proprio per questo. Qui, senza bombe, tenete centosedici all'ora, piede e un filo d'ala bassa dalla parte del motore buono: la rotta si tiene, e si scende di mezzo metro al secondo. Se rallentate per restare in quota, si avvita.
+# Le bombe
+Fino a venticinque da dodici chili e mezzo nelle rastrelliere, o sei da cinquanta sotto la pancia e le ali. Le più piccole il comandante le poteva anche gettare a mano, da un buco nel pavimento del muso.
+# In Italia
+Il gruppo 4, con le squadriglie 19, 20 e 21, arrivò ai primi di dicembre del 1917 nella zona di Pordenone. Il 26 dicembre un AEG della 19ª cadde a Pederiva, di giorno, durante l'incursione su Istrana: morirono Hertling, Ernst e Niess. Due altri, il 1110 e il 1114, furono catturati e ridipinti coi colori italiani. A primavera il gruppo era già in Francia.
+Il campo esatto non si conosce. Nel gioco partono dalla Comina, e volano di notte.
+
 @@ confronto_aerei | Gli aerei a confronto | CHI VINCE, E QUANDO | Aerei | 50
 D: Il più veloce | Ansaldo SVA 5, 230 km/h al suolo | F
 D: Il caccia più veloce | SPAD S.XIII, 218 km/h a 2.000 m col motore da 220 CV | F
 D: Il più leggero | Nieuport 11, 515 kg | F
-D: Il più potente | Caproni Ca.3, tre motori da 150 CV | F
+D: Il più potente | AEG G.IV, due motori da 260 CV | F
 D: Il più alto | Nieuport 27, 6.850 m di tangenza | F
-D: Chi porta più bombe | Caproni Ca.3, 250 kg | F
+D: Chi porta più bombe | AEG G.IV, 300 kg | F
 D: CV per tonnellata, HD.1 | 182 | C
 D: CV per tonnellata, Nieuport 11 | 155 | C
 D: CV per tonnellata, Nieuport 27 | 210 | C
@@ -443,7 +483,7 @@ D: CV per tonnellata, Caproni | 136 | C
 V: grafico | velocita |  | Velocità massima, dai fogli dei dati.
 V: grafico | salita |  | Tempi di salita. Più la curva è ripida, più l'aereo sale.
 V: grafico | quote |  | Fin dove arrivano gli aerei, i palloni e i cannoni.
-R: nieuport11 nieuport27 pomilio_pe sia7b sp3 re8 bristol_f2b sva5 albatros_d5 dfw_c5 phonix_d2 hanriot_hd1 spad7 spad13 sopwith_camel albatros_d3_oef153 aviatik_d1 phonix_d1 saml_s2 brandenburg_c1 ufag_c1 phonix_c1 caproni_ca3 duello
+R: nieuport11 nieuport27 pomilio_pe sia7b sp3 re8 bristol_f2b sva5 albatros_d5 dfw_c5 phonix_d2 hanriot_hd1 spad7 spad13 sopwith_camel albatros_d3_oef153 aviatik_d1 phonix_d1 saml_s2 brandenburg_c1 ufag_c1 phonix_c1 caproni_ca3 aeg_g4 duello
 F: hd1 spad sp13ai cam18 herris avi phx saml brc capr mod
 # 
 Nessuno è il migliore in tutto. Il mestiere sta nel portare l'altro a combattere dove si è più forti.

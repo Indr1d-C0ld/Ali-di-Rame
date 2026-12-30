@@ -19,7 +19,7 @@ struct Mani { double rollio = 0, beccheggio = 0, imbardata = 0, gas = 0; };
 class CorpoInCabina {
 public:
     std::array<V3, 2> pomello{V3{0.5, -0.05, -0.15}, V3{0.5, -0.05, -0.15}};      // la manovella delle armi fisse, dall'occhio: la mano la cerca lì
-    explicit CorpoInCabina(bool austriaca, bool biposto = false, double y_pilota = 0, bool accanto_al_motore = false, bool inglese = false, bool manopole = false) : austriaca_(austriaca), biposto_(biposto), ai_lati_(accanto_al_motore), inglese_(inglese), manopole_(manopole), accanto_(2 * y_pilota) {}   // y_pilota: i due siedono affiancati, ognuno col suo volantino. Altrimenti il biposto austro-ungarico ha il volante, l'italiano la barra
+    explicit CorpoInCabina(bool austriaca, bool biposto = false, double y_pilota = 0, bool accanto_al_motore = false, bool inglese = false, bool manopole = false, bool aeg = false) : austriaca_(austriaca), biposto_(biposto), ai_lati_(accanto_al_motore), inglese_(inglese), manopole_(manopole), aeg_(aeg), accanto_(2 * y_pilota) {}   // y_pilota: i due siedono affiancati, ognuno col suo volantino. Altrimenti il biposto austro-ungarico ha il volante, l'italiano la barra
     // dentro(x, y): quel pixel dello schermo è cabina, e può prendere l'ombra del corpo
     void disegna(Pittore& p, const Velivolo& v, const Mani& m, int dx, int dy, double chiaro, const std::vector<std::uint8_t>& pieno, int margine, int largo, int alto);
     struct Presa { V3 p, asse{0, 0, 1}, avanti{1, 0, 0}; double r = 0.016, chiusa = 1; int pollice = 0; int dove = 0; double polso = 3.2, indice = -1; };   // il pollice: 0 avvolge, 1 cerca il grilletto
@@ -60,6 +60,7 @@ private:
     struct Tacca { int arto; double u, g, r; bool foro; };                 // sangue e strappi
 
     bool austriaca_, biposto_, ai_lati_, inglese_, manopole_;     // ai_lati_: le armi stanno ai due lati del motore, e dal luglio 1918 la mano ci arriva
+    bool aeg_ = false;             // il volante grande, e due manette a sinistra
     double accanto_ = 0;           // m: quanto sta a destra il secondo pilota; zero: non c'è
     double manette_[3]{0.5, 0.5, 0.5};
     std::vector<Pezzo> pezzi_;

@@ -28,7 +28,7 @@ brandenburg_c1_notte = { nome = "Brandenburg C.I notturno", vel = 155, dietro = 
 ufag_c1 = { nome = "UFAG C.I", vel = 190, dietro = 0.50, posti = 2, modello = "ufag_c1" }
 albatros_d5 = { nome = "Albatros D.V", vel = 178, forza = 0.96, modello = "albatros_d5" }
 dfw_c5 = { nome = "DFW C.V", vel = 160, dietro = 0.60, posti = 2, modello = "dfw_c5" }
-aeg_g4 = { nome = "AEG G.IV", vel = 160, dietro = 0.60, posti = 3, kg = 300, notte = true }      # il 26 dicembre volò di giorno, e ne cadde uno [F]; di regola di notte [S]
+aeg_g4 = { nome = "AEG G.IV", vel = 160, dietro = 0.60, posti = 3, kg = 300, notte = true, modello = "aeg_g4" }      # il 26 dicembre volò di giorno, e ne cadde uno [F]; di regola di notte [S]
 phonix_c1 = { nome = "Phönix C.I", vel = 175, dietro = 0.62, posti = 2, modello = "phonix_c1" }      # senza deriva, chi sta dietro spara quasi dappertutto [F]
 
 # --- i campi che la carta del teatro non ha ancora. Posizioni dei paesi, a memoria [S]

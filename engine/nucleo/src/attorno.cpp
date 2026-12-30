@@ -185,7 +185,7 @@ void Sortita::prepara_attorno(Scena& z) {
             const Persona& o = *fronte->persona(die[0]);
             dietro_.bravura = std::clamp(0.10 + 0.9 * o.indole.mira * (0.45 + 0.55 * o.esperienza), 0.15, 0.9);
         }
-        if (!n.empty() && io.scheda().grande()) secondo_ = n[0];      // un pilota dello stesso reparto, al posto di destra
+        if (!n.empty() && io.scheda().secondo_pilota()) secondo_ = n[0];      // un pilota dello stesso reparto, al posto di destra
     }
     prossima_granata_ = z.t + 4;
 }

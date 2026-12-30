@@ -59,9 +59,17 @@ void Velivolo::fiamme(double dt, Ambiente& a) {
     // le fiamme dal davanti arrivano addosso al pilota, a meno di scivolare d'ala; chi sta dietro ne prende meno
     const double davanti = std::max(parti[S(id.fus)].attiva ? parti[S(id.fus)].fuoco : 0.0, parti[S(serbatoi[0].parte)].attiva ? parti[S(serbatoi[0].parte)].fuoco : 0.0) * fila * riparo;
     const double qui = parti[S(id.abitacolo)].attiva ? parti[S(id.abitacolo)].fuoco : 0.0;
-    if (!scheda_->doppia()) {
+    if (!scheda_->larga()) {
         scotta(pilota, "il pilota", davanti, qui, dt, a);
         if (id.torace2 >= 0) scotta(osservatore, "l'osservatore", 0.6 * davanti, qui, dt, a);
+        return;
+    }
+    if (scheda_->bimotore()) {     // i motori stanno sulle ali, e il loro fuoco passa di fianco; ma i serbatoi stanno sotto i piloti, e la vampa corre indietro verso il mitragliere
+        double taniche = 0;
+        for (const auto& t : serbatoi) if (parti[S(t.parte)].attiva && parti[S(t.parte)].genitore != id.centro) taniche = std::max(taniche, parti[S(t.parte)].fuoco);
+        const double muso = parti[S(id.fus)].attiva ? parti[S(id.fus)].fuoco : 0.0, poppa = id.castello >= 0 && parti[S(id.castello)].attiva ? parti[S(id.castello)].fuoco : 0.0;
+        scotta(pilota, nome_uomo(0), davanti, std::max(qui, 0.7 * taniche), dt, a), scotta(seguito[1], nome_uomo(3), davanti, std::max(qui, 0.7 * taniche), dt, a);
+        scotta(osservatore, nome_uomo(1), 0, muso, dt, a), scotta(seguito[0], nome_uomo(2), 0.7 * std::max(taniche, qui) * fila * riparo, poppa, dt, a);
         return;
     }
     // sulla navicella è il contrario: motori e serbatoi stanno dietro i piloti, e la vampa va addosso a chi sta in piedi sul castello di poppa

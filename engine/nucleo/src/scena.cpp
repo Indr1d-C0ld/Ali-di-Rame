@@ -229,7 +229,7 @@ void Automatico::guarda_i_monti(const Velivolo& v) {
     const double basso = v.pos.z - sopra - 250, vista = sopra < 100 ? 1500 : 4200;      // chi gira attorno a un campo in una valle ha i monti davanti a ogni lato del giro: per lui conta solo quello vicino
     if (r.attorno(v.pos.x, v.pos.y, vista) < std::min(basso, quota - sopra)) { monte_ = {monte_.fra, -1e9, 0, 0}, scansa_ = false; return; }
     const double g0 = std::atan2(v.vel.y, v.vel.x), vuole = std::remainder(prua - g0, 2 * PI), corre = std::max(20.0, v.velocita);
-    const bool largo = v.scheda().doppia();
+    const bool largo = v.scheda().larga();
     const double raggio = corre * corre / (G0 * (largo ? 0.42 : 0.75)) + 0.9 * corre, sale = std::clamp(0.05 + (corre / std::max(1.0, stacco(v)) - 1.35) * 0.05, 0.03, 0.075);      // il raggio, col tempo che ci vuole a inclinarsi
     struct Via { double urto = 1e9, manca = -1e9, serve = -1e9; };
     auto prova = [&](double gira) {       // rad da girare, col segno: anche tutto un cerchio
@@ -284,19 +284,22 @@ Comandi Automatico::comanda(const Velivolo& v) {
     // Un'ala che ha perso la tela porta meno: per stare dritti ci vuole barra, e più si va piano più ce ne vuole. Chi se ne accorge
     // non si arrampica più, cerca velocità, aiuta col piede e gira dalla parte dell'ala buona, anche se è la strada più lunga
     const double zoppo = liscio(0.30, 0.75, std::abs(storto_) * v.scheda().presa_alettoni()), svelto = 0.80 * v.scheda().storia.vmax_kmh / 3.6;
-    const double sale = std::min(4.0 + (std::clamp((v.velocita - svelto) * 0.5, -1.2, 2.5) - 4.0) * zoppo, std::max(-3.0, v.velocita - 1.20 * stacco(v)));      // e prima della quota viene la velocità
+    // un bimotore con un motore fermo: prima la velocità, che è quella a dare forza al timone; poi un filo d'ala dalla parte di chi tira. La quota va come può
+    double tira_uno = 0;               // +1: tira solo il destro
+    if (v.scheda().bimotore()) { double s[2]; for (int n = 0; n < 2; ++n) s[n] = v.comandi.escluso[static_cast<std::size_t>(n)] ? 0 : std::min(1.0, v.motore_n(n).giri / std::max(1.0, 0.7 * v.motore_n(n).giri0)); if (std::max(s[0], s[1]) > 0.6) tira_uno = std::clamp((s[1] - s[0]) * 1.4, -1.0, 1.0); }
+    const double sale = std::min({4.0 + (std::clamp((v.velocita - svelto) * 0.5, -1.2, 2.5) - 4.0) * zoppo, std::max(-3.0, v.velocita - 1.20 * stacco(v)), tira_uno != 0 ? misto(4.0, std::max(-3.0, (v.velocita - 1.36 * stacco(v)) * 0.8), std::abs(tira_uno)) : 4.0});      // e prima della quota viene la velocità
     const double vs = v.vel.z, err = std::min(std::clamp((quota - v.pos.z) * 0.12, -scesa, 4.0), sale) - vs;
     const double bec = std::clamp(0.02 + err * 0.035 + integ_, -0.35, 0.30);
     integ_ = std::clamp(integ_ + err * 0.0004, -0.15, 0.15);
     double dp = std::remainder(prua - a.prua, 2 * PI);
     if (zoppo > 0.6 && !tieni_rollio && std::abs(dp) > 0.5 && dp * storto_ > 0) dp -= std::copysign(2 * PI, dp);
     const double cauto = 0.30 + 0.70 * liscio(0.35, 0.90, v.regge());
-    const bool largo = v.scheda().doppia();                                      // un bombardiere rolla piano e scivola in fuori: virate larghe, e il piede insieme al volante
+    const bool largo = v.scheda().larga();                                      // un bombardiere rolla piano e scivola in fuori: virate larghe, e il piede insieme al volante
     const double tetto = largo ? 0.42 : stretto && v.velocita > 1.35 * stacco(v) ? 0.78 : 0.6;      // fra le pareti si stringe
     const double roll = cauto * (tieni_rollio ? rollio : std::clamp(-dp * (largo ? 0.9 : 1.4), -tetto * std::clamp(1.1 - 1.8 * std::max(0.0, storto_), 0.25, 1.0), tetto * std::clamp(1.1 + 1.8 * std::min(0.0, storto_), 0.25, 1.0)));   // un'ala ferita non regge la virata dalla sua parte
     // velocità angolari: beccheggio a cabrare = −w.y; rollio a destra = +w.x; imbardata a destra = −w.z
     c.beccheggio = std::clamp((bec - a.beccheggio) * 2.2 + v.w.y * 0.9 + 0.35 * (1 / std::max(0.4, std::cos(a.rollio)) - 1), -1.0, 1.0);
-    c.rollio = std::clamp((roll - a.rollio) * 1.8 - v.w.x * (largo ? 1.5 : 0.5) + 0.8 * zoppo * storto_, -1.0, 1.0);
+    c.rollio = std::clamp((roll + 0.07 * tira_uno - a.rollio) * 1.8 - v.w.x * (largo ? 1.5 : 0.5) + 0.8 * zoppo * storto_, -1.0, 1.0);
     // barra tutta da una parte e l'ala che non torna su: si smette di tirare, il muso cade, la velocità la rialza
     const double preme = c.rollio * a.rollio < 0 ? liscio(0.75, 1.0, std::abs(c.rollio)) * liscio(0.40, 0.75, std::abs(a.rollio)) : 0.0;
     affanno_ += (preme - affanno_) * 0.035;
@@ -305,7 +308,7 @@ Comandi Automatico::comanda(const Velivolo& v) {
     storto_ += (std::clamp(c.rollio - rolla, -1.0, 1.0) - storto_) * (0.002 + 0.030 * affanno_);
     c.beccheggio = std::min(c.beccheggio, misto(1.0, 0.02, liscio(0.30, 0.70, affanno_)));
     c.beccheggio -= std::max(0.0, v.alfa - 0.19 + 0.07 * zoppo) * 6;            // e lo stallo pure
-    c.imbardata = std::clamp(-v.beta * 3.0 + 0.30 * zoppo * storto_ + (largo ? 0.45 * c.rollio : 0.0), -1.0, 1.0);
+    c.imbardata = std::clamp(-v.beta * 3.0 + 0.25 * tira_uno + 0.30 * zoppo * storto_ + (largo ? 0.45 * c.rollio : 0.0), -1.0, 1.0);
     c.manetta = (zoppo > 0.5 && velocita < svelto) || affanno_ > 0.5 ? 1.0 : std::clamp(0.75 + (std::min(velocita, velocita * (0.86 + 0.14 * liscio(0.5, 0.9, v.regge()))) - v.velocita) * 0.10, 0.0, 1.0);
     if (monte_.quota > v.pos.z + 30) c.manetta = 1;
     con_garbo(c, v);

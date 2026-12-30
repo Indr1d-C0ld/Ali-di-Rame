@@ -131,7 +131,7 @@ void Velivolo::richieste() {
                     for (int i : l) c += i >= 0 && parti[S(i)].attiva;
                 k *= c >= 4 ? 1.0 : c == 3 ? 0.62 : c == 2 ? 0.30 : 0.05;
             }
-            if (p.tipo == Tipo::asse && !scheda_->doppia()) {   // l'asse sta su due gambe
+            if (p.tipo == Tipo::asse && !scheda_->larga()) {   // l'asse sta su due gambe
                 int c = 0;
                 for (int i : id.gamba) c += i >= 0 && parti[S(i)].attiva && parti[S(i)].sano > 0.1;
                 k *= c == 2 ? 1.0 : c == 1 ? 0.30 : 0.02;
@@ -394,7 +394,7 @@ void Velivolo::tara() {
             case Tipo::sedile: k = 1, f = 2.4e4, mm = 2.0e4; break;
             case Tipo::corpo: k = 1, f = 1e9, mm = 1e9; break;
         }
-        if (scheda_->doppia() && (p.tipo == Tipo::alettone || p.tipo == Tipo::equilibratore || p.tipo == Tipo::timone || p.tipo == Tipo::stabilizzatore)) {   // superfici larghe, attacchi in proporzione: 350 kg al metro quadrato [S]
+        if (scheda_->larga() && (p.tipo == Tipo::alettone || p.tipo == Tipo::equilibratore || p.tipo == Tipo::timone || p.tipo == Tipo::stabilizzatore)) {   // superfici larghe, attacchi in proporzione: 350 kg al metro quadrato [S]
             const double lungo = std::max(p.semi.y, p.semi.z), regge_ = 3400 * 4 * p.semi.x * lungo;
             f = std::max(f, regge_), mm = std::max(mm, regge_ * lungo);
         }
@@ -411,10 +411,10 @@ void Velivolo::tara() {
         const auto& c = scheda_->carrello;
         const double picco = massa_ * c.discesa_rottura * c.discesa_rottura / (c.corsa + 0.05);
         for (auto& p : parti)
-            if (p.tipo == Tipo::asse) p.giunto.f = picco * 0.80 * (scheda_->doppia() ? 0.62 : 1.0), p.giunto.m = picco * 0.62 * (scheda_->doppia() ? 0.62 : 1.0);   // due assi: un poco più di metà per uno
-        if (scheda_->doppia())
+            if (p.tipo == Tipo::asse) p.giunto.f = picco * 0.80 * (scheda_->larga() ? 0.62 : 1.0), p.giunto.m = picco * 0.62 * (scheda_->larga() ? 0.62 : 1.0);   // due assi: un poco più di metà per uno
+        if (scheda_->larga())
             for (int i : id.gamba) parti[S(i)].giunto.f = picco * 0.70, parti[S(i)].giunto.m = picco * 0.80;
-        if (scheda_->travi.traliccio)      // le gambe pendono dall'ala bassa: il tratto fra le travi è fatto per reggerle tutte e due, e a rompersi è il carrello
+        if (scheda_->travi.traliccio || scheda_->bimotore())      // le gambe pendono dall'ala bassa: il tratto fra le travi è fatto per reggerle tutte e due, e a rompersi è il carrello
             for (int i : id.gamba) { auto& c_ = parti[S(parti[S(i)].genitore)].giunto; c_.f = std::max(c_.f, picco * 2.6), c_.m = std::max(c_.m, picco * 2.6); }
     }
     for (std::size_t i = 0; i < cavi.size(); ++i)

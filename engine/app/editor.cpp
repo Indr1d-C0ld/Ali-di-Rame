@@ -27,7 +27,7 @@ std::size_t S(int i) { return static_cast<std::size_t>(i); }
 template <class T> int N(const std::vector<T>& v) { return static_cast<int>(v.size()); }
 constexpr Rettangolo CARTA{12, 40, 604, 432}, SOTTO{12, 480, 604, 48}, PANNO{628, 12, 320, 516}, LISTA{12, 40, 452, 488}, SCHEDA{476, 12, 472, 516}, PICCOLA{492, 64, 440, 208};
 constexpr int X0 = PANNO.x + 12, X1 = PANNO.x + PANNO.w - 12, RIGHE_Y = 78, PASSO_R = 16, IN_VISTA = 17, SPIEGA_Y = 358, GUASTI_Y = 412, VOCI_IN_VISTA = 16, PASSO_V = 28;
-const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik D.I", "UFAG C.I", "SPAD VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5", "Albatros D.V", "DFW C.V", "SIA 7B", "SP.3", "Nieuport 27", "Bristol F.2b"};
+const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik D.I", "UFAG C.I", "SPAD VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5", "Albatros D.V", "DFW C.V", "SIA 7B", "SP.3", "Nieuport 27", "Bristol F.2b", "AEG G.IV"};
 static_assert(std::size(AEREO) == AEREI_IN_VOLO);
 const char* const TEMPO[]{"sempre sereno", "gelo, foschia", "tramontana", "pioggia, nubi basse", "afa", "quello del giorno"};
 const char* const LINGUE[]{"Missione", "Voi", "Voli", "A terra", "Scopi", "Eventi"};
@@ -263,7 +263,8 @@ void TavoloMissioni::cambiata() {
 }
 void TavoloMissioni::indietro(std::vector<Scenario>& da, std::vector<Scenario>& a) {
     if (da.empty()) return avvisa(&da == &prima_ ? "niente da annullare" : "niente da rifare");
-    a.push_back(std::move(m_)), m_ = std::move(da.back()), da.pop_back(), ultima_chiave_ = -1, cambiata(), rumore(Specie::carta, 0.3);
+    // quello che si stava posando o trascinando può non esserci più
+    a.push_back(std::move(m_)), m_ = std::move(da.back()), da.pop_back(), ultima_chiave_ = -1, posa_ = Posa::no, preso_ = {}, cambiata(), rumore(Specie::carta, 0.3);
 }
 bool TavoloMissioni::chiede(int che, const std::string& frase) {
     if (sicuro_ == che && t_ < sicuro_t_) return sicuro_ = 0, true;
@@ -319,16 +320,20 @@ void TavoloMissioni::vai_a(const Preso& q) {
     if (g > voi) scelto(g) = q.i;
     tappa_ = q.c == Cosa::tappa ? q.i : q.c == Cosa::tappa_volo ? q.k : 0;
 }
-void TavoloMissioni::sposta(const Preso& q, V3 p) {
+// Un punto fuori dalla carta il file non lo accetta: la missione non si rileggerebbe più
+static V3 sulla_carta(V3 p) {
     const Teatro& te = Teatro::piave();
-    p.x = std::clamp(p.x, te.ovest + 50, te.est - 50), p.y = std::clamp(p.y, te.sud + 50, te.nord - 50);
+    return p.x = std::clamp(p.x, te.ovest + 50, te.est - 50), p.y = std::clamp(p.y, te.sud + 50, te.nord - 50), p;
+}
+void TavoloMissioni::sposta(const Preso& q, V3 p) {
+    p = sulla_carta(p);
     auto va = [&](V3& a) { a.x = p.x, a.y = p.y; };
     switch (q.c) {
         case Cosa::voi: va(m_.p); break;
         case Cosa::tappa: va(m_.rotta[S(q.i)].p); break;
         case Cosa::volo: va(m_.voli[S(q.i)].p); break;
         case Cosa::tappa_volo: va(m_.voli[S(q.i)].rotta[S(q.k)]); break;
-        case Cosa::roba: { Roba& r = m_.robe[S(q.i)]; const V3 d = r.b - r.p; va(r.p), r.b = r.p + d; break; }
+        case Cosa::roba: { Roba& r = m_.robe[S(q.i)]; const V3 d = r.b - r.p; va(r.p), r.b = sulla_carta(r.p + d); break; }
         case Cosa::riva: va(m_.robe[S(q.i)].b); break;
         case Cosa::scopo: va(m_.scopi[S(q.i)].p); break;
         case Cosa::evento: va(m_.eventi[S(q.i)].p); break;
@@ -338,12 +343,13 @@ void TavoloMissioni::sposta(const Preso& q, V3 p) {
 // Dove si è lasciata, una cosa a terra si sistema: il treno sui binari, la passerella da riva a riva, un campo dove c'è posto
 void TavoloMissioni::sistema(Roba& r, bool nuova_) {
     const Teatro& te = Teatro::piave();
+    const struct Bordo { Roba& r; ~Bordo() { r.p = sulla_carta(r.p); if (r.che == Roba::Che::ponte || Scenario::in_marcia(r.che)) r.b = sulla_carta(r.b); } } bordo{r};      // binari e rive si cercano anche oltre il margine
     if (nuova_) r.nostra = te.nostra(r.p.x, r.p.y);
     if (r.che == Roba::Che::blindate) r.nostra = true;                 // le aveva solo il Regio Esercito
     if (r.che == Roba::Che::treno) { if (!sui_binari(te, r.p, r.prua, 2500)) avvisa("qui vicino non passa nessun binario"); return; }
-    if (r.che == Roba::Che::ponte) { if (!attraversa(te, r.p, r.nostra, r.p, r.b)) r.b = r.p + V3{80, 0, 0}, avvisa("qui non c'è un braccio d'acqua da passare"); return; }
+    if (r.che == Roba::Che::ponte) { if (!attraversa(te, r.p, r.nostra, r.p, r.b)) r.b = sulla_carta(r.p + V3{80, 0, 0}), avvisa("qui non c'è un braccio d'acqua da passare"); return; }
     if (Scenario::in_marcia(r.che)) {          // cammina: gli serve un posto dove andare
-        if (const double d = std::hypot(r.b.x - r.p.x, r.b.y - r.p.y); d < 400 || d > 30000) r.b = r.p + V3{0, r.nostra ? 2500.0 : -2500.0, 0}, avvisa("trascinate l'altro capo: è dove arriva");
+        if (const double d = std::hypot(r.b.x - r.p.x, r.b.y - r.p.y); d < 400 || d > 30000) r.b = sulla_carta(r.p + V3{0, (r.nostra ? r.p.y + 2550 < te.nord : r.p.y - 2550 < te.sud) ? 2500.0 : -2500.0, 0}), avvisa("trascinate l'altro capo: è dove arriva");
         return;
     }
     if (nuova_) {                              // guarda la linea, dalla parte sua
@@ -354,7 +360,7 @@ void TavoloMissioni::sistema(Roba& r, bool nuova_) {
     if (r.che == Roba::Che::pallone || r.che == Roba::Che::nido || r.che == Roba::Che::contraerea) return;
     for (int k = 0; k < 60; ++k) {
         const double g = 2.4 * k, l = 60 * std::sqrt(static_cast<double>(k));
-        if (const V3 q = r.p + V3{l * std::cos(g), l * std::sin(g), 0}; campo_libero(te, q, 60)) {
+        if (const V3 q = sulla_carta(r.p + V3{l * std::cos(g), l * std::sin(g), 0}); campo_libero(te, q, 60)) {
             if (k) avvisa(f("spostata di %.0f metri, dove c'è posto", l));
             return void(r.p = q);
         }
@@ -421,7 +427,11 @@ std::vector<TavoloMissioni::Riga> TavoloMissioni::righe() {
         if (const auto& c = carichi_di(m_.aereo); !c.empty())
             scelta("bombe", m_.carico < 0 || m_.carico >= N(c) ? "nessuna" : c[S(m_.carico)].nome, "Che cosa è appeso alla partenza.", [this](int d) { m_.carico = gira(m_.carico + 1, d > 0 ? 1 : -1, N(carichi_di(m_.aereo)) + 1) - 1; });
         scelta("razzi", si(m_.razzi), "I Le Prieur sui montanti, contro i palloni. Solo su chi li portava.", [this](int) { m_.razzi = !m_.razzi; });
-        if (aereo_da_caccia(m_.aereo)) scelta("compagni", m_.compagni ? std::to_string(m_.compagni) : "nessuno", "La vostra pattuglia: siete voi il capo, e obbediscono ai segnali.", [this](int d) { m_.compagni = std::clamp(m_.compagni + d, 0, 3); });
+        if (aereo_da_caccia(m_.aereo)) scelta("compagni", m_.compagni ? std::to_string(m_.compagni) : "nessuno", "La vostra pattuglia: siete voi il capo, e obbediscono ai segnali.", [this](int d) {
+            int altri = 1;
+            for (const auto& x : m_.voli) altri += x.quanti;
+            m_.compagni = std::clamp(m_.compagni + d, 0, std::clamp(Scenario::IN_ARIA - altri, 0, 3));
+        });
         azione("aggiungi una tappa", "Poi si indica sulla carta dove: una dopo l'altra, finché non si preme Esc.", [this] { posa_ = Posa::tappa; });
         if (!m_.rotta.empty()) {
             auto& q = m_.rotta[S(std::min(tappa_, N(m_.rotta) - 1))];
@@ -557,7 +567,7 @@ void TavoloMissioni::toglie() {
         return;
     }
     if (!quanti_in(foglio_)) return;
-    tocca();
+    tocca(), posa_ = Posa::no, preso_ = {};
     const int i = scelto(foglio_);
     if (foglio_ == voli) m_.togli_volo(i);
     if (foglio_ == terra) m_.togli_roba(i);
@@ -581,13 +591,16 @@ void TavoloMissioni::posa(V3 p) {
         int in_aria = 1 + m_.compagni;
         for (const auto& x : m_.voli) in_aria += x.quanti;
         posa_ = Posa::no;
+        if (N(m_.voli) >= Scenario::VOLI) return avvisa(f("ce ne stanno al massimo %.0f", Scenario::VOLI));      // fra la scelta e il posto, «annulla» può averne riportati
         if (in_aria >= Scenario::IN_ARIA) return avvisa(f("in aria ce ne stanno al massimo %.0f", Scenario::IN_ARIA));
         tocca();
         Volo v;
         v.aereo = noi ? 1 : 0, v.p = {p.x, p.y, 2000}, v.prua = std::atan2(m_.p.y - p.y, m_.p.x - p.x), v.nome = libero("Volo ", m_.voli);
         m_.voli.push_back(std::move(v)), scelto(voli) = N(m_.voli) - 1, riga_ = 2;
     } else if (posa_ == Posa::roba) {
-        tocca(), posa_ = Posa::no;
+        posa_ = Posa::no;
+        if (N(m_.robe) >= Scenario::ROBE) return avvisa(f("ce ne stanno al massimo %.0f", Scenario::ROBE));
+        tocca();
         Roba r;
         r.che = ultima_roba_, r.p = {p.x, p.y, 0}, r.quanti = std::min(r.che == Roba::Che::deposito ? 12 : r.che == Roba::Che::accampamento ? 24 : r.che == Roba::Che::parco ? 14 : r.che == Roba::Che::treno ? 9 : r.che == Roba::Che::blindate ? 2 : Scenario::in_marcia(r.che) ? 10 : 4, Scenario::massimo(r.che));
         r.nome = libero(std::string(nome_di(r.che)) + " ", m_.robe), sistema(r, true);
@@ -638,6 +651,7 @@ TavoloMissioni::Fa TavoloMissioni::premi(Tasto k) {
             if (!penna_.empty()) penna_.pop_back();
         } else if (k == Tasto::apri) {
             scrive_ = false;
+            while (!penna_.empty() && penna_.back() == ' ') penna_.pop_back();      // gli spazi in fondo il file non li tiene
             if (auto r = righe(); riga_ < N(r) && r[S(riga_)].testo && *r[S(riga_)].testo != penna_) tocca(), *righe()[S(riga_)].testo = penna_, cambiata();
         } else if (k == Tasto::esci) scrive_ = false;
         return Fa::niente;
@@ -745,13 +759,14 @@ TavoloMissioni::Fa TavoloMissioni::premuto(int x, int y, bool destro) {
         if (!dentro(z->r, x, y)) continue;
         const Zona q = *z;
         switch (q.che) {
-            case Z_VOCE: if (q.id == quale_) return Fa::niente; quale_ = q.id, sicuro_ = 0, rumore(Specie::tasto, 0.25, 320); return Fa::niente;
+            case Z_VOCE: if (q.id == quale_ || q.id >= quante()) return Fa::niente; quale_ = q.id, sicuro_ = 0, rumore(Specie::tasto, 0.25, 320); return Fa::niente;
             case Z_TASTO: return tasto(q.id);
             case Z_LINGUA: foglio_ = q.id, riga_ = cima_r_ = tappa_ = 0, posa_ = Posa::no, rumore(Specie::carta, 0.3); return Fa::niente;
             case Z_RIGA: { const bool gia = riga_ == q.id; riga_ = q.id; if (const auto r = righe(); riga_ < N(r) && (r[S(riga_)].apri || (gia && r[S(riga_)].testo))) apre_riga(); return Fa::niente; }
             case Z_MENO: case Z_PIU: riga_ = q.id, regola(q.che == Z_PIU ? 1 : -1); return Fa::niente;
             default: {
-                const auto& g = guasti_[S(q.id)];
+                if (q.id >= N(guasti_)) return Fa::niente;      // le zone sono quelle dell'ultimo disegno: intanto l'elenco può essersi accorciato
+                const auto g = guasti_[S(q.id)];
                 vai_a(g.volo >= 0 ? Preso{Cosa::volo, g.volo} : g.roba >= 0 ? Preso{Cosa::roba, g.roba} : g.scopo >= 0 ? Preso{Cosa::scopo, g.scopo} : g.evento >= 0 ? Preso{Cosa::evento, g.evento} : Preso{});
                 return Fa::niente;
             }

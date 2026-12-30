@@ -450,7 +450,7 @@ Uomo aviatore(const Velivolo& v, V3 guarda, double tempo, int posto) {
             i.mano[S(l)] = {x + avanti + 0.60 * R * std::sin(a) - 0.045, y0 + R * std::cos(a), 0.28 + 0.80 * R * std::sin(a)};
         }
         if (v.chi_guida() != posto) i.mano[posto ? 1 : 0] = {x + 0.26, y0 + (posto ? -0.10 : 0.10), 0.10};
-        else if (posto == 0 && std::sin(tempo * 0.4) > 0.75) i.mano[1] = {x + 0.44, y0 - 0.25, 0.30};      // ogni tanto ritocca le manette, in mezzo ai due
+        else if (posto == 0 && std::sin(tempo * 0.4) > 0.75) { if (v.scheda().bimotore()) i.mano[0] = {x + 0.36, y0 + 0.24, 0.16}; else i.mano[1] = {x + 0.44, y0 - 0.25, 0.30}; }      // ogni tanto ritocca le manette, in mezzo ai due
     }
     if (!sta) i.mano[0] = {x + 0.22, y0 + 0.17, 0.09}, i.mano[1] = {x + 0.25, y0 - 0.15, 0.08};
     for (int l = 0; l < 2; ++l) {
@@ -502,10 +502,10 @@ Uomo osservatore(const Velivolo& v, double tempo, int posto) {
     const Arma* m = nullptr;
     for (const auto& a : v.armi) if (a.mobile && a.posto == posto) m = &a;
     double x = v.scheda().fusoliera.x_osservatore, z = v.scheda().fusoliera.z_osservatore, terra = -0.34;
-    for (const auto& q : v.scheda().uomini) if (q.posto == posto) x = q.x, z = q.z, terra = 0.785;       // la piattaforma sopra il motore
+    for (const auto& q : v.scheda().uomini) if (q.posto == posto) x = q.x, z = q.z, terra = v.scheda().bimotore() ? -0.46 : 0.785;       // la piattaforma sopra il motore, o il pavimento
     const double su_ = posto == 1 ? v.ritto : 1.0;       // il mitragliere di prua sta seduto finché non serve
-    const bool stretto = v.scheda().a_prua() && !v.scheda().grande();      // l'SP.3: la prua è corta, e i piedi stanno sotto il seggiolino
-    if (stretto) terra = -0.29;
+    const bool stretto = posto == 1 && v.scheda().a_prua() && (!v.scheda().grande() || v.scheda().bimotore());      // l'SP.3: la prua è corta, e i piedi stanno sotto il seggiolino
+    if (stretto) terra = v.scheda().bimotore() ? -0.20 : -0.29;
     z -= v.scheda().a_prua() ? v.scheda().alzata() * (1 - su_) : 0.0;
     const double giro = m ? m->giro : PI, alzo = m ? m->alzo : 0;
     const bool sta = chi.vivo && chi.coscienza > 0.3, arma = m && v.parti[S(m->parte)].attiva;

@@ -1,0 +1,82 @@
+titolo = "AEG G.IV"
+occhiello = "BOMBARDIERE TEDESCO, DUE MOTORI"
+capitolo = "Aerei"
+ordine = 46
+scheda = "aerei/aeg_g4"
+dati = [
+  ["Apertura e lunghezza", "18,40 e 9,70 m", "F"],
+  ["Superficie delle ali", "67,86 m²", "F"],
+  ["Peso a vuoto e carico", "2.400 e 3.635 kg", "F"],
+  ["Motori", "due Mercedes D.IVa da 260 CV, ad acqua", "F"],
+  ["Velocità al suolo", "165 km/h; 145 secondo gli inglesi", "F"],
+  ["Ai mille metri", "in 5 minuti", "F"],
+  ["Ai tremila metri", "in 21 minuti", "F"],
+  ["Tangenza", "4.500 m", "F"],
+  ["Bombe", "300 kg", "F"],
+  ["Al fronte italiano", "dal dicembre 1917 alla primavera 1918", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "aeg_g4", come = "campo", testo = "L'AEG del gruppo 4 all'inizio del 1918: nuvole scure sul grigio azzurro, croci bordate di bianco, una fascia bianca di sbieco. Così è in una fotografia." },
+  { tipo = "aereo", che = "aeg_g4", come = "volo", testo = "In volo. Le due eliche girano una al contrario dell'altra." },
+  { tipo = "aereo", che = "aeg_g4", come = "muso", testo = "La torretta di prua, coi vetri dei due fari nel ventre del muso. Lì davanti sta chi sgancia." },
+  { tipo = "aereo", che = "aeg_g4", come = "motore", testo = "Il cofano è aperto in cima: i reparti toglievano la lamiera sopra le teste dei cilindri. Lo scarico finisce in una campana." },
+  { tipo = "aereo", che = "aeg_g4", come = "coda", testo = "Un timone solo, alto. Con un motore fermo deve bastare lui." },
+  { tipo = "aereo", che = "aeg_g4", come = "nudo", testo = "Senza pelle: tubo d'acciaio saldato dappertutto, anche nelle ali." },
+  { tipo = "danno", che = "aeg_g4", come = "fori", testo = "Dopo i proiettori e la contraerea." },
+  { tipo = "cabina", che = "aeg_g4", testo = "L'abitacolo, da una fotografia del 1918. I contagiri sono due, il termometro uno. Il posto di alcuni strumenti è una stima.", segni = [[0.296, 0.815, "altimetro, km"], [0.365, 0.822, "contagiri"], [0.52, 0.944, "bussola"], [0.704, 0.826, "acqua"], [0.861, 0.826, "rubinetti"]] },
+  { tipo = "cabina", che = "aeg_g4", come = "dietro", testo = "In piedi nella torretta di prua, davanti a tutto." },
+  { tipo = "grafico", che = "salita:aeg_g4", testo = "I tempi di salita: i quattromila metri li fa in quaranta minuti, come il Caproni." },
+]
+vedi = ["mercedes_d4a", "caproni_ca3", "brandenburg_c1_notte", "dfw_c5", "bombardamento", "bombe", "traguardo", "notte", "atterraggio_emergenza", "confronto_aerei"]
+fonti = [
+  "Their Flying Machines, AEG G.IV (Gray e Thetford; Herris; Flight 1918, rapporto sul G.105; Fotofax): flyingmachines.ru/Site2/Crafts/Craft187628.htm",
+  "Warfare History, The Air Battles over the Piave: warhistory.org",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Il bombardiere tedesco dell'inverno del 1918. Meno lontano e meno carico di un Gotha, ma robusto e più facile da portare. Sul nostro fronte lo ebbe un solo gruppo, il quarto.
+"""
+
+[[sezioni]]
+titolo = "Com'è fatto"
+testo = """
+Acciaio: la fusoliera è un pezzo unico di tubi saldati, e di tubo sono anche i longheroni delle ali. Il muso è coperto di compensato, il resto di tela. I due Mercedes stanno fra le ali e tirano; quasi tutti gli altri bombardieri tedeschi avevano le eliche dietro. I serbatoi grandi sono sotto i sedili, due piccoli stanno nell'ala alta e mandano la benzina per caduta.
+"""
+
+[[sezioni]]
+titolo = "Gli uomini"
+testo = """
+Di solito tre. Il comandante sta a prua, con la mitragliatrice, il traguardo e la leva delle bombe. Il pilota siede a sinistra; accanto ha un sedile pieghevole e un passaggio a destra, da cui si va carponi fino al muso. In fondo c'è il mitragliere, con un'arma che scorre su una rotaia e una botola nel pavimento per guardare sotto la coda.
+
+A prua qualcuno ci deve stare sempre: senza quel peso davanti l'aereo si governa male.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+Di lato risponde bene. L'equilibratore invece è nervoso, e peggiora quando si rallenta per atterrare. Il rapporto inglese dà una velocità di atterraggio di centoventi chilometri all'ora e più: il prato arriva in fretta.
+"""
+
+[[sezioni]]
+titolo = "Con un motore solo"
+testo = """
+Il motore che resta tira tutto da una parte, e il timone è uno. La fabbrica provò anche una coda con due timoni, proprio per questo. Qui, senza bombe, tenete centosedici all'ora, piede e un filo d'ala bassa dalla parte del motore buono: la rotta si tiene, e si scende di mezzo metro al secondo. Se rallentate per restare in quota, si avvita.
+"""
+
+[[sezioni]]
+titolo = "Le bombe"
+testo = """
+Fino a venticinque da dodici chili e mezzo nelle rastrelliere, o sei da cinquanta sotto la pancia e le ali. Le più piccole il comandante le poteva anche gettare a mano, da un buco nel pavimento del muso.
+"""
+
+[[sezioni]]
+titolo = "In Italia"
+testo = """
+Il gruppo 4, con le squadriglie 19, 20 e 21, arrivò ai primi di dicembre del 1917 nella zona di Pordenone. Il 26 dicembre un AEG della 19ª cadde a Pederiva, di giorno, durante l'incursione su Istrana: morirono Hertling, Ernst e Niess. Due altri, il 1110 e il 1114, furono catturati e ridipinti coi colori italiani. A primavera il gruppo era già in Francia.
+
+Il campo esatto non si conosce. Nel gioco partono dalla Comina, e volano di notte.
+"""

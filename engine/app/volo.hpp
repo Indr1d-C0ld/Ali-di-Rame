@@ -129,6 +129,7 @@ public:
     const QuadroSonoro& suono() const { return ascolto_.quadro(); }   // ciò che si sente dopo l'ultimo passo, da dove si guarda
     Orecchio orecchio() const;
     struct Sguardo { V3 da, a; double lente = 1; };
+    double largo() const;
     Sguardo sguardo(bool con_lente) const;   // fuori dalla cabina: da dove si guarda, e che cosa
     void cartello(std::string s) { cartello_ = Tastiera::scrivi(std::move(s)), cartello_t_ = 1.6 * pref_.cartelli; }   // due parole a chi gioca, per un attimo
 

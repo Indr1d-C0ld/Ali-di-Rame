@@ -318,7 +318,7 @@ void Veduta::aereo() {
     if (volo) alza_ = 0.20, ruota_ = 0.10;
     if (spara) raggio_ = 3.5, alza_ = 0.20, az_ = 1.75, ruota_ = 0.03;
     if (fianco) raggio_ *= 0.66, alza_ = 0.10, az_ = 1.95, ruota_ = 0;           // di lato, a guardare che cosa c'è dipinto
-    mira_ = spara ? V3{sc.armi.back().x, sc.armi.back().y, sc.armi.back().z + 0.15} : razzi ? V3{0.0, -2.2, 0.35} : fianco ? V3{-1.35, 0, 0.1} : c == "arma" && !sc.armi.empty() ? V3{una.x - 0.45, 0.5 * una.y, una.z - 0.05} : c == "motore" ? (sc.motori() > 1 ? V3{-0.95, sc.travi.y, 0.45} : V3{0.8, 0, 0.1}) : c == "muso" ? (grande ? V3{1.7, 0, 0.45} : V3{0.9, 0, 0.2}) : c == "coda" ? (grande ? V3{-1.9, 0, 1.25} : sc.fusoliera.stile == "spad" ? V3{-2.75, 0, 0.30} : sc.fusoliera.stile == "bristol" ? V3{-3.60, 0, 0.10} : V3{-1.5, 0, 0.35}) : grande ? V3{-2.2, 0, 0.4} : V3{-0.3, 0, 0.1};
+    mira_ = spara ? V3{sc.armi.back().x, sc.armi.back().y, sc.armi.back().z + 0.15} : razzi ? V3{0.0, -2.2, 0.35} : fianco ? V3{-1.35, 0, 0.1} : c == "arma" && !sc.armi.empty() ? V3{una.x - 0.45, 0.5 * una.y, una.z - 0.05} : c == "motore" ? (sc.bimotore() ? V3{-0.10, sc.gruppi[0].y, 0.75} : sc.motori() > 1 ? V3{-0.95, sc.travi.y, 0.45} : V3{0.8, 0, 0.1}) : c == "muso" ? (grande ? V3{1.7, 0, 0.45} : V3{0.9, 0, 0.2}) : c == "coda" ? (sc.bimotore() ? V3{-5.0, 0, 0.75} : grande ? V3{-1.9, 0, 1.25} : sc.fusoliera.stile == "spad" ? V3{-2.75, 0, 0.30} : sc.fusoliera.stile == "bristol" ? V3{-3.60, 0, 0.10} : V3{-1.5, 0, 0.35}) : grande ? V3{-2.2, 0, 0.4} : V3{-0.3, 0, 0.1};
     prepara_ = [=, this](Set& s) {
         Velivolo v = Velivolo::costruisci(sc, 3);
         v.pittura = insegna;

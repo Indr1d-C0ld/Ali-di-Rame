@@ -119,7 +119,7 @@ std::vector<Dato> righe_di_scheda(const std::string& scheda, const std::string& 
         const Velivolo v = Velivolo::costruisci(s, 3);
         const auto& a = s.superiore;
         const auto& b = s.inferiore;
-        r.push_back({"Equipaggio", s.grande() ? "quattro: due piloti, osservatore a prua, mitragliere a poppa" : s.biposto() ? "due: pilota e osservatore" : "uno", ' '});
+        r.push_back({"Equipaggio", s.bimotore() ? "tre: comandante a prua, pilota, mitragliere" : s.grande() ? "quattro: due piloti, osservatore a prua, mitragliere a poppa" : s.biposto() ? "due: pilota e osservatore" : "uno", ' '});
         r.push_back({"Apertura alare", num(2 * a.semiapertura, 2) + " m, sotto " + num(2 * b.semiapertura, 2) + " m", P("ala_superiore", "semiapertura")});
         r.push_back({"Peso al decollo", num(v.massa()) + " kg", 'C'});
         r.push_back({(s.motori() == 1) ? "Motore" : "Motori", ((s.motori() == 1) ? "" : "tre ") + s.motore.nome + (s.motore.rotativo ? ", rotativo a " : s.motore.a_v ? ", a V, " : ", in linea, ") + std::to_string(s.motore.cilindri) + " cilindri", P("motore", "nome")});

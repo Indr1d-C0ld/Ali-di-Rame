@@ -158,11 +158,13 @@ void Velivolo::percorri(Palla& b, double corsa, Ambiente& a, Esito& es, int grad
             const double xq = scheda_->fusoliera.x_abitacolo - 0.08, den = b.dir.x;
             if (std::abs(den) > 1e-4) {
                 const double via = (xq - b.p.x) / den, y = b.p.y + b.dir.y * via, z = b.p.z + b.dir.z * via - scheda_->fusoliera.z_pilota;
-                if (via > 0 && via < corsa * std::min(1.0, chi < 0 ? 1.0 : presto) && std::abs(y) < (scheda_->grande() ? 0.42 : 0.36) && z > 0.24 && z < 0.54 && fori_quadro.size() < 24) {
+                const bool aeg = scheda_->bimotore();
+                if (via > 0 && via < corsa * std::min(1.0, chi < 0 ? 1.0 : presto) && std::abs(y) < (aeg ? 0.62 : scheda_->grande() ? 0.42 : 0.36) && z > 0.24 && z < 0.54 && fori_quadro.size() < 24) {
                     // y, z di ogni strumento, gli stessi posti dove la cabina li disegna; quelli sulle pareti stanno fuori da questo piano
                     static constexpr double HANRIOT[7][2]{{0.257, 0.36}, {0.094, 0.35}, {-0.106, 0.35}, {-0.213, 0.37}, {9, 9}, {-0.077, 0.44}, {9, 9}}, OEFFAG[7][2]{{0.0, 0.487}, {-0.251, 0.36}, {0.251, 0.36}, {-0.345, 0.34}, {9, 9}, {9, 9}, {9, 9}};
                     static constexpr double SAML[7][2]{{0.232, 0.36}, {0.126, 0.357}, {-0.138, 0.357}, {-0.240, 0.363}, {9, 9}, {0.0, 0.429}, {-0.315, 0.36}}, BRANDENBURG[7][2]{{-0.279, 0.36}, {0.0, 0.438}, {0.138, 0.385}, {-0.132, 0.394}, {0.294, 0.388}, {0.232, 0.401}, {-0.209, 0.379}};
                     static constexpr double CAPRONI[13][2]{{-0.007, 0.422}, {0.133, 0.401}, {0.305, 0.388}, {0.386, 0.407}, {-0.239, 0.404}, {-0.121, 0.351}, {-0.121, 0.422}, {0.207, 0.401}, {0.059, 0.401}, {-0.076, 0.351}, {-0.167, 0.351}, {-0.076, 0.422}, {-0.167, 0.422}};
+                    static constexpr double AEG[13][2]{{0.381, 0.329}, {0.468, 0.407}, {0.539, 0.413}, {0.356, 0.397}, {0.304, 0.397}, {0.532, 0.310}, {0.121, 0.404}, {0.202, 0.407}, {9, 9}, {0.485, 0.310}, {9, 9}, {9, 9}, {9, 9}};
                     static constexpr double UFAG[7][2]{{-0.279, 0.36}, {0.094, 0.404}, {-0.094, 0.404}, {0.0, 0.447}, {0.283, 0.379}, {0.221, 0.394}, {-0.209, 0.385}};
                     static constexpr double SPAD[7][2]{{0.313, 0.348}, {0.085, 0.341}, {-0.204, 0.348}, {0.244, 0.363}, {0.174, 0.351}, {-0.335, 0.332}, {-0.281, 0.351}};
                     static constexpr double SPAD13[7][2]{{0.301, 0.348}, {-0.227, 0.351}, {0.102, 0.345}, {0.231, 0.358}, {0.174, 0.351}, {-0.137, 0.353}, {-0.087, 0.356}};      // il contagiri a destra, sulla sua mensola
@@ -179,14 +181,14 @@ void Velivolo::percorri(Palla& b, double corsa, Ambiente& a, Esito& es, int grad
                     static constexpr double DFW[7][2]{{0.205, 0.364}, {0.095, 0.375}, {-0.095, 0.375}, {0.0, 0.340}, {-0.205, 0.364}, {-0.262, 0.360}, {0.262, 0.360}};
                     static constexpr double SVA[7][2]{{-0.157, 0.372}, {0.096, 0.388}, {0.000, 0.415}, {-0.081, 0.301}, {0.089, 0.294}, {0.166, 0.344}, {-0.088, 0.394}};
                     const bool gr = scheda_->grande(), camel = scheda_->fusoliera.stile == "camel", bristol = scheda_->fusoliera.stile == "bristol";
-                    const double(*const quadro)[2] = gr ? CAPRONI : scheda_->fusoliera.stile == "sva" ? SVA : scheda_->fusoliera.stile == "dfw" ? DFW : scheda_->fusoliera.stile == "sia" ? SIA : scheda_->fusoliera.stile == "sp3" ? SP3 : scheda_->fusoliera.stile == "pomilio" ? POMILIO : scheda_->fusoliera.stile == "re8" ? RE8 : bristol ? BRISTOL : scheda_->fusoliera.stile == "ufag" ? UFAG : scheda_->fusoliera.stile == "aviatik" ? AVIATIK : scheda_->phonix_due() ? PHONIX_DUE : scheda_->fusoliera.stile == "phonix" ? PHONIX : scheda_->fusoliera.stile == "phonix_c" ? PHONIX_C : camel ? CAMEL : scheda_->spad13() ? SPAD13 : scheda_->motore.a_v ? SPAD : scheda_->biposto() ? (e_italiana(scheda_->nazione) ? SAML : BRANDENBURG) : scheda_->fusoliera.stile == "nieuport" ? NIEUPORT : scheda_->motore.rotativo ? HANRIOT : OEFFAG;
+                    const double(*const quadro)[2] = scheda_->bimotore() ? AEG : gr ? CAPRONI : scheda_->fusoliera.stile == "sva" ? SVA : scheda_->fusoliera.stile == "dfw" ? DFW : scheda_->fusoliera.stile == "sia" ? SIA : scheda_->fusoliera.stile == "sp3" ? SP3 : scheda_->fusoliera.stile == "pomilio" ? POMILIO : scheda_->fusoliera.stile == "re8" ? RE8 : bristol ? BRISTOL : scheda_->fusoliera.stile == "ufag" ? UFAG : scheda_->fusoliera.stile == "aviatik" ? AVIATIK : scheda_->phonix_due() ? PHONIX_DUE : scheda_->fusoliera.stile == "phonix" ? PHONIX : scheda_->fusoliera.stile == "phonix_c" ? PHONIX_C : camel ? CAMEL : scheda_->spad13() ? SPAD13 : scheda_->motore.a_v ? SPAD : scheda_->biposto() ? (e_italiana(scheda_->nazione) ? SAML : BRANDENBURG) : scheda_->fusoliera.stile == "nieuport" ? NIEUPORT : scheda_->motore.rotativo ? HANRIOT : OEFFAG;
                     fori_quadro.emplace_back(y, z);
                     for (std::size_t k = 0; k < (gr ? 13u : 7u); ++k) {
                         const auto& dove = quadro[k];
                         if (!quadro_rotto[k] && std::hypot(y - dove[0], 0.8 * (z - dove[1])) < (gr ? (k < 3 || k == 7 || k == 8 ? 0.036 : 0.022) : k == 1 || k == 2 ? 0.052 : 0.032)) {
                             static constexpr const char* NOMI[13]{"l'indicatore della benzina", "il contagiri", "l'altimetro", "l'orologio", "il manometro dell'aria", "il manometro dell'olio", "il termometro dell'acqua", "il contagiri del motore sinistro", "il contagiri del motore destro", "il manometro dell'olio del sinistro", "il manometro dell'olio del destro", "il termometro del sinistro", "il termometro del destro"};
                             quadro_rotto[k] = true;
-                            if (a.cronaca) a.cronaca->scrivi(numero, std::string("in frantumi ") + ((camel || bristol || scheda_->fusoliera.stile == "re8") && k == 6 ? "l'anemometro" : bristol && k == 3 ? "il termometro dell'acqua" : camel && k == 5 ? "il pulsometro dell'olio" : NOMI[k]));
+                            if (a.cronaca) a.cronaca->scrivi(numero, std::string("in frantumi ") + ((camel || bristol || scheda_->fusoliera.stile == "re8") && k == 6 ? "l'anemometro" : aeg && k == 1 ? "il contagiri del motore sinistro" : aeg && k == 5 ? "il manometro dell'olio del sinistro" : aeg && k == 7 ? "il contagiri del motore destro" : aeg && k == 9 ? "il manometro dell'olio del destro" : bristol && k == 3 ? "il termometro dell'acqua" : camel && k == 5 ? "il pulsometro dell'olio" : NOMI[k]));
                         }
                     }
                 }
@@ -635,7 +637,7 @@ void Velivolo::pressione(V3 centro, double kg, Ambiente& a) {
 
 // Un pezzo nostro sulla linea di tiro: la coda, i montanti, l'ala. Chi sta dietro lo sa a memoria, e lì non spara
 bool Velivolo::copre(V3 da, V3 verso, double gioco, int posto) const {
-    const int sta = !scheda_->doppia() ? id.abitacolo : posto == 2 ? id.castello : id.prua;      // il tronco in cui è in piedi non gli dà noia
+    const int sta = !scheda_->larga() ? id.abitacolo : posto == 2 ? id.castello : id.prua;      // il tronco in cui è in piedi non gli dà noia
     for (const auto& p : parti) {
         if (!p.attiva || p.interna || p.rada || p.tipo == Tipo::arma || p.tipo == Tipo::munizioni || (p.tipo == Tipo::corpo && p.posto == posto) || p.tipo == Tipo::sedile || static_cast<int>(&p - parti.data()) == sta) continue;
         const V3 r = da - p.cg, o{punto(r, p.ax), punto(r, p.ay), punto(r, p.az)}, d{punto(verso, p.ax), punto(verso, p.ay), punto(verso, p.az)};

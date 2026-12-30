@@ -120,10 +120,47 @@ TEST_CASE("editor: quello che si esporta torna uguale, e quello che non si capis
     fs::remove(fuori);
 }
 
+TEST_CASE("editor: si annulla mentre si sta posando, e il volo che non c'è più non riceve tappe") {
+    TavoloMissioni t(nuova_cartella("annulla"), "");
+    t.premi(T::nuova);
+    vai(t, TavoloMissioni::voli);
+    while (!t.scenario().voli.empty()) t.premi(T::toglie);
+    t.premi(T::nuova), t.premi(T::apri);                                    // un volo posato in mezzo alla carta
+    REQUIRE(t.scenario().voli.size() == 1);
+    const auto prima = t.scenario().voli[0].rotta.size();
+    for (int i = 0; i < 40 && t.scenario().voli[0].rotta.size() == prima; ++i) t.premi(T::giu), t.premi(T::apri), t.scrive() ? void(t.premi(T::esci)) : void(t.premi(T::apri));
+    REQUIRE(t.scenario().voli[0].rotta.size() == prima + 1);                // si sta ancora posando: la tappa dopo
+    while (!t.scenario().voli.empty()) t.premi(T::annulla);
+    t.premuto(480, 270, false), t.lasciato(), t.premi(T::apri);
+    CHECK(Scenario::da_testo(t.scenario().a_testo()).a_testo() == t.scenario().a_testo());
+}
+
+TEST_CASE("editor: un clic su un avviso che intanto è sparito non fa niente") {
+    TavoloMissioni t(nuova_cartella("avviso"), "");
+    Tela tela;
+    t.premi(T::nuova);
+    vai(t, TavoloMissioni::scopi);
+    while (t.scenario().scopi.size() < 8) t.premi(T::nuova);
+    vai(t, TavoloMissioni::voli);
+    while (!t.scenario().voli.empty()) t.premi(T::toglie);                  // otto scopi, e nessuno da abbattere
+    REQUIRE(t.scenario().guasti().size() > 4);
+    t.disegna(tela);
+    vai(t, TavoloMissioni::scopi);
+    while (!t.scenario().scopi.empty()) t.premi(T::toglie);                 // l'elenco si accorcia, e non si ridisegna
+    REQUIRE(t.scenario().guasti().size() <= 1);
+    vai(t, TavoloMissioni::terra);
+    const std::string prima = t.scenario().a_testo();
+    for (int y = 436; y < 494; y += 2) t.premuto(700, y, false), t.lasciato();
+    CHECK(t.foglio() == TavoloMissioni::terra);
+    CHECK(t.scenario().a_testo() == prima);
+}
+
 TEST_CASE("editor: mille mosse a caso, e la bozza si rilegge sempre uguale") {
+  for (const unsigned dado : {1918u, 15u, 39u, 42u}) {
+    CAPTURE(dado);
     TavoloMissioni t(nuova_cartella("caso"), "");
     Tela tela;
-    std::mt19937 g(1918);
+    std::mt19937 g(dado);
     t.premi(T::nuova);
     static constexpr T TUTTI[]{T::su, T::giu, T::giu, T::giu, T::prima, T::dopo, T::dopo, T::meno, T::piu, T::foglio, T::foglio_prima, T::apri, T::apri, T::cancella, T::toglie, T::nuova, T::nuova, T::nuova, T::annulla, T::rifai, T::avvicina, T::allontana, T::carta_su, T::carta_destra};
     int storte = 0, vuote = 0;
@@ -133,18 +170,20 @@ TEST_CASE("editor: mille mosse a caso, e la bozza si rilegge sempre uguale") {
         const int x = static_cast<int>(g() % 960), y = static_cast<int>(g() % 440) + 40;
         if (g() % 4 == 0) {
             t.premuto(x, y, g() % 20 == 0);
-            if (g() % 2) t.mosso(static_cast<int>(g() % 960), static_cast<int>(g() % 540));
+            const int x1 = static_cast<int>(g() % 960), y1 = static_cast<int>(g() % 540);      // prima uno e poi l'altro: così il caso è lo stesso con tutti i compilatori
+            if (g() % 2) t.mosso(x1, y1);
             t.lasciato();
         } else t.premi(TUTTI[g() % std::size(TUTTI)]);
         if (t.scrive() && g() % 3 == 0) t.scrivi("à\"\\b");
         if (!t.in_carta()) t.premi(T::nuova);
         if (i % 5) continue;
         const std::string a = t.scenario().a_testo();
-        try { storte += Scenario::da_testo(a).a_testo() != a; } catch (const std::exception& e) { ++storte; if (storte < 4) MESSAGE(e.what() << "\n" << a); }
+        try { storte += Scenario::da_testo(a).a_testo() != a; } catch (const std::exception& e) { ++storte; if (storte < 4) MESSAGE(std::string(e.what()) << "\n" << a); }
         vuote += t.scenario().voli.empty();
     }
     CHECK(storte == 0);
     CHECK(vuote < 1200);
+  }
 }
 
 TEST_CASE("editor: in volo ci va solo una missione che regge, e gli obiettivi sanno chi l'ha scritta") {

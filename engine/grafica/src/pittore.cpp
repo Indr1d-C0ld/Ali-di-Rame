@@ -80,12 +80,13 @@ Tinta mimetica_oeffag(double x, double y) {   // pennellate a ricciolo, una sull
 
 bool bocca(const Scheda& s, V3 P) { return P.z > (s.doppia() && P.x < (s.grande() ? -0.9 : 0.0) ? 0.08 : 0.30) && std::abs(P.y) < 1.2 && apertura(s, P.x, P.y) < 1; }
 
-enum class Livrea : std::uint8_t { hanriot, oeffag, saml, brandenburg, brandenburg_notte, caproni, caproni_notte, aviatik, ufag, spad, phonix, camel, phonix_c, spad_91, phonix_due, nieuport, nieuport27, pomilio, re8, sva, albatros5, dfw, sia, sp3, bristol };
+enum class Livrea : std::uint8_t { hanriot, oeffag, saml, brandenburg, brandenburg_notte, caproni, caproni_notte, aviatik, ufag, spad, phonix, camel, phonix_c, spad_91, phonix_due, nieuport, nieuport27, pomilio, re8, sva, albatros5, dfw, sia, sp3, bristol, aeg };
 Livrea livrea_di(const Scheda& s) {
     if (s.livrea == "oeffag_153") return Livrea::oeffag;
     if (s.livrea == "albatros_d5") return Livrea::albatros5;
     if (s.livrea == "dfw_204") return Livrea::dfw;
     if (s.livrea == "sia_36") return Livrea::sia;
+    if (s.livrea == "aeg_nuvole") return Livrea::aeg;
     if (s.livrea == "sp3_33" || s.livrea == "sp3_35") return Livrea::sp3;
     if (s.livrea == "aviatik_138") return Livrea::aviatik;
     if (s.livrea == "ufag_161") return Livrea::ufag;
@@ -1757,6 +1758,7 @@ bool tinta_pomilio(const Pezza& q, const Scheda& s, Tinta& t) {
 #include "tinta_sp3.inc"
 #include "tinta_nieuport27.inc"
 #include "tinta_bristol.inc"
+#include "tinta_aeg.inc"
 
 Tinta tinta(const Pezza& q, const Scheda& s, Livrea come) {
     const V3& P = q.P;
@@ -1765,6 +1767,8 @@ Tinta tinta(const Pezza& q, const Scheda& s, Livrea come) {
         if (tinta_albatros5(q, s, t)) return t;
     } else if (come == Livrea::dfw) {
         if (tinta_dfw(q, s, t)) return t;
+    } else if (come == Livrea::aeg) {
+        if (tinta_aeg(q, s, t)) return t;
     } else if (come == Livrea::sia) {
         if (tinta_sia(q, s, t)) return t;
     } else if (come == Livrea::sp3) {
@@ -2097,7 +2101,7 @@ void Pittore::aereo(const Velivolo& v, const Modello& m, const std::vector<int>&
     for (int n = 0; n < motori; ++n) qp[n] = Quat::asse({1, 0, 0}, v.fase_n(n)), mozzo[n] = v.parti[S(v.mozzo_n(n))].cg, rapida[n] = v.motore_n(n).giri > 25;
     auto suo = [&](const Parte& p) { return std::clamp(p.gruppo, 0, motori - 1); };      // di quale motore è un'elica
     const bool compensato = !macchi, grande = v.scheda().grande(), doppia = v.scheda().doppia();
-    auto asse_y = [&](double y) { return grande && std::abs(y) > 1.2 ? std::copysign(v.scheda().travi.y, y) : 0.0; };      // attorno a che cosa gira la pelle: la navicella, o una trave
+    auto asse_y = [&](double y) { return grande && !doppia && std::abs(y) > 1.2 && !v.scheda().gruppi.empty() ? std::copysign(v.scheda().gruppi[0].y, y) : grande && std::abs(y) > 1.2 ? std::copysign(v.scheda().travi.y, y) : 0.0; };      // attorno a che cosa gira la pelle: la navicella, o una trave
     std::vector<const Arma*> mobile(v.parti.size(), nullptr);
     for (const auto& a : v.armi)
         if (a.mobile) mobile[S(a.parte)] = &a;
@@ -2115,7 +2119,11 @@ void Pittore::aereo(const Velivolo& v, const Modello& m, const std::vector<int>&
             if (fatto[S(i)]) continue;
             fatto[S(i)] = true;
             auto& a = w[S(i)];
-            if (t.mat == Mat::persiana) gira(a, {v.scheda().fusoliera.sezioni.front().x - 0.058, 0.070 * std::round(a.p.y / 0.070), a.p.z}, Quat::asse({0, 0, 1}, 1.32 * v.persiana));      // ognuna attorno al suo filo
+            if (t.mat == Mat::persiana && v.scheda().bimotore()) {      // quattro stecche per ogni mezzo radiatore
+                const auto& r = v.parti[S(v.sede_n(a.p.y > 0 ? 0 : 1).radiatore)];
+                const double dy = a.p.y - r.cg.y, meta = std::copysign(0.022 + 0.5 * (r.semi.y - 0.022), dy), k = std::clamp(std::floor((dy - meta) / persiana_aeg + 2), 0.0, 3.0);
+                gira(a, {r.cg.x + r.semi.x + 0.028, r.cg.y + meta + (k - 1.5) * persiana_aeg, a.p.z}, Quat::asse({0, 0, 1}, 1.32 * v.persiana));
+            } else if (t.mat == Mat::persiana) gira(a, {v.scheda().fusoliera.sezioni.front().x - 0.058, 0.070 * std::round(a.p.y / 0.070), a.p.z}, Quat::asse({0, 0, 1}, 1.32 * v.persiana));      // ognuna attorno al suo filo
             if (p.tipo == Tipo::alettone) gira(a, p.giunto.pos, Quat::asse(p.ay, -p.lato * v.alettoni * 0.36));
             else if (p.tipo == Tipo::equilibratore) gira(a, p.giunto.pos, qe);
             else if (p.tipo == Tipo::timone) gira(a, p.giunto.pos, qt);
@@ -2167,7 +2175,7 @@ void Pittore::aereo(const Velivolo& v, const Modello& m, const std::vector<int>&
             V3 fuori = f.N;
             if (t.mat == Mat::ala_sopra) fuori = f.N.z < 0 ? -f.N : f.N;
             else if (t.mat == Mat::ala_sotto) fuori = f.N.z > 0 ? -f.N : f.N;
-            else if (t.mat == Mat::fusoliera || t.mat == Mat::cofano || t.mat == Mat::ogiva) fuori = f.N.y * (f.P.y - asse_y(f.P.y)) + f.N.z * (f.P.z - 0.03) + (t.mat == Mat::ogiva ? f.N.x * 0.1 : 0.0) < 0 ? -f.N : f.N;
+            else if (t.mat == Mat::fusoliera || t.mat == Mat::cofano || t.mat == Mat::ogiva) fuori = f.N.y * (f.P.y - asse_y(f.P.y)) + f.N.z * (f.P.z - (grande && !doppia && f.P.x > 1.9 ? 0.23 : grande && !doppia && std::abs(f.P.y) > 1.2 ? 0.45 : 0.03)) + (t.mat == Mat::ogiva ? f.N.x * 0.1 : 0.0) < 0 ? -f.N : f.N;
             f.dentro = punto(fuori, vista) < 0 && (t.mat == Mat::ala_sopra || t.mat == Mat::ala_sotto || t.mat == Mat::fusoliera || (t.mat == Mat::cofano && v.motore.rotativo));
             f.N = fuori;
             N = fuori, c_ = tinta(f, v.scheda(), come);

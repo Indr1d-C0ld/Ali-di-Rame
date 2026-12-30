@@ -317,7 +317,7 @@ void Lezione::passo(Scena& z, const Avieri& av, double dt) {
             if (!planata && std::abs(dq) > 50) toglie(0.05 * dt * std::min(150.0, std::abs(dq) - 50) / 5, "quota persa o presa in virata", 8), corregge(dq < 0 ? "Perdete quota: un po' di barra indietro." : "Salite: mollate la barra.");
             if (k < 1.10) toglie(dt, "troppo piano in virata", 8), corregge("Velocità!");
             if (somma_ > 2 * PI) avanti("Bene. Raddrizzate.");
-            if (da_ > (v.scheda().doppia() ? 300 : 150)) return fallisce("Un giro non dura tanto.");
+            if (da_ > (v.scheda().larga() ? 300 : 150)) return fallisce("Un giro non dura tanto.");
             break;
         }
         case P::spegne:
@@ -501,7 +501,7 @@ Comandi Lezione::guida(Scena& z, Avieri& av) {
         case P::sale: return z.alto(v.pos) < 60 ? pilota_.decolla(v, b.prua(), terra(z, v.pos)) : vola(q.b > 0 ? b.prua() : b.prua() + 0.15 * std::floor(da_ / 12), q.a + 60, 1.45 * vs);
         case P::dritto: return vola(prua0_, quota0_, 0.85 * vmax);
         case P::cerchio: {
-            const double verso = fase_ ? fase_ : q.a == 0 ? 1 : q.a, incl = (v.scheda().doppia() ? 31 : q.b < 15 ? 25 : q.b > 45 ? 54 : 0.5 * (q.b + std::min(q.c, 45.0))) * G2R;
+            const double verso = fase_ ? fase_ : q.a == 0 ? 1 : q.a, incl = (v.scheda().larga() ? 31 : q.b < 15 ? 25 : q.b > 45 ? 54 : 0.5 * (q.b + std::min(q.c, 45.0))) * G2R;
             const bool spento = tema == Tema::spento;
             pilota_.tieni_rollio = true, pilota_.rollio = -verso * incl;
             Comandi r = vola(a.prua, spento ? v.pos.z - 200 : quota0_, 0.9 * vmax);

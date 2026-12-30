@@ -1,0 +1,53 @@
+titolo = "Mercedes D.IVa"
+occhiello = "SEI CILINDRI IN LINEA, QUATTRO VALVOLE"
+capitolo = "Motori"
+ordine = 44
+dati = [
+  ["Cilindri", "6, in linea", "F"],
+  ["Alesaggio e corsa", "160 × 180 mm", "F"],
+  ["Cilindrata", "21,7 litri", "F"],
+  ["Potenza", "260 CV; 252 al banco inglese, a 1.400 giri", "F"],
+  ["Compressione", "4,94 : 1", "F"],
+  ["Peso a secco", "498 kg", "F"],
+  ["Acqua, per motore", "29,5 litri", "F"],
+  ["Elica dell'AEG", "due pale da 3,14 m, noce e mogano", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "aeg_g4", come = "motore", testo = "Il Mercedes sull'AEG. A destra lo scarico, a sinistra il condotto d'aspirazione, davanti il radiatore alto." },
+  { tipo = "aereo", che = "aeg_g4", come = "moto", testo = "Due motori insieme, al minimo e poi su di giri. Invio per ingrandire e sentirli." },
+]
+vedi = ["aeg_g4", "mercedes_d3", "benz_bz4", "isotta_v4b", "liquidi", "elica", "suono"]
+fonti = [
+  "Wikipedia, Mercedes D.IVa (da Jane's 1918): en.wikipedia.org/wiki/Mercedes_D.IVa",
+  "Their Flying Machines, AEG G.IV (Gray e Thetford; Herris; Flight 1918, rapporto sul G.105; Fotofax): flyingmachines.ru/Site2/Crafts/Craft187628.htm",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Prese il posto del D.IV, un otto cilindri in fila con l'albero troppo lungo, che si rompeva. Tolti due cilindri e allargati gli altri, il motore diventò affidabile. Lo montarono i grandi bombardieri tedeschi, dai Gotha agli Staaken.
+"""
+
+[[sezioni]]
+titolo = "Quattro valvole"
+testo = """
+Ogni cilindro ne ha quattro, due che fanno entrare e due che fanno uscire, mosse da un solo albero in testa.
+"""
+
+[[sezioni]]
+titolo = "Il carburatore in fondo"
+testo = """
+Per tenerlo stretto misero il carburatore dietro, e di lì la miscela corre ai cilindri in un tubo lungo. I primi e gli ultimi non ne ricevono la stessa quantità.
+"""
+
+[[sezioni]]
+titolo = "Uno al contrario dell'altro"
+testo = """
+Ne facevano due versioni, una lo specchio dell'altra. Sull'AEG c'è una elica per verso: dando gas a tutt'e due, l'aereo non tira da nessuna parte.
+"""
+
+[[sezioni]]
+titolo = "Un termometro per due"
+testo = """
+Nell'AEG l'acqua dei due motori si legge su un solo termometro elettrico, con un commutatore. L'ago mostra un motore alla volta: l'altro, intanto, può bollire.
+"""

@@ -30,7 +30,7 @@ void Avieri::schiera(Scena& s, int k, int b, std::uint64_t seme) {
     auto& v = s.corpi[S(k)];
     const bool it = e_italiana(v.scheda().nazione);
     v.tacchi = true, quale_ = 0;
-    const bool gr = v.scheda().doppia();
+    const bool gr = v.scheda().larga(), due = v.scheda().bimotore();      // due: i motori sono sulle ali, con l'elica davanti, e la coda è una
     if (gr) v.comandi.escluso = {true, true, true};      // i motori si danno uno alla volta
     const double pr = assetto_di(v.q).prua;
     for (int l = 0; l < 2; ++l) {
@@ -38,15 +38,15 @@ void Avieri::schiera(Scena& s, int k, int b, std::uint64_t seme) {
         V3 p = v.in_mondo(w.cg + V3{w.semi.x * 0.80, 0, 0});
         cunei[S(l)] = {Arredo::cavalletto, s.giu(p), pr, {0.13, 0.16, 0.085}, static_cast<std::uint32_t>(seme + S(l))};
     }
-    const double lar = v.scheda().carrello.semicarreggiata + 1.9 + v.scheda().travi.y, xw = v.scheda().carrello.x + (gr ? 1.05 : 0.0);
-    const V3 dove[4]{gr ? V3{-3.4, v.scheda().travi.y + 2.4, 0} : V3{v.scheda().fusoliera.x_muso + 1.7, 0.9, 0}, {xw + 0.7, lar, 0}, {xw + 0.7, -lar, 0}, {v.scheda().fusoliera.x_fine + (gr ? 1.35 : 0.9), 0.75 + v.scheda().travi.y, 0}};
+    const double lar = v.scheda().carrello.semicarreggiata + 1.9 + v.scheda().y_carrello(), xw = v.scheda().carrello.x + (gr && !due ? 1.05 : 0.0);
+    const V3 dove[4]{due ? V3{v.scheda().fusoliera.x_muso + 1.6, v.scheda().gruppi[0].y, 0} : gr ? V3{-3.4, v.scheda().travi.y + 2.4, 0} : V3{v.scheda().fusoliera.x_muso + 1.7, 0.9, 0}, {xw + 0.7, lar, 0}, {xw + 0.7, -lar, 0}, {v.scheda().fusoliera.x_fine + (gr && !due ? 1.35 : 0.9), 0.75 + v.scheda().travi.y, 0}};
     for (int i = 0; i < 4; ++i) {
         Uomo u(it ? Divisa::autiere_it : Divisa::artigliere_au, seme * 37 + S(i) * 5 + 1);
         u.elmetto = false;
         const V3 m = v.in_mondo(dove[i]);
         chi[S(i)] = s.metti_uomo(std::move(u), m, pr + (i == 0 ? PI : i == 1 ? -PI / 2 : i == 2 ? PI / 2 : 0.0));
     }
-    if (gr) strada_ = {{-3.4, v.scheda().travi.y + 1.2, 0}, {-3.4, 0.2, 0}};       // sotto la trave, per arrivare dietro al motore di mezzo
+    if (gr && !due) strada_ = {{-3.4, v.scheda().travi.y + 1.2, 0}, {-3.4, 0.2, 0}};       // sotto la trave, per arrivare dietro al motore di mezzo
     vai(Fase::pronti);
 }
 
@@ -56,8 +56,8 @@ void Avieri::passo(Scena& s, double dt) {
     auto& v = s.corpi[S(aereo)];
     const auto& f = v.scheda().fusoliera;
     const V3 av = unita([&] { V3 a = v.q.ruota({1, 0, 0}); a.z = 0; return a; }()), si{-av.y, av.x, 0};
-    const double pr = std::atan2(av.y, av.x), lar = v.scheda().carrello.semicarreggiata + 1.9 + v.scheda().travi.y, xw = v.scheda().carrello.x + (v.scheda().doppia() ? 1.05 : 0.0);
-    const bool gr = v.scheda().doppia();
+    const double pr = std::atan2(av.y, av.x), lar = v.scheda().carrello.semicarreggiata + 1.9 + v.scheda().y_carrello(), xw = v.scheda().carrello.x + (v.scheda().doppia() ? 1.05 : 0.0);
+    const bool gr = v.scheda().larga(), due = v.scheda().bimotore();      // due: i motori sono sulle ali, con l'elica davanti, e la coda è una
     auto terra = [&](V3 l) { V3 m = v.in_mondo(l); m.z = s.terra(m); return m; };
     auto uomo = [&](int i) -> Uomo& { return s.uomini[S(chi[S(i)])]; };
     auto in_gamba = [&](int i) { return chi[S(i)] >= 0 && uomo(i).abile() && uomo(i).allarme <= 0; };
@@ -75,7 +75,7 @@ void Avieri::passo(Scena& s, double dt) {
     const auto& mz = v.parti[S(v.mozzo_n(quale_))];
     const double R = v.motore.raggio_elica, av_ = v.sede_n(quale_).spinge ? -1 : 1, di_fronte = av_ > 0 ? pr + PI : pr, y0 = mz.cg.y;      // un'elica spingente si lancia da dietro
     const Motore& mo = v.motore_n(quale_);
-    if (gr && chi[0] >= 0) {       // sotto le travi e sotto le ali ci si passa chinati
+    if (gr && !due && chi[0] >= 0) {       // sotto le travi e sotto le ali ci si passa chinati
         const V3 l = v.in_progetto(uomo(0).pos + V3{0, 0, 1});
         const double ty = v.scheda().travi.y, a = v.scheda().inferiore.x_attacco, basso = l.x < a + 0.5 && l.x > a - v.scheda().inferiore.corda - 0.5 ? 1.0 : l.x < a && l.x > v.scheda().fusoliera.x_fine && std::abs(std::abs(l.y) - ty) < 0.9 ? 1.0 : 0.0;
         uomo(0).chino += std::clamp(basso - uomo(0).chino, -2.2 * dt, 2.2 * dt);
@@ -99,12 +99,12 @@ void Avieri::passo(Scena& s, double dt) {
     };
     auto tiene_la_coda = [&](double forza) {
         const auto& st = v.scheda().fusoliera;
-        const double xc = gr ? v.scheda().fusoliera.x_fine + 1.35 : st.x_coda + 0.15, yc = v.scheda().travi.y;
+        const double xc = due ? st.x_fine + 1.10 : gr ? v.scheda().fusoliera.x_fine + 1.35 : st.x_coda + 0.15, yc = v.scheda().travi.y;
         const V3 piedi = terra({xc, yc + 0.62, 0}), dorso = v.in_mondo({xc, yc + 0.10, 0.22});
         Corpo c = in_piedi(piedi, pr - PI / 2, 0.16, 0.42, uomo(3).mis, uomo(3).tempo);
         c.i.mano[0] = dorso + av * 0.22, c.i.mano[1] = dorso - av * 0.18, c.i.sguardo = unita(av + V3{0, 0, 0.1});
         posa(3, c.i);
-        if (forza > 0) v.spinte.push_back({gr ? v.id.codetta[0] : v.id.fus, v.q.inversa({0, 0, -forza}), {xc, yc, 0.2}, dt - 1e-6});
+        if (forza > 0) v.spinte.push_back({due ? v.id.castello : gr ? v.id.codetta[0] : v.id.fus, v.q.inversa({0, 0, -forza}), {xc, yc, 0.2}, dt - 1e-6});
     };
     auto accucciato = [&](int i, double l) {   // la corda in mano, l'occhio al pilota
         const V3 piedi = terra({xw + 0.55, l * (lar - 0.15), 0});
@@ -143,9 +143,10 @@ void Avieri::passo(Scena& s, double dt) {
                 if (mo.giri > 0.20 * mo.giri0) {
                     if (quale_ + 1 < v.quanti_motori()) {
                         dice = "gira il " + v.sede_n(quale_).nome + ": avanti con il " + v.sede_n(quale_ + 1).nome, ++quale_, vai(Fase::all_elica);
-                    if (gr && quale_ == 1) { const double w = v.scheda().travi.y + 3.6; strada_ = {{-3.4, 0.2, 0}, {-3.4, w - 1.6, 0}, {-2.4, w, 0}, {2.6, w, 0}, {3.4, v.scheda().travi.y + 0.4, 0}}; }
-                    if (gr && quale_ == 2) strada_ = {{4.8, v.scheda().travi.y, 0}, {4.8, -v.scheda().travi.y, 0}, {3.4, -v.scheda().travi.y - 0.3, 0}};
-                    } else dice = v.quanti_motori() > 1 ? "girano tutti e tre" : "il motore gira", vai(Fase::gira);
+                    if (due) { const double xd = f.x_muso + 1.5, y = v.scheda().gruppi[0].y; strada_ = {{xd, y, 0}, {xd, -y, 0}}; }      // dal sinistro al destro, passando davanti al muso
+                    else if (gr && quale_ == 1) { const double w = v.scheda().travi.y + 3.6; strada_ = {{-3.4, 0.2, 0}, {-3.4, w - 1.6, 0}, {-2.4, w, 0}, {2.6, w, 0}, {3.4, v.scheda().travi.y + 0.4, 0}}; }
+                    if (gr && !due && quale_ == 2) strada_ = {{4.8, v.scheda().travi.y, 0}, {4.8, -v.scheda().travi.y, 0}, {3.4, -v.scheda().travi.y - 0.3, 0}};
+                    } else dice = due ? "girano tutti e due" : v.quanti_motori() > 1 ? "girano tutti e tre" : "il motore gira", vai(Fase::gira);
                 } else {
                     dice = mo.lanci > 2 ? "ancora niente: si riprova" : "non prende: si riprova", vai(Fase::all_elica);
                     if (gr) v.comandi.escluso[S(quale_)] = true;
@@ -177,7 +178,7 @@ void Avieri::passo(Scena& s, double dt) {
             }
             if (in_gamba(0)) cammina(0, terra({xw + 0.8, (gr ? -1 : 1) * (v.scheda().superiore.semiapertura + 3.6), 0}), 1.8, pr - (gr ? -1 : 1) * PI / 2);
             if (in_gamba(3) && da < 1.0) tiene_la_coda(520 * (1 - da));
-            else if (in_gamba(3)) cammina(3, terra({gr ? f.x_fine - 1.0 : f.x_coda, 3.6 + (gr ? 2.0 : 0.0), 0}), 1.8, pr);
+            else if (in_gamba(3)) cammina(3, terra({gr && !due ? f.x_fine - 1.0 : f.x_coda, 3.6 + (gr ? 2.0 : 0.0), 0}), 1.8, pr);
             if (da > 0.5) v.tacchi = false;
             if (da > 4) vai(Fase::liberi);
             break;
@@ -201,7 +202,7 @@ void Avieri::passo(Scena& s, double dt) {
             const bool brucia = v.fuoco_massimo() > 0.2;
             for (int i = 0; i < 4; ++i)
                 if (in_gamba(i)) {
-                    const double g = pr + PI / 2 + 0.7 * (i - 1.5), r = brucia ? 11 : v.gira_qualcosa(5) ? 7.5 + v.scheda().travi.y : 3.4;   // dal fuoco si sta lontani
+                    const double g = pr + PI / 2 + 0.7 * (i - 1.5), r = brucia ? 11 : v.gira_qualcosa(5) ? 7.5 + v.scheda().y_carrello() : 3.4;   // dal fuoco si sta lontani
                     const V3 q = v.pos + V3{std::cos(g), std::sin(g), 0} * (r + (gr ? 5.0 : 0.0));
                     cammina(i, {q.x, q.y, 0}, 3.4, g + PI), uomo(i).guarda = v.pos, uomo(i).interesse = 1;
                 }

@@ -15,6 +15,12 @@ const Arma* sua(const Velivolo& v, int posto) {
 
 bool Mitragliere::scorge(const Velivolo& io, V3 p, int posto) {
     const V3 d = p - io.pos, b = io.q.inversa(d) * (1 / std::max(0.1, norma(d)));
+    if (io.scheda().bimotore()) {
+        if (posto == 1) return b.x > -0.20 && b.z > -0.80 && !(b.x < 0.45 && std::abs(b.y) > 0.60 && std::abs(b.z) < 0.25);      // a prua è tutto suo, salvo le eliche ai due lati: c'è una sbarra che gli ferma la canna [F]
+        if (b.z < -0.35) return b.x < -0.25 && std::abs(b.y) < 0.60;          // la botola dietro il posto: di lì si vede, e si spara, sotto la coda [F]
+        if (b.x > 0.10 && b.z < 0.30) return false;                          // davanti ha i piloti, l'ala, i motori
+        return !(b.x < -0.40 && b.z < 0.10 && std::abs(b.y) < 0.28);           // la coda, col suo timone alto
+    }
     if (io.scheda().grande()) {
         if (posto == 1) return b.x > -0.30 && b.z > -0.80 && !(b.x < 0.25 && std::abs(b.z) < 0.30);      // a prua si vede tutto quello che sta davanti; dietro ci sono i piloti, le eliche, le ali
         if (b.z < -0.10 && b.x > -0.20) return false;                       // chi sta in piedi dietro spara sopra l'ala di sopra, e quella gli nasconde quello che c'è sotto e davanti

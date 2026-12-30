@@ -123,7 +123,7 @@ void Nuvola::rompi(const Velivolo& v, double dt) {
             const double y = v.quanti_motori() > 1 ? q.y - v.sede_n(n).dove.y : q.y;
             elica += std::exp(-(y * y + q.z * q.z) / (2.2 + r * r * 0.5)) * v.motore_n(n).giri / 1300;
         }
-        const double ali = std::abs(q.y) < (v.scheda().grande() ? 11.0 : 4.6) + r && std::abs(q.z) < 1.6 + r ? 1.0 : 0.0;
+        const double ali = std::abs(q.y) < (v.scheda().bimotore() ? 9.2 : v.scheda().grande() ? 11.0 : 4.6) + r && std::abs(q.z) < 1.6 + r ? 1.0 : 0.0;
         const V3 fuori = lato > 0.05 ? (si * q.y + su * q.z) * (1 / lato) : si;
         o.spinta += (av * (-26 * elica) + vett(av, fuori) * (9 * elica) + fuori * (14 * std::exp(-lato * lato / (1.0 + 0.4 * r * r))) + su * (-9 * ali)) * dt;
         o.mescola += dt * (2.6 * elica + 0.9 * ali);

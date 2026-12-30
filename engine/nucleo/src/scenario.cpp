@@ -381,7 +381,7 @@ std::string Scenario::a_testo() const {
         if ((s.che == Scopo::Che::abbatti || s.che == Scopo::Che::proteggi) && s.chi >= 0 && !s.cosa) o << "chi = " << virgolette(nv.at(S(s.chi))) << '\n';
         if (s.che == Scopo::Che::proteggi && s.chi >= 0 && s.cosa) o << "cosa = " << virgolette(nr.at(S(s.chi))) << '\n';
         if (s.che == Scopo::Che::distruggi && s.chi >= 0) o << "chi = " << virgolette(nr.at(S(s.chi))) << '\n';
-        if (s.che == Scopo::Che::abbatti || s.che == Scopo::Che::distruggi || s.che == Scopo::Che::rifornisci || (s.che == Scopo::Che::proteggi && !s.cosa)) o << "quanti = " << s.quanti << '\n';
+        if (s.che == Scopo::Che::abbatti || s.che == Scopo::Che::distruggi || s.che == Scopo::Che::rifornisci || (s.che == Scopo::Che::proteggi && (!s.cosa || s.chi < 0))) o << "quanti = " << s.quanti << '\n';
         if (s.che == Scopo::Che::resisti) o << "minuti = " << f("%.1f", s.minuti) << '\n';
         if (s.che == Scopo::Che::raggiungi || s.che == Scopo::Che::rifornisci) o << "punto = " << luogo_scritto(s.p, false) << "\nraggio = " << f("%.0f", s.raggio) << '\n';
         if (s.facoltativo) o << "facoltativo = true\n";

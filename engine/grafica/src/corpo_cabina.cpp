@@ -368,14 +368,14 @@ void CorpoInCabina::disegna(Pittore& p, const Velivolo& v, const Mani& m, int dx
     visto_ = v.tempo;
     // --- la barra, che si muove con la mano
     const bool volante = austriaca_ && biposto_, ad_anello = austriaca_ && !biposto_, scarichi = !austriaca_ && !biposto_ && v.scheda().motore.rotativo && !inglese_ && v.scheda().fusoliera.stile != "nieuport", due = accanto_ > 0;
-    const V3 perno{0.56, 0, -0.73}, cima = volante ? V3{0.525 - 0.060 * m.beccheggio, 0, -0.412} : austriaca_ ? V3{0.505 - 0.055 * m.beccheggio, -0.060 * m.rollio, -0.292} : V3{0.500 - 0.060 * m.beccheggio, -0.060 * m.rollio, -0.322};
+    const V3 perno{0.56, 0, -0.73}, cima = aeg_ ? V3{0.555 - 0.070 * m.beccheggio, 0, -0.405} : volante ? V3{0.525 - 0.060 * m.beccheggio, 0, -0.412} : austriaca_ ? V3{0.505 - 0.055 * m.beccheggio, -0.060 * m.rollio, -0.292} : V3{0.500 - 0.060 * m.beccheggio, -0.060 * m.rollio, -0.322};
     const V3 asse = unita(cima - perno), destra = unita(V3{0, -1, 0} - asse * punto(V3{0, -1, 0}, asse)), davanti = vett(asse, destra) * -1.0;
     const bool preme = v.comandi.fuoco && sveglio;
     std::array<V3, 2> anello{cima, cima}, corona_{asse, asse};
     std::array<Presa, 2> corona_mia{};
     if (due) volantino(m, corona_mia);
     else if (volante) {                     // una ruota di legno su un piantone d'acciaio: ruota per gli alettoni, avanti e indietro per il timone di quota [F54, S]
-        const double raggio = 0.128, g0 = 1.05 * m.rollio;
+        const double raggio = aeg_ ? 0.176 : 0.128, g0 = (aeg_ ? 1.5 : 1.05) * m.rollio;
         const V3 n = unita(V3{-0.86, 0, 0.51}), dx_{0, -1, 0}, su_ = vett(dx_, n) * -1.0;       // il piano della ruota, inclinato verso chi guida
         auto cerchio = [&](double g, double r) { return cima + dx_ * (r * std::cos(g)) + su_ * (r * std::sin(g)); };
         Pezzo& q = pezzo(Roba::pomello, 8, 104, 16);
@@ -386,12 +386,12 @@ void CorpoInCabina::disegna(Pittore& p, const Velivolo& v, const Mani& m, int dx
         q.giro = 0.075;
         for (int k = 0; k < 4; ++k) {
             const double g = PI / 4 + k * PI / 2 - g0;
-            tubo(Roba::ferro, cima, cerchio(g, raggio - 0.006), 0.0070, 0.0052, 10), tubo(Roba::ottone, cerchio(g, raggio - 0.014), cerchio(g, raggio - 0.004), 0.0075, 0.0085, 10);
+            tubo(aeg_ ? Roba::impugnatura : Roba::ferro, cima, cerchio(g, raggio - 0.006), aeg_ ? 0.0100 : 0.0070, aeg_ ? 0.0085 : 0.0052, 10); if (!aeg_) tubo(Roba::ottone, cerchio(g, raggio - 0.014), cerchio(g, raggio - 0.004), 0.0075, 0.0085, 10);
         }
         tubo(Roba::ottone, cima - n * 0.012, cima + n * 0.016, 0.0235, 0.0200, 18), tubo(Roba::ferro, perno, cima - n * 0.010, 0.0190, 0.0165, 18);
-        tubo(Roba::ferro, cima - n * 0.004 + su_ * 0.030, cima + n * (preme ? 0.018 : 0.028) + su_ * 0.045, 0.0045, 0.0060, 10);   // la leva dello sparo, sul mozzo
+        if (!aeg_) tubo(Roba::ferro, cima - n * 0.004 + su_ * 0.030, cima + n * (preme ? 0.018 : 0.028) + su_ * 0.045, 0.0045, 0.0060, 10);   // la leva dello sparo, sul mozzo
         for (int l = 0; l < 2; ++l) {
-            const double g = (l == 0 ? PI - 0.10 : 0.10) - g0;
+            const double g = (l == 0 ? PI - 0.10 : 0.10) - (aeg_ ? 0.95 * m.rollio : g0);
             anello[S(l)] = cerchio(g, raggio), corona_[S(l)] = unita(cerchio(g + (l == 0 ? -0.05 : 0.05), raggio) - anello[S(l)]);
         }
     } else if (manopole_) {                  // due manopole di legno una di fronte all'altra, su una forcella [fotografia del Phönix D.III svedese 947, dossier 31]
@@ -446,7 +446,7 @@ void CorpoInCabina::disegna(Pittore& p, const Velivolo& v, const Mani& m, int dx
     }
     // --- la leva del gas
     const double corsa = v.comandi.pompa ? 0.0125 * (0.5 + 0.5 * std::sin(v.tempo * 9)) : 0.0, gg = misto(-0.75, 0.55, v.comandi.manetta);
-    const V3 perno_gas = due ? V3{0.500, -0.5 * accanto_, -0.470} : austriaca_ ? V3{0.4875, -0.338, -0.405} : V3{0.480, 0.332, -0.292};
+    const V3 perno_gas = due ? V3{0.500, -0.5 * accanto_, -0.470} : aeg_ ? V3{0.500, 0.268, -0.395} : austriaca_ ? V3{0.4875, -0.338, -0.405} : V3{0.480, 0.332, -0.292};
     const double braccio_gas = austriaca_ ? 0.0975 : 0.060;
     V3 pomo = perno_gas + V3{std::sin(gg), 0, std::cos(gg)} * braccio_gas;
     if (due) {                         // tre manette in fila, sinistro, centrale, destro; la mano prende quella di mezzo, o la sola che si muove
@@ -461,6 +461,15 @@ void CorpoInCabina::disegna(Pittore& p, const Velivolo& v, const Mani& m, int dx
             manette_[k] = g;
         }
         for (double s : {-1.0, 1.0}) tubo(Roba::ferro, perno_gas + V3{-0.05, s * 0.055, 0.0}, perno_gas + V3{0.05, s * 0.055, 0.0}, 0.016, 0.016, 12);
+    } else if (aeg_) {                 // due leve lunghe, una per motore: la mano le prende insieme, o quella sola che si muove
+        for (int k = 0; k < 2; ++k) {
+            const double g = misto(-0.60, 0.55, std::clamp(v.comandi.manetta * v.comandi.gas[S(k)], 0.0, 1.0));
+            const V3 b = perno_gas + V3{0, k ? -0.020 : 0.020, 0}, c = b + V3{std::sin(g), 0, std::cos(g)} * 0.125;
+            tubo(Roba::ferro, b, c, 0.0062, 0.0056, 10), tubo(Roba::impugnatura, c - V3{std::sin(g), 0, std::cos(g)} * 0.050, c, 0.0105, 0.0095, 14);
+            if (k == 0 || std::abs(g - manette_[k]) > 1e-4) pomo = c - V3{std::sin(g), 0, std::cos(g)} * 0.022;
+            manette_[k] = g;
+        }
+        tubo(Roba::ferro, perno_gas + V3{0, 0.045, 0}, perno_gas - V3{0, 0.045, 0}, 0.014, 0.014, 14);
     } else
     tubo(Roba::ferro, perno_gas, pomo, 0.0046, 0.0036, 10), tubo(Roba::pomello, pomo - V3{0, 0.007, 0}, pomo + V3{0, 0.007, 0}, 0.0105, 0.0105, 16);
     if (!austriaca_ && !due) {                 // l'aria, più corta, le sta accanto; e lo scarico che passa sopra gli stinchi [F21]
@@ -512,6 +521,7 @@ void CorpoInCabina::disegna(Pittore& p, const Velivolo& v, const Mani& m, int dx
             if (regge) {
                 if (due) q = l == 1 ? (std::abs(m.gas) > 0.05 && altra ? gas : barra) : !altra ? barra : v.sporco.pulisce > 0 ? viso : v.comandi.pompa ? pompa : v.chi_guida() == 0 ? barra : q;
                 else if (bloccata >= 0 && altra) q = {{0.640 - 0.060 * std::abs(std::sin(v.tempo * 6)), s * 0.255, -0.150 + 0.020 * std::sin(v.tempo * 12)}, {0, -s, 0.2}, {1, 0, 0.1}, 0.010, 1, 0, 5};
+                else if (aeg_) q = l == 1 ? (v.comandi.pompa && altra ? pompa : barra) : !altra ? barra : v.sporco.pulisce > 0 ? viso : std::abs(m.gas) > 0.05 ? gas : barra;
                 else if (austriaca_) q = l == 1 && v.comandi.pompa && altra ? pompa : l == 1 && std::abs(m.gas) > 0.05 && altra ? gas : l == 0 && v.sporco.pulisce > 0 && altra ? viso : barra;
                 else if (inceppa && storta && altra && v.sporco.pulisce <= 0) q = l == 1 ? manovella : barra;      // l'arma di destra si libera con la destra
                 else if (inglese_ && !inceppa && v.comandi.pompa && altra && v.sporco.pulisce <= 0) q = l == 1 ? pompa : barra;      // la pompa sta a destra: la barra passa di mano

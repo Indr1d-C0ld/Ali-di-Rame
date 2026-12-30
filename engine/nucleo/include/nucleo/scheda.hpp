@@ -39,7 +39,9 @@ struct SchedaAla {
     double ausiliario_y = 0;           // a metà campata, i montanti sottili che tengono fermi gli incroci dei tiranti: non portano
     double esterno_y = 0;              // montanti a V: la gamba di fuori, che dal piede di quella interna va a reggere l'estremità dell'ala alta
     double freccia = 0;                // gradi: di quanto l'ala va indietro verso l'estremità
-    double indietro(double y) const { return freccia == 0 ? 0.0 : std::abs(y) * std::tan(freccia * 0.017453292519943295); }      // m, a quella distanza dalla mezzeria
+    bool aeg = false;                  // l'AEG: davanti l'angolo gira largo, e il compenso dell'alettone sporge oltre la punta come un'aletta
+    double freccia_da = 0;             // m: fin qui il piano centrale è diritto, e la freccia comincia dopo
+    double indietro(double y) const { return freccia == 0 ? 0.0 : std::max(0.0, std::abs(y) - freccia_da) * std::tan(freccia * 0.017453292519943295); }      // m, a quella distanza dalla mezzeria
     bool aste = false;                 // gli alettoni li muovono aste rigide e squadre, non cavi
     double svaso = 0;                  // m dall'asse: fin qui il bordo d'uscita è scavato, perché chi pilota veda
     double passo_centine = 0;          // m; zero: il solito
@@ -94,6 +96,7 @@ struct SchedaGruppo {
     std::array<double, 6> radiatore{}; // centro e semilati
     std::array<double, 3> olio{};      // il suo serbatoio
     bool due_radiatori = false;        // un altro uguale dall'altro lato
+    bool contrario = false;            // l'elica gira all'incontrario del primo motore
 };
 struct SchedaUomo { int posto = 2; double x = 0, y = 0, z = 0, kg = 80; };   // chi non è né il pilota né l'osservatore: 2 mitragliere di poppa, 3 secondo pilota
 // Che cosa c'è dentro una bomba: ghisa spessa che va in schegge; parete sottile e molto esplosivo; termite o liquido che brucia
@@ -125,6 +128,7 @@ struct Scheda {
         double x_stabilizzatore, z_stabilizzatore, semiapertura, corda_stabilizzatore, corda_equilibratore, incidenza, x_deriva, altezza, corda_deriva, corda_timone;
     } coda{};
     double x_pattino = 0;              // dove il pattino di coda tocca; zero: al solito posto, poco davanti alla fine
+    double piena_coda = 0.90;          // quanto del rettangolo del piano di coda è tela davvero
     double z_deriva = 0.2, piena_deriva = 0.8;      // dove comincia, sopra l'asse; quanto riempie il suo rettangolo
     struct { int fino_al = -1; double x_deriva = 0, altezza = 0, corda_deriva = 0, corda_timone = 0; } coda_prima{};      // l'impennaggio verticale delle prime macchine, fino a quel giorno
     double x_punta = 0;                // dove comincia un piano di coda a triangolo; zero: non lo è
@@ -150,6 +154,7 @@ struct Scheda {
         double x, z_asse, semicarreggiata, raggio_ruota, corsa, discesa_rottura, z_pattino;
         double x_prua = 0, z_prua = 0, raggio_prua = 0;  // le ruote davanti, che servono a non capottare
         double artiglio = 0;       // il freno a uncino in mezzo all'asse: quanta parte del peso trattiene sull'erba, 0 non c'è
+        double y = 0;              // sui bimotori: quanto ogni carrello sta di lato, sotto il suo motore
     } carrello{};
     // Le due travi che reggono la coda, coi motori in punta. In mezzo resta la navicella, che finisce a x_navicella
     struct { bool ci_sono = false; double y = 0, x_muso = 0, x_giunto = 0, z = 0, semilarghezza = 0, semialtezza = 0, z_coda = 0, semilarghezza_coda = 0, semialtezza_coda = 0, x_navicella = 0; bool traliccio = false; } travi{};      // traliccio: due longheroni, ritti e croci di filo, senza pelle, attaccati alle ali
@@ -202,7 +207,11 @@ struct Scheda {
     bool biposto() const { return fusoliera.x_osservatore != 0; }      // c'è chi osserva e spara: biposto o più
     double presa_alettoni() const { return superiore.presa_alettone + (inferiore.alettoni && !grande() ? inferiore.presa_alettone : 0.0); }      // tutti insieme: dice quanta ala storta c'è dietro una certa barra
     bool doppia() const { return travi.ci_sono; }      // la coda sta su due travi, e in mezzo c'è una navicella
-    bool grande() const { return gruppi.size() > 1; }  // un plurimotore, con quattro uomini a bordo
+    bool grande() const { return gruppi.size() > 1; }  // un plurimotore, con tre o quattro uomini a bordo
+    bool bimotore() const { return grande() && !doppia(); }      // due motori sull'ala bassa e una fusoliera sola: l'AEG
+    bool larga() const { return grande() || doppia(); }          // un carrello per parte, l'ala bassa tutta d'un pezzo, chi è a bordo sparso in tronchi diversi
+    double y_carrello() const { return doppia() ? travi.y : grande() ? carrello.y : 0.0; }      // da mezzo a ogni carrello
+    bool secondo_pilota() const { for (const auto& u : uomini) if (u.posto == 3) return true; return false; }
     bool spinta() const { return !gruppi.empty() && gruppi[0].spinge; }      // l'elica del primo motore sta dietro
     bool a_prua() const { return biposto() && fusoliera.x_osservatore > fusoliera.x_abitacolo; }      // chi osserva siede davanti a chi pilota
     double alzata() const { return grande() ? 0.55 : 0.40; }      // m: di quanto sale chi sta a prua, quando si alza per sparare

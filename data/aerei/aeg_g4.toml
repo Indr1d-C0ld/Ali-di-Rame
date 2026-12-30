@@ -1,0 +1,307 @@
+# AEG G.IV, bombardiere notturno tedesco. Fonti: docs/ricerca/59_aeg_g4.md
+# [F] fonte, [M] misurato sul disegno quotato francese (79,4 punti per metro, errore 2 %), [C] calcolato, [S] stima
+nome = "AEG G.IV"
+sigla = "AEG"
+nazione = "germania"
+
+[storia]
+vmax_kmh = 165.0                          # [F TG, H]; sull'esemplare catturato gli inglesi ne misurarono 145
+salita = [[1000.0, 300.0], [2000.0, 660.0], [3000.0, 1260.0], [4000.0, 2400.0]]      # [F H]
+tangenza = 4500.0                         # [F TG]
+
+[masse]                                   # vuoto 2.400, carico 3.635 kg [F H]; vuoto 2.385 [F MM]. La divisione fra i pezzi è [S]
+motore = 435.0                            # l'uno, coi tubi e il radiatore
+elica = 28.0                              # noce e mogano, dieci strati [F MM]
+cofano = 16.0
+castello = 60.0                           # i castelli di tubo d'acciaio che portano i due motori
+fusoliera = 330.0                         # tubo d'acciaio saldato, tutta d'un pezzo [F MM]
+ala_superiore = 270.0                     # longheroni di tubo da 50 mm [F MM]
+ala_inferiore = 230.0
+montanti = 70.0
+cavi = 45.0
+cabane = 40.0
+impennaggi = 52.0
+carrello = 190.0                          # due assi, quattro ruote, centoquarantaquattro molle [F MM]
+pattino = 16.0
+serbatoi = 80.0
+comandi = 40.0
+pilota = 82.0                             # tre uomini, 245 kg [F MM]
+osservatore = 82.0
+arma = 9.5
+munizioni = 30.0
+equipaggiamento = 70.0                    # dinamo, fili delle luci e del riscaldamento, telegrafo [F MM]
+benzina_l = 560.0                         # 123 galloni [F MM]
+olio_l = 25.0                             # per motore: 11 galloni in due [F MM]
+acqua_l = 29.5                            # per motore: 13 galloni in due [F MM]
+bombe = 0.0
+
+[limiti]
+rottura_g = 4.0                           # [S]
+rottura_g_negativi = 2.0                  # [S]
+picchiata_rottura_kmh = 240.0             # [S]
+
+[leve]                                    # volante per gli alettoni: di lato buono, l'equilibratore cattivo e nervoso [F MM, H]
+sforzo = [0.62, 0.80, 0.80]
+prontezza = 0.15                          # [S]
+
+[profilo]                                 # simile al R.A.F. 14, un poco più arcuato [F MM]
+pendenza = 5.4
+alfa0 = -4.4
+cl_max = 1.36                             # stallo a 91 km/h con 3.635 kg [C]
+cl_min = -0.80
+cd0 = 0.014
+cm0 = -0.080
+
+[ala_superiore]
+semiapertura = 9.20                       # [F H]: 18,40 col corno dell'alettone
+corda = 2.24                              # 2,37 in mezzo, 2,06 all'estremità [F D]
+piena = 0.902                             # con questo tornano i 67,9 m² [F MM]
+semicentro = 2.40
+interno_y = 4.42                          # due campate oltre il motore [M]
+montante_y = 7.60
+x_attacco = 0.88
+z = 2.08
+diedro = 0.0                              # [F MM]
+freccia = 3.0                             # [F MM]
+freccia_da = 2.40
+incidenza = 3.5                           # 4° al motore, 3½ al secondo montante, 2½ all'ultimo [F MM]
+longheroni = [0.12, 0.62]                 # [M]
+alettoni = true                           # solo sopra [F MM]
+inizio_alettone = 5.74                    # lungo 3,46 [F D]
+corda_alettone = 0.24
+passo_centine = 0.31                      # 300-325 mm [F MM]
+punta_aeg = true                          # bordo d'attacco a grande raggio, e il corno di compenso che sporge
+
+[ala_inferiore]
+semiapertura = 8.70                       # [F H]: 17,40
+corda = 2.24
+semicentro = 2.40                         # i motori stanno alla fine del piano centrale [F MM]
+interno_y = 4.42
+montante_y = 7.42
+x_attacco = 0.98                          # l'ala bassa sta dieci centimetri più avanti [F MM]
+z = -0.46
+diedro = 2.75                             # [F MM]
+freccia = 4.0                             # [F MM]
+freccia_da = 2.40
+incidenza = 3.5
+longheroni = [0.12, 0.62]
+passo_centine = 0.31
+punta_aeg = true
+
+[coda]
+x_stabilizzatore = -5.56                  # [M]
+z_stabilizzatore = 0.46
+semiapertura = 2.08                       # coi corni [M]
+corda_stabilizzatore = 1.43               # [F D]
+corda_equilibratore = 0.70                # [F D]
+piena = 0.68                              # 3,16 m² di piano e 2,90 di equilibratori [F MM]
+incidenza = 0.0
+corno = 0.50                              # [F D]
+x_deriva = -5.95
+z_deriva = 0.16
+altezza = 2.38                            # [F D]
+corda_deriva = 0.90
+corda_timone = 0.76                       # 1,93 m² [F MM]
+piena_deriva = 0.50                       # 1,07 m² [F MM]
+
+[fusoliera]
+stile = "aeg"
+x_muso = 2.45
+x_abitacolo = 0.50
+x_osservatore = 1.52                      # nella torretta di prua [M]
+z_osservatore = 0.60
+y_pilota = 0.33                           # a sinistra; a destra il sedile pieghevole dell'aiuto [F MM]
+z_pilota = 0.24
+x_posteriore = -0.62
+x_coda = -3.95
+x_fine = -6.45
+semilarghezza = 0.715                     # [F D]
+semialtezza = 0.655
+resistenza_perforata = 0.90               # tubo e tela
+sezioni = [                               # x, mezza larghezza, dorso, ventre, squadratura [M]
+  [2.45, 0.03, 0.27, 0.20, 2.2],
+  [2.42, 0.15, 0.41, 0.05, 2.3],
+  [2.35, 0.26, 0.50, -0.08, 2.5],
+  [2.20, 0.38, 0.58, -0.24, 2.8],
+  [1.95, 0.51, 0.62, -0.37, 3.2],
+  [1.60, 0.61, 0.64, -0.48, 4.0],
+  [1.20, 0.68, 0.65, -0.57, 5.5],
+  [0.80, 0.71, 0.655, -0.64, 8.0],
+  [0.40, 0.715, 0.67, -0.67, 9.0],
+  [-0.60, 0.71, 0.67, -0.67, 9.0],
+  [-1.00, 0.69, 0.72, -0.66, 8.0],
+  [-2.05, 0.64, 0.77, -0.61, 7.0],
+  [-2.60, 0.60, 0.74, -0.55, 7.0],
+  [-3.95, 0.45, 0.67, -0.37, 8.0],
+  [-4.80, 0.33, 0.62, -0.24, 9.0],
+  [-5.80, 0.17, 0.57, -0.08, 9.0],
+  [-6.45, 0.05, 0.52, 0.08, 6.0],
+]
+
+[[uomini]]                                # il mitragliere di poppa, dietro le ali [F MM]
+posto = 2
+x = -1.42
+y = 0.0
+z = 0.36
+kg = 82.0
+
+[carrello]
+x = 0.35                                  # [M]
+z_asse = -1.22
+semicarreggiata = 0.555                   # 1,11 fra le due ruote di una coppia [F D]
+y = 1.925                                 # 4,96 fra le ruote di fuori [F D]
+raggio_ruota = 0.405                      # 810 × 150 [F D, MM]
+corsa = 0.13
+discesa_rottura = 3.4                     # [S]: robusto, atterra a 120 all'ora e si ferma in fretta [F MM]
+z_pattino = -0.24
+x_pattino = -6.35
+
+[motore]                                  # due uguali
+tipo = "in_linea"
+nome = "Mercedes D.IVa"
+cilindri = 6
+cavalli = 260.0                           # l'uno [F]
+giri = 1400.0
+inerzia = 9.0                             # [S]
+x = 0.06
+raggio = 0.36
+lungo = 0.90
+diametro_elica = 3.14                     # [F D, MM]
+rende = 0.665                              # [S], perché la salita e la tangenza siano quelle storiche
+stallo = 0.25
+consumo_kg_h = 62.0                       # tre ore e un quarto a pieno gas [F H, C]
+olio_kg_h = 3.0
+
+[[gruppi]]
+nome = "sinistro"
+x = 0.06
+y = 2.375                                 # 4,75 fra gli alberi [F D]
+z = 0.43                                  # [M]
+radiatore = [0.93, 2.375, 1.12, 0.055, 0.235, 0.35]      # frontale, in due metà, alto 0,70 [F MM]
+olio = [-0.45, 2.10, 0.30]                # dalla parte della fusoliera, con la finestrella che il pilota vede [F MM]
+
+[[gruppi]]
+nome = "destro"
+x = 0.06
+y = -2.375
+z = 0.43
+contrario = true                          # le due eliche girano in versi opposti [F MM]
+radiatore = [0.93, -2.375, 1.12, 0.055, 0.235, 0.35]
+olio = [-0.45, -2.10, 0.30]
+
+[persiane]                                # due per radiatore, coi loro comandi [F MM]
+caldo = 0.0060                            # [S]
+fermo = 0.08                              # [S]
+fredda = 0.12                             # [S]
+
+[[serbatoi]]                              # due da 270 litri sotto i sedili [F MM]
+nome = "serbatoio sinistro"
+x = -0.02
+y = 0.33
+z = -0.42
+sx = 0.48
+sy = 0.31
+sz = 0.22
+parte = 0.42
+pressione = true
+
+[[serbatoi]]
+nome = "serbatoio destro"
+x = -0.02
+y = -0.33
+z = -0.42
+sx = 0.48
+sy = 0.31
+sz = 0.22
+parte = 0.42
+pressione = true
+
+[[serbatoi]]                              # i due a caduta, da 45 litri, nell'ala alta: servono ad avviare [F MM]
+nome = "serbatoio di caduta sinistro"
+x = 0.30
+y = 0.16
+z = 2.12
+sx = 0.42
+sy = 0.15
+sz = 0.10
+parte = 0.08
+nell_ala = true
+
+[[serbatoi]]
+nome = "serbatoio di caduta destro"
+x = 0.30
+y = -0.16
+z = 2.12
+sx = 0.42
+sy = 0.15
+sz = 0.10
+parte = 0.08
+nell_ala = true
+
+[bombe]                                   # sei da 50 kg: due per ala e due sotto la pancia [F MM, H]
+nome = "sei mine da 50 kg"
+quante = 6
+kg = 50.0
+tipo = "mina"
+esplosivo = 0.46                          # 23 kg [S]
+x = 0.25
+y = 0.0
+z = -0.74
+resistenza = 0.10
+
+[[carichi]]                               # il carico chiesto in alternativa, per i campi d'aviazione [F H]
+nome = "venticinque da 12,5 kg"
+bombe = [[25, 12.5, "schegge", 0.12]]
+
+[[carichi]]
+nome = "dodici da 12,5 e tre da 50 kg"
+bombe = [[12, 12.5, "schegge", 0.12], [3, 50.0, "mina", 0.46]]
+
+[[carichi]]                               # le bombe da 100 si vedono in una foto della squadriglia 22 [F H]
+nome = "tre da 100 kg"
+bombe = [[3, 100.0, "mina", 0.60]]
+
+[faretti]                                 # due fari d'atterraggio nel ventre del muso [F H, foto]
+x = 2.05
+y = 0.20
+z = -0.30
+forza = 60.0
+cono = 0.30
+in_giu = 0.16
+
+[[armi]]
+nome = "Parabellum di prua"
+colpi = 750                               # tre tamburi [S]
+cadenza = 650.0
+v0 = 870.0
+massa_g = 10.0
+calibro_mm = 7.92
+gelo = [-12, -34]
+x = 1.61
+y = 0.0
+z = 0.92
+mobile = true
+posto = 1
+cerchio = 0.40
+caricatore = 250
+cartucce = ["ordinaria", "ordinaria", "perforante", "ordinaria", "tracciante"]
+
+[[armi]]
+nome = "Parabellum di poppa"
+colpi = 750
+cadenza = 650.0
+v0 = 870.0
+massa_g = 10.0
+calibro_mm = 7.92
+gelo = [-12, -34]
+x = -1.48
+y = 0.0
+z = 1.02
+mobile = true
+posto = 2
+cerchio = 0.52                            # una rotaia a U lungo tre lati del posto [F MM]
+caricatore = 250
+cartucce = ["ordinaria", "ordinaria", "perforante", "ordinaria", "tracciante"]
+
+[aspetto]
+livrea = "aeg_nuvole"

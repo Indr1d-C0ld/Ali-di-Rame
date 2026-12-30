@@ -145,7 +145,7 @@ Frontflieger conferma il servizio in Italia di tutte e sette, senza date né cam
 | Comandante | Hempel, prigioniero il 4 settembre 1917; poi Rittm. Eduard Ziegler († 20 aprile 1918, dopo un volo su Amiens) | [F FF-bogohl4]; che Ziegler comandasse in Italia è [C] |
 | Bosta 20 | Friedrich von Campe, senza date | [F FF] |
 | Partenza | dopo l'inverno e prima del 19 aprile 1918 | [C] |
-| Aerei | AEG G.IV: 1110/16 e 1114/16 catturati qui | [F FM-AEG] |
+| Aerei | AEG G.IV: 1110/16 e 1114/16 catturati qui. L'aereo è nel gioco dalla 2.10 ([dossier 59](59_aeg_g4.md)) | [F FM-AEG] |
 | | anche DFW C.V: Kurt Weil, pilota della Kasta 21 in Italia, volava il C.V(Av) 3876/17 | [F-d AE-24985] |
 
 **Hermann Köhl su Padova.** Lo dice una fonte raccolta dal motore di ricerca, senza data. Altre pagine lo danno nel Kagohl 4 in Fiandra e poi alla testa del Bogohl 7: non usarlo per una missione datata.

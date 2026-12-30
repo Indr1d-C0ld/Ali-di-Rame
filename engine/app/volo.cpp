@@ -90,7 +90,7 @@ void Volo::ricomincia(int aereo, bool campo) {
 
 void Volo::comincia() {
     const V3 f = z_->corpi[0].q.ruota({1, 0, 0});
-    camera_ = V3{f.x, f.y, 0} * -11.5 + V3{0, 0, 2.8};
+    camera_ = (V3{f.x, f.y, 0} * -11.5 + V3{0, 0, 2.8}) * largo();
     lento_ = aiutato_ = false, stallo_t_ = 0, istruttore_ = {};
     regola_il_mio();
     bx_ = by_ = bz_ = 0, corsa_ = 1, annuncio_t_ = 0, gin_ = {}, lavagna_ = false, dito_ = 1;
@@ -814,7 +814,7 @@ void Volo::avanza(double dt, const Tasti& t) {
     const double fumo = liscio(0.08, 0.30, v.fuoco_massimo());          // chi brucia lascia una coda di fumo: la camera si sposta di lato, fuori dalla scia
     const V3 fianco = vett(V3{0, 0, 1}, piano), meta = vista_ == 1 ? fianco * -10.0 + V3{0, 0, 1.2} : piano * (-11.5 + 6.5 * fumo) + fianco * (-9.5 * fumo) + V3{0, 0, 2.8 + 0.8 * fumo};
     prima_q_ = v.q;
-    camera_ += (meta - camera_) * std::min(1.0, dt * 3.2);
+    camera_ += (meta * largo() - camera_) * std::min(1.0, dt * 3.2);
     gas_ = std::abs(t.manetta) > 0.05 || std::abs(manetta_ - gas_prima) > 0.002 ? 1.0 : std::max(0.0, gas_ - dt * 1.6);
     gira_la_testa(dt, t);
     if (lavagna_ && (lavagna_t_ -= dt / corsa_) <= 0) lavagna_ = false;
@@ -840,6 +840,8 @@ void Volo::gira_la_testa(double dt, const Tasti& t) {
     const double k = std::min(1.0, dt * collo_ / (1 + 0.28 * std::max(0.0, std::abs(v.carico) - 1.5)));
     testa_x_ += (x - testa_x_) * k, testa_y_ += (y - testa_y_) * k;
 }
+
+double Volo::largo() const { return z_->corpi[0].scheda().grande() ? 1.65 : 1.0; }      // un plurimotore è largo venti metri: da dieci la camera starebbe dentro le ali
 
 Volo::Sguardo Volo::sguardo(bool con_lente) const {
     const auto& v = z_->corpi[0];

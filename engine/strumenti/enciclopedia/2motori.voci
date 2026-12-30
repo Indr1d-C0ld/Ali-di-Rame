@@ -174,6 +174,30 @@ Motore tedesco, montato su molti biposto degli Imperi centrali. Quattro valvole 
 # Sul Brandenburg
 La fonte principale gli dà 210 cavalli nella serie 169, un'altra 220: il simulatore usa 220. L'acqua passa per un radiatore a blocco montato sopra il motore, in piena aria: raffredda bene, si vede da lontano, e un colpo lì vuota tutto in fretta.
 
+@@ mercedes_d4a | Mercedes D.IVa | SEI CILINDRI IN LINEA, QUATTRO VALVOLE | Motori | 44
+D: Cilindri | 6, in linea | F
+D: Alesaggio e corsa | 160 × 180 mm | F
+D: Cilindrata | 21,7 litri | F
+D: Potenza | 260 CV; 252 al banco inglese, a 1.400 giri | F
+D: Compressione | 4,94 : 1 | F
+D: Peso a secco | 498 kg | F
+D: Acqua, per motore | 29,5 litri | F
+D: Elica dell'AEG | due pale da 3,14 m, noce e mogano | F
+V: aereo | aeg_g4 | motore | Il Mercedes sull'AEG. A destra lo scarico, a sinistra il condotto d'aspirazione, davanti il radiatore alto.
+V: aereo | aeg_g4 | moto | Due motori insieme, al minimo e poi su di giri. Invio per ingrandire e sentirli.
+R: aeg_g4 mercedes_d3 benz_bz4 isotta_v4b liquidi elica suono
+F: merw aeg
+# 
+Prese il posto del D.IV, un otto cilindri in fila con l'albero troppo lungo, che si rompeva. Tolti due cilindri e allargati gli altri, il motore diventò affidabile. Lo montarono i grandi bombardieri tedeschi, dai Gotha agli Staaken.
+# Quattro valvole
+Ogni cilindro ne ha quattro, due che fanno entrare e due che fanno uscire, mosse da un solo albero in testa.
+# Il carburatore in fondo
+Per tenerlo stretto misero il carburatore dietro, e di lì la miscela corre ai cilindri in un tubo lungo. I primi e gli ultimi non ne ricevono la stessa quantità.
+# Uno al contrario dell'altro
+Ne facevano due versioni, una lo specchio dell'altra. Sull'AEG c'è una elica per verso: dando gas a tutt'e due, l'aereo non tira da nessuna parte.
+# Un termometro per due
+Nell'AEG l'acqua dei due motori si legge su un solo termometro elettrico, con un commutatore. L'ago mostra un motore alla volta: l'altro, intanto, può bollire.
+
 @@ hiero_230 | Hiero da 230 cavalli | SEI CILINDRI IN LINEA, AUSTRO-UNGARICO | Motori | 42
 D: Cilindri | 6 in linea | F
 D: Potenza | 230 CV a 1.650 giri | F

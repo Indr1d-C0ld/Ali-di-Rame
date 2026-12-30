@@ -137,7 +137,9 @@ int main(int n, char** a) {
     Velivolo v = Velivolo::costruisci(apri(aereo), 3);
     const Modello m = Modello::costruisci(v);
     v.pos = {0, 0, 1800}, v.q = Quat::assetto(0.0, 0.04, 0.0), v.motore.giri = 0;
+    for (auto& g : v.altri) g.motore.giri = 0;          // eliche ferme anche sui plurimotori
     V3 da{6.0, -6.2, 1801.9};
+    if (v.scheda().grande() && quale == "ritratto") da = {9.0, -9.8, 1803.0};
     if (quale == "sotto") v.q = Quat::assetto(0.15, 0.10, -0.95), da = {4.0, -8.5, 1797.5};
     if (quale == "dietro") da = {-7.0, -4.6, 1802.8};
     if (quale == "muso") da = {3.6, -2.2, 1800.9};
