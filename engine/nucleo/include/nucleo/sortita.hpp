@@ -24,7 +24,7 @@
 namespace kots {
 
 enum class Compito : std::uint8_t { caccia, scorta, pallone, colonna, campo, fotografie, artiglieria, ponte, agente, paracadute, segnali, piccioni, volantini, bombardamento };
-inline constexpr int COMPITI = 14, AEREI_IN_VOLO = 23;
+inline constexpr int COMPITI = 14, AEREI_IN_VOLO = 24;
 inline bool per_le_spie(Compito c) { return c >= Compito::agente && c <= Compito::piccioni; }        // il servizio informazioni
 inline bool al_bersaglio(Compito c) { return c == Compito::ponte || c == Compito::colonna || c == Compito::campo || c == Compito::bombardamento; }      // qualcosa da colpire a terra
 inline bool di_notte(Compito c) { return c == Compito::agente || c == Compito::paracadute || c == Compito::piccioni; }
@@ -35,14 +35,15 @@ const char* casa_di(int aereo);                // il campo del suo reparto
 int arrivo_di(int aereo);                      // da che giorno quel reparto ce l'ha
 int partenza_di(int aereo);                    // l'ultimo giorno che vola qui: i tedeschi tornano in Francia a marzo del 1918
 inline bool in_servizio(int aereo, int giorno) { return giorno >= arrivo_di(aereo) && giorno <= partenza_di(aereo); }
-inline bool aereo_nostro(int a) { return a == 0 || a == 2 || a == 4 || a == 8 || a == 10 || a == 12 || a == 14 || a == 15 || a == 16 || a == 17 || a == 20 || a == 21 || a == 22; }
-inline bool aereo_biposto(int a) { return (a >= 2 && a <= 5) || a == 7 || a == 11 || a == 15 || a == 16 || a == 19 || a == 20 || a == 21; }      // ha qualcuno oltre al pilota
+inline bool aereo_nostro(int a) { return a == 0 || a == 2 || a == 4 || a == 8 || a == 10 || a == 12 || a == 14 || a == 15 || a == 16 || a == 17 || a == 20 || a == 21 || a == 22 || a == 23; }
+inline bool aereo_biposto(int a) { return (a >= 2 && a <= 5) || a == 7 || a == 11 || a == 15 || a == 16 || a == 19 || a == 20 || a == 21 || a == 23; }      // ha qualcuno oltre al pilota
 inline bool aereo_grande(int a) { return a == 4; }       // tre motori e quattro uomini
 inline bool aereo_notturno(int a) { return a == 5; }     // il comando lo manda solo di notte
 const std::vector<SchedaCarico>& carichi_di(int aereo);  // che bombe può portare; vuoto per i caccia
 inline constexpr int SENZA_BOMBE = -1, CARICO_DEL_COMANDO = -2;
 inline constexpr double PRATO_MOLLE = 0.05;      // attrito in più sotto le ruote: da qui in su un biposto lascia a terra le bombe che non gli servono [S]
-inline bool aereo_britannico(int a) { return a == 10 || a == 16; }
+inline bool aereo_britannico(int a) { return a == 10 || a == 16 || a == 23; }
+inline bool aereo_da_caccia(int a) { return !aereo_biposto(a) || a == 23; }      // il Bristol ha due posti, ma lo si vola con l'arma di prua [F, dossier 58]
 inline bool aereo_tedesco(int a) { return a == 18 || a == 19; }
 inline bool aereo_solitario(int a) { return a == 17; }   // un ricognitore lontano a un posto solo: fa le fotografie da sé, e se lo attaccano scappa
 inline bool servono_le_bombe(Compito c) { return c == Compito::bombardamento || c == Compito::ponte || c == Compito::colonna || c == Compito::campo; }
@@ -52,7 +53,7 @@ struct Ordine;
 const char* blindata_di(int giorno);           // la Lancia di quel giorno: due torrette fino a febbraio 1918, poi una
 int blindate_di(const Ordine& o);              // quante autoblindo sulla strada: con la colonna italiana, o alle calcagna di quella austriaca
 inline int biposto_di(bool nostro) { return nostro ? 2 : 3; }     // il ricognitore da scortare, o da cacciare
-inline int gregario_di(int a) { return aereo_biposto(a) ? (aereo_britannico(a) ? 10 : aereo_nostro(a) ? 0 : aereo_tedesco(a) ? 18 : 1) : a; }       // la scorta di un biposto, o un compagno del proprio reparto
+inline int gregario_di(int a) { return !aereo_da_caccia(a) ? (aereo_britannico(a) ? 10 : aereo_nostro(a) ? 0 : aereo_tedesco(a) ? 18 : 1) : a; }       // la scorta di un biposto, o un compagno del proprio reparto
 inline constexpr int DEL_GIORNO = 5;           // il tempo che faceva davvero quel giorno (nucleo/clima.hpp)
 Meteo tempo_numero(int k);                     // 0 sereno, 1 gelo, 2 tramontana, 3 pioggia, 4 afa: sempre quello, per chi vuole scegliere
 int primo_giorno();                            // da quando il fronte è sul Piave, e fino a quando ci resta

@@ -30,7 +30,7 @@ constexpr Tastiera::Riga RIGHE[]{
     {"china", "chinati al foro", "l'osservatore guarda dal pavimento. Nel volo libero accende la contraerea", 2, lettera('c'), 'c'},
     {"un_motore", "una manetta alla volta", "sul trimotore. Dall'osservatore: il moschetto", 3, lettera('y'), 'y'},
     {"motore", "contatto, poi via i tacchi", "si chiamano gli avieri", 3, lettera('i'), 'i'},
-    {"persiane_chiudi", "chiudi le persiane", "sullo SPAD, con l'acqua fredda. Sul Camel: miscela più povera", 3, 63, '('},
+    {"persiane_chiudi", "chiudi le persiane", "su SPAD e Bristol, con l'acqua fredda. Sul Camel: miscela più povera", 3, 63, '('},
     {"persiane_apri", "apri le persiane", "con l'acqua calda. Sul Camel: miscela più ricca", 3, 64, ')'},
     {"serbatoio", "via il serbatoio", "due volte di fila. Sullo SPAD la pancia si butta, se brucia", 3, 65, '&'},
     {"lampada", "lampada sugli strumenti", "di notte: accesa si leggono, spenta si vede meglio fuori", 3, lettera('u'), 'u'},

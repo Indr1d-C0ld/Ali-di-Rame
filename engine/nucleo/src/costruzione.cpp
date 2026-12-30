@@ -43,7 +43,7 @@ struct Costruttore {
         fus = tronco("fusoliera anteriore", -1, f.x_muso, f.x_abitacolo, w, h, 0.0, 0.34 * m + s.masse.castello + 0.3 * s.masse.cavi, 0.07);
         abit = tronco("abitacolo", fus, f.x_abitacolo, f.x_posteriore, w, h, 0.0, 0.26 * m + s.masse.comandi + s.masse.equipaggiamento, 0.05);
         struct { double w, h, z; } dietro{w * 0.78, h * 0.80, 0.02}, fondo{w * 0.42, h * 0.50, 0.05};
-        if (f.stile == "ufag" || f.stile == "spad" || f.stile == "phonix" || f.stile == "phonix_c" || f.stile == "camel" || f.stile == "nieuport" || f.stile == "pomilio" || f.stile == "re8" || f.stile == "sva" || f.stile == "dfw" || f.stile == "sia")         // il dorso è dritto e il ventre sale: la coda sta tutta sopra l'asse, e a terra non deve toccare
+        if (f.stile == "ufag" || f.stile == "spad" || f.stile == "phonix" || f.stile == "phonix_c" || f.stile == "camel" || f.stile == "nieuport" || f.stile == "pomilio" || f.stile == "re8" || f.stile == "bristol" || f.stile == "sva" || f.stile == "dfw" || f.stile == "sia")         // il dorso è dritto e il ventre sale: la coda sta tutta sopra l'asse, e a terra non deve toccare
             for (auto* q : {&dietro, &fondo}) {
                 const double x = q == &dietro ? 0.5 * (f.x_posteriore + f.x_coda) : 0.5 * (f.x_coda + f.x_fine);
                 for (std::size_t i = 1; i < f.sezioni.size(); ++i)

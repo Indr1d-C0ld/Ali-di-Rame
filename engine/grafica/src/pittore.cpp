@@ -80,7 +80,7 @@ Tinta mimetica_oeffag(double x, double y) {   // pennellate a ricciolo, una sull
 
 bool bocca(const Scheda& s, V3 P) { return P.z > (s.doppia() && P.x < (s.grande() ? -0.9 : 0.0) ? 0.08 : 0.30) && std::abs(P.y) < 1.2 && apertura(s, P.x, P.y) < 1; }
 
-enum class Livrea : std::uint8_t { hanriot, oeffag, saml, brandenburg, brandenburg_notte, caproni, caproni_notte, aviatik, ufag, spad, phonix, camel, phonix_c, spad_91, phonix_due, nieuport, nieuport27, pomilio, re8, sva, albatros5, dfw, sia, sp3 };
+enum class Livrea : std::uint8_t { hanriot, oeffag, saml, brandenburg, brandenburg_notte, caproni, caproni_notte, aviatik, ufag, spad, phonix, camel, phonix_c, spad_91, phonix_due, nieuport, nieuport27, pomilio, re8, sva, albatros5, dfw, sia, sp3, bristol };
 Livrea livrea_di(const Scheda& s) {
     if (s.livrea == "oeffag_153") return Livrea::oeffag;
     if (s.livrea == "albatros_d5") return Livrea::albatros5;
@@ -96,6 +96,7 @@ Livrea livrea_di(const Scheda& s) {
     if (s.livrea == "pomilio_23") return Livrea::pomilio;
     if (s.livrea == "sva_87") return Livrea::sva;
     if (s.livrea == "re8_34") return Livrea::re8;
+    if (s.livrea == "bristol_139") return Livrea::bristol;
     if (s.livrea == "nieuport_77") return Livrea::nieuport;
     if (s.livrea == "nieuport_79") return Livrea::nieuport27;
     if (s.livrea == "spad_91") return Livrea::spad_91;
@@ -1755,6 +1756,7 @@ bool tinta_pomilio(const Pezza& q, const Scheda& s, Tinta& t) {
 #include "tinta_sia.inc"
 #include "tinta_sp3.inc"
 #include "tinta_nieuport27.inc"
+#include "tinta_bristol.inc"
 
 Tinta tinta(const Pezza& q, const Scheda& s, Livrea come) {
     const V3& P = q.P;
@@ -1787,15 +1789,15 @@ Tinta tinta(const Pezza& q, const Scheda& s, Livrea come) {
         if (tinta_pomilio(q, s, t)) return t;
     } else if (come == Livrea::sva) {
         if (tinta_sva(q, s, t)) return t;
-    } else if (come == Livrea::camel || come == Livrea::re8) {
-        if (come == Livrea::re8 ? tinta_re8(q, s, t) : tinta_camel(q, s, t)) {
+    } else if (come == Livrea::camel || come == Livrea::re8 || come == Livrea::bristol) {
+        if (come == Livrea::re8 ? tinta_re8(q, s, t) : come == Livrea::bristol ? tinta_bristol(q, s, t) : tinta_camel(q, s, t)) {
             if (t.r.base == OCRA.base && t.alb < -0.15) t.scala = 0.56, t.alb = -0.04 + (t.alb + 0.38) / 0.56;      // una vernice scura rende meno luce, non ne toglie una quota fissa: così in ombra si leggono ancora centine e cuciture
             return t;
         }
     } else if (come >= Livrea::caproni) {
         if (tinta_caproni(q, s, come == Livrea::caproni_notte, t)) return t;
     } else if (come >= Livrea::saml && tinta_biposto(q, s, come == Livrea::saml, come == Livrea::brandenburg_notte, t)) return t;
-    const bool macchi = come == Livrea::hanriot || come == Livrea::saml || come == Livrea::spad || come == Livrea::spad_91 || come == Livrea::camel || come == Livrea::nieuport || come == Livrea::nieuport27 || come == Livrea::pomilio || come == Livrea::re8 || come == Livrea::sva || come == Livrea::sia;
+    const bool macchi = come == Livrea::hanriot || come == Livrea::saml || come == Livrea::spad || come == Livrea::spad_91 || come == Livrea::camel || come == Livrea::nieuport || come == Livrea::nieuport27 || come == Livrea::pomilio || come == Livrea::re8 || come == Livrea::bristol || come == Livrea::sva || come == Livrea::sia;
     auto tela_ = [&](double y, bool sotto) {   // centine sotto la tela
         const double f = std::remainder(y, 0.32), passo_ = 0.32;
         if (q.mpp < 0.055) {
@@ -2080,7 +2082,7 @@ void Pittore::aereo(const Velivolo& v, const Modello& m, const std::vector<int>&
     if (come == Livrea::nieuport27 && segno == Insegna::lupa && mio.c_e && mio.emblema >= 0) segno = Insegna::senza;      // il segno di chi vola va dov'era la lupa
     if (come == Livrea::spad_91 && segno == Insegna::niente) segno = mio.c_e && mio.emblema >= 0 ? Insegna::niente : Insegna::grifone;      // la livrea del XIII è quella della 91ª, col suo grifone
     const int tipo = come == Livrea::hanriot ? 0 : come == Livrea::oeffag ? 1 : come == Livrea::aviatik ? 6 : come == Livrea::spad ? 8 : come == Livrea::spad_91 ? 12 : come == Livrea::phonix ? 9 : come == Livrea::phonix_due ? 13 : come == Livrea::camel ? 10 : come == Livrea::nieuport ? 14 : come == Livrea::nieuport27 ? 22 : come == Livrea::sva ? 17 : come == Livrea::albatros5 ? 18 : come == Livrea::dfw ? 19 : -1;
-    const bool macchi = come == Livrea::hanriot || come == Livrea::saml || come == Livrea::spad || come == Livrea::spad_91 || come == Livrea::camel || come == Livrea::nieuport || come == Livrea::nieuport27 || come == Livrea::pomilio || come == Livrea::re8 || come == Livrea::sva || come == Livrea::sia;
+    const bool macchi = come == Livrea::hanriot || come == Livrea::saml || come == Livrea::spad || come == Livrea::spad_91 || come == Livrea::camel || come == Livrea::nieuport || come == Livrea::nieuport27 || come == Livrea::pomilio || come == Livrea::re8 || come == Livrea::bristol || come == Livrea::sva || come == Livrea::sia;
     // posizioni mosse: superfici mobili, elica, stella dei cilindri
     static thread_local std::vector<Vertice> w;
     static thread_local std::vector<bool> fatto;

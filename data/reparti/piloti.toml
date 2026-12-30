@@ -7,6 +7,7 @@
 # storia, quarto campo (facoltativo): che cosa si scrive col destino aperto, quando il perché vero può non essere successo
 #   mira, guida, coraggio (quanto va a cercarsela), prudenza (quando molla), disciplina (resta in formazione), occhi, comando
 # reparto: [data, sigla]. grado: [data, grado]
+# osservatore = true: non pilota. numero: chi entra nell'albo dopo la 2.8.0 ne porta uno suo, da 9001 in su, così le carriere già cominciate non cambiano
 
 [[pilota]]
 nome = "Francesco Baracca"
@@ -707,6 +708,34 @@ storia = [["1918-09-28", "congedo", "Torna in Inghilterra."]]
 pittura = "barker"
 nota = "Molto preciso nel tiro, pilota non eccelso. Disobbedisce, cura i novellini, divide le vittorie."
 maniera = { sole = 0.9, vicino = 0.6 }
+[[pilota]]
+nome = "Walter Simon"
+numero = 9001
+parte = "gb"
+nato = "1890-09-14"
+incerto = true
+dove = "New Orleans"
+reparto = [["1918-07-03", "139"]]
+grado = [["1918-07-03", "Lieutenant"]]
+vittorie = 0
+totale = 8
+storia = [["1918-07-30", "ferito", "Con Smith ne abbatte cinque in cinque minuti, contro sedici, e riporta il Bristol a Villaverla.", "Ferito in volo."]]
+nota = "Americano. Per l'anno di nascita le fonti dicono 1886 o 1890."
+[[pilota]]
+nome = "William Watson Smith"
+numero = 9002
+osservatore = true
+parte = "gb"
+nato = "1892-01-01"
+incerto = true
+dove = "Boharm, Scozia"
+arma = "Gordon Highlanders"
+reparto = [["1918-07-03", "139"]]
+grado = [["1918-07-03", "2nd Lieutenant"]]
+vittorie = 0
+totale = 8
+storia = [["1918-07-30", "ferito", "Con Simon affronta sedici aerei: cinque cadono in cinque minuti, e lui torna ferito.", "Ferito in volo."]]
+nota = "Osservatore di Simon."
 [[pilota]]
 nome = "Clifford McEwen"
 parte = "gb"

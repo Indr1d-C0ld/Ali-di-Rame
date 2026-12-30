@@ -478,7 +478,7 @@ std::vector<Scenario::Guasto> Scenario::guasti() const {
     if (!da_terra && (fuori(p) || p.z - quota_vera(p.x, p.y) < 150)) dice(true, "chi gioca comincia fuori dalla carta, o troppo basso");
     if (carico != SENZA_BOMBE && (carico < 0 || carico >= static_cast<int>(carichi_di(aereo).size()))) dice(true, "quel carico di bombe non è del vostro aereo");
     if (razzi && !Scheda::carica(std::string(KOTS_DATI "/aerei/") + file_di(aereo) + ".toml").razzi.quanti) dice(false, "il vostro aereo non porta razzi: si parte senza");
-    if (compagni && aereo_biposto(aereo)) dice(false, "chi vola un biposto è da solo: i compagni restano a terra");
+    if (compagni && !aereo_da_caccia(aereo)) dice(false, "chi vola un biposto è da solo: i compagni restano a terra");
     if (scopi.empty()) dice(true, "manca uno scopo: senza, non si sa quando è riuscita");
     else if (std::all_of(scopi.begin(), scopi.end(), [](const Scopo& s) { return s.facoltativo; })) dice(true, "gli scopi sono tutti facoltativi: almeno uno dev'essere necessario");
     int in_aria = 1 + compagni, nemici = 0;
@@ -578,7 +578,7 @@ Ordine Scenario::ordine(std::uint64_t seme) const {
     if (o.tappe.empty()) o.tappe.push_back({V3{dove.x, dove.y, std::max(600.0, dove.z)}, o.luogo});
     o.meta = o.meta_b = o.tappe.back().p, o.meta.z = o.meta_b.z = 0;
     o.allestimento.razzi = razzi ? 8 : 0;
-    if (compagni && !aereo_biposto(aereo)) o.pattuglia.posto = Pattuglia::Posto::capo, o.pattuglia.altri = compagni;
+    if (compagni && aereo_da_caccia(aereo)) o.pattuglia.posto = Pattuglia::Posto::capo, o.pattuglia.altri = compagni;
     o.scenario = std::make_shared<const Scenario>(*this);
     return o;
 }

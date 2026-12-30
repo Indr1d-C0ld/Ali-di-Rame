@@ -126,6 +126,7 @@ const std::vector<Obiettivo>& Obiettivi::tutti() {
         {"a20", "Con le ali ancora attaccate", "Tornate a casa col SIA 7B. Più di un equipaggio le vide andar via tutte insieme.", 3, "casa20", 1, I::aereo, 1, 20},
         {"a21", "Siamo perduti", "Tornate a casa con l'SP.3: si racconta che la sigla la leggessero così, perché alle spalle non si vedeva niente.", 3, "casa21", 1, I::aereo, 1, 21},
         {"a22", "L'asso di bastoni", "Tornate a casa col Nieuport 27.", 3, "casa22", 1, I::aereo, 0, 22},
+        {"a23", "Cinque in cinque minuti", "Tornate a casa col Bristol F.2b. Il 30 luglio 1918 Simon e Smith tornarono dopo averne affrontati sedici.", 3, "casa23", 1, I::aereo, 1, 23},
         {"tutti_gli_aerei", "Collaudatore", "Tornate a casa con tutti gli aerei del gioco.", 3, "aerei", AEREI_IN_VOLO, I::tenda, 2},
         // --- la pellaccia
         {"senza_motore", "Aliante", "Posatevi interi dopo almeno trenta secondi a motore spento.", 4, "planate", 1, I::elica_ferma, 1},

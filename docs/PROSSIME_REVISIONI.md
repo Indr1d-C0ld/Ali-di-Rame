@@ -1,12 +1,12 @@
 # Inventario per le prossime revisioni
 
-27 dicembre 2026. Scritto dopo la versione 1.0.0, aggiornato con la 2.8.0. Raccoglie i «che cosa manca» dei [dossier](ricerca/) e quello che non abbiamo potuto provare.
+27 dicembre 2026. Scritto dopo la versione 1.0.0, aggiornato con la 2.9.0. Raccoglie i «che cosa manca» dei [dossier](ricerca/) e quello che non abbiamo potuto provare.
 
 **Tipo**: *provare* (c'è già, va controllato dal vero), *studiare* (servono fonti o una scelta), *fare*, *migliorare*. **Peso** (alto, medio, basso) è quanto cambia per chi gioca. **Fatica** (piccola, media, grande) è un giudizio, senza tempi.
 
 ## 1. Da provare dal vero
 
-Il gioco si controlla da solo con 585 prove, ma senza finestra, senza altoparlanti e senza apparecchi.
+Il gioco si controlla da solo con 592 prove, ma senza finestra, senza altoparlanti e senza apparecchi.
 
 | Che cosa | Peso | Fatica | Che cosa guardare |
 |---|---|---|---|
@@ -52,11 +52,11 @@ Il gioco si controlla da solo con 585 prove, ma senza finestra, senza altoparlan
 
 ## 4. Aerei e reparti
 
-Al Bristol F.2b e agli AEG del fronte manca ancora il modello: volano nell'albo, non nel cielo. Ordine di lavoro dal [dossier 29](ricerca/29_mezzi_mancanti.md), senza ciò che è già fatto.
+Agli AEG del fronte manca ancora il modello: volano nell'albo, non nel cielo. Ordine di lavoro dal [dossier 29](ricerca/29_mezzi_mancanti.md), senza ciò che è già fatto.
 
 | Che cosa | Peso | Fatica | Perché |
 |---|---|---|---|
-| Bristol F.2b | medio | media | un biposto che attacca |
+| Bristol della Z Flight, prima del 3 luglio 1918 | piccolo | bassa | volavano col 34 Squadron; manca la data d'arrivo ([dossier 58](ricerca/58_bristol_f2b.md)) |
 | Nieuport 27 anche ad altre squadriglie (74ª, 75ª, 81ª, 83ª) e ai francesi | medio | media | oggi ce l'ha solo la 79ª; date e insegne nel [dossier 57](ricerca/57_nieuport27.md) |
 | Voisin | medio | media | l'aereo vero degli informatori: oggi lo sostituisce il SAML |
 | Macchi M.5 e reparti di marina | medio | grande | un mestiere nuovo, ma chiede acqua e laguna |

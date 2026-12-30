@@ -1,6 +1,6 @@
 # Per cominciare
 
-**Ali di Rame** è un simulatore di volo sul fronte italiano, dal novembre 1917 al novembre 1918. Si volano ventitré aerei, da soli o in pattuglia, dentro una guerra che va avanti anche quando non ci siete.
+**Ali di Rame** è un simulatore di volo sul fronte italiano, dal novembre 1917 al novembre 1918. Si volano ventiquattro aerei, da soli o in pattuglia, dentro una guerra che va avanti anche quando non ci siete.
 
 Ogni aereo è fatto di pezzi. Lo stesso pezzo pesa, porta, si colpisce, brucia e si stacca. Per questo un danno non toglie punti: cambia il modo in cui l'aereo vola.
 
@@ -87,7 +87,7 @@ Le note sotto il modulo spiegano il compito. Se una frase in rosso dice che lo c
 
 | Tasto | Pagina |
 |---|---|
-| `F1` | l'enciclopedia: 149 voci, con figure girate dal motore del gioco e fotografie d'archivio |
+| `F1` | l'enciclopedia: 151 voci, con figure girate dal motore del gioco e fotografie d'archivio |
 | `F2` | joystick e gamepad |
 | `F3` | i duelli storici e la sfida libera |
 | `F4` | l'albo: piloti, reparti, classifica, cronaca, bollettini, comandi |
@@ -259,7 +259,7 @@ Senza una ruota, tenete su quell'ala finché c'è velocità. Senza carrello la p
 
 ![Il serbatoio scoppia in volo, e i rottami dopo l'urto](scoppio.png,schianto.png)
 
-# I ventitré aerei
+# I ventiquattro aerei
 
 I numeri delle schede sono quelli da cui parte il gioco, e vengono dai suoi file di dati. Velocità e salita storiche hanno una fonte; molti limiti di rottura sono stime. I commenti in `data/aerei/` dicono quali.
 
@@ -335,6 +335,12 @@ Il biposto degli inglesi. Lento, stabile, ostinato; il motore è ad aria e non h
 **Tenete velocità in finale**: sotto i cento all'ora cade. I serbatoi stanno contro il motore: prima di un atterraggio di fortuna chiudete il contatto.
 La Lewis dell'osservatore gira tutto intorno: è la difesa vera. Può portare due bombe da 112 libbre.
 Ha la corsa di decollo più lunga di tutti: **col prato fradicio si parte senza bombe**, e nei giorni peggiori non si parte.
+
+@aereo bristol_f2b
+Il biposto che attacca, al fronte dal 3 luglio 1918. **Volatelo come un caccia**: si punta il muso e si spara con la Vickers; se qualcuno vi arriva dietro, trova la Lewis dell'osservatore.
+Va a caccia e di scorta, anche alla testa di una sezione, e fa il lavoro dei biposto: fotografie e bombe, dodici Cooper oppure due da 112 libbre.
+È leggero di beccheggio e pigro di rollio. Le virate vogliono piede. Stalla intorno ai settanta all'ora, senza scherzi.
+Tenete l'acqua sotto i novanta gradi con le persiane (`F6` chiude, `F7` apre), e muovetele per tempo. **Atterrate su tre punti e contro vento**: il carrello è stretto.
 
 @aereo sva5
 Un ricognitore con un uomo solo, più veloce di quasi tutti. Lo vola l'87ª da San Pelagio, dal 20 maggio 1918.
@@ -632,7 +638,7 @@ Sono quelli di serie. Restano fissi `Esc`, `Invio`, le cifre, `F1`, `F2`, `F4`, 
 | `C` | dal posto dietro: dall'arma al foro nel pavimento |
 | `Y` | sul Caproni una manetta alla volta; dal posto dietro il moschetto |
 | `F5` | luci d'atterraggio |
-| `F6` `F7` | SPAD: persiane; Camel: miscela |
+| `F6` `F7` | SPAD e Bristol: persiane; Camel: miscela |
 | `F8` due volte | SPAD: via il serbatoio principale |
 | `Backspace` due volte | ci si lancia, dove c'è il paracadute |
 | `U` | lampada sugli strumenti |
@@ -662,7 +668,7 @@ Alcune cose che conviene sapere:
 
 - **Le altezze sono vere**, un punto ogni cento metri, ma contate dalla pianura vicina e non dal mare. Il vento non segue ancora le valli.
 - **I tedeschi** ci sono dal novembre 1917 al marzo 1918: si volano nelle sortite libere e nei duelli, non in carriera. Gli AEG stanno nell'albo, non nel cielo.
-- **Non ci sono tutti gli aerei.** Bristol F.2b e AEG G.IV volano nell'albo, non nel cielo.
+- **Non ci sono tutti gli aerei.** Gli AEG G.IV volano nell'albo, non nel cielo.
 - **La carriera** usa gradi e medaglie documentati; quanto merito serva per averli è una stima. Lo stesso vale per i tempi dell'officina.
 - **Le tavole degli strumenti** di alcuni aerei austro-ungarici sono ricostruite per analogia, dove non abbiamo trovato fotografie.
 - **Missioni e piccoli episodi** delle due campagne sono inventati; date e fatti generali no.

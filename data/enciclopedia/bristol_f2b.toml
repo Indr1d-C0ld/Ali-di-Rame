@@ -1,0 +1,72 @@
+titolo = "Bristol F.2b"
+occhiello = "CACCIA A DUE POSTI"
+capitolo = "Aerei"
+ordine = 33
+scheda = "aerei/bristol_f2b"
+dati = [
+  ["Apertura e lunghezza", "11,96 e 7,87 m", "F"],
+  ["Superficie delle ali", "37,68 m²", "F"],
+  ["Peso a vuoto e carico", "877 e circa 1.270 kg", "F"],
+  ["Motore", "Rolls-Royce Falcon III, 275 CV, ad acqua", "F"],
+  ["Velocità al suolo", "203 km/h", "F"],
+  ["A 3.048 metri", "in 11 min 15 s", "F"],
+  ["Tangenza", "6.096 m", "F"],
+  ["Autonomia", "3 ore", "F"],
+  ["Al fronte italiano", "dalla primavera 1918; 139 Squadron dal 3 luglio", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "bristol_f2b", come = "campo", testo = "Il D8084 «S» del 139 Squadron a Villaverla. Lettera, matricola, strisce e l'omino sul cofano vengono da una fotografia." },
+  { tipo = "aereo", che = "bristol_f2b", come = "volo", testo = "In volo. L'ala bassa passa sotto la fusoliera, staccata di venticinque centimetri." },
+  { tipo = "aereo", che = "bristol_f2b", come = "muso", testo = "Il radiatore prende tutto il muso. In alto, il foro da cui spara la Vickers." },
+  { tipo = "aereo", che = "bristol_f2b", come = "fianco", testo = "Nove strisce bianche: il segno del 139 Squadron." },
+  { tipo = "aereo", che = "bristol_f2b", come = "coda", testo = "La pinna sta sopra e sotto la fusoliera, che finisce a coltello." },
+  { tipo = "aereo", che = "bristol_f2b", come = "nudo", testo = "Senza pelle: un serbatoio dietro il motore, l'altro sotto il sedile del pilota." },
+  { tipo = "danno", che = "bristol_f2b", come = "fori", testo = "Tornato da sedici contro uno." },
+  { tipo = "cabina", che = "bristol_f2b", testo = "L'abitacolo, da tre fotografie dell'Imperial War Museum. Il termometro, la bussola e l'indice della benzina sono messi a stima." },
+  { tipo = "cabina", che = "bristol_f2b", come = "dietro", testo = "Il posto dell'osservatore, schiena contro schiena col pilota." },
+  { tipo = "grafico", che = "salita:bristol_f2b", testo = "I tempi di salita degli aerei." },
+]
+vedi = ["falcon_iii", "vickers", "lewis", "re8", "sopwith_camel", "osservatore", "duello", "confronto_aerei"]
+fonti = [
+  "Their Flying Machines, Bristol F.2B (Bruce; Barnes; Mason; Green; Thetford; Hauke; Flight 1919): flyingmachines.ru/Site2/Crafts/Craft25432.htm",
+  "A. Sephton, prova in volo del D8096, Pilot, 2016: pilotweb.aero",
+  "Warfare History, The Air Battles over the Piave: warhistory.org",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Un ricognitore grande e veloce che si comporta da caccia. Il pilota attacca con la Vickers di prua; l'osservatore, girato all'indietro, gli guarda le spalle con la Lewis.
+"""
+
+[[sezioni]]
+titolo = "Come si impara a usarlo"
+testo = """
+Alla prima uscita in Francia, nell'aprile 1917, sei equipaggi del 48 Squadron volarono da biposto, affidandosi agli osservatori: ne persero quattro. Poi cominciarono a volarlo come un caccia, attaccando con l'arma di prua, e le cose cambiarono.
+"""
+
+[[sezioni]]
+titolo = "Come vola"
+testo = """
+Ha il beccheggio leggero, il rollio pigro, un timone dolce. Stalla sui settantadue all'ora, dritto e senza sorprese. Virando il muso scappa dalla parte opposta, e ci vuole il piede. A terra è il contrario: il carrello è stretto e avanzato, la coda pesa, e dopo la corsa gira su se stesso. Atterrate su tre punti e contro vento.
+"""
+
+[[sezioni]]
+titolo = "L'acqua"
+testo = """
+Il motore vuole l'acqua sotto i novanta gradi, meglio a ottanta. Le persiane davanti al radiatore si comandano da dentro, ma il termometro risponde tardi: apritele prima, non quando scotta.
+"""
+
+[[sezioni]]
+titolo = "Le armi"
+testo = """
+La Vickers sta in mezzo al cofano, dentro un tunnel che attraversa il serbatoio, e non si vede dal posto di pilotaggio. L'osservatore ha sette tamburi. Con le bombe si possono portare dodici Cooper, oppure due da 112 libbre.
+"""
+
+[[sezioni]]
+titolo = "In Italia"
+testo = """
+Arrivarono nella primavera del 1918 come una sezione del 34 Squadron. Il 3 luglio, a Villaverla, diventarono il 139 Squadron; dal 14 lo comandò Barker, che però si tenne il suo Camel. Il 30 luglio il tenente Simon e il suo osservatore Smith ne affrontarono sedici, ne abbatterono cinque in cinque minuti e tornarono feriti tutti e due. Fino all'armistizio il reparto ne contò ventisette.
+"""

@@ -24,6 +24,7 @@ int biposto_di(bool nostro, const Ordine& o) {               // il ricognitore d
     if (nostro && o.giorno >= arrivo_di(16) && (o.seme * 3 + 1) % 5 == 4) return 16;      // l'R.E.8: due Squadron in inverno, uno fino all'autunno [F; la quota è S]
     if (nostro && o.giorno >= arrivo_di(15) && (o.seme * 3 + 1) % 5 < (o.giorno >= giorno_di(1918, 6, 24) ? 3u : 1u)) return 15;      // il Pomilio: un reparto solo in inverno, sette dall'estate [F; le quote sono S]
     if (const auto q = (o.seme * 3 + 1) % 5; nostro && ((q == 2 && o.giorno < giorno_di(1918, 6, 1)) || (q == 3 && o.giorno < giorno_di(1918, 2, 15)))) return 21;      // l'SP.3: cinquantacinque al fronte il 20 novembre 1917, una quarantina in primavera, dieci da giugno [F; la quota è S]
+    if (nostro && in_servizio(23, o.giorno) && o.zona == Zona::altopiano && (o.seme * 3 + 1) % 5 == 3) return 23;      // il Bristol del 139, sugli altipiani [F; la quota è S]
     if (nostro && in_servizio(20, o.giorno) && (o.seme * 3 + 1) % 5 == 1) return 20;      // il SIA 7B: quattro squadriglie fra Istrana e il mare, fino al 24 giugno [F; la quota è S]
     if (!nostro && o.giorno >= arrivo_di(11) && (o.seme * 3 + 2) % 5 == 2) return 11;
     return !nostro && o.giorno >= arrivo_di(7) + 30 && (o.seme * 3 + 2) % 5 < 2 ? 7 : kots::biposto_di(nostro);
@@ -258,7 +259,7 @@ std::unique_ptr<Scena> Sortita::apri(const Orme* orme) {
     if (ordine.scenario) prepara_missione(z);
     comincia_ = z.ora();
     if (fronte) prepara_attorno(z);
-    if (aereo_biposto(ordine.aereo)) ordine.pattuglia = {};
+    if (!aereo_da_caccia(ordine.aereo)) ordine.pattuglia = {};
     if (!ordine.da_terra && ordine.pattuglia.posto != Pattuglia::Posto::nessuno) raduna(z);
     for (int g = 0; g < 90; ++g) avieri.passo(z, 1 / 60.0), z.avanza(1 / 60.0);
     spia_.casa = noi ? -2.4 : 0.6;
@@ -408,6 +409,11 @@ void Sortita::comanda(Scena& z) {
         if (v.lontano) continue;
         if (v.scheda().biposto()) k.m.passo(v, z);
         if (v.scheda().grande()) k.m2.passo(v, z);
+        struct Chi_spara_dietro {          // chi pilota scrive i suoi comandi da capo: l'arma dell'altro resta dov'era
+            Velivolo& v;
+            const Comandi c;
+            ~Chi_spara_dietro() { if (v.scheda().biposto()) v.comandi.mira = c.mira, v.comandi.fuoco_dietro = c.fuoco_dietro, v.comandi.mira_poppa = c.mira_poppa, v.comandi.fuoco_poppa = c.fuoco_poppa; }
+        } chi_spara_dietro{v, v.comandi};
         if (z.t > k.scelta) {
             const int prima = k.preda;
             const bool bada = prima >= 0 && k.a.guarda_la_fine() && !z.corpi[S(prima)].lontano;      // sta ancora guardando come va a finire
@@ -418,7 +424,10 @@ void Sortita::comanda(Scena& z) {
             k.vuoto = k.preda < 0 && !k.ha_cerca ? k.vuoto + 1 : 0;
             if (k.preda >= 0) k.ha_cerca = false;
         }
-        if (k.ruolo == Ruolo_::ricognitore) {
+        const bool si_volta = k.ruolo == Ruolo_::ricognitore && v.scheda().fusoliera.stile == "bristol" && k.preda >= 0 && v.bombe == 0 && v.comandabile() && k.a.fa != Avversario::Fa::rientra && k.a.fa != Avversario::Fa::spegne && k.a.fa != Avversario::Fa::atterra &&
+                              norma(z.corpi[S(k.preda)].pos - v.pos) < (k.combattuto ? 1500 : 800);      // il Bristol non scappa come gli altri biposto: attacca [F, dossier 58; le distanze sono S]
+        if (si_volta) k.combattuto = true;
+        if (k.ruolo == Ruolo_::ricognitore && !si_volta) {
             v.comandi = k.r.comanda(v, z, k.m2.bersaglio >= 0 ? k.m2.bersaglio : k.m.bersaglio);
             if (k.corpo == spia_corpo_ && v.bombe > 0 && caccia_notturna(ordine))        // una alla volta, da quando sotto la croce c'è il paese
                 v.comandi.bombe = v.comandabile() && std::fmod(z.t, 0.9) < 0.45 && piano(caduta(v, *z.amb.suolo), (ordine.meta + ordine.meta_b) * 0.5) < 420;
@@ -876,8 +885,8 @@ void Sortita::passo(Scena& z, double dt) {
                                                                  : a_portata(z, o.dove, o.raggio) && z.t - t0_ > 25;
         if (ora) metti_nemici(z, o);
     }
-    if (!radunata_ && ordine.pattuglia.posto != Pattuglia::Posto::nessuno && !aereo_biposto(ordine.aereo) && decollato_ && (ordine.pattuglia.posto == Pattuglia::Posto::gregario ? z.t - partito_ > 4 : z.alto(v.pos) > 350 && z.t - partito_ > 15)) raduna(z);
-    if (!compagno_ && !z.notte() && ordine.avversari >= 2 && (ordine.pattuglia.posto == Pattuglia::Posto::nessuno || aereo_biposto(ordine.aereo)) && decollato_ && z.alto(v.pos) > 500 && z.t - partito_ > 20) {   // qualcuno che ci guarda le spalle
+    if (!radunata_ && ordine.pattuglia.posto != Pattuglia::Posto::nessuno && aereo_da_caccia(ordine.aereo) && decollato_ && (ordine.pattuglia.posto == Pattuglia::Posto::gregario ? z.t - partito_ > 4 : z.alto(v.pos) > 350 && z.t - partito_ > 15)) raduna(z);
+    if (!compagno_ && !z.notte() && ordine.avversari >= 2 && (ordine.pattuglia.posto == Pattuglia::Posto::nessuno || !aereo_da_caccia(ordine.aereo)) && decollato_ && z.alto(v.pos) > 500 && z.t - partito_ > 20) {   // qualcuno che ci guarda le spalle
         compagno_ = true;
         const double p = std::atan2(v.vel.y, v.vel.x);
         const V3 dietro = v.pos - V3{std::cos(p), std::sin(p), 0} * 420 + V3{0, 0, 60};
@@ -885,7 +894,7 @@ void Sortita::passo(Scena& z, double dt) {
         std::string nome;
         if (fronte)
             if (const auto n = fronte->chiama(aereo_nostro(ordine.aereo), file_di(gregario_di(ordine.aereo)), 1, v.pos, z.ora(), 0.5, z.caso); !n.empty()) veste(k, n[0], -1, z), nome = ": " + fronte->persona(n[0])->firma();
-        dillo((aereo_biposto(ordine.aereo) ? "la scorta vi ha raggiunto" : "il gregario vi ha raggiunto") + nome);
+        dillo((!aereo_da_caccia(ordine.aereo) ? "la scorta vi ha raggiunto" : "il gregario vi ha raggiunto") + nome);
     }
     // --- la contraerea sceglie: il nemico più vicino, e tace se c'è uno dei suoi in mezzo
     if (z.t > flak_) {

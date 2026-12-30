@@ -69,6 +69,31 @@ Le vibrazioni rompevano i supporti: in un rapporto dell'11 novembre 1916 si chie
 # Il sincronizzatore
 Anche il congegno che fa passare i colpi fra le pale era di Birkigt: aste e camme mosse dal motore, niente cavi lunghi. L'arma spara in passo coi giri: sullo SPAD conviene non lasciar correre troppo il motore in picchiata.
 
+@@ falcon_iii | Rolls-Royce Falcon III | DODICI CILINDRI A V, AD ACQUA | Motori | 17
+D: Cilindri | 12, a V di 60 gradi | F
+D: Alesaggio e corsa | 102 × 146 mm | F
+D: Cilindrata | 14,2 litri | F
+D: Potenza | 275 CV; 288 al banco | F
+D: Giri | 2.300 al minuto a 288 CV | F
+D: Peso a secco | 324 kg | F
+D: Benzina e olio | 84 e 3,4 litri l'ora | F
+D: Compressione | 5,3 : 1 | F
+D: Acqua | 29,5 litri | F
+D: Elica | sinistrorsa, col riduttore epicicloidale | F
+V: aereo | bristol_f2b | motore | Il Falcon sta chiuso nel cofano del Bristol. Fuori si vede solo lo scarico, uno per fila di cilindri.
+V: aereo | bristol_f2b | muso | Le persiane davanti al radiatore. Le comanda il pilota.
+V: aereo | bristol_f2b | moto | Al minimo e poi su di giri. Invio per ingrandire e sentirlo.
+R: bristol_f2b hispano_8a liquidi suono
+F: falw bristol bripl
+# 
+È il fratello minore dell'Eagle: lo disegnarono nel 1915 riducendone le misure. Cominciarono a farlo in serie nel settembre 1916 e smisero nel 1927, dopo 2.185 esemplari.
+# Il riduttore
+I cilindri girano a più di duemila giri, l'elica a poco più della metà. In mezzo c'è un treno d'ingranaggi epicicloidale, in asse con l'albero: per questo l'elica sta nel centro del radiatore. Dentro c'è una frizione: se l'elica dà uno strappo, slitta lei e gli ingranaggi si salvano.
+# L'acqua
+Lo si prova a pieni giri solo quando l'acqua passa i sessanta gradi. In discesa, col motore al minimo, si chiudono le persiane; altrimenti si raffredda e tossisce proprio quando serve.
+# La benzina
+Sta in due serbatoi in pressione. L'aria la dà una pompa mossa dal motore, aiutata da una piccola elica sulla gamba destra del carrello; se si fermano tutte e due, c'è quella a mano.
+
 @@ austro_daimler | Austro-Daimler 200 CV | SEI CILINDRI IN LINEA, AD ACQUA | Motori | 20
 D: Cilindri | 6 in linea | F
 D: Alesaggio e corsa | 135 × 175 mm | F

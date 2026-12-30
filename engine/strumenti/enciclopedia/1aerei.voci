@@ -432,6 +432,7 @@ D: CV per tonnellata, Phönix D.II | 222 | C
 D: CV per tonnellata, SAML | 215 | C
 D: CV per tonnellata, Pomilio PE | 169 | C
 D: CV per tonnellata, R.E.8 | 123 | C
+D: CV per tonnellata, Bristol | 215 | C
 D: CV per tonnellata, SP.3 | 154 | C
 D: CV per tonnellata, SVA 5 | 195 | C
 D: CV per tonnellata, C.I | 167 | C
@@ -442,7 +443,7 @@ D: CV per tonnellata, Caproni | 136 | C
 V: grafico | velocita |  | Velocità massima, dai fogli dei dati.
 V: grafico | salita |  | Tempi di salita. Più la curva è ripida, più l'aereo sale.
 V: grafico | quote |  | Fin dove arrivano gli aerei, i palloni e i cannoni.
-R: nieuport11 nieuport27 pomilio_pe sia7b sp3 re8 sva5 albatros_d5 dfw_c5 phonix_d2 hanriot_hd1 spad7 spad13 sopwith_camel albatros_d3_oef153 aviatik_d1 phonix_d1 saml_s2 brandenburg_c1 ufag_c1 phonix_c1 caproni_ca3 duello
+R: nieuport11 nieuport27 pomilio_pe sia7b sp3 re8 bristol_f2b sva5 albatros_d5 dfw_c5 phonix_d2 hanriot_hd1 spad7 spad13 sopwith_camel albatros_d3_oef153 aviatik_d1 phonix_d1 saml_s2 brandenburg_c1 ufag_c1 phonix_c1 caproni_ca3 duello
 F: hd1 spad sp13ai cam18 herris avi phx saml brc capr mod
 # 
 Nessuno è il migliore in tutto. Il mestiere sta nel portare l'altro a combattere dove si è più forti.
@@ -465,6 +466,8 @@ Ha vinto diciassette duelli e ne ha persi quattro contro l'Aviatik, tredici e du
 Ne ha vinti nove e persi due contro il Phönix, sette e due contro lo SPAD, otto e sei contro l'Aviatik, quattro e due contro l'Albatros. Si parte però a milleottocento metri, dove il Camel è ancora a casa sua, e fra piloti che lo sanno tenere: in mano a chi non lo conosceva uccideva da solo.
 # Un caccia contro un biposto
 Il biposto è lento, ma ha gli occhi e un'arma dalla parte della coda. Il posto migliore per attaccarlo è dietro e sotto, dove l'osservatore non arriva a sparare senza colpire la propria coda. Di fianco e alla stessa quota si prende un caricatore intero.
+# Il Bristol, che attacca lui
+Su quaranta duelli per coppia ne ha vinti cinque contro l'Albatros, sette contro il Phönix D.I e quattordici contro l'Aviatik, senza perderne. Quando l'altro gli si mette in coda c'è la Lewis ad aspettarlo. Il solo che gli ha tenuto testa è il Brandenburg, due a uno: anche lui ha chi spara all'indietro.
 # L'UFAG, che biposto sembra appena
 Centonovanta all'ora: quanto un caccia. Da dietro, alla stessa quota, l'Hanriot non lo riprende. Va aspettato più in alto e di lato, sulla strada di casa. Più in alto dei quattromila il suo osservatore ha altro da fare che mirare.
 # SIA e Pomilio, due modi di correre
@@ -744,6 +747,41 @@ I serbatoi stanno dietro il motore. In un atterraggio finito male il motore arre
 La Vickers del pilota sta sul fianco sinistro e spara attraverso l'elica. L'osservatore ha una Lewis che gira tutto intorno. È lui la vera difesa: tenete il nemico dove la Lewis arriva.
 # In Italia
 Il 34 Squadron fu a Istrana dal 28 novembre 1917, a Villaverla dal marzo 1918, a San Luca dall'ottobre. Il 12 gennaio 1918 un aereo del 42, l'A.4445, fu catturato. Il 31 ottobre 1918 in Italia ce n'erano quarantanove.
+
+@@ bristol_f2b | Bristol F.2b | CACCIA A DUE POSTI | Aerei | 33 | aerei/bristol_f2b
+D: Apertura e lunghezza | 11,96 e 7,87 m | F
+D: Superficie delle ali | 37,68 m² | F
+D: Peso a vuoto e carico | 877 e circa 1.270 kg | F
+D: Motore | Rolls-Royce Falcon III, 275 CV, ad acqua | F
+D: Velocità al suolo | 203 km/h | F
+D: A 3.048 metri | in 11 min 15 s | F
+D: Tangenza | 6.096 m | F
+D: Autonomia | 3 ore | F
+D: Al fronte italiano | dalla primavera 1918; 139 Squadron dal 3 luglio | F
+V: aereo | bristol_f2b | campo | Il D8084 «S» del 139 Squadron a Villaverla. Lettera, matricola, strisce e l'omino sul cofano vengono da una fotografia.
+V: aereo | bristol_f2b | volo | In volo. L'ala bassa passa sotto la fusoliera, staccata di venticinque centimetri.
+V: aereo | bristol_f2b | muso | Il radiatore prende tutto il muso. In alto, il foro da cui spara la Vickers.
+V: aereo | bristol_f2b | fianco | Nove strisce bianche: il segno del 139 Squadron.
+V: aereo | bristol_f2b | coda | La pinna sta sopra e sotto la fusoliera, che finisce a coltello.
+V: aereo | bristol_f2b | nudo | Senza pelle: un serbatoio dietro il motore, l'altro sotto il sedile del pilota.
+V: danno | bristol_f2b | fori | Tornato da sedici contro uno.
+V: cabina | bristol_f2b |  | L'abitacolo, da tre fotografie dell'Imperial War Museum. Il termometro, la bussola e l'indice della benzina sono messi a stima.
+V: cabina | bristol_f2b | dietro | Il posto dell'osservatore, schiena contro schiena col pilota.
+V: grafico | salita:bristol_f2b |  | I tempi di salita degli aerei.
+R: falcon_iii vickers lewis re8 sopwith_camel osservatore duello confronto_aerei
+F: bristol bripl pav doss mod
+# 
+Un ricognitore grande e veloce che si comporta da caccia. Il pilota attacca con la Vickers di prua; l'osservatore, girato all'indietro, gli guarda le spalle con la Lewis.
+# Come si impara a usarlo
+Alla prima uscita in Francia, nell'aprile 1917, sei equipaggi del 48 Squadron volarono da biposto, affidandosi agli osservatori: ne persero quattro. Poi cominciarono a volarlo come un caccia, attaccando con l'arma di prua, e le cose cambiarono.
+# Come vola
+Ha il beccheggio leggero, il rollio pigro, un timone dolce. Stalla sui settantadue all'ora, dritto e senza sorprese. Virando il muso scappa dalla parte opposta, e ci vuole il piede. A terra è il contrario: il carrello è stretto e avanzato, la coda pesa, e dopo la corsa gira su se stesso. Atterrate su tre punti e contro vento.
+# L'acqua
+Il motore vuole l'acqua sotto i novanta gradi, meglio a ottanta. Le persiane davanti al radiatore si comandano da dentro, ma il termometro risponde tardi: apritele prima, non quando scotta.
+# Le armi
+La Vickers sta in mezzo al cofano, dentro un tunnel che attraversa il serbatoio, e non si vede dal posto di pilotaggio. L'osservatore ha sette tamburi. Con le bombe si possono portare dodici Cooper, oppure due da 112 libbre.
+# In Italia
+Arrivarono nella primavera del 1918 come una sezione del 34 Squadron. Il 3 luglio, a Villaverla, diventarono il 139 Squadron; dal 14 lo comandò Barker, che però si tenne il suo Camel. Il 30 luglio il tenente Simon e il suo osservatore Smith ne affrontarono sedici, ne abbatterono cinque in cinque minuti e tornarono feriti tutti e due. Fino all'armistizio il reparto ne contò ventisette.
 
 @@ albatros_d5 | Albatros D.V | CACCIA TEDESCO | Aerei | 21 | aerei/albatros_d5
 D: Aperture, sopra e sotto | 9,00 e 8,73 m | F

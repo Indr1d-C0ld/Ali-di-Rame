@@ -18,7 +18,7 @@ Scheda guardaspalle(const std::string& n) {      // chi siede a prua spara all'i
     s.aggiunta = s.due_sostegni();
     return s;
 }
-const char* const BIPOSTO[]{"saml_s2", "brandenburg_c1", "brandenburg_c1_notte", "ufag_c1", "phonix_c1", "pomilio_pe", "re8", "dfw_c5", "sia7b", "sp3"};
+const char* const BIPOSTO[]{"saml_s2", "brandenburg_c1", "brandenburg_c1_notte", "ufag_c1", "phonix_c1", "pomilio_pe", "re8", "dfw_c5", "sia7b", "sp3", "bristol_f2b"};
 void dritto(Scena& s, double secondi, double quota) {
     Automatico p;
     p.quota = quota, p.velocita = 0.85 * s.corpi[0].scheda().storia.vmax_kmh / 3.6;
@@ -27,7 +27,7 @@ void dritto(Scena& s, double secondi, double quota) {
 }  // namespace
 
 TEST_CASE("biposto: superficie, velocita massima e salita come nelle fonti") {
-    struct { const char* n; double m2; } attesi[]{{"saml_s2", 39.0}, {"brandenburg_c1", 38.4}, {"brandenburg_c1_notte", 38.4}, {"ufag_c1", 26.3}, {"phonix_c1", 29.0}, {"pomilio_pe", 44.0}, {"re8", 35.07}, {"sia7b", 46.0}, {"sp3", 55.9}, {"dfw_c5", 41.5}};
+    struct { const char* n; double m2; } attesi[]{{"saml_s2", 39.0}, {"brandenburg_c1", 38.4}, {"brandenburg_c1_notte", 38.4}, {"ufag_c1", 26.3}, {"phonix_c1", 29.0}, {"pomilio_pe", 44.0}, {"re8", 35.07}, {"sia7b", 46.0}, {"sp3", 55.9}, {"dfw_c5", 41.5}, {"bristol_f2b", 37.68}};
     for (const auto& a : attesi) {
         CAPTURE(a.n);
         Scheda sc = leggi(a.n);
@@ -41,7 +41,7 @@ TEST_CASE("biposto: superficie, velocita massima e salita come nelle fonti") {
         CHECK(std::abs(v.equilibrio(st.vmax_kmh / 3.6, 0, 1).salita) < 0.2);
         double t = 0;
         std::size_t k = 0;
-        for (double h = 0; h < 3000 && k < st.salita.size(); h += 250) {
+        for (double h = 0; h < 3250 && k < st.salita.size(); h += 250) {
             double b = 0;
             for (double q = 0.5; q < 0.85; q += 0.03) if (const auto e = v.equilibrio(st.vmax_kmh / 3.6 * q, h + 125, 1); e.trovato) b = std::max(b, e.salita);
             t += 250 / b;
@@ -51,7 +51,7 @@ TEST_CASE("biposto: superficie, velocita massima e salita come nelle fonti") {
                 ++k;
             }
         }
-        CHECK(k >= 2);
+        CHECK(k >= (std::string(a.n) == "bristol_f2b" ? 1u : 2u));      // del Bristol col Falcon III le fonti danno un tempo solo, ai diecimila piedi
     }
 }
 

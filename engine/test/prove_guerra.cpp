@@ -439,13 +439,16 @@ TEST_CASE("classifica: chi è caduto resta fermo, e chi vola è davvero in aria"
     CHECK(fermi.size() > 20);
     f.porta(giorno_di(1918, 8, 1), 9.5);
     for (const auto& [id, n] : fermi) CHECK(f.persona(id)->vittorie() == n);
-    int su = 0;
-    for (const auto& z : classifica::di(f, Gara::voli)) {
-        if (!z.vola) continue;
-        ++su;
-        CHECK(!f.libero(z.chi->id, f.ora(), f.ora()));
+    int su = 0;                                            // in un momento solo possono essere pochi: da 0 a 40, in media 14. Se ne guardano otto
+    for (int g = 0; g < 2; ++g) for (double ora : {9.5, 10.5, 11.5, 16.5}) {
+        f.porta(giorno_di(1918, 8, 1) + g, ora);
+        for (const auto& z : classifica::di(f, Gara::voli)) {
+            if (!z.vola) continue;
+            ++su;
+            CHECK(!f.libero(z.chi->id, f.ora(), f.ora()));
+        }
     }
-    CHECK(su > 5);
+    CHECK(su > 30);
 }
 
 TEST_CASE("classifica: chi gioca sale, passa gli altri, e il fronte lo scrive") {

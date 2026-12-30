@@ -179,9 +179,11 @@ Schieramento Schieramento::carica(const std::string& cartella) {
         s.reparti.push_back(std::move(q));
     });
     tabelle(n, "gente", [&](const toml::table& t) { s.gente_.push_back({parte_da(testo(t, "parte")), testo(t, "lingua"), t["quota"].value_or(100.0), parole(t, "nomi"), parole(t, "cognomi"), parole(t, "luoghi")}); });
+    int ordine = 0;                                             // chi entra nell'albo dopo porta un «numero» suo: così gli altri tengono il loro, e le carriere già cominciate non cambiano
     tabelle(p, "pilota", [&](const toml::table& t) {
         Persona q;
-        q.id = 900000 + static_cast<int>(s.assi.size()), q.vera = true;
+        const int numero = static_cast<int>(t["numero"].value_or(std::int64_t{0}));
+        q.id = 900000 + (numero > 0 ? numero : ordine++), q.vera = true, q.pilota = !t["osservatore"].value_or(false);
         q.nome = testo(t, "nome"), q.parte = parte_da(testo(t, "parte")), q.dove = testo(t, "dove"), q.prima = testo(t, "arma"), q.insegna = testo(t, "insegna"), q.nota = testo(t, "nota");
         if (const auto d = t["nato"].value<std::string>()) q.nata = data_da(*d);
         else q.nata = -1 << 20;
@@ -223,7 +225,7 @@ Schieramento Schieramento::carica(const std::string& cartella) {
                 if (q.parte == r_.parte && (q.nota == c.chi || (!q.sconosciuta && ((" " + q.nome + " ").find(" " + c.chi + " ") != std::string::npos)))) chi = &q;
             if (!chi) {
                 Persona q;
-                q.id = 900000 + static_cast<int>(s.assi.size()), q.vera = q.sconosciuta = true, q.parte = r_.parte, q.reparto = -1, q.nata = -1 << 20;
+                q.id = 900000 + ordine++, q.vera = q.sconosciuta = true, q.parte = r_.parte, q.reparto = -1, q.nata = -1 << 20;
                 q.nome = c.chi.substr(0, c.chi.find(" (")), q.nota = c.chi;
                 q.grado = primo_ufficiale(q.parte) + (q.parte == Bandiera::tedesca ? 0 : q.parte == Bandiera::britannica ? 2 : 3);      // le Jasta le comandava spesso un Leutnant [F, dossier 46]
                 Casuale k(static_cast<std::uint64_t>(q.id) * 7717 + 5);

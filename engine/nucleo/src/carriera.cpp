@@ -502,7 +502,7 @@ void Carriera::giudica(std::vector<Lettera>& r, bool settimana) {
 // ---------------------------------------------------------------- gli ordini
 
 int Carriera::massimo_pattuglia() const {
-    if (aereo() < 0 || aereo_biposto(aereo())) return 0;
+    if (aereo() < 0 || !aereo_da_caccia(aereo())) return 0;
     return incarico() == Incarico::capocoppia ? 1 : incarico() == Incarico::capopattuglia ? 4 : incarico() == Incarico::comandante ? 5 : 0;
 }
 std::vector<const Persona*> Carriera::disponibili(double ora) const {
@@ -548,7 +548,7 @@ Carriera::Foglio Carriera::foglio(Compito c, double h, int lv, std::uint64_t sem
         if (const double d = std::hypot(o.meta.x - da.x, o.meta.y - da.y); d < meglio) meglio = d, q.o = std::move(o);
     }
     prepara(q.o);
-    if (!aereo_biposto(A)) {
+    if (aereo_da_caccia(A)) {
         const auto liberi = disponibili(q.o.solare());
         auto& t = q.o.pattuglia;
         t.schiera = p.parte == Bandiera::britannica ? Schiera::rombo : Schiera::cuneo;
@@ -616,7 +616,8 @@ const std::vector<Carriera::Foglio>& Carriera::ordini() {
         puo(Compito::caccia, 5), puo(Compito::scorta, 2.6), puo(Compito::pallone, 0.9 + 0.4 * lotta), puo(Compito::colonna, 0.4 + 1.3 * std::max(0.0, lotta - 0.8)), puo(Compito::campo, 0.4 + 0.3 * lotta), puo(Compito::volantini, 0.2);
     } else if (notturno || m == Mestiere::bombardamento) puo(Compito::bombardamento, 6), puo(Compito::campo, 1), puo(Compito::volantini, 0.6), puo(Compito::ponte, 0.6 + lotta);
     else {
-        puo(Compito::fotografie, m == Mestiere::assalto ? 1.5 : 5), puo(Compito::artiglieria, m == Mestiere::assalto ? 0.5 : 2.6), puo(Compito::bombardamento, m == Mestiere::assalto ? 2.5 : 0.9), puo(Compito::ponte, 0.3 + 0.9 * std::max(0.0, lotta - 0.8)), puo(Compito::colonna, m == Mestiere::assalto ? 3 : 0.3), puo(Compito::volantini, 0.5);
+        if (aereo_da_caccia(A)) puo(Compito::caccia, 3), puo(Compito::scorta, 1.6);      // il 139: ricognizione, e pattuglie offensive [F]
+        puo(Compito::fotografie, m == Mestiere::assalto ? 1.5 : 5), puo(Compito::artiglieria, aereo_da_caccia(A) ? 0.4 : m == Mestiere::assalto ? 0.5 : 2.6), puo(Compito::bombardamento, m == Mestiere::assalto ? 2.5 : 0.9), puo(Compito::ponte, 0.3 + 0.9 * std::max(0.0, lotta - 0.8)), puo(Compito::colonna, m == Mestiere::assalto ? 3 : 0.3), puo(Compito::volantini, 0.5);
         if (giorno_ >= giorno_di(1918, 5, 20)) puo(Compito::segnali, 0.5), puo(Compito::piccioni, 0.3), puo(Compito::paracadute, 0.3), puo(Compito::agente, incarico() >= Incarico::capocoppia ? 0.4 : 0.0);
     }
     if (const Disegno* w = fronte_->vuole(p.reparto))              // quello che vuole il comando esce più spesso [S]

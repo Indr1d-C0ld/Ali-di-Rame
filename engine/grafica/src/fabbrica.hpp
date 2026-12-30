@@ -132,6 +132,7 @@ struct Fabbrica {
     bool nieuport() const { return s.fusoliera.stile == "nieuport"; }
     bool pomilio() const { return s.fusoliera.stile == "pomilio"; }
     bool re8() const { return s.fusoliera.stile == "re8"; }
+    bool bristol() const { return s.fusoliera.stile == "bristol"; }
     bool sva() const { return s.fusoliera.stile == "sva"; }
     bool dfw() const { return s.fusoliera.stile == "dfw"; }
     bool sia() const { return s.fusoliera.stile == "sia"; }
@@ -159,6 +160,9 @@ struct Fabbrica {
     void coda_re8();
     void minuzie_re8();
     void scarff(int k, V3 o);
+    void motore_bristol();         // modello_bristol.cpp
+    void coda_bristol();
+    void minuzie_bristol();
     void vickers_di_fianco(int k, V3 c);
     void coda_dfw();               // modello_dfw.cpp
     void minuzie_dfw();
@@ -207,9 +211,9 @@ struct Fabbrica {
         } else if (avi) {              // il cofano basso lascia fuori i cilindri; davanti lo chiude il radiatore
             { const double xc = sva() ? 0.00 : pomilio() ? 0.24 : sia() ? 0.35 : 1.02; tronco(cof, Mat::cofano, sez.front().x, xc), tronco(a.id.fus, Mat::fusoliera, xc, f.x_abitacolo); }
         } else if (scoperto) {
-            const double x0 = sez.front().x, xc = phonix() ? 0.48 : phonix_c() ? 0.84 : re8() ? 1.10 : 0.62;
+            const double x0 = sez.front().x, xc = phonix() ? 0.48 : phonix_c() ? 0.84 : re8() ? 1.10 : bristol() ? 0.48 : 0.62;
             tronco(cof, Mat::cofano, x0, xc), tronco(a.id.fus, Mat::fusoliera, xc, f.x_abitacolo);
-            m.griglia(cof, Mat::cofano, 28, 2, [&](double u, double k) { const V3 p = guscio(x0, u), c{x0 + 0.02, 0, (sez.front().su + sez.front().giu) / 2}; return c + (p - c) * (0.02 + 0.98 * k); });
+            if (!bristol()) m.griglia(cof, Mat::cofano, 28, 2, [&](double u, double k) { const V3 p = guscio(x0, u), c{x0 + 0.02, 0, (sez.front().su + sez.front().giu) / 2}; return c + (p - c) * (0.02 + 0.98 * k); });
         } else tronco(a.id.fus, Mat::fusoliera, f.x_muso + (camel() || nieuport() ? 0.0 : 0.12), f.x_abitacolo);
         tronco(a.id.fus + 1, Mat::fusoliera, f.x_abitacolo, f.x_posteriore), tronco(a.id.fus + 2, Mat::fusoliera, f.x_posteriore, f.x_coda), tronco(a.id.fus + 3, Mat::fusoliera, f.x_coda, f.x_fine);
         // ordinate e correnti: si vedono dove la pelle manca
@@ -239,7 +243,7 @@ struct Fabbrica {
         m.scatola(a.trova("seggiolino"), Mat::legno, {xa - 0.54, 0, -0.12 + zp}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {0.20, 0.18, 0.012});
         for (double x : {xa - 0.68, xa - 0.40}) m.tubo(a.id.fus + 1, Mat::legno, {x, -w * 0.94, -0.145 + zp}, {x, w * 0.94, -0.145 + zp}, 0.014, 0.014, 6, false);   // i traversi che portano il sedile
         const double zv = s.z_vetro();
-        if (!nieuport() && !pomilio() && !re8() && !sva() && !dfw() && !sia()) m.griglia(a.id.fus, Mat::vetro, 4, 2, [&](double u, double k) { return V3{f.x_abitacolo + 0.02 - 0.10 * k, (u - 0.5) * 0.34, zv + 0.20 * k}; });
+        if (!nieuport() && !pomilio() && !re8() && !bristol() && !sva() && !dfw() && !sia()) m.griglia(a.id.fus, Mat::vetro, 4, 2, [&](double u, double k) { return V3{f.x_abitacolo + 0.02 - 0.10 * k, (u - 0.5) * 0.34, zv + 0.20 * k}; });
         if (s.biposto()) {
             const double xo = f.x_osservatore, zo = f.z_osservatore;
             const int sed = a.trova("seggiolino dell'osservatore");
@@ -255,7 +259,7 @@ struct Fabbrica {
             if (f.stile == "saml") m.griglia(a.id.fus + 1, Mat::vetro, 4, 2, [&](double u, double k) { return V3{xo + 0.56 - 0.08 * k, (u - 0.5) * 0.34, zv - 0.01 + 0.17 * k}; });
         }
         // paratia tagliafuoco: dall'abitacolo non si vede il motore
-        const double xp_ = guscio_ ? 1.20 : phonix() ? 0.44 : phonix_c() ? 0.82 : pomilio() ? 0.22 : sia() ? 0.36 : sva() ? -0.02 : re8() ? 1.075 : scoperto ? 0.62 : avi ? 0.52 : camel() ? 0.50 : nieuport() ? 0.60 : 0.66;
+        const double xp_ = guscio_ ? 1.20 : phonix() ? 0.44 : phonix_c() ? 0.82 : pomilio() ? 0.22 : sia() ? 0.36 : sva() ? -0.02 : re8() ? 1.075 : bristol() ? 0.46 : scoperto ? 0.62 : avi ? 0.52 : camel() ? 0.50 : nieuport() ? 0.60 : 0.66;
         m.griglia(a.id.fus, Mat::metallo, 24, 3, [&](double u, double r) {
             const V3 p = guscio(xp_, u), c{xp_, 0, 0.04};
             return c + (p - c) * (0.985 * r + 0.001);
@@ -451,6 +455,7 @@ struct Fabbrica {
             motore_9j();
         } else if (spad()) motore_spad();
         else if (re8()) motore_re8();
+        else if (bristol()) motore_bristol();
         else if (s.biposto() || aviatik() || phonix() || sva()) in_vista();
         else {
             m.scatola(a.id.motore, Mat::metallo, {1.29, 0, 0.12}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {0.52, 0.13, 0.17});       // il basamento, sui due longheroni di frassino
@@ -478,7 +483,7 @@ struct Fabbrica {
             m.tubo(ra, Mat::metallo, pelo(-r.cg.y, c1 - 0.03, false) + V3{0, 0, 0.02}, {0.62, -0.16, 0.44}, 0.017, 0.017, 7);                                                             // e quello che torna alla pompa
         }
         const auto& mz = a.parti[static_cast<std::size_t>(a.id.mozzo)];
-        if (!spad() && !re8()) m.tubo(a.id.motore, Mat::metallo, {d.rotativo ? d.x : std::min(1.70, mz.cg.x - 0.10), 0, 0.02}, mz.cg, 0.040, 0.034, 8);      // l'albero, fino al mozzo; lo SPAD ha il suo, in motore_spad
+        if (!spad() && !re8() && !bristol()) m.tubo(a.id.motore, Mat::metallo, {d.rotativo ? d.x : std::min(1.70, mz.cg.x - 0.10), 0, 0.02}, mz.cg, 0.040, 0.034, 8);      // l'albero, fino al mozzo; lo SPAD ha il suo, in motore_spad
         if (d.rotativo && !camel() && !nieuport()) {
             m.tubo(a.id.motore, Mat::metallo, {d.x - 0.14, 0, 0.02}, {0.64, 0, 0.02}, 0.055, 0.075, 10);                                 // l'albero fisso, imbullonato alla paratia
             for (int k = 0; k < 6; ++k) {                                                                                                // le staffe che reggono la capottatura
@@ -520,6 +525,7 @@ struct Fabbrica {
         if (nieuport()) return s.nieuport27() ? coda_nieuport27() : coda_nieuport();
         if (pomilio()) return coda_pomilio();
         if (re8()) return coda_re8();
+        if (bristol()) return coda_bristol();
         if (sva()) return coda_sva();
         if (dfw()) return coda_dfw();
         if (sia()) return coda_sia();
@@ -753,11 +759,11 @@ struct Fabbrica {
             const auto& p = a.parti[i];
             const int k = static_cast<int>(i);
             if (p.tipo == Tipo::montante || p.tipo == Tipo::cabana) {
-                const bool tubo = (p.tipo == Tipo::cabana && !camel() && !re8()) || hiero() || sva(), tondo = s.motore.rotativo;   // Hanriot: tubi tondi in mezzo, frassino ai lati; Oeffag: tubo profilato dappertutto
+                const bool tubo = (p.tipo == Tipo::cabana && !camel() && !re8() && !bristol()) || hiero() || sva(), tondo = s.motore.rotativo;   // Hanriot: tubi tondi in mezzo, frassino ai lati; Oeffag: tubo profilato dappertutto
                 const double lx = spad() ? (p.nome.find("ausiliario") != std::string::npos ? 0.026 : 0.044) : tubo ? (tondo ? 0.017 : 0.028) : tondo ? 0.045 : 0.034, ly = spad() ? (p.nome.find("ausiliario") != std::string::npos ? 0.010 : 0.015) : tubo ? (tondo ? 0.016 : 0.012) : tondo ? 0.016 : 0.013;
                 auto asta = [&](V3 giu, V3 su) {
                     const V3 z = unita(su - giu), y = unita(vett(z, {1, 0, 0})), x = vett(y, z);
-                    m.griglia(k, (p.tipo == Tipo::montante && !hiero() && !sva()) || spad() || camel() || re8() ? Mat::legno : Mat::metallo, 8, 2, [&](double u, double q) { return giu + (su - giu) * q + x * (lx * std::cos(2 * PI * u)) + y * (ly * std::sin(2 * PI * u)); });
+                    m.griglia(k, (p.tipo == Tipo::montante && !hiero() && !sva()) || spad() || camel() || re8() || bristol() ? Mat::legno : Mat::metallo, 8, 2, [&](double u, double q) { return giu + (su - giu) * q + x * (lx * std::cos(2 * PI * u)) + y * (ly * std::sin(2 * PI * u)); });
                 };
                 const V3 su = p.cg + p.az * p.semi.z, giu = p.tipo == Tipo::cabana && !(re8() && p.nome.find("anteriore") != std::string::npos) ? entra(p.cg - p.az * p.semi.z, -p.az) : p.cg - p.az * p.semi.z;
                 if (nieuport() && p.tipo == Tipo::cabana && p.nome.find("posteriore") != std::string::npos) {      // la V rovesciata davanti agli occhi: tubo profilato, di taglio verso chi pilota [S], e in cima una piastra sola sotto il longherone
@@ -781,7 +787,7 @@ struct Fabbrica {
                 const V3 giu{s.carrello.x, p.lato * s.carrello.semicarreggiata * 0.82, s.carrello.z_asse};
                 V3 davanti;
                 for (double x : {s.gambe.davanti, s.gambe.dietro}) {
-                    const double xs = s.carrello.x + x, yy = p.lato * (s.motore.rotativo ? 0.80 : pomilio() || re8() || sva() || dfw() || sia() ? 0.93 : 0.58) * taglio(xs).w;
+                    const double xs = s.carrello.x + x, yy = p.lato * (s.motore.rotativo ? 0.80 : pomilio() || re8() || bristol() || sva() || dfw() || sia() ? 0.93 : 0.58) * taglio(xs).w;
                     const V3 su = V3{xs, yy, sotto(xs, yy) + 0.020};
                     if (x > 0) davanti = su;
                     const V3 z = unita(su - giu), y = unita(vett(z, {1, 0, 0})), xx = vett(y, z);
@@ -815,9 +821,9 @@ struct Fabbrica {
                 const bool revelli = s.fusoliera.stile == "saml" || pomilio() || sia();
                 if (w && w->mobile) {  // disegnata a giro e alzo zero: Pittore::aereo la porta dove la tiene l'osservatore. Il cerchio resta
                     const double zr = w->perno.z - 0.100, R = w->raggio, gr = revelli ? 0.013 : 0.022;
-                    if (re8()) scarff(k, w->perno + V3{R, 0, 0}); else if (dfw()) parabellum(k, w->perno + V3{R, 0, 0}, {1, 0, 0}, {0, 0, 1}); else mitraglia(k, w->perno + V3{R, 0, 0}, {1, 0, 0}, {0, 0, 1}, revelli, true);
+                    if (re8() || bristol()) scarff(k, w->perno + V3{R, 0, 0}); else if (dfw()) parabellum(k, w->perno + V3{R, 0, 0}, {1, 0, 0}, {0, 0, 1}); else mitraglia(k, w->perno + V3{R, 0, 0}, {1, 0, 0}, {0, 0, 1}, revelli, true);
                     const int reg = a.id.cerchio >= 0 ? a.id.cerchio : a.id.fus + 1;
-                    m.anello(reg, revelli || phonix_c() || re8() ? Mat::metallo : Mat::legno, {w->perno.x, 0, zr}, R, ufag() ? 0.030 : gr);
+                    m.anello(reg, revelli || phonix_c() || re8() || bristol() ? Mat::metallo : Mat::legno, {w->perno.x, 0, zr}, R, ufag() ? 0.030 : gr);
                     for (int g = 0; g < 8; ++g) {
                         const double q = PI * (g + 0.5) / 4, yy = R * std::sin(q), xx = w->perno.x + R * std::cos(q);
                         if (revelli && !pomilio()) m.tubo(a.id.fus + 1, Mat::metallo, {xx, yy, zr}, entra({xx, yy * 0.98, std::min(zr, taglio(xx).su + 0.01)}, {0, -0.25 * (yy > 0 ? 1 : -1), -1}), 0.009, 0.009, 5);
@@ -831,6 +837,7 @@ struct Fabbrica {
                     const double al = w ? w->alzo : 0;
                     const V3 x{std::cos(al), 0, std::sin(al)}, z{-std::sin(al), 0, std::cos(al)};
                     if (re8()) { vickers_di_fianco(k, p.cg); continue; }
+                    if (bristol()) { vickers(k, p.cg, false); continue; }
                     if (dfw()) { spandau_fuori(k, p.cg); continue; }
                     mitraglia(k, p.cg + V3{0.02, 0, -0.06}, x, z, revelli, false, !hiero());
                     if (ufag()) {      // sta sotto il cofano: fuori si vedono il tubo che porta via la vampa e lo sportello dei bossoli
@@ -884,6 +891,7 @@ struct Fabbrica {
         if (nieuport()) s.nieuport27() ? minuzie_nieuport27() : minuzie_nieuport();
         if (pomilio()) minuzie_pomilio();
         if (re8()) minuzie_re8();
+        if (bristol()) minuzie_bristol();
         if (sva()) minuzie_sva();
         if (dfw()) minuzie_dfw();
         if (sia()) minuzie_sia();

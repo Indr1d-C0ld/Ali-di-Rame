@@ -173,19 +173,20 @@ void Velivolo::percorri(Palla& b, double corsa, Ambiente& a, Esito& es, int grad
                     static constexpr double NIEUPORT[7][2]{{0.238, 0.372}, {0.0, 0.438}, {-0.134, 0.319}, {-0.247, 0.372}, {9, 9}, {0.155, 0.366}, {9, 9}};
                     static constexpr double POMILIO[7][2]{{-0.183, 0.36}, {0.087, 0.36}, {-0.087, 0.36}, {0.0, 0.404}, {9, 9}, {0.243, 0.354}, {0.183, 0.36}};
                     static constexpr double RE8[7][2]{{0.300, 0.301}, {0.151, 0.302}, {-0.323, 0.301}, {-0.266, 0.377}, {0.283, 0.394}, {0.060, 0.304}, {0.151, 0.399}};
+                    static constexpr double BRISTOL[7][2]{{-0.332, 0.245}, {-0.115, 0.32}, {-0.251, 0.373}, {-0.17, 0.404}, {0.291, 0.351}, {0.221, 0.217}, {0.094, 0.32}};
                     static constexpr double SIA[7][2]{{-0.208, 0.360}, {0.0, 0.378}, {-0.119, 0.360}, {0.110, 0.360}, {9, 9}, {0.246, 0.354}, {0.187, 0.360}};
                     static constexpr double SP3[7][2]{{-0.202, 0.353}, {0.111, 0.359}, {-0.111, 0.359}, {0.0, 0.384}, {9, 9}, {0.270, 0.340}, {0.202, 0.353}};
                     static constexpr double DFW[7][2]{{0.205, 0.364}, {0.095, 0.375}, {-0.095, 0.375}, {0.0, 0.340}, {-0.205, 0.364}, {-0.262, 0.360}, {0.262, 0.360}};
                     static constexpr double SVA[7][2]{{-0.157, 0.372}, {0.096, 0.388}, {0.000, 0.415}, {-0.081, 0.301}, {0.089, 0.294}, {0.166, 0.344}, {-0.088, 0.394}};
-                    const bool gr = scheda_->grande(), camel = scheda_->fusoliera.stile == "camel";
-                    const double(*const quadro)[2] = gr ? CAPRONI : scheda_->fusoliera.stile == "sva" ? SVA : scheda_->fusoliera.stile == "dfw" ? DFW : scheda_->fusoliera.stile == "sia" ? SIA : scheda_->fusoliera.stile == "sp3" ? SP3 : scheda_->fusoliera.stile == "pomilio" ? POMILIO : scheda_->fusoliera.stile == "re8" ? RE8 : scheda_->fusoliera.stile == "ufag" ? UFAG : scheda_->fusoliera.stile == "aviatik" ? AVIATIK : scheda_->phonix_due() ? PHONIX_DUE : scheda_->fusoliera.stile == "phonix" ? PHONIX : scheda_->fusoliera.stile == "phonix_c" ? PHONIX_C : camel ? CAMEL : scheda_->spad13() ? SPAD13 : scheda_->motore.a_v ? SPAD : scheda_->biposto() ? (e_italiana(scheda_->nazione) ? SAML : BRANDENBURG) : scheda_->fusoliera.stile == "nieuport" ? NIEUPORT : scheda_->motore.rotativo ? HANRIOT : OEFFAG;
+                    const bool gr = scheda_->grande(), camel = scheda_->fusoliera.stile == "camel", bristol = scheda_->fusoliera.stile == "bristol";
+                    const double(*const quadro)[2] = gr ? CAPRONI : scheda_->fusoliera.stile == "sva" ? SVA : scheda_->fusoliera.stile == "dfw" ? DFW : scheda_->fusoliera.stile == "sia" ? SIA : scheda_->fusoliera.stile == "sp3" ? SP3 : scheda_->fusoliera.stile == "pomilio" ? POMILIO : scheda_->fusoliera.stile == "re8" ? RE8 : bristol ? BRISTOL : scheda_->fusoliera.stile == "ufag" ? UFAG : scheda_->fusoliera.stile == "aviatik" ? AVIATIK : scheda_->phonix_due() ? PHONIX_DUE : scheda_->fusoliera.stile == "phonix" ? PHONIX : scheda_->fusoliera.stile == "phonix_c" ? PHONIX_C : camel ? CAMEL : scheda_->spad13() ? SPAD13 : scheda_->motore.a_v ? SPAD : scheda_->biposto() ? (e_italiana(scheda_->nazione) ? SAML : BRANDENBURG) : scheda_->fusoliera.stile == "nieuport" ? NIEUPORT : scheda_->motore.rotativo ? HANRIOT : OEFFAG;
                     fori_quadro.emplace_back(y, z);
                     for (std::size_t k = 0; k < (gr ? 13u : 7u); ++k) {
                         const auto& dove = quadro[k];
                         if (!quadro_rotto[k] && std::hypot(y - dove[0], 0.8 * (z - dove[1])) < (gr ? (k < 3 || k == 7 || k == 8 ? 0.036 : 0.022) : k == 1 || k == 2 ? 0.052 : 0.032)) {
                             static constexpr const char* NOMI[13]{"l'indicatore della benzina", "il contagiri", "l'altimetro", "l'orologio", "il manometro dell'aria", "il manometro dell'olio", "il termometro dell'acqua", "il contagiri del motore sinistro", "il contagiri del motore destro", "il manometro dell'olio del sinistro", "il manometro dell'olio del destro", "il termometro del sinistro", "il termometro del destro"};
                             quadro_rotto[k] = true;
-                            if (a.cronaca) a.cronaca->scrivi(numero, std::string("in frantumi ") + ((camel || scheda_->fusoliera.stile == "re8") && k == 6 ? "l'anemometro" : camel && k == 5 ? "il pulsometro dell'olio" : NOMI[k]));
+                            if (a.cronaca) a.cronaca->scrivi(numero, std::string("in frantumi ") + ((camel || bristol || scheda_->fusoliera.stile == "re8") && k == 6 ? "l'anemometro" : bristol && k == 3 ? "il termometro dell'acqua" : camel && k == 5 ? "il pulsometro dell'olio" : NOMI[k]));
                         }
                     }
                 }

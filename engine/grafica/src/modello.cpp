@@ -74,6 +74,10 @@ double apertura(const Scheda& s, double x, double y) {
         const double q = (x - xp - 0.02) / 0.29;
         return std::min(std::pow(std::pow(std::abs(q), 2.4) + std::pow(std::abs(y) / 0.255, 2.4), 1 / 2.4), std::hypot((x - f.x_osservatore) / 0.36, y / 0.325));
     }
+    if (f.stile == "bristol") {        // due aperture quasi attaccate: il pilota in un'ellisse sotto l'intaglio dell'ala, dietro il tondo dell'anello [M]
+        const double q = (x - xp) / 0.27;
+        return std::min(std::pow(std::pow(std::abs(q), 2.4) + std::pow(std::abs(y) / 0.27, 2.4), 1 / 2.4), std::hypot((x - f.x_osservatore) / 0.36, y / 0.345));
+    }
     if (f.stile == "pomilio") {        // il pilota in una D, diritta davanti contro il parabrezza; dietro il tondo del cerchio [M]
         const double q = (x - xp + 0.03) / 0.25, d = q > 0 ? 5.0 : 2.2, a = std::pow(std::pow(std::abs(q), d) + std::pow(std::abs(y) / 0.31, d), 1 / d);
         return std::min(a, std::hypot((x - f.x_osservatore) / 0.37, y / 0.345));

@@ -1,0 +1,269 @@
+# Bristol F.2b, caccia biposto britannico. Fonti e misure: docs/ricerca/58_bristol_f2b.md
+# L'origine è all'11% dietro il quarto di corda medio, e z = 0 è l'asse dell'elica; le misure [M] vengono dai disegni in scala di Flight, 23 gennaio 1919
+nome = "Bristol F.2b"
+sigla = "Bristol F.2b"
+nazione = "gran_bretagna"
+
+[storia]                                  # col Falcon III, senza bombe [F]
+vmax_kmh = 203.0                          # 126 miglia l'ora al suolo; 123 a 1.524 m, 113 a 3.048, 105 a 4.572 [F]
+salita = [[3048.0, 675.0]]                # 10.000 piedi in 11 minuti e un quarto [F]
+tangenza = 6096.0                         # 20.000 piedi [F]
+
+[masse]                                   # vuoto 877, carico fra 1.261 e 1.292 kg [F]; la divisione fra i pezzi è [S]
+motore = 350.0                            # 324 a secco [F], più il radiatore vuoto
+elica = 28.0
+cofano = 30.0
+castello = 22.0
+fusoliera = 105.0
+ala_superiore = 78.0
+ala_inferiore = 78.0
+montanti = 22.0
+cavi = 14.0
+cabane = 10.0
+impennaggi = 26.0
+carrello = 45.0
+pattino = 6.0
+serbatoi = 22.0
+comandi = 11.5
+pilota = 81.5
+osservatore = 81.5
+arma = 14.0
+munizioni = 22.0                          # per arma: 68 kg in tutto nella condizione più carica [F]
+equipaggiamento = 8.0
+benzina_l = 204.6                         # 45 galloni [F]
+olio_l = 18.2                             # 4 [F]
+acqua_l = 29.5                            # 6 e mezzo [F]
+
+[limiti]
+rottura_g = 6.6                           # [S]: robusto per fama, fatto per combattere come un monoposto
+rottura_g_negativi = 3.3
+picchiata_rottura_kmh = 420.0             # [S]; «giù a piombo per migliaia di piedi» [F]
+
+[leve]                                    # più pesante di un monoposto sui comandi, ma ubbidisce [F]; quanto è [S]
+sforzo = [1.05, 1.00, 1.0]
+prontezza = 0.08
+
+[profilo]                                 # R.A.F. 15 [S]
+pendenza = 5.6
+alfa0 = -2.6
+cl_max = 1.22
+cl_min = -0.85
+cd0 = 0.011
+cm0 = -0.050
+cd_porta = 0.006
+
+[ala_superiore]
+semiapertura = 5.98                       # 39 piedi e 3 pollici [F]
+corda = 1.676                             # 5 piedi e mezzo [F]
+semicentro = 0.76                         # [M]
+interno_y = 2.22                          # due campate [M]
+montante_y = 4.49
+x_attacco = 0.833
+z = 0.90
+diedro = 3.5                              # [F]
+incidenza = 1.75                          # [F]
+longheroni = [0.13, 0.64]                 # [M]
+alettoni = true                           # su tutte e due le ali [F]
+inizio_alettone = 3.70                    # [M]
+corda_alettone = 0.42
+presa_alettone = 0.55                     # [S]
+rastremata = true
+svaso = 0.76                              # sopra il pilota il bordo d'uscita è tagliato [M]
+fondo_svaso = 0.42
+piena = 1.034                             # con questo tornano i 37,68 m² [F]
+
+[ala_inferiore]
+semiapertura = 5.98
+corda = 1.676
+semicentro = 0.42                         # passa sotto la fusoliera, staccata di 25 centimetri [F]
+interno_y = 2.22
+montante_y = 4.49
+x_attacco = 0.373                         # scalamento 46 cm [F]
+z = -0.738                                # 1,638 sotto l'alta [F]
+diedro = 3.5
+incidenza = 1.75
+longheroni = [0.13, 0.64]
+alettoni = true
+inizio_alettone = 3.70
+corda_alettone = 0.42
+presa_alettone = 0.45
+rastremata = true
+piena = 1.034
+
+[coda]
+x_stabilizzatore = -4.705                 # la cerniera a -5,02 [M]
+z_stabilizzatore = 0.0
+semiapertura = 1.955                      # 12 piedi e 10 [F]
+corda_stabilizzatore = 0.63               # 2,07 m² [F]
+corda_equilibratore = 0.62                # 2,16 m² [F]
+incidenza = 0.5                           # il pilota la regola in volo [F]
+x_deriva = -4.395                         # comincia a -3,77 [M]
+altezza = 1.32
+corda_deriva = 1.25
+corda_timone = 0.46                       # 0,67 m² [F]
+z_deriva = -0.43                          # la pinna è sopra e sotto la fusoliera [F]
+piena_deriva = 0.62                       # 0,99 m² [F]
+
+[fusoliera]
+stile = "bristol"
+x_muso = 1.84
+x_abitacolo = -0.05                       # la tavola degli strumenti; il pilota siede mezzo metro più indietro [M]
+x_osservatore = -1.22                     # schiena contro schiena, i due posti quasi si toccano [F, M]
+z_osservatore = -0.02
+z_pilota = -0.05
+x_posteriore = -1.72
+x_coda = -3.40
+x_fine = -5.02
+semilarghezza = 0.40
+semialtezza = 0.52
+resistenza_perforata = 0.80               # traliccio di abete e filo, coperto di tela [F]
+sezioni = [                               # x, mezza larghezza, dorso, ventre, squadratura [M]
+  [1.84, 0.335, 0.60, -0.32, 2.6],
+  [1.64, 0.375, 0.62, -0.35, 2.9],
+  [1.10, 0.390, 0.62, -0.42, 3.4],
+  [0.48, 0.400, 0.60, -0.50, 4.2],
+  [-0.20, 0.405, 0.50, -0.53, 5.5],
+  [-0.80, 0.400, 0.42, -0.54, 5.5],
+  [-1.62, 0.375, 0.41, -0.53, 5.5],
+  [-2.68, 0.280, 0.37, -0.45, 5.5],
+  [-3.72, 0.160, 0.26, -0.28, 5.0],
+  [-4.40, 0.080, 0.14, -0.14, 4.5],
+  [-5.02, 0.022, 0.03, -0.03, 3.0],
+]
+
+[cabane]
+x_davanti = 0.50
+z_davanti = 0.55
+x_dietro = -0.25
+z_dietro = 0.47
+y = 0.39
+
+[carrello]
+x = 0.424                                 # [M]
+z_asse = -1.323
+semicarreggiata = 0.83                    # 5 piedi e 5 pollici e un quarto [F]
+raggio_ruota = 0.375                      # gomme 750 × 125 [F]
+corsa = 0.13
+discesa_rottura = 3.8
+z_pattino = -0.95                         # [M]
+x_pattino = -4.05
+gamba_davanti = 0.04
+gamba_dietro = -0.80
+
+[motore]
+tipo = "a_v"
+nome = "Rolls-Royce Falcon III"
+cilindri = 12
+cavalli = 279.0                           # 275 britannici [F]
+giri = 2250.0                             # [S]; 288 a 2.300 al banco [F]
+riduzione = 0.589                         # epicicloidale [F che c'è]; il rapporto è [S]
+sinistrorsa = true                        # «left-hand» [F]
+mezzo_angolo = 30.0
+inerzia = 3.6                             # [S]
+guasti_h = 0.012                          # [S]: fra i più sicuri del tempo
+z_elica = 0.0
+z_albero = 0.0                            # riduttore coassiale [F]
+x = 1.10
+raggio = 0.40
+lungo = 0.62
+diametro_elica = 2.946                    # due pale: 9 piedi e 8 [F]
+rende = 0.59                              # [S], perché la salita sia quella della prova
+stallo = 0.05
+consumo_kg_h = 60.5                       # 84 litri l'ora [F]
+olio_kg_h = 3.1                           # 3,4 litri [F]
+
+[olio]
+x = 0.45
+y = 0.0
+z = -0.36
+
+[persiane]                                # orizzontali, davanti al radiatore [F]
+caldo = 0.0050
+fermo = 0.06
+fredda = 0.12
+
+[radiatore]                               # nel muso, tutt'intorno all'albero dell'elica [F]
+x = 1.74
+y = 0.0
+z = 0.14
+sx = 0.10
+sy = 0.33
+sz = 0.44
+
+[[serbatoi]]                              # la Vickers ci passa dentro, in un tunnel [F]
+nome = "serbatoio anteriore"
+x = 0.28
+y = 0.0
+z = 0.12
+sx = 0.18
+sy = 0.36
+sz = 0.34
+parte = 0.58                              # [S]
+pressione = true
+
+[[serbatoi]]                              # sotto il sedile del pilota
+nome = "serbatoio posteriore"
+x = -0.45
+y = 0.0
+z = -0.36
+sx = 0.28
+sy = 0.34
+sz = 0.13
+parte = 0.42
+pressione = true
+
+[bombe]
+nome = "dodici Cooper da 20 libbre"
+quante = 12                               # [F]
+kg = 10.9
+x = -0.30
+y = 0.0
+z = -0.95
+tipo = "schegge"
+esplosivo = 0.18
+resistenza = 0.05
+nelle_prestazioni = false
+a_richiesta = true
+sotto_ali = true                          # le rastrelliere si vedono sotto l'ala bassa del D8084 [fotografia]
+
+[[carichi]]
+nome = "due da 112 libbre"
+bombe = [[2, 50.8, "mina", 0.25]]         # fino a 240 libbre [F]
+
+[[armi]]
+nome = "Vickers di prua"                  # in mezzo, sotto il cofano: spara da un foro in cima al radiatore [F]
+colpi = 950                               # [S]: in tutto a bordo circa 2.000 colpi [F]
+cadenza = 600.0
+v0 = 744.0
+massa_g = 11.3
+calibro_mm = 7.9
+frena_km = 0.9
+si_rovescia = 1.0
+giri_colpo = 1.5                          # Constantinesco [F]
+fascia_giri = [400, 2400]
+gelo = [-18, -44]                         # sta al caldo, fra le due file di cilindri [S]
+x = 0.40
+y = 0.0
+z = 0.46
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante", "ordinaria"]   # [S]
+
+[[armi]]
+nome = "Lewis dell'osservatore"
+colpi = 679                               # sette tamburi da 97 [F]
+cadenza = 550.0
+v0 = 744.0
+massa_g = 11.3
+calibro_mm = 7.9
+frena_km = 0.9
+si_rovescia = 1.0
+gelo = [-22, -48]
+x = -1.22
+y = 0.0
+z = 0.57
+cerchio = 0.40                            # anello Scarff [F]; raggio [M]
+mobile = true
+caricatore = 97
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante", "ordinaria"]
+
+[aspetto]
+livrea = "bristol_139"

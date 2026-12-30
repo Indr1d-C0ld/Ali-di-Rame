@@ -1,0 +1,51 @@
+titolo = "Rolls-Royce Falcon III"
+occhiello = "DODICI CILINDRI A V, AD ACQUA"
+capitolo = "Motori"
+ordine = 17
+dati = [
+  ["Cilindri", "12, a V di 60 gradi", "F"],
+  ["Alesaggio e corsa", "102 × 146 mm", "F"],
+  ["Cilindrata", "14,2 litri", "F"],
+  ["Potenza", "275 CV; 288 al banco", "F"],
+  ["Giri", "2.300 al minuto a 288 CV", "F"],
+  ["Peso a secco", "324 kg", "F"],
+  ["Benzina e olio", "84 e 3,4 litri l'ora", "F"],
+  ["Compressione", "5,3 : 1", "F"],
+  ["Acqua", "29,5 litri", "F"],
+  ["Elica", "sinistrorsa, col riduttore epicicloidale", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "bristol_f2b", come = "motore", testo = "Il Falcon sta chiuso nel cofano del Bristol. Fuori si vede solo lo scarico, uno per fila di cilindri." },
+  { tipo = "aereo", che = "bristol_f2b", come = "muso", testo = "Le persiane davanti al radiatore. Le comanda il pilota." },
+  { tipo = "aereo", che = "bristol_f2b", come = "moto", testo = "Al minimo e poi su di giri. Invio per ingrandire e sentirlo." },
+]
+vedi = ["bristol_f2b", "hispano_8a", "liquidi", "suono"]
+fonti = [
+  "Wikipedia, Rolls-Royce Falcon: en.wikipedia.org/wiki/Rolls-Royce_Falcon",
+  "Their Flying Machines, Bristol F.2B (Bruce; Barnes; Mason; Green; Thetford; Hauke; Flight 1919): flyingmachines.ru/Site2/Crafts/Craft25432.htm",
+  "A. Sephton, prova in volo del D8096, Pilot, 2016: pilotweb.aero",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+È il fratello minore dell'Eagle: lo disegnarono nel 1915 riducendone le misure. Cominciarono a farlo in serie nel settembre 1916 e smisero nel 1927, dopo 2.185 esemplari.
+"""
+
+[[sezioni]]
+titolo = "Il riduttore"
+testo = """
+I cilindri girano a più di duemila giri, l'elica a poco più della metà. In mezzo c'è un treno d'ingranaggi epicicloidale, in asse con l'albero: per questo l'elica sta nel centro del radiatore. Dentro c'è una frizione: se l'elica dà uno strappo, slitta lei e gli ingranaggi si salvano.
+"""
+
+[[sezioni]]
+titolo = "L'acqua"
+testo = """
+Lo si prova a pieni giri solo quando l'acqua passa i sessanta gradi. In discesa, col motore al minimo, si chiudono le persiane; altrimenti si raffredda e tossisce proprio quando serve.
+"""
+
+[[sezioni]]
+titolo = "La benzina"
+testo = """
+Sta in due serbatoi in pressione. L'aria la dà una pompa mossa dal motore, aiutata da una piccola elica sulla gamba destra del carrello; se si fermano tutte e due, c'è quella a mano.
+"""

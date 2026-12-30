@@ -154,7 +154,7 @@ void Sortita::entra(Scena& z, const Uscita& u) {
     if (piano(p, u.via.front()) < 9000) p.z = std::clamp(piano(p, u.via.front()) / 9000 * u.quota, 350.0, u.quota);       // chi è appena partito sta ancora salendo
     const V3 av{std::cos(prua), std::sin(prua), 0}, si{-av.y, av.x, 0};
     int capo = -1;
-    const bool biposto = aereo_biposto(aereo);
+    const bool biposto = aereo_biposto(aereo) && !(aereo_da_caccia(aereo) && u.che == Impiego::pattuglia);
     for (std::size_t i = 0; i < u.piloti.size(); ++i) {
         const Persona* q = fronte->persona(u.piloti[i]);
         if (!q || q->stato != Stato::attivo || !fronte->persona(u.piloti[i])) continue;
@@ -433,7 +433,7 @@ std::vector<std::string> Sortita::nomi(const Intervento& i) const {
     }
     for (const auto& k : chi_)
         if (k.ruolo == Ruolo_::gregario && k.uscita < 0 && k.persona >= 0) {
-            std::string s = (aereo_biposto(ordine.aereo) ? "Di scorta: " : "Con voi: ") + fronte->persona(k.persona)->firma();
+            std::string s = (!aereo_da_caccia(ordine.aereo) ? "Di scorta: " : "Con voi: ") + fronte->persona(k.persona)->firma();
             for (const auto& v : i.voci) {
                 if (v.chi == k.persona && v.che == Cenno::Che::cade) s += ", caduto";
                 if (v.chi == k.persona && v.che == Cenno::Che::ferito) s += ", ferito";

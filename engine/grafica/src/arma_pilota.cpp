@@ -221,7 +221,7 @@ V3 ArmiDelPilota::occhio(const Velivolo& v) {
 }
 bool ArmiDelPilota::si_vede(const Scheda& s, const Arma& a) {
     const auto& f = s.fusoliera.stile;
-    return !a.mobile && !s.grande() && f != "phonix" && f != "phonix_c" && f != "ufag" && !(f == "nieuport" && a.cambio > 0) && !albatros(s);      // sotto il cofano non c'è niente da vedere
+    return !a.mobile && !s.grande() && f != "phonix" && f != "phonix_c" && f != "ufag" && f != "bristol" && !(f == "nieuport" && a.cambio > 0) && !albatros(s);      // sotto il cofano non c'è niente da vedere
 }
 
 ArmiDelPilota::ArmiDelPilota(const Scheda& s) {
@@ -236,7 +236,7 @@ ArmiDelPilota::ArmiDelPilota(const Scheda& s) {
         Posto q;
         Modello m;
         if (a.mobile || s.grande() || (!si_vede(s, a) && !dentro_)) { q_.push_back(q), m_.push_back({}); continue; }
-        q.tipo = e_tedesca(s.nazione) ? Tipo::spandau : hanriot || spad || camel || sva ? Tipo::vickers : e_italiana(s.nazione) ? Tipo::revelli : Tipo::schwarzlose;
+        q.tipo = e_tedesca(s.nazione) ? Tipo::spandau : hanriot || spad || camel || sva || stile == "re8" ? Tipo::vickers : e_italiana(s.nazione) ? Tipo::revelli : Tipo::schwarzlose;
         q.nastro = ((camel || sva) && cg.y > 0) || (s.spad13() && cg.y < 0) ? 1 : -1;       // sullo SPAD XIII la cassetta sta in mezzo, fra le due armi [B4]; sul Camel i nastri entrano da fuori, uno per parte [S]
         q.lunga = camel;
         if (q.tipo == Tipo::spandau) q.nastro = -1;

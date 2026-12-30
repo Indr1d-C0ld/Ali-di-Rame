@@ -398,6 +398,10 @@ void Velivolo::tara() {
             const double lungo = std::max(p.semi.y, p.semi.z), regge_ = 3400 * 4 * p.semi.x * lungo;
             f = std::max(f, regge_), mm = std::max(mm, regge_ * lungo);
         }
+        if (scheda_->z_deriva < -0.40 && (p.tipo == Tipo::timone || p.tipo == Tipo::deriva)) {      // la pinna sopra e sotto la fusoliera, incernierata per tutta l'altezza: stessa regola [S]
+            const double regge_ = 3400 * 4 * p.semi.x * p.semi.z;
+            f = std::max(f, regge_), mm = std::max(mm, regge_ * p.semi.z * 1.5);
+        }
         if (p.tipo == Tipo::fusoliera) k *= scheda_->limiti.schiena, f *= scheda_->limiti.schiena, mm *= scheda_->limiti.schiena;      // l'UFAG si spezzava sui campi cattivi: regge il volo, meno le botte [dossier 18]
         g.f = std::max(f, 2 * ra[i] * k), g.m = std::max(mm, 2 * rb[i] * k);   // il 2: forza e momento si sommano nell'uso
         if (p.tipo == Tipo::motore && scheda_->difetti.castello_g > 0) k = scheda_->difetti.castello_g / n, g.f = 2 * ra[i] * k, g.m = 2 * rb[i] * k;      // il castello cede a quei g, e non oltre
