@@ -1,6 +1,6 @@
 # Per cominciare
 
-**Ali di Rame** è un simulatore di volo sul fronte italiano, dal novembre 1917 al novembre 1918. Si volano ventisette aerei, da soli o in pattuglia, dentro una guerra che va avanti anche quando non ci siete.
+**Ali di Rame** è un simulatore di volo sul fronte italiano, dal novembre 1917 al novembre 1918. Si volano ventotto aerei, da soli o in pattuglia, dentro una guerra che va avanti anche quando non ci siete.
 
 Ogni aereo è fatto di pezzi. Lo stesso pezzo pesa, porta, si colpisce, brucia e si stacca. Per questo un danno non toglie punti: cambia il modo in cui l'aereo vola.
 
@@ -259,7 +259,7 @@ Senza una ruota, tenete su quell'ala finché c'è velocità. Senza carrello la p
 
 ![Il serbatoio scoppia in volo, e i rottami dopo l'urto](scoppio.png,schianto.png)
 
-# I ventisette aerei
+# I ventotto aerei
 
 I numeri delle schede sono quelli da cui parte il gioco, e vengono dai suoi file di dati. Velocità e salita storiche hanno una fonte; molti limiti di rottura sono stime. I commenti in `data/aerei/` dicono quali.
 
@@ -389,6 +389,12 @@ Il mitragliere di poppa copre anche sotto la coda; a prua sta il comandante, che
 Il più lento di tutti, e l'unico fatto per non farsi sentire. Vola dal 15 maggio 1918, **di notte**, e porta di là informatori e piccioni.
 **Il silenziatore**: `F6` lo inserisce, `F7` libera lo scarico; se non ci badate, ci bada il pilota. Salite a scarico libero e inseritelo oltre il fronte. Toglie forza e si arroventa: poco gas, o si sfonda.
 Ha quattro ruote: posatelo piatto, con un po' di velocità in mano. L'informatore spinge giù la coda e lo volta. Spara solo in avanti: alle spalle non c'è difesa.
+
+@aereo macchi_m5
+Il caccia della Marina, dal 10 novembre 1917. Parte **dall'acqua**, a Sant'Andrea, nella laguna di Venezia; le due armi sono libere dall'elica.
+**Decollo**: i marinai mettono in moto, e al secondo `I` mollano la cima. Tutto gas: lo scafo si alza e plana. Passati i novanta all'ora **tirate**, o resta attaccato all'acqua.
+**Ammaraggio**: vento in faccia, muso appena alto, discesa dolce; toccata l'acqua tenete l'assetto e aspettate che si sieda. Chi arriva duro apre lo scafo: l'acqua entra, e troppa lo affonda.
+Col motore fermo cercate **acqua**, non un prato: non ha ruote.
 
 @aereo gotha_g4
 Il bimotore delle Flik di Aviano, da aprile al 23 settembre 1918. Tre uomini; si vola con la 103/G, dalla Comina, **di notte**.
@@ -688,7 +694,7 @@ Alcune cose che conviene sapere:
 
 - **Le altezze sono vere**, un punto ogni cento metri, ma contate dalla pianura vicina e non dal mare. Il vento non segue ancora le valli.
 - **I tedeschi** ci sono dal novembre 1917 al marzo 1918: si volano nelle sortite libere e nei duelli, non in carriera.
-- **Non ci sono tutti gli aerei.** Mancano per esempio gli SP.4 e gli idrovolanti.
+- **Non ci sono tutti gli aerei.** Mancano per esempio gli SP.4 e gli idrovolanti austro-ungarici: il Macchi M.5, per ora, incontra solo aerei di terra.
 - **La carriera** usa gradi e medaglie documentati; quanto merito serva per averli è una stima. Lo stesso vale per i tempi dell'officina.
 - **Le tavole degli strumenti** di alcuni aerei austro-ungarici sono ricostruite per analogia, dove non abbiamo trovato fotografie.
 - **Missioni e piccoli episodi** delle due campagne sono inventati; date e fatti generali no.

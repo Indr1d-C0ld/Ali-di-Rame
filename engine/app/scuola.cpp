@@ -286,6 +286,7 @@ void LibroDiScuola::lezione(Tela& t) {
     const auto riga = voti_.di(tema(), aereo_);
     testo(t, piccolo_, ax, fy + 42, riga.volte == 0 ? "con questo, mai provata" : "con questo: " + std::to_string(riga.voto) + " su 30, " + (riga.volte == 1 ? "una volta" : std::to_string(riga.volte) + " volte"), CUOIO.in(1));
     if (aereo_solitario(aereo_)) testo(t, piccolo_, ax, fy + 54, "È svelto e atterra lungo: non è il primo da provare.", CUOIO.in(2));
+    else if (aereo_idro(aereo_)) testo(t, piccolo_, ax, fy + 54, "Parte dall'acqua: qui si impara un altro mestiere.", CUOIO.in(2));
     else if (aereo_ == 10) testo(t, piccolo_, ax, fy + 54, "Il Camel non perdona: meglio dopo l'Hanriot.", CUOIO.in(2));
     else if (aereo_grande(aereo_)) testo(t, piccolo_, ax, fy + 54, "Tre motori e ventidue metri d'ala: tutto più lento.", CUOIO.in(2));
     const Rettangolo b{ax, fy + 76, PX1 - ax, 30};
@@ -300,7 +301,7 @@ void LibroDiScuola::pagella(Tela& t) {
     ombra(t, PAGELLA, 5, 5), foglio_bianco(t, PAGELLA, 0.94, 882);
     const int x0 = PAGELLA.x + 26, x1 = PAGELLA.x + PAGELLA.w - 26;
     int y = PAGELLA.y + 20;
-    testo(t, piccolo_, (x0 + x1) / 2, y, aereo_britannico(aereo_) ? "Royal Flying Corps, Training Division" : aereo_nostro(aereo_) ? "Regio Esercito Italiano, Scuole Aviatori" : aereo_tedesco(aereo_) ? "Deutsche Luftstreitkräfte, Fliegerschule" : "k.u.k. Luftfahrtruppen, Fliegerschule", CUOIO.in(2), Allinea::centro), y += 16;
+    testo(t, piccolo_, (x0 + x1) / 2, y, aereo_britannico(aereo_) ? "Royal Flying Corps, Training Division" : aereo_idro(aereo_) ? "Regia Marina, Scuola idrovolanti" : aereo_nostro(aereo_) ? "Regio Esercito Italiano, Scuole Aviatori" : aereo_tedesco(aereo_) ? "Deutsche Luftstreitkräfte, Fliegerschule" : "k.u.k. Luftfahrtruppen, Fliegerschule", CUOIO.in(2), Allinea::centro), y += 16;
     testo(t, titolo_, (x0 + x1) / 2, y, "PAGELLA", NERO.in(1), Allinea::centro), y += 34;
     t.linea_orizzontale(x0, x1, y, CUOIO.in(2)), y += 12;
     testo(t, piccolo_, x0, y + 3, "lezione", CUOIO.in(2)), testo(t, grande_, x0 + 66, y, Lezione::pagina(tema()).nome, CIELO.in(1)), y += 24;

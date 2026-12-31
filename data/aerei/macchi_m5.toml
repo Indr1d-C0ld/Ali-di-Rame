@@ -1,0 +1,223 @@
+# Macchi M.5, il caccia a scafo delle squadriglie di Venezia. Fonti e misure: docs/ricerca/63_macchi_m5.md
+# [F] fonte, [M] misurato sulle tavole di M. Digmayer, [C] calcolato, [S] stima nostra.
+# L'origine è a metà altezza dello scafo, sopra il redan: la chiglia sta 41 cm più in basso, l'asse dell'elica un metro e mezzo più in alto
+nome = "Macchi M.5"
+sigla = "M.5"
+nazione = "italia"
+
+[storia]
+vmax_kmh = 189.0                          # [F]
+salita = [[1000.0, 210.0], [3000.0, 750.0]]       # [F]: 3'30" e 12'30"; altre tabelle danno 10' e 12'52" per i tremila
+tangenza = 5000.0                         # [S]: le fonti vanno da 4.600 a 6.200
+
+[masse]                                   # vuoto 720, carico 990 kg [F]; la divisione fra i pezzi è [S]
+motore = 250.0
+elica = 22.0
+cofano = 12.0
+castello = 22.0
+fusoliera = 165.0                         # lo scafo, d'ossatura di frassino e fasciame di compensato
+ala_superiore = 78.0
+ala_inferiore = 34.0
+montanti = 16.0
+cavi = 10.0
+cabane = 12.0
+impennaggi = 22.0
+carrello = 14.0                           # i due galleggianti d'ala
+pattino = 0.0
+serbatoi = 16.0
+comandi = 11.0
+pilota = 80.0
+arma = 17.0
+munizioni = 12.0
+equipaggiamento = 8.0                     # l'ancora, la gassa, la pompa a mano
+benzina_l = 165.0                         # [C]: 3 ore e 40 [F] a gas ridotto
+olio_l = 12.0
+acqua_l = 26.0
+
+[limiti]
+rottura_g = 7.0                           # [S]
+rottura_g_negativi = 3.5
+picchiata_rottura_kmh = 340.0             # [S]
+
+[profilo]
+pendenza = 5.6
+alfa0 = -4.0
+cl_max = 1.36
+cl_min = -0.80
+cd0 = 0.013
+cm0 = -0.070
+
+[ala_superiore]
+semiapertura = 5.95                       # [F]
+corda = 1.60                              # [M]
+semicentro = 1.20                         # fin dove salgono i montanti dallo scafo [M]
+montante_y = 3.04                         # [M]
+esterno_y = 4.80                          # la gamba in fuori della V [M]
+x_attacco = 0.91
+z = 2.39
+diedro = 0.0                              # [M]
+freccia = 5.9                             # [M]
+incidenza = 2.5                           # [S]
+longheroni = [0.12, 0.62]
+alettoni = true                           # solo di sopra [M]
+inizio_alettone = 3.55
+corda_alettone = 0.26
+trapezia = true
+
+[ala_inferiore]
+semiapertura = 4.48                       # [F]
+corda = 0.98                              # [M]
+semicentro = 0.48
+montante_y = 3.04
+x_attacco = 0.18
+z = 0.45
+diedro = 3.0                              # [M]
+freccia = 5.9
+incidenza = 2.5
+longheroni = [0.14, 0.66]
+trapezia = true
+
+[coda]
+x_stabilizzatore = -4.62
+z_stabilizzatore = 0.91                   # posato sulla pinna, fuori dagli spruzzi [M]
+semiapertura = 1.43                       # [M]
+corda_stabilizzatore = 0.72
+corda_equilibratore = 0.62
+incidenza = -1.5                          # [S]: l'elica sta in alto e spinge il muso in giù
+x_deriva = -4.62
+z_deriva = 0.78
+altezza = 1.13                            # [M]
+corda_deriva = 0.75
+corda_timone = 0.62
+
+[cabane]                                  # dal bordo dello scafo salgono in fuori fino all'ala alta [M]
+x_davanti = 0.62
+z_davanti = 0.44
+x_dietro = -0.30
+z_dietro = 0.42
+y = 0.46
+
+[fusoliera]
+stile = "scafo"
+x_muso = 2.75
+x_abitacolo = 1.07                        # davanti alle ali, sotto il motore [M]
+z_pilota = -0.10
+x_posteriore = -0.10
+x_coda = -2.70
+x_fine = -4.99
+semilarghezza = 0.53
+semialtezza = 0.44
+resistenza_perforata = 0.90
+sezioni = [                               # lo scafo: x, mezza larghezza, dorso, chiglia, squadratura [M]
+  [2.75, 0.060, 0.390, 0.180, 2.5],
+  [2.62, 0.170, 0.410, 0.050, 3.0],
+  [2.45, 0.270, 0.430, -0.080, 3.5],
+  [2.05, 0.400, 0.450, -0.230, 4.0],
+  [1.55, 0.490, 0.470, -0.330, 4.5],
+  [1.15, 0.530, 0.530, -0.370, 5.0],
+  [0.95, 0.535, 0.580, -0.380, 5.0],
+  [0.45, 0.550, 0.560, -0.400, 5.0],
+  [0.15, 0.550, 0.500, -0.405, 5.0],
+  [-0.09, 0.550, 0.460, -0.410, 5.0],     # il redan: qui la carena fa un gradino di dieci centimetri
+  [-0.10, 0.550, 0.460, -0.310, 5.0],
+  [-1.05, 0.440, 0.430, -0.195, 4.5],
+  [-2.25, 0.320, 0.420, -0.050, 4.0],
+  [-3.55, 0.220, 0.500, 0.105, 3.5],
+  [-4.30, 0.150, 0.720, 0.190, 3.0],      # la pinna di coda, che porta su lo stabilizzatore
+  [-4.99, 0.070, 0.880, 0.270, 2.5],
+]
+
+[scafo]
+x_redan = -0.10                           # [M]
+redan = 0.10                              # [M]
+z_linea = -0.10                           # [C]
+carena = 0.035                            # rad: di quanto la chiglia sale davanti al redan [M]
+y = 3.04                                  # i galleggianti sotto i montanti [M]
+x = -0.42
+z = 0.14
+lungo = 0.85
+largo = 0.30
+alto = 0.36
+regge = 6.0                               # [S]
+
+[motore]
+tipo = "in_linea"
+nome = "Isotta Fraschini V.4B 160 CV"
+cilindri = 6                              # [F]
+cavalli = 160.0                           # [F]
+giri = 1400.0                             # [S]
+inerzia = 6.0                             # [S]
+x = -0.04
+raggio = 0.34
+lungo = 0.72
+diametro_elica = 2.50                     # [M]
+rende = 0.70                              # [S], perché tornino velocità e salita
+stallo = 0.10
+consumo_kg_h = 37.0                       # [S]
+olio_kg_h = 2.2
+
+[[gruppi]]
+nome = ""
+x = -0.04
+y = 0.0
+z = 1.52
+spinge = true
+radiatore = [0.80, 0.0, 1.50, 0.06, 0.24, 0.30]        # in testa alla gondola [M]
+olio = [0.45, 0.0, 1.16]
+
+[[serbatoi]]                              # dietro la schiena del pilota [S]
+nome = "serbatoio principale"
+x = -0.18
+y = 0.0
+z = 0.02
+sx = 0.24
+sy = 0.36
+sz = 0.27
+parte = 0.90
+pressione = true
+
+[[serbatoi]]                              # [S]
+nome = "serbatoio a caduta"
+x = 0.05
+y = 0.60
+z = 2.40
+sx = 0.34
+sy = 0.24
+sz = 0.05
+parte = 0.10
+nell_ala = true
+
+[[armi]]                                  # due, sepolte nel muso: senza elica davanti non serve sincronizzarle [F]
+nome = "Fiat sinistra"
+colpi = 300                               # [S]
+cadenza = 450.0
+v0 = 645.0
+massa_g = 10.45
+calibro_mm = 6.8
+frena_km = 1.4
+si_rovescia = 0.3
+gelo = [-10, -30]
+x = 1.78
+y = 0.17
+z = 0.30
+sepolta = true
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante"]
+
+[[armi]]
+nome = "Fiat destra"
+colpi = 300
+cadenza = 450.0
+v0 = 645.0
+massa_g = 10.45
+calibro_mm = 6.8
+frena_km = 1.4
+si_rovescia = 0.3
+gelo = [-10, -30]
+x = 1.78
+y = -0.17
+z = 0.30
+sepolta = true
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante"]
+
+[aspetto]
+livrea = "macchi_m5"

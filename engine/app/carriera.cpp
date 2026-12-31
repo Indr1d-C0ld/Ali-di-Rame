@@ -28,8 +28,8 @@ const char* const EMBLEMI_[]{"nessuno", "una stella", "un cuore", "un quadro di 
 constexpr int DISEGNI = 17, LETTERE = 36;             // poi le lettere e le cifre
 const char* const COLORI[]{"-", "bianco", "nero", "rosso", "giallo", "verde", "blu"};
 const char* const COSE[]{"emblema", "colore", "tondo sotto", "fascia", "muso"};
-const char* arma_di(Bandiera p, int giorno) {         // il 1° aprile 1918 il Royal Flying Corps e l'aviazione della Marina diventano la Royal Air Force
-    return p == Bandiera::italiana ? "Regio Esercito" : p == Bandiera::austriaca ? "k.u.k. Luftfahrtruppen" : p == Bandiera::tedesca ? "Deutsche Luftstreitkräfte" : giorno < giorno_di(1918, 4, 1) ? "Royal Flying Corps" : "Royal Air Force";
+const char* arma_di(Bandiera p, int giorno, bool marina = false) {         // il 1° aprile 1918 il Royal Flying Corps e l'aviazione della Marina diventano la Royal Air Force
+    return p == Bandiera::italiana ? marina ? "Regia Marina" : "Regio Esercito" : p == Bandiera::austriaca ? "k.u.k. Luftfahrtruppen" : p == Bandiera::tedesca ? "Deutsche Luftstreitkräfte" : giorno < giorno_di(1918, 4, 1) ? "Royal Flying Corps" : "Royal Air Force";
 }
 
 void testo(Tela& t, const Carattere& c, int x, int y, const std::string& s, std::uint8_t col, Allinea a = Allinea::sinistra) { c.disegna(t, x, y, s, col, a); }
@@ -219,6 +219,7 @@ void Scrivania::vai(Foglio q) {
     foglio_ = q, fermo_ = 0, rumore(Specie::carta, 0.4, 300);
     if (q == il_reparto && c_) {
         altri_ = Carriera::reparti_aperti(c_->anagrafe().parte, c_->giorno());
+        std::erase_if(altri_, [&](int k) { return Schieramento::piave().reparti[S(k)].marina != c_->reparto().marina; });
         std::erase(altri_, c_->voi().reparto);
         riga_[q] = std::clamp(riga_[q], 0, std::max(0, static_cast<int>(altri_.size()) - 1));
     }
@@ -433,8 +434,8 @@ void Scrivania::pagina_posti(Tela& t) {
         if (r.guasto) testo(t, medio_, X0 + 44, y + 14, taglia(medio_, "Un foglio che non si legge" + (r.nome.empty() ? "" : ": " + r.nome), X1 - X0 - 60), ROSSO.in(2)), testo(t, piccolo_, X0 + 44, y + 34, taglia(piccolo_, r.perche + ". Resta dov'è: qui non si scrive niente", X1 - X0 - 60), grigio);
         else if (!r.c_e) testo(t, medio_, X0 + 44, y + 22, "Un foglio bianco: ci si presenta a un reparto", grigio);
         else {
-            testo(t, grande_, X0 + 44, y + 4, taglia(grande_, gradi_di(r.parte)[S(r.grado)] + " " + r.nome, 380), ink);
-            if (r.reparto >= 0) testo(t, medio_, X0 + 44, y + 24, Schieramento::piave().reparti[S(r.reparto)].nome + ", " + arma_di(r.parte, r.giorno), CIELO.in(1));
+            testo(t, grande_, X0 + 44, y + 4, taglia(grande_, gradi_di(r.parte, r.reparto >= 0 && Schieramento::piave().reparti[S(r.reparto)].marina)[S(r.grado)] + " " + r.nome, 380), ink);
+            if (r.reparto >= 0) testo(t, medio_, X0 + 44, y + 24, Schieramento::piave().reparti[S(r.reparto)].nome + ", " + arma_di(r.parte, r.giorno, Schieramento::piave().reparti[S(r.reparto)].marina), CIELO.in(1));
             testo(t, piccolo_, X0 + 44, y + 42, data_scritta(std::min(r.giorno, ultimo_giorno() + 6)) + f(r.voli == 1 ? "   un volo" : "   %.0f voli", r.voli) + f(r.vittorie == 1 ? "   una vittoria" : "   %.0f vittorie", r.vittorie), grigio);
             if (r.fine != Carriera::Fine::no) timbro(t, stampo_, X1 - 14, y + 18, r.fine == Carriera::Fine::caduto ? "CADUTO" : r.fine == Carriera::Fine::prigioniero ? "PRIGIONIERO" : "CONGEDATO", r.fine == Carriera::Fine::pace ? VERDE.in(2) : ROSSO.in(3), static_cast<std::uint32_t>(i) + 40);
         }
@@ -463,9 +464,9 @@ void Scrivania::modulo(Tela& t) {
     const auto v = reparti_possibili();
     const int rep = v.empty() ? -1 : v[S(quale_ % static_cast<int>(v.size()))];
     const int primo = a_.parte == Bandiera::italiana ? (a_.ufficiale ? 6 : 1) : a_.parte == Bandiera::britannica ? 1 : a_.ufficiale ? 5 : 0;
-    const std::string V[]{a_.nome + (voce_ == 0 && std::fmod(t_, 0.8) < 0.4 ? "_" : ""), arma_di(a_.parte, a_.giorno), a_.parte == Bandiera::britannica || a_.ufficiale ? "ufficiale" : "dalla truppa", rep < 0 ? "nessuno" : sc.reparti[S(rep)].nome, data_scritta(a_.giorno), a_.clemente ? "clemente" : "com'era davvero", a_.storico ? "quello dei libri" : "aperto"};
+    const std::string V[]{a_.nome + (voce_ == 0 && std::fmod(t_, 0.8) < 0.4 ? "_" : ""), arma_di(a_.parte, a_.giorno, rep >= 0 && sc.reparti[S(rep)].marina), a_.parte == Bandiera::britannica || a_.ufficiale ? "ufficiale" : "dalla truppa", rep < 0 ? "nessuno" : sc.reparti[S(rep)].nome, data_scritta(a_.giorno), a_.clemente ? "clemente" : "com'era davvero", a_.storico ? "quello dei libri" : "aperto"};
     const std::string N[]{"nome", "sotto le armi", "si viene", "reparto", "dal giorno", "il destino", "quello degli altri"};
-    const std::string D[]{a_.dove.empty() && a_.prima.empty() ? "" : "Di " + a_.dove + (a_.prima.empty() ? "" : "; prima: " + a_.prima) + ".", "", "Si comincia da " + gradi_di(a_.parte)[S(primo)] + ". " + (a_.parte == Bandiera::britannica ? "" : a_.ufficiale ? "Si può arrivare al comando di un reparto." : "Fra truppa e ufficiali c'è un muro: si arriva alla pattuglia, non al reparto."),
+    const std::string D[]{a_.dove.empty() && a_.prima.empty() ? "" : "Di " + a_.dove + (a_.prima.empty() ? "" : "; prima: " + a_.prima) + ".", "", "Si comincia da " + gradi_di(a_.parte, rep >= 0 && sc.reparti[S(rep)].marina)[S(primo)] + ". " + (a_.parte == Bandiera::britannica ? "" : a_.ufficiale ? "Si può arrivare al comando di un reparto." : "Fra truppa e ufficiali c'è un muro: si arriva alla pattuglia, non al reparto."),
         "", "", a_.clemente ? "Chi cadrebbe si sveglia in ospedale; chi sarebbe preso ritrova la strada di casa. Costa mesi." : "Chi cade è caduto, chi è preso torna a guerra finita. La carriera si chiude lì.", a_.storico ? "Baracca, Brumowski, Barker e gli altri fanno la fine che fecero." : "Chi è nei libri può vivere di più, o di meno."};
     int y = 66;
     for (int i = 0; i < 7; ++i) {

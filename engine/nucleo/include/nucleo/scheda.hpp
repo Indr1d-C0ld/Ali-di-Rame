@@ -181,6 +181,9 @@ struct Scheda {
     struct { bool ci_sono = false; double caldo = 0.0045, fermo = 0, fredda = 0; } persiane{};      // davanti al radiatore, e le apre chi pilota. caldo: per grado sopra i quindici; fermo: andando piano; fredda: potenza che manca finché l'acqua non è calda
     struct { bool c_e = false; double toglie = 0, sente = 1, brucia_s = 0; } silenziatore{};      // toglie: potenza che si mangia; sente: a che frazione della distanza lo si ode; brucia_s: secondi a tutto gas prima che si sfondi
     struct { bool c_e = false; double ricca = 0, povera = 0; } miscela{};      // la leva fine della benzina, sui rotativi inglesi: quanta coppia si perde con troppa, e con troppo poca
+    // Lo scafo di un idrovolante. x_redan: il gradino della carena; redan: quanto è alto; z_linea: dove arriva l'acqua a pieno carico, da fermo; carena: rad, quanto la chiglia sale davanti al redan.
+    // I galleggianti d'ala: y, x, z del fondo, e quanto sono grandi. regge: g che la carena sopporta battendo sull'acqua
+    struct { bool c_e = false; double x_redan = 0, redan = 0.1, z_linea = 0, carena = 0.08, y = 3, x = 0, z = 0, lungo = 1, largo = 0.3, alto = 0.3, regge = 6; } scafo{};
     std::vector<SchedaGruppo> gruppi;  // tutti i motori, il primo compreso; vuoto: ce n'è uno solo
     std::vector<SchedaUomo> uomini;    // oltre al pilota e all'osservatore
     struct { double x = 0, y = 0, z = 0, sx = 0, sy = 0, sz = 0; bool a_parte = false; } radiatore{};   // a parte: una cassetta fuori dall'ala
@@ -222,6 +225,7 @@ struct Scheda {
     bool spinta() const { return !gruppi.empty() && gruppi[0].spinge; }      // l'elica del primo motore sta dietro
     bool a_prua() const { return biposto() && fusoliera.x_osservatore > fusoliera.x_abitacolo; }      // chi osserva siede davanti a chi pilota
     double alzata() const { return grande() ? 0.55 : 0.40; }      // m: di quanto sale chi sta a prua, quando si alza per sparare
+    bool idro() const { return scafo.c_e; }                      // parte dall'acqua e si posa sull'acqua
     int motori() const { return gruppi.empty() ? 1 : static_cast<int>(gruppi.size()); }
 
     static Scheda carica(const std::string& percorso);   // lancia std::runtime_error, col nome della voce che manca

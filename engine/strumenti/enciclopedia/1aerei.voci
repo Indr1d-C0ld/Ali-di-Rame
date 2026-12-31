@@ -479,6 +479,32 @@ Lo ebbero la 5ª e la 7ª Squadriglia dal 1915, poi la 25ª, la 26ª e la 35ª. 
 Il capitano Umberto Gelmetti portò di là il tenente Camillo De Carlo e il soldato Giovanni Bottecchia. Il prato scelto non era sicuro, e atterrarono sull'orlo del campo nemico di Aviano. De Carlo spinse sul traliccio della coda, le ruote davanti si alzarono e l'aereo girò su quelle di dietro. Gelmetti ripartì subito.
 Nel gioco si vola da Marcon, dove fu provato, e solo per il servizio informazioni.
 
+@@ macchi_m5 | Macchi M.5 | IL CACCIA CHE PARTE DALL'ACQUA | Aerei | 35 | aerei/macchi_m5
+D: Durata | 3 h 40 min | F
+D: Costruiti | 240, 244 o 348, secondo la fonte | F
+V: aereo | macchi_m5 | campo | L'M.7101 a Sant'Andrea, coi colori della 260ª: barre rosse e verdi sulla coda dello scafo.
+V: aereo | macchi_m5 | volo | In volo. Il motore sta in alto, fra le ali, e l'elica spinge.
+V: aereo | macchi_m5 | muso | Lo scafo di legno, a un gradino. Le due mitragliatrici sparano da qui: davanti non c'è elica.
+V: aereo | macchi_m5 | motore | L'Isotta nella sua gondola di metallo, col radiatore davanti.
+V: aereo | macchi_m5 | coda | Il piano di coda sta in alto, fuori dagli spruzzi.
+V: aereo | macchi_m5 | nudo | Senza pelle.
+V: danno | macchi_m5 | fori | I fori sotto il pelo dell'acqua, all'ammaraggio, contano.
+V: cabina | macchi_m5 |  | L'abitacolo. Non ho trovato fotografie: il posto degli strumenti e dei comandi è una stima.
+V: campo | Sant'Andrea | linea | La base, sull'isola: scivoli di tavole, hangar di lamiera, carrelli di legno. La disposizione è una stima.
+V: grafico | salita:macchi_m5 |  | I tempi di salita.
+R: idrovolanti isotta_v4b hanriot_hd1 spad7 atterraggio_emergenza confronto_aerei
+F: macchi mar260 doss mod
+# 
+Il caccia della Marina: uno scafo di legno, le ali, un motore che spinge e un uomo solo. Da Venezia teneva il cielo della laguna e accompagnava ricognitori e bombardieri fino a Pola e a Trieste. Regge il confronto coi caccia di terra: 189 chilometri all'ora, mille metri in tre minuti e mezzo.
+# Partire
+I marinai mettono in moto a manovella, coi piedi nell'acqua. Al posto dei tacchi c'è una cima.
+A tutto gas lo scafo si alza e plana sul gradino. Poi bisogna tirare: chi lascia la barra ferma resta attaccato all'acqua, e corre senza partire.
+# Tornare
+Si arriva col vento in faccia, muso appena alto, e si lascia sedere lo scafo da solo. Chi scende a più di sei metri al secondo apre le commessure, e l'acqua entra. Fermi, si pompa a mano; se è troppa, si affonda.
+Se il motore si ferma sulla laguna, si ammara dove capita. Sulla terra no: non ci sono ruote.
+# In combattimento
+Le armi stanno nello scafo, a portata di mano, e non hanno bisogno del sincronizzatore. Il motore sta dietro la testa e copre la vista in alto e all'indietro: da lì arriva chi non si vede.
+
 @@ gotha_g4 | Gotha G.IV | BOMBARDIERE AUSTRO-UNGARICO, DUE MOTORI | Aerei | 47 | aerei/gotha_g4
 D: Apertura e lunghezza | 23,70 e 12,44 m | F
 D: Superficie delle ali | 89,5 m² | F
@@ -548,10 +574,11 @@ D: CV per tonnellata, UFAG | 200 | C
 D: CV per tonnellata, Phönix C.I | 185 | C
 D: CV per tonnellata, Caproni | 136 | C
 D: CV per tonnellata, Voisin | 107 | C
+D: CV per tonnellata, Macchi M.5 | 162 | C
 V: grafico | velocita |  | Velocità massima, dai fogli dei dati.
 V: grafico | salita |  | Tempi di salita. Più la curva è ripida, più l'aereo sale.
 V: grafico | quote |  | Fin dove arrivano gli aerei, i palloni e i cannoni.
-R: nieuport11 nieuport27 pomilio_pe sia7b sp3 re8 bristol_f2b sva5 albatros_d5 dfw_c5 phonix_d2 hanriot_hd1 spad7 spad13 sopwith_camel albatros_d3_oef153 aviatik_d1 phonix_d1 saml_s2 brandenburg_c1 ufag_c1 phonix_c1 caproni_ca3 aeg_g4 gotha_g4 voisin_sit duello
+R: nieuport11 nieuport27 pomilio_pe sia7b sp3 re8 bristol_f2b sva5 albatros_d5 dfw_c5 phonix_d2 hanriot_hd1 spad7 spad13 sopwith_camel albatros_d3_oef153 aviatik_d1 phonix_d1 saml_s2 brandenburg_c1 ufag_c1 phonix_c1 caproni_ca3 aeg_g4 gotha_g4 voisin_sit macchi_m5 duello
 F: hd1 spad sp13ai cam18 herris avi phx saml brc capr mod
 # 
 Nessuno è il migliore in tutto. Il mestiere sta nel portare l'altro a combattere dove si è più forti.

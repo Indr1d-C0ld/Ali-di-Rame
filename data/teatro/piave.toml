@@ -119,6 +119,7 @@ campi = [
   { nome = "Castelgomberto", punto = [45.5617, 11.4222], prua = 120, nostro = true, reparti = "71a Squadriglia" },
   { nome = "Sovizzo", punto = [45.5270, 11.4470], prua = 0, nostro = true, reparti = "71a Squadriglia" },
   { nome = "Nove di Bassano", punto = [45.7230, 11.6820], prua = 0, nostro = true, reparti = "33a, 139a Squadriglia" },
+  { nome = "Sant'Andrea", punto = [45.4335, 12.3830], prua = 45, nostro = true, acqua = true, reparti = "260a e 261a Squadriglia" },      # la stazione idrovolanti di Venezia, sull'isola di Sant'Andrea [F63]; il verso dello specchio d'acqua è [S]
 ]
 
 # punti = [lat, lon, semilarghezza m, intreccio 0…1]: il greto a canali intrecciati sopra Zenson, l'alveo unico fra gli argini sotto

@@ -149,6 +149,7 @@ std::string Uomo::chi() const {
         case Divisa::fante_it: return "fante italiano";
         case Divisa::artigliere_it: return "artigliere italiano";
         case Divisa::autiere_it: return "autiere";
+        case Divisa::marinaio_it: return "marinaio";
         case Divisa::pilota_it: return "pilota italiano";
         case Divisa::fante_au: return "fante austro-ungarico";
         case Divisa::artigliere_au: return "artigliere austro-ungarico";

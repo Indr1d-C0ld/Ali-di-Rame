@@ -251,11 +251,12 @@ V: aereo | caproni_ca3 | motore | Il motore di sinistra in testa alla sua trave,
 V: aereo | caproni_ca3 | moto | Tre motori al minimo, poi su di giri. Non girano mai proprio uguali: Invio per sentirli battere.
 V: danno | caproni_ca3 | acqua | Un radiatore forato: quel motore ha pochi minuti, gli altri due no.
 V: aereo | voisin_sit | motore | Uno solo, sul Voisin, col silenziatore di fianco.
-R: caproni_ca3 voisin_sit liquidi elica avieri
+V: aereo | macchi_m5 | motore | Uno solo anche sul Macchi M.5, in alto fra le ali.
+R: caproni_ca3 voisin_sit macchi_m5 liquidi elica avieri
 F: capr doss mod
 # 
 Isotta-Fraschini di Milano faceva automobili di lusso prima della guerra, e motori d'aviazione durante. Il V.4B da sei cilindri è quello che portò in aria i Caproni da 450 cavalli.
-Uno solo, dietro, spingeva alcuni dei Voisin costruiti a Torino.
+Uno solo, dietro, spingeva alcuni dei Voisin costruiti a Torino; uno solo, in alto, l'idrocaccia Macchi M.5, dove una fonte gli dà 160 cavalli.
 # Tre alla volta
 Si avviano a mano, uno dopo l'altro. L'aviere sta fra la trave e la navicella, gira l'elica, aspetta il contatto; quando quel motore gira tondo passa al successivo. L'ordine che si vede qui, centrale, sinistro e destro, è una nostra scelta.
 # Tre alla volta, ma ognuno per sé

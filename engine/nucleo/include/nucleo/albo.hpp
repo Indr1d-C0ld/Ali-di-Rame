@@ -33,7 +33,7 @@ struct Indole {                    // da 0 a 1; un pilota medio sta a 0,5
 struct Maniera { double alto = -1, vicino = -1, sole = -1, accanito = -1; };     // aspetta in quota e scende; spara da pochi metri; attacca col sole alle spalle
 
 // I gradi, dal più basso: ogni parte la sua scala
-const std::vector<std::string>& gradi_di(Bandiera p);
+const std::vector<std::string>& gradi_di(Bandiera p, bool marina = false);      // la Marina ha gli stessi scalini dell'esercito, con altri nomi
 int primo_ufficiale(Bandiera p);
 
 struct Conto {                     // quello che è successo, contato
@@ -47,6 +47,7 @@ struct Persona {
     bool pilota = true;            // falso: osservatore o mitragliere
     bool vera = false;             // la nomina una fonte
     bool sconosciuta = false;      // solo un cognome: del resto non si sa niente
+    bool marina = false;           // sta in un reparto della Marina: i suoi gradi si chiamano in un altro modo
     std::string dove, prima, lingua, insegna, nota;   // dove è nata, che cosa faceva prima
     int nata = -7000;              // giorno, come nel calendario (0 = 1° gennaio 1917)
     bool nata_circa = false;
@@ -82,7 +83,7 @@ struct Persona {
 
     int vittorie() const { return gia + conto.riconosciute; }
     bool ufficiale() const { return grado >= primo_ufficiale(parte); }
-    const std::string& titolo() const { return gradi_di(parte)[static_cast<std::size_t>(std::clamp(grado, 0, static_cast<int>(gradi_di(parte).size()) - 1))]; }
+    const std::string& titolo() const { return gradi_di(parte, marina)[static_cast<std::size_t>(std::clamp(grado, 0, static_cast<int>(gradi_di(parte, marina).size()) - 1))]; }
     std::string cognome() const;
     std::string firma() const { return titolo() + " " + nome; }
     double mano() const;           // 0–1: quanto vale adesso in un combattimento, con la pratica che ha e la stanchezza che si porta
@@ -93,6 +94,7 @@ struct TipoAereo {
     double vel = 180, forza = 0, dietro = 0;
     int posti = 1;
     int kg = 0;                            // bombe per aereo e per viaggio
+    int dopo = 0;                          // i tipi stanno in ordine alfabetico; quelli aggiunti dalla 2.14.0 in poi vanno in coda, perché le carriere salvate ricordano il posto
     bool notte = false;                    // vola solo al buio, e se può con la luna
 };
 enum class Mestiere : std::uint8_t { caccia, ricognizione, assalto, bombardamento, lontana };
@@ -104,6 +106,7 @@ struct Reparto {
     Mestiere lavoro = Mestiere::caccia;
     int piloti = 8, fine = 1 << 20;
     double voli = 3;
+    bool marina = false;                   // idrovolanti: base in laguna, gradi di Marina
     struct Data { int giorno; int quale; };
     std::vector<Data> campi, tipi;         // indici in Schieramento
     struct Misto { int giorno, quale; double parte; };      // un secondo tipo, accanto al primo: parte, fra 0 e 1, sul totale delle uscite

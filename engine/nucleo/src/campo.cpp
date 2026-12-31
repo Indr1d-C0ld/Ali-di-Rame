@@ -91,7 +91,7 @@ double tenuta(Arredo a) {   // [S] abete, tela e corde: cedono prima di un longh
         case Arredo::baracca: return 3.5e4;
         case Arredo::manica: return 4e3;
         case Arredo::fusto: return 1.6e3;
-        case Arredo::cassa: case Arredo::cavalletto: return 9e2;
+        case Arredo::cassa: case Arredo::cavalletto: case Arredo::invaso: return 9e2;
         case Arredo::catasta: return 2e4;
         case Arredo::casa: case Arredo::campanile: return 6e5;   // muri di mattoni di due teste
         case Arredo::rudere: return 2.5e5;
@@ -175,6 +175,16 @@ std::vector<Cosa> Base::pianta(const Teatro::Campo& c) {
     auto metti = [&](Arredo t, double u, double v, double prua, V3 semi) {
         r.push_back({t, V3{c.x, c.y, quota_vera(c.x, c.y)} + ax * u + ay * v, prua, semi, static_cast<std::uint32_t>(k.prossimo() >> 40)});
     };
+    if (c.acqua) {            // hangar di lamiera in fila sulla riva, ognuno col suo scivolo [F63]; quanti e quanto distanti è [S]
+        for (int i = 0; i < 5; ++i) metti(Arredo::hangar, (i - 2) * 92.0, 187, fuori, {13, 11.2, 3.1}), r.back().lamiera = true;
+        for (int i = 0; i < 4; ++i) metti(Arredo::baracca, (i - 1.5) * 92.0, 196, fuori, {2.6, 5.5, 1.75});
+        for (const int i : {3, 4, 6, 7}) metti(Arredo::invaso, (i % 11 - 5) * 46.0, 156, fuori, {1.6, 0.85, 0.34});      // sotto gli idrovolanti in secco (Base::linea)
+        for (int i = 0; i < 7; ++i) metti(Arredo::fusto, 252 + 0.75 * (i % 4) + 0.1 * (i / 4), 172 + 0.72 * (i / 4), 0, {0.29, 0.29, 0.44});
+        for (int i = 0; i < 6; ++i) metti(Arredo::cassa, -254 + 1.3 * (i % 3), 176 + 0.9 * (i / 3), 0.1 * i, {0.45, 0.28, 0.22});
+        for (int i = 0; i < 3; ++i) metti(Arredo::cavalletto, -46.0 + 9 + 1.8 * i, 168, 0.4 * i, {0.45, 0.35, 0.45});
+        metti(Arredo::catasta, -262, 181, c.prua, {2.0, 0.8, 0.6}), metti(Arredo::manica, 270, 118, c.prua, {0.1, 0.1, 3.6});
+        return r;
+    }
     const int grandi = c.nostro ? 3 : 2, primo = static_cast<int>(k.uniforme(0, 4));
     for (int i = 0; i < 11; ++i) {
         const double u = (i - 5) * 46.0;
@@ -212,14 +222,18 @@ double Base::sporge(int v) const {
     return m;
 }
 V3 Base::partenza() const {
-    if (!traverso) return mondo(-240.0 * verso, 40);
+    if (!traverso) return mondo(-240.0 * verso, campo->acqua ? (verso > 0 ? -12 : 44) : 40);      // gli idrovolanti si mettono in moto coi marinai in acqua; con la calma la coppia li porta a sinistra, e da quella parte si lascia più spazio
+    if (campo->acqua) {            // la laguna non finisce dove finisce il campo: si prende l'acqua che serve, lontano dall'isola
+        const double g = contro - campo->prua;
+        return mondo(-260 * std::cos(g), -60 - (std::sin(g) > 0 ? 460 : 60) * std::sin(g));
+    }
     const double g = contro - campo->prua, cu = std::cos(g), cv = std::sin(g);      // indietro dal centro finché c'è prato: da una parte la strada, dall'altra le tende
     const double k = std::min(std::abs(cu) > 0.01 ? 260 / std::abs(cu) : 1e9, cv > 0 ? 160 / cv : 150 / std::max(0.01, -cv));
     return mondo(-k * cu, -40 - k * cv);
 }
 V3 Base::aspetto(int i) const {
     const V3 p = partenza();
-    return mondo(u(p) + (traverso ? 45 : 0) + 2.2 * i * (traverso ? 1 : verso), std::min(v(p) + 80, 124.0) + 1.1 * (i % 2));
+    return mondo(u(p) + (traverso ? 45 : 0) + 2.2 * i * (traverso ? 1 : verso), (campo->acqua ? 104.0 : std::min(v(p) + 80, 124.0)) + 1.1 * (i % 2));
 }
 void Base::cerca_il_sano(const Crateri& buche) {
     if (traverso) return;

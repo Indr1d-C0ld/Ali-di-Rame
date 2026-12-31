@@ -1,7 +1,8 @@
 # I reparti che volavano fra l'Altopiano e il mare, dal 10 novembre 1917 al 4 novembre 1918, e i piloti che le fonti nominano.
 # Fonti: docs/ricerca/09_assi_gradi_tattiche.md (caccia, piloti, ritmi), 10_aerei_equipaggi.md (tipi), 11_reparti_ricognizione_bombardamento.md (gli altri reparti, vittorie al 9 novembre 1917).
 #        46_reparti_tedeschi.md (i tedeschi, fino a marzo 1918).
-# Mancano, e si dice: le squadriglie francesi, i reparti di Marina, chi volava solo sul Trentino occidentale o dal Bresciano.
+#        63_macchi_m5.md (le due squadriglie della Marina a Sant'Andrea). marina = true: gradi di Marina, base sull'acqua; le campagne cominciate prima della 2.14.0 non ce l'hanno.
+# Mancano, e si dice: le squadriglie francesi, gli altri reparti di Marina, chi volava solo sul Trentino occidentale o dal Bresciano.
 
 # --- i tipi. vel: km/h, massima vicino a terra. forza: quanto vale in un combattimento fra caccia, 1 = Hanriot [S]. dietro: la difesa di chi siede dietro [S]. modello: la scheda, se si può già costruire
 [tipi]
@@ -11,6 +12,7 @@ spad13 = { nome = "SPAD XIII", vel = 215, forza = 1.18, modello = "spad13" }
 nieuport27 = { nome = "Nieuport 27", vel = 172, forza = 0.92, modello = "nieuport27" }
 camel = { nome = "Sopwith Camel", vel = 185, forza = 1.20, modello = "sopwith_camel" }
 bristol = { nome = "Bristol F.2b", vel = 203, forza = 0.95, dietro = 0.75, posti = 2, modello = "bristol_f2b" }
+macchi_m5 = { nome = "Macchi M.5", vel = 189, forza = 0.98, modello = "macchi_m5", dopo = 1 }      # dopo: in coda all'elenco, perché le carriere salvate ricordano il posto; il prossimo tipo nuovo porta 2
 re8 = { nome = "R.E.8", vel = 162, dietro = 0.45, posti = 2, modello = "re8" }
 saml_s2 = { nome = "SAML S.2", vel = 160, dietro = 0.45, posti = 2, modello = "saml_s2" }
 sp3 = { nome = "SP.3", vel = 145, dietro = 0.05, posti = 2, modello = "sp3" }
@@ -999,3 +1001,27 @@ fine = "1918-03-25"                       # prima del 19 aprile [C]; il campo è
 campi = [["1917-12-08", "Aviano"]]
 aerei = [["1917-12-08", "aeg_g4"]]
 comando = [["1917-12-08", "Ziegler"]]
+[[reparto]]
+sigla = "260a"
+nome = "260ª Squadriglia"
+parte = "it"
+marina = true
+compito = "caccia"
+settore = "mare"
+piloti = 8
+voli = 2.4                                # [S]
+campi = [["1917-11-10", "Sant'Andrea"]]
+aerei = [["1917-11-10", "macchi_m5"]]
+comando = [["1917-11-10", "Bologna (260ª)"], ["1917-12-15", "Martinengo"], ["1918-06-08", "Bortolozzo"]]      # Martinengo da dicembre: il giorno è [S]
+[[reparto]]
+sigla = "261a"
+nome = "261ª Squadriglia"
+parte = "it"
+marina = true
+compito = "caccia"
+settore = "mare"
+piloti = 8
+voli = 2.2                                # [S]
+campi = [["1917-12-05", "Sant'Andrea"]]        # «primi di dicembre» [F]: il giorno è [S]
+aerei = [["1917-12-05", "macchi_m5"]]
+comando = [["1917-12-05", "Bevilacqua (261ª)"], ["1917-12-31", "De Riseis"], ["1918-03-14", "Magaldi"], ["1918-06-01", "Arcidiacono"]]

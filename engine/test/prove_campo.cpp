@@ -129,7 +129,7 @@ TEST_CASE("campo: ogni campo ha hangar, tende, manica a vento e una striscia lib
             CHECK((std::abs(b.v(c.pos)) > 95 || std::abs(b.u(c.pos)) > 330));   // niente dove si corre
         }
         CHECK(hangar >= 2);
-        CHECK(tende >= 3);
+        if (!b.campo->acqua) CHECK(tende >= 3);              // all'isola gli equipaggi stanno in baracca
         CHECK(maniche == 1);
     }
 }

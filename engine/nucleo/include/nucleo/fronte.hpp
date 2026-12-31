@@ -127,6 +127,7 @@ public:
     struct Totali { int voli[BANDIERE]{}, scontri[BANDIERE]{}, persi[BANDIERE]{}, morti[BANDIERE]{}, riconosciute[BANDIERE]{}, incidenti[BANDIERE]{}; };
     Totali totali() const;
     std::uint64_t seme() const { return seme_; }
+    bool conta(const Reparto& r, int g) const { return (marina_ || !r.marina) && r.c_e(g); }      // c'è, quel giorno, in questa campagna
     bool storico = false;                             // vero: chi è documentato segue il suo destino vero
     bool destino(const std::string& percorso, bool vero);               // cambia idea: il mondo si rifà da capo, e la scelta resta scritta nel diario
 
@@ -152,6 +153,7 @@ private:
         std::vector<std::string> capi;                // il comandante di ogni reparto, com'era ieri
     };
     std::uint64_t seme_;
+    bool marina_ = true;           // le campagne cominciate prima della 2.14.0 non hanno i reparti di Marina, e restano com'erano
     Mondo dentro_, visto_;                            // all'alba di un giorno; e poi avanti fino all'ora chiesta
     std::vector<Uscita> oggi_;
     std::vector<Tiro> tiri_;

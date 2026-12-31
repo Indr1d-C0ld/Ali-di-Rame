@@ -128,7 +128,8 @@ Scheda Scheda::carica(const std::string& percorso) {
             for (const auto& e : *v)
                 if (const auto* c = e.as_array(); c && c->size() == 5) s.fusoliera.sezioni.push_back({c->get(0)->value_or(0.0), c->get(1)->value_or(0.0), c->get(2)->value_or(0.0), c->get(3)->value_or(0.0), c->get(4)->value_or(2.0)});
     }
-    {
+    if (radice["scafo"].is_table()) s.carrello = {0, s.fusoliera.sezioni.empty() ? -0.5 : -s.fusoliera.semialtezza, s.fusoliera.semilarghezza, 0.1, 0.1, 3, -s.fusoliera.semialtezza};      // un idrovolante a scafo non ha ruote
+    else {
         const auto l = r.dentro("carrello");
         s.x_pattino = l.num("x_pattino", s.fusoliera.x_fine + 0.35);
         s.carrello = {l.num("x"), l.num("z_asse"), l.num("semicarreggiata"), l.num("raggio_ruota"), l.num("corsa"), l.num("discesa_rottura"), l.num("z_pattino"), l.num("x_prua", 0.0), l.num("z_prua", 0.0), l.num("raggio_prua", 0.0), l.num("artiglio", 0.0), l.num("y", 0.0), l.num("y_prua", 0.0)};
@@ -163,7 +164,12 @@ Scheda Scheda::carica(const std::string& percorso) {
                 s.uomini.push_back({static_cast<int>(l.num("posto")), l.num("x"), l.num("y"), l.num("z"), l.num("kg")});
                 if (s.uomini.back().posto < 2 || s.uomini.back().posto > 3) throw std::runtime_error(l.dove + ": posto 2 (mitragliere di poppa) o 3 (secondo pilota)");
             }
-    if (s.doppia() ? s.gruppi.empty() : !s.gruppi.empty() && (s.gruppi.size() != 2 || s.carrello.y <= 0)) throw std::runtime_error(percorso + ": con le travi ci vogliono i gruppi; senza, i gruppi sono due e ogni carrello ha la sua «y»");
+    if (radice["scafo"].is_table()) {
+        const auto l = r.dentro("scafo");
+        s.scafo = {true, l.num("x_redan"), l.num("redan"), l.num("z_linea"), l.num("carena"), l.num("y"), l.num("x"), l.num("z"), l.num("lungo"), l.num("largo"), l.num("alto"), l.num("regge")};
+        if (s.fusoliera.sezioni.size() < 4 || s.gruppi.size() != 1 || s.scafo.lungo <= 0 || s.scafo.largo <= 0 || s.scafo.alto <= 0 || s.scafo.regge <= 1) throw std::runtime_error(l.dove + ": uno scafo vuole le sezioni della fusoliera, un motore solo in [[gruppi]] e galleggianti con le loro misure");
+    }
+    if (s.idro() ? false : s.doppia() ? s.gruppi.empty() : !s.gruppi.empty() && (s.gruppi.size() != 2 || s.carrello.y <= 0)) throw std::runtime_error(percorso + ": con le travi ci vogliono i gruppi; senza, i gruppi sono due e ogni carrello ha la sua «y»");
     if (radice["radiatore"].is_table()) {
         const auto l = r.dentro("radiatore");
         s.radiatore = {l.num("x"), l.num("y"), l.num("z"), l.num("sx"), l.num("sy"), l.num("sz"), true};

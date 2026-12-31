@@ -184,7 +184,7 @@ void Volo::rientro() {
     if (rientra_) {
         if (base_ < 0)             // il campo nostro più vicino
             for (std::size_t i = 0; i < z_->basi.size(); ++i)
-                if (z_->basi[i].campo->nostro == e_italiana(mio().scheda().nazione) && (base_ < 0 || norma(z_->basi[i].mondo(0, 0) - mio().pos) < norma(z_->basi[S(base_)].mondo(0, 0) - mio().pos))) base_ = static_cast<int>(i);
+                if (z_->basi[i].campo->nostro == e_italiana(mio().scheda().nazione) && z_->basi[i].campo->acqua == mio().scheda().idro() && (base_ < 0 || norma(z_->basi[i].mondo(0, 0) - mio().pos) < norma(z_->basi[S(base_)].mondo(0, 0) - mio().pos))) base_ = static_cast<int>(i);
         pilota_.ricomincia_giro(), cartello("si torna a " + z_->basi[S(base_)].campo->nome);
     }
 }

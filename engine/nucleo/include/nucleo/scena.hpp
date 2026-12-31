@@ -84,6 +84,7 @@ public:
     SuoloScavato scavato;                          // quello che tutti toccano: il suolo, con le sue buche
     double terra(double x, double y) const { return carta ? quota_vera(x, y) + crateri.quota(x, y) : amb.suolo->in(x, y).quota; }
     double terra(V3 p) const { return terra(p.x, p.y); }
+    double per_terra(V3 p) const;      // il piano sotto i piedi: terra, pianale, o il fondo della laguna davanti a una stazione di idrovolanti
     double alto(V3 p) const { return p.z - terra(p.x, p.y); }       // sopra quello che c'è sotto
     V3 giu(V3 p) const { return {p.x, p.y, terra(p.x, p.y)}; }
     std::unique_ptr<SuoloTeatro> carta;
@@ -279,7 +280,6 @@ private:
     void pensa();
     bool attraversa(Traccia& c, double corsa);
     std::size_t letti_ = 0;            // botti già fatti scoppiare
-    double per_terra(V3 p) const;      // il piano sotto i piedi: terra o pianale
     long giro_ = 0;
 };
 
@@ -292,6 +292,7 @@ struct Automatico {
     Comandi decolla(const Velivolo& v, double prua_pista, double suolo) const;   // coda su, corsa dritta, stacco, salita
     bool in_volo(const Velivolo& v, double suolo) const { return !v.a_terra && v.pos.z - suolo > 45; }   // il decollo è finito
     Comandi rientra(const Velivolo& v, const Base& b);     // giro largo, finale contro vento, atterraggio accanto alla T
+    Comandi ammarato(const Velivolo& v, double rotta) const;      // un idrovolante, dal contatto con l'acqua a quando si ferma
     int tratto() const { return tratto_; }
     void ricomincia_giro() { tratto_ = 0; }
     Comandi plana(const Velivolo& v, Scena& s, const Base* base, bool spinge = false);      // il motore non ce la fa: si sceglie un campo e ci si arriva. spinge: qualche giro lo dà ancora

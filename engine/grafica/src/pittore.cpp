@@ -82,7 +82,7 @@ Tinta mimetica_oeffag(double x, double y) {   // pennellate a ricciolo, una sull
 bool galleria(const Scheda& s, V3 P) { return s.gotha() && P.x < -2.04 && P.x > -5.55 && P.z < 0.0 && std::abs(P.y) < 0.80 * misto(0.415, 0.232, std::clamp((-2.0 - P.x) / 3.55, 0.0, 1.0)) && P.z < misto(-0.50, -0.27, std::clamp((-2.0 - P.x) / 3.55, 0.0, 1.0)); }
 bool bocca(const Scheda& s, V3 P) { return galleria(s, P) || (s.voisin() && P.z > -0.30 && apertura(s, P.x, P.y) < 1) || (P.z > (s.doppia() && P.x < (s.grande() ? -0.9 : 0.0) ? 0.08 : 0.30) && std::abs(P.y) < 1.2 && apertura(s, P.x, P.y) < 1); }
 
-enum class Livrea : std::uint8_t { hanriot, oeffag, saml, brandenburg, brandenburg_notte, caproni, caproni_notte, aviatik, ufag, spad, phonix, camel, phonix_c, spad_91, phonix_due, nieuport, nieuport27, pomilio, re8, sva, albatros5, dfw, sia, sp3, bristol, aeg, gotha, voisin };
+enum class Livrea : std::uint8_t { hanriot, oeffag, saml, brandenburg, brandenburg_notte, caproni, caproni_notte, aviatik, ufag, spad, phonix, camel, phonix_c, spad_91, phonix_due, nieuport, nieuport27, pomilio, re8, sva, albatros5, dfw, sia, sp3, bristol, aeg, gotha, voisin, scafo };
 Livrea livrea_di(const Scheda& s) {
     if (s.livrea == "oeffag_153") return Livrea::oeffag;
     if (s.livrea == "albatros_d5") return Livrea::albatros5;
@@ -91,6 +91,7 @@ Livrea livrea_di(const Scheda& s) {
     if (s.livrea == "aeg_nuvole") return Livrea::aeg;
     if (s.livrea == "gotha_esagoni") return Livrea::gotha;
     if (s.livrea == "voisin_sit") return Livrea::voisin;
+    if (s.livrea == "macchi_m5") return Livrea::scafo;
     if (s.livrea == "sp3_33" || s.livrea == "sp3_35") return Livrea::sp3;
     if (s.livrea == "aviatik_138") return Livrea::aviatik;
     if (s.livrea == "ufag_161") return Livrea::ufag;
@@ -1765,6 +1766,7 @@ bool tinta_pomilio(const Pezza& q, const Scheda& s, Tinta& t) {
 #include "tinta_aeg.inc"
 #include "tinta_gotha.inc"
 #include "tinta_voisin.inc"
+#include "tinta_m5.inc"
 
 Tinta tinta(const Pezza& q, const Scheda& s, Livrea come) {
     const V3& P = q.P;
@@ -1779,6 +1781,8 @@ Tinta tinta(const Pezza& q, const Scheda& s, Livrea come) {
         if (tinta_gotha(q, s, t)) return t;
     } else if (come == Livrea::voisin) {
         if (tinta_voisin(q, s, t)) return t;
+    } else if (come == Livrea::scafo) {
+        if (tinta_m5(q, s, t)) return t;
     } else if (come == Livrea::sia) {
         if (tinta_sia(q, s, t)) return t;
     } else if (come == Livrea::sp3) {
@@ -1811,7 +1815,7 @@ Tinta tinta(const Pezza& q, const Scheda& s, Livrea come) {
     } else if (come >= Livrea::caproni) {
         if (tinta_caproni(q, s, come == Livrea::caproni_notte, t)) return t;
     } else if (come >= Livrea::saml && tinta_biposto(q, s, come == Livrea::saml, come == Livrea::brandenburg_notte, t)) return t;
-    const bool macchi = come == Livrea::hanriot || come == Livrea::saml || come == Livrea::spad || come == Livrea::spad_91 || come == Livrea::camel || come == Livrea::nieuport || come == Livrea::nieuport27 || come == Livrea::pomilio || come == Livrea::re8 || come == Livrea::bristol || come == Livrea::sva || come == Livrea::sia || come == Livrea::voisin;
+    const bool macchi = come == Livrea::hanriot || come == Livrea::saml || come == Livrea::spad || come == Livrea::spad_91 || come == Livrea::camel || come == Livrea::nieuport || come == Livrea::nieuport27 || come == Livrea::pomilio || come == Livrea::re8 || come == Livrea::bristol || come == Livrea::sva || come == Livrea::sia || come == Livrea::voisin || come == Livrea::scafo;
     auto tela_ = [&](double y, bool sotto) {   // centine sotto la tela
         const double f = std::remainder(y, 0.32), passo_ = 0.32;
         if (q.mpp < 0.055) {
@@ -2096,7 +2100,7 @@ void Pittore::aereo(const Velivolo& v, const Modello& m, const std::vector<int>&
     if (come == Livrea::nieuport27 && segno == Insegna::lupa && mio.c_e && mio.emblema >= 0) segno = Insegna::senza;      // il segno di chi vola va dov'era la lupa
     if (come == Livrea::spad_91 && segno == Insegna::niente) segno = mio.c_e && mio.emblema >= 0 ? Insegna::niente : Insegna::grifone;      // la livrea del XIII è quella della 91ª, col suo grifone
     const int tipo = come == Livrea::hanriot ? 0 : come == Livrea::oeffag ? 1 : come == Livrea::aviatik ? 6 : come == Livrea::spad ? 8 : come == Livrea::spad_91 ? 12 : come == Livrea::phonix ? 9 : come == Livrea::phonix_due ? 13 : come == Livrea::camel ? 10 : come == Livrea::nieuport ? 14 : come == Livrea::nieuport27 ? 22 : come == Livrea::sva ? 17 : come == Livrea::albatros5 ? 18 : come == Livrea::dfw ? 19 : -1;
-    const bool macchi = come == Livrea::hanriot || come == Livrea::saml || come == Livrea::spad || come == Livrea::spad_91 || come == Livrea::camel || come == Livrea::nieuport || come == Livrea::nieuport27 || come == Livrea::pomilio || come == Livrea::re8 || come == Livrea::bristol || come == Livrea::sva || come == Livrea::sia || come == Livrea::voisin;
+    const bool macchi = come == Livrea::hanriot || come == Livrea::saml || come == Livrea::spad || come == Livrea::spad_91 || come == Livrea::camel || come == Livrea::nieuport || come == Livrea::nieuport27 || come == Livrea::pomilio || come == Livrea::re8 || come == Livrea::bristol || come == Livrea::sva || come == Livrea::sia || come == Livrea::voisin || come == Livrea::scafo;
     // posizioni mosse: superfici mobili, elica, stella dei cilindri
     static thread_local std::vector<Vertice> w;
     static thread_local std::vector<bool> fatto;
@@ -2168,6 +2172,8 @@ void Pittore::aereo(const Velivolo& v, const Modello& m, const std::vector<int>&
         const auto& p = v.parti[i];
         if (p.tipo == Tipo::serbatoio || p.tipo == Tipo::serbatoio_olio || p.tipo == Tipo::munizioni) nudo_di[i] = nudo_di[i] || nudo_di[S(v.id.fus)] || nudo_di[S(v.id.fus + 1)];
     }
+    const bool bagna = v.scheda().idro() && v.pos.z - v.mare.pelo < 6;      // l'acqua copre quello che sta sotto il pelo, onda per onda
+    auto immerso = [&](V3 P) { const V3 w_ = v.in_mondo(P); return w_.z < v.mare.pelo + v.onda(w_.x, w_.y); };
     Lavoro l;
     l.k = {v.q, v.pos, v.baricentro()}, l.raggio = v.raggio(), l.can = &m.v, l.pos = &w, l.t = &m.t, l.usati = &fatto, l.ombre = v.pezzi_attivi() > 3, l.tempo = v.tempo;
     stendi(l,
@@ -2181,6 +2187,7 @@ void Pittore::aereo(const Velivolo& v, const Modello& m, const std::vector<int>&
         },
         [&](const Triangolo& t, V3 P, V3& N, V3, V3 vista, double mpp, int px_, int py_, Tinta& c_) {
             const auto& p = v.parti[S(t.parte)];
+            if (bagna && immerso(P)) return false;
             const bool intera = p.tela >= 0.985 && p.bruciato <= 0 && p.fori.empty();
             if (c_.chiede && intera && t.mat == Mat::fusoliera) return !bocca(v.scheda(), P);   // pelle sana: l'unico buco è l'abitacolo
             Pezza f;
@@ -2227,6 +2234,7 @@ void Pittore::aereo(const Velivolo& v, const Modello& m, const std::vector<int>&
         },
         [&](const Triangolo& t) {   // dove la pelle può mancare: l'abitacolo, la celluloide, gli strappi
             const auto& p = v.parti[S(t.parte)];
+            if (bagna && std::min({v.in_mondo(m.v[S(t.v[0])].p).z, v.in_mondo(m.v[S(t.v[1])].p).z, v.in_mondo(m.v[S(t.v[2])].p).z}) < v.mare.pelo + 0.12) return true;
             if (t.mat == Mat::vetro || (rivestito(t.mat) && (p.tela < 0.985 || p.bruciato > 0 || !p.fori.empty()))) return true;
             if (tipo == 10 && t.parte == v.id.centro && (t.mat == Mat::ala_sopra || t.mat == Mat::ala_sotto)) return true;
             if (t.mat != Mat::fusoliera && t.mat != Mat::scheletro) return false;

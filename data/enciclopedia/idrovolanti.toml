@@ -1,0 +1,54 @@
+titolo = "Gli idrocaccia di Venezia"
+occhiello = "260ª E 261ª SQUADRIGLIA"
+capitolo = "Storia"
+ordine = 82
+dati = [
+  ["260ª, dal novembre 1917", "8 piloti; alla fine 10 M.5", "F"],
+  ["261ª, dal dicembre 1917", "5 piloti; alla fine 9, e 10 M.5", "F"],
+  ["Federico Martinengo", "5 vittorie, 260ª", "F"],
+  ["Orazio Pierozzi", "7 vittorie", "F"],
+  ["Umberto Calvello", "5 vittorie, 260ª", "F"],
+]
+viste = [
+  { tipo = "campo", che = "Sant'Andrea", come = "linea", testo = "L'isola di Sant'Andrea. Che cosa ci stava è noto, dove stava no." },
+  { tipo = "aereo", che = "macchi_m5", come = "fianco", testo = "Il Macchi col 7. Sullo scafo di Bologna, col 7, era dipinta una testa di gatto." },
+  { tipo = "tempo", come = "1 nov. 1917: nasce la 260ª | 24 feb. 1918: Parodi, colpito, ammara e torna | 4 mag.: cinque Macchi contro Banfield | 14 mag.: due idrovolanti davanti a Pola | 22 mag.: un Phönix a ovest di Rovigno | 21 ago.: scorta alla squadriglia navale su Pola | 3 nov.: Trieste", testo = "Un anno in Adriatico." },
+  { tipo = "carta", che = "45.43 12.38", come = "60", testo = "Venezia, la laguna e la foce del Piave." },
+]
+vedi = ["macchi_m5", "reparti", "fronte_vivo", "carriera", "assi_italiani", "assi_austroungarici"]
+fonti = [
+  "Wikipedia, 260ª Squadriglia: it.wikipedia.org/wiki/260ª_Squadriglia",
+  "Wikipedia, 261ª Squadriglia: it.wikipedia.org/wiki/261ª_Squadriglia",
+  "Wikipedia, Federico Martinengo, Orazio Pierozzi, Umberto Calvello: en.wikipedia.org",
+  "Dossier del progetto, docs/ricerca",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Due squadriglie della Marina, sulla stessa isola della laguna. Scortavano i ricognitori e i bombardieri sull'Adriatico, inseguivano gli idrovolanti nemici, e nei giorni di Vittorio Veneto attaccarono a terra per l'esercito.
+"""
+
+[[sezioni]]
+titolo = "Il 4 maggio 1918"
+testo = """
+Martinengo, Calvello, Rivieri, Jannello e Pagliacci incontrarono davanti a Trieste la formazione di Gottfried von Banfield. Tre idrocaccia austro-ungarici furono abbattuti. Banfield si salvò.
+"""
+
+[[sezioni]]
+titolo = "Chi ammara, torna"
+testo = """
+Il 24 febbraio 1918 un Albatros colpì Giorgio Parodi. Scese sull'acqua, dalla parte italiana, e tornò. Il 21 agosto l'americano Hammann, su un aereo uguale, si posò davanti a Pola a raccogliere un compagno abbattuto, e lo riportò a casa.
+"""
+
+[[sezioni]]
+titolo = "I gradi"
+testo = """
+In Marina gli stessi scalini hanno altri nomi: il sottotenente è un guardiamarina, il tenente un sottotenente di vascello, il capitano un tenente di vascello. In carriera si comincia così.
+"""
+
+[[sezioni]]
+titolo = "Che cosa manca"
+testo = """
+Gli idrovolanti nemici e il mare aperto. Qui i Macchi lavorano sulla laguna, sulla foce e sul basso Piave.
+"""

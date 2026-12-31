@@ -180,10 +180,11 @@ void Velivolo::percorri(Palla& b, double corsa, Ambiente& a, Esito& es, int grad
                     static constexpr double SIA[7][2]{{-0.208, 0.360}, {0.0, 0.378}, {-0.119, 0.360}, {0.110, 0.360}, {9, 9}, {0.246, 0.354}, {0.187, 0.360}};
                     static constexpr double SP3[7][2]{{-0.202, 0.353}, {0.111, 0.359}, {-0.111, 0.359}, {0.0, 0.384}, {9, 9}, {0.270, 0.340}, {0.202, 0.353}};
                     static constexpr double VOISIN[7][2]{{-0.204, 0.359}, {0.111, 0.368}, {-0.111, 0.368}, {0.351, 0.375}, {9, 9}, {0.272, 0.353}, {0.204, 0.359}};
+                    static constexpr double SCAFO[7][2]{{-0.202, 0.376}, {0.106, 0.385}, {-0.106, 0.385}, {0.000, 0.416}, {9, 9}, {0.268, 0.369}, {0.202, 0.376}};
                     static constexpr double DFW[7][2]{{0.205, 0.364}, {0.095, 0.375}, {-0.095, 0.375}, {0.0, 0.340}, {-0.205, 0.364}, {-0.262, 0.360}, {0.262, 0.360}};
                     static constexpr double SVA[7][2]{{-0.157, 0.372}, {0.096, 0.388}, {0.000, 0.415}, {-0.081, 0.301}, {0.089, 0.294}, {0.166, 0.344}, {-0.088, 0.394}};
                     const bool gr = scheda_->grande(), camel = scheda_->fusoliera.stile == "camel", bristol = scheda_->fusoliera.stile == "bristol";
-                    const double(*const quadro)[2] = scheda_->gotha() ? GOTHA : scheda_->bimotore() ? AEG : gr ? CAPRONI : scheda_->fusoliera.stile == "sva" ? SVA : scheda_->fusoliera.stile == "dfw" ? DFW : scheda_->fusoliera.stile == "sia" ? SIA : scheda_->fusoliera.stile == "sp3" ? SP3 : scheda_->voisin() ? VOISIN : scheda_->fusoliera.stile == "pomilio" ? POMILIO : scheda_->fusoliera.stile == "re8" ? RE8 : bristol ? BRISTOL : scheda_->fusoliera.stile == "ufag" ? UFAG : scheda_->fusoliera.stile == "aviatik" ? AVIATIK : scheda_->phonix_due() ? PHONIX_DUE : scheda_->fusoliera.stile == "phonix" ? PHONIX : scheda_->fusoliera.stile == "phonix_c" ? PHONIX_C : camel ? CAMEL : scheda_->spad13() ? SPAD13 : scheda_->motore.a_v ? SPAD : scheda_->biposto() ? (e_italiana(scheda_->nazione) ? SAML : BRANDENBURG) : scheda_->fusoliera.stile == "nieuport" ? NIEUPORT : scheda_->motore.rotativo ? HANRIOT : OEFFAG;
+                    const double(*const quadro)[2] = scheda_->gotha() ? GOTHA : scheda_->bimotore() ? AEG : gr ? CAPRONI : scheda_->fusoliera.stile == "sva" ? SVA : scheda_->fusoliera.stile == "dfw" ? DFW : scheda_->fusoliera.stile == "sia" ? SIA : scheda_->fusoliera.stile == "sp3" ? SP3 : scheda_->voisin() ? VOISIN : scheda_->idro() ? SCAFO : scheda_->fusoliera.stile == "pomilio" ? POMILIO : scheda_->fusoliera.stile == "re8" ? RE8 : bristol ? BRISTOL : scheda_->fusoliera.stile == "ufag" ? UFAG : scheda_->fusoliera.stile == "aviatik" ? AVIATIK : scheda_->phonix_due() ? PHONIX_DUE : scheda_->fusoliera.stile == "phonix" ? PHONIX : scheda_->fusoliera.stile == "phonix_c" ? PHONIX_C : camel ? CAMEL : scheda_->spad13() ? SPAD13 : scheda_->motore.a_v ? SPAD : scheda_->biposto() ? (e_italiana(scheda_->nazione) ? SAML : BRANDENBURG) : scheda_->fusoliera.stile == "nieuport" ? NIEUPORT : scheda_->motore.rotativo ? HANRIOT : OEFFAG;
                     fori_quadro.emplace_back(y, z);
                     for (std::size_t k = 0; k < (gr ? 13u : 7u); ++k) {
                         const auto& dove = quadro[k];
@@ -483,6 +484,7 @@ bool Velivolo::incontra(int i, Palla& b, V3 e0, V3 e1, V3 n, Ambiente& a, Esito&
                 }
             return true;
         case Tipo::ruota: strato(Materia::gomma, 0.012, n), p.sano = std::max(0.3, p.sano - 0.25), segna(i, a0, b, Segno::foro), scrivi("forata la " + p.nome); return true;
+        case Tipo::galleggiante: strato(Materia::frassino, 0.005, n), p.sano = std::max(0.25, p.sano - 0.12), segna(i, a0, b, Segno::foro), batti(Botta::Che::legno, i, p.cg + e0, dir, 0.7, a), scrivi("forato il " + p.nome); return true;      // si riempie, e regge meno
         case Tipo::sedile: strato(Materia::alluminio, 0.0010, n), segna(i, a0, b, Segno::foro); return true;
         case Tipo::corpo: {        // che cosa trova dentro lo dice l'anatomia
             const double J = trafitto(i, b, p.cg + e0, a);

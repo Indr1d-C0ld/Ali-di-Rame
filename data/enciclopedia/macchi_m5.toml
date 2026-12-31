@@ -1,0 +1,56 @@
+titolo = "Macchi M.5"
+occhiello = "IL CACCIA CHE PARTE DALL'ACQUA"
+capitolo = "Aerei"
+ordine = 35
+scheda = "aerei/macchi_m5"
+dati = [
+  ["Durata", "3 h 40 min", "F"],
+  ["Costruiti", "240, 244 o 348, secondo la fonte", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "macchi_m5", come = "campo", testo = "L'M.7101 a Sant'Andrea, coi colori della 260ª: barre rosse e verdi sulla coda dello scafo." },
+  { tipo = "aereo", che = "macchi_m5", come = "volo", testo = "In volo. Il motore sta in alto, fra le ali, e l'elica spinge." },
+  { tipo = "aereo", che = "macchi_m5", come = "muso", testo = "Lo scafo di legno, a un gradino. Le due mitragliatrici sparano da qui: davanti non c'è elica." },
+  { tipo = "aereo", che = "macchi_m5", come = "motore", testo = "L'Isotta nella sua gondola di metallo, col radiatore davanti." },
+  { tipo = "aereo", che = "macchi_m5", come = "coda", testo = "Il piano di coda sta in alto, fuori dagli spruzzi." },
+  { tipo = "aereo", che = "macchi_m5", come = "nudo", testo = "Senza pelle." },
+  { tipo = "danno", che = "macchi_m5", come = "fori", testo = "I fori sotto il pelo dell'acqua, all'ammaraggio, contano." },
+  { tipo = "cabina", che = "macchi_m5", testo = "L'abitacolo. Non ho trovato fotografie: il posto degli strumenti e dei comandi è una stima." },
+  { tipo = "campo", che = "Sant'Andrea", come = "linea", testo = "La base, sull'isola: scivoli di tavole, hangar di lamiera, carrelli di legno. La disposizione è una stima." },
+  { tipo = "grafico", che = "salita:macchi_m5", testo = "I tempi di salita." },
+]
+vedi = ["idrovolanti", "isotta_v4b", "hanriot_hd1", "spad7", "atterraggio_emergenza", "confronto_aerei"]
+fonti = [
+  "Their Flying Machines, Macchi M.5 (brani, fotografie, disegni di M. Digmayer): flyingmachines.ru/Site2/Crafts/Craft25714.htm",
+  "Wikipedia, 260ª Squadriglia: it.wikipedia.org/wiki/260ª_Squadriglia",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Il caccia della Marina: uno scafo di legno, le ali, un motore che spinge e un uomo solo. Da Venezia teneva il cielo della laguna e accompagnava ricognitori e bombardieri fino a Pola e a Trieste. Regge il confronto coi caccia di terra: 189 chilometri all'ora, mille metri in tre minuti e mezzo.
+"""
+
+[[sezioni]]
+titolo = "Partire"
+testo = """
+I marinai mettono in moto a manovella, coi piedi nell'acqua. Al posto dei tacchi c'è una cima.
+
+A tutto gas lo scafo si alza e plana sul gradino. Poi bisogna tirare: chi lascia la barra ferma resta attaccato all'acqua, e corre senza partire.
+"""
+
+[[sezioni]]
+titolo = "Tornare"
+testo = """
+Si arriva col vento in faccia, muso appena alto, e si lascia sedere lo scafo da solo. Chi scende a più di sei metri al secondo apre le commessure, e l'acqua entra. Fermi, si pompa a mano; se è troppa, si affonda.
+
+Se il motore si ferma sulla laguna, si ammara dove capita. Sulla terra no: non ci sono ruote.
+"""
+
+[[sezioni]]
+titolo = "In combattimento"
+testo = """
+Le armi stanno nello scafo, a portata di mano, e non hanno bisogno del sincronizzatore. Il motore sta dietro la testa e copre la vista in alto e all'indietro: da lì arriva chi non si vede.
+"""

@@ -20,7 +20,7 @@ namespace kots {
 
 enum class Tipo : std::uint8_t {
     fusoliera, motore, cofano, mozzo, pala, radiatore, serbatoio, serbatoio_olio, arma, munizioni,
-    ala, alettone, montante, cabana, stabilizzatore, equilibratore, deriva, timone, pattino, gamba, asse, ruota, sedile, corpo
+    ala, alettone, montante, cabana, stabilizzatore, equilibratore, deriva, timone, pattino, gamba, asse, ruota, sedile, corpo, galleggiante
 };
 enum class Membro : std::uint8_t { nessuno, testa, collo, torace, addome, braccio, avambraccio, mano, coscia, gamba, piede };
 
@@ -506,6 +506,21 @@ public:
     double lavoro_terra = 0.0, scavo = 0.0;                   // J spesi finora nella terra: tutti, e quelli di un colpo secco
     V3 dove_terra;
     Terreno toccato = Terreno::prato;
+    // --- sull'acqua (acqua.cpp)
+    struct Acqua {
+        bool scafo = false, spezzato = false, affonda = false;      // scafo: la carena è in acqua, adesso; spezzato: si è aperta in un colpo e non galleggia più come una barca
+        double plana = 0;              // 0–1: quanto del peso lo regge la velocità, e non il galleggiamento
+        double pesca = 0;              // m di chiglia sotto il pelo, al redan
+        double dentro = 0;             // kg d'acqua nello scafo
+        double falla = 0;              // m² di commessure aperte
+        double colpo = 0;              // g del colpo più forte preso dalla carena, da quando ha toccato
+        std::array<double, 2> ala{};   // m sotto il pelo dei due galleggianti, sinistro e destro
+        double velo = 0;               // 0–1: quanta acqua alza
+        double pelo = -1e9;            // m sul mare: dove sta l'acqua, l'ultima volta che ci si è stati sopra bassi; sotto non si vede niente
+    } mare;
+    bool sull_acqua() const { return mare.scafo && !mare.spezzato && !mare.affonda; }      // galleggia come deve
+    double onda(double x, double y) const;      // m sopra il pelo medio, adesso
+    double vento_sul_mare = 0;     // m/s: fa le onde
     std::array<bool, 13> quadro_rotto{};                     // strumenti spaccati: 0 benzina, 1 giri, 2 quota, 3 ora, 4 pressione, 5 olio, 6 acqua; sul trimotore anche 7-8 giri, 9-10 olio, 11-12 acqua del sinistro e del destro
     std::vector<std::pair<double, double>> fori_quadro;      // y, z dei fori nella tavola
     double olio_addosso = 0.0;     // kg finiti sulla cellula: dove, lo dice bagna_d_olio()
@@ -514,7 +529,7 @@ public:
 
     void passo(double dt, Ambiente& a, std::vector<Velivolo>& nuovi);
     std::vector<Spinta> spinte;    // valgono per il passo che viene, o finché durano
-    bool tacchi = false;           // i cunei davanti alle ruote
+    bool tacchi = false;           // i cunei davanti alle ruote; un idrovolante è alla gavitella
     bool lancia_elica(Ambiente& a, int quale = 0);              // a mano, da terra. Vero: ha preso
     void piega_elica(double angolo, double dt, int quale = 0); // a motore fermo, la porta a mano verso un angolo
     void spegni_e_raffredda() { per_ogni_motore([&] { motore.giri = 0, motore.calore = 0.05; }), comandi.contatto = false, comandi.manetta = 0; }   // com'è un aereo appena uscito dall'hangar
@@ -545,7 +560,7 @@ public:
         return true;
     }
     void senza_equipaggio() { for (int k = 0; k < POSTI; ++k) uomo(k).presente = false; }
-    double sulle_ruote() const { return scheda_->larga() ? 0.09 - scheda_->carrello.z_asse + scheda_->carrello.raggio_ruota : 1.7; }      // quanto sta alto il baricentro quando le ruote toccano
+    double sulle_ruote() const { return scheda_->idro() ? cg_.z - scheda_->scafo.z_linea : scheda_->larga() ? 0.09 - scheda_->carrello.z_asse + scheda_->carrello.raggio_ruota : 1.7; }      // quanto sta alto il baricentro quando le ruote toccano
     double malanno(double usa, double cala, double acqua) const;   // quanto stanno male i motori, in media: usura, compressione persa, acqua che se ne va
     bool perde_acqua(double oltre) const { for (int n = 0; n < quanti_motori(); ++n) if (motore_n(n).perdita_acqua > oltre) return true; return false; }
     bool perde_olio(double oltre) const { for (int n = 0; n < quanti_motori(); ++n) if (motore_n(n).perdita_olio > oltre) return true; return false; }
@@ -610,7 +625,7 @@ public:
         std::array<std::array<std::array<int, 2>, 3>, 2> montante{};   // [lato][campata][trave]
         std::array<std::array<int, 2>, 2> puntone{{{-1, -1}, {-1, -1}}};       // le gambe esterne dei montanti a V [lato][trave]; -1: non ne ha
         int centro = -1, fus = -1, abitacolo = -1, motore = -1, mozzo = -1, asse = -1, torace = -1, torace2 = -1;
-        std::array<int, 2> pala{-1, -1}, gamba{-1, -1}, ruota{-1, -1};
+        std::array<int, 2> pala{-1, -1}, gamba{-1, -1}, ruota{-1, -1}, galleggiante{-1, -1};
         std::array<int, 4> toraci{-1, -1, -1, -1};                     // per posto; i primi due sono torace e torace2
         std::array<int, 2> trave{-1, -1}, codetta{-1, -1};             // dei bimotori a doppia trave: la parte davanti e quella che regge la coda
         int cerchio = -1;                                              // quello dell'osservatore, dove è un punto debole
@@ -677,6 +692,10 @@ private:
     std::string suo() const { return sede.nome.empty() ? "" : ", motore " + sede.nome; }
     void coppia_e_spinta(double va, double rho, double omega, double& spinta, double& coppia) const;
     void contatto(double dt, Ambiente& a);
+    bool galleggia(double dt, Ambiente& a, double pelo);      // lo scafo e i galleggianti sull'acqua (acqua.cpp); falso: non la toccano
+    V3 ormeggio_{};
+    bool ormeggiato_ = false;
+    double prossime_falle_ = 0, entra_ = 0;
     void sfonda_serbatoio(std::size_t k, Ambiente& a);
     void carichi(double dt, Ambiente* a, std::vector<Velivolo>* nuovi);
     void trentesimo(double dt, Ambiente& a);       // le tre qui sotto, trenta volte al secondo

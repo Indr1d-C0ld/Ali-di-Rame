@@ -116,7 +116,7 @@ void Albo::apri() {
         Somma& s = somme_[S(p.reparto)];
         s.vinte += p.conto.riconosciute, s.forza += p.pilota && in_forza(p.stato), s.voli += p.pilota ? p.conto.voli : 0, s.persi += p.pilota ? p.conto.abbattuto : 0;
     }
-    for (std::size_t i = 0; i < sc.reparti.size(); ++i) if (sc.reparti[i].c_e(f_.giorno()) || somme_[i].voli > 0) elenco_.push_back(static_cast<int>(i));
+    for (std::size_t i = 0; i < sc.reparti.size(); ++i) if (f_.conta(sc.reparti[i], f_.giorno()) || somme_[i].voli > 0) elenco_.push_back(static_cast<int>(i));
     if (std::find(elenco_.begin(), elenco_.end(), quale_) == elenco_.end() && !elenco_.empty()) quale_ = elenco_.front();
     giorno_ = f_.giorno(), notizia_ = 0, carta_di_ = -1, foto_.clear(), vita_ = 0;
     ordina(), giornata();
@@ -382,7 +382,7 @@ void Albo::pagina_reparti(Tela& t) {
         const int k = cima_[reparti] + i, y = PRIMA + i * PASSO_RIGA, r = elenco_[S(k)];
         const Reparto& q = sc.reparti[S(r)];
         if (r == quale_) t.rettangolo_pieno(X0 - 6, y - 2, X1 - X0 + 11, PASSO_RIGA - 1, OCRA.in(8));
-        const bool c_e = q.c_e(f_.giorno());
+        const bool c_e = f_.conta(q, f_.giorno());
         const std::uint8_t c = c_e ? ink : grigio;
         bandierina(t, 52, y + 1, q.parte), testo(t, medio_, 66, y, q.nome, c), testo(t, piccolo_, 180, y + 2, taglia(piccolo_, nome_di(q.lavoro), 92), c);
         testo(t, piccolo_, 276, y + 2, c_e && q.campo(f_.giorno()) >= 0 ? taglia(piccolo_, sc.luoghi[S(q.campo(f_.giorno()))].nome, 92) : "partito", c);

@@ -26,12 +26,15 @@ public:
     void contatto() { if (fase == Fase::pronti) vai(Fase::all_elica); }  // chi pilota lo chiede
     void via_i_tacchi() { if (fase == Fase::gira) vai(Fase::via_tacchi); }
     void passo(Scena& s, double dt);
+    bool in_acqua = false;         // un idrovolante: niente cunei, si sta nella laguna fino alla vita e si tengono le ali con le mani
     bool attendono() const { return fase == Fase::pronti; }
     std::string dice;              // una battuta da mostrare, una volta sola
     int quale() const { return quale_; }       // il motore che si sta lanciando: sui grandi si avviano a mano, uno alla volta
 
 private:
     void vai(Fase f) { fase = f, da = 0; }
+    void in_laguna(Scena& s, double dt);
+    double rotta_ = 0;             // dove guardava l'aereo quando la squadra l'ha preso in mano
     double angolo_ = 0;            // la pala che il motorista ha in mano
     std::array<V3, 2> tirante_{};
     bool lanciato_ = false;
@@ -40,6 +43,7 @@ private:
 };
 
 // Aereo fermo a terra sulle ruote e sul pattino, muso verso `prua`: quota del baricentro e beccheggio
-void posa_a_terra(class Velivolo& v, V3 dove, double prua, double quota = 0);
+// Un idrovolante si posa sull'acqua, o sull'invaso se sotto c'è terra: lo dice la carta, o `acqua` (0, 1) quando la carta non c'entra
+void posa_a_terra(class Velivolo& v, V3 dove, double prua, double quota = 0, int acqua = -1);
 
 }  // namespace kots

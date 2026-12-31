@@ -72,7 +72,7 @@ double Cabina::bordo(double x) const {   // il profilo dell'apertura davanti al 
 }
 
 Cabina::Cabina(const Scheda& s)
-    : austriaca_(!e_italiana(s.nazione)), avi_(s.fusoliera.stile == "aviatik"), ufag_(s.fusoliera.stile == "ufag"), spad_(s.fusoliera.stile == "spad"), spad13_(s.spad13()), phx_(s.fusoliera.stile == "phonix"), phd_(s.phonix_due()), phc_(s.fusoliera.stile == "phonix_c"), camel_(s.fusoliera.stile == "camel"), nieuport_(s.fusoliera.stile == "nieuport"), ni27_(s.nieuport27()), pomilio_(s.fusoliera.stile == "pomilio"), re8_(s.fusoliera.stile == "re8"), bristol_(s.fusoliera.stile == "bristol"), sva_(s.fusoliera.stile == "sva"), dfw_(s.fusoliera.stile == "dfw"), sia_(s.fusoliera.stile == "sia"), sp3_(s.fusoliera.stile == "sp3"), voi_(s.voisin()), aeg_(s.bimotore() && !s.gotha()), gotha_(s.gotha()), biposto_(s.biposto() || avi_), grande_(s.grande()), mx_(grande_ ? 300 : 560), md_(grande_ ? 1500 : 560), cw_(W + mx_ + md_), yp_(s.fusoliera.y_pilota), fianco_(grande_ ? 0.8 : fianco_di(s)), cima_(grande_ ? 382 : biposto_ ? (austriaca_ ? 362 : 376) : austriaca_ ? 350 : sva_ ? 372 : 384), curva_(biposto_ ? (austriaca_ ? 0.00058 : 0.00034) : austriaca_ ? 0.00075 : sva_ ? 0.00098 : 0.00042), armi_(s), corpo_(austriaca_, biposto_, s.bimotore() ? 0.0 : s.fusoliera.y_pilota, avi_, camel_, phd_, s.bimotore()), v0_(s.armi.empty() ? 740 : s.armi[0].v0), fondo_(S(cw_ * CH), 0), pieno_(S(cw_ * CH), 0), targhetta_(Carattere::carica(KOTS_DATI "/stile/caratteri/gost_b7.fnt")) { if (gotha_) corpo_.razze(3), dipingi_gotha(); else if (aeg_) dipingi_aeg(); else if (grande_) dipingi_trimotore(); else dipingi_fondo(); }
+    : austriaca_(!e_italiana(s.nazione)), avi_(s.fusoliera.stile == "aviatik"), ufag_(s.fusoliera.stile == "ufag"), spad_(s.fusoliera.stile == "spad"), spad13_(s.spad13()), phx_(s.fusoliera.stile == "phonix"), phd_(s.phonix_due()), phc_(s.fusoliera.stile == "phonix_c"), camel_(s.fusoliera.stile == "camel"), nieuport_(s.fusoliera.stile == "nieuport"), ni27_(s.nieuport27()), pomilio_(s.fusoliera.stile == "pomilio"), re8_(s.fusoliera.stile == "re8"), bristol_(s.fusoliera.stile == "bristol"), sva_(s.fusoliera.stile == "sva"), dfw_(s.fusoliera.stile == "dfw"), sia_(s.fusoliera.stile == "sia"), sp3_(s.fusoliera.stile == "sp3"), voi_(s.voisin()), idro_(s.idro()), aeg_(s.bimotore() && !s.gotha()), gotha_(s.gotha()), biposto_(s.biposto() || avi_), grande_(s.grande()), mx_(grande_ ? 300 : 560), md_(grande_ ? 1500 : 560), cw_(W + mx_ + md_), yp_(s.fusoliera.y_pilota), fianco_(grande_ ? 0.8 : fianco_di(s)), cima_(grande_ ? 382 : biposto_ ? (austriaca_ ? 362 : 376) : austriaca_ ? 350 : sva_ ? 372 : 384), curva_(biposto_ ? (austriaca_ ? 0.00058 : 0.00034) : austriaca_ ? 0.00075 : sva_ ? 0.00098 : 0.00042), armi_(s), corpo_(austriaca_, biposto_, s.bimotore() ? 0.0 : s.fusoliera.y_pilota, avi_, camel_, phd_, s.bimotore()), v0_(s.armi.empty() ? 740 : s.armi[0].v0), fondo_(S(cw_ * CH), 0), pieno_(S(cw_ * CH), 0), targhetta_(Carattere::carica(KOTS_DATI "/stile/caratteri/gost_b7.fnt")) { if (gotha_) corpo_.razze(3), dipingi_gotha(); else if (aeg_) dipingi_aeg(); else if (grande_) dipingi_trimotore(); else dipingi_fondo(); }
 
 // L'interno si calcola per davvero: da ogni pixel parte un raggio dall'occhio del pilota e trova fianco, pavimento o paratia, in metri.
 // Quello che si vede poi e materia: tela che lascia passare la luce, compensato, correnti, crociere, chiodi.
@@ -102,10 +102,10 @@ void Cabina::dipingi_fondo() {
             const double sa = std::min(std::abs(std::abs(P.y) - largo), std::abs(P.z + basso)) , sb = avanti - P.x;
             if (t == tf || t == tw) luce -= 0.20 * std::exp(-sa / 0.05) * (t == tf ? 1 : 0.6) + 0.22 * std::exp(-sb / 0.10);
             luce -= 0.34 * std::exp(-(q - rotolo) / 13.0);                                  // l'ombra del bordo
-            if (t == tw && (biposto_ || camel_ || sva_)) {                                                      // fianchi dritti di compensato su un'ossatura quadra [F45]; quella italiana ha le crociere di filo, l'altra saette di legno [S]
+            if (t == tw && (biposto_ || camel_ || sva_ || idro_)) {                                                      // fianchi dritti di compensato su un'ossatura quadra [F45]; quella italiana ha le crociere di filo, l'altra saette di legno [S]
                 r = COMPENSATO, l = (austriaca_ ? 0.50 : 0.62) + 0.18 * (trama(P.x * 8, P.z * 100 + (u > 0 ? 40 : 0), 131, 3) - 0.5);
                 const double passo = austriaca_ ? 0.46 : 0.40, m = std::abs(std::remainder(P.x - 0.10, passo)), cx_ = std::remainder(P.x - 0.10 - passo / 2, passo) / (passo / 2), cz = (P.z + 0.45) / 0.25;
-                if (std::abs(cz) < 0.96 && !sva_)      // la cassa dello SVA sta su da sé: niente crociere
+                if (std::abs(cz) < 0.96 && !sva_ && !idro_)      // la cassa dello SVA e lo scafo stanno su da sé: niente crociere
                     for (double s_ : {-1.0, 1.0}) {
                         const double c = std::abs(cx_ * s_ - cz) * 0.16;
                         if (austriaca_ && s_ > 0 && c < 0.011) r = LEGNO, l = 0.70 - 14 * c + 0.12 * (trama(P.x * 60 - P.z * 60, P.x * 14, 132, 2) - 0.5);
@@ -174,6 +174,9 @@ void Cabina::dipingi_fondo() {
                 } else if (P.z < -0.44) r = METALLO, l = 0.52 + 0.10 * std::sin((P.z + 0.44) * 9) - 0.9 * std::pow(std::abs(P.y) / 0.37, 4) + (std::abs(std::abs(P.y) - 0.19) < 0.013 ? -0.22 : 0.0) + (std::abs(P.z + 0.60) < 0.004 ? 0.2 : 0.0);
                 else r = NERO, l = 0.34 + 0.4 * (trama(P.y * 18, P.z * 22, 102, 3) - 0.5);
                 luce = std::max(0.35, luce + 0.05);
+            } else if (idro_) {                                                             // la prua vista da dentro: ordinate di frassino, e in mezzo il buio dove stanno le armi
+                r = LEGNO, l = 0.52 + 0.14 * (trama(P.y * 5, P.z * 40, 1626, 3) - 0.5) - 0.30 * liscio(0.10, 0.02, std::abs(P.z + 0.20));
+                if (std::abs(std::abs(P.y) - 0.20) < 0.014 || std::abs(P.z + 0.48) < 0.014) r = COMPENSATO, l = 0.74;
             } else {                                                                        // la paratia d'alluminio, ribattuta, col serbatoio dietro
                 r = METALLO, l = 0.66 + 0.14 * (trama(P.y * 3, P.z * 40, 103, 3) - 0.5);
                 if (std::abs(std::abs(P.y) - 0.24) < 0.005 || std::abs(P.z + 0.40) < 0.005) l -= 0.22;
@@ -311,6 +314,7 @@ void Cabina::dipingi_fondo() {
     else if (sva_) dipingi_sva();
     else if (camel_) dipingi_camel();
     else if (nieuport_) dipingi_nieuport();
+    else if (idro_) dipingi_m5();
     else if (!biposto_) {
         // la tavola: compensato rossiccio, scontornata in basso [F21]
         for (int y = 380; y < 556; ++y)
@@ -541,6 +545,7 @@ void Cabina::tavola(Pittore& p, const Velivolo& v, const Mani& mani, int dx, int
         else if (sia_) quadro_sia(p, v, f, luce, dx, dy);
         else if (sp3_) quadro_sp3(p, v, f, dx, dy);
         else if (voi_) quadro_voisin(p, v, f, luce, dx, dy);
+        else if (idro_) quadro_m5(p, v, f, luce, dx, dy);
         else if (re8_) quadro_re8(p, v, f, luce, dx, dy);
         else if (bristol_) quadro_bristol(p, v, f, dx, dy);
         else if (biposto_) {           // da fianco a fianco: benzina, aria, giri, olio, quota, ora, acqua [S], coi quadranti di fabbrica italiana dell'Hanriot [F17, F20]
@@ -719,7 +724,7 @@ void Cabina::tavola(Pittore& p, const Velivolo& v, const Mani& mani, int dx, int
 }
 
 void Cabina::mirino(Pittore& p, const Velivolo& v) const {
-    if (v.armi.empty() || grande_ || sp3_ || voi_ || armi_.con_anello()) return;       // chi guida un Caproni o un SP.3 non ha armi; dove l'anello è un pezzo vero lo disegna chi disegna l'arma
+    if (v.armi.empty() || grande_ || sp3_ || voi_ || idro_ || armi_.con_anello()) return;       // chi guida un Caproni o un SP.3 non ha armi; dove l'anello è un pezzo vero lo disegna chi disegna l'arma
     // anello e tacca. Il raggio è l'anticipo su un bersaglio che attraversa a 160 km/h: si legge, non si indovina
     Tela& t = p.tela();
     const auto& o = p.occhio();

@@ -24,21 +24,22 @@
 namespace kots {
 
 enum class Compito : std::uint8_t { caccia, scorta, pallone, colonna, campo, fotografie, artiglieria, ponte, agente, paracadute, segnali, piccioni, volantini, bombardamento };
-inline constexpr int COMPITI = 14, AEREI_IN_VOLO = 27;
+inline constexpr int COMPITI = 14, AEREI_IN_VOLO = 28;
 inline bool per_le_spie(Compito c) { return c >= Compito::agente && c <= Compito::piccioni; }        // il servizio informazioni
 inline bool al_bersaglio(Compito c) { return c == Compito::ponte || c == Compito::colonna || c == Compito::campo || c == Compito::bombardamento; }      // qualcosa da colpire a terra
 inline bool di_notte(Compito c) { return c == Compito::agente || c == Compito::paracadute || c == Compito::piccioni; }
 const char* nome_di(Compito c);
-const char* file_di(int aereo);                // 0 Hanriot, 1 Albatros, 2 SAML, 3 Brandenburg, 4 Caproni, 5 Brandenburg da bombardamento notturno, 6 Aviatik, 7 UFAG, 8 SPAD, 9 Phönix D.I, 10 Camel, 11 Phönix C.I, 12 SPAD XIII, 13 Phönix D.II, 14 Nieuport 11, 15 Pomilio PE, 16 R.E.8, 17 SVA 5, 18 Albatros D.V, 19 DFW C.V, 20 SIA 7B, 21 SP.3, 22 Nieuport 27, 23 Bristol F.2b, 24 AEG G.IV, 25 Gotha G.IV, 26 Voisin
+const char* file_di(int aereo);                // 0 Hanriot, 1 Albatros, 2 SAML, 3 Brandenburg, 4 Caproni, 5 Brandenburg da bombardamento notturno, 6 Aviatik, 7 UFAG, 8 SPAD, 9 Phönix D.I, 10 Camel, 11 Phönix C.I, 12 SPAD XIII, 13 Phönix D.II, 14 Nieuport 11, 15 Pomilio PE, 16 R.E.8, 17 SVA 5, 18 Albatros D.V, 19 DFW C.V, 20 SIA 7B, 21 SP.3, 22 Nieuport 27, 23 Bristol F.2b, 24 AEG G.IV, 25 Gotha G.IV, 26 Voisin, 27 Macchi M.5
 const char* reparto_di(int aereo);             // chi lo vola, se non si dice altro
 const char* casa_di(int aereo);                // il campo del suo reparto
 int arrivo_di(int aereo);                      // da che giorno quel reparto ce l'ha
 int partenza_di(int aereo);                    // l'ultimo giorno che vola qui: i tedeschi tornano in Francia a marzo del 1918
 inline bool in_servizio(int aereo, int giorno) { return giorno >= arrivo_di(aereo) && giorno <= partenza_di(aereo); }
-inline bool aereo_nostro(int a) { return a == 0 || a == 2 || a == 4 || a == 8 || a == 10 || a == 12 || a == 14 || a == 15 || a == 16 || a == 17 || a == 20 || a == 21 || a == 22 || a == 23 || a == 26; }
+inline bool aereo_nostro(int a) { return a == 0 || a == 2 || a == 4 || a == 8 || a == 10 || a == 12 || a == 14 || a == 15 || a == 16 || a == 17 || a == 20 || a == 21 || a == 22 || a == 23 || a == 26 || a == 27; }
 inline bool aereo_biposto(int a) { return (a >= 2 && a <= 5) || a == 7 || a == 11 || a == 15 || a == 16 || a == 19 || a == 20 || a == 21 || a == 23 || a == 24 || a == 25 || a == 26; }      // ha qualcuno oltre al pilota
 inline bool aereo_grande(int a) { return a == 4 || a == 24 || a == 25; }       // più motori, e più di due uomini: il Caproni, l'AEG e il Gotha
 inline bool aereo_notturno(int a) { return a == 5 || a == 24 || a == 25; }     // il comando lo manda solo di notte
+inline bool aereo_idro(int a) { return a == 27; }             // parte dall'acqua e ci torna: ha una base sua, e i prati non fanno per lui
 inline bool aereo_delle_spie(int a) { return a == 26; }      // il Voisin, nel 1918: porta gli informatori e quello che gli serve, e nient'altro [F, dossier 62]
 const std::vector<SchedaCarico>& carichi_di(int aereo);  // che bombe può portare; vuoto per i caccia
 inline constexpr int SENZA_BOMBE = -1, CARICO_DEL_COMANDO = -2;

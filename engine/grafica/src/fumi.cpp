@@ -59,6 +59,23 @@ void Fumi::emetti(const Velivolo& v, double dt) {
             s.push_back({o + V3{0, 0, 0.2}, V3{std::cos(a), std::sin(a), 0} * caso_.uniforme(0.6, 2.6 * g) + V3{0, 0, caso_.uniforme(0.5, 0.8 + 1.6 * g)} + V3{v.vel.x, v.vel.y, 0} * 0.12, -caso_.uniforme(0.0, 0.05), caso_.uniforme(1.8, 3.0 + 1.8 * g), 0.25 + 0.2 * g, caso_.uniforme(0.7, 1.3) * (0.6 + g), 0.62, acqua ? Fumo::bianco : Fumo::polvere, id()});
         }
     }
+    if (const double corre = std::hypot(v.vel.x, v.vel.y); v.mare.scafo && corre > 0.8) {      // la scia di uno scafo: baffi d'acqua dalla prua, spuma dal redan, e dietro la schiuma che resta
+        const V3 av = v.q.ruota({1, 0, 0}), fi = v.q.ruota({0, 1, 0});
+        const double velo = v.mare.velo, xr = v.scheda().scafo.x_redan, largo = v.scheda().fusoliera.semilarghezza, z = v.mare.pelo + 0.05;
+        auto sul_pelo = [&](double x, double y) { V3 p = v.in_mondo({x, y, 0}); p.z = z; return p; };
+        for (int i = quante(520 * velo); i-- > 0;) {
+            const double l = caso_.uniforme() < 0.5 ? -1 : 1, su = caso_.uniforme(0.3, 1.0), forte = (0.10 + 0.13 * caso_.uniforme()) * corre + 1.0;
+            s.push_back({sul_pelo(xr + caso_.uniforme(0.0, 1.3) * (1 - 0.6 * v.mare.plana), l * largo), fi * (l * forte * (1.15 - 0.6 * su)) + av * (0.45 * corre) + V3{0, 0, forte * 0.75 * su}, 0, caso_.uniforme(0.30, 0.85), 0.025, caso_.uniforme(0.04, 0.11) * (0.6 + velo), 0.80, caso_.uniforme() < 0.25 ? Fumo::goccia : Fumo::spuma, id()});
+        }
+        for (int i = quante(60 * velo); i-- > 0;)        // il velo più fine, che il vento della corsa stira indietro
+            s.push_back({sul_pelo(xr - caso_.uniforme(0, 1.5), caso_.uniforme(-0.5, 0.5)) + V3{0, 0, 0.15}, v.vel * 0.30 + V3{0, 0, caso_.uniforme(0.3, 1.4)}, -0.02, caso_.uniforme(0.4, 0.9), 0.10, 0.30 + 0.20 * velo, 0.20, Fumo::spuma, id()});
+        for (int i = quante(std::min(16.0, 1.2 + 0.8 * corre)); i-- > 0;) {
+            Specchio q;
+            q.p = sul_pelo(xr - 0.4 - caso_.uniforme(0, 0.06) * corre, caso_.uniforme(-0.35, 0.35)), q.p.z = v.mare.pelo + 0.01;
+            q.vita = 2.0 + 5.0 * velo, q.passo = 0.35 + 0.02 * corre, q.corre = 0.8 + 0.03 * corre, q.forza = 0.25 + 0.35 * velo, q.schiuma = velo > 0.05 ? 0.25 + 0.75 * velo : 0.0, q.largo = 3.5 + 0.12 * corre, q.seme = id();
+            cerchio(q);
+        }
+    }
     if (const double kg = v.vampata - te.vampata; kg > 0.1) {   // la benzina che brucia tutta insieme: volute che da fuoco si fanno fumo. In volo il vento se le porta dietro, a terra salgono
         te.vampata = v.vampata;
         const double g = std::clamp(std::cbrt(kg / 12), 0.30, 1.5);

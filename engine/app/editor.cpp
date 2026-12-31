@@ -27,7 +27,7 @@ std::size_t S(int i) { return static_cast<std::size_t>(i); }
 template <class T> int N(const std::vector<T>& v) { return static_cast<int>(v.size()); }
 constexpr Rettangolo CARTA{12, 40, 604, 432}, SOTTO{12, 480, 604, 48}, PANNO{628, 12, 320, 516}, LISTA{12, 40, 452, 488}, SCHEDA{476, 12, 472, 516}, PICCOLA{492, 64, 440, 208};
 constexpr int X0 = PANNO.x + 12, X1 = PANNO.x + PANNO.w - 12, RIGHE_Y = 78, PASSO_R = 16, IN_VISTA = 17, SPIEGA_Y = 358, GUASTI_Y = 412, VOCI_IN_VISTA = 16, PASSO_V = 28;
-const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik D.I", "UFAG C.I", "SPAD VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5", "Albatros D.V", "DFW C.V", "SIA 7B", "SP.3", "Nieuport 27", "Bristol F.2b", "AEG G.IV", "Gotha G.IV", "Voisin"};
+const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik D.I", "UFAG C.I", "SPAD VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5", "Albatros D.V", "DFW C.V", "SIA 7B", "SP.3", "Nieuport 27", "Bristol F.2b", "AEG G.IV", "Gotha G.IV", "Voisin", "Macchi M.5"};
 static_assert(std::size(AEREO) == AEREI_IN_VOLO);
 const char* const TEMPO[]{"sempre sereno", "gelo, foschia", "tramontana", "pioggia, nubi basse", "afa", "quello del giorno"};
 const char* const LINGUE[]{"Missione", "Voi", "Voli", "A terra", "Scopi", "Eventi"};
@@ -414,16 +414,16 @@ std::vector<TavoloMissioni::Riga> TavoloMissioni::righe() {
     }
     if (foglio_ == voi) {
         scelta("aereo", AEREO[S(m_.aereo)], "Quello di chi gioca. Decide anche da che parte si sta.", [this](int d) {
-            const bool prima = aereo_nostro(m_.aereo);
+            const bool prima = aereo_nostro(m_.aereo), era_idro = aereo_idro(m_.aereo);
             m_.aereo = gira(m_.aereo, d > 0 ? 1 : -1, AEREI_IN_VOLO), m_.razzi = false, m_.carico = carichi_di(m_.aereo).empty() ? SENZA_BOMBE : 0;
-            if (prima != aereo_nostro(m_.aereo)) m_.campo = casa_di(m_.aereo);
+            if (prima != aereo_nostro(m_.aereo) || era_idro != aereo_idro(m_.aereo)) m_.campo = casa_di(m_.aereo);
         });
         scelta("si comincia", m_.da_terra ? "sul campo" : "già in volo", "Dal campo si parte col motore spento, e gli avieri fanno il loro lavoro.", [this](int) { m_.da_terra = !m_.da_terra; });
         scelta("campo", m_.campo, "Da dove si parte, e dove si torna.", [this, noi, prossimo](int d) {
             const auto& c = Teatro::piave().campi;
             int k = 0;
             for (int i = 0; i < N(c); ++i) if (c[S(i)].nome == m_.campo) k = i;
-            m_.campo = c[S(prossimo(k, d, N(c), false, [&](int i) { return c[S(i)].nostro == noi; }))].nome;
+            m_.campo = c[S(prossimo(k, d, N(c), false, [&](int i) { return c[S(i)].nostro == noi && c[S(i)].acqua == aereo_idro(m_.aereo); }))].nome;
         });
         if (!m_.da_terra) quota(m_.p.z), scelta("prua", bussola(m_.prua), "Verso dove si guarda all'inizio: 0 nord, 90 est.", [this](int d) { m_.prua = gira_prua(m_.prua, d); });
         if (const auto& c = carichi_di(m_.aereo); !c.empty())

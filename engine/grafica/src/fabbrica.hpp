@@ -884,7 +884,9 @@ struct Fabbrica {
     void gotha();                  // modello_gotha.cpp
     void spinta();                 // modello_sp3.cpp
     void voisin();                 // modello_voisin.cpp
+    void scafo();                  // modello_m5.cpp
     void tutto() {
+        if (s.idro()) return scafo();
         if (s.doppia()) return s.grande() ? trimotore() : s.voisin() ? voisin() : spinta();
         if (s.bimotore()) return s.gotha() ? gotha() : bimotore();
         sagoma(), ala(s.superiore, true), ala(s.inferiore, false), corpo(), motore(), coda(), interni(), resto(), faretti();

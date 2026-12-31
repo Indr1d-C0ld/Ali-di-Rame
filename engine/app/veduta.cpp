@@ -72,6 +72,7 @@ const char* se_cede(const Parte& p) {
         case Tipo::gamba: return "se cede un lato si atterra su una ruota e mezza ala";
         case Tipo::asse: return "senza, le ruote si aprono: meglio la pancia";
         case Tipo::ruota: return "sgonfia o persa, all'atterraggio l'aereo gira da quella parte";
+        case Tipo::galleggiante: return "tiene su l'ala quando lo scafo si piega: senza, da fermi si va giù da quella parte";
         case Tipo::sedile: return "ferma le schegge piccole, non le pallottole";
         case Tipo::corpo: return "un uomo: ogni membro ha il suo compito, e una ferita lo toglie di mano";
     }

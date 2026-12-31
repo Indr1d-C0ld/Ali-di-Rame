@@ -25,7 +25,17 @@ struct Teatro {
         bool dentro(double x, double y) const;
     };
     struct Paese { std::string nome; double x = 0, y = 0, raggio = 0; bool rovina = false, laguna = false; };
-    struct Campo { std::string nome, reparti; double x = 0, y = 0, prua = 0; bool nostro = true; };
+    struct Campo {
+        std::string nome, reparti;
+        double x = 0, y = 0, prua = 0;
+        bool nostro = true;
+        bool acqua = false;            // una stazione di idrovolanti: gli hangar su un'isola, e davanti la laguna
+        double u(double X, double Y) const { return (X - x) * std::cos(prua) + (Y - y) * std::sin(prua); }
+        double v(double X, double Y) const { return -(X - x) * std::sin(prua) + (Y - y) * std::cos(prua); }
+        static constexpr double RIVA = 95;                                                   // m: dove comincia l'isola, dal centro dello specchio d'acqua
+        static bool isola(double u, double v) { return v > RIVA && v < 224 && std::abs(u) < 318 - 0.0016 * (v - 160) * (v - 160); }
+        static double fondale(double u, double v) { return isola(u, v) ? 0.0 : v > RIVA - 40 && v <= RIVA && std::abs(u) < 330 ? 0.62 * liscio(RIVA, RIVA - 9, v) : 0.62; }      // i marinai ci lavorano dentro fino alla vita [S]
+    };
     struct Cima { std::string nome; double x = 0, y = 0; };
 
     // Che cosa c'è in un punto. Le distanze valgono solo entro la portata della griglia; oltre, 1e9

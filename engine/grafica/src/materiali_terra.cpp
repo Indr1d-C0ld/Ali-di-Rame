@@ -102,6 +102,22 @@ Tinta tinta_uomo(const Punto& q, const Uomo& o) {
         if (n < s_) t.r = CAMPO, t.alb = -0.22 + 0.12 * (trama(a * 21, b * 6, 209) - 0.5) - 0.10 * liscio(0, 0.15, s_ - n), t.lucido = 0;
     };
     if (o.divisa == Divisa::borghese && (q.s == Stoffa::giubba || q.s == Stoffa::manica || q.s == Stoffa::calzoni || q.s == Stoffa::fasce || q.s == Stoffa::gambali || q.s == Stoffa::berretto || q.s == Stoffa::visiera)) return da_borghese(t, q, o, tratto), t;
+    if (o.divisa == Divisa::marinaio_it && (q.s == Stoffa::giubba || q.s == Stoffa::manica || q.s == Stoffa::calzoni || q.s == Stoffa::fasce || q.s == Stoffa::berretto)) {
+        // tenuta da fatica: tela bianca sporca, il solino turchino con le stellette, le maniche rimboccate; in testa il berretto bianco [F63: le fotografie; i particolari sono S]
+        const double av = std::abs(v);
+        t.r = BIANCO, t.alb = -0.13 + 0.09 * (trama(u * 5 + se, v * 0.9, 231 + se) - 0.5) + 0.06 * (trama(u * 19 + se, v * 4.5, 233) - 0.5);
+        pieghe(2.8, 0.5, 0.60);
+        if (q.s == Stoffa::giubba) {
+            const double giu_ = 0.36 + 0.10 * liscio(1.2, 2.2, av);                          // il solino: a punta davanti, quadro sulla schiena
+            const bool solino = av > 1.9 ? u > 0.33 : u > 0.36 + 0.26 * std::max(0.0, 0.75 - av);
+            if (solino) t.r = GRIGIOAZZURRO, t.alb = -0.30 + 0.05 * (trama(u * 20, v * 5, 234) - 0.5);
+            if (av > 1.9 && (std::abs(u - 0.345) < tratto * 0.8 || std::abs(u - 0.358) < tratto * 0.8)) t.r = BIANCO, t.alb = 0.0;
+            if (av < 0.13 + 0.5 * std::max(0.0, giu_ + 0.02 - u) && u < giu_ + 0.02 && u > giu_ - 0.07) t.r = NERO, t.alb = 0.04;      // il fazzoletto
+            if (u < 0.05) fango(0.20, u, v);
+        } else if (q.s == Stoffa::manica && u > 0.36 * o.mis.k) t.r = PELLE, t.alb = 0.06 + o.carnagione;
+        else if (q.s == Stoffa::calzoni || q.s == Stoffa::fasce) t.alb -= 0.05 + 0.06 * trama(u * 3 + se, v, 235);
+        return t;
+    }
     switch (q.s) {
         case Stoffa::giubba: {
             const double av = std::abs(v), y = v * 0.13;   // metri attorno al petto, circa
@@ -763,6 +779,15 @@ Tinta tinta_cosa(const Punto& q, const Cosa& c) {
             if (g1 > 0.62) t.r = TERRA, t.alb = 0.05;
             break;
         }
+        case Stoffa::lamiera: {   // ondulata, zincata e poi imbrattata di grigio: fogli da ottanta centimetri, ruggine che cola dalle giunte
+            const double tr = std::abs(N.x) > 0.6 ? P.y : P.x, giu_ = std::abs(N.z) > 0.3 ? P.y : P.z, foglio = std::floor(tr / 0.80), fila = std::floor(giu_ / 1.9), vivo = std::clamp(1.4 - 34 * q.mpp, 0.0, 1.0);
+            t.r = GRIGIOAZZURRO, t.lucido = 0.35, t.punta = 9, t.alb = -0.04 + 0.10 * (grana(static_cast<int>(foglio), static_cast<int>(fila), 351) - 0.5) + 0.08 * (g2 - 0.5) + 0.13 * vivo * std::sin(tr * 2 * PI / 0.076);
+            if (std::abs(std::remainder(tr, 0.80)) < std::max(0.012, 0.5 * q.mpp) && q.mpp < 0.12) t.alb -= 0.10;
+            const double cola = trama(tr * 3.1, giu_ * 0.45, 352, 3), g = giu_ / 1.9 - fila;
+            if (cola + 0.20 * g > 0.79) t.r = CUOIO, t.alb = -0.02 + 0.12 * (g1 - 0.5), t.lucido = 0.05;
+            if (c.bruciato > 0.1 && g2 < 0.4 + c.bruciato) t.r = NERO, t.alb = 0.05, t.lucido = 0;
+            break;
+        }
         case Stoffa::latta: {   // fusti da benzina: vernice, ammaccature, scritte
             t.r = c.tipo == Arredo::vagone ? METALLO : c.tipo == Arredo::piazzola || c.tipo == Arredo::autolettiga || c.tipo == Arredo::autocarro ? GRIGIOVERDE : c.seme % 4 == 0 ? ROSSO : GRIGIOVERDE, t.alb = (c.tipo == Arredo::vagone ? -0.16 : -0.02) + 0.10 * (g2 - 0.5), t.lucido = 0.55, t.punta = 12;
             if (g3 + 0.4 * (g2 - 0.5) > 0.72) t.r = TERRA, t.alb = -0.06, t.lucido = 0.1;
@@ -1082,6 +1107,14 @@ bool puo_forare(const Figura& f, const Triangolo& t) {
 
 void Pittore::figura(const Figura& f, double quota, double tempo) {
     if (f.t.empty()) return;
+    if (f.pelo > -1e8) {                   // chi sta nell'acqua: via quello che è tutto sotto, e quello che è a cavallo si ferma al pelo
+        const double z = f.pelo - f.origine.z;
+        Figura g(f.origine);
+        g.raggio = f.raggio, g.can = f.can, g.pos = f.pos, g.chi = f.chi, g.t.reserve(f.t.size());
+        for (const auto& t : f.t) if (std::max({f.pos[S(t.v[0])].p.z, f.pos[S(t.v[1])].p.z, f.pos[S(t.v[2])].p.z}) > z) g.t.push_back(t);
+        for (auto& a : g.pos) a.p.z = std::max(a.p.z, z);
+        return figura(g, quota, tempo);
+    }
     static thread_local std::vector<bool> usati;
     usati.assign(f.pos.size(), false);
     for (const auto& t : f.t)
@@ -1191,6 +1224,7 @@ void disegna_terra(Pittore& p, const std::deque<Mezzo>& mezzi, const std::vector
         } else if (si_vede(u.centro(), 1.2, pix)) {
             corpi.push_back({&u, 0, figure.size(), false, Figura(u.centro())});
             figure.emplace_back(u.centro()), figure.back().raggio = 1.35, quote.push_back(suolo.in(u.pos.x, u.pos.y).quota);
+            if (suolo.in(u.pos.x, u.pos.y).tipo == Terreno::acqua) figure.back().pelo = quote.back();
         }
     }
     Squadra::comune().fai(static_cast<int>(corpi.size()), [&](int k) {

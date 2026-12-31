@@ -22,7 +22,7 @@ namespace {
 std::size_t S(int i) { return static_cast<std::size_t>(i); }
 constexpr Rettangolo FOGLIO_CARTA{12, 10, 566, 408}, CARTA{22, 20, 546, 388}, FOGLIO{592, 12, 356, 516}, FOTO{366, 392, 212, 136}, CARTELLINO{12, 426, 342, 106};
 constexpr int PRIMA = FOGLIO.y + 101, PASSO_VOCI = 15;       // le voci da riempire
-const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III (Oef.)", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik (Berg) D.I", "UFAG C.I", "SPAD S.VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD S.XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5", "Albatros D.V", "DFW C.V", "SIA 7B", "SP.3", "Nieuport 27", "Bristol F.2b", "AEG G.IV", "Gotha G.IV", "Voisin"};
+const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III (Oef.)", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik (Berg) D.I", "UFAG C.I", "SPAD S.VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD S.XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5", "Albatros D.V", "DFW C.V", "SIA 7B", "SP.3", "Nieuport 27", "Bristol F.2b", "AEG G.IV", "Gotha G.IV", "Voisin", "Macchi M.5"};
 static_assert(std::size(AEREO) == AEREI_IN_VOLO);
 static_assert(std::size(AEREO) == static_cast<std::size_t>(AEREI_IN_VOLO));
 const char* const TEMPO[]{"sempre sereno", "gelo, foschia", "tramontana", "pioggia, nubi basse", "afa", "quello del giorno"};
@@ -53,7 +53,8 @@ const char* const NOTA[]{"Un posto. Il rotativo lo fa virare stretto a destra; p
                          "Due posti, ma volatelo come un caccia: la Vickers davanti, e le spalle coperte. Forte in picchiata, pigro a rollare. All'atterraggio gli scappa la coda.",
                          "Tre uomini, due motori: il bombardiere della Bogohl. Con uno solo non resta su a pieno carico. Duro di quota: all'atterraggio tirate presto, e deciso.",
                          "Tre uomini, due motori che spingono e non girano mai alla stessa maniera: la rotta va tenuta a mano. Sganciate le bombe, la coda si fa pesante. Se un motore vi lascia, scendete.",
-                         "Due posti, e quattro ruote. Vecchio e lento: vola di notte, per chi va di là. Il silenziatore lo fa tacere, ma si arroventa: mai a tutto gas."};
+                         "Due posti, e quattro ruote. Vecchio e lento: vola di notte, per chi va di là. Il silenziatore lo fa tacere, ma si arroventa: mai a tutto gas.",
+                         "Un posto, su uno scafo. In acqua barra alla pancia finché non sale sul gradino, poi lasciatelo correre. Davanti non ha niente, dietro la testa ha il motore. Ammarate piano, e col muso su."};
 static_assert(std::size(NOTA) == std::size(AEREO));
 void testo(Tela& t, const Carattere& c, int x, int y, const std::string& s, std::uint8_t col, Allinea a = Allinea::sinistra) { c.disegna(t, x, y, s, col, a); }
 std::string piana(std::string s) {   // il carattere piccolo non ha l'accento circonflesso

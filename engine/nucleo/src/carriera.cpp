@@ -126,11 +126,11 @@ Provenienza sede_in(Zona z, int aereo, int giorno) {
         if (zona_del(r) == z && Carriera::aereo_del(r, giorno) == aereo) return {Carriera::campo_del(r, giorno), sc().reparti[S(r)].nome, r, z};
     Provenienza q{casa_di(aereo), reparto_di(aereo) + std::string(", distaccamento"), -1, z};
     for (std::size_t i = 0; i < sc().reparti.size(); ++i) if (const auto& w = sc().reparti[i]; w.nome == reparto_di(aereo) || w.sigla == std::string(reparto_di(aereo)).substr(0, std::string(reparto_di(aereo)).find(" Sq"))) q.numero = static_cast<int>(i);
-    if (aereo_grande(aereo) || aereo_notturno(aereo) || aereo_solitario(aereo)) return q.reparto = reparto_di(aereo), q;       // chi va lontano parte da dove sta sempre
+    if (aereo_grande(aereo) || aereo_notturno(aereo) || aereo_solitario(aereo) || aereo_idro(aereo)) return q.reparto = reparto_di(aereo), q;       // chi va lontano parte da dove sta sempre
     const auto& te = Teatro::piave();
     const V3 qui = z == Zona::altopiano ? te.da_geo(45.87, 11.52) : te.da_geo(45.87, 11.80);
     double meglio = 1e18;
-    for (const auto& c : te.campi) if (c.nostro == aereo_nostro(aereo)) if (const double d = lungi(qui, {c.x, c.y, 0}); d < meglio) meglio = d, q.campo = c.nome;
+    for (const auto& c : te.campi) if (c.nostro == aereo_nostro(aereo) && c.acqua == aereo_idro(aereo)) if (const double d = lungi(qui, {c.x, c.y, 0}); d < meglio) meglio = d, q.campo = c.nome;
     return q;
 }
 int Carriera::aereo() const {
@@ -147,19 +147,19 @@ std::string Carriera::campo_del(int reparto, int giorno, bool* prestito) {
     if (suo.sulla_carta) return suo.nome;
     std::string m;
     double d = 1e18;
-    for (const auto& c : Teatro::piave().campi) if (c.nostro == alleata(r.parte)) if (const double q = lungi(suo.p, {c.x, c.y, 0}); q < d) d = q, m = c.nome;
+    for (const auto& c : Teatro::piave().campi) if (c.nostro == alleata(r.parte) && !c.acqua) if (const double q = lungi(suo.p, {c.x, c.y, 0}); q < d) d = q, m = c.nome;
     return m;
 }
 std::string Carriera::campo_oggi() const {             // quello di sempre, se la linea non gli è passata sopra; se no il più vicino dei suoi ancora al sicuro
     const std::string suo = campo_del(voi().reparto, giorno_);
     const Linea& l = fronte_->linea();
-    if (!l.mossa()) return suo;
+    if (!l.mossa() || reparto().marina) return suo;
     const bool noi = alleata(voi().parte);
     V3 da{};
     for (const auto& c : Teatro::piave().campi) if (c.nome == suo) da = {c.x, c.y, 0};
     std::string m;
     double d = 1e18;
-    for (const auto& c : Teatro::piave().campi) if (c.nostro == noi && l.dal(c.x, c.y) * (noi ? 1 : -1) > 5000) if (const double q = lungi(da, {c.x, c.y, 0}); q < d) d = q, m = c.nome;
+    for (const auto& c : Teatro::piave().campi) if (c.nostro == noi && !c.acqua && l.dal(c.x, c.y) * (noi ? 1 : -1) > 5000) if (const double q = lungi(da, {c.x, c.y, 0}); q < d) d = q, m = c.nome;
     return m;
 }
 std::vector<int> Carriera::reparti_aperti(Bandiera p, int giorno) {
@@ -197,7 +197,7 @@ std::unique_ptr<Carriera> Carriera::crea(const std::string& percorso, const Anag
         std::error_code e;
         std::filesystem::create_directories(std::filesystem::path(percorso).parent_path(), e);
         std::ofstream o(percorso, std::ios::binary | std::ios::trunc);
-        o << "ALI DI RAME FRONTE 1\nSEME " << a.seme << "\n";
+        o << "ALI DI RAME FRONTE 1\nSEME " << a.seme << "\nMARINA\n";
         if (!o.flush()) c->al_sicuro_ = false;
     }
     char r[200];
@@ -431,7 +431,7 @@ std::string Carriera::prossimo_grado() const {
     const int g = ultima(Cenno::Che::promosso);
     const double manca = q->punti - punti_dal(g);
     const int giorni = q->giorni - (giorno_ - g);
-    const std::string nome = gradi_di(p.parte)[S(p.grado + 1)];
+    const std::string nome = gradi_di(p.parte, p.marina)[S(p.grado + 1)];
     if (incarico() < q->serve) return "Per diventare " + nome + " bisogna prima essere " + kots::nome_di(q->serve, p.parte, reparto().lavoro) + ".";
     if (manca <= 0 && giorni <= 0) return "La proposta a " + nome + " è partita.";
     std::string s = "A " + nome + (manca <= 0 ? ": il merito c'è" : manca < 12 ? ": manca poco" : manca < 0.5 * q->punti ? ": si è oltre la metà" : ": c'è da lavorare");
@@ -463,7 +463,7 @@ void Carriera::giudica(std::vector<Lettera>& r, bool settimana) {
     if (const auto q = gradino(p.parte, p.grado); settimana && q && p.stato == Stato::attivo) {
         const int g = ultima(Cenno::Che::promosso);
         if (giorno_ - g >= q->giorni && punti_dal(g) >= q->punti && incarico() >= q->serve) {
-            const std::string nome = gradi_di(p.parte)[S(p.grado + 1)];
+            const std::string nome = gradi_di(p.parte, p.marina)[S(p.grado + 1)];
             v.push_back({Cenno::Che::promosso, p.id, -1, static_cast<double>(p.grado + 1), {}, 0});
             consegna(r, {giorno_, Lettera::Che::promozione, da, "Promozione", "Con decorrenza da oggi siete " + nome + ". Le spalline le trovate in fureria."});
         }
@@ -489,7 +489,7 @@ void Carriera::giudica(std::vector<Lettera>& r, bool settimana) {
         const Persona* capo = fronte_->capo(p.reparto);
         if (!capo || !capo->vera) dove = p.reparto;                      // il proprio, se non lo tiene qualcuno che c'era davvero
         else
-            for (int k : reparti_aperti(p.parte, giorno_)) if (sc().reparti[S(k)].lavoro == reparto().lavoro && k != p.reparto) if (const Persona* q = fronte_->capo(k); (!q || !q->vera) && (dove < 0 || dado(60 + k) > 0.6)) dove = k;
+            for (int k : reparti_aperti(p.parte, giorno_)) if (sc().reparti[S(k)].lavoro == reparto().lavoro && sc().reparti[S(k)].marina == reparto().marina && k != p.reparto) if (const Persona* q = fronte_->capo(k); (!q || !q->vera) && (dove < 0 || dado(60 + k) > 0.6)) dove = k;
         if (dove < 0) dove = p.reparto;
         proponi(Proposta::Che::comando, dove, 12);
         const Reparto& q = sc().reparti[S(dove)];
@@ -754,7 +754,8 @@ void Carriera::giornata(std::vector<Lettera>& r) {
     if (prima.stato == Stato::licenza && p.stato == Stato::attivo) consegna(r, {giorno_, Lettera::Che::licenza, "La fureria", "Rientrato dalla licenza", "Il vostro aereo è pronto."});
     const Reparto& q = reparto();
     if (giorno_ >= q.fine) {                                             // il reparto lascia il fronte: si resta, con un altro
-        const auto v = reparti_aperti(p.parte, giorno_);
+        auto v = reparti_aperti(p.parte, giorno_);
+        std::erase_if(v, [&](int k) { return sc().reparti[S(k)].marina != q.marina; });
         int dove = -1;
         for (int k : v) if (sc().reparti[S(k)].lavoro == q.lavoro && (dove < 0 || dado(700 + k) > 0.5)) dove = k;
         if (dove < 0 && !v.empty()) dove = v[0];
@@ -832,7 +833,7 @@ void Carriera::giornata(std::vector<Lettera>& r) {
         double meglio = -1;
         for (int k : reparti_aperti(p.parte, giorno_)) {
             const Reparto& x = sc().reparti[S(k)];
-            if (k == p.reparto || x.lavoro != reparto().lavoro) continue;
+            if (k == p.reparto || x.lavoro != reparto().lavoro || x.marina != reparto().marina) continue;      // dalla Marina all'esercito non si passa con una lettera
             double fama = dado(960 + k);
             for (const Persona* y : fronte_->organico(k)) fama += 0.12 * std::min(20, y->vittorie());
             if (fama > meglio) meglio = fama, dove = k;

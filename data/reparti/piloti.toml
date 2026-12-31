@@ -1049,3 +1049,45 @@ grado = [["1917-12-08", "Unteroffizier"]]
 vittorie = 0
 totale = 0
 storia = [["1917-12-26", "caduto", "Il suo AEG cade a Pederiva di Montebelluna, dopo Istrana."]]
+
+# --- la Marina, a Sant'Andrea [F: dossier 63]
+[[pilota]]
+numero = 9003
+nome = "Federico Carlo Martinengo"
+parte = "it"
+nato = "1897-07-18"                        # 1897 o 1899, secondo la fonte
+incerto = true
+dove = "Roma"
+arma = "Accademia navale di Livorno"
+reparto = [["1917-11-10", "260a"]]
+grado = [["1917-11-10", "sottotenente di vascello"], ["1918-02-21", "tenente di vascello"]]
+vittorie = 2
+totale = 5
+tratti = { comando = 0.75 }
+storia = [["1918-06-08", "congedo", "Lascia la 260ª: va a insegnare alla scuola idrovolanti di Bolsena."]]
+nota = "Cominciò da osservatore."
+[[pilota]]
+numero = 9004
+nome = "Orazio Pierozzi"
+parte = "it"
+nato = "1884-12-08"
+dove = "San Casciano Val di Pesa"
+arma = "Accademia navale di Livorno"
+reparto = [["1918-03-18", "260a"]]
+grado = [["1918-03-18", "tenente di vascello"]]
+vittorie = 1
+totale = 7
+tratti = { comando = 0.8 }
+nota = "Dal 18 marzo 1918 comanda il gruppo dei Macchi di Venezia."
+[[pilota]]
+numero = 9005
+nome = "Umberto Calvello"
+parte = "it"
+nato = "1897-05-28"
+dove = "Pistoia"
+arma = "Marina, osservatore"
+reparto = [["1918-01-01", "260a"]]
+grado = [["1918-01-01", "guardiamarina"], ["1918-05-05", "sottotenente di vascello"]]      # il giorno della promozione è [S]
+vittorie = 0
+totale = 5
+nota = "Figlio di un generale, nipote di un ammiraglio."

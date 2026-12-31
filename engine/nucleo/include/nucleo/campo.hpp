@@ -19,7 +19,8 @@ enum class Arredo : std::uint8_t { hangar, tenda, baracca, manica, telo, fusto, 
                                    corsia, villa, barchessa, autolettiga, pennone,
                                    traino, autocarro,
                                    filare, cucina, soma,
-                                   plotone, ciclo };   // retrovie.hpp; i numeri finiscono nei file: si aggiunge in fondo
+                                   plotone, ciclo,
+                                   invaso };   // retrovie.hpp; i numeri finiscono nei file: si aggiunge in fondo
 // Che pezzo c'è in piazzola
 enum class Pezzo : std::uint8_t { c75_06, c75_11, c149_35, m5, h10_m14, h15_m14 };
 struct PezzoDiLinea { const char* nome; double alzo, giunto, lunga; bool scudo, pesante; };   // alzo: rad, quello solito; giunto: m, gli orecchioni dal suolo; lunga: m, dagli orecchioni alla volata
@@ -39,6 +40,7 @@ struct Cosa {
     double paura = 0, scarto = 0;  // delle bestie: per quanti secondi ancora; quanto si sono buttate di lato, da 0 a 1
     double rinculo = 0;            // di un pezzo: 1 appena sparato, 0 tornato in batteria
     Pezzo pezzo = Pezzo::c75_06;
+    bool lamiera = false;          // un hangar di lamiera ondulata e non di tela
     std::uint8_t croce = 0;        // porta la croce rossa: 1 italiana, 2 austro-ungarica
     V3 asse() const { return {std::cos(prua), std::sin(prua), 0}; }
     V3 fianco() const { return {-std::sin(prua), std::cos(prua), 0}; }

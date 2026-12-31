@@ -117,7 +117,7 @@ Teatro Teatro::carica(const std::string& percorso) {
     tabelle("bosco", [&](toml::table& x) { t.boschi.push_back(area(x)); });
     tabelle("cima", [&](toml::table& x) { const V3 p = punto_di(x); t.cime.push_back({x["nome"].value_or(""), p.x, p.y}); });
     tabelle("paesi", [&](toml::table& x) { const V3 p = punto_di(x); t.paesi.push_back({x["nome"].value_or(""), p.x, p.y, x["raggio"].value_or(250.0), x["rovina"].value_or(false), x["laguna"].value_or(false)}); });
-    tabelle("campi", [&](toml::table& x) { const V3 p = punto_di(x); t.campi.push_back({x["nome"].value_or(""), x["reparti"].value_or(""), p.x, p.y, x["prua"].value_or(0.0) * GRADI, x["nostro"].value_or(true)}); });
+    tabelle("campi", [&](toml::table& x) { const V3 p = punto_di(x); t.campi.push_back({x["nome"].value_or(""), x["reparti"].value_or(""), p.x, p.y, x["prua"].value_or(0.0) * GRADI, x["nostro"].value_or(true), x["acqua"].value_or(false)}); });
     if (t.fiumi.empty() || t.fronte.n.empty() || t.paesi.empty() || t.campi.empty()) throw guasto("teatro senza fiumi, fronte, paesi o campi");
     t.prepara();
     return t;
@@ -229,6 +229,10 @@ double Teatro::canale(const Qui& q) {
 
 Terreno Teatro::terreno(double x, double y) const { return terreno(x, y, qui(x, y)); }
 Terreno Teatro::terreno(double x, double y, const Qui& q) const {
+    if (q.campo >= 0 && campi[static_cast<std::size_t>(q.campo)].acqua) {
+        const Campo& c = campi[static_cast<std::size_t>(q.campo)];
+        return Campo::isola(c.u(x, y), c.v(x, y)) ? Terreno::prato : Terreno::acqua;
+    }
     if (q.area >= 0 && q.area < 100 && !(q.paese >= 0 && q.paese_d < 1)) return Terreno::acqua;
     if (q.fiume < 40 && riva(q, x, y) < 0) return canale(q) < 1 ? Terreno::acqua : Terreno::ghiaia;   // nel greto l'acqua occupa pochi canali, il resto è ghiaia
     if (q.campo >= 0) return Terreno::prato;

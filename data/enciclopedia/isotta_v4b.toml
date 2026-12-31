@@ -16,8 +16,9 @@ viste = [
   { tipo = "aereo", che = "caproni_ca3", come = "moto", testo = "Tre motori al minimo, poi su di giri. Non girano mai proprio uguali: Invio per sentirli battere." },
   { tipo = "danno", che = "caproni_ca3", come = "acqua", testo = "Un radiatore forato: quel motore ha pochi minuti, gli altri due no." },
   { tipo = "aereo", che = "voisin_sit", come = "motore", testo = "Uno solo, sul Voisin, col silenziatore di fianco." },
+  { tipo = "aereo", che = "macchi_m5", come = "motore", testo = "Uno solo anche sul Macchi M.5, in alto fra le ali." },
 ]
-vedi = ["caproni_ca3", "voisin_sit", "liquidi", "elica", "avieri"]
+vedi = ["caproni_ca3", "voisin_sit", "macchi_m5", "liquidi", "elica", "avieri"]
 fonti = [
   "Their Flying Machines, Caproni Ca.1-Ca.3: flyingmachines.ru/Site2/Crafts/Craft25517.htm",
   "Dossier del progetto, docs/ricerca",
@@ -29,7 +30,7 @@ titolo = ""
 testo = """
 Isotta-Fraschini di Milano faceva automobili di lusso prima della guerra, e motori d'aviazione durante. Il V.4B da sei cilindri è quello che portò in aria i Caproni da 450 cavalli.
 
-Uno solo, dietro, spingeva alcuni dei Voisin costruiti a Torino.
+Uno solo, dietro, spingeva alcuni dei Voisin costruiti a Torino; uno solo, in alto, l'idrocaccia Macchi M.5, dove una fonte gli dà 160 cavalli.
 """
 
 [[sezioni]]

@@ -291,7 +291,8 @@ void Ascolto::soffi(const Velivolo& v, Memoria& m, double dt) {
     if (v.a_terra && corre > 0.7 && r < 700) {
         const bool ruote = !v.rottame && ((v.id.ruota[0] >= 0 && v.parti[S(v.id.ruota[0])].attiva) || (v.id.ruota[1] >= 0 && v.parti[S(v.id.ruota[1])].attiva));
         const double duro = v.toccato == Terreno::ghiaia ? 1.6 : v.toccato == Terreno::prato ? 0.8 : v.toccato == Terreno::acqua ? 0.6 : 1.2;
-        if (ruote) metti(Timbro::rotola, 2.2 * duro * std::pow(corre / 20, 1.3), {0.4, 0, -1.2}, v.toccato == Terreno::ghiaia ? 420 : 170, 3 + 0.5 * corre);
+        if (v.mare.scafo) metti(Timbro::striscia, 0.10 * std::min(1.0, corre / 5) + 2.6 * v.mare.velo * std::min(1.4, corre / 18), {0.6, 0, -0.35}, 520 + 30 * corre, 2.5 + 0.25 * corre);      // l'acqua contro la carena
+        else if (ruote) metti(Timbro::rotola, 2.2 * duro * std::pow(corre / 20, 1.3), {0.4, 0, -1.2}, v.toccato == Terreno::ghiaia ? 420 : 170, 3 + 0.5 * corre);
         const double w = m.potenza_terra;
         if (w > (ruote ? 9000.0 : 900.0)) metti(Timbro::striscia, 0.022 * duro * std::sqrt(w), v.in_progetto(v.dove_terra), v.toccato == Terreno::ghiaia ? 1100 : v.toccato == Terreno::acqua ? 1500 : 480, 9);
     }

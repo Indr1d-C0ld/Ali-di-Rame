@@ -330,6 +330,9 @@ struct Sarto {
                     const double g = (a - 0.5) * 1.9;
                     return loc({(0.100 + 0.040 * b * std::cos(g * 0.75)) * std::cos(g * (1 - 0.15 * b)) - 0.002, (0.083 + 0.014 * b) * std::sin(g), 0.040 - 0.012 * b});
                 }, [&](double a, double b) { return V3{a, b, 0}; });
+            } else if (u.divisa == Divisa::marinaio_it) {      // il berretto bianco, tondo e floscio, senza visiera
+                const V3 x = q.ruota({1, 0, 0}), y = q.ruota({0, 1, 0});
+                manicotto({{loc({-0.004, 0, 0.036}), x, y, 0.103 * k, 0.085 * k, 0}, {loc({-0.004, 0, 0.066}), x, y, 0.104 * k, 0.086 * k, 0.030}, {loc({-0.010, 0, 0.078}), x, y, 0.124 * k, 0.106 * k, 0.044}, {loc({-0.012, 0, 0.096}), x, y, 0.118 * k, 0.100 * k, 0.064}, {loc({-0.010, 0, 0.106}), x, y, 0.066 * k, 0.056 * k, 0.082}}, d == 0 ? 18 : 9, m, Stoffa::berretto, L_ELMO, false, true);
             } else if (u.divisa == Divisa::autiere_it || (!it && u.seme % 5 == 0)) {
                 const V3 x = q.ruota({1, 0, 0}), y = q.ruota({0, 1, 0}), z = q.ruota({0, 0, 1});
                 const double alto = it ? 0.082 : 0.090;
@@ -469,7 +472,7 @@ Uomo aviatore(const Velivolo& v, V3 guarda, double tempo, int posto) {
     for (int l = 0; l < 2; ++l) {
         const double s = l == 0 ? 1 : -1;
         if (chi.braccio[S(l)] < 0.3) i.mano[S(l)] = {x + 0.12, y0 + s * 0.20, 0.08};
-        i.piede[S(l)] = {x + 0.70 + s * 0.06 * v.comandi.imbardata, y0 + s * 0.12, -0.27}, i.punta[S(l)] = -0.7, i.gomito[S(l)] = {-0.6, s * 0.7, -0.6}, i.ginocchio[S(l)] = {0.4, s * 0.1, 1};
+        i.piede[S(l)] = {x + (v.scheda().idro() ? 0.80 : 0.70) + s * 0.06 * v.comandi.imbardata, y0 + s * 0.12, v.scheda().idro() ? -0.06 : -0.27}, i.punta[S(l)] = -0.7, i.gomito[S(l)] = {-0.6, s * 0.7, -0.6}, i.ginocchio[S(l)] = {0.4, s * 0.1, 1};
     }
     if (posto == 0 && !grande && sta && chi.braccio[0] * chi.mano[0] > 0.3 && v.cenno.che != Gesto::ali && v.cenno.in_corso(v.tempo)) {       // la sinistra lascia il gas
         const double t = v.tempo - v.cenno.da, k = liscio(0.0, 0.45, t) * liscio(v.cenno.dura, v.cenno.dura - 0.45, t);

@@ -130,6 +130,7 @@ const std::vector<Obiettivo>& Obiettivi::tutti() {
         {"a24", "La notte di Padova", "Tornate a casa con l'AEG G.IV, il bombardiere tedesco dell'inverno del 1918.", 3, "casa24", 1, I::aereo, 1, 24},
         {"a25", "Trentasette sulla carta", "Tornate a casa col Gotha G.IV. Il primo agosto 1918 ne figuravano trentasette, e pochissimi potevano volare.", 3, "casa25", 1, I::aereo, 1, 25},
         {"a26", "La lampada rossa", "Tornate a casa col Voisin. Da terra, di notte, del suo silenziatore rovente si vedeva una lampada rossa che vagava nel cielo.", 3, "casa26", 1, I::aereo, 1, 26},
+        {"a27", "Il nido sull'acqua", "Tornate a casa col Macchi M.5, il caccia a scafo delle squadriglie di Venezia: si parte dalla laguna e ci si torna.", 3, "casa27", 1, I::aereo, 0, 27},
         {"tutti_gli_aerei", "Collaudatore", "Tornate a casa con tutti gli aerei del gioco.", 3, "aerei", AEREI_IN_VOLO, I::tenda, 2},
         // --- la pellaccia
         {"senza_motore", "Aliante", "Posatevi interi dopo almeno trenta secondi a motore spento.", 4, "planate", 1, I::elica_ferma, 1},

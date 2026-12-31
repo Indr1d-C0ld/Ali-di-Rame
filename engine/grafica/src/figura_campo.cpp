@@ -69,6 +69,44 @@ struct Tendaio {                   // assi della cosa: x verso l'ingresso, y a s
             for (double k : {1.0, -1.0})
                 for (int i = 0; i < 12; ++i) con(Stoffa::sacco, [&] { m.ellissoide(0, Mat::metallo, cala({X - 1.0 - i * (2 * X - 2) / 11, k * (Y + 0.52), 0.10}), {0.30, 0.17, 0.12}, 8, 5); }, 10 + i % 2);
     }
+    // Lamiera ondulata su un'ossatura di legno: fianchi dritti, tetto a due falde, le due ante scorrevoli aperte [F63: gli hangar di lamiera delle fotografie; le misure sono S]
+    void capannone_di_lamiera(int fine) {
+        const double X = c.semi.x, Y = c.semi.y, h = 2 * c.semi.z, gr = h * 0.70, giu = c.rotta;
+        auto cala = [&](V3 p) {
+            if (giu <= 0) return p;
+            const double q = std::clamp(giu * 1.6 - 0.6 * (X - p.x) / (2 * X), 0.0, 1.0), r = rumore(p.x * 0.7 + c.seme % 100, p.y * 0.7, 401) - 0.5;
+            return V3{p.x - 0.8 * q * p.z / h, p.y * (1 + 0.14 * q) + 0.7 * q * r, p.z * (1 - 0.80 * q) + 0.6 * q * std::abs(r) * p.z / h};
+        };
+        const int nx = fine ? 13 : 2;
+        for (double k : {1.0, -1.0}) {
+            rete(Stoffa::lamiera, nx, fine ? 3 : 1, [&](double u, double w) { return cala({X * (1 - 2 * u), k * Y, gr * w}); }, k > 0 ? 1 : 2);
+            rete(Stoffa::lamiera, nx, fine ? 5 : 1, [&](double u, double w) { return cala({(X + 0.25) * (1 - 2 * u), k * (Y + 0.35) * (1 - w), gr - 0.10 + (h - gr + 0.12) * w}); }, k > 0 ? 3 : 4);
+        }
+        rete(Stoffa::lamiera, fine ? 12 : 2, fine ? 3 : 1, [&](double u, double w) { const double y = Y * (1 - 2 * u), cima = h - (h - gr) * std::abs(y) / Y; return cala({-X, y, cima * w}); }, 5);
+        const double luce = gr - 0.15;
+        rete(Stoffa::lamiera, fine ? 12 : 2, 1, [&](double u, double w) { const double y = Y * (1 - 2 * u), cima = h - (h - gr) * std::abs(y) / Y; return cala({X, y, luce + (cima - luce) * w}); }, 6);
+        for (double k : {1.0, -1.0}) rete(Stoffa::lamiera, fine ? 4 : 1, fine ? 2 : 1, [&](double u, double w) { return cala({X + 0.10, k * (Y + 1.2 - 3.6 * u), luce * w}); }, k > 0 ? 7 : 8);
+        if (!fine) return;
+        trave(Stoffa::legno_grezzo, cala({X + 0.14, -Y - 1.3, luce + 0.06}), cala({X + 0.14, Y + 1.3, luce + 0.06}), 0.12, 9);      // la rotaia delle ante
+        for (int i = 0; i <= 6; ++i) {
+            const double x = X - 0.14 - i * (2 * X - 0.28) / 6;
+            for (double k : {1.0, -1.0}) trave(Stoffa::legno_grezzo, cala({x, k * (Y - 0.12), 0}), cala({x, k * (Y - 0.12), gr}), 0.15, 9), trave(Stoffa::legno_grezzo, cala({x, k * (Y - 0.12), gr - 0.10}), cala({x, 0, h - 0.18}), 0.13, 9), trave(Stoffa::legno_grezzo, cala({x, k * (Y - 0.12), gr - 1.5}), cala({x, k * (Y - 2.0), gr + (h - gr) * 0.14}), 0.09, 9);
+            trave(Stoffa::legno_grezzo, cala({x, -Y + 0.12, gr - 0.02}), cala({x, Y - 0.12, gr - 0.02}), 0.12, 9);
+        }
+    }
+    // Il carrello di legno su cui si tirano in secco gli idrovolanti: due lungheroni, due selle a V foderate, due ruote [F63: le fotografie; le misure sono S]
+    void invaso(int fine) {
+        const double X = c.semi.x, Y = c.semi.y, h = 2 * c.semi.z;
+        for (double k : {1.0, -1.0}) trave(Stoffa::legno_grezzo, {-X, k * Y * 0.55, 0.24}, {X, k * Y * 0.55, 0.24}, 0.13, 1);
+        for (double j : {0.72, -0.72}) {
+            const double x = j * X;
+            trave(Stoffa::legno_grezzo, {x, -Y, 0.36}, {x, Y, 0.36}, 0.12, 2);
+            for (double k : {1.0, -1.0}) trave(Stoffa::legno_grezzo, {x, k * 0.05, 0.44}, {x, k * Y * 0.9, h - 0.10}, 0.11, 3), trave(Stoffa::sacco, {x, k * 0.05, 0.50}, {x, k * Y * 0.9, h - 0.04}, 0.07, 4), trave(Stoffa::legno_grezzo, {x, k * Y * 0.86, 0.36}, {x, k * Y * 0.86, h - 0.14}, 0.08, 5);
+        }
+        for (double k : {1.0, -1.0}) tubo(Stoffa::legno_grezzo, {0, k * (Y + 0.02), 0.27}, {0, k * (Y + 0.12), 0.27}, 0.27, 0.27, fine ? 16 : 9, 6), tubo(Stoffa::ferro, {0, k * (Y - 0.02), 0.27}, {0, k * (Y + 0.16), 0.27}, 0.05, 0.05, 8, 7);
+        tubo(Stoffa::ferro, {0, -Y, 0.27}, {0, Y, 0.27}, 0.025, 0.025, 6, 8);
+        trave(Stoffa::legno_grezzo, {X, 0, 0.24}, {X + 1.4, 0, 0.10}, 0.08, 9);      // il timone, per tirarlo
+    }
     void baracca(int fine) {
         const double X = c.semi.x, Y = c.semi.y, h = 2 * c.semi.z, gr = h * 0.70;
         for (double k : {1.0, -1.0}) {
@@ -903,7 +941,8 @@ struct Tendaio {                   // assi della cosa: x verso l'ingresso, y a s
     void tutto(int fine, V3 vento) {
         const V3 s = c.semi;
         switch (c.tipo) {
-            case Arredo::hangar: capannone(true, fine); break;
+            case Arredo::hangar: c.lamiera ? capannone_di_lamiera(fine) : capannone(true, fine); break;
+            case Arredo::invaso: invaso(fine); break;
             case Arredo::tenda: capannone(false, fine); break;
             case Arredo::baracca: baracca(fine); break;
             case Arredo::manica: manica(vento); break;
@@ -1259,7 +1298,7 @@ void disegna_retrovie(Pittore& p, const std::vector<Retrovia>& r, double tempo, 
 }
 
 void disegna_avieri(Pittore& p, const Avieri& a, const Scena& z) {   // i tacchi e le loro corde
-    if (a.fase == Avieri::Fase::nessuno) return;
+    if (a.fase == Avieri::Fase::nessuno || a.in_acqua) return;
     Figura f((a.cunei[0].pos + a.cunei[1].pos) * 0.5);
     f.raggio = norma(a.cunei[0].pos - a.cunei[1].pos) * 0.5 + 0.4;
     if (norma(f.origine - p.occhio().pos) > 160) return;
@@ -1280,7 +1319,7 @@ void prepara_teli(Pittore& p, const std::vector<Scena::Telo>& teli) {
 void prepara_campi(Pittore& p, const std::vector<Base>& basi) {   // le T di teli, girate col vento: le mette chi disegna il terreno
     for (const auto& b : basi) {
         if (std::hypot(b.campo->x - p.occhio().pos.x, b.campo->y - p.occhio().pos.y) > 5000) continue;
-        const V3 t = b.t();
+        const V3 t = b.campo->acqua ? b.mondo(140, 130) : b.t();      // sull'acqua i teli non ci stanno: la T si stende sull'isola [S]
         const V3 av{std::cos(b.prua()), std::sin(b.prua()), 0}, si{-av.y, av.x, 0};
         p.chiazze.push_back({Chiazza::Tipo::telo, t - av * 5.0, t + av * 4.0, 0.95});            // l'asta, nel verso dell'atterraggio
         p.chiazze.push_back({Chiazza::Tipo::telo, t + av * 5.0 - si * 4.5, t + av * 5.0 + si * 4.5, 0.95});   // e la traversa in fondo

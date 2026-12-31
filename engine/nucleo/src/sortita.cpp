@@ -1052,7 +1052,7 @@ Esito Sortita::esito(const Scena& z) const {
     if (ordine.duello) return esito_duello(z);
     const auto& v = z.corpi[0];
     Esito e;
-    e.compiuto = compiuto_, e.rientrato = tornati_, e.perso = bloccati_ || saltato_ || !z.pilota_di(v.numero).vivo || v.rottame || (v.a_terra && v.pezzi_attivi() < 40);
+    e.compiuto = compiuto_, e.rientrato = tornati_, e.perso = bloccati_ || saltato_ || !z.pilota_di(v.numero).vivo || v.rottame || v.mare.affonda || (v.a_terra && v.pezzi_attivi() < 40);
     // le lastre valgono solo se tornano; il resto resta fatto
     if (fotografico() && compiuto_ && (e.perso || (v.a_terra && !tornati_ && ordine.linea.nostra(v.pos.x, v.pos.y) != aereo_nostro(ordine.aereo)))) e.compiuto = false;
     const int mancano = v.a_terra && interi_ ? std::max(0, interi_ - v.pezzi_attivi()) : 0;      // com'è ridotto chi è tornato
@@ -1100,7 +1100,8 @@ Esito Sortita::esito(const Scena& z) const {
     for (int k = 2; k < Velivolo::POSTI && v.scheda().grande(); ++k)
         if (const Pilota& u = z.uomo_di(v.numero, k); !u.vivo) riga((k == 2 ? "Il mitragliere è morto: " : "Il secondo pilota è morto: ") + u.causa + ".");
     righe_salto(e.righe, z);
-    riga(tornati_ ? "Rientrati al campo di " + dove_ + "." : e.perso ? "L'aereo non è tornato." : !decollato_ ? "Non siete mai decollati." : v.a_terra ? "Atterrati lontano dal campo." : "Ancora in volo.");
+    const bool idro = v.scheda().idro();
+    riga(tornati_ ? (idro ? "Rientrati a " : "Rientrati al campo di ") + dove_ + "." : e.perso ? "L'aereo non è tornato." : !decollato_ ? "Non siete mai decollati." : v.a_terra ? idro && v.sull_acqua() ? "Ammarati lontano dalla base." : "Atterrati lontano dal campo." : "Ancora in volo.");
     if (v.a_terra && !e.perso && demolito) riga("L'aereo si è sfasciato a terra: da demolire.");
     else if (v.a_terra && !e.perso && std::abs(v.svergolata()) > 0.005) riga("Le ali sono svergolate: il montatore dovrà rifare la centratura.");
     if (v.a_terra && !e.perso && !demolito && mancano) riga(f(mancano == 1 ? "L'aereo ha perso un pezzo: va riparato." : "L'aereo ha perso %.0f pezzi: va riparato.", mancano));

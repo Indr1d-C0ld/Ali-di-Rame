@@ -68,6 +68,7 @@ double apertura(const Scheda& s, double x, double y) {
         return std::min({piloti, prua, motore});
     }
     const double xp = f.x_abitacolo - 0.52;
+    if (s.idro()) return std::pow(std::pow(std::abs(x - 0.60) / 0.41, 2.86) + std::pow(std::abs(y) / 0.285, 2.86), 1 / 2.86);      // un ovale lungo fra il parabrezza e la prima ordinata sotto il motore [M]
     if (s.voisin()) return std::pow(std::pow(std::abs(x - 1.17) / 0.67, 4.44) + std::pow(std::abs(y) / 0.355, 4.44), 1 / 4.44);      // una vasca sola per due uomini, larga quanto la navicella [M]
     if (f.stile == "sp3") {            // davanti un ovale largo quanto la navicella; dietro la celluloide il posto del pilota, e sul motore non c'è coperchio [M]
         const double prua = std::hypot((x - 2.10) / 0.42, y / 0.355), chi_pilota = std::pow(std::pow(std::abs(x - 0.84) / 0.30, 3.0) + std::pow(std::abs(y) / 0.33, 3.0), 1 / 3.0);
@@ -121,6 +122,7 @@ bool vicino_apertura(const Scheda& s, double x0, double x1) {
     if (s.bimotore()) return (x0 < 2.02 && x1 > 1.20) || (x0 < 0.55 && x1 > -0.43) || (x0 < -0.88 && x1 > -2.11);
     if (s.grande()) return (x0 < f.x_osservatore + 0.42 && x1 > f.x_abitacolo - 1.02) || (x0 < -0.96 && x1 > -2.09);
     const double xp = f.x_abitacolo - 0.52;
+    if (s.idro()) return x0 < 1.03 && x1 > 0.17;
     if (s.voisin()) return x0 < 1.86 && x1 > 0.48;
     if (f.stile == "sp3") return (x0 < 2.53 && x1 > 1.67) || (x0 < 1.15 && x1 > 0.53) || (x0 < -0.06 && x1 > -1.40);
     if (!s.biposto()) return x0 < xp + 0.45 && x1 > xp - 0.45;

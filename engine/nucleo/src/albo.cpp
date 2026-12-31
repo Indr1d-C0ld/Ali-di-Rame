@@ -59,7 +59,9 @@ const char* Indole::nome(int i) {
     static constexpr const char* N[QUANTI]{"Mira", "Mano", "Coraggio", "Prudenza", "Disciplina", "Occhi", "Comando"};
     return N[static_cast<std::size_t>(i)];
 }
-const std::vector<std::string>& gradi_di(Bandiera p) {
+const std::vector<std::string>& gradi_di(Bandiera p, bool marina) {
+    static const std::vector<std::string> M{"marinaio", "marinaio scelto", "sottocapo", "secondo capo", "capo di terza classe", "capo di seconda classe", "aspirante", "guardiamarina", "sottotenente di vascello", "tenente di vascello", "capitano di corvetta", "capitano di fregata"};      // dagli ufficiali in su [F, dossier 63]; i sottufficiali messi a fianco di quelli dell'esercito [S]
+    if (marina && p == Bandiera::italiana) return M;
     static const std::vector<std::string> G[BANDIERE]{
         {"soldato", "caporale", "caporal maggiore", "sergente", "sergente maggiore", "maresciallo", "aspirante", "sottotenente", "tenente", "capitano", "maggiore", "tenente colonnello"},
         {"Sergeant", "2nd Lieutenant", "Lieutenant", "Captain", "Major"},
@@ -137,9 +139,10 @@ Schieramento Schieramento::carica(const std::string& cartella) {
                 TipoAereo q;
                 q.sigla = std::string(k.str()), q.nome = testo(*x, "nome"), q.modello = testo(*x, "modello");
                 q.vel = (*x)["vel"].value_or(180.0), q.forza = (*x)["forza"].value_or(0.0), q.dietro = (*x)["dietro"].value_or(0.0), q.posti = static_cast<int>((*x)["posti"].value_or(std::int64_t{1}));
-                q.kg = static_cast<int>((*x)["kg"].value_or(std::int64_t{q.posti > 2 ? 350 : q.posti == 2 ? 50 : 36})), q.notte = (*x)["notte"].value_or(false);
+                q.kg = static_cast<int>((*x)["kg"].value_or(std::int64_t{q.posti > 2 ? 350 : q.posti == 2 ? 50 : 36})), q.notte = (*x)["notte"].value_or(false), q.dopo = static_cast<int>((*x)["dopo"].value_or(std::int64_t{0}));
                 s.tipi.push_back(std::move(q));
             }
+    std::stable_sort(s.tipi.begin(), s.tipi.end(), [](const TipoAereo& a, const TipoAereo& b) { return a.dopo < b.dopo; });
     for (const auto& c : te.campi) s.luoghi.push_back({c.nome, {c.x, c.y, 0}, true});
     if (const auto* t = r["campi"].as_table())
         for (const auto& [k, v] : *t)
@@ -164,7 +167,7 @@ Schieramento Schieramento::carica(const std::string& cartella) {
         q.sigla = testo(t, "sigla"), q.nome = testo(t, "nome"), q.settore = testo(t, "settore"), q.parte = parte_da(testo(t, "parte"));
         const std::string l = testo(t, "compito");
         q.lavoro = l == "caccia" ? Mestiere::caccia : l == "assalto" ? Mestiere::assalto : l == "bombardamento" ? Mestiere::bombardamento : l == "lontana" ? Mestiere::lontana : Mestiere::ricognizione;
-        q.piloti = static_cast<int>(t["piloti"].value_or(std::int64_t{8})), q.voli = t["voli"].value_or(3.0);
+        q.piloti = static_cast<int>(t["piloti"].value_or(std::int64_t{8})), q.voli = t["voli"].value_or(3.0), q.marina = t["marina"].value_or(false);
         if (const auto f = t["fine"].value<std::string>()) q.fine = data_da(*f);
         coppie(t, "campi", [&](int g, const std::string& c, const toml::array&) { q.campi.push_back({g, s.luogo(c)}); });
         coppie(t, "aerei", [&](int g, const std::string& c, const toml::array&) { q.tipi.push_back({g, s.tipo(c)}); });
@@ -191,13 +194,13 @@ Schieramento Schieramento::carica(const std::string& cartella) {
         q.gia = static_cast<int>(t["vittorie"].value_or(std::int64_t{0})), q.vere = static_cast<int>(t["totale"].value_or(std::int64_t{0}));
         coppie(t, "reparto", [&](int g, const std::string& c, const toml::array&) {
             if (s.reparto(c) < 0) throw std::runtime_error("piloti: " + q.nome + " sta in un reparto sconosciuto");
-            q.percorso.push_back({g, c});
+            q.percorso.push_back({g, c}), q.marina |= s.reparti[S(s.reparto(c))].marina;
         });
         coppie(t, "storia", [&](int g, const std::string& c, const toml::array& a) {
             q.storia.push_back({g, c == "caduto" ? Stato::caduto : c == "ferito" ? Stato::ferito : c == "prigioniero" ? Stato::prigioniero : Stato::congedo, a.size() > 2 ? a.get(2)->value_or(std::string()) : std::string(), a.size() > 3 ? a.get(3)->value_or(std::string()) : std::string()});
         });
         coppie(t, "grado", [&](int g, const std::string& c, const toml::array&) {
-            const auto& G = gradi_di(q.parte);
+            const auto& G = gradi_di(q.parte, q.marina);
             const auto i = std::find(G.begin(), G.end(), c);
             if (i == G.end()) throw std::runtime_error("piloti: " + q.nome + " ha un grado sconosciuto");
             if (q.vita.empty()) q.grado = static_cast<int>(i - G.begin());
@@ -225,7 +228,7 @@ Schieramento Schieramento::carica(const std::string& cartella) {
                 if (q.parte == r_.parte && (q.nota == c.chi || (!q.sconosciuta && ((" " + q.nome + " ").find(" " + c.chi + " ") != std::string::npos)))) chi = &q;
             if (!chi) {
                 Persona q;
-                q.id = 900000 + ordine++, q.vera = q.sconosciuta = true, q.parte = r_.parte, q.reparto = -1, q.nata = -1 << 20;
+                q.id = 900000 + ordine++, q.vera = q.sconosciuta = true, q.parte = r_.parte, q.marina = r_.marina, q.reparto = -1, q.nata = -1 << 20;
                 q.nome = c.chi.substr(0, c.chi.find(" (")), q.nota = c.chi;
                 q.grado = primo_ufficiale(q.parte) + (q.parte == Bandiera::tedesca ? 0 : q.parte == Bandiera::britannica ? 2 : 3);      // le Jasta le comandava spesso un Leutnant [F, dossier 46]
                 Casuale k(static_cast<std::uint64_t>(q.id) * 7717 + 5);
@@ -253,7 +256,7 @@ Persona Schieramento::inventa(std::uint64_t seme, int rep, int numero, bool pilo
     Casuale k(seme * 1000003 + static_cast<std::uint64_t>(rep) * 7919 + static_cast<std::uint64_t>(numero) * 104729 + (pilota ? 0 : 51));
     for (int i = 0; i < 4; ++i) k.prossimo();
     Persona q;
-    q.id = (pilota ? 0 : 500) + rep * 1000 + numero, q.parte = r.parte, q.pilota = pilota, q.reparto = rep;
+    q.id = (pilota ? 0 : 500) + rep * 1000 + numero, q.parte = r.parte, q.marina = r.marina, q.pilota = pilota, q.reparto = rep;
     double tot = 0;
     for (const auto& g : gente_) tot += g.parte == r.parte ? g.quota : 0;
     double u = k.uniforme(0, tot);

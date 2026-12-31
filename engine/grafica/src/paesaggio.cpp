@@ -64,6 +64,33 @@ Zolla abitato(double X, double Y, double mpp, const Teatro::Paese& p) {
     return Zolla{coppi(std::fmod(d.caso * 37, 1.0), X, Y, mpp), (sole_ ? 0.62 : 0.38) + 0.14 * (d.caso - 0.5) + (mpp < 0.8 ? 0.14 * (trama(X * 0.6, Y * 0.6, 209) - 0.5) : 0.0)};
 }
 
+// La stazione di Sant'Andrea: l'isola con la riva di pietra, gli scivoli di tavole che entrano in acqua davanti a ogni hangar, il pontile [F63: scivoli, pontili e hangar di lamiera; le misure sono S]
+Zolla acqua_ferma(double X, double Y) { return Zolla{ACQUA, 0.50 + 0.16 * (trama(X / 420, Y / 420, 221, 4) - 0.4) + 0.06 * trama(X / 18, Y / 7, 224) + 0.05 * (trama(X / 2.6, Y / 1.1, 228, 2) - 0.5)}; }
+Zolla stazione(double X, double Y, double u, double v, double mpp) {
+    const double riva = Teatro::Campo::RIVA, da = std::abs(std::remainder(u, 92.0)), n = trama(X / 9, Y / 9, 216);
+    const bool davanti = std::abs(u) < 184 + 30;                                     // cinque hangar
+    auto tavole = [&](double lungo_, double chiaro) {                                // assi di traverso, larghe venti centimetri
+        const double i = std::floor(lungo_ / 0.20), f = lungo_ / 0.20 - i;
+        return Zolla{CUOIO, 0.22 + chiaro + (mpp < 0.7 ? 0.16 * (grana(static_cast<int>(i), 3, 229) - 0.5) - (f < 0.10 && mpp < 0.06 ? 0.22 : 0.0) : 0.0) + 0.12 * (trama(X / 1.4, Y / 1.4, 230) - 0.5)};
+    };
+    if (std::abs(std::abs(u) - 230) < 1.4 && v > riva - 34 && v < riva + 4) return tavole(v, 0.34);      // i due pontili
+    if (davanti && da < 7.2 && v > riva - 13 && v < 172) {                             // lo scivolo: dentro l'acqua si perde, tavola per tavola
+        const double sotto = riva - v;
+        if (sotto < 0) return tavole(v, sotto > -3 ? 0.18 : 0.36);                   // bagnato in fondo
+        if (sotto < 13 * (0.55 + 0.45 * n)) { Zolla a = acqua_ferma(X, Y); a.l -= 0.16 * (1 - sotto / 13); return sotto < 3 && std::fmod(v, 0.9) < 0.45 ? Zolla{CUOIO, 0.26} : a; }
+        return acqua_ferma(X, Y);
+    }
+    if (!Teatro::Campo::isola(u, v)) {
+        Zolla a = acqua_ferma(X, Y);
+        if (v > riva - 2.5 && v <= riva && std::abs(u) < 318) a.l -= 0.14;         // l'ombra della riva
+        return a;
+    }
+    if (v < riva + 1.3 || !Teatro::Campo::isola(u, v + 1.3) || !Teatro::Campo::isola(u + 1.3, v) || !Teatro::Campo::isola(u - 1.3, v)) return Zolla{NUBE, 0.40 + 0.20 * (trama(X / 0.9, Y / 0.9, 231) - 0.5)};      // pietra d'Istria
+    if (std::abs(v - 164) < 2.3 + 2 * (n - 0.5) && std::abs(u) < 300) return Zolla{CAMPO, 0.66 + 0.2 * (n - 0.5)};
+    if (std::abs(u) + 34 * (n - 0.5) < 214 && v + 14 * (n - 0.5) < 206) return Zolla{n > 0.60 + 0.10 * (trama(X / 1.1, Y / 1.1, 219) - 0.5) ? PRATO : CAMPO, 0.52 + 0.30 * (trama(X / 2.5, Y / 2.5, 217) - 0.5)};      // il piazzale battuto, con l'erba che torna
+    return Zolla{PRATO, 0.50 + 0.26 * (trama(X / 14, Y / 14, 212, mpp < 3 ? 4 : 2) - 0.5) + (mpp < 3 ? 0.10 * (trama(X / 1.6, Y / 1.6, 218) - 0.5) : 0.0)};
+}
+
 // Dall'alto: i tetti nei posti dove stanno davvero (nucleo/campo.cpp), l'ombra accanto, l'erba consumata dalle ruote. Da vicino i tetti lasciano il posto alle figure
 Zolla campo_di_volo(double X, double Y, double mpp, const Teatro::Campo& c) {
     static const std::vector<std::vector<Cosa>> piante = [] {
@@ -92,9 +119,11 @@ Zolla campo_di_volo(double X, double Y, double mpp, const Teatro::Campo& c) {
             if (a > 0 && a < o.semi.x + 26) sporco = std::max(sporco, liscio(o.semi.y + 3, o.semi.y - 3, std::abs(b)) * liscio(o.semi.x + 26, o.semi.x + 4, a));   // il passaggio degli aerei
         }
         const double n = trama(X / 9, Y / 9, 216);
+        if (c.acqua) return stazione(X, Y, u, v, mpp);
         if (sporco * 1.15 > n + 0.15) return Zolla{CAMPO, 0.52 + 0.35 * (trama(X / 2.5, Y / 2.5, 217) - 0.5)};
         if (std::abs(v - 164) < 2.3 + 2 * (n - 0.5) && std::abs(u) < 262) return Zolla{CAMPO, 0.66 + 0.2 * (n - 0.5)};   // la pista battuta davanti alle tende
     }
+    if (c.acqua) return stazione(X, Y, u, v, mpp);
     const double e = std::hypot(u / 330, (v - 20) / 95), n = trama(X / 30, Y / 30, 211);
     if (e < 0.55 + 0.6 * n) return Zolla{n > 0.52 ? CAMPO : PRATO, (n > 0.52 ? 0.55 : 0.52) + 0.26 * (trama(X / 6, Y / 11, 213) - 0.5) + 0.5 * (n - 0.5)};   // l'erba consumata dalle ruote
     return Zolla{PRATO, 0.58 + 0.05 * (std::sin(u / 9) > 0 ? 1 : -1) + 0.22 * (trama(X / 14, Y / 14, 212, mpp < 3 ? 4 : 2) - 0.5)};
@@ -169,6 +198,7 @@ Zolla suolo(double X, double Y, double mpp) {
     const Teatro::Qui q = te.qui(X, Y);
     const Teatro::Paese* paese = q.paese >= 0 ? &te.paesi[static_cast<std::size_t>(q.paese)] : nullptr;
     const bool in_paese = paese && Campagna::in_paese(q, X, Y);
+    if (q.campo >= 0 && te.campi[static_cast<std::size_t>(q.campo)].acqua) return campo_di_volo(X, Y, mpp, te.campi[static_cast<std::size_t>(q.campo)]);
     if (in_paese && q.fiume > 4) {
         if (q.strada < std::max(4.0, 0.45 * mpp) && !paese->laguna) return Zolla{CAMPO, 0.82};
         return abitato(X, Y, mpp, *paese);
@@ -176,7 +206,10 @@ Zolla suolo(double X, double Y, double mpp) {
     // --- mare e laguna
     const bool acqua = q.area >= 0 && q.area < 100;
     if (acqua && te.acque[static_cast<std::size_t>(q.area)].laguna) {
-        const double b = trama(X / 420, Y / 420, 221, 4), c = std::abs(trama(X / 900, Y / 900, 222, 3) - 0.5);
+        static const std::vector<V3> stazioni = [&] { std::vector<V3> r; for (const auto& k : te.campi) if (k.acqua) r.push_back({k.x, k.y, 0}); return r; }();
+        double b = trama(X / 420, Y / 420, 221, 4);
+        const double c = std::abs(trama(X / 900, Y / 900, 222, 3) - 0.5);
+        for (const auto& s : stazioni) if (const double d = std::hypot(X - s.x, Y - s.y); d < 1700) b = misto(std::min(b, 0.5), b, liscio(1000, 1700, d));      // davanti agli idrovolanti l'acqua è libera
         if (b > 0.60 && c > 0.03) return Zolla{PRATO, 0.42 + 0.35 * trama(X / 30, Y / 30, 223)};   // barene
         return Zolla{ACQUA, 0.52 + 0.30 * (b - 0.4) - (c < 0.03 ? 0.16 : 0.0) + 0.06 * trama(X / 18, Y / 7, 224)};
     }

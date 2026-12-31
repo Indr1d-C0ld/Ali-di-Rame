@@ -202,6 +202,7 @@ void Fronte::alba(Mondo& m, int g) const {
     for (std::size_t i = 0; i < sc.reparti.size(); ++i) {
         const Reparto& r = sc.reparti[i];
         const int rep = static_cast<int>(i);
+        if (r.marina && !marina_) continue;
         if (g == std::max(r.nasce(), primo())) {
             int noti = 0;
             for (const auto& a : sc.assi) if (a.pilota && a.percorso.front().sigla == r.sigla && a.percorso.front().giorno <= g + 12) ++noti;
@@ -216,6 +217,7 @@ void Fronte::alba(Mondo& m, int g) const {
     }
     // --- chi è documentato arriva, cambia reparto, prende un grado, se ne va, quando le fonti lo dicono
     for (const auto& a : sc.assi) {
+        if (a.marina && !marina_) continue;
         const int primo_suo = std::max(a.percorso.front().giorno, primo());
         if (g == primo_suo) {
             Persona p = a;
@@ -233,7 +235,7 @@ void Fronte::alba(Mondo& m, int g) const {
         if (c_e || p->stato == Stato::prigioniero)
             for (const auto& t : a.vita)
                 if (t.giorno == g && t.giorno > a.percorso.front().giorno) {
-                    const auto& G = gradi_di(p->parte);
+                    const auto& G = gradi_di(p->parte, p->marina);
                     p->grado = static_cast<int>(std::find(G.begin(), G.end(), t.testo) - G.begin()), riga(*p, "Promosso " + t.testo + ".");
                     evento(m, {g, 6, Notizia::Che::promosso, p->id, -1, {}, 0, false, false, 1, p->nome + " è promosso " + t.testo + "."});
                 }
@@ -254,7 +256,7 @@ void Fronte::alba(Mondo& m, int g) const {
     // --- i vuoti si riempiono, piano. Chi arriva ha poche ore di volo
     for (std::size_t i = 0; i < sc.reparti.size(); ++i) {
         const Reparto& r = sc.reparti[i];
-        if (!r.c_e(g) || g == std::max(r.nasce(), primo())) continue;
+        if (!conta(r, g) || g == std::max(r.nasce(), primo())) continue;
         const int rep = static_cast<int>(i);
         for (int pil = 0; pil < (sc.tipi[S(r.tipo(g))].posti > 1 ? 2 : 1); ++pil) {
             const bool pilota = pil == 0;
@@ -310,7 +312,7 @@ void Fronte::alba(Mondo& m, int g) const {
             if (const Persona* p = e->altro >= 0 ? trova(std::as_const(m), e->altro) : nullptr; p && p->reparto >= 0) aria.persi[alleata(p->parte) ? 0 : 1][dove_(p->reparto)] += sc.reparti[S(p->reparto)].lavoro == Mestiere::caccia ? 0.6 : 1.0;
     std::array<std::vector<double>, 2> ci_sono{std::vector<double>(n_, 0), std::vector<double>(n_, 0)}, posti = ci_sono;
     for (const auto& p : m.gente) if (p.pilota && p.reparto >= 0 && p.stato == Stato::attivo) ci_sono[alleata(p.parte) ? 0 : 1][dove_(p.reparto)] += 1;
-    for (const auto& r : sc.reparti) if (r.c_e(g)) posti[alleata(r.parte) ? 0 : 1][dove_(static_cast<int>(&r - sc.reparti.data()))] += r.piloti;
+    for (const auto& r : sc.reparti) if (conta(r, g)) posti[alleata(r.parte) ? 0 : 1][dove_(static_cast<int>(&r - sc.reparti.data()))] += r.piloti;
     for (int parte : {0, 1}) for (std::size_t i = 0; i < n_; ++i) if (posti[S(parte)][i] > 0) aria.forza[S(parte)][i] = ci_sono[S(parte)][i] / posti[S(parte)][i];
     comandi::alba(m.terra, g, seme_, aria);
 }
@@ -428,7 +430,7 @@ std::vector<Uscita> Fronte::piano(const Mondo& m, int g) const {
     // --- prima chi ha un lavoro da fare
     for (std::size_t i = 0; i < sc.reparti.size(); ++i) {
         const Reparto& r = sc.reparti[i];
-        if (!r.c_e(g) || r.lavoro == Mestiere::caccia || campo_di(m.terra.linea, r, g) < 0) continue;
+        if (!conta(r, g) || r.lavoro == Mestiere::caccia || campo_di(m.terra.linea, r, g) < 0) continue;
         const int rep = static_cast<int>(i), tipo = r.tipo(g);
         const TipoAereo& t = sc.tipi[S(tipo)];
         const double spinta = battaglia(g, alleata(r.parte));
@@ -470,7 +472,7 @@ std::vector<Uscita> Fronte::piano(const Mondo& m, int g) const {
                 case Impiego::bombardamento: {     // un campo, una stazione, un deposito: dieci, venti chilometri di là
                     q.quota = t.notte ? k.uniforme(900, 2100) : k.uniforme(2200, 3400);
                     std::vector<V3> dove_;
-                    for (const auto& w : sc.reparti) if (w.c_e(g) && alleata(w.parte) != alleata(r.parte) && campo_di(m.terra.linea, w, g) >= 0) dove_.push_back(sc.luoghi[S(campo_di(m.terra.linea, w, g))].p);
+                    for (const auto& w : sc.reparti) if (conta(w, g) && alleata(w.parte) != alleata(r.parte) && campo_di(m.terra.linea, w, g) >= 0) dove_.push_back(sc.luoghi[S(campo_di(m.terra.linea, w, g))].p);
                     for (const auto& w : te.paesi) if (m.terra.linea.nostra(w.x, w.y) != alleata(r.parte) && w.raggio > 400) dove_.push_back({w.x, w.y, 0});
                     if (dove_.empty()) dove_.push_back(punto_(r, metro, 9000));      // non è rimasto un paese da colpire: le strade della ritirata
                     q.meta = dove_[static_cast<std::size_t>(k.uniforme() * static_cast<double>(dove_.size()))], via = {q.meta}, aerei = 1 + static_cast<int>(k.uniforme(0, 2.6)), q.oltre = 34;
@@ -505,7 +507,7 @@ std::vector<Uscita> Fronte::piano(const Mondo& m, int g) const {
     // --- poi i caccia
     for (std::size_t i = 0; i < sc.reparti.size(); ++i) {
         const Reparto& r = sc.reparti[i];
-        if (!r.c_e(g) || r.lavoro != Mestiere::caccia || campo_di(m.terra.linea, r, g) < 0) continue;
+        if (!conta(r, g) || r.lavoro != Mestiere::caccia || campo_di(m.terra.linea, r, g) < 0) continue;
         const int rep = static_cast<int>(i), tipo = r.tipo(g);
         const TipoAereo& t = sc.tipi[S(tipo)];
         const bool noi = alleata(r.parte);
@@ -583,7 +585,7 @@ std::vector<Uscita> Fronte::piano(const Mondo& m, int g) const {
         double d = 34000;
         for (std::size_t i = 0; i < sc.reparti.size(); ++i) {
             const Reparto& r = sc.reparti[i];
-            if (r.lavoro != Mestiere::caccia || !r.c_e(g) || alleata(r.parte) != loro || quanto_lavora(static_cast<int>(i)) <= 0 || campo_di(m.terra.linea, r, g) < 0) continue;
+            if (r.lavoro != Mestiere::caccia || !conta(r, g) || alleata(r.parte) != loro || quanto_lavora(static_cast<int>(i)) <= 0 || campo_di(m.terra.linea, r, g) < 0) continue;
             if (const double q = piano_(sc.luoghi[S(campo_di(m.terra.linea, r, g))].p, w.via[meta_]) * k.uniforme(0.8, 1.3); q < d) d = q, meglio = static_cast<int>(i);
         }
         if (meglio < 0) continue;
@@ -1049,7 +1051,7 @@ void Fronte::applica(Mondo& m, std::vector<Uscita>& u, const Intervento& i) cons
         Persona* p = trova(m, v.chi);
         if (!p) continue;
         if (p->stato == Stato::atteso) p->stato = Stato::attivo, p->arrivo = i.giorno, p->vita.push_back({i.giorno, v.che == Cenno::Che::presentato && v.altro >= 0 ? "Si presenta " + al(sc.reparti[S(v.altro)]) + "." : "Prima sortita."});
-        if (v.altro >= 0 && p->id >= VOI_ALLEATI && p->id <= VOI_IMPERIALI && v.che == Cenno::Che::volo) p->reparto = v.altro;      // chi gioca vola col reparto di quell'aereo
+        if (v.altro >= 0 && p->id >= VOI_ALLEATI && p->id <= VOI_IMPERIALI && v.che == Cenno::Che::volo) p->reparto = v.altro, p->marina = S(v.altro) < sc.reparti.size() && sc.reparti[S(v.altro)].marina;      // chi gioca vola col reparto di quell'aereo
         const Persona* altro = v.altro >= 0 ? trova(m, v.altro) : nullptr;
         const std::string luogo_ = te.dove(v.p.x, v.p.y);
         const bool noi = alleata(p->parte);
@@ -1091,7 +1093,7 @@ void Fronte::applica(Mondo& m, std::vector<Uscita>& u, const Intervento& i) cons
             case Cenno::Che::rifornito: p->vita.push_back({i.giorno, "Rifornisce di piccioni un informatore, " + luogo_ + "."}); break;
             case Cenno::Che::notizie: p->vita.push_back({i.giorno, "Porta a casa i segnali di un informatore, " + luogo_ + "."}); break;
             case Cenno::Che::manifesti: p->vita.push_back({i.giorno, f("Lancia %.0f manifestini, ", v.quanto) + luogo_ + "."}); break;
-            case Cenno::Che::presentato: p->grado = giorni, p->reparto = v.altro, p->incarico = 0, p->esperienza = 0.22; break;
+            case Cenno::Che::presentato: p->grado = giorni, p->reparto = v.altro, p->marina = v.altro >= 0 && S(v.altro) < sc.reparti.size() && sc.reparti[S(v.altro)].marina, p->incarico = 0, p->esperienza = 0.22; break;
             case Cenno::Che::promosso: p->grado = giorni, p->vita.push_back({i.giorno, "Promosso " + p->titolo() + "."}), evento(m, {i.giorno, ora, Notizia::Che::promosso, p->id, -1, {}, 0, false, true, 2, p->nome + " è promosso " + p->titolo() + "."}); break;
             case Cenno::Che::medaglia: {
                 const std::string n = S(v.altro) < medagliere().size() ? medagliere()[S(v.altro)].nome : "";
@@ -1099,7 +1101,7 @@ void Fronte::applica(Mondo& m, std::vector<Uscita>& u, const Intervento& i) cons
                 p->medaglie += (p->medaglie.empty() ? "" : ", ") + n, p->vita.push_back({i.giorno, "Riceve: " + n + "."}), evento(m, {i.giorno, ora, Notizia::Che::medaglia, p->id, -1, {}, 0, false, true, 2, p->nome + ": " + n + "."});
                 break;
             }
-            case Cenno::Che::reparto: if (v.altro >= 0 && S(v.altro) < sc.reparti.size()) p->reparto = v.altro, p->vita.push_back({i.giorno, "Passa " + al(sc.reparti[S(v.altro)]) + "."}); break;
+            case Cenno::Che::reparto: if (v.altro >= 0 && S(v.altro) < sc.reparti.size()) p->reparto = v.altro, p->marina = sc.reparti[S(v.altro)].marina, p->vita.push_back({i.giorno, "Passa " + al(sc.reparti[S(v.altro)]) + "."}); break;
             case Cenno::Che::consegna:
                 if (v.altro < 0 || S(v.altro) >= sc.reparti.size() || giorni < 0 || giorni >= CONSEGNE) break;
                 if (giorni == 0) m.consegne.erase(v.altro);
@@ -1169,7 +1171,7 @@ std::vector<int> Fronte::chiama(bool alleati, const std::string& modello, int qu
     std::vector<std::pair<double, int>> v;
     for (std::size_t i = 0; i < sc.reparti.size(); ++i) {
         const Reparto& r = sc.reparti[i];
-        if (!r.c_e(visto_.giorno) || r.fermo(visto_.giorno) || alleata(r.parte) != alleati || campo(static_cast<int>(i)) < 0 || (sc.tipi[S(r.tipo(visto_.giorno))].modello != modello && !(r.misto(visto_.giorno) && sc.tipi[S(r.misto(visto_.giorno)->quale)].modello == modello))) continue;
+        if (!conta(r, visto_.giorno) || r.fermo(visto_.giorno) || alleata(r.parte) != alleati || campo(static_cast<int>(i)) < 0 || (sc.tipi[S(r.tipo(visto_.giorno))].modello != modello && !(r.misto(visto_.giorno) && sc.tipi[S(r.misto(visto_.giorno)->quale)].modello == modello))) continue;
         v.push_back({piano_(sc.luoghi[S(campo_di(visto_.terra.linea, r, visto_.giorno))].p, dove) + k.uniforme(0, 14000), static_cast<int>(i)});
     }
     std::sort(v.begin(), v.end());
@@ -1260,10 +1262,11 @@ int Fronte::campo_di(const Linea& l, const Reparto& r, int g) {
     if (!l.mossa()) return suo;
     auto sicuro = [&](int i) { const V3 p = sc.luoghi[S(i)].p; return l.dal(p.x, p.y) * (noi ? 1 : -1) > 5000; };
     if (sicuro(suo)) return suo;
+    if (r.marina) return -1;                             // un idrovolante non ha un altro campo dove andare
     static const std::array<std::vector<int>, 2> TUTTI = [] {      // i campi che ognuna delle due parti ha usato quell'anno
         const Schieramento& q = Schieramento::piave();
         std::array<std::vector<int>, 2> v;
-        for (const auto& w : q.reparti) for (int i = primo(); i <= ultimo(); i += 15) if (w.c_e(i) && w.campo(i) >= 0) v[alleata(w.parte) ? 0 : 1].push_back(w.campo(i));
+        for (const auto& w : q.reparti) if (!w.marina) for (int i = primo(); i <= ultimo(); i += 15) if (w.c_e(i) && w.campo(i) >= 0) v[alleata(w.parte) ? 0 : 1].push_back(w.campo(i));
         for (auto& x : v) std::sort(x.begin(), x.end()), x.erase(std::unique(x.begin(), x.end()), x.end());
         return v;
     }();
@@ -1378,12 +1381,14 @@ Fronte Fronte::leggi(const std::string& percorso) {
     std::ifstream in(percorso);
     std::string riga;
     if (!in || !std::getline(in, riga) || (riga != VERSO && riga != VERSO_DI_PRIMA)) return fr;
+    fr.marina_ = false;                                  // un diario che c'è già tiene il fronte con cui è cominciato
     while (std::getline(in, riga)) {
         std::istringstream r(riga);
         r.imbue(std::locale::classic());
         std::string c;
         if (!(r >> c)) continue;
         if (c == "DESTINO") { int s = 0; if (r >> s) fr.storico = s != 0; continue; }
+        if (c == "MARINA") { fr.marina_ = true; continue; }
         if (c == "SEME") { std::uint64_t s = 0; if (r >> s) fr.seme_ = s; continue; }
         if (c == "S") {
             Intervento i;
@@ -1414,7 +1419,7 @@ static std::ofstream nel_diario(const std::string& percorso, std::uint64_t seme)
     std::error_code e;
     const bool vuoto = !std::filesystem::exists(percorso, e) || std::filesystem::file_size(percorso, e) == 0;
     std::ofstream o = in_coda(percorso);
-    if (o && vuoto) o << VERSO << "\nSEME " << seme << "\n";
+    if (o && vuoto) o << VERSO << "\nSEME " << seme << "\nMARINA\n";
     return o;
 }
 

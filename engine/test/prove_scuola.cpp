@@ -51,6 +51,14 @@ TEST_CASE("scuola: anche un biposto, un trimotore e uno svelto hanno le loro lez
         CAPTURE(l.perche());
         CHECK(l.voto() >= Lezione::SUFFICIENTE);
     }
+    for (const Tema t : {Tema::decollo, Tema::virate, Tema::atterraggio, Tema::spento, Tema::stallo, Tema::acrobazia, Tema::formazione, Tema::tiro, Tema::brevetto}) {      // il Macchi M.5, che parte dall'acqua
+        CAPTURE(Lezione::pagina(t).nome);
+        const Lezione l = vola(t, 27, true);
+        CAPTURE(l.perche());
+        CAPTURE(l.voto());
+        CHECK(l.voto() >= Lezione::SUFFICIENTE);
+    }
+    CHECK(!Lezione::si_fa(Tema::rullaggio, 27));
     CHECK(!Lezione::si_fa(Tema::acrobazia, 4));
     CHECK(!Lezione::si_fa(Tema::stallo, 4));
 }

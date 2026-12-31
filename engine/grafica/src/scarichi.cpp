@@ -37,6 +37,11 @@ std::vector<Bocca> scarichi_di(const Velivolo& v) {
         else b.push_back({o + V3{0.55, -0.27, 0.33}, unita(V3{0.10, -0.95, 0.10}), 0.055, 0});
         return b;
     }
+    if (s.idro()) {                    // sei tromboncini a destra della gondola, voltati all'indietro [S]
+        const V3 o = v.sede_n(0).dove;
+        for (int k = 0; k < 6; ++k) b.push_back({o + V3{0.44 - 0.172 * k - 0.075, -0.240, 0.445}, unita(V3{-0.6, -0.7, 0.35}), 0.028, 0});
+        return b;
+    }
     if (s.bimotore()) {                // un collettore solo per motore, a destra, con la campana voltata all'indietro [F, foto]
         for (int n = 0; n < v.quanti_motori(); ++n) b.push_back({{-1.20, v.sede_n(n).dove.y - 0.264, 1.07}, {-1, 0, 0}, 0.060, n});
         return b;

@@ -64,6 +64,7 @@ bool Lezione::si_fa(Tema t, int a) {
     if (t == Tema::tiro) return !aereo_grande(a) && a != 5;                     // ci vuole un'arma fissa davanti
     if (t == Tema::acrobazia) return !aereo_biposto(a) && !aereo_solitario(a);
     if (t == Tema::stallo) return !aereo_grande(a);
+    if (t == Tema::rullaggio) return !aereo_idro(a);                            // le bandierine stanno su un prato
     return true;
 }
 
@@ -151,6 +152,14 @@ Lezione::Lezione(Tema t, const Ordine& o) : tema(t), o_(o) {
             break;
         case Tema::TEMA: break;
     }
+    if (aereo_idro(o.aereo))           // sull'acqua le stesse cose si fanno in un altro modo
+        for (auto& p : prove_) {
+            if (p.che == P::tacchi) p.testo = "Lasciatelo scaldare a mezzo gas, poi fate mollare la cima: {motore}.";
+            if (p.che == P::stacca) p.testo = tema == Tema::brevetto ? "In volo." : "Tutto gas, barra al petto finché lo scafo non sale; poi al centro, e corre sul gradino. Oltre i novanta all'ora tirate, o resta attaccato all'acqua.";
+            if (p.che == P::picchia && p.a > 0.9) p.a = 1.10;                          // lo scafo frena: per passare in cima ne serve di più [P]
+            if (p.che == P::posa && p.a == 0) p.testo = "Contro vento, sull'acqua accanto alla base. Gas via, muso appena alto, e scendete adagio: lo scafo si posa, corre e si siede da solo.";
+            if (p.che == P::posa && p.a > 0) p.testo = "Adesso l'acqua davanti alla base. Meglio arrivare alti che corti: la quota si butta scivolando, la distanza non si compra.";
+        }
     for (auto& p : prove_) {
         if (p.che == P::bandiera && aereo_biposto(o.aereo)) p.b = 21;                    // più largo l'aereo, più larga la porta
         if (p.che == P::cerchio && p.b > 45 && aereo_grande(o.aereo)) p.b = 24, p.c = 60, p.testo = "Un giro più stretto, dalla parte che volete. Per ventidue metri d'ala trenta gradi sono già tanti.";
@@ -277,7 +286,7 @@ void Lezione::passo(Scena& z, const Avieri& av, double dt) {
         case P::stacca: {
             const double storto = std::abs(std::remainder(a.prua - b.prua(), 2 * PI));
             misura_ = f("%.0f km/h    fuori rotta di %.0f°", v.velocita * 3.6, storto / G2R), quanto_ = std::clamp(k, 0.0, 1.0);
-            if (norma(v.vel) > 5 && storto > 0.20) toglie(2 * dt, "corsa storta", 8), corregge(std::remainder(a.prua - b.prua(), 2 * PI) > 0 ? "Piede destro!" : "Piede sinistro!");
+            if (norma(v.vel) > (v.sull_acqua() ? 12 : 5) && storto > 0.20) toglie(2 * dt, "corsa storta", 8), corregge(std::remainder(a.prua - b.prua(), 2 * PI) > 0 ? "Piede destro!" : "Piede sinistro!");
             if (!v.a_terra && h > 6 + v.sulle_ruote()) {
                 if (k < 1.0) toglie(3, "strappato da terra senza velocità");
                 avanti("Vola. Non tirate, lasciatelo correre.");
@@ -434,7 +443,7 @@ void Lezione::passo(Scena& z, const Avieri& av, double dt) {
             if (q.a > 0) v.comandi.contatto = false;
             const V3 t = b.t();
             const double d = piano(v.pos, t);
-            misura_ = f("%.0f m dalla T    %.0f km/h", d, v.velocita * 3.6) + f("    %.0f m", std::max(0.0, h - v.sulle_ruote()));
+            misura_ = f(v.scheda().idro() ? "%.0f m dal punto    %.0f km/h" : "%.0f m dalla T    %.0f km/h", d, v.velocita * 3.6) + f("    %.0f m", std::max(0.0, h - v.sulle_ruote()));
             if (!v.a_terra) {
                 quanto_ = std::clamp(0.7 * (1 - d / 2500), 0.0, 0.7), peggio_ = v.vel.z;
                 if (fase_ == 1 && h > v.sulle_ruote() + 0.7) tiene_ += dt;      // un saltello non è un rimbalzo
@@ -443,15 +452,15 @@ void Lezione::passo(Scena& z, const Avieri& av, double dt) {
             } else {
                 if (fase_ == 0) {
                     fase_ = 1;
-                    if (d > 90) toglie(std::min(q.a > 0 ? 6.0 : 10.0, (d - 90) / 35), "toccato lontano dalla T");
+                    if (d > 90) toglie(std::min(q.a > 0 ? 6.0 : 10.0, (d - 90) / 35), v.scheda().idro() ? "toccato lontano dalla base" : "toccato lontano dalla T");
                     if (peggio_ < -2.2) toglie(std::min(8.0, (-2.2 - peggio_) * 4), "toccato duro");
                     if (const double storto = std::cos(std::remainder(a.prua - b.prua(), 2 * PI)); storto < 0.3) toglie(6, "toccato col vento alle spalle o di fianco");
                 }
                 quanto_ = 0.7 + 0.3 * std::clamp(1 - norma(v.vel) / 20, 0.0, 1.0);
-                fuori_ = norma(v.vel) < 0.8 ? fuori_ + dt : 0;
+                fuori_ = norma(v.vel) < (v.sull_acqua() ? 3.0 : 0.8) ? fuori_ + dt : 0;      // sull'acqua fermi non si sta: si va col vento
                 if (fuori_ > 1.0) {
-                    if (d > 900) return fallisce("Interi, ma in mezzo ai campi: il carro per il recupero lo pagate voi.");
-                    if (std::abs(a.beccheggio) > 0.6 || rollio > 35) return fallisce("L'aereo non è sulle ruote.");
+                    if (d > 900) return fallisce(v.sull_acqua() ? "Interi, ma lontano dalla base: vi viene a prendere la motobarca." : "Interi, ma in mezzo ai campi: il carro per il recupero lo pagate voi.");
+                    if (std::abs(a.beccheggio) > 0.6 || rollio > 35) return fallisce(v.scheda().idro() ? "L'aereo non è a galla come deve." : "L'aereo non è sulle ruote.");
                     avanti();
                 }
             }
@@ -540,7 +549,7 @@ Comandi Lezione::guida(Scena& z, Avieri& av) {
             const V3 su = v.q.ruota({0, 0, 1}), lato = v.q.ruota({0, 1, 0});
             if (fase_ == 1 && su.z > 0.1) return c = vola(prua0_, v.pos.z + 20, vmax), c.manetta = 0.3, c;
             c.manetta = somma_ < 3.4 ? 1.0 : 0.2, c.imbardata = std::clamp(-v.beta * 2 + v.w.z * 0.5, -0.5, 0.5);
-            c.rollio = std::clamp((su.z > 0 ? lato.z : -lato.z) * 1.5 - v.w.x * 0.6, -0.5, 0.5);
+            c.rollio = std::clamp((su.z > 0 ? -lato.z : lato.z) * 1.5 - v.w.x * 0.6, -0.5, 0.5);      // ali pari: diritti da una parte, rovesciati dall'altra
             c.beccheggio = std::clamp(0.62 - std::max(0.0, v.alfa - 0.19) * 7 - std::max(0.0, v.carico - 3.6) * 0.5, 0.0, 0.9);
             return c;
         }

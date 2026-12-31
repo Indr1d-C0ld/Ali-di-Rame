@@ -360,6 +360,14 @@ Comandi Automatico::decolla(const Velivolo& v, double pista, double terra) const
     const Assetto a = assetto_di(v.q);
     const double vs = stacco(v), k = v.velocita / vs, dp = std::remainder(pista - a.prua, 2 * PI), h = v.pos.z - terra;
     c.fuoco = false, c.contatto = true, c.manetta = 1;
+    if (v.scheda().idro() && h < 15) {      // dall'acqua: barra al petto finché lo scafo non sale sulla sua onda, poi in assetto sul redan, e uno strappo quando l'ala porta [C63]
+        const double bec = k < 0.62 ? 0.16 : misto(0.085, 0.13, liscio(0.80, 1.0, k));
+        c.beccheggio = v.a_terra && k < 0.50 ? 1.0 : std::clamp((bec - a.beccheggio) * (v.a_terra ? 10.0 : 4.0) + v.w.y * (v.a_terra ? 3.0 : 1.4), -0.6, 1.0);
+        c.rollio = std::clamp(-a.rollio * 3.0 - v.w.x * 0.8 - (v.a_terra ? v.beta * 0.8 : 0.0), -1.0, 1.0);      // l'ala giusta la tengono gli alettoni: il galleggiante, in corsa, frena e fa girare
+        const double corre = norma(V3{v.vel.x, v.vel.y, 0}), esce = corre > 5 ? std::clamp(std::remainder(pista - std::atan2(v.vel.y, v.vel.x), 2 * PI), -0.3, 0.3) : 0.0;      // di quanto la strada fatta scappa di lato
+        c.imbardata = v.a_terra ? std::clamp(-(dp + 0.5 * esce) * 4.0 + v.w.z * 4.5 + 0.6 * (1 - liscio(6, 14, corre)), -1.0, 1.0) : std::clamp(-v.beta * 2.5 - dp * 0.3, -1.0, 1.0);      // piede destro in anticipo: la coppia dell'elica affonda il galleggiante sinistro, e il muso va di là
+        return c;
+    }
     double bec;
     const double alza = v.a_terra ? std::clamp(0.30 + 1.6 * std::abs(v.beta), 0.45, 0.80) : 0.45;                      // col vento di traverso la coda resta giù più a lungo: è il pattino che tiene
     if (v.a_terra || h < 3.5) bec = k < alza ? 0.16 : k < 1.12 ? misto(0.10, v.scheda().gotha() ? -0.055 : 0.025, liscio(alza, alza + 0.25, k)) : v.scheda().gotha() ? 0.05 : 0.125;   // la barra al petto finché il timone non sente l'aria
@@ -401,7 +409,7 @@ Comandi Automatico::rientra(const Velivolo& v, const Base& b) {
         return c;
     }
     const double h = v.pos.z - b.quota - v.sulle_ruote(), avanza = std::max(5.0, punto(v.vel, av)), contro = std::clamp(v.velocita - avanza, -5.0, 18.0);   // quanto vento si ha in faccia
-    if (tratto_ == 2 && (h < 8 || v.a_terra)) tratto_ = 3, forte_ = std::abs(deriva) > (zoppo < 0.02 ? 0.045 : 0.09) || contro > 5 || zoppo > 0.08 || v.scheda().voisin(), mosso_ = std::abs(deriva) > 0.09 ? deriva : 0.0;
+    if (tratto_ == 2 && (h < 8 || v.a_terra)) tratto_ = 3, forte_ = std::abs(deriva) > (zoppo < 0.02 ? 0.045 : 0.09) || contro > 5 || zoppo > 0.08 || v.scheda().voisin() || v.scheda().idro(), mosso_ = std::abs(deriva) > 0.09 ? deriva : 0.0;
     if (tratto_ == 2) {
         const double piano = std::max(5.0, (-lungo - 90) * 0.110);                  // sei gradi
         prua = pr - std::clamp(storto * 0.006, -0.5, 0.5) * (1 - 0.85 * zoppo * (1 - liscio(10, 50, h))) - deriva, sopra = 12, quota = b.quota + piano, velocita = (1.27 + 0.28 * zoppo) * vs + 0.45 * std::max(0.0, contro - 2);   // con le raffiche si tiene un po' di velocità in mano
@@ -417,6 +425,7 @@ Comandi Automatico::rientra(const Velivolo& v, const Base& b) {
         return c;
     }
     prua = pr;
+    if (v.scheda().idro() && v.a_terra) return ammarato(v, pr);
     if (!v.a_terra && !forte_ && std::abs(storto_) * v.scheda().presa_alettoni() < 0.06 && h < 3.5 && v.vel.z < -1.15) peso_ = std::min(0.30, peso_ + (-1.15 - v.vel.z) * 0.0030);      // scende ancora forte: si tira finché non smette
     Comandi c = atterra(v, b.quota, 1 + 9 * std::max(0.0, peso_ - 0.03));
     if (!v.a_terra) c.beccheggio = std::min(1.0, c.beccheggio + peso_), c.rollio = std::clamp(c.rollio + 0.8 * zoppo * storto_, -1.0, 1.0);
@@ -439,7 +448,19 @@ Comandi Automatico::rientra(const Velivolo& v, const Base& b) {
     return c;
 }
 
+// Toccata l'acqua si resta in assetto sul redan, a motore al minimo, finché la carena non si siede da sola: chi affonda il muso si ferma di colpo, chi tira rimbalza
+Comandi Automatico::ammarato(const Velivolo& v, double rotta) const {
+    Comandi c = v.comandi;
+    const Assetto a = assetto_di(v.q);
+    const double k = v.velocita / stacco(v), dp = std::remainder(a.prua - rotta, 2 * PI);
+    c.fuoco = false, c.manetta = 0, c.contatto = norma(v.vel) > 4;
+    c.beccheggio = k < 0.55 ? 0.8 : std::clamp((0.055 - a.beccheggio) * 4.0 + v.w.y * 1.6, -0.5, 0.8);
+    c.rollio = std::clamp(-a.rollio * 3.0 - v.w.x * 0.8, -1.0, 1.0), c.imbardata = std::clamp(dp * 2.0 + v.w.z * 1.6, -1.0, 1.0);
+    return c;
+}
+
 Comandi Automatico::atterra(const Velivolo& v, double terra, double mano) const {      // mano: quanto più forte si tira, per un aereo che pesa sulla barra
+    if (v.sull_acqua()) return ammarato(v, prua);
     Comandi c;
     c.rubinetto = v.comandi.rubinetto, c.pompa = v.comandi.pompa, c.persiana = v.comandi.persiana, c.da_se = v.comandi.da_se, c.gas = v.comandi.gas, c.escluso = v.comandi.escluso;   // i rubinetti restano come sono
     c.contatto = false, c.manetta = 0;

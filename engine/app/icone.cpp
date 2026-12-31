@@ -75,6 +75,7 @@ Forma forma_di(int a) {
         case 24: return {0.98, 0.140, 0.07, 0.15, 0.36, -0.52, 0.085, 0.24, 2, false};      // due motori fra le ali, il muso lungo
         case 25: return {0.98, 0.145, 0.04, 0.17, 0.34, -0.56, 0.080, 0.20, 2, false};      // spingenti: ali larghissime, il muso corto
         case 26: return {0.98, 0.165, 0.00, 0.17, 0.44, -0.60, 0.090, 0.36, 1, true};      // le travi si chiudono a V, la navicella sporge
+        case 27: return {0.92, 0.160, 0.05, 0.13, 0.66, -0.66, 0.110, 0.27, 1, false};      // uno scafo che finisce a punta, l'elica in mezzo
         case 17: return {0.84, 0.155, 0.00, 0.14, 0.66, -0.62, 0.085, 0.27, 1, false};      // lungo e sottile
         default: return {0.80, 0.160, 0.00, 0.26, 0.50, -0.54, 0.110, 0.25, 1, false};
     }
@@ -100,6 +101,10 @@ void aereo(Pennello& b, int quale) {
         b.figura(cassa(q, 0, 0.27, f.tozzo, 0.30, 0.07), tela, lu + 0.10), b.segno(cassa(q, 0, 0.06, 0.055, 0.07), METALLO, 0.45);
         for (int s : {1, -1}) b.segno(cassa(q, s * 0.115, 0.20, 0.022, 0.05), METALLO, 0.80);
         b.figura(cassa(q, 0, -0.10, 0.18, 0.020), LEGNO, 0.6), b.segno(cerchio(q, 0, 0.42, 0.055), NERO, 0.10);
+    } else if (quale == 27) {                        // la prua con la fascia, la gondola sopra l'ala, i galleggianti
+        for (int s : {1, -1}) b.figura(asta(q, s * 0.50, -0.06, s * 0.50, 0.16, 0.040), LEGNO, 0.55);
+        b.segno(cassa(q, 0, f.muso - 0.13, f.tozzo * 0.75, 0.030), ROSSO, 0.6), b.segno(cassa(q, 0, f.muso - 0.20, f.tozzo * 0.85, 0.025), BIANCO, 0.95);
+        b.figura(cassa(q, 0, 0.02, 0.055, 0.15, 0.03), METALLO, 0.80), b.figura(cassa(q, 0, -0.17, 0.20, 0.022), LEGNO, 0.75);
     } else if (f.motori == 2) {                      // le navicelle dei motori, e niente elica sul muso
         for (int s : {1, -1}) b.figura(cassa(q, s * 0.26, 0.20, 0.055, 0.16, 0.03), METALLO, 0.70), b.figura(cassa(q, s * 0.26, quale == 25 ? 0.00 : 0.38, 0.16, 0.018), LEGNO, 0.6);
         b.segno(cerchio(q, 0, f.muso - 0.04, 0.050), NERO, 0.10);

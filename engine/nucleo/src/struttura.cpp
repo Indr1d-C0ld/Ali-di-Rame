@@ -384,6 +384,7 @@ void Velivolo::tara() {
             case Tipo::gamba: k = 1, f = 9.0e3 * grosso * grosso, mm = 4.0e3 * grosso * grosso; break;   // sui grandi la gamba regge anche l'asse
             case Tipo::asse: k = 1, f = 1.0e5, mm = 1.0e6; break;   // riscritto qui sotto
             case Tipo::ruota: k = 1, f = 4.0e4 * grosso, mm = 2.4e4 * grosso; break;
+            case Tipo::galleggiante: k = 1.5, f = 1.3e4, mm = 5.0e3; break;      // due montantini e un paio di fili: a una virata stretta sull'acqua reggono, a uno schianto no [S]
             case Tipo::serbatoio: case Tipo::serbatoio_olio: k = 1, f = 26 * G0 * p.massa + 1.4e4, mm = 9.0e3; break;
             case Tipo::radiatore: k = 2, f = 6.0e3, mm = 3.0e3; break;
             case Tipo::arma: case Tipo::munizioni: {

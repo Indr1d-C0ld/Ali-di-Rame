@@ -43,17 +43,25 @@ void Velivolo::cede(int i, double k, double spesso, Ambiente& a) {
 void Velivolo::contatto(double dt, Ambiente& a) {
     const bool volava = !a_terra;
     a_terra = false;
-    if (pos.z - raggio_ > a.suolo->in(pos.x, pos.y).quota + 0.5) return;
+    if (pos.z - raggio_ > a.suolo->in(pos.x, pos.y).quota + 0.5) { mare.scafo = false, mare.plana = mare.velo = mare.colpo = 0; return; }
     const double km = std::min(1.5e5, 1.2e4 * massa_), cm = 0.45 * std::sqrt(km * massa_) * std::min(1.0, 5.0 / tocchi_);   // tanti pezzi insieme frenano insieme: divisi, o il passo li rimanda indietro
     bool striscia_ = false;
     int tocchi = 0;
     double sepolto = 0, fondo = 0;
     std::size_t quale_ruota = 0;
+    const bool mare_ = scheda_->idro() && !rottame && a.suolo->in(pos.x, pos.y).tipo == Terreno::acqua;
+    if (!mare_) mare.scafo = false, mare.plana = mare.velo = 0;
+    else if (galleggia(dt, a, a.suolo->in(pos.x, pos.y).quota)) {
+        if (volava) arrivo_ = norma(vel), ardeva_ = fuoco_massimo() > 0.12;
+        a_terra = true, toccato = Terreno::acqua, dove_terra = pos;
+    }
+    const bool barca = mare_ && !mare.spezzato;      // lo scafo e i galleggianti hanno già fatto i conti con l'acqua
     for (std::size_t i = 0; i < parti.size(); ++i) {
         auto& p = parti[i];
         const std::size_t w_ = p.tipo == Tipo::ruota ? std::min<std::size_t>(quale_ruota++, ancora_.size() - 1) : 0;
         const bool sbalzato = p.tipo == Tipo::corpo && !parti[static_cast<std::size_t>(id.abitacolo)].attiva;
         if (!p.attiva || (p.interna && p.tipo != Tipo::motore && !sciolto(p) && !sbalzato)) continue;
+        if (barca && (p.tipo == Tipo::fusoliera || p.tipo == Tipo::galleggiante)) continue;
         const bool ruota = p.tipo == Tipo::ruota && p.sano > 0.25;
         const V3 c = in_mondo(p.cg);
         const PuntoSuolo s = a.suolo->in(c.x, c.y);
@@ -79,7 +87,7 @@ void Velivolo::contatto(double dt, Ambiente& a) {
             p.solco = 0;
             continue;
         }
-        if (volava && !tocchi && !rottame) arrivo_ = norma(vel), ardeva_ = fuoco_massimo() > 0.12;
+        if (volava && !tocchi && !rottame && !mare.scafo) arrivo_ = norma(vel), ardeva_ = fuoco_massimo() > 0.12;
         a_terra = true, ++tocchi, toccato = s.tipo, fondo = std::max(fondo, d);
         // la terra cede e resta ceduta: oltre pochi centimetri non è una molla
         auto affonda = [&](double elastico) { p.solco = std::max(p.solco, d - elastico), d -= p.solco, sepolto = std::max(sepolto, p.solco); };
@@ -114,6 +122,10 @@ void Velivolo::contatto(double dt, Ambiente& a) {
             const V3 av = q.ruota(p.ax), piano = unita(av - s.normale * punto(av, s.normale)), lat = vett(s.normale, piano);
             const double va_ = punto(vt, piano), vl = punto(vt, lat);
             forza = s.normale * N - piano * (0.45 * N * va_ / std::max(0.4, std::abs(va_))) - lat * (0.95 * N * vl / std::max(0.4, std::abs(vl)));
+        } else if (barca && !sciolto(p) && norma(p.semi) > 0) {      // un'ala che pesca: piano si appoggia, in corsa si pianta e gira l'aereo, o si strappa
+            const double fondo_ = std::min(d, 0.25), lungo = 2 * (p.semi.y + p.semi.z), vv = norma(vt);
+            N = std::max(0.0, 1000 * G0 * 0.10 * lungo * fondo_ - 120 * lungo * vn);
+            forza = s.normale * N - vt * (0.5 * 1000 * 0.35 * lungo * fondo_ * vv + 20 * lungo);
         } else {
             d -= p.corsa_schiacciata;
             if (d <= 0) continue;
@@ -167,13 +179,14 @@ void Velivolo::contatto(double dt, Ambiente& a) {
         }
     }
     // quiete: chi non si muove più smette di costare
-    const double lento = rottame ? 0.5 : 0.15;
+    const double lento = rottame ? 0.5 : sull_acqua() ? 0.40 : 0.15;
     if (a_terra && rottame && norma(vel) < 2.5) w *= 1 - std::min(0.5, 4.0 * dt), vel *= 1 - std::min(0.5, 1.5 * dt);   // erba, terra smossa, tela che si affloscia
-    const bool quieto = a_terra && norma(vel) < lento && norma(w) < lento * 1.5 && sepolto <= resta + 0.02;
+    const bool imbarca = barca && !mare.affonda && (entra_ > 0 || mare.dentro > 0.1);      // finché l'acqua entra o la pompa lavora, lo scafo non sta quieto
+    const bool quieto = a_terra && !imbarca && !(barca && vento_sul_mare > 1.0) && norma(vel) < lento && norma(w) < lento * 1.5 && sepolto <= resta + 0.02;
     if (quieto) asciutto_ += dt;
     else asciutto_ = a_terra || rottame ? std::max(0.0, asciutto_ - 2 * dt) : 0.0;        // chi vola ricomincia da capo: l'attesa sul prato, prima del decollo, non vale per l'atterraggio
     if (quieto && asciutto_ > (rottame ? 0.4 : 1.0) && (rottame || !gira_qualcosa(1))) fermo = true, vel = {}, w = {};
-    if (striscia_ && a.suolo->in(pos.x, pos.y).tipo == Terreno::acqua) per_ogni_motore([&] { motore.contatto = false; });
+    if (striscia_ && !barca && a.suolo->in(pos.x, pos.y).tipo == Terreno::acqua) per_ogni_motore([&] { motore.contatto = false; });
 }
 
 }  // namespace kots

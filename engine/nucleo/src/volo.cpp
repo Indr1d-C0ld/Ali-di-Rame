@@ -40,7 +40,7 @@ void Velivolo::aerodinamica(V3 vb, V3 wb, double rho, V3 vento_b, double dt) {
     int quanti = 0;
     for (int n = 0; n < quanti_motori(); ++n)
         if (const int p = parte_motore(n); p >= 0 && parti[static_cast<std::size_t>(p)].attiva && motore_n(n).velocita_indotta > 0.01)
-            soffi[quanti++] = altri.empty() ? Soffio{motore.velocita_indotta, motore.raggio_elica, 0, 0, false} : Soffio{motore_n(n).velocita_indotta, motore_n(n).raggio_elica, sede_n(n).elica.y, sede_n(n).elica.z, sede_n(n).spinge};
+            soffi[quanti++] = altri.empty() && !scheda_->idro() ? Soffio{motore.velocita_indotta, motore.raggio_elica, 0, 0, false} : Soffio{motore_n(n).velocita_indotta, motore_n(n).raggio_elica, sede_n(n).elica.y, sede_n(n).elica.z, sede_n(n).spinge};
     for (auto& t : strisce) {
         auto& p = parti[static_cast<std::size_t>(t.parte)];
         if (!p.attiva) {

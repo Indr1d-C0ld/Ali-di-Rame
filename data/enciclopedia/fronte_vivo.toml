@@ -3,8 +3,8 @@ occhiello = "LA GUERRA DEGLI ALTRI, OGNI GIORNO"
 capitolo = "Storia"
 ordine = 85
 dati = [
-  ["Reparti seguiti giorno per giorno", "82", "F"],
-  ["Persone nominate dalle fonti", "97 piloti, più i comandanti", "F"],
+  ["Reparti seguiti giorno per giorno", "84", "F"],
+  ["Persone nominate dalle fonti", "100 piloti, più i comandanti", "F"],
   ["Persone in un anno di guerra", "circa 1.900", "C"],
   ["Primo e ultimo giorno", "10 novembre 1917, 4 novembre 1918", "F"],
   ["Si entra in scena a", "7,6 km da chi vola", "S"],
@@ -65,5 +65,5 @@ Vale anche per la linea: in giugno e in ottobre si muove, e a destino aperto non
 [[sezioni]]
 titolo = "Che cosa manca"
 testo = """
-Le squadriglie francesi e gli idrovolanti della marina non ci sono ancora. E molti voli stanno nell'albo ma non nel cielo, perché il loro aereo non ha ancora un modello.
+Le squadriglie francesi e gli idrovolanti austro-ungarici non ci sono ancora. Della Marina ci sono la 260ª e la 261ª, nelle campagne cominciate dalla versione 2.14 in poi. E molti voli stanno nell'albo ma non nel cielo, perché il loro aereo non ha ancora un modello.
 """

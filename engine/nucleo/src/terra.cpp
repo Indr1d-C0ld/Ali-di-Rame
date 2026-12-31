@@ -73,6 +73,9 @@ void Scena::manda(int k, const Percorso& via, double velocita) {
 
 double Scena::per_terra(V3 p) const {
     double z = terra(p.x, p.y);
+    if (carta)
+        for (const auto& b : basi)
+            if (b.campo->acqua && std::abs(p.x - b.campo->x) < 480 && std::abs(p.y - b.campo->y) < 480) z -= Teatro::Campo::fondale(b.u(p), b.v(p));
     for (const auto& k : ponti)
         if (k.sopra(p)) z += k.piano;
     for (const auto& m : mezzi) {

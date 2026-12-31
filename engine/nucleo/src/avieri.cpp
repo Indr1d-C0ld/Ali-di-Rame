@@ -9,8 +9,22 @@ namespace {
 std::size_t S(int i) { return static_cast<std::size_t>(i); }
 }  // namespace
 
-void posa_a_terra(Velivolo& v, V3 dove, double prua, double quota) {
+void posa_a_terra(Velivolo& v, V3 dove, double prua, double quota, int acqua) {
     const auto& s = v.scheda();
+    if (s.idro()) {
+        const bool galla = acqua < 0 ? Teatro::piave().terreno(dove.x, dove.y) == Terreno::acqua : acqua > 0;
+        v.q = Quat::assetto(prua, galla ? 0.045 : 0.0, 0), v.vel = {}, v.w = {};      // da fermo pesca trenta centimetri, un po' seduto
+        v.pos = {dove.x, dove.y, dove.z + quota + v.sulle_ruote()};
+        if (!galla) {                      // la chiglia sull'invaso, a mezzo metro da terra
+            double giu = 0;
+            for (const auto& x : s.fusoliera.sezioni) giu = std::min(giu, x.giu);
+            v.pos.z = dove.z + quota + v.sulle_ruote() + s.scafo.z_linea - giu + 0.50;
+        }
+        if (galla) v.mare.pelo = dove.z + quota;
+        const V3 a = v.in_mondo({0, 0, 0});
+        v.pos += V3{dove.x - a.x, dove.y - a.y, 0}, v.sveglia(), v.fermo = !galla, v.a_terra = true;
+        return;
+    }
     double zp = 0, xp = -4, xr = s.carrello.x, zr = 0;
     for (const auto& p : v.parti) {
         if (p.tipo == Tipo::pattino) xp = p.cg.x - p.semi.x * 0.5, zp = p.cg.z - p.semi.z;
@@ -30,13 +44,24 @@ void Avieri::schiera(Scena& s, int k, int b, std::uint64_t seme) {
     aereo = k, base = b;
     auto& v = s.corpi[S(k)];
     const bool it = e_italiana(v.scheda().nazione);
-    v.tacchi = true, quale_ = 0;
+    v.tacchi = true, quale_ = 0, rotta_ = assetto_di(v.q).prua, in_acqua = v.sull_acqua() || (v.scheda().idro() && !v.fermo), lanciato_ = false;
     const bool gr = v.scheda().larga(), due = v.scheda().bimotore();      // due: i motori sono sulle ali, con l'elica davanti, e la coda è una
     if (gr) v.comandi.escluso = {true, true, true};      // i motori si danno uno alla volta
     const double pr = assetto_di(v.q).prua;
+    if (in_acqua) {
+        const double tip = v.scheda().inferiore.semiapertura;
+        const V3 dove[4]{{2.6, 1.4, 0}, {-0.5, tip + 0.45, 0}, {-0.5, -tip - 0.45, 0}, {-4.35, 0.65, 0}};
+        for (int i = 0; i < 4; ++i) {
+            Uomo u(Divisa::marinaio_it, seme * 37 + S(i) * 5 + 1);
+            u.elmetto = false;
+            chi[S(i)] = s.metti_uomo(std::move(u), v.in_mondo(dove[i]), pr + (i == 0 ? PI : i == 1 ? -PI / 2 : i == 2 ? PI / 2 : -PI / 2));
+        }
+        for (auto& c : cunei) c = {Arredo::cavalletto, v.pos, pr, {0.13, 0.16, 0.085}, 0};
+        return vai(Fase::pronti);
+    }
     for (int l = 0; l < 2; ++l) {
-        const auto& w = v.parti[S(v.id.ruota[S(l)])];
-        V3 p = v.in_mondo(w.cg + V3{w.semi.x * 0.80, 0, 0});
+        const int r = v.id.ruota[S(l)];
+        V3 p = v.in_mondo(r >= 0 ? v.parti[S(r)].cg + V3{v.parti[S(r)].semi.x * 0.80, 0, 0} : V3{0.4, l ? -0.55 : 0.55, 0});      // uno scafo sull'invaso ruote non ne ha: i cunei stanno contro il legno
         cunei[S(l)] = {Arredo::cavalletto, s.giu(p), pr, {0.13, 0.16, 0.085}, static_cast<std::uint32_t>(seme + S(l))};
     }
     const double lar = v.scheda().carrello.semicarreggiata + 1.9 + v.scheda().y_carrello(), xw = v.scheda().carrello.x + (gr && !due ? 1.05 : 0.0);
@@ -51,9 +76,104 @@ void Avieri::schiera(Scena& s, int k, int b, std::uint64_t seme) {
     vai(Fase::pronti);
 }
 
+// Un idrovolante all'ormeggio. Il motore si avvia con la manovella, che sta davanti alla gondola: il motorista ci arriva in piedi sullo scafo, dietro la testa del pilota [F63, fotografie];
+// chi tiene le ali e la coda sta in acqua. Dove si metta ognuno, e quanto ci metta, è [S]
+void Avieri::in_laguna(Scena& s, double dt) {
+    auto& v = s.corpi[S(aereo)];
+    const V3 av = unita([&] { V3 a = v.q.ruota({1, 0, 0}); a.z = 0; return a; }());
+    const double pr = std::atan2(av.y, av.x), tip = v.scheda().inferiore.semiapertura, xw = v.scheda().inferiore.x_attacco - 0.75;
+    auto fondo = [&](V3 l) { V3 m = v.in_mondo(l); m.z = s.per_terra({m.x, m.y, s.terra(m)}); return m; };
+    auto uomo = [&](int i) -> Uomo& { return s.uomini[S(chi[S(i)])]; };
+    auto in_gamba = [&](int i) { return chi[S(i)] >= 0 && uomo(i).abile() && uomo(i).allarme <= 0; };
+    auto posa = [&](int i, const Intento& t) {
+        auto& u = uomo(i);
+        if (u.fare != Fare::ruolo) u.da_fuori = t, u.imposta(Fare::ruolo, 0.55);
+        u.da_fuori = t, u.vel_mezzo = {}, u.ha_meta = false;
+    };
+    auto cammina = [&](int i, V3 dove, double passo, double guarda) {
+        auto& u = uomo(i);
+        if (u.fare == Fare::ruolo) u.imposta(Fare::fermo, 0.5);
+        if (std::hypot(u.pos.x - dove.x, u.pos.y - dove.y) > 0.25) u.meta = dove, u.ha_meta = true, u.passo_voluto = passo;
+        else u.ha_meta = false, u.prua += std::clamp(std::remainder(guarda - u.prua, 2 * PI), -3 * dt, 3 * dt);
+    };
+    const auto& r = v.scheda().gruppi[0].radiatore;
+    const V3 perno{r[0] + 0.10, 0, r[2] - 0.14}, coperta{0.62, 0.40, 0.555}, giu{0.75, 1.05, 0};      // la manovella, il posto in piedi sullo scafo, quello in acqua accanto
+    auto alla_manovella = [&](double g, double sale) {           // sale: 0 in acqua, 1 sullo scafo
+        const V3 a = fondo(giu), b = v.in_mondo(coperta), piedi{misto(a.x, b.x, liscio(0.35, 1, sale)), misto(a.y, b.y, liscio(0.35, 1, sale)), misto(a.z, b.z, liscio(0, 0.65, sale))};
+        Corpo c = in_piedi(piedi, pr - 0.45 * sale - (1 - sale) * PI / 2, 0.05 + 0.25 * sale * (1 - sale) * 4, 0.12 + 0.18 * sale, uomo(0).mis, uomo(0).tempo);
+        const V3 m = v.in_mondo(perno + V3{0.05, 0.15 * std::sin(g), -0.15 * std::cos(g)}), orlo = v.in_mondo({0.55, 0.50, 0.75});
+        c.i.mano[1] = sale > 0.9 ? m : orlo - av * 0.2, c.i.mano[0] = sale > 0.9 ? v.in_mondo({0.42, 0.30, 1.72}) : orlo + av * 0.2;      // la sinistra a un montante della gondola
+        c.i.sguardo = unita((sale > 0.9 ? m : orlo) - (piedi + V3{0, 0, 1.6}));
+        posa(0, c.i);
+    };
+    auto tiene_l_ala = [&](int i, double l) {
+        const V3 piedi = fondo({xw + 0.05, l * (tip + 0.42), 0}), bordo = v.in_mondo({xw, l * (tip - 0.04), v.scheda().inferiore.z + 0.05 * tip});
+        Corpo c = in_piedi(piedi, pr - l * PI / 2, 0.06, 0.16, uomo(i).mis, uomo(i).tempo + i);
+        c.i.mano[0] = bordo + av * (0.16 * l), c.i.mano[1] = bordo - av * (0.16 * l), c.i.sguardo = unita(v.in_mondo({1.0, 0, 0.7}) - (piedi + V3{0, 0, 1.6}));
+        posa(i, c.i);
+        const double su = V3(v.in_mondo({xw, l * tip, 0.5})).z - v.in_mondo({xw, -l * tip, 0.5}).z;      // chi ha l'ala alta la tira giù, e lo scafo sta pari
+        if (su > 0.1 && !v.fermo) v.spinte.push_back({v.id.fus, v.q.inversa({0, 0, -140}), {xw, l * tip, 0.5}, dt - 1e-6});
+    };
+    auto tiene_la_coda = [&] {
+        const V3 piedi = fondo({-4.35, 0.62, 0}), dorso = v.in_mondo({-4.35, 0.14, 0.55});
+        Corpo c = in_piedi(piedi, pr - PI / 2, 0.08, 0.20, uomo(3).mis, uomo(3).tempo);
+        c.i.mano[0] = dorso + av * 0.20, c.i.mano[1] = dorso - av * 0.18, c.i.sguardo = unita(av + V3{0, 0, 0.1});
+        posa(3, c.i);
+        const double storta = std::remainder(pr - rotta_, 2 * PI);                                   // e tiene il muso dove deve andare, che l'elica lo porterebbe di lato
+        if (!v.fermo) v.spinte.push_back({v.id.fus, {0, std::clamp(storta * 2500 + v.w.z * 1500, -350.0, 350.0), 0}, {-4.35, 0, 0.45}, dt - 1e-6});
+    };
+    auto tutti_tengono = [&] {
+        for (int i = 1; i < 3; ++i) if (in_gamba(i)) tiene_l_ala(i, i == 1 ? 1.0 : -1.0);
+        if (in_gamba(3)) tiene_la_coda();
+    };
+    const Motore& mo = v.motore;
+    if (!v.a_terra && s.alto(v.pos) > 4 && fase != Fase::liberi) vai(Fase::liberi), v.tacchi = false;
+    switch (fase) {
+        case Fase::pronti: if (da > 0.4) tutti_tengono(); break;
+        case Fase::all_elica:
+            tutti_tengono();
+            if (!in_gamba(0)) break;
+            if (const V3 q = fondo(giu); da < 0.1 && !lanciato_ && std::hypot(uomo(0).pos.x - q.x, uomo(0).pos.y - q.y) > 0.4) { cammina(0, q, 1.4, pr - PI / 2), da = std::min(da, 0.05); break; }
+            angolo_ = 0, alla_manovella(0, lanciato_ ? 1.0 : liscio(0.0, 1.6, da)), v.sveglia();
+            if (da > 1.9 && da - dt <= 1.9) dice = "«Contatto?»  «Contatto!»";
+            if (da > 2.8) v.comandi.contatto = true, lanciato_ = false, vai(Fase::lancio);
+            break;
+        case Fase::lancio:
+            tutti_tengono();
+            if (!in_gamba(0)) { vai(Fase::pronti); break; }
+            if (da < 2.2) angolo_ = 2.6 * da * da, v.piega_elica(0.5 * angolo_, dt, 0);       // due giri e mezzo di manovella, sempre più svelti
+            alla_manovella(angolo_, 1);
+            if (da > 2.2 && !lanciato_) lanciato_ = true, v.lancia_elica(s.amb, 0);
+            if (da > 4.6 && (da > 8.6 || mo.giri > 0.20 * mo.giri0 || mo.giri < 0.09 * mo.giri0)) {
+                if (mo.giri > 0.20 * mo.giri0) dice = "il motore gira", lanciato_ = false, vai(Fase::gira);
+                else dice = mo.lanci > 2 ? "ancora niente: si riprova" : "non prende: si riprova", v.comandi.contatto = false, vai(Fase::all_elica);      // resta sullo scafo
+            }
+            break;
+        case Fase::gira:
+            tutti_tengono();
+            if (in_gamba(0)) {
+                if (da < 1.5) alla_manovella(angolo_, 1 - liscio(0, 1.4, da));
+                else cammina(0, fondo({2.9, 2.6, 0}), 1.3, pr + PI);
+            }
+            if (!v.gira_qualcosa(3) && da > 2) vai(Fase::pronti);
+            break;
+        case Fase::via_tacchi:
+            if (da < 0.5) tutti_tengono();
+            else {
+                v.tacchi = false;
+                for (int i = 1; i < 4; ++i) if (in_gamba(i)) uomo(i).guarda = v.pos, uomo(i).interesse = 1, cammina(i, uomo(i).pos, 1, std::atan2(v.pos.y - uomo(i).pos.y, v.pos.x - uomo(i).pos.x));
+            }
+            if (in_gamba(0) && da < 0.5) cammina(0, fondo({2.2, tip + 2.2, 0}), 1.6, pr);
+            if (da > 6) vai(Fase::liberi);
+            break;
+        default: break;                  // liberi, corre: come sul prato
+    }
+}
+
 void Avieri::passo(Scena& s, double dt) {
     if (fase == Fase::nessuno) return;
     da += dt;
+    if (in_acqua && fase < Fase::liberi) return in_laguna(s, dt);
     auto& v = s.corpi[S(aereo)];
     const auto& f = v.scheda().fusoliera;
     const V3 av = unita([&] { V3 a = v.q.ruota({1, 0, 0}); a.z = 0; return a; }()), si{-av.y, av.x, 0};

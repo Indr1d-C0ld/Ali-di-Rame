@@ -221,12 +221,12 @@ V3 ArmiDelPilota::occhio(const Velivolo& v) {
 }
 bool ArmiDelPilota::si_vede(const Scheda& s, const Arma& a) {
     const auto& f = s.fusoliera.stile;
-    return !a.mobile && !s.grande() && f != "phonix" && f != "phonix_c" && f != "ufag" && f != "bristol" && !(f == "nieuport" && a.cambio > 0) && !albatros(s);      // sotto il cofano non c'è niente da vedere
+    return !a.mobile && !s.grande() && f != "phonix" && f != "phonix_c" && f != "ufag" && f != "scafo" && f != "bristol" && !(f == "nieuport" && a.cambio > 0) && !albatros(s);      // sotto il cofano non c'è niente da vedere
 }
 
 ArmiDelPilota::ArmiDelPilota(const Scheda& s) {
     const auto& stile = s.fusoliera.stile;
-    const bool camel = stile == "camel", spad = stile == "spad", hanriot = e_italiana(s.nazione) && !s.biposto() && !camel && !spad && (stile != "nieuport" || s.nieuport27()) && stile != "sva", sva = stile == "sva";      // la Lewis sull'ala è quella del modello intero: dall'abitacolo se ne vede il sotto
+    const bool camel = stile == "camel", spad = stile == "spad", hanriot = e_italiana(s.nazione) && !s.biposto() && !camel && !spad && (stile != "nieuport" || s.nieuport27()) && stile != "sva" && stile != "scafo", sva = stile == "sva";      // la Lewis sull'ala è quella del modello intero: dall'abitacolo se ne vede il sotto
     dentro_ = albatros(s), anello_ = hanriot || spad || sva || s.fusoliera.tondo;
     const Velivolo v = Velivolo::costruisci(s);
     const V3 o = occhio(v);

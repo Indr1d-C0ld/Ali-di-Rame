@@ -1,12 +1,12 @@
 # Inventario per le prossime revisioni
 
-27 dicembre 2026. Scritto dopo la versione 1.0.0, aggiornato con la 2.13.0. Raccoglie i «che cosa manca» dei [dossier](ricerca/) e quello che non abbiamo potuto provare.
+27 dicembre 2026. Scritto dopo la versione 1.0.0, aggiornato con la 2.14.0. Raccoglie i «che cosa manca» dei [dossier](ricerca/) e quello che non abbiamo potuto provare.
 
 **Tipo**: *provare* (c'è già, va controllato dal vero), *studiare* (servono fonti o una scelta), *fare*, *migliorare*. **Peso** (alto, medio, basso) è quanto cambia per chi gioca. **Fatica** (piccola, media, grande) è un giudizio, senza tempi.
 
 ## 1. Da provare dal vero
 
-Il gioco si controlla da solo con 611 prove, ma senza finestra, senza altoparlanti e senza apparecchi.
+Il gioco si controlla da solo con 638 prove, ma senza finestra, senza altoparlanti e senza apparecchi.
 
 | Che cosa | Peso | Fatica | Che cosa guardare |
 |---|---|---|---|
@@ -27,6 +27,7 @@ Il gioco si controlla da solo con 611 prove, ma senza finestra, senza altoparlan
 | La scuola provata da chi non ha mai volato: si capisce, i voti sono giusti, manca una lezione? | provare | alto | piccola |
 | I gradi «allievo» e «pilota» giocati a mano: gli aiuti si sentono o danno fastidio? | provare | alto | piccola |
 | Lezioni che mancano: bombardamento, fotografia, navigazione, volo di notte | fare | medio | media |
+| La stessa campagna su Linux e su Windows: oggi lo stesso seme dà due guerre diverse, perché GCC e clang tirano in ordine diverso i dadi scritti nella stessa riga (un centinaio di righe). Serve un segno nel diario, o cambiano le campagne già cominciate | fare | medio | media |
 | **Inglese in gioco**, poi tedesco: testi fuori dal codice, 138 voci da tradurre | fare | alto | grande |
 | Accessibilità: caratteri più grandi, colori per chi distingue male rosso e verde, avvisi scritti per i suoni | migliorare | medio | media |
 | Filmati e animazioni nuovi per README e pagina: quelli di prima mostrano solo i primi due aerei | fare | medio | piccola |
@@ -58,7 +59,7 @@ Ordine di lavoro dal [dossier 29](ricerca/29_mezzi_mancanti.md), senza ciò che 
 |---|---|---|---|
 | Bristol della Z Flight, prima del 3 luglio 1918 | piccolo | bassa | volavano col 34 Squadron; manca la data d'arrivo ([dossier 58](ricerca/58_bristol_f2b.md)) |
 | Nieuport 27 anche ad altre squadriglie (74ª, 75ª, 81ª, 83ª) e ai francesi | medio | media | oggi ce l'ha solo la 79ª; date e insegne nel [dossier 57](ricerca/57_nieuport27.md) |
-| Macchi M.5 e reparti di marina | medio | grande | un mestiere nuovo, ma chiede acqua e laguna |
+| Idrovolanti austro-ungarici (Brandenburg W.18, Lohner) e mare aperto fino a Pola e Trieste | medio | grande | il Macchi M.5, la laguna e la 260ª e 261ª ci sono dalla 2.14 ([dossier 63](ricerca/63_macchi_m5.md)); manca chi sta dall'altra parte |
 | Ca.5 | medio | grande | la notte dalle due parti; l'AEG G.IV c'è dalla 2.10 ([dossier 59](ricerca/59_aeg_g4.md)), il Gotha dalla 2.12 ([dossier 61](ricerca/61_gotha_g4.md)) |
 
 **Aerei che ci sono, da rifinire**: Caproni troppo lento sopra i 3.000 metri, con bombe da 260 mm e volo in formazione che mancano; tavole degli strumenti di Aviatik, Phönix e UFAG da confrontare con fotografie; Aviatik serie 238 e 338; altre livree per Phönix D.I, D.II e C.I, UFAG, SPAD VII; segno del 45 Squadron; radio e supporto per la macchina fotografica del C.I.

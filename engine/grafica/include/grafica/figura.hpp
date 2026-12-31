@@ -33,7 +33,9 @@ enum class Stoffa : std::uint8_t {
     // l'autoblindo
     blindo, blindo_dentro, pneumatico, lamella, buio,
     // chi va su due ruote
-    smalto, serbatoio, piume
+    smalto, serbatoio, piume,
+    // la stazione degli idrovolanti
+    lamiera
 };
 
 struct Soggetto {
@@ -50,6 +52,7 @@ struct Figura {
     std::vector<Vertice> can, pos; // disegno; posa: scarti da `origine`, assi del mondo
     std::vector<Triangolo> t;
     std::vector<Soggetto> chi;
+    double pelo = -1e9;            // m sul mare: chi sta nell'acqua si vede da lì in su
     explicit Figura(V3 o) : origine(o) {}
 };
 

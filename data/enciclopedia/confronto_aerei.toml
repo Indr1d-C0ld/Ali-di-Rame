@@ -32,13 +32,14 @@ dati = [
   ["CV per tonnellata, Phönix C.I", "185", "C"],
   ["CV per tonnellata, Caproni", "136", "C"],
   ["CV per tonnellata, Voisin", "107", "C"],
+  ["CV per tonnellata, Macchi M.5", "162", "C"],
 ]
 viste = [
   { tipo = "grafico", che = "velocita", testo = "Velocità massima, dai fogli dei dati." },
   { tipo = "grafico", che = "salita", testo = "Tempi di salita. Più la curva è ripida, più l'aereo sale." },
   { tipo = "grafico", che = "quote", testo = "Fin dove arrivano gli aerei, i palloni e i cannoni." },
 ]
-vedi = ["nieuport11", "nieuport27", "pomilio_pe", "sia7b", "sp3", "re8", "bristol_f2b", "sva5", "albatros_d5", "dfw_c5", "phonix_d2", "hanriot_hd1", "spad7", "spad13", "sopwith_camel", "albatros_d3_oef153", "aviatik_d1", "phonix_d1", "saml_s2", "brandenburg_c1", "ufag_c1", "phonix_c1", "caproni_ca3", "aeg_g4", "gotha_g4", "voisin_sit", "duello"]
+vedi = ["nieuport11", "nieuport27", "pomilio_pe", "sia7b", "sp3", "re8", "bristol_f2b", "sva5", "albatros_d5", "dfw_c5", "phonix_d2", "hanriot_hd1", "spad7", "spad13", "sopwith_camel", "albatros_d3_oef153", "aviatik_d1", "phonix_d1", "saml_s2", "brandenburg_c1", "ufag_c1", "phonix_c1", "caproni_ca3", "aeg_g4", "gotha_g4", "voisin_sit", "macchi_m5", "duello"]
 fonti = [
   "Wikipedia, Hanriot HD.1: en.wikipedia.org/wiki/Hanriot_HD.1",
   "Their Flying Machines, SPAD S.VII (Davilla; Flight; Sheps; Shavrov): flyingmachines.ru, Craft25466",

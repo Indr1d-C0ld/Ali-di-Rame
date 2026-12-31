@@ -13,16 +13,16 @@ Simulatore di volo della Grande Guerra sul **fronte italiano**, 1917–1918. C++
 
 ## Scaricare e installare
 
-Versione **2.13.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
+Versione **2.14.0**. I file stanno fra le [release](https://github.com/Indr1d-C0ld/Ali-di-Rame/releases/latest), con le loro impronte in `SHA256SUMS.txt`.
 
 | Sistema | File | Che cosa fare |
 |---|---|---|
-| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-2.13.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
-| Debian 13 e derivate, amd64 | `ali-di-rame_2.13.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
-| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-2.13.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
+| Windows 10 (1903 o dopo) e 11, 64 bit | `ali-di-rame-2.14.0-windows-x86_64.zip` | estrarre tutto, aprire `ali-di-rame.exe` |
+| Debian 13 e derivate, amd64 | `ali-di-rame_2.14.0_amd64.deb` | installarlo con `apt`, come qui sotto; poi è nel menu, fra i giochi |
+| Altri Linux, x86-64, glibc 2.38 o più recente | `ali-di-rame-2.14.0-linux-x86_64.tar.gz` | estrarre tutto, avviare `./ali-di-rame` |
 
 ```bash
-sudo apt install ./ali-di-rame_2.13.0_amd64.deb
+sudo apt install ./ali-di-rame_2.14.0_amd64.deb
 ```
 
 - Bastano tastiera e mouse; joystick e gamepad si configurano con F2. La rete non serve mai.
@@ -39,7 +39,7 @@ sudo apt install ./ali-di-rame_2.13.0_amd64.deb
 ## Che cosa c'è
 
 **Si vola**
-- **Ventisette aerei**: i caccia Nieuport 11, Nieuport 27, Hanriot HD.1, SPAD VII, SPAD XIII, Sopwith Camel, Albatros D.III (Oef.) serie 153, Albatros D.V, Aviatik (Berg) D.I serie 138, Phönix D.I serie 128 e D.II serie 222, i biposto SAML S.2, Hansa-Brandenburg C.I serie 169, UFAG C.I serie 161, Phönix C.I serie 121, Pomilio PE, SIA 7B, SAVOIA-Pomilio SP.3, R.E.8, Bristol F.2b e DFW C.V, il ricognitore veloce Ansaldo SVA 5, il trimotore da bombardamento Caproni Ca.3, e tre bombardieri notturni: il Brandenburg delle compagnie G e i bimotori AEG G.IV, tedesco, e Gotha G.IV, comprato dagli austro-ungarici. In più il Voisin col silenziatore, che di notte porta gli informatori oltre il Piave.
+- **Ventotto aerei**: i caccia Nieuport 11, Nieuport 27, Hanriot HD.1, SPAD VII, SPAD XIII, Sopwith Camel, Albatros D.III (Oef.) serie 153, Albatros D.V, Aviatik (Berg) D.I serie 138, Phönix D.I serie 128 e D.II serie 222, i biposto SAML S.2, Hansa-Brandenburg C.I serie 169, UFAG C.I serie 161, Phönix C.I serie 121, Pomilio PE, SIA 7B, SAVOIA-Pomilio SP.3, R.E.8, Bristol F.2b e DFW C.V, il ricognitore veloce Ansaldo SVA 5, il trimotore da bombardamento Caproni Ca.3, e tre bombardieri notturni: il Brandenburg delle compagnie G e i bimotori AEG G.IV, tedesco, e Gotha G.IV, comprato dagli austro-ungarici. In più il Voisin col silenziatore, che di notte porta gli informatori oltre il Piave, e il Macchi M.5, l'idrocaccia della Marina.
 - **Il Brandenburg notturno**: vernice scura, tagliafiamma, due fari d'atterraggio sotto l'ala (F5), fino a 240 kg di bombe. Vola solo al buio.
 - **L'Albatros D.V trema prima di rompersi**: due mitragliatrici, mano pesante, e un'ala di sotto con un longherone solo. Dai 290 all'ora vibra, e oltre i 330 bastano pochi secondi. È il caccia delle tre squadriglie tedesche scese per Caporetto; si vola fino al 24 marzo 1918.
 - **Il DFW C.V gratta la terra**: è il biposto tedesco, grande e docile. In mezzo alle ruote ha un freno ad artiglio, e la corsa d'atterraggio si dimezza.
@@ -55,6 +55,7 @@ sudo apt install ./ali-di-rame_2.13.0_amd64.deb
 - **Il Phönix D.II è più svelto e più fragile**: cinquanta chili in meno, alettoni e coda nuovi. Fino a luglio 1918 il castello del motore geme quando si tira; fino a metà agosto le estremità dell'ala si ripiegano. Poi arrivano i rinforzi, e il motore da 230 cavalli.
 - **Il Nieuport 11 è già vecchio**: ottanta cavalli, un'ala e mezza, una Lewis sopra la testa. Finito il tamburo, il pilota ribalta l'arma e lo cambia a mano, in volo diritto. In picchiata l'ala piccola vibra, e chi insiste la perde.
 - **L'AEG G.IV vola di notte**: tre uomini, due motori, trecento chili di bombe. È il bombardiere tedesco dell'inverno fra il 1917 e il 1918. Si passa dal volante alla torretta di prua e a quella di poppa, che spara anche sotto la coda. Se un motore si ferma la rotta si tiene ancora, ma solo tenendo la velocità.
+- **Il Macchi M.5 parte dall'acqua**: uno scafo di legno, il motore in alto che spinge, due armi libere dall'elica. A Sant'Andrea, nella laguna di Venezia, i marinai mettono in moto coi piedi nell'acqua; poi si corre sul gradino, si tira e ci si stacca. Si torna ammarando: troppo forte, e lo scafo si apre e imbarca acqua. In carriera ci si presenta alla 260ª o alla 261ª, coi gradi della Marina.
 - **Il Voisin degli informatori**: vecchio, lento, con quattro ruote. Si sale a scarico libero e di là dalle linee si inserisce il silenziatore: quasi nessuno sente più niente, ma il tubo diventa rosso, e a tutto gas si sfonda.
 - **Il Gotha G.IV delle Flik di Aviano**: ventiquattro metri d'ali, due Hiero che spingono, tre uomini. Dalla galleria aperta nella pancia il mitragliere spara anche sotto la coda, dove gli altri non vedono. Era un aereo difettoso, e lo è anche qui: vibra, sale piano, e senza bombe la coda si fa pesante.
 - **Il Bristol F.2b attacca**: ha due posti, ma si vola come un caccia. Il pilota spara con la Vickers di prua, l'osservatore gli guarda le spalle con la Lewis. È l'aereo del 139 Squadron, a Villaverla: va a caccia in sezione, fa la scorta, fotografa e porta bombe. Se lo guida il computer e qualcuno lo attacca, si volta e combatte.
@@ -90,7 +91,7 @@ sudo apt install ./ali-di-rame_2.13.0_amd64.deb
 - **I monti sono veri**: Montello, Grappa, Altopiano e Valsugana hanno le altezze misurate dal radar della NASA, un punto ogni cento metri. Ci si passa dietro per non farsi vedere, ci si schianta contro, ci si atterra in mezzo. Gli altri piloti lo sanno, e girano fra le pareti.
 - **L'Altopiano è aperto**: ci volano sei reparti alleati e tre austro-ungarici, anche in carriera.
 - **Ci sono i tedeschi**: sedici reparti, dal novembre 1917 al marzo 1918, coi piloti che le fonti nominano e le insegne che descrivono.
-- **Il fronte va avanti da solo**: 82 reparti hanno ordini propri ogni giorno, dal 10 novembre 1917 al 4 novembre 1918; in un anno ci passano circa 1.900 persone. Chi passa vicino a voi lo incontrate, con chi era davvero a bordo.
+- **Il fronte va avanti da solo**: 84 reparti hanno ordini propri ogni giorno, dal 10 novembre 1917 al 4 novembre 1918; in un anno ci passano circa 1.900 persone. Chi passa vicino a voi lo incontrate, con chi era davvero a bordo.
 - **L'albo** (F4): tutti i piloti, alleati e nemici, con vittorie, voli, ore, ferite, carattere e foglio matricolare. I numeri si contano da quello che succede.
 - **Una classifica sola**: italiani, britannici e austro-ungarici in fila per vittorie, palloni, ore, voli, lastre, tiri diretti o bombe. Si vede chi è in aria in questo momento, chi è salito e chi è sceso in sette giorni, chi è caduto e viene passato, e fra quanto, di questo passo, uno raggiunge l'altro. Chi va in testa finisce in cronaca; in carriera ci siete anche voi.
 
@@ -107,7 +108,7 @@ sudo apt install ./ali-di-rame_2.13.0_amd64.deb
 
   ![Un compagno indica col braccio teso dove sono i nemici](docs/immagini/gesto_indica.png)
 - **L'aereo personale**: emblema, colore, fascia e muso, per chi ha cinque vittorie o una pattuglia. Il segno compare anche in volo.
-- **131 obiettivi**, ognuno con la sua icona in pixel art e l'avviso in gioco.
+- **132 obiettivi**, ognuno con la sua icona in pixel art e l'avviso in gioco.
 - **I duelli** (F3): quattordici scontri veri del 1917 e 1918, dai tre palloni di Ancillotto all'ultimo volo di Baracca, da rivolare dal posto di quasi tutti quelli che c'erano, da una parte e dall'altra. Ogni pagina dice che cosa viene dalle fonti e che cosa è stimato; com'era andata si legge dopo.
 - **La sfida libera**: si sceglie un pilota vero, il giorno, la quota, i gregari e chi comincia in vantaggio. Lo si incontra solo quando era al fronte, con l'aereo che volava.
 - **Ognuno combatte a modo suo**: Scaroni spara solo da vicino, Baracca aspetta in quota e scende, Barker viene dal sole. Baracca, Ruffo, Brumowski, Linke-Crawford e altri hanno i loro segni dipinti sull'aereo, anche nel fronte vivo.
@@ -148,7 +149,7 @@ sudo apt install ./ali-di-rame_2.13.0_amd64.deb
 **Sul tavolo**
 - **Le lastre sul tavolo**: tornati a casa si guardano a una a una con la lente, si contano le piazzole e si monta il mosaico. Il comando sa solo quello che si legge lì sopra.
 - **Rapporto di volo**: replay sulla carta del Piave, telemetrie, riquadri sui fatti notevoli e una cartolina per ciascuno.
-- **Enciclopedia** (F1): 157 voci con figure girate dal motore del gioco, dati e fonti. Ci sono anche 24 immagini d'archivio, quasi tutte degli anni di guerra, stampate in seppia nella tavolozza del gioco: si ingrandiscono, si avvicinano e portano il credito sul margine.
+- **Enciclopedia** (F1): 159 voci con figure girate dal motore del gioco, dati e fonti. Ci sono anche 24 immagini d'archivio, quasi tutte degli anni di guerra, stampate in seppia nella tavolozza del gioco: si ingrandiscono, si avvicinano e portano il credito sul margine.
 - **Editor di missioni** (F7, dalla scrivania): sulla carta del Piave si posano voli, batterie, ponti, palloni e depositi, si scrivono scopi ed eventi, si prova in volo e si torna alla carta. Ogni missione è un file che si salva, si esporta e si importa anche trascinandolo. Più missioni si legano in una campagna, con strade diverse se si riesce o si fallisce. Quattordici vengono col gioco: quattro formano la campagna «Solstizio», sei la campagna «Vittorio Veneto». La guida è in [data/missioni/GUIDA.md](data/missioni/GUIDA.md).
 - **Joystick e gamepad** (F2): 35 profili per joystick, manette, pedaliere e gamepad, fra cui il Thrustmaster TCA Sidestick Airbus Edition col suo quadrante; e poi Logitech, Saitek, VKB, VIRPIL, WinWing, Turtle Beach, CH. Se ne fanno di propri, con un nome: si copiano, si importano, si esportano, e una guida assegna i comandi uno alla volta. Ogni asse si calibra e si ritocca.
 - **Impostazioni** (F10, da ogni pagina e in volo): schermo, suono, comandi, tastiera, gioco, interfaccia. Ogni voce ha la sua spiegazione e una figura che mostra che cosa cambia. Vale subito, si salva da sé e con R torna di serie.
@@ -185,6 +186,8 @@ sudo apt install ./ali-di-rame_2.13.0_amd64.deb
 | ![](docs/immagini/aviatik_d1.png) Aviatik (Berg) D.I | ![](docs/immagini/cabina_aviatik.png) Il volantino, le finestrelle, le armi arretrate dell'estate 1918 |
 | ![](docs/immagini/aviatik_centine.png) Una richiamata di troppo, nel giugno 1918 | ![](docs/immagini/aviatik_muso.png) Il radiatore nel muso e i cilindri scoperti |
 | ![](docs/immagini/bersaglieri_ciclisti.png) I bersaglieri ciclisti, con la Bianchi pieghevole | ![](docs/immagini/motomitragliatrice.png) La motomitragliatrice, dalla fotografia del Museo Frera |
+| ![](docs/immagini/macchi_m5.png) Il Macchi M.5 plana sul gradino davanti a Sant'Andrea | ![](docs/immagini/cabina_macchi_m5.png) Il suo abitacolo; il posto degli strumenti è una stima |
+| ![](docs/immagini/sant_andrea.png) La base della Marina, sull'isola di Sant'Andrea | ![](docs/immagini/macchi_m5_scivolo.png) L'M.7101 della 260ª sul carrello, davanti allo scivolo |
 | ![](docs/immagini/voisin.png) Il V.1309, con la navicella di metallo e le quattro ruote | ![](docs/immagini/cabina_voisin.png) L'abitacolo del Voisin; a destra, rossa, la maniglia del silenziatore |
 | ![](docs/immagini/gotha.png) Lo 08.11 della Flik 101/G, primavera 1918 | ![](docs/immagini/cabina_gotha.png) L'abitacolo del Gotha, dalla fotografia di un esemplare tedesco |
 | ![](docs/immagini/aeg.png) L'AEG G.IV del gruppo 4, inverno 1918 | ![](docs/immagini/cabina_aeg.png) Il suo abitacolo, da una fotografia del 1918 |
@@ -278,7 +281,7 @@ Il suono si controlla anche con gli occhi: tempo da sinistra a destra, frequenza
 
 ## Compilare
 
-I salvataggi (segni sul campo, diario del fronte, comandi) stanno nella cartella dei dati dell'utente, in `melchior/ali-di-rame`. Il gioco si chiamava provvisoriamente KOTS: se c'è la vecchia cartella `melchior/kots`, al primo avvio il suo contenuto viene copiato nella nuova, e la vecchia resta dov'è.
+I salvataggi (segni sul campo, diario del fronte, comandi) stanno nella cartella dei dati dell'utente, in `melchior/ali-di-rame`. Il gioco si chiamava provvisoriamente KOTS: se c'è la vecchia cartella `melchior/kots`, al primo avvio il suo contenuto viene copiato nella nuova, e la vecchia resta dov'è. Una campagna cominciata su Windows si può portare su Linux e viceversa, ma dal seme vengono giorni diversi: i due compilatori tirano i dadi in ordine diverso. Conviene finirla dov'è cominciata.
 
 Servono un compilatore C++20, CMake 3.25, Ninja e SDL3 3.2 o più recente. Su Debian 13:
 
@@ -456,7 +459,7 @@ engine/build/ali-di-rame --rapporto volo.volo
 | `engine/strumenti/enciclopedia/foto.py <originali> <cartella>` | dalle foto d'archivio alle stampe del libro, coi crediti (vuole Pillow) |
 | `engine/strumenti/enciclopedia/riprendi.py` | il contrario: dalle pagine corrette ai testi `.voci` |
 | `tools/suoni.py <spari> <colpi> data/suoni` | dalle riprese originali ai campioni del gioco (vuole numpy, scipy) |
-| `build/prove` | 629 prove automatiche (`engine/prove.sh`) |
+| `build/prove` | 638 prove automatiche (`engine/prove.sh`) |
 
 ## Quanto è vero
 
@@ -472,7 +475,7 @@ I dati stanno in `data/`, in file TOML che si leggono e si cambiano. Ogni valore
 
 ## Che cosa manca
 
-- **Reparti** francesi e della marina. Dei tedeschi manca la carriera.
+- **Reparti** francesi, idrovolanti austro-ungarici e mare aperto. Dei tedeschi manca la carriera.
 - **Rilievo**: un punto ogni cento metri, contato dalla pianura vicina e non dal mare; le creste più strette sono smussate. Il vento non segue le valli, e non ci sono teleferiche.
 - **Aviatik**: strumenti e scarico sono ricostruiti per analogia; mancano le serie 238 e 338.
 - **SPAD VII**: chi attacca dall'alto è al sicuro, ma conclude di rado. La data italiana del motore da 180 cavalli è una stima.

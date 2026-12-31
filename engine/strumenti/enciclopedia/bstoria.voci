@@ -228,8 +228,8 @@ L'unità è la Fliegerkompanie, Flik in breve. Dal 1917 una lettera dopo il nume
 Erano poche e piccole. Una compagnia da caccia doveva avere diciotto aerei e non li ebbe mai; raramente aveva più di otto piloti.
 
 @@ fronte_vivo | L'albo e il fronte che va avanti | LA GUERRA DEGLI ALTRI, OGNI GIORNO | Storia | 85
-D: Reparti seguiti giorno per giorno | 82 | F
-D: Persone nominate dalle fonti | 97 piloti, più i comandanti | F
+D: Reparti seguiti giorno per giorno | 84 | F
+D: Persone nominate dalle fonti | 100 piloti, più i comandanti | F
 D: Persone in un anno di guerra | circa 1.900 | C
 D: Primo e ultimo giorno | 10 novembre 1917, 4 novembre 1918 | F
 D: Si entra in scena a | 7,6 km da chi vola | S
@@ -253,7 +253,7 @@ Sette tratti fanno di ognuno un pilota diverso: mira, mano, coraggio, prudenza, 
 Di serie è aperto: al 10 novembre 1917 c'è chi c'era davvero, poi decide questa guerra. Con F5, dall'albo aperto sulla scrivania, chi è nei libri segue invece il destino che ebbe.
 Vale anche per la linea: in giugno e in ottobre si muove, e a destino aperto non è detto che si muova come allora.
 # Che cosa manca
-Le squadriglie francesi e gli idrovolanti della marina non ci sono ancora. E molti voli stanno nell'albo ma non nel cielo, perché il loro aereo non ha ancora un modello.
+Le squadriglie francesi e gli idrovolanti austro-ungarici non ci sono ancora. Della Marina ci sono la 260ª e la 261ª, nelle campagne cominciate dalla versione 2.14 in poi. E molti voli stanno nell'albo ma non nel cielo, perché il loro aereo non ha ancora un modello.
 
 @@ informatori | Gli informatori | CHI STAVA DI LÀ | Storia | 52
 D: De Carlo e Bottecchia, atterrati ad Aviano | notte del 31 maggio 1918 | F
@@ -449,3 +449,25 @@ Di alcuni reparti si conosce il numero e poco altro. Nel gioco le Abteilungen 14
 # Nel simulatore
 Volano, combattono e contano nell'albo dal primo giorno fino a marzo. I bombardieri AEG del gruppo 4 escono quasi solo di notte.
 
+@@ idrovolanti | Gli idrocaccia di Venezia | 260ª E 261ª SQUADRIGLIA | Storia | 82
+D: 260ª, dal novembre 1917 | 8 piloti; alla fine 10 M.5 | F
+D: 261ª, dal dicembre 1917 | 5 piloti; alla fine 9, e 10 M.5 | F
+D: Federico Martinengo | 5 vittorie, 260ª | F
+D: Orazio Pierozzi | 7 vittorie | F
+D: Umberto Calvello | 5 vittorie, 260ª | F
+V: campo | Sant'Andrea | linea | L'isola di Sant'Andrea. Che cosa ci stava è noto, dove stava no.
+V: aereo | macchi_m5 | fianco | Il Macchi col 7. Sullo scafo di Bologna, col 7, era dipinta una testa di gatto.
+V: tempo |  | 1 nov. 1917: nasce la 260ª ¦ 24 feb. 1918: Parodi, colpito, ammara e torna ¦ 4 mag.: cinque Macchi contro Banfield ¦ 14 mag.: due idrovolanti davanti a Pola ¦ 22 mag.: un Phönix a ovest di Rovigno ¦ 21 ago.: scorta alla squadriglia navale su Pola ¦ 3 nov.: Trieste | Un anno in Adriatico.
+V: carta | 45.43 12.38 | 60 | Venezia, la laguna e la foce del Piave.
+R: macchi_m5 reparti fronte_vivo carriera assi_italiani assi_austroungarici
+F: mar260 mar261 marassi doss
+# 
+Due squadriglie della Marina, sulla stessa isola della laguna. Scortavano i ricognitori e i bombardieri sull'Adriatico, inseguivano gli idrovolanti nemici, e nei giorni di Vittorio Veneto attaccarono a terra per l'esercito.
+# Il 4 maggio 1918
+Martinengo, Calvello, Rivieri, Jannello e Pagliacci incontrarono davanti a Trieste la formazione di Gottfried von Banfield. Tre idrocaccia austro-ungarici furono abbattuti. Banfield si salvò.
+# Chi ammara, torna
+Il 24 febbraio 1918 un Albatros colpì Giorgio Parodi. Scese sull'acqua, dalla parte italiana, e tornò. Il 21 agosto l'americano Hammann, su un aereo uguale, si posò davanti a Pola a raccogliere un compagno abbattuto, e lo riportò a casa.
+# I gradi
+In Marina gli stessi scalini hanno altri nomi: il sottotenente è un guardiamarina, il tenente un sottotenente di vascello, il capitano un tenente di vascello. In carriera si comincia così.
+# Che cosa manca
+Gli idrovolanti nemici e il mare aperto. Qui i Macchi lavorano sulla laguna, sulla foce e sul basso Piave.

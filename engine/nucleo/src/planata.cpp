@@ -9,14 +9,14 @@
 namespace kots {
 
 // Quanto vale un campo, preso per quel verso: niente viti, niente alberi in mezzo né davanti, il vento in faccia, e a casa propria
-static double vale(Scena& s, V3 p, V3 av, double mezzo, bool noi, V3 w) {
+static double vale(Scena& s, V3 p, V3 av, double mezzo, bool noi, V3 w, bool idro) {
     const auto& te = Teatro::piave();
     const V3 si{-av.y, av.x, 0};
     double n = (s.linea.nostra(p.x, p.y) == noi ? 7.0 : 0.0) - 0.45 * punto(w, av) - 0.25 * std::abs(punto(w, si));
     for (double u : {-0.95, -0.5, 0.0, 0.5, 0.95}) {
         const V3 q = p + av * (u * mezzo);
         const Terreno t = te.terreno(q.x, q.y);
-        n -= t == Terreno::acqua ? 30 : t == Terreno::vigneto ? 3.0 : t == Terreno::trincee ? 4.0 : t == Terreno::arato ? 0.25 : 0.0;
+        n -= t == Terreno::acqua ? (idro ? -3.0 : 30.0) : idro ? 7.0 : t == Terreno::vigneto ? 3.0 : t == Terreno::trincee ? 4.0 : t == Terreno::arato ? 0.25 : 0.0;
     }
     if (s.carta) {                  // i pendii: di traverso ci si ribalta, in discesa non ci si ferma, e la discesa d'arrivo non deve passare dentro un colle
         const double q0 = s.terra(p), su = s.terra(p + av * mezzo) - s.terra(p - av * mezzo), lato = s.terra(p + si * 14.0) - s.terra(p - si * 14.0);
@@ -69,7 +69,7 @@ Comandi Automatico::plana(const Velivolo& v, Scena& s, const Base* base, bool sp
         auto prova = [&](V3 dove, V3 dir, double m, double in_piu) {
             const V3 via = dove - dir * (m + 200) - V3{v.pos.x, v.pos.y, 0};
             const double serve = (std::hypot(via.x, via.y) + 260) / (f.rende * std::max(30.0, s.carta ? v.pos.z - s.terra(dove) - v.sulle_ruote() : h));
-            const double voto = vale(s, dove, dir, m, noi, w) + in_piu - 60 * std::max(0.0, serve - 0.74);
+            const double voto = vale(s, dove, dir, m, noi, w, v.scheda().idro()) + in_piu - 60 * std::max(0.0, serve - 0.74);
             if (voto > f.voto + (f.voto > -1e8 ? 1.5 : 0.0)) f.voto = voto, f.p = dove, f.av = dir, f.mezzo = m;
         };
         if (n % 30 == 0 && base) { const V3 d{std::cos(base->prua()), std::sin(base->prua()), 0}; prova(base->t() + d * 125, d, 150, 12); }      // il campo, se ci si arriva
