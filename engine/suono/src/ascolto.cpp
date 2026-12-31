@@ -171,7 +171,7 @@ void Ascolto::motore(const Velivolo& v, Memoria& m, int n) {
     VoceMotore w;
     w.chi = v.numero + 100000 * n, w.specie = e.rotativo ? VoceMotore::Specie::rotativo : VoceMotore::Specie::linea, w.cilindri = static_cast<int>(std::min<std::size_t>(12, e.cilindri.size()));
     w.giri = F(p.giri * doppler), w.nominali = F(e.giri0), w.forza = p.forza, w.mancanza = p.mancanza;
-    w.scarico = F(libero(v.scheda().motore.cavalli) / r * (casa ? RIPARO : 1.0) * (v.scheda().motore.a_v && e.acqua0 > 0 ? 0.62 : 1.0));      // lo SPAD ha due tubi lunghi fin dietro il pilota (l'R.E.8 due camini corti): chi lo vola oggi lo trova silenzioso [T1; il numero è S]
+    w.scarico = F(libero(v.scheda().motore.cavalli) / r * (casa ? RIPARO : 1.0) * (v.scheda().motore.a_v && e.acqua0 > 0 ? 0.62 : 1.0) * (v.silenziato && !v.silenziatore_sfondato ? v.scheda().silenziatore.sente : 1.0));      // lo SPAD ha due tubi lunghi fin dietro il pilota (l'R.E.8 due camini corti): chi lo vola oggi lo trova silenzioso [T1; il numero è S]
     if (w.scarico < SENTE) return;
     for (std::size_t i = 0; i < S(w.cilindri); ++i) w.canna[i] = e.cilindri[i] ? F(e.salute[i]) : 0.0f;
     w.batte = F(std::clamp(1.3 * (e.usura - 0.15), 0.0, 1.0) * std::min(1.0, p.giri / e.giri0 * 1.5)), w.biella = e.biella && p.giri > 3;

@@ -104,7 +104,7 @@ void Velivolo::contatto(double dt, Ambiente& a) {
                 forza -= piano * std::clamp(4.0e4 * punto(m - ancora_[w_], piano) + 2.5e3 * va_, -0.95 * N, 0.95 * N);
             } else ancorata_[w_] = false;
             if (k.artiglio > 0 && !tacchi && s.tipo != Terreno::acqua && comandi.manetta < 0.12 && comandi.beccheggio > 0.35 && pilota.vivo)      // la leva dell'artiglio: la tira il pilota, a motore giù e barra alla pancia, quando la coda è già a terra
-                if (V3 su = q.ruota({1, 0, 0}); punto(su, s.normale) > 0.06) forza -= piano * (k.artiglio * N * va_ / std::max(1.0, std::abs(va_)));
+                if (V3 su = q.ruota({1, 0, 0}); scheda_->voisin() ? p.porta > 0.4 && va_ > 0 : punto(su, s.normale) > 0.06) forza -= piano * (k.artiglio * N * va_ / std::max(1.0, std::abs(va_)));
             // affondare: un solco ferma la ruota e fa cappottare
             forza -= piano * (at.affonda * 1.2 * N * liscio(1, 12, std::abs(va_)) * (va_ > 0 ? 1 : -1));
         } else if (p.tipo == Tipo::pattino && !sciolto(p)) {   // frassino e gomma: cede, scava, tiene dritta la coda

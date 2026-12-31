@@ -1,5 +1,5 @@
 titolo = "Isotta-Fraschini V.4B"
-occhiello = "SEI CILINDRI IN LINEA, TRE PER AEREO"
+occhiello = "SEI CILINDRI IN LINEA, TRE SUL CAPRONI"
 capitolo = "Motori"
 ordine = 45
 dati = [
@@ -15,8 +15,9 @@ viste = [
   { tipo = "aereo", che = "caproni_ca3", come = "motore", testo = "Il motore di sinistra in testa alla sua trave, col radiatore ritto dietro i cilindri." },
   { tipo = "aereo", che = "caproni_ca3", come = "moto", testo = "Tre motori al minimo, poi su di giri. Non girano mai proprio uguali: Invio per sentirli battere." },
   { tipo = "danno", che = "caproni_ca3", come = "acqua", testo = "Un radiatore forato: quel motore ha pochi minuti, gli altri due no." },
+  { tipo = "aereo", che = "voisin_sit", come = "motore", testo = "Uno solo, sul Voisin, col silenziatore di fianco." },
 ]
-vedi = ["caproni_ca3", "liquidi", "elica", "avieri"]
+vedi = ["caproni_ca3", "voisin_sit", "liquidi", "elica", "avieri"]
 fonti = [
   "Their Flying Machines, Caproni Ca.1-Ca.3: flyingmachines.ru/Site2/Crafts/Craft25517.htm",
   "Dossier del progetto, docs/ricerca",
@@ -27,6 +28,8 @@ fonti = [
 titolo = ""
 testo = """
 Isotta-Fraschini di Milano faceva automobili di lusso prima della guerra, e motori d'aviazione durante. Il V.4B da sei cilindri è quello che portò in aria i Caproni da 450 cavalli.
+
+Uno solo, dietro, spingeva alcuni dei Voisin costruiti a Torino.
 """
 
 [[sezioni]]

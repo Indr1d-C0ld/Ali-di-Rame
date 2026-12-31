@@ -34,7 +34,7 @@
 | Piccioni per un informatore | tre ceste vicino a una lanterna | primi piccioni il 14 giugno 1918 [F, ivi] |
 | Lancio di manifestini | pacchi che si aprono, fogli che vanno col vento | circa 60 milioni di fogli dal 15 maggio al 1° novembre 1918, con tutti i mezzi [F A51] |
 
-- Gli aerei veri erano un Voisin col silenziatore e un SP.4. Non ci sono ancora: fa le loro veci il SAML, e l'enciclopedia lo dice.
+- Gli aerei veri erano un Voisin col silenziatore e un SP.4. Il Voisin c'è dalla 2.13 ([dossier 62](62_voisin.md)); per l'SP.4 fa le veci il SAML, e l'enciclopedia lo dice.
 - La botola può incepparsi: a Tandura si aprì al secondo strappo [F]. Qui succede una volta su due [S].
 - Di informatori austro-ungarici portati in aereo dietro le linee italiane non ho trovato notizie: chi vola con loro non riceve queste missioni, solo i manifestini.
 - La carta austro-ungarica: un giornale neozelandese del 29 giugno 1918 parla di fogli lasciati da aviatori, tirati coi mortai o lasciati fra le linee [F66, letto solo nell'estratto della ricerca].
@@ -71,7 +71,7 @@ Dal foro nel pavimento il filo mostra il punto di caduta col vento di quel momen
 
 ## 9. Che cosa manca
 
-- Il Voisin, l'SP.4 e gli altri aerei del dossier 10.
+- L'SP.4 e gli altri aerei del dossier 10.
 - Il bombardamento notturno c'è, con i biposto ([dossier 13](13_osservatore_lastre_retrovie.md), §5); mancano i bombardieri veri.
 - Misure dei proiettori del fronte italiano.
 

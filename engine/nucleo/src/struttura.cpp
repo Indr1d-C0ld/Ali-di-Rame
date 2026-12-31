@@ -414,6 +414,8 @@ void Velivolo::tara() {
             if (p.tipo == Tipo::asse) p.giunto.f = picco * 0.80 * (scheda_->larga() ? 0.62 : 1.0), p.giunto.m = picco * 0.62 * (scheda_->larga() ? 0.62 : 1.0);   // due assi: un poco più di metà per uno
         if (scheda_->larga())
             for (int i : id.gamba) parti[S(i)].giunto.f = picco * 0.70, parti[S(i)].giunto.m = picco * 0.80;
+        if (scheda_->voisin())      // davanti è lo stesso ferro che c'è dietro, e la prua è fatta per reggerlo [S]
+            for (auto& p : parti) if (p.tipo == Tipo::gamba && p.cg.x > 1) { auto& c_ = parti[S(p.genitore)].giunto; p.giunto.f = picco * 0.55, p.giunto.m = picco * 0.62, c_.f = std::max(c_.f, picco * 1.3), c_.m = std::max(c_.m, picco * 1.3); }
         if (scheda_->travi.traliccio || scheda_->bimotore())      // le gambe pendono dall'ala bassa: il tratto fra le travi è fatto per reggerle tutte e due, e a rompersi è il carrello
             for (int i : id.gamba) { auto& c_ = parti[S(parti[S(i)].genitore)].giunto; c_.f = std::max(c_.f, picco * 2.6), c_.m = std::max(c_.m, picco * 2.6); }
     }

@@ -16,6 +16,7 @@ double si_sente(const Velivolo& v) {
         const double k = std::min(1.2, v.motore_n(n).giri / std::max(1.0, v.motore_n(n).giri0));
         forte = std::max(forte, k * k), quanti += k > 0.3;
     }
+    if (v.silenziato && !v.silenziatore_sfondato) forte *= v.scheda().silenziatore.sente;
     return 5200 * forte * (0.35 + 0.65 * v.comandi.manetta) * (1 + 0.20 * std::max(0, quanti - 1));      // tre motori non si sentono tre volte più lontano: l'aria si mangia il resto [S]
 }
 

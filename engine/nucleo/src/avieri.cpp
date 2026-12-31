@@ -16,7 +16,8 @@ void posa_a_terra(Velivolo& v, V3 dove, double prua, double quota) {
         if (p.tipo == Tipo::pattino) xp = p.cg.x - p.semi.x * 0.5, zp = p.cg.z - p.semi.z;
         if (p.tipo == Tipo::ruota && p.cg.x < s.carrello.x + 1.0) xr = p.cg.x, zr = p.cg.z - p.semi.x;      // quelle che portano, non il ruotino davanti
     }
-    const double b = std::atan2(zp - zr, xr - xp);
+    if (s.voisin()) xp = s.carrello.x_prua, zp = s.carrello.z_prua - s.carrello.raggio_prua;      // quattro ruote: sta in piano, posato anche su quelle di prua
+    const double b = s.voisin() ? std::atan2(zr - zp, xp - xr) : std::atan2(zp - zr, xr - xp);
     v.q = Quat::assetto(prua, b, 0), v.vel = {}, v.w = {};
     v.pos = {dove.x, dove.y, 0};
     const V3 a = v.in_mondo({xr, 0, zr}), c = v.in_mondo({xp, 0, zp});

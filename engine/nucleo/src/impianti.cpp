@@ -78,6 +78,14 @@ void Velivolo::impianti(double dt, Ambiente& a) {
         const double vuole = liscio(0.40, 0.56, motore.calore);
         if (std::abs(vuole - persiana) > 0.10 || vuole == 0 || vuole == 1) persiana += std::clamp(vuole - persiana, -0.20 * dt, 0.20 * dt);
     }
+    if (scheda_->silenziatore.c_e && id.motore >= 0) {      // il tubo si arroventa sempre un poco; inserito il silenziatore, a tutto gas arriva a sfondarsi, e al minimo si raffredda
+        const auto& s = scheda_->silenziatore;
+        const double spinge = motore.giri > 20 ? std::pow(std::clamp(motore.giri / motore.giri0, 0.0, 1.1), 3) * (0.35 + 0.65 * comandi.manetta) : 0.0;
+        const double vuole = spinge * (silenziato && !silenziatore_sfondato ? 1.6 : 0.42);
+        silenziatore_caldo += (vuole - silenziatore_caldo) * std::min(1.0, dt / (s.brucia_s * (vuole > silenziatore_caldo ? 1.02 : 0.5)));      // a tutto gas arriva a uno in «brucia_s» secondi [C]
+        if (silenziato && !silenziatore_a_mano && sveglio && silenziatore_caldo > 0.92) silenziato = false;      // chi pilota lo vede rosso, e molla la maniglia
+        if (silenziatore_caldo >= 1 && silenziato && !silenziatore_sfondato) silenziatore_sfondato = true, scrivi("il silenziatore, rovente, si sfonda: adesso ci sentono tutti", Evento::Peso::grave);
+    }
     if (scheda_->miscela.c_e && !manettino_a_mano && sveglio && motore.giri > 60) {      // a orecchio: la leva fine torna indietro di un dito, finché il motore gira tondo
         const double vuole = manettino_giusto();
         if (std::abs(vuole - manettino) > 0.02) manettino += std::clamp(vuole - manettino, -0.12 * dt, 0.12 * dt);

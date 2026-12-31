@@ -1,6 +1,6 @@
 # Per cominciare
 
-**Ali di Rame** è un simulatore di volo sul fronte italiano, dal novembre 1917 al novembre 1918. Si volano ventisei aerei, da soli o in pattuglia, dentro una guerra che va avanti anche quando non ci siete.
+**Ali di Rame** è un simulatore di volo sul fronte italiano, dal novembre 1917 al novembre 1918. Si volano ventisette aerei, da soli o in pattuglia, dentro una guerra che va avanti anche quando non ci siete.
 
 Ogni aereo è fatto di pezzi. Lo stesso pezzo pesa, porta, si colpisce, brucia e si stacca. Per questo un danno non toglie punti: cambia il modo in cui l'aereo vola.
 
@@ -259,7 +259,7 @@ Senza una ruota, tenete su quell'ala finché c'è velocità. Senza carrello la p
 
 ![Il serbatoio scoppia in volo, e i rottami dopo l'urto](scoppio.png,schianto.png)
 
-# I ventisei aerei
+# I ventisette aerei
 
 I numeri delle schede sono quelli da cui parte il gioco, e vengono dai suoi file di dati. Velocità e salita storiche hanno una fonte; molti limiti di rottura sono stime. I commenti in `data/aerei/` dicono quali.
 
@@ -384,6 +384,11 @@ Il bombardiere del gruppo 4 tedesco, dall'8 dicembre 1917 al 25 marzo 1918. Tre 
 **In atterraggio il comando di quota è nervoso**: correzioni piccole e per tempo, il prato arriva a centoventi all'ora. I due fari stanno nel muso.
 Con un motore fermo tenete **centoquindici all'ora**, piede dalla parte del motore buono e quell'ala appena bassa. Si scende adagio; chi rallenta per restare in quota si avvita. `Y` comanda una manetta alla volta.
 Il mitragliere di poppa copre anche sotto la coda; a prua sta il comandante, che sgancia. Porta sei mine da 50 chili, oppure bombe più piccole o tre da 100.
+
+@aereo voisin_sit
+Il più lento di tutti, e l'unico fatto per non farsi sentire. Vola dal 15 maggio 1918, **di notte**, e porta di là informatori e piccioni.
+**Il silenziatore**: `F6` lo inserisce, `F7` libera lo scarico; se non ci badate, ci bada il pilota. Salite a scarico libero e inseritelo oltre il fronte. Toglie forza e si arroventa: poco gas, o si sfonda.
+Ha quattro ruote: posatelo piatto, con un po' di velocità in mano. L'informatore spinge giù la coda e lo volta. Spara solo in avanti: alle spalle non c'è difesa.
 
 @aereo gotha_g4
 Il bimotore delle Flik di Aviano, da aprile al 23 settembre 1918. Tre uomini; si vola con la 103/G, dalla Comina, **di notte**.
@@ -653,7 +658,7 @@ Sono quelli di serie. Restano fissi `Esc`, `Invio`, le cifre, `F1`, `F2`, `F4`, 
 | `C` | dal posto dietro: dall'arma al foro nel pavimento |
 | `Y` | sui plurimotori una manetta alla volta; dal posto dietro il moschetto |
 | `F5` | luci d'atterraggio |
-| `F6` `F7` | SPAD, Bristol, AEG e Gotha: persiane; Camel: miscela |
+| `F6` `F7` | SPAD, Bristol, AEG e Gotha: persiane; Camel: miscela; Voisin: silenziatore |
 | `F8` due volte | SPAD: via il serbatoio principale |
 | `Backspace` due volte | ci si lancia, dove c'è il paracadute |
 | `U` | lampada sugli strumenti |
@@ -683,7 +688,7 @@ Alcune cose che conviene sapere:
 
 - **Le altezze sono vere**, un punto ogni cento metri, ma contate dalla pianura vicina e non dal mare. Il vento non segue ancora le valli.
 - **I tedeschi** ci sono dal novembre 1917 al marzo 1918: si volano nelle sortite libere e nei duelli, non in carriera.
-- **Non ci sono tutti gli aerei.** Mancano per esempio i Voisin e gli idrovolanti.
+- **Non ci sono tutti gli aerei.** Mancano per esempio gli SP.4 e gli idrovolanti.
 - **La carriera** usa gradi e medaglie documentati; quanto merito serva per averli è una stima. Lo stesso vale per i tempi dell'officina.
 - **Le tavole degli strumenti** di alcuni aerei austro-ungarici sono ricostruite per analogia, dove non abbiamo trovato fotografie.
 - **Missioni e piccoli episodi** delle due campagne sono inventati; date e fatti generali no.

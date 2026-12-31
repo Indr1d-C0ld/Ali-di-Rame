@@ -1,0 +1,62 @@
+titolo = "Voisin (SIT)"
+occhiello = "L'AEREO DEGLI INFORMATORI"
+capitolo = "Aerei"
+ordine = 34
+scheda = "aerei/voisin_sit"
+dati = [
+  ["Lunghezza e ali", "9,50 m, 53,6 m²", "F"],
+  ["Col silenziatore", "da 800 metri quasi non si sentiva", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "voisin_sit", come = "campo", testo = "Il V.1309 della 25ª Squadriglia: navicella di metallo, scritte nere. Così è in una fotografia; i colori della tela e del timone sono una stima." },
+  { tipo = "aereo", che = "voisin_sit", come = "volo", testo = "In volo. Le due travi si chiudono a V sul timone." },
+  { tipo = "aereo", che = "voisin_sit", come = "muso", testo = "Quattro ruote, ognuna con la sua molla, e un faro sul muso. Sotto, le bombe che portava la 25ª: agli informatori non servivano." },
+  { tipo = "aereo", che = "voisin_sit", come = "motore", testo = "L'Isotta spinge, da dietro. Davanti ha due radiatori appoggiati come le falde di un tetto; di fianco, il barile del silenziatore." },
+  { tipo = "aereo", che = "voisin_sit", come = "coda", testo = "Nessuna parte fissa: il piano e il timone girano interi." },
+  { tipo = "aereo", che = "voisin_sit", come = "nudo", testo = "Senza pelle: tubo d'acciaio." },
+  { tipo = "danno", che = "voisin_sit", come = "fori", testo = "Dopo un incontro andato male." },
+  { tipo = "cabina", che = "voisin_sit", testo = "L'abitacolo. Il seggiolino di vimini, la tavola di legno e i pochi strumenti vengono da una fotografia; il posto di ognuno è una stima, e così la maniglia rossa del silenziatore." },
+  { tipo = "cabina", che = "voisin_sit", come = "dietro", testo = "Dal posto dell'osservatore, sopra la testa di chi pilota." },
+  { tipo = "grafico", che = "salita:voisin_sit", testo = "I tempi di salita: è il più lento di tutti." },
+]
+vedi = ["informatori", "piccioni", "notte", "isotta_v4b", "saml_s2", "sp3", "atterraggio_emergenza", "confronto_aerei"]
+fonti = [
+  "Their Flying Machines, Voisin LA/LAS/LBS (Davilla; Davilla e Soltan; Gentilli; Kulikov): flyingmachines.ru/Site2/Crafts/Craft25556.htm",
+  "C. De Carlo, The Flying Spy: gutenberg.org/ebooks/46567",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Un biplano francese nato prima della guerra, d'acciaio e di tela. Questo lo costruì la SIT di Torino, su licenza. Nel 1918 era vecchio, e non combatteva più. Ma aveva l'elica dietro, quattro ruote robuste e un posto largo: quello che serviva per scendere di notte in un prato nemico.
+"""
+
+[[sezioni]]
+titolo = "Com'è fatto"
+testo = """
+La navicella pende sotto l'asse del motore. Davanti siede chi pilota, su un seggiolino di vimini; dietro, su una panca, chi osserva. Le ruote sono quattro, e quelle di dietro hanno i freni. La mitragliatrice sta su un cavalletto di tubi, sopra la testa del pilota: spara in avanti, e alle spalle non c'è difesa.
+"""
+
+[[sezioni]]
+titolo = "Il silenziatore"
+testo = """
+Si inserisce con una maniglia. Si parte e si sale a scarico libero, per non sforzare il motore; il silenziatore si mette di là dalle linee. Il tubo diventa rosso: De Carlo, che ci viaggiava, lo chiama «una lampada rossa che vaga nel cielo».
+
+Qui lo muovono i tasti delle persiane. Inserito toglie forza e scalda: con molto gas, in qualche minuto si sfonda. Se non ci badate, ci bada il pilota.
+"""
+
+[[sezioni]]
+titolo = "Al fronte"
+testo = """
+Lo ebbero la 5ª e la 7ª Squadriglia dal 1915, poi la 25ª, la 26ª e la 35ª. La 35ª fu sciolta nel marzo del 1917 «per vetustà»; la 25ª arrivò a Caporetto. In un volo su Tolmino gli Albatros tedeschi ne abbatterono tre su quattro. Tornò quello di Lanza e Gelmetti.
+"""
+
+[[sezioni]]
+titolo = "La notte del 31 maggio 1918"
+testo = """
+Il capitano Umberto Gelmetti portò di là il tenente Camillo De Carlo e il soldato Giovanni Bottecchia. Il prato scelto non era sicuro, e atterrarono sull'orlo del campo nemico di Aviano. De Carlo spinse sul traliccio della coda, le ruote davanti si alzarono e l'aereo girò su quelle di dietro. Gelmetti ripartì subito.
+
+Nel gioco si vola da Marcon, dove fu provato, e solo per il servizio informazioni.
+"""

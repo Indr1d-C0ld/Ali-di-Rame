@@ -1,6 +1,6 @@
 # Inventario per le prossime revisioni
 
-27 dicembre 2026. Scritto dopo la versione 1.0.0, aggiornato con la 2.12.0. Raccoglie i «che cosa manca» dei [dossier](ricerca/) e quello che non abbiamo potuto provare.
+27 dicembre 2026. Scritto dopo la versione 1.0.0, aggiornato con la 2.13.0. Raccoglie i «che cosa manca» dei [dossier](ricerca/) e quello che non abbiamo potuto provare.
 
 **Tipo**: *provare* (c'è già, va controllato dal vero), *studiare* (servono fonti o una scelta), *fare*, *migliorare*. **Peso** (alto, medio, basso) è quanto cambia per chi gioca. **Fatica** (piccola, media, grande) è un giudizio, senza tempi.
 
@@ -58,7 +58,6 @@ Ordine di lavoro dal [dossier 29](ricerca/29_mezzi_mancanti.md), senza ciò che 
 |---|---|---|---|
 | Bristol della Z Flight, prima del 3 luglio 1918 | piccolo | bassa | volavano col 34 Squadron; manca la data d'arrivo ([dossier 58](ricerca/58_bristol_f2b.md)) |
 | Nieuport 27 anche ad altre squadriglie (74ª, 75ª, 81ª, 83ª) e ai francesi | medio | media | oggi ce l'ha solo la 79ª; date e insegne nel [dossier 57](ricerca/57_nieuport27.md) |
-| Voisin | medio | media | l'aereo vero degli informatori: oggi lo sostituisce il SAML |
 | Macchi M.5 e reparti di marina | medio | grande | un mestiere nuovo, ma chiede acqua e laguna |
 | Ca.5 | medio | grande | la notte dalle due parti; l'AEG G.IV c'è dalla 2.10 ([dossier 59](ricerca/59_aeg_g4.md)), il Gotha dalla 2.12 ([dossier 61](ricerca/61_gotha_g4.md)) |
 

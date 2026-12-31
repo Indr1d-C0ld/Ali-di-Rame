@@ -1034,6 +1034,14 @@ void Volo::persiane(int verso) {
         std::snprintf(m, sizeof m, "miscela a %.0f su 20    %s", v.manettino * 20, resa > 0.97 ? "il motore gira tondo" : x > 0 ? (resa > 0.55 ? "un po' ricca: borbotta" : "troppo ricca: soffoca e non tira") : resa > 0.35 ? "un po' povera: scoppietta" : "troppo povera: si spegne");
         return cartello(m);
     }
+    if (v.scheda().silenziatore.c_e) {      // lo stesso tasto, sul Voisin: chiudere è far passare lo scarico dal silenziatore
+        if (posto_ || !v.pilota.vivo) return;
+        if (v.silenziatore_sfondato) return cartello("il silenziatore è sfondato: lo scarico resta libero");
+        const bool dentro = verso < 0;
+        if (v.silenziatore_a_mano && v.silenziato == dentro) return v.silenziatore_a_mano = false, cartello("al silenziatore bada il pilota");
+        v.silenziatore_a_mano = true, v.silenziato = dentro;
+        return cartello(!dentro ? "scarico libero: il motore respira, e si sente da lontano" : v.silenziatore_caldo > 0.7 ? "silenziatore inserito, ma il tubo è già rosso: poco gas" : "silenziatore inserito: meno forza, e il tubo si scalda. Poco gas");
+    }
     if (!v.scheda().persiane.ci_sono) return cartello("questo aereo non ha persiane da muovere");
     if (posto_ || !v.pilota.vivo) return;
     if (v.persiana_a_mano && (verso > 0 ? v.persiana > 0.99 : v.persiana < 0.01)) return v.persiana_a_mano = false, cartello("alle persiane bada il pilota, col termometro");
@@ -1123,7 +1131,7 @@ void Volo::strumenti(Tela& t) {
     } else if (corsa_ > 1) grande_.disegna(t, LARGHEZZA_TELA - 14, ALTEZZA_TELA - 24, "tempo ×" + std::to_string(corsa_), 1, Allinea::destra, 0);
     if (mappa_ && !a_terra()) carta_sul_ginocchio(t);
     if (annuncio_t_ > 0) {
-        int ya = lez_ ? ALTEZZA_TELA - 128 : z_->corpi[0].scheda().persiane.ci_sono || z_->corpi[0].scheda().miscela.c_e ? 74 : 60;      // sotto l'aiuto, che lì ha una riga in più
+        int ya = lez_ ? ALTEZZA_TELA - 128 : z_->corpi[0].scheda().persiane.ci_sono || z_->corpi[0].scheda().miscela.c_e || z_->corpi[0].scheda().silenziatore.c_e ? 74 : 60;      // sotto l'aiuto, che lì ha una riga in più
         for (const auto& q : a_capo(grande_, annuncio_, 620)) grande_.disegna(t, LARGHEZZA_TELA / 2, ya, q, 1, Allinea::centro, 0), ya += 17;
     }
     if (finita()) grande_.disegna(t, LARGHEZZA_TELA / 2, ALTEZZA_TELA - 66, lez_ ? "Invio: la pagella" : "Invio: il rapporto della missione", 1, Allinea::centro, 0);
@@ -1176,6 +1184,7 @@ void Volo::strumenti(Tela& t) {
         }
         if (!posto_ && !a_terra() && v.razzi_su()) piccolo_.disegna(t, LARGHEZZA_TELA - 14, y, Tastiera::scrivi("{bomba}: contatto ai razzi, a duecento metri dal pallone; poi mira ferma per un secondo e mezzo"), 1, Allinea::destra, 0), y += 11;
         if (!posto_ && !a_terra() && v.scheda().miscela.c_e) piccolo_.disegna(t, LARGHEZZA_TELA - 14, y, Tastiera::scrivi("{persiane_chiudi} {persiane_apri}: miscela più povera, più ricca    in fondo alla corsa torna al pilota"), 1, Allinea::destra, 0);
+        if (!posto_ && !a_terra() && v.scheda().silenziatore.c_e) piccolo_.disegna(t, LARGHEZZA_TELA - 14, y, Tastiera::scrivi("{persiane_chiudi} {persiane_apri}: inserisce il silenziatore, libera lo scarico    due volte lo stesso tasto: ci bada il pilota"), 1, Allinea::destra, 0);
         if (!posto_ && !a_terra() && v.scheda().persiane.ci_sono) piccolo_.disegna(t, LARGHEZZA_TELA - 14, y, Tastiera::scrivi("{persiane_chiudi} {persiane_apri}: chiude e apre le persiane del radiatore    {serbatoio} due volte: via il serbatoio principale"), 1, Allinea::destra, 0);
         sotto = y + 6;
     }

@@ -514,7 +514,7 @@ Uomo osservatore(const Velivolo& v, double tempo, int posto) {
     u.corpo = chi, u.mis.k = 1.0;
     const Arma* m = nullptr;
     for (const auto& a : v.armi) if (a.mobile && a.posto == posto) m = &a;
-    double x = v.scheda().fusoliera.x_osservatore, z = v.scheda().fusoliera.z_osservatore, terra = -0.34;
+    double x = v.scheda().fusoliera.x_osservatore, z = v.scheda().fusoliera.z_osservatore, terra = v.scheda().voisin() ? -0.78 : -0.34;
     for (const auto& q : v.scheda().uomini) if (q.posto == posto) x = q.x, z = q.z, terra = v.scheda().gotha() ? -0.54 : v.scheda().bimotore() ? -0.46 : 0.785;       // la piattaforma sopra il motore, o il pavimento
     const double su_ = posto == 1 ? v.ritto : 1.0;       // il mitragliere di prua sta seduto finché non serve
     const bool stretto = posto == 1 && v.scheda().a_prua() && (!v.scheda().grande() || v.scheda().bimotore());      // l'SP.3: la prua è corta, e i piedi stanno sotto il seggiolino

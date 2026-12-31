@@ -20,11 +20,21 @@ double quanto(const Velivolo& v, int n) {              // 0–1: come tira quel 
 }
 }  // namespace
 
+namespace {
+double rovente(const Velivolo& v) { return v.scheda().silenziatore.c_e && !v.rottame ? liscio(0.22, 0.95, v.silenziatore_caldo) : 0.0; }      // quanto è rosso il silenziatore
+}  // namespace
+
 std::vector<Bocca> scarichi_di(const Velivolo& v) {
     const Scheda& s = v.scheda();
     std::vector<Bocca> b;
     if (s.gotha()) {                   // un barile per motore, a destra, con la bocca in fuori [M, vista di fronte]
         for (int n = 0; n < v.quanti_motori(); ++n) b.push_back({v.sede_n(n).dove + V3{-0.51, -0.66, 0.65}, unita(V3{-0.45, -0.85, 0.05}), 0.048, n});
+        return b;
+    }
+    if (s.voisin()) {                  // a scarico libero esce dal gomito, prima del barile; col silenziatore dalla bocca in fondo, senza fiamma [S]
+        const V3 o = v.sede_n(0).dove;
+        if (v.silenziato && !v.silenziatore_sfondato) b.push_back({o + V3{-0.47, -0.51, 0.05}, unita(V3{-0.56, -0.56, -0.60}), 0.020, 0});
+        else b.push_back({o + V3{0.55, -0.27, 0.33}, unita(V3{0.10, -0.95, 0.10}), 0.055, 0});
         return b;
     }
     if (s.bimotore()) {                // un collettore solo per motore, a destra, con la campana voltata all'indietro [F, foto]
@@ -80,7 +90,8 @@ std::vector<Bocca> scarichi_di(const Velivolo& v) {
 }
 
 void luci_di_bordo(std::vector<Lampada>& l, const Velivolo& v, double t) {
-    const double damper = v.scheda().tagliafiamma ? 0.0 : 1.0;
+    const double damper = v.scheda().tagliafiamma || (v.silenziato && !v.silenziatore_sfondato) ? 0.0 : 1.0;
+    if (const double k = rovente(v); k > 0) l.push_back({v.in_mondo(v.sede_n(0).dove + V3{0, -0.50, 0.23}), 0.030 * k});
     int primo = -1;
     for (const auto& b : scarichi_di(v)) {             // una luce per motore: rischiara l'ala e il cofano di rosso
         if (b.motore == primo) continue;
@@ -104,6 +115,23 @@ void accese(Pittore& p, const Velivolo& v, double t) {
             const double c = punto(d, unita(o.pos - q));
             lucciola(p, q, c > std::cos(1.6 * f.cono) ? 30.0 : c > 0 ? 0.5 : 0.0);
         }
+    if (const double k = rovente(v); k > 0 && via < 2200) {      // «una lampada rossa che vaga nel cielo» [F: De Carlo]
+        const V3 o1 = v.sede_n(0).dove;
+        double x, y, z;
+        for (int i = 0; i <= 40; ++i) {                          // il barile, a fette; più rosso dove entra il gas
+            const double u = i / 40.0, caldo = k * (1.0 - 0.45 * u);
+            if (caldo < 0.08 || !o.proietta(v.in_mondo(o1 + V3{0.45 - 0.86 * u, -0.36, 0.235}), x, y, z)) continue;
+            const double m = 0.086 * o.f / z;
+            if (m < 0.8) { if (i == 0) lucciola(p, v.in_mondo(o1 + V3{0.2, -0.36, 0.235}), 0.10 * k); break; }
+            for (int dy = static_cast<int>(-m - 1); dy <= m + 1; ++dy)
+                for (int dx = static_cast<int>(-m - 1); dx <= m + 1; ++dx) {
+                    const int X = static_cast<int>(std::floor(x)) + dx, Y = static_cast<int>(std::floor(y)) + dy;
+                    const double e = std::hypot(X + 0.5 - x, Y + 0.5 - y) / m, vivo = caldo * (1 - 0.40 * e * e);
+                    if (e > 1 || X < 0 || Y < 0 || X >= te.larghezza() || Y >= te.altezza() || std::abs(z - static_cast<double>(p.prof(X, Y))) > 0.13 || retino(X, Y) > 0.25 + 1.6 * vivo) continue;
+                    te.pixel(X, Y, FUOCO.in(std::clamp(static_cast<int>(1 + 6 * vivo + retino(X, Y)), 1, 7)));
+                }
+        }
+    }
     if (via > 900) return;
     const V3 aria = unita(v.q.inversa(v.vel) * -1.0 + V3{-6, 0, 0});       // in volo la fiamma si piega nel vento; da fermi il soffio dell'elica fa quasi lo stesso
     int j = 0;
@@ -113,6 +141,7 @@ void accese(Pittore& p, const Velivolo& v, double t) {
         const double k = quanto(v, b.motore), r = grana(scatto, v.numero * 7 + j, 702), L = k * (0.12 + 0.42 * k) * (0.55 + 0.75 * r) * (b.r > 0.04 ? 1.0 : 0.6);
         if (L < 0.008) continue;
         const V3 q0 = v.in_mondo(b.p);
+        if (v.silenziato && !v.silenziatore_sfondato) continue;
         if (v.scheda().tagliafiamma) {                 // niente lingua: dai fori trapela un rossore, che da cento metri non c'è più
             if (via > 90) continue;
             for (int i = 0; i < 112; ++i) {            // le stesse file di fori che disegna il pittore: sette, sfalsate, sedici per giro

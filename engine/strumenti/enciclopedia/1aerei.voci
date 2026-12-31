@@ -451,6 +451,34 @@ Fino a venticinque da dodici chili e mezzo nelle rastrelliere, o sei da cinquant
 Il gruppo 4, con le squadriglie 19, 20 e 21, arrivò ai primi di dicembre del 1917 nella zona di Pordenone. Il 26 dicembre un AEG della 19ª cadde a Pederiva, di giorno, durante l'incursione su Istrana: morirono Hertling, Ernst e Niess. Due altri, il 1110 e il 1114, furono catturati e ridipinti coi colori italiani. A primavera il gruppo era già in Francia.
 Il campo esatto non si conosce. Nel gioco partono dalla Comina, e volano di notte.
 
+@@ voisin_sit | Voisin (SIT) | L'AEREO DEGLI INFORMATORI | Aerei | 34 | aerei/voisin_sit
+D: Lunghezza e ali | 9,50 m, 53,6 m² | F
+D: Col silenziatore | da 800 metri quasi non si sentiva | F
+V: aereo | voisin_sit | campo | Il V.1309 della 25ª Squadriglia: navicella di metallo, scritte nere. Così è in una fotografia; i colori della tela e del timone sono una stima.
+V: aereo | voisin_sit | volo | In volo. Le due travi si chiudono a V sul timone.
+V: aereo | voisin_sit | muso | Quattro ruote, ognuna con la sua molla, e un faro sul muso. Sotto, le bombe che portava la 25ª: agli informatori non servivano.
+V: aereo | voisin_sit | motore | L'Isotta spinge, da dietro. Davanti ha due radiatori appoggiati come le falde di un tetto; di fianco, il barile del silenziatore.
+V: aereo | voisin_sit | coda | Nessuna parte fissa: il piano e il timone girano interi.
+V: aereo | voisin_sit | nudo | Senza pelle: tubo d'acciaio.
+V: danno | voisin_sit | fori | Dopo un incontro andato male.
+V: cabina | voisin_sit |  | L'abitacolo. Il seggiolino di vimini, la tavola di legno e i pochi strumenti vengono da una fotografia; il posto di ognuno è una stima, e così la maniglia rossa del silenziatore.
+V: cabina | voisin_sit | dietro | Dal posto dell'osservatore, sopra la testa di chi pilota.
+V: grafico | salita:voisin_sit |  | I tempi di salita: è il più lento di tutti.
+R: informatori piccioni notte isotta_v4b saml_s2 sp3 atterraggio_emergenza confronto_aerei
+F: voisin carlo doss mod
+# 
+Un biplano francese nato prima della guerra, d'acciaio e di tela. Questo lo costruì la SIT di Torino, su licenza. Nel 1918 era vecchio, e non combatteva più. Ma aveva l'elica dietro, quattro ruote robuste e un posto largo: quello che serviva per scendere di notte in un prato nemico.
+# Com'è fatto
+La navicella pende sotto l'asse del motore. Davanti siede chi pilota, su un seggiolino di vimini; dietro, su una panca, chi osserva. Le ruote sono quattro, e quelle di dietro hanno i freni. La mitragliatrice sta su un cavalletto di tubi, sopra la testa del pilota: spara in avanti, e alle spalle non c'è difesa.
+# Il silenziatore
+Si inserisce con una maniglia. Si parte e si sale a scarico libero, per non sforzare il motore; il silenziatore si mette di là dalle linee. Il tubo diventa rosso: De Carlo, che ci viaggiava, lo chiama «una lampada rossa che vaga nel cielo».
+Qui lo muovono i tasti delle persiane. Inserito toglie forza e scalda: con molto gas, in qualche minuto si sfonda. Se non ci badate, ci bada il pilota.
+# Al fronte
+Lo ebbero la 5ª e la 7ª Squadriglia dal 1915, poi la 25ª, la 26ª e la 35ª. La 35ª fu sciolta nel marzo del 1917 «per vetustà»; la 25ª arrivò a Caporetto. In un volo su Tolmino gli Albatros tedeschi ne abbatterono tre su quattro. Tornò quello di Lanza e Gelmetti.
+# La notte del 31 maggio 1918
+Il capitano Umberto Gelmetti portò di là il tenente Camillo De Carlo e il soldato Giovanni Bottecchia. Il prato scelto non era sicuro, e atterrarono sull'orlo del campo nemico di Aviano. De Carlo spinse sul traliccio della coda, le ruote davanti si alzarono e l'aereo girò su quelle di dietro. Gelmetti ripartì subito.
+Nel gioco si vola da Marcon, dove fu provato, e solo per il servizio informazioni.
+
 @@ gotha_g4 | Gotha G.IV | BOMBARDIERE AUSTRO-UNGARICO, DUE MOTORI | Aerei | 47 | aerei/gotha_g4
 D: Apertura e lunghezza | 23,70 e 12,44 m | F
 D: Superficie delle ali | 89,5 m² | F
@@ -519,10 +547,11 @@ D: CV per tonnellata, DFW C.V | 150 | C
 D: CV per tonnellata, UFAG | 200 | C
 D: CV per tonnellata, Phönix C.I | 185 | C
 D: CV per tonnellata, Caproni | 136 | C
+D: CV per tonnellata, Voisin | 107 | C
 V: grafico | velocita |  | Velocità massima, dai fogli dei dati.
 V: grafico | salita |  | Tempi di salita. Più la curva è ripida, più l'aereo sale.
 V: grafico | quote |  | Fin dove arrivano gli aerei, i palloni e i cannoni.
-R: nieuport11 nieuport27 pomilio_pe sia7b sp3 re8 bristol_f2b sva5 albatros_d5 dfw_c5 phonix_d2 hanriot_hd1 spad7 spad13 sopwith_camel albatros_d3_oef153 aviatik_d1 phonix_d1 saml_s2 brandenburg_c1 ufag_c1 phonix_c1 caproni_ca3 aeg_g4 gotha_g4 duello
+R: nieuport11 nieuport27 pomilio_pe sia7b sp3 re8 bristol_f2b sva5 albatros_d5 dfw_c5 phonix_d2 hanriot_hd1 spad7 spad13 sopwith_camel albatros_d3_oef153 aviatik_d1 phonix_d1 saml_s2 brandenburg_c1 ufag_c1 phonix_c1 caproni_ca3 aeg_g4 gotha_g4 voisin_sit duello
 F: hd1 spad sp13ai cam18 herris avi phx saml brc capr mod
 # 
 Nessuno è il migliore in tutto. Il mestiere sta nel portare l'altro a combattere dove si è più forti.

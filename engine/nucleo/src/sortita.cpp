@@ -109,6 +109,7 @@ std::unique_ptr<Scena> Sortita::apri(const Orme* orme) {
         decollato_ = true;
     }
     allestisci(z.corpi[0], corretto(ordine.allestimento, z.corpi[0].scheda(), ordine.giorno));
+    if (auto& v = z.corpi[0]; v.scheda().voisin() && (ordine.compito == Compito::agente || ordine.compito == Compito::piccioni)) v.bombe = 0, v.pesa_bombe(false);      // chi porta un informatore non porta bombe
     if (ordine.da_terra) posa_a_terra(z.corpi[0], b.partenza(), b.prua()), z.corpi[0].spegni_e_raffredda();
     if (ordine.usura > 0) {        // le canne perdono un po', le bronzine hanno gioco: alla scadenza manca il 4 per cento della forza, molto dopo l'8 [S]
         Motore& mo = z.corpi[0].motore;

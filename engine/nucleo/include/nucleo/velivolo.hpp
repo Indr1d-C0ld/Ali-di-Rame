@@ -423,6 +423,9 @@ public:
     std::vector<Parte> parti;
     double persiana = 1;           // davanti al radiatore, dove ci sono: 0 chiuse, 1 aperte
     bool persiana_a_mano = false;  // le tiene chi gioca; se no ci bada il pilota
+    bool silenziato = false;       // il Voisin: lo scarico passa dal silenziatore. Lo inserisce una maniglia, a mano di chi gioca o del pilota
+    bool silenziatore_a_mano = false, silenziatore_sfondato = false;
+    double silenziatore_caldo = 0; // 0 freddo, 1 si sfonda; da un terzo in su, di notte, si vede rosso
     double manettino = 1;             // la leva fine della benzina, dove c'è: 1 tutta aperta, come si parte
     bool manettino_a_mano = false;      // idem: la tiene chi gioca
     bool nastri = false;               // sventolano ai montanti di chi comanda la pattuglia

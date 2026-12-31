@@ -45,7 +45,7 @@ public:
     bool austriaca() const { return austriaca_; }
 
 private:
-    bool austriaca_ = false, avi_ = false, ufag_ = false, spad_ = false, spad13_ = false, phx_ = false, phd_ = false, phc_ = false, camel_ = false, nieuport_, ni27_ = false, pomilio_ = false, re8_ = false, bristol_ = false, sva_ = false, dfw_ = false, sia_ = false, sp3_ = false, aeg_ = false, gotha_ = false, biposto_ = false, grande_ = false;      // biposto_: con la tavola da fianco a fianco e il volantino, come anche l'Aviatik monoposto (avi_)
+    bool austriaca_ = false, avi_ = false, ufag_ = false, spad_ = false, spad13_ = false, phx_ = false, phd_ = false, phc_ = false, camel_ = false, nieuport_, ni27_ = false, pomilio_ = false, re8_ = false, bristol_ = false, sva_ = false, dfw_ = false, sia_ = false, sp3_ = false, voi_ = false, aeg_ = false, gotha_ = false, biposto_ = false, grande_ = false;      // biposto_: con la tavola da fianco a fianco e il volantino, come anche l'Aviatik monoposto (avi_)
     int mx_ = 620, md_ = 620, cw_ = 0;      // quanto interno c'è oltre lo schermo, a sinistra e a destra, e quanto è largo in tutto
     double yp_ = 0;                // chi guida siede fuori dalla mezzeria
     double fianco_ = 0.8;          // pixel in giù per ogni pixel di lato, dove l'orlo è quello del fianco
@@ -88,6 +88,8 @@ private:
     void quadro_sia(Pittore& p, const Velivolo& v, std::vector<Capsula>& f, double luce, int dx, int dy) const;
     void dipingi_sp3();            // cabina_sp3.cpp
     void quadro_sp3(Pittore& p, const Velivolo& v, std::vector<Capsula>& f, int dx, int dy) const;
+    void dipingi_voisin();         // cabina_voisin.cpp
+    void quadro_voisin(Pittore& p, const Velivolo& v, std::vector<Capsula>& f, double luce, int dx, int dy) const;
     void dipingi_dfw();            // cabina_dfw.cpp
     void quadro_dfw(Pittore& p, const Velivolo& v, std::vector<Capsula>& f, double luce, int dx, int dy) const;
     void quadro_pomilio(Pittore& p, const Velivolo& v, std::vector<Capsula>& f, double luce, int dx, int dy) const;

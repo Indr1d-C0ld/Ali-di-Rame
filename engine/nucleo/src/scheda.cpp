@@ -122,7 +122,7 @@ Scheda Scheda::carica(const std::string& percorso) {
     {
         const auto l = r.dentro("fusoliera");
         s.fusoliera = {l.testo("stile"), l.num("x_muso"), l.num("x_abitacolo"), l.num("x_posteriore"), l.num("x_coda"), l.num("x_fine"),
-                       l.num("semilarghezza"), l.num("semialtezza"), l.num("resistenza_perforata"), l.num("x_osservatore", 0.0), l.num("z_osservatore", 0.0), l.num("z_pilota", 0.0), l.num("y_pilota", 0.0), {}, false};
+                       l.num("semilarghezza"), l.num("semialtezza"), l.num("resistenza_perforata"), l.num("x_osservatore", 0.0), l.num("z_osservatore", 0.0), l.num("z_pilota", 0.0), l.num("z_centro", 0.0), l.num("y_pilota", 0.0), {}, false};
         s.fusoliera.tondo = l.t["tondo"].value_or(false);
         if (const auto* v = l.t["sezioni"].as_array())
             for (const auto& e : *v)
@@ -131,7 +131,7 @@ Scheda Scheda::carica(const std::string& percorso) {
     {
         const auto l = r.dentro("carrello");
         s.x_pattino = l.num("x_pattino", s.fusoliera.x_fine + 0.35);
-        s.carrello = {l.num("x"), l.num("z_asse"), l.num("semicarreggiata"), l.num("raggio_ruota"), l.num("corsa"), l.num("discesa_rottura"), l.num("z_pattino"), l.num("x_prua", 0.0), l.num("z_prua", 0.0), l.num("raggio_prua", 0.0), l.num("artiglio", 0.0), l.num("y", 0.0)};
+        s.carrello = {l.num("x"), l.num("z_asse"), l.num("semicarreggiata"), l.num("raggio_ruota"), l.num("corsa"), l.num("discesa_rottura"), l.num("z_pattino"), l.num("x_prua", 0.0), l.num("z_prua", 0.0), l.num("raggio_prua", 0.0), l.num("artiglio", 0.0), l.num("y", 0.0), l.num("y_prua", 0.0)};
     }
     {
         const auto l = r.dentro("motore");
@@ -145,7 +145,7 @@ Scheda Scheda::carica(const std::string& percorso) {
     }
     if (radice["travi"].is_table()) {
         const auto l = r.dentro("travi");
-        s.travi = {true, l.num("y"), l.num("x_muso"), l.num("x_giunto"), l.num("z"), l.num("semilarghezza"), l.num("semialtezza"), l.num("z_coda"), l.num("semilarghezza_coda"), l.num("semialtezza_coda"), l.num("x_navicella"), l.t["traliccio"].value_or(false)};
+        s.travi = {true, l.num("y"), l.num("x_muso"), l.num("x_giunto"), l.num("z"), l.num("semilarghezza"), l.num("semialtezza"), l.num("z_coda"), l.num("semilarghezza_coda"), l.num("semialtezza_coda"), l.num("x_navicella"), l.t["traliccio"].value_or(false), l.t["a_punta"].value_or(false)};
     }
     if (const auto* v = radice["gruppi"].as_array())
         for (const auto& e : *v)
@@ -221,6 +221,11 @@ Scheda Scheda::carica(const std::string& percorso) {
     if (radice["persiane"].is_table()) {
         const auto l = r.dentro("persiane");
         s.persiane = {true, l.num("caldo"), l.num("fermo"), l.num("fredda")};
+    }
+    if (radice["silenziatore"].is_table()) {
+        const auto l = r.dentro("silenziatore");
+        s.silenziatore = {true, l.num("toglie"), l.num("sente"), l.num("brucia_s")};
+        if (s.silenziatore.toglie < 0 || s.silenziatore.toglie >= 1 || s.silenziatore.sente <= 0 || s.silenziatore.brucia_s <= 0) throw std::runtime_error(l.dove + ": «toglie» fra zero e uno, «sente» e «brucia_s» più di zero");
     }
     if (radice["miscela"].is_table()) {
         const auto l = r.dentro("miscela");

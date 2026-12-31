@@ -262,13 +262,13 @@ D: Paracadutisti, a quanto scendono | circa 5,5 metri al secondo | C
 V: lancio | uomo | notte | Fuori dalla botola, con la luna.
 V: uomo | borghese |  | Vestito da contadino. Se lo prendono così, non è un prigioniero di guerra.
 V: lancio | teli |  | Sei lenzuola su un prato, viste dall'alto: il posto di ognuna nel quadrato vuol dire qualcosa.
-R: piccioni notte paracadute manifestini vittorio_veneto
+R: voisin_sit piccioni notte paracadute manifestini vittorio_veneto
 F: carlo benn tand secret mod
 # 
 Dopo Caporetto due province intere, e pezzi di altre, erano dall'altra parte con la loro gente. Dal maggio 1918 il servizio informazioni cominciò a mandarci uomini che ci erano nati, e a portarli furono gli aerei.
 # Atterrare in casa d'altri
 Il tenente Camillo De Carlo e il soldato Giovanni Bottecchia furono portati di notte dal capitano Umberto Gelmetti, con un Voisin a cui avevano messo un silenziatore. L'aereo toccò sull'orlo del campo nemico di Aviano. I due lo voltarono spingendo la coda, e ripartì.
-Serviva un'elica dietro, perché davanti la gente scende al buio: SAML e Pomilio furono scartati per questo. Qui il Voisin non c'è ancora, e il suo posto lo prende il SAML.
+Serviva un'elica dietro, perché davanti la gente scende al buio: SAML e Pomilio furono scartati per questo. Nel gioco questa notte si vola col Voisin; il SAML può farla lo stesso, e fa anche la parte degli SP.4.
 # Lanciarsi
 Alessandro Tandura sedeva su una botola, rivolto alla coda. L'osservatore tirò la corda, e la botola si aprì soltanto al secondo strappo. Il pilota era William Barker. Due bombe su una ferrovia diedero al nemico una spiegazione per quel motore.
 # Parlare con le lenzuola

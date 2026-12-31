@@ -1,0 +1,253 @@
+# Voisin costruito a Torino dalla SIT, col motore Isotta Fraschini da 150 cavalli. Nel 1918 porta di notte gli informatori. Fonti e misure: docs/ricerca/62_voisin.md
+# [F] fonte, [M] misurato su un disegno o una fotografia, [C] calcolato, [S] stima nostra.
+# L'origine è sull'asse dell'elica, al 35% della corda. La navicella pende sotto: il suo mezzo sta mezzo metro più in basso
+nome = "Voisin (SIT)"
+sigla = "Voisin"
+nazione = "italia"
+
+[storia]                                  # la versione SIT col Salmson da 120 faceva i 120 all'ora e mille metri in sette minuti [F]; con l'Isotta, più pesante, è una stima
+vmax_kmh = 110.0                          # [S]
+salita = [[1000.0, 600.0], [2000.0, 1440.0]]      # [S]
+tangenza = 3100.0                         # [S]; De Carlo arrivò a 2.100 metri [F]
+
+[masse]                                   # vuoto 1000 kg, carico 1400 [S]; col Salmson 800 e 1200 [F]
+motore = 245.0
+elica = 22.0
+cofano = 4.0
+castello = 30.0
+fusoliera = 130.0                         # navicella e travi, d'acciaio
+ala_superiore = 130.0
+ala_inferiore = 118.0
+montanti = 40.0
+cavi = 28.0
+cabane = 24.0
+impennaggi = 34.0
+carrello = 118.0                          # quattro ruote e quattro molle [F]
+pattino = 3.0
+serbatoi = 22.0
+comandi = 14.0
+pilota = 80.0
+osservatore = 80.0
+arma = 17.0
+munizioni = 12.0
+equipaggiamento = 12.0
+benzina_l = 150.0                         # [S]: tre ore e mezzo [F] a mezzo gas
+olio_l = 14.0
+acqua_l = 26.0
+bombe = 0.0
+
+[limiti]
+rottura_g = 4.2                           # [S]
+rottura_g_negativi = 2.0
+picchiata_rottura_kmh = 185.0             # [S]
+
+[leve]
+sforzo = [0.55, 0.65, 0.80]               # [S]
+prontezza = 0.15
+
+[profilo]
+pendenza = 5.4
+alfa0 = -4.2
+cl_max = 1.32
+cl_min = -0.75
+cd0 = 0.015
+cm0 = -0.075
+
+[ala_superiore]
+semiapertura = 7.37                       # [F]
+corda = 1.81                              # [M]
+semicentro = 1.90                         # fra le travi [M]
+interno_y = 4.20                          # [M]
+montante_y = 6.10                         # [M]
+x_attacco = 0.63
+z = 0.80
+diedro = 0.0                              # [F]
+incidenza = 5.0                           # [M]
+longheroni = [0.05, 0.72]                 # [M]
+alettoni = true                           # solo di sopra [F]
+inizio_alettone = 4.20                    # [M]
+corda_alettone = 0.24
+allarga_alettone = 0.35                   # [M]
+passo_centine = 0.40                      # [M]
+trapezia = true
+
+[ala_inferiore]
+semiapertura = 6.75                       # [M]
+corda = 1.81
+semicentro = 1.90
+interno_y = 4.20
+montante_y = 6.10
+x_attacco = 0.63
+z = -0.69                                 # un metro e quarantanove fra le ali [M]
+diedro = 0.0
+incidenza = 5.0
+longheroni = [0.05, 0.72]
+passo_centine = 0.40
+trapezia = true
+
+[coda]                                    # tutto mobile, il piano come il timone: girano a un quarto della corda [M]
+x_stabilizzatore = -5.15
+z_stabilizzatore = 0.56
+semiapertura = 3.10                       # [M]
+corda_stabilizzatore = 0.24
+corda_equilibratore = 0.73
+incidenza = 0.0                           # [S]
+x_deriva = -5.26
+z_deriva = -1.12
+altezza = 2.68                            # [M]
+corda_deriva = 0.0
+corda_timone = 0.82                       # [M]
+
+[fusoliera]
+stile = "voisin"
+x_muso = 2.64                             # [M]
+x_abitacolo = 1.97                        # la tavola; chi pilota siede davanti [F]
+z_pilota = -0.32
+x_osservatore = 0.86                      # su una panca, dietro a chi pilota [F]
+z_osservatore = -0.12
+x_posteriore = 0.62
+x_coda = -3.00
+x_fine = -5.26
+semilarghezza = 0.425                     # [M]
+semialtezza = 0.37
+z_centro = -0.49
+resistenza_perforata = 0.80               # tubo d'acciaio
+sezioni = [                               # la navicella: x, mezza larghezza, dorso, ventre, squadratura [M]
+  [2.64, 0.300, -0.460, -0.560, 7.0],     # la prua è uno spigolo orizzontale, largo quanto le due molle
+  [2.55, 0.345, -0.350, -0.630, 7.0],
+  [2.42, 0.380, -0.200, -0.690, 6.0],
+  [2.25, 0.405, -0.030, -0.745, 5.0],
+  [2.08, 0.420, 0.100, -0.785, 5.0],
+  [1.92, 0.425, 0.130, -0.810, 5.0],
+  [1.70, 0.425, 0.000, -0.840, 8.0],
+  [1.45, 0.425, -0.100, -0.865, 9.0],
+  [1.10, 0.425, -0.130, -0.880, 9.0],
+  [0.45, 0.425, -0.150, -0.880, 9.0],
+  [0.05, 0.410, -0.200, -0.860, 8.0],
+  [-0.35, 0.340, -0.300, -0.820, 7.0],
+  [-0.90, 0.200, -0.420, -0.750, 6.0],
+  [-1.00, 0.120, -0.480, -0.690, 4.0],
+]
+
+[travi]                                   # quattro tubi, ritti e croci di filo; viste da sopra si chiudono a V sul timone [F, M]
+traliccio = true
+a_punta = true
+y = 1.90
+x_muso = -0.66
+x_giunto = -3.00
+z = 0.00
+semilarghezza = 0.03
+semialtezza = 0.725
+z_coda = 0.005
+semilarghezza_coda = 0.03
+semialtezza_coda = 0.640
+x_navicella = -1.00
+
+[carrello]                                # due ruote sotto il muso e due sotto l'ala, ognuna con la sua molla [F, M]
+x = -0.33
+z_asse = -1.61
+semicarreggiata = 1.03
+raggio_ruota = 0.43
+corsa = 0.20
+discesa_rottura = 3.4                     # [S]
+z_pattino = -1.30                         # a terra non tocca: serve solo se si tira troppo
+x_pattino = -5.45
+x_prua = 3.00
+z_prua = -1.63
+raggio_prua = 0.295
+y_prua = 0.60
+artiglio = 0.32                           # i freni sulle ruote di dietro [F]; quanto frenano, [S]
+
+[motore]
+tipo = "in_linea"
+nome = "Isotta Fraschini V.4 150 CV"
+cilindri = 6                              # [F]
+cavalli = 150.0                           # [F]
+giri = 1400.0                             # quelli che De Carlo legge in salita [F]
+inerzia = 6.0                             # [S]
+x = -0.48
+raggio = 0.34
+lungo = 0.62
+diametro_elica = 2.58                     # [M]
+rende = 0.60                              # [S], perché tornino velocità e salita
+stallo = 0.12
+consumo_kg_h = 36.0                       # [S]
+olio_kg_h = 2.2
+valvole_h = 0.10
+
+[silenziatore]                            # [F] che c'era, che toglieva forza, che si arroventava; i numeri sono [S]
+toglie = 0.12
+sente = 0.32                              # a ottocento metri quasi non si udiva [F]
+brucia_s = 240.0
+
+[[gruppi]]
+nome = ""
+x = -0.48
+y = 0.0
+z = 0.0
+spinge = true
+radiatore = [0.40, 0.33, 0.34, 0.16, 0.07, 0.47]      # due pacchi alti, inclinati a tetto dietro la testa dell'osservatore [M]
+due_radiatori = true
+olio = [-0.15, 0.0, -0.52]
+
+[[serbatoi]]                              # dietro la panca [S]
+nome = "serbatoio principale"
+x = 0.30
+y = 0.0
+z = -0.55
+sx = 0.19
+sy = 0.34
+sz = 0.26
+parte = 0.89
+pressione = true
+
+[[serbatoi]]                              # [S]
+nome = "serbatoio a caduta"
+x = -0.10
+y = 0.55
+z = 0.80
+sx = 0.40
+sy = 0.16
+sz = 0.05
+parte = 0.11
+nell_ala = true
+
+[faretti]                                 # uno solo, sul muso, a sinistra [F, fotografia del V.1309]; la luce è una stima
+x = 2.41
+y = 0.30
+z = -0.12
+forza = 260.0
+cono = 0.34
+in_giu = 0.24
+
+[bombe]                                   # in fila sotto la navicella [M, fotografia del V.1309]
+nome = "cinque da 162 mm"
+quante = 5
+kg = 17.0                                 # [S]: il calibro è [F], il peso no
+x = 0.62
+y = 0.0
+z = -1.10
+tipo = "mina"
+esplosivo = 0.45
+
+[[armi]]
+nome = "Fiat modello 1914"
+colpi = 500                               # [S]
+cadenza = 450.0
+v0 = 645.0
+massa_g = 10.45
+calibro_mm = 6.8
+frena_km = 1.4
+si_rovescia = 0.3
+gelo = [-10, -30]
+x = 1.62                                  # su un cavalletto di tubi, sopra la testa di chi pilota [M]
+y = 0.0
+z = 0.82
+cerchio = 0.05
+mobile = true
+posto = 1
+caricatore = 50
+cartucce = ["ordinaria", "ordinaria", "tracciante", "ordinaria", "perforante"]
+
+[aspetto]
+livrea = "voisin_sit"

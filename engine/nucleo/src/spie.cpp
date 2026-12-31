@@ -197,6 +197,10 @@ bool Sortita::tira_la_leva(Scena& z) {
 void Sortita::spie(Scena& z, double dt) {
     if (ordine.compito < Compito::agente) return;
     auto& v = z.corpi[0];
+    if (v.scheda().silenziatore.c_e && !v.silenziatore_a_mano && v.pilota.vivo) {      // si parte e si sale a scarico libero, per non sforzare il motore; la maniglia si tira solo di là, e si molla se il tubo è troppo rosso [F: De Carlo]
+        const bool di_la = decollato_ && !v.a_terra && !ordine.linea.nostra(v.pos.x, v.pos.y);
+        v.silenziato = di_la && !v.silenziatore_sfondato && v.silenziatore_caldo < (v.silenziato ? 0.90 : 0.55);
+    }
     const V3 m = scelto_ ? ordine.meta_b : ordine.meta;
     const double d = piano(v.pos, m), forte = si_sente(v) / 5200;
     if (per_le_spie(ordine.compito) && decollato_ && d < 2600 && z.alto(v.pos) < 1000) allarme += dt * (v.a_terra ? 0.0016 + 0.007 * forte : 0.0044 * forte * liscio(900, 300, z.alto(v.pos)));
@@ -298,18 +302,21 @@ void Sortita::posa_informatore(Scena& z, double dt) {
             if (agente_da_ > 1.4) vai(girato_ ? Agente::alla_coda : Agente::saluta);
             break;
         case Agente::alla_coda: {                  // la coda di un SAML col pilota a bordo pesa un quintale: la solleva, e la porta in giro coi piedi piantati [F54: lo fecero in due]
-            const V3 posto = terra({fu.x_coda + 0.25, 0.62, 0});
+            // Sul Voisin le ruote sono quattro: si spinge in giù il traliccio, quelle di prua si alzano, e l'aereo gira su quelle di dietro [F: De Carlo]
+            const bool quattro = v.scheda().voisin();
+            const double xs = quattro ? -4.30 : fu.x_coda + 0.25, yp = quattro ? 0.43 : 0.10, zp = quattro ? -0.60 : 0.10;
+            const V3 posto = terra({xs, quattro ? 0.98 : 0.62, 0});
             const double err = std::remainder(via_ - pr, 2 * PI);
             if (std::abs(err) < 0.10 || agente_da_ > 75) { vai(Agente::saluta); break; }
             if (!v.a_terra || norma(v.vel) > 6) { vai(Agente::saluta); break; }
-            if (std::hypot(u.pos.x - posto.x, u.pos.y - posto.y) > 1.3) { cammina(posto, 2.6); break; }
+            if (std::hypot(u.pos.x - posto.x, u.pos.y - posto.y) > 1.3) { cammina(quattro && ql.x > -2.2 && ql.y < 2.2 ? terra({-2.5, 2.7, 0}) : posto, 2.6); break; }      // l'elica gira fra le travi: ci si passa al largo
             Corpo c = in_piedi(posto, pr - PI / 2, 0.14, 0.44, u.mis, u.tempo * 6);      // passi corti, di lato
-            const V3 dorso = v.in_mondo({fu.x_coda + 0.25, 0.10, 0.10});
+            const V3 dorso = v.in_mondo({xs, yp, zp});
             c.i.mano[0] = dorso + av * 0.20, c.i.mano[1] = dorso - av * 0.18, c.i.sguardo = unita(av * 0.4 - si + V3{0, 0, 0.1});
             posa(c.i), u.pos = posto;
-            const double gira_ = std::clamp(err * 0.8, -0.22, 0.22), alza = v.in_mondo({fu.x_coda, 0, 0}).z - v.in_mondo({0, 0, 0}).z;
+            const double gira_ = std::clamp(err * 0.8, -0.22, 0.22), alza = v.in_mondo({quattro ? xs : fu.x_coda, 0, 0}).z - v.in_mondo({0, 0, 0}).z;
             // alza finché il pattino non striscia più, e non un dito oltre; col soffio dell'elica e la cloche avanti pesa meno
-            v.sveglia(), v.spinte.push_back({v.id.fus, {0, -std::clamp((gira_ - v.w.z) * 5200, -520.0, 520.0), std::clamp(980 - 4000 * (alza + 0.66), 0.0, 980.0)}, {fu.x_coda + 0.25, 0, 0.0}, dt - 1e-6});
+            v.sveglia(), v.spinte.push_back({v.id.fus, {0, -std::clamp((gira_ - v.w.z) * 5200, -520.0, 520.0), quattro ? -std::clamp(4000 * (alza + 0.30), 0.0, 1000.0) : std::clamp(980 - 4000 * (alza + 0.66), 0.0, 980.0)}, {xs, 0, 0.0}, dt - 1e-6});
             break;
         }
         case Agente::saluta: {
@@ -317,8 +324,9 @@ void Sortita::posa_informatore(Scena& z, double dt) {
             if (!gira) {                           // il motore si è fermato: lo lancia lui, se il pilota ridà il contatto
                 sosta_ += dt;
                 if (sosta_ > 60) { vai(Agente::corre); break; }
-                if (!raggiungi({mz.cg.x + 0.75, 0.35, 0}, 2.4)) break;
-                u.prua = pr + PI;
+                const bool spinge = v.scheda().spinta();
+                if (!raggiungi({mz.cg.x + (spinge ? -0.75 : 0.75), 0.35, 0}, 2.4)) break;
+                u.prua = spinge ? pr : pr + PI;
                 if (!v.comandi.contatto) { if (z.t - parla_ > 7) parla_ = z.t, informatore("il motore! Date il contatto, lo lancio io"); break; }
                 if (z.t - leva_t_ > 3.4) leva_t_ = z.t, v.lancia_elica(z.amb) ? informatore("prende!") : informatore("ancora…");
                 break;

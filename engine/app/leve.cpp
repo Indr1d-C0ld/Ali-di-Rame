@@ -52,8 +52,8 @@ constexpr Voce VOCI[]{
     {"un_motore", "una manetta alla volta", "sui plurimotori: comandi a un motore solo. Dall'osservatore: il moschetto"},
     {"fari", "luci d'atterraggio", "due fari sotto l'ala, per vedere il prato; si vedono anche da sotto"},
     {"paracadute", "ci si lancia", "due volte di fila. Solo dove c'è il Tubus: gli italiani non l'avevano"},
-    {"persiane_chiudi", "chiudi le persiane", "su SPAD, Bristol, AEG e Gotha, con l'acqua fredda. Sul Camel: miscela più povera"},
-    {"persiane_apri", "apri le persiane", "con l'acqua calda. Sul Camel: miscela più ricca"},
+    {"persiane_chiudi", "chiudi le persiane", "su SPAD, Bristol, AEG e Gotha, con l'acqua fredda. Sul Camel miscela più povera, sul Voisin silenziatore"},
+    {"persiane_apri", "apri le persiane", "con l'acqua calda. Sul Camel miscela più ricca, sul Voisin scarico libero"},
     {"serbatoio_via", "via il serbatoio", "due volte di fila. Sullo SPAD la pancia si butta, se brucia"},
     {"gesti", "segnali alla pattuglia", "le ali che dondolano, il braccio fuori dalla cabina. Aperta la lavagna, il cappello sceglie"},
 };

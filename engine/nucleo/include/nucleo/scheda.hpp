@@ -148,6 +148,7 @@ struct Scheda {
         double x_muso, x_abitacolo, x_posteriore, x_coda, x_fine, semilarghezza, semialtezza, resistenza_perforata;
         double x_osservatore = 0, z_osservatore = 0.0;   // il busto di chi sta dietro; zero: monoposto
         double z_pilota = 0;                             // quanto siede più su degli altri, dove i fianchi sono alti
+        double z_centro = 0;                             // il mezzo della navicella, se pende sotto l'asse
         double y_pilota = 0;                             // quanto siede a sinistra, se i piloti sono due
         std::vector<Sezione> sezioni;                    // dal muso alla coda; vuoto: quelle dello stile
         bool tondo = false;                              // il guscio di compensato dell'Albatros D.V: sezione ellittica, timone tondo, pinna ventrale tagliata a 45°
@@ -157,9 +158,10 @@ struct Scheda {
         double x_prua = 0, z_prua = 0, raggio_prua = 0;  // le ruote davanti, che servono a non capottare
         double artiglio = 0;       // il freno a uncino in mezzo all'asse: quanta parte del peso trattiene sull'erba, 0 non c'è
         double y = 0;              // sui bimotori: quanto ogni carrello sta di lato, sotto il suo motore
+        double y_prua = 0;         // quanto stanno di lato le ruote davanti; zero: accostate, come sul Caproni
     } carrello{};
     // Le due travi che reggono la coda, coi motori in punta. In mezzo resta la navicella, che finisce a x_navicella
-    struct { bool ci_sono = false; double y = 0, x_muso = 0, x_giunto = 0, z = 0, semilarghezza = 0, semialtezza = 0, z_coda = 0, semilarghezza_coda = 0, semialtezza_coda = 0, x_navicella = 0; bool traliccio = false; } travi{};      // traliccio: due longheroni, ritti e croci di filo, senza pelle, attaccati alle ali
+    struct { bool ci_sono = false; double y = 0, x_muso = 0, x_giunto = 0, z = 0, semilarghezza = 0, semialtezza = 0, z_coda = 0, semilarghezza_coda = 0, semialtezza_coda = 0, x_navicella = 0; bool traliccio = false; bool a_punta = false; } travi{};      // a_punta: le due travi si chiudono sul timone, che è uno solo.       // traliccio: due longheroni, ritti e croci di filo, senza pelle, attaccati alle ali
     struct {
         bool rotativo;
         std::string nome;
@@ -177,6 +179,7 @@ struct Scheda {
     } motore{};
     struct { int dal = -1; std::string nome; double cavalli = 0, giri = 0, consumo_kg_h = 0, rende = 0, vmax_kmh = 0, tangenza = 0; std::vector<std::array<double, 2>> salita; double riduzione = 0, guasti_h = 0; } motore_dopo{};      // lo stesso aereo con un motore più forte, da quel giorno
     struct { bool ci_sono = false; double caldo = 0.0045, fermo = 0, fredda = 0; } persiane{};      // davanti al radiatore, e le apre chi pilota. caldo: per grado sopra i quindici; fermo: andando piano; fredda: potenza che manca finché l'acqua non è calda
+    struct { bool c_e = false; double toglie = 0, sente = 1, brucia_s = 0; } silenziatore{};      // toglie: potenza che si mangia; sente: a che frazione della distanza lo si ode; brucia_s: secondi a tutto gas prima che si sfondi
     struct { bool c_e = false; double ricca = 0, povera = 0; } miscela{};      // la leva fine della benzina, sui rotativi inglesi: quanta coppia si perde con troppa, e con troppo poca
     std::vector<SchedaGruppo> gruppi;  // tutti i motori, il primo compreso; vuoto: ce n'è uno solo
     std::vector<SchedaUomo> uomini;    // oltre al pilota e all'osservatore
@@ -188,7 +191,7 @@ struct Scheda {
     std::vector<SchedaCarico> carichi; // il primo è quello di regola
     bool aggiunta = false;             // quello che il reparto può montare in più: il secondo sostegno di chi sta a prua, o un'arma facoltativa. Un esemplare sì e uno no
     int carico = 0;                    // quale è appeso; -1 nessuno
-    double portanza_nulla() const { return gotha() ? 0.187 : spinta() && !grande() ? 0.21 : 0; }      // rad, di quanto il muso sta sotto la rotta quando un'ala larga e molto calettata non porta più: chi richiama ne tiene conto [M sul banco]; agli altri basta la regola comune
+    double portanza_nulla() const { return gotha() ? 0.187 : voisin() ? 0.16 : spinta() && !grande() ? 0.21 : 0; }      // rad, di quanto il muso sta sotto la rotta quando un'ala larga e molto calettata non porta più: chi richiama ne tiene conto [M sul banco]; agli altri basta la regola comune
     bool due_sostegni() const { for (const auto& a : armi) if (a.poppa_x != 0) return true; return false; }      // si può montare il secondo?
     bool arma_in_piu() const { for (const auto& a : armi) if (a.facoltativa) return true; return false; }
     bool ha_aggiunta() const { return due_sostegni() || arma_in_piu(); }
@@ -211,9 +214,10 @@ struct Scheda {
     bool doppia() const { return travi.ci_sono; }      // la coda sta su due travi, e in mezzo c'è una navicella
     bool grande() const { return gruppi.size() > 1; }  // un plurimotore, con tre o quattro uomini a bordo
     bool bimotore() const { return grande() && !doppia(); }      // due motori sull'ala bassa e una fusoliera sola: l'AEG e il Gotha
+    bool voisin() const { return fusoliera.stile == "voisin"; }   // spinge, chi osserva siede dietro ma spara in avanti, sopra la testa di chi pilota
     bool gotha() const { return fusoliera.stile == "gotha"; }     // le eliche spingono, e nella poppa c'è una galleria per sparare in giù
     bool larga() const { return grande() || doppia(); }          // un carrello per parte, l'ala bassa tutta d'un pezzo, chi è a bordo sparso in tronchi diversi
-    double y_carrello() const { return doppia() ? travi.y : grande() ? carrello.y : 0.0; }      // da mezzo a ogni carrello
+    double y_carrello() const { return travi.a_punta ? 0.0 : doppia() ? travi.y : grande() ? carrello.y : 0.0; }      // da mezzo a ogni carrello
     bool secondo_pilota() const { for (const auto& u : uomini) if (u.posto == 3) return true; return false; }
     bool spinta() const { return !gruppi.empty() && gruppi[0].spinge; }      // l'elica del primo motore sta dietro
     bool a_prua() const { return biposto() && fusoliera.x_osservatore > fusoliera.x_abitacolo; }      // chi osserva siede davanti a chi pilota

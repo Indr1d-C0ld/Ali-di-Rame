@@ -401,16 +401,16 @@ Comandi Automatico::rientra(const Velivolo& v, const Base& b) {
         return c;
     }
     const double h = v.pos.z - b.quota - v.sulle_ruote(), avanza = std::max(5.0, punto(v.vel, av)), contro = std::clamp(v.velocita - avanza, -5.0, 18.0);   // quanto vento si ha in faccia
-    if (tratto_ == 2 && (h < 8 || v.a_terra)) tratto_ = 3, forte_ = std::abs(deriva) > (zoppo < 0.02 ? 0.045 : 0.09) || contro > 5 || zoppo > 0.08, mosso_ = std::abs(deriva) > 0.09 ? deriva : 0.0;
+    if (tratto_ == 2 && (h < 8 || v.a_terra)) tratto_ = 3, forte_ = std::abs(deriva) > (zoppo < 0.02 ? 0.045 : 0.09) || contro > 5 || zoppo > 0.08 || v.scheda().voisin(), mosso_ = std::abs(deriva) > 0.09 ? deriva : 0.0;
     if (tratto_ == 2) {
         const double piano = std::max(5.0, (-lungo - 90) * 0.110);                  // sei gradi
         prua = pr - std::clamp(storto * 0.006, -0.5, 0.5) * (1 - 0.85 * zoppo * (1 - liscio(10, 50, h))) - deriva, sopra = 12, quota = b.quota + piano, velocita = (1.27 + 0.28 * zoppo) * vs + 0.45 * std::max(0.0, contro - 2);   // con le raffiche si tiene un po' di velocità in mano
         Comandi c = comanda(v);
-        const double vz = std::clamp((piano - h) * 0.25, -3.0, 2.0) - 0.110 * avanza * (lungo < -90 ? 1 : 0.3), nulla = v.scheda().gotha() ? v.scheda().portanza_nulla() : 0.0, bec = std::clamp((0.17 + nulla) * std::min(1.3, vs * vs / std::max(60.0, v.velocita * v.velocita)) - nulla - 0.02 + (vz - v.vel.z) * 0.05 - 0.02 - 0.0025 * std::clamp(h - piano - 5, 0.0, 30.0), -0.25, 0.2);
+        const double vz = std::clamp((piano - h) * 0.25, -3.0, 2.0) - 0.110 * avanza * (lungo < -90 ? 1 : 0.3), nulla = v.scheda().gotha() || v.scheda().voisin() ? v.scheda().portanza_nulla() : 0.0, bec = std::clamp((0.17 + nulla) * std::min(1.3, vs * vs / std::max(60.0, v.velocita * v.velocita)) - nulla - 0.02 + (vz - v.vel.z) * 0.05 - 0.02 - 0.0025 * std::clamp(h - piano - 5, 0.0, 30.0), -0.25, 0.2);
         c.beccheggio = std::clamp((bec - a.beccheggio) * 2.4 + v.w.y * 1.2, -1.0, 1.0);
         peso_ += (std::clamp(c.beccheggio + 0.06, -0.30, 0.0) + std::clamp(c.beccheggio, 0.0, 0.22) - peso_) * 0.01;                 // quanto si tiene in mano la barra in discesa: serve a richiamare, e un biposto carico pesa di più
         // sotto una certa velocità più si alza il muso più si frena: il solo scarto non basta, il gas cresce finché la velocità non è tornata
-        spinta_ = std::clamp(spinta_ + (velocita - v.velocita) * 0.0012, v.scheda().bimotore() ? -0.35 : -0.15, 0.55);      // un bimotore scarico plana lungo: motori al minimo davvero
+        spinta_ = std::clamp(spinta_ + (velocita - v.velocita) * 0.0012, v.scheda().bimotore() || v.scheda().voisin() ? -0.35 : -0.15, 0.55);      // un bimotore scarico, o un Voisin, plana lungo: motori al minimo davvero
         c.manetta = std::clamp(0.35 + (velocita - v.velocita) * 0.12 + spinta_, 0.0, 1.0), c.fuoco = false;
         c.contatto = !(v.motore.rotativo && v.velocita > velocita + 1.0);           // il rotativo si regola togliendo e ridando il contatto
         if (lungo > 330) tratto_ = 0;                                                // lungo: si riprova

@@ -462,7 +462,7 @@ TEST_CASE("ufficio: il foglio si batte da se, e ogni aereo mostra solo i suoi co
     Ordini u(3);
     Tela t;
     for (int a = 0; a < AEREI_IN_VOLO; ++a) {
-        const Compito c = aereo_grande(a) || aereo_notturno(a) ? Compito::bombardamento : aereo_biposto(a) || aereo_solitario(a) ? Compito::fotografie : Compito::caccia;
+        const Compito c = aereo_delle_spie(a) ? Compito::agente : aereo_grande(a) || aereo_notturno(a) ? Compito::bombardamento : aereo_biposto(a) || aereo_solitario(a) ? Compito::fotografie : Compito::caccia;
         u.imposta(a, c, 0, 1, true, 2);
         CHECK(u.ordine().aereo == a);
         u.scegli(Ordini::compito, 1);

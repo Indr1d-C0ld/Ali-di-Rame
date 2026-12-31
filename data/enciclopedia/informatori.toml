@@ -12,7 +12,7 @@ viste = [
   { tipo = "uomo", che = "borghese", testo = "Vestito da contadino. Se lo prendono così, non è un prigioniero di guerra." },
   { tipo = "lancio", che = "teli", testo = "Sei lenzuola su un prato, viste dall'alto: il posto di ognuna nel quadrato vuol dire qualcosa." },
 ]
-vedi = ["piccioni", "notte", "paracadute", "manifestini", "vittorio_veneto"]
+vedi = ["voisin_sit", "piccioni", "notte", "paracadute", "manifestini", "vittorio_veneto"]
 fonti = [
   "C. De Carlo, The Flying Spy: gutenberg.org/ebooks/46567",
   "W. Wedgwood Benn, In the Side Shows: archive.org/details/insideshows01stangoog",
@@ -32,7 +32,7 @@ titolo = "Atterrare in casa d'altri"
 testo = """
 Il tenente Camillo De Carlo e il soldato Giovanni Bottecchia furono portati di notte dal capitano Umberto Gelmetti, con un Voisin a cui avevano messo un silenziatore. L'aereo toccò sull'orlo del campo nemico di Aviano. I due lo voltarono spingendo la coda, e ripartì.
 
-Serviva un'elica dietro, perché davanti la gente scende al buio: SAML e Pomilio furono scartati per questo. Qui il Voisin non c'è ancora, e il suo posto lo prende il SAML.
+Serviva un'elica dietro, perché davanti la gente scende al buio: SAML e Pomilio furono scartati per questo. Nel gioco questa notte si vola col Voisin; il SAML può farla lo stesso, e fa anche la parte degli SP.4.
 """
 
 [[sezioni]]
