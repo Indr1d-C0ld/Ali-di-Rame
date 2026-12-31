@@ -1,6 +1,6 @@
 # Getting started
 
-**Ali di Rame** (Copper Wings) is a flight simulator of the Italian front, from November 1917 to November 1918: twenty-eight aircraft, a career, and a war that carries on without you.
+**Ali di Rame** (Copper Wings) is a flight simulator of the Italian front, from November 1917 to November 1918: thirty aircraft, a career, and a war that carries on without you.
 
 The game is in Italian only for now. This guide covers what you need to fly, fight and find your way around.
 
@@ -92,6 +92,7 @@ These are the defaults. You can change them under `F10`, page *Tastiera*.
 |---|---|
 | Hanriot HD.1 | turns tightly and forgives a lot; start here |
 | Nieuport 11 | old and slow; the drum is changed by hand; carries rockets |
+| Nieuport 27 | climbs and turns well, but almost anyone can run from it; carries rockets |
 | SPAD VII, XIII | fast divers that don't turn; watch the radiator, and on the XIII the gears |
 | Sopwith Camel | out-turns everyone, especially to the right; spins if you overdo it |
 | Albatros D.III (Oef.) | attack from above, one pass, climb away; the lower wing flutters in a dive |
@@ -101,10 +102,19 @@ These are the defaults. You can change them under `F10`, page *Tastiera*.
 | Phönix D.I, D.II | the I is unbreakable but sluggish; the II is quicker and more fragile |
 | SAML S.2, Brandenburg C.I | steady two-seaters for photography, spotting and bombs |
 | Pomilio PE | fast, climbs well; never yank it out of a dive, and spare the engine |
+| SIA 7B | quick, with weak wing roots: a hard pull above 190 km/h can take both wings off |
+| SAVOIA-Pomilio SP.3 | pusher; the gunner sits in front, so guard your tail; land it gently |
+| Ansaldo SVA 5 | alone, fast and far: takes photographs, drops bombs, doesn't dogfight |
+| Bristol F.2b | two seats, flown like a fighter, with a Lewis covering your back |
 | R.E.8 | slow and steady, no water to lose; keep your speed up on approach |
 | UFAG C.I, Phönix C.I | one fast and delicate, one slow and rock-steady; both carry parachutes |
 | Caproni Ca.3 | three engines, four men; gets home on two |
 | Brandenburg, night version | flies only in the dark; `F5` for landing lights |
+| AEG G.IV, Gotha G.IV | twin-engined night bombers, three men; hold your speed if an engine stops |
+| Voisin | lands informers behind the lines at night; `F6` engages the silencer, which overheats |
+| Macchi M.5 | flying boat from Venice; past 90 km/h pull, or it stays stuck to the water |
+| Brandenburg W.18 | its rival from Trieste: a touch slower, climbs well |
+| Lohner L | two men side by side, from Parenzo; hunts submarines at 100 km/h. Bank gently, and ease it off the water |
 
 # Career, missions, joystick
 

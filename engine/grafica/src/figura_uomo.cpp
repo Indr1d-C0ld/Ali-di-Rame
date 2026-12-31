@@ -333,6 +333,9 @@ struct Sarto {
             } else if (u.divisa == Divisa::marinaio_it) {      // il berretto bianco, tondo e floscio, senza visiera
                 const V3 x = q.ruota({1, 0, 0}), y = q.ruota({0, 1, 0});
                 manicotto({{loc({-0.004, 0, 0.036}), x, y, 0.103 * k, 0.085 * k, 0}, {loc({-0.004, 0, 0.066}), x, y, 0.104 * k, 0.086 * k, 0.030}, {loc({-0.010, 0, 0.078}), x, y, 0.124 * k, 0.106 * k, 0.044}, {loc({-0.012, 0, 0.096}), x, y, 0.118 * k, 0.100 * k, 0.064}, {loc({-0.010, 0, 0.106}), x, y, 0.066 * k, 0.056 * k, 0.082}}, d == 0 ? 18 : 9, m, Stoffa::berretto, L_ELMO, false, true);
+            } else if (u.divisa == Divisa::marinaio_au) {      // il berretto piatto: la fascia col nastro, e il piatto largo e teso
+                const V3 x = q.ruota({1, 0, 0}), y = q.ruota({0, 1, 0});
+                manicotto({{loc({-0.004, 0, 0.036}), x, y, 0.103 * k, 0.085 * k, 0}, {loc({-0.004, 0, 0.066}), x, y, 0.104 * k, 0.086 * k, 0.030}, {loc({-0.006, 0, 0.080}), x, y, 0.132 * k, 0.114 * k, 0.046}, {loc({-0.007, 0, 0.090}), x, y, 0.130 * k, 0.112 * k, 0.058}, {loc({-0.007, 0, 0.094}), x, y, 0.070 * k, 0.060 * k, 0.090}}, d == 0 ? 18 : 9, m, Stoffa::berretto, L_ELMO, false, true);
             } else if (u.divisa == Divisa::autiere_it || (!it && u.seme % 5 == 0)) {
                 const V3 x = q.ruota({1, 0, 0}), y = q.ruota({0, 1, 0}), z = q.ruota({0, 0, 1});
                 const double alto = it ? 0.082 : 0.090;
@@ -517,8 +520,9 @@ Uomo osservatore(const Velivolo& v, double tempo, int posto) {
     u.corpo = chi, u.mis.k = 1.0;
     const Arma* m = nullptr;
     for (const auto& a : v.armi) if (a.mobile && a.posto == posto) m = &a;
-    double x = v.scheda().fusoliera.x_osservatore, z = v.scheda().fusoliera.z_osservatore, terra = v.scheda().voisin() ? -0.78 : -0.34;
+    double x = v.scheda().fusoliera.x_osservatore, z = v.scheda().fusoliera.z_osservatore, terra = v.scheda().voisin() ? -0.78 : v.scheda().affiancati() ? -0.26 : -0.34;
     for (const auto& q : v.scheda().uomini) if (q.posto == posto) x = q.x, z = q.z, terra = v.scheda().gotha() ? -0.54 : v.scheda().bimotore() ? -0.46 : 0.785;       // la piattaforma sopra il motore, o il pavimento
+    const double y_ = posto == 1 ? v.scheda().fusoliera.y_osservatore : 0.0;      // sul Lohner sta a destra di chi pilota
     const double su_ = posto == 1 ? v.ritto : 1.0;       // il mitragliere di prua sta seduto finché non serve
     const bool stretto = posto == 1 && v.scheda().a_prua() && (!v.scheda().grande() || v.scheda().bimotore());      // l'SP.3: la prua è corta, e i piedi stanno sotto il seggiolino
     if (stretto) terra = v.scheda().gotha() ? -0.30 : v.scheda().bimotore() ? -0.20 : -0.29;
@@ -528,38 +532,38 @@ Uomo osservatore(const Velivolo& v, double tempo, int posto) {
     const V3 fuori{std::cos(giro), std::sin(giro), 0}, lato{-fuori.y, fuori.x, 0}, asse = m ? m->asse() : fuori;
     const double g = std::clamp(v.carico, -2.0, 6.0);
     Intento i;
-    i.bacino = V3{x, 0, z + 0.10 - 0.010 * (g - 1) - 0.12 * std::max(0.0, std::sin(alzo))} - fuori * (sta ? 0.21 : 0.12), i.prua = giro;
+    i.bacino = V3{x, y_, z + 0.10 - 0.010 * (g - 1) - 0.12 * std::max(0.0, std::sin(alzo))} - fuori * (sta ? 0.21 : 0.12), i.prua = giro;
     i.inclina = sta ? 0.10 - 0.18 * alzo : 0.75, i.lato = sta ? 0.0 : 0.25, i.reclina = 0;
     i.sguardo = sta ? asse : V3{fuori.x, fuori.y, -0.9};
-    const V3 su = vett(asse, lato), dietro = (m ? m->culla() : V3{x, 0, 0.7}) - asse * 0.37 + su * 0.055;
+    const V3 su = vett(asse, lato), dietro = (m ? m->culla() : V3{x, y_, 0.7}) - asse * 0.37 + su * 0.055;
     for (int l = 0; l < 2; ++l) {
         const double s = l == 0 ? 1 : -1;
-        i.mano[S(l)] = sta && arma ? dietro + lato * (s * 0.055) : V3{x, 0, z + 0.22} + fuori * 0.16 + lato * (s * 0.16);
+        i.mano[S(l)] = sta && arma ? dietro + lato * (s * 0.055) : V3{x, y_, z + 0.22} + fuori * 0.16 + lato * (s * 0.16);
         if (sta && m && m->mani > 0 && l == 0) i.mano[S(l)] = m->culla() - asse * 0.04 + lato * 0.10 + su * (0.10 + 0.05 * std::sin(tempo * 9));   // cambia il caricatore, o tira l'otturatore
-        if (chi.braccio[S(l)] < 0.3) i.mano[S(l)] = V3{x, 0, z + 0.05} + lato * (s * 0.22);
-        i.piede[S(l)] = V3{x, 0, terra} + lato * (s * 0.13) + fuori * (0.02 + s * 0.05), i.punta[S(l)] = 0;
+        if (chi.braccio[S(l)] < 0.3) i.mano[S(l)] = V3{x, y_, z + 0.05} + lato * (s * 0.22);
+        i.piede[S(l)] = V3{x, y_, terra} + lato * (s * 0.13) + fuori * (0.02 + s * 0.05), i.punta[S(l)] = 0;
         i.gomito[S(l)] = fuori * -0.5 + lato * (s * 0.9) + V3{0, 0, -0.5}, i.ginocchio[S(l)] = fuori + lato * (s * 0.2);
     }
     if (const Moschetto* f = v.imbracciato(posto); f && sta) {      // il moschetto alla spalla, ritto nel cerchio
         const double k = liscio(0.0, 1.0, f->presa), a = f->alzo, c = f->attesa > 0 ? 1 - f->attesa / Moschetto::CICLO : 1.0;
         const V3 fd{std::cos(f->giro), std::sin(f->giro), 0}, fl{-fd.y, fd.x, 0}, fx = f->asse(), fs = vett(fx, fl);
-        i.bacino = V3{x, 0, std::clamp(f->occhio().z - 0.72, z + 0.10, z + 0.34) - 0.010 * (g - 1)} - fd * 0.13, i.prua = f->giro - 0.35 * k, i.inclina = 0.16 - 0.30 * a, i.sguardo = unita(fx - fs * 0.10), i.lato = -0.10 * k;
+        i.bacino = V3{x, y_, std::clamp(f->occhio().z - 0.72, z + 0.10, z + 0.34) - 0.010 * (g - 1)} - fd * 0.13, i.prua = f->giro - 0.35 * k, i.inclina = 0.16 - 0.30 * a, i.sguardo = unita(fx - fs * 0.10), i.lato = -0.10 * k;
         const V3 spalla = i.bacino + V3{0, 0, 0.545} + fd * (0.15 - 0.22 * a) - fl * 0.125;
         u.ha_fucile = u.corto = true, u.ciclo_colpo = c, i.fucile = true;
         i.arma_dir = unita(fx * k + V3{0, 0, 1.2 * (1 - k)}), i.arma_su = unita(fs + fd * (-0.8 * (1 - k))), i.arma_p = spalla - fx * (0.05 * std::exp(-9 * c) * (c < 1 ? 1 : 0)) - V3{0, 0, 0.35 * (1 - k)};
         i.mano[0] = i.arma_p + i.arma_dir * 0.54 - i.arma_su * 0.030, i.mano[1] = i.arma_p + i.arma_dir * 0.29 - i.arma_su * 0.025;
         if (c > 0.15 && c < 0.95) i.mano[1] = i.arma_p + i.arma_dir * (0.375 - 0.085 * std::sin(PI * liscio(0.30, 0.74, c))) - fl * 0.06 + i.arma_su * 0.015;
         if (f->mani > 0) i.mano[1] = i.arma_p + i.arma_dir * 0.42 + i.arma_su * (0.07 - 0.25 * std::sin(PI * liscio(0.9, 0.35, f->mani / Moschetto::RICARICA))) - fl * 0.03;
-        for (int l = 0; l < 2; ++l) i.gomito[S(l)] = fd * -0.2 + fl * (l == 0 ? 0.35 : -1.0) + V3{0, 0, l == 0 ? -0.9 : -0.45}, i.ginocchio[S(l)] = fd + fl * (l == 0 ? 0.2 : -0.2), i.piede[S(l)] = V3{x, 0, terra} + fl * (l == 0 ? 0.13 : -0.13) + fd * (l == 0 ? 0.10 : -0.08);
+        for (int l = 0; l < 2; ++l) i.gomito[S(l)] = fd * -0.2 + fl * (l == 0 ? 0.35 : -1.0) + V3{0, 0, l == 0 ? -0.9 : -0.45}, i.ginocchio[S(l)] = fd + fl * (l == 0 ? 0.2 : -0.2), i.piede[S(l)] = V3{x, y_, terra} + fl * (l == 0 ? 0.13 : -0.13) + fd * (l == 0 ? 0.10 : -0.08);
     }
     if (su_ < 1) {                     // rannicchiato sul fondo, la schiena alla paratia dei piloti, le mani sulle ginocchia; si guarda attorno
         const double k = su_ * su_ * (3 - 2 * su_), g_ = 0.8 * std::sin(tempo * 0.31) + 0.4 * std::sin(tempo * 0.83);
         auto fra = [&](V3 a, V3 b) { return a + (b - a) * k; };
-        i.bacino = fra({x - 0.10, 0, z + 0.07}, i.bacino), i.prua *= k, i.inclina = misto(sta ? -0.05 : 0.5, i.inclina, k), i.lato *= k;
+        i.bacino = fra({x - 0.10, y_, z + 0.07}, i.bacino), i.prua *= k, i.inclina = misto(sta ? -0.05 : 0.5, i.inclina, k), i.lato *= k;
         i.sguardo = fra(sta ? V3{std::cos(g_), std::sin(g_), -0.12} : V3{0.5, 0.1, -0.9}, i.sguardo);
         for (int l = 0; l < 2; ++l) {
             const double s = l == 0 ? 1 : -1;
-            i.piede[S(l)] = fra({x + (stretto ? 0.12 : 0.38), s * 0.14, terra}, i.piede[S(l)]), i.mano[S(l)] = fra({x + 0.24, s * 0.15, z + 0.27}, i.mano[S(l)]);
+            i.piede[S(l)] = fra({x + (stretto ? 0.12 : 0.38), y_ + s * 0.14, terra}, i.piede[S(l)]), i.mano[S(l)] = fra({x + 0.24, y_ + s * 0.15, z + 0.27}, i.mano[S(l)]);
             i.ginocchio[S(l)] = fra({0.5, s * 0.15, 1}, i.ginocchio[S(l)]), i.gomito[S(l)] = fra({-0.4, s * 0.9, -0.5}, i.gomito[S(l)]);
         }
     }

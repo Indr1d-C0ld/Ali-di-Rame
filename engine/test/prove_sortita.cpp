@@ -62,7 +62,7 @@ TEST_CASE("ordini: ogni aereo ha i suoi compiti, e ogni ordine sta in piedi") {
                 CHECK((o.meta.x > te().ovest && o.meta.x < te().est && o.meta.y > te().sud && o.meta.y < te().nord));
                 CHECK(o.testo == p.testo);
                 CHECK(norma(o.meta - p.meta) == 0);
-                const bool casa_loro = k == Compito::pallone || k == Compito::colonna || k == Compito::campo || k == Compito::fotografie || k == Compito::artiglieria || k >= Compito::agente;
+                const bool casa_loro = k == Compito::pallone || k == Compito::colonna || k == Compito::campo || k == Compito::fotografie || k == Compito::artiglieria || (k >= Compito::agente && k != Compito::sommergibile);      // un sommergibile sta in mare, davanti a casa di chi lo cerca
                 if (casa_loro) CHECK(te().nostra(o.meta.x, o.meta.y) != aereo_nostro(a));   // il bersaglio è di là
             }
         }
@@ -462,7 +462,7 @@ TEST_CASE("ufficio: il foglio si batte da se, e ogni aereo mostra solo i suoi co
     Ordini u(3);
     Tela t;
     for (int a = 0; a < AEREI_IN_VOLO; ++a) {
-        const Compito c = aereo_delle_spie(a) ? Compito::agente : aereo_grande(a) || aereo_notturno(a) ? Compito::bombardamento : aereo_biposto(a) || aereo_solitario(a) ? Compito::fotografie : Compito::caccia;
+        const Compito c = aereo_delle_spie(a) ? Compito::agente : adatto(Compito::sommergibile, a) ? Compito::sommergibile : aereo_grande(a) || aereo_notturno(a) ? Compito::bombardamento : aereo_biposto(a) || aereo_solitario(a) ? Compito::fotografie : Compito::caccia;
         u.imposta(a, c, 0, 1, true, 2);
         CHECK(u.ordine().aereo == a);
         u.scegli(Ordini::compito, 1);

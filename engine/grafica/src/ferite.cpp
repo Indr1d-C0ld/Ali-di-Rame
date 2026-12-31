@@ -109,7 +109,7 @@ void sangue_fuori(const Velivolo& v, V3 P, V3 N, double mpp, Tinta& c) {
         const Pilota& u = v.uomo(k);
         if (!u.presente || u.colato < 0.002) continue;
         double x = s.fusoliera.x_abitacolo - 0.30, y = (k ? -1 : 1) * s.fusoliera.y_pilota;
-        if (k == 1 && s.fusoliera.x_osservatore != 0) x = s.fusoliera.x_osservatore - 0.25, y = 0;
+        if (k == 1 && s.fusoliera.x_osservatore != 0) x = s.fusoliera.x_osservatore - 0.25, y = s.fusoliera.y_osservatore;
         for (const auto& q : s.uomini) if (q.posto == k) x = q.x - 0.25, y = 0;
         const double tanto = std::sqrt(u.colato), dietro = x - P.x, w = u.nel_vento, giro = std::abs(N.z) > 0.7 ? P.y : P.z * (P.y > 0 ? 1.0 : -1.0) + 0.6 * P.y;
         const auto se = static_cast<std::uint32_t>(701 + 13 * k + v.numero % 97);

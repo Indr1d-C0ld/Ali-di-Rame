@@ -7,6 +7,14 @@ namespace kots {
 
 namespace {
 std::size_t S(int i) { return static_cast<std::size_t>(i); }
+// Dove si mettono i marinai: ogni scafo ha il dorso, il motore e la coda a un'altra altezza. La manovella dell'M.5 è [F63], il resto [S]
+struct Posti { V3 perno, coperta, giu, montante, orlo, coda; };      // la manovella; il posto in piedi sullo scafo, quello in acqua accanto; dove va la sinistra; dove ci si tiene dall'acqua; il dorso davanti alla coda
+Posti posti_di(const Scheda& s) {
+    const auto& r = s.gruppi[0].radiatore;
+    if (s.fusoliera.stile == "scafo_w18") return {{0.36, 0, 1.62}, {0.82, 0.30, 0.415}, {0.95, 1.00, 0}, {0.34, 0.32, 1.50}, {0.90, 0.44, 0.42}, {-3.90, 0.16, 0.41}};      // il radiatore sta nell'ala: davanti al motore c'è posto
+    if (s.fusoliera.stile == "scafo_lohner") return {{0.80, 0, 1.76}, {0.70, 0.36, 0.53}, {0.95, 1.08, 0}, {0.46, 0.32, 1.60}, {0.80, 0.50, 0.55}, {-4.20, 0.16, 0.39}};
+    return {{r[0] + 0.10, 0, r[2] - 0.14}, {0.62, 0.40, 0.555}, {0.75, 1.05, 0}, {0.42, 0.30, 1.72}, {0.55, 0.50, 0.75}, {-4.35, 0.14, 0.55}};
+}
 }  // namespace
 
 void posa_a_terra(Velivolo& v, V3 dove, double prua, double quota, int acqua) {
@@ -50,9 +58,9 @@ void Avieri::schiera(Scena& s, int k, int b, std::uint64_t seme) {
     const double pr = assetto_di(v.q).prua;
     if (in_acqua) {
         const double tip = v.scheda().inferiore.semiapertura;
-        const V3 dove[4]{{2.6, 1.4, 0}, {-0.5, tip + 0.45, 0}, {-0.5, -tip - 0.45, 0}, {-4.35, 0.65, 0}};
+        const V3 dove[4]{{2.6, 1.4, 0}, {-0.5, tip + 0.45, 0}, {-0.5, -tip - 0.45, 0}, {posti_di(v.scheda()).coda.x, 0.65, 0}};
         for (int i = 0; i < 4; ++i) {
-            Uomo u(Divisa::marinaio_it, seme * 37 + S(i) * 5 + 1);
+            Uomo u(it ? Divisa::marinaio_it : Divisa::marinaio_au, seme * 37 + S(i) * 5 + 1);
             u.elmetto = false;
             chi[S(i)] = s.metti_uomo(std::move(u), v.in_mondo(dove[i]), pr + (i == 0 ? PI : i == 1 ? -PI / 2 : i == 2 ? PI / 2 : -PI / 2));
         }
@@ -96,13 +104,12 @@ void Avieri::in_laguna(Scena& s, double dt) {
         if (std::hypot(u.pos.x - dove.x, u.pos.y - dove.y) > 0.25) u.meta = dove, u.ha_meta = true, u.passo_voluto = passo;
         else u.ha_meta = false, u.prua += std::clamp(std::remainder(guarda - u.prua, 2 * PI), -3 * dt, 3 * dt);
     };
-    const auto& r = v.scheda().gruppi[0].radiatore;
-    const V3 perno{r[0] + 0.10, 0, r[2] - 0.14}, coperta{0.62, 0.40, 0.555}, giu{0.75, 1.05, 0};      // la manovella, il posto in piedi sullo scafo, quello in acqua accanto
+    const auto [perno, coperta, giu, montante, bordo_, coda] = posti_di(v.scheda());
     auto alla_manovella = [&](double g, double sale) {           // sale: 0 in acqua, 1 sullo scafo
         const V3 a = fondo(giu), b = v.in_mondo(coperta), piedi{misto(a.x, b.x, liscio(0.35, 1, sale)), misto(a.y, b.y, liscio(0.35, 1, sale)), misto(a.z, b.z, liscio(0, 0.65, sale))};
         Corpo c = in_piedi(piedi, pr - 0.45 * sale - (1 - sale) * PI / 2, 0.05 + 0.25 * sale * (1 - sale) * 4, 0.12 + 0.18 * sale, uomo(0).mis, uomo(0).tempo);
-        const V3 m = v.in_mondo(perno + V3{0.05, 0.15 * std::sin(g), -0.15 * std::cos(g)}), orlo = v.in_mondo({0.55, 0.50, 0.75});
-        c.i.mano[1] = sale > 0.9 ? m : orlo - av * 0.2, c.i.mano[0] = sale > 0.9 ? v.in_mondo({0.42, 0.30, 1.72}) : orlo + av * 0.2;      // la sinistra a un montante della gondola
+        const V3 m = v.in_mondo(perno + V3{0.05, 0.15 * std::sin(g), -0.15 * std::cos(g)}), orlo = v.in_mondo(bordo_);
+        c.i.mano[1] = sale > 0.9 ? m : orlo - av * 0.2, c.i.mano[0] = sale > 0.9 ? v.in_mondo(montante) : orlo + av * 0.2;      // la sinistra a un montante della gondola
         c.i.sguardo = unita((sale > 0.9 ? m : orlo) - (piedi + V3{0, 0, 1.6}));
         posa(0, c.i);
     };
@@ -115,12 +122,12 @@ void Avieri::in_laguna(Scena& s, double dt) {
         if (su > 0.1 && !v.fermo) v.spinte.push_back({v.id.fus, v.q.inversa({0, 0, -140}), {xw, l * tip, 0.5}, dt - 1e-6});
     };
     auto tiene_la_coda = [&] {
-        const V3 piedi = fondo({-4.35, 0.62, 0}), dorso = v.in_mondo({-4.35, 0.14, 0.55});
+        const V3 piedi = fondo({coda.x, 0.62, 0}), dorso = v.in_mondo(coda);
         Corpo c = in_piedi(piedi, pr - PI / 2, 0.08, 0.20, uomo(3).mis, uomo(3).tempo);
         c.i.mano[0] = dorso + av * 0.20, c.i.mano[1] = dorso - av * 0.18, c.i.sguardo = unita(av + V3{0, 0, 0.1});
         posa(3, c.i);
         const double storta = std::remainder(pr - rotta_, 2 * PI);                                   // e tiene il muso dove deve andare, che l'elica lo porterebbe di lato
-        if (!v.fermo) v.spinte.push_back({v.id.fus, {0, std::clamp(storta * 2500 + v.w.z * 1500, -350.0, 350.0), 0}, {-4.35, 0, 0.45}, dt - 1e-6});
+        if (!v.fermo) v.spinte.push_back({v.id.fus, {0, std::clamp(storta * 2500 + v.w.z * 1500, -350.0, 350.0), 0}, {coda.x, 0, coda.z - 0.10}, dt - 1e-6});
     };
     auto tutti_tengono = [&] {
         for (int i = 1; i < 3; ++i) if (in_gamba(i)) tiene_l_ala(i, i == 1 ? 1.0 : -1.0);

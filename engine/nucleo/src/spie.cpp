@@ -82,7 +82,7 @@ std::string lontano(double m) { return m < 950 ? f("%.0f metri", std::round(m / 
 void Sortita::prepara_spie(Scena& z) {
     auto& v = z.corpi[0];
     bombe_prima_ = v.bombe;
-    if (ordine.compito < Compito::agente) return;
+    if (ordine.compito < Compito::agente || ordine.compito == Compito::sommergibile) return;
     const bool noi = aereo_nostro(ordine.aereo);
     Casuale k(ordine.seme * 977 + 31 + static_cast<std::uint64_t>(ordine.compito));
     rete_ = fronte ? fronte->rete(ordine.giorno).uomini > 0 : ordine.seme % 2 == 0;
@@ -195,7 +195,7 @@ bool Sortita::tira_la_leva(Scena& z) {
 // ---------------------------------------------------------------- ogni quadro
 
 void Sortita::spie(Scena& z, double dt) {
-    if (ordine.compito < Compito::agente) return;
+    if (ordine.compito < Compito::agente || ordine.compito == Compito::sommergibile) return;
     auto& v = z.corpi[0];
     if (v.scheda().silenziatore.c_e && !v.silenziatore_a_mano && v.pilota.vivo) {      // si parte e si sale a scarico libero, per non sforzare il motore; la maniglia si tira solo di là, e si molla se il tubo è troppo rosso [F: De Carlo]
         const bool di_la = decollato_ && !v.a_terra && !ordine.linea.nostra(v.pos.x, v.pos.y);

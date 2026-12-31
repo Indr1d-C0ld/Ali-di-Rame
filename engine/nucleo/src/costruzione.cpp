@@ -45,7 +45,7 @@ struct Costruttore {
         fus = tronco("fusoliera anteriore", -1, f.x_muso, f.x_abitacolo, w, h, 0.0, parte.fus * m + (s.bimotore() ? 0.0 : s.masse.castello) + 0.3 * s.masse.cavi, s.bimotore() ? 0.16 : 0.07);
         abit = tronco("abitacolo", fus, f.x_abitacolo, f.x_posteriore, w, h, 0.0, parte.abit * m + s.masse.comandi + s.masse.equipaggiamento, 0.05);
         struct { double w, h, z; } dietro{w * 0.78, h * 0.80, 0.02}, fondo{w * 0.42, h * 0.50, 0.05};
-        if (f.stile == "scafo" || f.stile == "ufag" || f.stile == "spad" || f.stile == "phonix" || f.stile == "phonix_c" || f.stile == "camel" || f.stile == "nieuport" || f.stile == "pomilio" || f.stile == "re8" || f.stile == "bristol" || f.stile == "sva" || f.stile == "dfw" || f.stile == "sia" || f.stile == "aeg" || f.stile == "gotha")         // il dorso è dritto e il ventre sale: la coda sta tutta sopra l'asse, e a terra non deve toccare
+        if (s.idro() || f.stile == "ufag" || f.stile == "spad" || f.stile == "phonix" || f.stile == "phonix_c" || f.stile == "camel" || f.stile == "nieuport" || f.stile == "pomilio" || f.stile == "re8" || f.stile == "bristol" || f.stile == "sva" || f.stile == "dfw" || f.stile == "sia" || f.stile == "aeg" || f.stile == "gotha")         // il dorso è dritto e il ventre sale: la coda sta tutta sopra l'asse, e a terra non deve toccare
             for (auto* q : {&dietro, &fondo}) {
                 const double x = q == &dietro ? 0.5 * (f.x_posteriore + f.x_coda) : 0.5 * (f.x_coda + f.x_fine);
                 for (std::size_t i = 1; i < f.sezioni.size(); ++i)
@@ -231,12 +231,12 @@ struct Costruttore {
         p.interna = a.sepolta, p.cda = {0.012, 0.03, 0.03};
         w.parte = ultimo(), w.bocca = {a.x + 0.62, a.y, a.z};
         if (a.mobile) {                // sul cerchio: riposa verso poppa, a canna un poco alta
-            w.perno = {a.x, a.y, a.z}, w.raggio = a.cerchio, w.giro = a.posto == 1 && (s.a_prua() || s.voisin()) ? 0.0 : PI, w.alzo = 0.20;
+            w.perno = {a.x, a.y, a.z}, w.raggio = a.cerchio, w.giro = a.posto == 1 && s.arma_avanti() ? 0.0 : PI, w.alzo = 0.20;
             if (a.poppa_x != 0) w.perni = {w.perno};
             if (a.poppa_x != 0 && s.aggiunta) p.massa += 4, w.perni.push_back({a.poppa_x, a.y, a.poppa_z});      // il treppiede in più: quattro chili di tubo [S]
             p.semi = {0.30, 0.30, 0.14}, p.giunto.pos = p.cg, p.cda = {0.05, 0.05, 0.02};
             w.bocca = w.culla() + w.asse() * 0.72;
-            if (s.a_prua() || s.voisin()) (a.posto == 2 ? v.comandi.mira_poppa : v.comandi.mira) = w.asse();      // finché nessuno la muove resta dov'è
+            if (s.arma_avanti()) (a.posto == 2 ? v.comandi.mira_poppa : v.comandi.mira) = w.asse();      // finché nessuno la muove resta dov'è
         }
         const std::string dove = a.mobile ? (a.posto == 2 ? " del mitragliere" : " dell'osservatore") : a.sopra_ala ? " sull'ala" : a.y > 0 ? " sinistre" : a.y < 0 ? " destre" : "";
         if (a.mobile) agg("munizioni" + dove, Tipo::munizioni, s.larga() ? regge : abit, {a.x - 0.35, 0.20, s.grande() ? a.z - 0.95 : -0.25}, kg_nastro, {a.x - 0.38, 0.22, s.grande() ? a.z - 0.92 : -0.22}, {0.14, 0.09, 0.12}).interna = true;
@@ -366,8 +366,8 @@ struct Costruttore {
                 for (int t = 0; t < 2; ++t) asta(std::string("montante ausiliario") + quale[t] + lato_m(l), Tipo::montante, inf_[static_cast<std::size_t>(k)][0], punto_ala(b, a.ausiliario_y, l, xb[t]), punto_ala(a, a.ausiliario_y, l, xa[t]), 0.7, l, 0.007);
             if (a.esterno_y > 0)       // la V: tutt'e due le gambe partono dallo stesso piede
                 for (int t = 0; t < 2; ++t) {
-                    asta(std::string("montante a V") + quale[t] + lato_m(l), Tipo::montante, inf_[static_cast<std::size_t>(k)][0], punto_ala(b, yb[1], l, xb[t]), punto_ala(a, a.esterno_y, l, xa[t]), s.masse.montanti / 8, l, 0.013);
-                    v.parti.back().capo = sup_[static_cast<std::size_t>(k)][a.esterno_y > ya[2] ? 2 : 1], v.id.puntone[static_cast<std::size_t>(k)][static_cast<std::size_t>(t)] = ultimo();
+                    asta(std::string("montante a V") + quale[t] + lato_m(l), Tipo::montante, inf_[static_cast<std::size_t>(k)][static_cast<std::size_t>(campate - 1)], punto_ala(b, yb[static_cast<std::size_t>(campate)], l, xb[t]), punto_ala(a, a.esterno_y, l, xa[t]), s.masse.montanti / 8, l, 0.013);
+                    v.parti.back().capo = sup_[static_cast<std::size_t>(k)][a.esterno_y > ya[static_cast<std::size_t>(campate + 1)] ? static_cast<std::size_t>(campate + 1) : static_cast<std::size_t>(campate)], v.id.puntone[static_cast<std::size_t>(k)][static_cast<std::size_t>(t)] = ultimo();
                 }
             for (int n = 0; n < campate; ++n) {
                 const std::string dove = quale_campata(n);
@@ -448,7 +448,7 @@ struct Costruttore {
         const double zd = s.z_deriva, zc = zd + c.altezza / 2, cv = c.corda_deriva + c.corda_timone;
         agg("deriva", Tipo::deriva, coda, {c.x_deriva, 0, zd}, m * 0.08, {c.x_deriva, 0, zc - 0.05}, {c.corda_deriva / 2, 0.025, c.altezza * 0.42}).schiaccia = 2.0e3;
         const int d = ultimo();
-        agg("timone", Tipo::timone, coda, {c.x_deriva - c.corda_deriva / 2, 0, zd}, m * 0.18, {c.x_deriva - cv / 2, 0, zc}, {c.corda_timone / 2, 0.02, c.altezza * (s.nieuport27() ? 0.42 : 0.55)}).schiaccia = 1.5e3;      // il mezzo cuore del 27 in basso si ritira: un rettangolo intero, a coda giù, toccherebbe l'erba
+        agg("timone", Tipo::timone, coda, {c.x_deriva - c.corda_deriva / 2, 0, zd}, m * 0.18, {c.x_deriva - cv / 2, 0, zc}, {c.corda_timone / 2, 0.02, c.altezza * (s.nieuport27() ? 0.42 : s.fusoliera.stile == "scafo_w18" ? 0.49 : 0.55)}).schiaccia = 1.5e3;      // il mezzo cuore del 27 in basso si ritira: un rettangolo intero, a coda giù, toccherebbe l'erba
         const int tm = ultimo();
         Striscia t;
         t.piano = 3, t.coda = true, t.c = {1, 0, 0}, t.s = {0, 0, 1}, t.n = {0, 1, 0}, t.corda = cv;
@@ -623,7 +623,7 @@ struct Costruttore {
 
     void siede(int posto) {
         double x = posto ? s.fusoliera.x_osservatore : s.fusoliera.x_abitacolo - 0.52, k = (posto ? s.masse.osservatore : s.masse.pilota) / 80.0;
-        V3 su{0, posto ? 0.0 : s.fusoliera.y_pilota, posto ? s.fusoliera.z_osservatore : s.fusoliera.z_pilota};
+        V3 su{0, posto ? s.fusoliera.y_osservatore : s.fusoliera.y_pilota, posto ? s.fusoliera.z_osservatore : s.fusoliera.z_pilota};
         for (const auto& u : s.uomini) if (posto > 1 && u.posto == posto) x = u.x, su = {0, u.y, u.z}, k = u.kg / 80.0;
         static const char* const DI[]{"", " dell'osservatore", " del mitragliere", " del secondo pilota"};
         const std::string suo = DI[posto];

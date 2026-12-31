@@ -123,7 +123,8 @@ void Velivolo::contatto(double dt, Ambiente& a) {
             const double va_ = punto(vt, piano), vl = punto(vt, lat);
             forza = s.normale * N - piano * (0.45 * N * va_ / std::max(0.4, std::abs(va_))) - lat * (0.95 * N * vl / std::max(0.4, std::abs(vl)));
         } else if (barca && !sciolto(p) && norma(p.semi) > 0) {      // un'ala che pesca: piano si appoggia, in corsa si pianta e gira l'aereo, o si strappa
-            const double fondo_ = std::min(d, 0.25), lungo = 2 * (p.semi.y + p.semi.z), vv = norma(vt);
+            const bool verticale = p.tipo == Tipo::timone || p.tipo == Tipo::deriva;      // un timone tocca col filo di sotto, non con tutta l'altezza
+            const double fondo_ = std::min(d, 0.25), lungo = verticale ? 2 * p.semi.y + 0.4 * p.semi.x : 2 * (p.semi.y + p.semi.z), vv = norma(vt);
             N = std::max(0.0, 1000 * G0 * 0.10 * lungo * fondo_ - 120 * lungo * vn);
             forza = s.normale * N - vt * (0.5 * 1000 * 0.35 * lungo * fondo_ * vv + 20 * lungo);
         } else {

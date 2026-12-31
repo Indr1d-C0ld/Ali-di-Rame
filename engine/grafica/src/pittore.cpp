@@ -82,7 +82,7 @@ Tinta mimetica_oeffag(double x, double y) {   // pennellate a ricciolo, una sull
 bool galleria(const Scheda& s, V3 P) { return s.gotha() && P.x < -2.04 && P.x > -5.55 && P.z < 0.0 && std::abs(P.y) < 0.80 * misto(0.415, 0.232, std::clamp((-2.0 - P.x) / 3.55, 0.0, 1.0)) && P.z < misto(-0.50, -0.27, std::clamp((-2.0 - P.x) / 3.55, 0.0, 1.0)); }
 bool bocca(const Scheda& s, V3 P) { return galleria(s, P) || (s.voisin() && P.z > -0.30 && apertura(s, P.x, P.y) < 1) || (P.z > (s.doppia() && P.x < (s.grande() ? -0.9 : 0.0) ? 0.08 : 0.30) && std::abs(P.y) < 1.2 && apertura(s, P.x, P.y) < 1); }
 
-enum class Livrea : std::uint8_t { hanriot, oeffag, saml, brandenburg, brandenburg_notte, caproni, caproni_notte, aviatik, ufag, spad, phonix, camel, phonix_c, spad_91, phonix_due, nieuport, nieuport27, pomilio, re8, sva, albatros5, dfw, sia, sp3, bristol, aeg, gotha, voisin, scafo };
+enum class Livrea : std::uint8_t { hanriot, oeffag, saml, brandenburg, brandenburg_notte, caproni, caproni_notte, aviatik, ufag, spad, phonix, camel, phonix_c, spad_91, phonix_due, nieuport, nieuport27, pomilio, re8, sva, albatros5, dfw, sia, sp3, bristol, aeg, gotha, voisin, scafo , marina_ku};
 Livrea livrea_di(const Scheda& s) {
     if (s.livrea == "oeffag_153") return Livrea::oeffag;
     if (s.livrea == "albatros_d5") return Livrea::albatros5;
@@ -92,6 +92,7 @@ Livrea livrea_di(const Scheda& s) {
     if (s.livrea == "gotha_esagoni") return Livrea::gotha;
     if (s.livrea == "voisin_sit") return Livrea::voisin;
     if (s.livrea == "macchi_m5") return Livrea::scafo;
+    if (s.livrea == "w18_a78" || s.livrea == "lohner_l127") return Livrea::marina_ku;
     if (s.livrea == "sp3_33" || s.livrea == "sp3_35") return Livrea::sp3;
     if (s.livrea == "aviatik_138") return Livrea::aviatik;
     if (s.livrea == "ufag_161") return Livrea::ufag;
@@ -1767,6 +1768,7 @@ bool tinta_pomilio(const Pezza& q, const Scheda& s, Tinta& t) {
 #include "tinta_gotha.inc"
 #include "tinta_voisin.inc"
 #include "tinta_m5.inc"
+#include "tinta_ku.inc"
 
 Tinta tinta(const Pezza& q, const Scheda& s, Livrea come) {
     const V3& P = q.P;
@@ -1783,6 +1785,8 @@ Tinta tinta(const Pezza& q, const Scheda& s, Livrea come) {
         if (tinta_voisin(q, s, t)) return t;
     } else if (come == Livrea::scafo) {
         if (tinta_m5(q, s, t)) return t;
+    } else if (come == Livrea::marina_ku) {
+        if (tinta_ku(q, s, t)) return t;
     } else if (come == Livrea::sia) {
         if (tinta_sia(q, s, t)) return t;
     } else if (come == Livrea::sp3) {

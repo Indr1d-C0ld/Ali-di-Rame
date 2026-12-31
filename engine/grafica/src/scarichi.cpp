@@ -37,6 +37,12 @@ std::vector<Bocca> scarichi_di(const Velivolo& v) {
         else b.push_back({o + V3{0.55, -0.27, 0.33}, unita(V3{0.10, -0.95, 0.10}), 0.055, 0});
         return b;
     }
+    if (s.idro() && !e_italiana(s.nazione)) {      // lo Hiero e il Daimler: sei tubi corti a destra, uno per cilindro (con_scafo.hpp)
+        const V3 o = v.sede_n(0).dove;
+        const bool due = s.affiancati();
+        for (int k = 0; k < 6; ++k) b.push_back({o + V3{(due ? 0.45 - 0.178 * k : 0.40 - 0.160 * k) - 0.055, -0.222, due ? 0.435 : 0.415}, unita(V3{-0.5, -0.8, 0.3}), 0.026, 0});
+        return b;
+    }
     if (s.idro()) {                    // sei tromboncini a destra della gondola, voltati all'indietro [S]
         const V3 o = v.sede_n(0).dove;
         for (int k = 0; k < 6; ++k) b.push_back({o + V3{0.44 - 0.172 * k - 0.075, -0.240, 0.445}, unita(V3{-0.6, -0.7, 0.35}), 0.028, 0});

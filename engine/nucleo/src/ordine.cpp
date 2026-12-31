@@ -16,10 +16,10 @@ namespace kots {
 namespace {
 struct Luogo { double lat, lon; const char* nome; };
 constexpr const char* COMPITO[COMPITI]{"Caccia al ricognitore", "Scorta a un ricognitore", "Attacco a un pallone", "Mitragliamento di una colonna", "Incursione su un campo", "Ricognizione fotografica", "Direzione del tiro", "Bombardamento di una passerella",
-                                           "Un informatore da posare di là", "Un informatore col paracadute", "Lettura dei teli", "Piccioni per un informatore", "Lancio di manifestini", "Bombardamento delle retrovie"};
-constexpr const char* FILE_[AEREI_IN_VOLO]{"hanriot_hd1", "albatros_d3_oef153", "saml_s2", "brandenburg_c1", "caproni_ca3", "brandenburg_c1_notte", "aviatik_d1", "ufag_c1", "spad7", "phonix_d1", "sopwith_camel", "phonix_c1", "spad13", "phonix_d2", "nieuport11", "pomilio_pe", "re8", "sva5", "albatros_d5", "dfw_c5", "sia7b", "sp3", "nieuport27", "bristol_f2b", "aeg_g4", "gotha_g4", "voisin_sit", "macchi_m5"};
-constexpr const char* CASA[AEREI_IN_VOLO]{"S. Luca", "Ghirano", "S. Luca", "Motta di Livenza", "Padova", "La Comina", "S. Fior", "Gajarine", "Marcon", "S. Pietro in Campo", "Grossa", "Godega", "Quinto di Treviso", "Colle Umberto", "Marcon", "Marcon", "Istrana", "S. Pelagio", "S. Fior", "Motta di Livenza", "Istrana", "S. Pietro in Gu", "S. Luca", "Villaverla", "La Comina", "La Comina", "Marcon", "Sant'Andrea"};
-constexpr const char* REPARTO[AEREI_IN_VOLO]{"78a Squadriglia", "Flik 51/J", "115a Squadriglia", "Flik 19", "7a Squadriglia Caproni", "Flik 105/G", "Flik 74/J", "Flik 4/D", "77a Squadriglia", "Flik 30/J", "28 Squadron", "Flik 28/D", "91a Squadriglia", "Flik 68/J", "77a Squadriglia", "23a Squadriglia", "34 Squadron", "87a Squadriglia", "Jasta 39", "FA(A) 204", "36a Squadriglia", "33a Squadriglia", "79a Squadriglia", "139 Squadron", "Bogohl 4", "Flik 103/G", "Servizio informazioni, 3a Armata", "260a Squadriglia"};      // la 105/G, che era la 33, stava fra La Comina e Aviano [F, dossier 16]; la 7a stava a Padova dal 4 gennaio al 22 luglio 1918 [F, dossier 9]
+                                           "Un informatore da posare di là", "Un informatore col paracadute", "Lettura dei teli", "Piccioni per un informatore", "Lancio di manifestini", "Bombardamento delle retrovie", "Caccia a un sommergibile"};
+constexpr const char* FILE_[AEREI_IN_VOLO]{"hanriot_hd1", "albatros_d3_oef153", "saml_s2", "brandenburg_c1", "caproni_ca3", "brandenburg_c1_notte", "aviatik_d1", "ufag_c1", "spad7", "phonix_d1", "sopwith_camel", "phonix_c1", "spad13", "phonix_d2", "nieuport11", "pomilio_pe", "re8", "sva5", "albatros_d5", "dfw_c5", "sia7b", "sp3", "nieuport27", "bristol_f2b", "aeg_g4", "gotha_g4", "voisin_sit", "macchi_m5", "brandenburg_w18", "lohner_l"};
+constexpr const char* CASA[AEREI_IN_VOLO]{"S. Luca", "Ghirano", "S. Luca", "Motta di Livenza", "Padova", "La Comina", "S. Fior", "Gajarine", "Marcon", "S. Pietro in Campo", "Grossa", "Godega", "Quinto di Treviso", "Colle Umberto", "Marcon", "Marcon", "Istrana", "S. Pelagio", "S. Fior", "Motta di Livenza", "Istrana", "S. Pietro in Gu", "S. Luca", "Villaverla", "La Comina", "La Comina", "Marcon", "Sant'Andrea", "Trieste", "Parenzo"};
+constexpr const char* REPARTO[AEREI_IN_VOLO]{"78a Squadriglia", "Flik 51/J", "115a Squadriglia", "Flik 19", "7a Squadriglia Caproni", "Flik 105/G", "Flik 74/J", "Flik 4/D", "77a Squadriglia", "Flik 30/J", "28 Squadron", "Flik 28/D", "91a Squadriglia", "Flik 68/J", "77a Squadriglia", "23a Squadriglia", "34 Squadron", "87a Squadriglia", "Jasta 39", "FA(A) 204", "36a Squadriglia", "33a Squadriglia", "79a Squadriglia", "139 Squadron", "Bogohl 4", "Flik 103/G", "Servizio informazioni, 3a Armata", "260a Squadriglia", "Seeflugstation Triest", "Seeflugstation Parenzo"};      // la 105/G, che era la 33, stava fra La Comina e Aviano [F, dossier 16]; la 7a stava a Padova dal 4 gennaio al 22 luglio 1918 [F, dossier 9]
 constexpr int MESE[5]{5, 1, 3, 6, 7};            // del 1918: quando un tempo scelto a piacere è di casa
 // dove, di là e di qua: il punto sta quattro o cinque chilometri dietro la linea
 constexpr Luogo DI_LA[]{{45.742, 12.503, "le batterie a oriente di Ponte di Piave"}, {45.668, 12.592, "i depositi presso S. Donà"}, {45.868, 12.262, "le riserve fra Susegana e Conegliano"}, {45.802, 12.402, "gli accantonamenti a nord di Cimadolmo"}};
@@ -27,6 +27,9 @@ constexpr Luogo DI_QUA[]{{45.782, 12.212, "le batterie fra Spresiano e Arcade"},
 // la laguna e il basso Piave, dove volavano gli idrovolanti di Sant'Andrea: di qua il litorale e Venezia, di là la palude bonificata fra il Piave e la Livenza [F i luoghi; che cosa ci sta è S]
 constexpr Luogo MARE_LA[]{{45.606, 12.720, "le batterie di Grisolera"}, {45.590, 12.790, "i depositi di Revedoli"}, {45.655, 12.690, "gli accantonamenti di Torre di Mosto"}, {45.665, 12.600, "le batterie dietro S. Donà"}};
 constexpr Luogo MARE_QUA[]{{45.500, 12.590, "le batterie del Cavallino"}, {45.560, 12.480, "le retrovie di Portegrandi"}, {45.437, 12.360, "l'Arsenale di Venezia"}, {45.527, 12.640, "le linee di Cavazuccherina"}};
+// dall'altra parte del golfo: quello che i caccia di Trieste difendevano [F, dossier 64 §5], e dove i sommergibili italiani venivano in agguato, sulle rotte fra Trieste e Pola [F la zona, dossier 65 §6; i punti sono S]
+constexpr Luogo GOLFO[]{{45.650, 13.757, "il porto di Trieste"}, {45.797, 13.548, "i cantieri di Monfalcone"}, {45.228, 13.594, "la stazione di Parenzo"}, {45.678, 13.392, "la stazione di Grado"}};
+constexpr Luogo AGGUATI[]{{45.290, 13.380, "al largo di Parenzo"}, {45.430, 13.370, "al largo di Salvore"}, {45.160, 13.450, "al largo di Orsera"}, {45.370, 13.420, "al largo di Umago"}};
 constexpr Luogo GUADI_LORO[]{{45.684, 12.508, "Zenson"}, {45.703, 12.478, "Salgareda"}, {45.722, 12.458, "Ponte di Piave"}};
 constexpr Luogo GUADI_NOSTRI[]{{45.776, 12.325, "Maserada"}, {45.774, 12.365, "le grave di Papadopoli"}, {45.800, 12.266, "Nervesa"}};
 
@@ -89,7 +92,7 @@ const char* file_di(int a) { return FILE_[static_cast<std::size_t>(a)]; }
 const char* reparto_di(int a) { return REPARTO[static_cast<std::size_t>(a)]; }
 const char* casa_di(int a) { return CASA[static_cast<std::size_t>(a)]; }
 int arrivo_di(int a) { return a == 6 ? giorno_di(1918, 1, 23) : a == 7 ? giorno_di(1918, 6, 1) : a == 9 ? giorno_di(1918, 6, 10) : a == 10 ? giorno_di(1917, 11, 28) : a == 11 ? giorno_di(1918, 5, 20) : a == 12 ? giorno_di(1918, 3, 11) : a == 13 ? giorno_di(1918, 6, 5) : a == 15 ? giorno_di(1918, 2, 15) : a == 16 ? giorno_di(1917, 11, 28) : a == 17 ? giorno_di(1918, 5, 20) : a == 18 ? giorno_di(1917, 11, 12) : a == 20 ? giorno_di(1917, 11, 28) : a == 23 ? giorno_di(1918, 7, 3) : a == 24 ? giorno_di(1917, 12, 8) : a == 25 ? giorno_di(1918, 4, 1) : a == 26 ? giorno_di(1918, 5, 15) : a == 27 ? giorno_di(1917, 11, 10) : primo_giorno(); }      // la 74/J nasce a S. Fior con gli Aviatik [F, dossier 9]; il Voisin è a Marcon per le prove a metà maggio [F, dossier 62]
-int partenza_di(int a) { return a == 18 ? giorno_di(1918, 3, 24) : a == 19 ? giorno_di(1918, 3, 14) : a == 20 ? giorno_di(1918, 6, 24) : a == 24 ? giorno_di(1918, 3, 25) : a == 25 ? giorno_di(1918, 9, 23) : armistizio(); }      // la Jasta 1 passa al fronte occidentale il 25 marzo [F]; l'ultima Flieger-Abteilung va via fra metà febbraio e metà marzo [C, dossier 46]
+int partenza_di(int a) { return a == 29 ? giorno_di(1918, 7, 31) : a == 18 ? giorno_di(1918, 3, 24) : a == 19 ? giorno_di(1918, 3, 14) : a == 20 ? giorno_di(1918, 6, 24) : a == 24 ? giorno_di(1918, 3, 25) : a == 25 ? giorno_di(1918, 9, 23) : armistizio(); }      // il Lohner: gli ultimi voli che conosciamo sono di giugno, il resto è scuola [S, dossier 65]; la Jasta 1 passa al fronte occidentale il 25 marzo [F]; l'ultima Flieger-Abteilung va via fra metà febbraio e metà marzo [C, dossier 46]
 const std::vector<SchedaCarico>& carichi_di(int a) {
     static const auto tutti = [] {
         std::vector<std::vector<SchedaCarico>> v;
@@ -105,6 +108,7 @@ int adatto_a(int aereo, Compito c, Retro che) {
     if (v.empty()) return SENZA_BOMBE;
     const bool spezza = c == Compito::ponte || (c == Compito::bombardamento && che == Retro::treno), brucia = c == Compito::campo || (c == Compito::bombardamento && (che == Retro::deposito || che == Retro::accampamento || che == Retro::parco));
     int r = 0;
+    if (c == Compito::sommergibile) for (std::size_t i = 0; i < v.size(); ++i) if (v[i].lotti[0].che == Ordigno::mina) return static_cast<int>(i);
     for (std::size_t i = 1; i < v.size(); ++i) {
         const auto& l = v[i].lotti;
         const bool fuoco = std::any_of(l.begin(), l.end(), [](const SchedaLotto& x) { return x.che == Ordigno::incendiaria; });
@@ -115,6 +119,8 @@ int adatto_a(int aereo, Compito c, Retro che) {
 }
 }  // namespace
 bool adatto(Compito c, int a) {
+    if (a == 29) return c == Compito::sommergibile;      // nel 1918 il Lohner non è più di prima linea: scuola, pattuglia, e la caccia ai sommergibili [F, dossier 65]
+    if (a == 28) return c == Compito::caccia || c == Compito::scorta;      // difesa della costa, e qualche scorta: non portava bombe [F, dossier 64]
     if (aereo_idro(a)) return c == Compito::caccia || c == Compito::scorta || c == Compito::pallone || c == Compito::colonna;      // la caccia, la scorta, e negli ultimi giorni le strade della ritirata [F, dossier 63]
     if (aereo_delle_spie(a)) return c == Compito::agente || c == Compito::piccioni;
     if (aereo_grande(a) || aereo_notturno(a)) return c == Compito::bombardamento || c == Compito::ponte || c == Compito::campo || c == Compito::volantini;      // quello che i Caproni facevano davvero, di notte e di giorno
@@ -123,6 +129,7 @@ bool adatto(Compito c, int a) {
         case Compito::caccia: case Compito::scorta: case Compito::pallone: return aereo_da_caccia(a);
         case Compito::fotografie: case Compito::artiglieria: case Compito::ponte: case Compito::bombardamento: return aereo_biposto(a);
         case Compito::agente: case Compito::paracadute: case Compito::segnali: case Compito::piccioni: return a == 2;      // il SAML al posto degli SP.4 che lo fecero davvero [S]; col Voisin, qui sopra; dall'altra parte non ne sappiamo niente
+        case Compito::sommergibile: return false;
         default: return true;
     }
 }
@@ -233,13 +240,14 @@ Ordine Ordine::scrivi(Compito c, int aereo, int tempo, int avversari, bool da_te
         for (const double fondo : {9000.0, 1e9}) {
             double meglio = 1e18;
             for (const auto& w : te.paesi)
-                if (const double d = suo(w.x, w.y), e = std::hypot(w.x - p.x, w.y - p.y); d > margine + 200 && d < fondo + margine && e < meglio) meglio = e, te.in_geo({w.x, w.y, 0}, l.lat, l.lon), l.nome = w.nome == "Vittorio V." ? "Vittorio" : w.nome.c_str();
+                if (const double d = suo(w.x, w.y), e = std::hypot(w.x - p.x, w.y - p.y); w.x <= te.est_guerra && d > margine + 200 && d < fondo + margine && e < meglio) meglio = e, te.in_geo({w.x, w.y, 0}, l.lat, l.lon), l.nome = w.nome == "Vittorio V." ? "Vittorio" : w.nome.c_str();
             if (meglio < 1e17) break;
         }
         return l;
     };
     const bool idro = aereo_idro(o.aereo);
-    const Luogo di_la = di_oggi(idro ? scegli(MARE_LA) : noi ? (Z == 2 ? scegli(ALTO_LA) : Z ? scegli(GRAPPA_LA) : scegli(DI_LA)) : (Z == 2 ? scegli(ALTO_QUA) : Z ? scegli(GRAPPA_QUA) : scegli(DI_QUA)), lato), di_qua = di_oggi(idro ? scegli(MARE_QUA) : noi ? (Z == 2 ? scegli(ALTO_QUA) : Z ? scegli(GRAPPA_QUA) : scegli(DI_QUA)) : (Z == 2 ? scegli(ALTO_LA) : Z ? scegli(GRAPPA_LA) : scegli(DI_LA)), -lato);
+    const bool golfo = idro && !noi;                 // dalla parte di Trieste: a difendere sono i porti loro, a essere fotografata la laguna nostra
+    const Luogo di_la = golfo ? scegli(MARE_QUA) : di_oggi(idro ? scegli(MARE_LA) : noi ? (Z == 2 ? scegli(ALTO_LA) : Z ? scegli(GRAPPA_LA) : scegli(DI_LA)) : (Z == 2 ? scegli(ALTO_QUA) : Z ? scegli(GRAPPA_QUA) : scegli(DI_QUA)), lato), di_qua = golfo ? scegli(GOLFO) : di_oggi(idro ? scegli(MARE_QUA) : noi ? (Z == 2 ? scegli(ALTO_QUA) : Z ? scegli(GRAPPA_QUA) : scegli(DI_QUA)) : (Z == 2 ? scegli(ALTO_LA) : Z ? scegli(GRAPPA_LA) : scegli(DI_LA)), -lato);
     auto citta_di = [&](bool nostre) {
         if (idro && nostre) return Luogo{45.437, 12.340, "Venezia"};
         return Z == 2 ? nostre ? scegli(CITTA_ALTO_QUA) : scegli(CITTA_ALTO_LA) : Z ? nostre ? scegli(CITTA_GRAPPA_QUA) : scegli(CITTA_GRAPPA_LA) : nostre ? scegli(CITTA_NOSTRE) : scegli(CITTA_LORO);
@@ -423,6 +431,15 @@ Ordine Ordine::scrivi(Compito c, int aereo, int tempo, int avversari, bool da_te
                        o.al_buio() ? "Ascoltano, prima di accendere i proiettori: gli ultimi chilometri col motore al minimo." : aereo_solitario(o.aereo) ? "Si mira a occhio, dalla mezzaluna alla radice dell'ala: sotto i seicento metri, veloci e in piano, e via." : "Mira l'osservatore, dal foro nel pavimento: tenere quota, velocità e ali in piano finché non ha finito."};
             break;
         }
+        case Compito::sommergibile: {
+            const Luogo l = scegli(AGGUATI);
+            const double g = k.uniforme(0, 2 * PI);
+            const V3 b = geo(l) + V3{k.uniforme(-1500, 1500), k.uniforme(-1500, 1500), 0}, d{std::cos(g), std::sin(g), 0};
+            o.meta = b - d * 3000, o.meta_b = b + d * 3000, o.luogo = l.nome, q = alta(450);
+            o.testo = {frase("Un sommergibile nemico è stato visto stamattina %s. A Pola confermano: non è dei nostri.", l.nome), "Cercarlo sulla rotta segnata, da quattrocento metri: a galla si vede da lontano, sotto resta un'ombra finché l'acqua è chiara.",
+                       "Vi vedrà anche lui, e in un minuto e mezzo sparisce. Le bombe vanno davanti al gorgo, non sul gorgo: scoppiano a otto metri di fondo."};
+            break;
+        }
         case Compito::volantini: {
             const Luogo l = di_oggi(citta_di(!noi), lato);
             o.meta = o.meta_b = geo(l), o.luogo = l.nome, q = alta(noi ? 1400 : 1500);
@@ -464,6 +481,7 @@ Ordine Ordine::scrivi(Compito c, int aereo, int tempo, int avversari, bool da_te
         case Compito::paracadute: o.tappe.push_back({con(o.meta, q), "il lancio"}); break;
         case Compito::segnali: o.tappe.push_back({con(o.meta, q), "i teli"}); break;
         case Compito::piccioni: o.tappe.push_back({con(o.meta, q), "la lanterna"}); break;
+        case Compito::sommergibile: o.tappe.push_back({con(o.meta, q), "la ricerca, un capo"}), o.tappe.push_back({con(o.meta_b, q), "la ricerca, l'altro capo"}); break;
         case Compito::volantini: o.tappe.push_back({con(o.meta, q), o.luogo}); break;
         case Compito::bombardamento: o.tappe.push_back({con((o.meta + o.meta_b) * 0.5, q), "il bersaglio"}); break;
     }

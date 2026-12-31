@@ -472,6 +472,25 @@ void modifica(const Pennellata& q_, double X, double Y, double mpp, V3 sole, dou
         if (fuori > 2.6) return;
         const bool muro = fuori < 0 && fuori > -std::max(0.6, 0.6 * mpp);
         ra = muro ? CAMPO : k > 0.60 ? CUOIO : k > 0.47 ? CAMPO : TERRA, folta = 0, luce = (muro ? 0.66 : k > 0.60 ? 0.46 : k > 0.47 ? 0.56 : 0.34) + 0.26 * n + 0.24 * n2 + 0.25 * n3;
+    } else if (c.tipo == Chiazza::Tipo::sagoma) {     // uno scafo sotto il pelo: un fuso scuro coi bordi che tremano
+        if (ra.base != ACQUA.base) return;
+        const double t = (X - c.a.x) * q_.ux + (Y - c.a.y) * q_.uy, l = std::abs(q_.ux * (Y - c.a.y) - q_.uy * (X - c.a.x)), u = 2 * t / std::max(1.0, q_.lungo) - 1;
+        if (std::abs(u) > 1) return;
+        const double mezzo = c.r * std::pow(1 - std::pow(std::abs(u), 2.6), 0.6) * (1 + 0.7 * n * (1.3 - c.fresca));
+        luce -= 0.30 * c.fresca * liscio(mezzo + 0.6 + 0.6 * mpp, mezzo - 0.6 - 0.3 * mpp, l);
+        luce = std::max(luce, 0.02);
+    } else if (c.tipo == Chiazza::Tipo::schiuma) {    // acqua rotta: densa in mezzo, a trine sull'orlo
+        const double q = d / c.r, forte = c.fresca * (1.15 - 0.75 * q * q), k = trama_fitta(X * 0.9, Y * 0.9, 81) * 0.6 + (bordo_ + n2) * 0.4;
+        if (q > 1 || k > forte) { if (q < 1 && ra.base == ACQUA.base) luce += 0.14 * c.fresca * (1 - q); return; }
+        ra = BIANCO, folta = 0, luce = 0.52 + 0.40 * (forte - k) + 0.16 * n3;
+    } else if (c.tipo == Chiazza::Tipo::nafta) {      // la nafta spiana le onde: un velo lucido, con le frange di colore dove si assottiglia
+        const double q = d / c.r + 0.35 * (trama_fitta(X * 0.16, Y * 0.16, 82) - 0.5) + 0.3 * n;
+        if (q > 1) return;
+        if (q > 0.62 && ra.base != ACQUA.base) return;             // la chiazza accanto, che c'è già, non si orla una seconda volta
+        const double frangia = std::fmod(q * 5.0 + 1.6 * bordo_, 1.0);
+        const bool colori = q > 0.62 && mpp < 0.45;
+        ra = colori && frangia < 0.14 ? OCRA : colori && frangia < 0.20 ? ROSSO : GRIGIOAZZURRO, folta = 0;
+        luce = (ra.base == GRIGIOAZZURRO.base ? 0.46 + 0.22 * liscio(0.1, 0.9, q) : 0.40) * (0.55 + 0.45 * c.fresca) + 0.10 * n;
     } else dipingi_cratere(c.forma, c.fresca, X, Y, mpp, sole, diretta, n, n2, n3, ra, luce, folta);
 }
 struct Vista_t {                       // il punto di terra sotto un pixel

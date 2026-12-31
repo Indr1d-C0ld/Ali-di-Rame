@@ -225,6 +225,32 @@ Le batterie sulle lastre che riportate a casa diventano bersagli per i vostri ca
 # Quanto è vero
 I numeri della battaglia vengono dalle fonti. Quanti colpi al giorno sparasse un pezzo nei mesi tranquilli non l'ho trovato: quelle cifre, e la probabilità di essere colpiti, sono stime. Le posizioni delle batterie sono inventate, nei luoghi dove potevano stare.
 
+@@ sommergibile | Il sommergibile | A GALLA, SOTTO, E L'OMBRA | Bersagli | 59
+D: Classe F, dislocamento | 262 t a galla, 319 sotto | F
+D: Lunghezza e larghezza | 45,6 e 4,22 m | F
+D: Velocità | 12,5 nodi a galla, 8 sotto | F
+D: Equipaggio | 26 uomini | F
+D: Armi | un cannone da 76/30, due tubi lanciasiluri | F
+D: Collaudato a | 45 m | F
+D: Per immergersi | un minuto e mezzo | S
+D: L'ombra a dieci metri | un terzo di quella a galla | S
+D: La bomba scoppia a | 8 m di fondo | S
+V: mare | sommergibile | emerso | Un battello della classe F a galla, con le vedette in torretta. Il disegno viene da due fotografie, dell'F.6 e dell'F.14.
+V: mare | sommergibile | scende | Si immerge. Quando la torretta sparisce resta un gorgo bianco, e lui è già più avanti.
+V: mare | sommergibile | sotto | L'ombra, a undici metri. Dall'alto si legge; di striscio l'acqua fa da specchio.
+V: mare | sommergibile | vinto | Costretto a galla. La gente sale in coperta, e la nafta allunga la sua scia.
+V: tempo |  | 15 set. 1916: il Foucault, davanti a Cattaro ¦ 9 apr. 1918: l'L.90 cerca sommergibili da Parenzo ¦ 7 lug. 1918: l'F.14 sfugge agli aerei a sud di Promontore | Sommergibili e idrovolanti in Adriatico.
+R: lohner_l idrovolanti traguardo bombardamento
+F: fouc fcla mars gerg doss mod
+# 
+Nel golfo di Trieste i sommergibili italiani aspettavano le navi sulla rotta fra Trieste e Pola. A cercarli andavano gli idrovolanti, lenti e con molta benzina.
+# Trovarlo
+A galla si vede da lontano, per la scia. Le vedette però vedono anche voi, e a voi conviene arrivare dalla parte del sole. Sotto, se il mare è chiaro, resta un'ombra: bisogna stare quasi sopra, e non troppo bassi.
+# Colpirlo
+Quando arrivate sul gorgo lui non c'è più. Le bombe vanno davanti, sulla sua rotta: l'osservatore dice quando. Una bomba contro i sommergibili scoppia sott'acqua, e vale per quanto scoppia vicino. A venti metri fa paura; entro una decina apre una cucitura e la nafta sale; a quattro l'acqua entra, e deve tornare su.
+# Il Foucault
+Il 15 settembre 1916, davanti a Cattaro, due Lohner videro una sagoma sott'acqua. Prima controllarono che non fosse uno dei loro. Le bombe costrinsero il francese Foucault a galla; l'equipaggio lo abbandonò, e gli idrovolanti presero a bordo due ufficiali. Era la prima volta che un aereo affondava un sommergibile in mare. Non morì nessuno.
+
 @@ comandi | Chi decide dove si va | OGNI MATTINA, SULLA CARTA | Bersagli | 60
 D: Settori, per parte | 5, dalla foce all'Altopiano | S
 D: Cose che un comando può volere, qui | 7 | S

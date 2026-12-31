@@ -202,7 +202,7 @@ void Fronte::alba(Mondo& m, int g) const {
     for (std::size_t i = 0; i < sc.reparti.size(); ++i) {
         const Reparto& r = sc.reparti[i];
         const int rep = static_cast<int>(i);
-        if (r.marina && !marina_) continue;
+        if (!conosce(r.marina, r.parte)) continue;
         if (g == std::max(r.nasce(), primo())) {
             int noti = 0;
             for (const auto& a : sc.assi) if (a.pilota && a.percorso.front().sigla == r.sigla && a.percorso.front().giorno <= g + 12) ++noti;
@@ -217,7 +217,7 @@ void Fronte::alba(Mondo& m, int g) const {
     }
     // --- chi è documentato arriva, cambia reparto, prende un grado, se ne va, quando le fonti lo dicono
     for (const auto& a : sc.assi) {
-        if (a.marina && !marina_) continue;
+        if (!conosce(a.marina, a.parte)) continue;
         const int primo_suo = std::max(a.percorso.front().giorno, primo());
         if (g == primo_suo) {
             Persona p = a;
@@ -473,7 +473,7 @@ std::vector<Uscita> Fronte::piano(const Mondo& m, int g) const {
                     q.quota = t.notte ? k.uniforme(900, 2100) : k.uniforme(2200, 3400);
                     std::vector<V3> dove_;
                     for (const auto& w : sc.reparti) if (conta(w, g) && alleata(w.parte) != alleata(r.parte) && campo_di(m.terra.linea, w, g) >= 0) dove_.push_back(sc.luoghi[S(campo_di(m.terra.linea, w, g))].p);
-                    for (const auto& w : te.paesi) if (m.terra.linea.nostra(w.x, w.y) != alleata(r.parte) && w.raggio > 400) dove_.push_back({w.x, w.y, 0});
+                    for (const auto& w : te.paesi) if (w.x <= te.est_guerra && m.terra.linea.nostra(w.x, w.y) != alleata(r.parte) && w.raggio > 400) dove_.push_back({w.x, w.y, 0});
                     if (dove_.empty()) dove_.push_back(punto_(r, metro, 9000));      // non è rimasto un paese da colpire: le strade della ritirata
                     q.meta = dove_[static_cast<std::size_t>(k.uniforme() * static_cast<double>(dove_.size()))], via = {q.meta}, aerei = 1 + static_cast<int>(k.uniforme(0, 2.6)), q.oltre = 34;
                     break;
@@ -487,6 +487,12 @@ std::vector<Uscita> Fronte::piano(const Mondo& m, int g) const {
                     const double fondo = k.uniforme(3000, 11000), l = k.uniforme(1800, 4200) * (dado(k, 0.5) ? 1 : -1);
                     q.meta = punto_(r, metro, fondo), via = {punto_(r, metro, -1000), punto_(r, metro - l, fondo), punto_(r, metro + l, fondo), punto_(r, metro + l, fondo * 0.6), punto_(r, metro - l, fondo * 0.6), punto_(r, metro - 1.6 * l, fondo * 0.8), punto_(r, metro + 1.6 * l, fondo * 0.8), punto_(r, metro, -1000)}, q.oltre = 22 + fondo / 900;
                 }
+            }
+            if (r.marina) {      // dall'altra parte del golfo: su e giù lungo la costa, a cercare sommergibili [F, dossier 65]
+                const V3 a = te.da_geo(45.50, 13.42), b = te.da_geo(45.08, 13.42);
+                const double f = kc.uniforme(0.2, 0.8);
+                q.che = Impiego::pattuglia, q.quota = kc.uniforme(350, 700), q.meta = a + (b - a) * f, q.oltre = 0, aerei = 1;
+                via = {q.meta, q.meta + V3{kc.uniforme(-9000, -3000), kc.uniforme(-6000, 6000), 0}, q.meta + (b - a) * 0.15, q.meta};
             }
             // chi attacca o dirige il tiro va su qualcosa che c'è: il più vicino al punto scelto, fra quello che i comandi conoscono
             if (q.che == Impiego::assalto || q.che == Impiego::tiro || q.che == Impiego::bombardamento)
@@ -564,6 +570,10 @@ std::vector<Uscita> Fronte::piano(const Mondo& m, int g) const {
                 const int giri = 8 + static_cast<int>(k.uniforme(0, 7));
                 for (int j = 0; j < giri; ++j) via.push_back(punto_(r, metro + (j % 2 ? l : -l), fondo + (j / 2 % 2 ? 800 : 0)));
                 q.oltre = fondo > 0 ? 4.2 * giri : fondo > -1500 ? 1.3 * giri : 0;
+            }
+            if (r.marina && !noi && q.che == Impiego::pattuglia && kc.uniforme() < 0.7) {      // sette volte su dieci stanno sul golfo, a coprire Trieste e la costa [S]
+                const V3 a = te.da_geo(45.62, 13.45), b = te.da_geo(45.22, 13.38);
+                q.meta = a + (b - a) * kc.uniforme(0, 1), q.oltre = 0, via = {q.meta, a, b, a, q.meta}, aerei = std::min(aerei, 3);
             }
             q.parte = 0, rotta(q, casa, via, t.vel);
             const double h = quando(q.che, q.torna);
@@ -1381,14 +1391,14 @@ Fronte Fronte::leggi(const std::string& percorso) {
     std::ifstream in(percorso);
     std::string riga;
     if (!in || !std::getline(in, riga) || (riga != VERSO && riga != VERSO_DI_PRIMA)) return fr;
-    fr.marina_ = false;                                  // un diario che c'è già tiene il fronte con cui è cominciato
+    fr.marina_ = 0;                                  // un diario che c'è già tiene il fronte con cui è cominciato
     while (std::getline(in, riga)) {
         std::istringstream r(riga);
         r.imbue(std::locale::classic());
         std::string c;
         if (!(r >> c)) continue;
         if (c == "DESTINO") { int s = 0; if (r >> s) fr.storico = s != 0; continue; }
-        if (c == "MARINA") { fr.marina_ = true; continue; }
+        if (c == "MARINA") { int n = 1; if (r >> n) fr.marina_ = std::clamp(n, 1, 2); else fr.marina_ = 1; continue; }
         if (c == "SEME") { std::uint64_t s = 0; if (r >> s) fr.seme_ = s; continue; }
         if (c == "S") {
             Intervento i;
@@ -1419,7 +1429,7 @@ static std::ofstream nel_diario(const std::string& percorso, std::uint64_t seme)
     std::error_code e;
     const bool vuoto = !std::filesystem::exists(percorso, e) || std::filesystem::file_size(percorso, e) == 0;
     std::ofstream o = in_coda(percorso);
-    if (o && vuoto) o << VERSO << "\nSEME " << seme << "\nMARINA\n";
+    if (o && vuoto) o << VERSO << "\nSEME " << seme << "\nMARINA 2\n";
     return o;
 }
 

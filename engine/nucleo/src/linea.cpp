@@ -139,7 +139,7 @@ static bool altrove(Postazione& b, const Linea& l, double metro, Casuale& k) {
         const double dietro = b.deposito ? k.uniforme(6000, 11000) : k.uniforme(1900, 4600);
         const V3 p = l.punto(std::clamp(metro + k.uniforme(-2500, 2500), 500.0, Teatro::piave().fronte.n.back().s - 1000), b.nostra ? -dietro : dietro);
         const double d = l.dal(p.x, p.y) * (b.nostra ? 1 : -1);
-        if (d < 1000 || p.x < te.ovest || p.x > te.est || p.y < te.sud || p.y > te.nord || !campo_libero(te, p, b.deposito ? 80 : 62)) continue;
+        if (d < 1000 || p.x < te.ovest || p.x > te.est_guerra || p.y < te.sud_guerra || p.y > te.nord || !campo_libero(te, p, b.deposito ? 80 : 62)) continue;
         b.prima = b.p, b.p = p, b.linea = d, ++b.mosse, b.nota = 0.06, b.saputa = -1, b.settore = -1, b.trovata = -1, b.da = 0;
         const V3 via = l.punto(metro, 0) - p;
         b.prua = std::atan2(via.y, via.x) + k.uniforme(-0.25, 0.25);
@@ -226,6 +226,7 @@ void alba(Linee& t, int g, std::uint64_t seme, bool storico, std::vector<Caso>& 
     });
     // --- i paesi che cambiano mano
     for (const auto& p : Teatro::piave().paesi) {
+        if (p.x > Teatro::piave().est_guerra) continue;      // la costa dell'Istria è della guerra sul mare
         const Vicino v = vicino_(p.x, p.y);
         const bool era = v.d + prima.avanti_a(v.metro) > 0, e = v.d + t.linea.avanti_a(v.metro) > 0;
         if (era == e) continue;

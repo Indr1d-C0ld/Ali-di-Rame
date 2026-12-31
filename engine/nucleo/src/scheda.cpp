@@ -122,7 +122,7 @@ Scheda Scheda::carica(const std::string& percorso) {
     {
         const auto l = r.dentro("fusoliera");
         s.fusoliera = {l.testo("stile"), l.num("x_muso"), l.num("x_abitacolo"), l.num("x_posteriore"), l.num("x_coda"), l.num("x_fine"),
-                       l.num("semilarghezza"), l.num("semialtezza"), l.num("resistenza_perforata"), l.num("x_osservatore", 0.0), l.num("z_osservatore", 0.0), l.num("z_pilota", 0.0), l.num("z_centro", 0.0), l.num("y_pilota", 0.0), {}, false};
+                       l.num("semilarghezza"), l.num("semialtezza"), l.num("resistenza_perforata"), l.num("x_osservatore", 0.0), l.num("z_osservatore", 0.0), l.num("z_pilota", 0.0), l.num("z_centro", 0.0), l.num("y_pilota", 0.0), {}, l.num("y_osservatore", 0.0), false};
         s.fusoliera.tondo = l.t["tondo"].value_or(false);
         if (const auto* v = l.t["sezioni"].as_array())
             for (const auto& e : *v)

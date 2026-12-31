@@ -37,6 +37,10 @@ bool Mitragliere::scorge(const Velivolo& io, V3 p, int posto) {
     if (io.scheda().voisin()) {       // in piedi dietro a chi pilota: davanti e sopra è tutto suo, dietro ha i radiatori, il motore e l'elica
         return b.x > 0.05 ? b.z > (std::abs(b.y) < 0.35 ? -0.22 : -0.50) : b.x > -0.35 && std::abs(b.y) > 0.75 && b.z > -0.20;
     }
+    if (io.scheda().affiancati()) {   // davanti e in alto è suo, ma alla sua sinistra ha chi pilota; dietro ci sono le ali, il radiatore, il motore e l'elica
+        if (b.x > 0.15) return b.z > -0.55 && !(b.y > 0.30 && b.x < 0.70 && std::abs(b.z) < 0.30);
+        return b.x > -0.45 && b.y < -0.70 && b.z > -0.35 && b.z < 0.30;      // a dritta fin dietro la traversa, fra le due ali
+    }
     if (io.scheda().a_prua()) {       // davanti è tutto suo; dietro ha chi pilota, l'ala, il motore e l'elica, e vede solo quello che sta più in alto
         if (b.x > -0.25) return b.z > -0.80;
         const Arma* w = sua(io, posto);
@@ -102,7 +106,7 @@ void Mitragliere::passo(Velivolo& io, Scena& s) {
         if (bersaglio >= 0) alzato_ = s.t;
         io.in_piedi = s.t - alzato_ < 12;
     }
-    V3 mira = (io.scheda().a_prua() || io.scheda().voisin()) && posto == 1 ? V3{1, 0, 0.12} : V3{-1, 0, 0.18};      // a riposo la canna guarda indietro; a prua, avanti
+    V3 mira = io.scheda().arma_avanti() && posto == 1 ? V3{1, 0, 0.12} : V3{-1, 0, 0.18};      // a riposo la canna guarda indietro; a prua, avanti
     if (bersaglio >= 0 && bersaglio < static_cast<int>(s.corpi.size())) {
         const auto& c = s.corpi[S(bersaglio)];
         if (memoria_.empty() || s.t - memoria_.back().t > 0.08) {

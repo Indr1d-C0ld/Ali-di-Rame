@@ -151,6 +151,7 @@ struct Scheda {
         double z_centro = 0;                             // il mezzo della navicella, se pende sotto l'asse
         double y_pilota = 0;                             // quanto siede a sinistra, se i piloti sono due
         std::vector<Sezione> sezioni;                    // dal muso alla coda; vuoto: quelle dello stile
+        double y_osservatore = 0;                        // quanto siede di lato: diverso da zero, sta accanto a chi pilota
         bool tondo = false;                              // il guscio di compensato dell'Albatros D.V: sezione ellittica, timone tondo, pinna ventrale tagliata a 45°
     } fusoliera{};
     struct {
@@ -218,6 +219,8 @@ struct Scheda {
     bool grande() const { return gruppi.size() > 1; }  // un plurimotore, con tre o quattro uomini a bordo
     bool bimotore() const { return grande() && !doppia(); }      // due motori sull'ala bassa e una fusoliera sola: l'AEG e il Gotha
     bool voisin() const { return fusoliera.stile == "voisin"; }   // spinge, chi osserva siede dietro ma spara in avanti, sopra la testa di chi pilota
+    bool affiancati() const { return fusoliera.y_osservatore != 0; }      // chi osserva siede accanto a chi pilota, con l'arma davanti a sé: il Lohner
+    bool arma_avanti() const { return a_prua() || voisin() || affiancati(); }      // la sua arma a riposo guarda avanti
     bool gotha() const { return fusoliera.stile == "gotha"; }     // le eliche spingono, e nella poppa c'è una galleria per sparare in giù
     bool larga() const { return grande() || doppia(); }          // un carrello per parte, l'ala bassa tutta d'un pezzo, chi è a bordo sparso in tronchi diversi
     double y_carrello() const { return travi.a_punta ? 0.0 : doppia() ? travi.y : grande() ? carrello.y : 0.0; }      // da mezzo a ogni carrello

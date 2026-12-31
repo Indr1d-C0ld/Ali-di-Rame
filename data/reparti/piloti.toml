@@ -1091,3 +1091,18 @@ grado = [["1918-01-01", "guardiamarina"], ["1918-05-05", "sottotenente di vascel
 vittorie = 0
 totale = 5
 nota = "Figlio di un generale, nipote di un ammiraglio."
+
+# --- e quella di Trieste [F: dossier 64]
+[[pilota]]
+numero = 9006
+nome = "Gottfried von Banfield"
+parte = "au"
+nato = "1890-02-06"
+dove = "Castelnuovo di Cattaro"
+arma = "Accademia navale di Fiume"
+reparto = [["1917-11-10", "SFT"]]
+grado = [["1917-11-10", "Linienschiffsleutnant"]]
+vittorie = 9
+totale = 9
+tratti = { coraggio = 0.85, mira = 0.75, comando = 0.85 }
+nota = "Ha costruito lui la stazione di Trieste, e la comanda dal 1915 alla fine. Undici vittorie non gliele hanno riconosciute: chi cade in mare non lascia rottami."

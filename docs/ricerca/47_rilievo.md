@@ -1,12 +1,21 @@
-# Il rilievo: Montello, Grappa, Altopiano, Valsugana
+# Il rilievo: Montello, Grappa, Altopiano, Valsugana, Carso e Istria
 
 Segni: **[F]** fonte, **[C]** calcolato, **[S]** stima dichiarata, **[M]** misurato nel gioco.
 
 ## 1. Da dove vengono le altezze
 
-- SRTM della NASA, un secondo d'arco, missione dello Shuttle del febbraio 2000. Pubblico dominio **[F]**. Quattro tessere: N45E011, N45E012, N46E011, N46E012.
+- SRTM della NASA, un secondo d'arco, missione dello Shuttle del febbraio 2000. Pubblico dominio **[F]**. Sei tessere: N45E011, N45E012, N46E011, N46E012, e dal 31 dicembre 2026 N45E013 e N46E013.
 - Sono altezze di oggi. Cave, dighe e laghi artificiali fatti dopo la guerra ci sono; le cime scavate dalle mine nel 1916-18 sono già scavate.
 - `tools/rilievo.py` ne fa `data/teatro/rilievo.bin`: una griglia ogni 100 metri, in ottavi di metro. Le tessere non stanno nel repo.
+- `tools/rilievo_est.py` ci aggiunge il golfo di Trieste, il Carso e l'Istria, dalla 2.15.
+
+## 1 bis. La parte orientale, dalla 2.15
+
+- La griglia arriva a 13,99 gradi est e scende fino a 45,03 nord, sotto Orsera. Oltre, verso est, i monti proseguono specchiati, come a ovest **[S]**.
+- I nodi di prima sono ricopiati tali e quali. Tre milioni di punti a caso danno le stesse quote e le stesse pendenze della 2.14, fino all'ultima cifra; sei campagne già cominciate arrivano a settembre 1918 con gli stessi uomini e gli stessi voli **[M]**.
+- Dove il rilievo nuovo tocca il vecchio lo scarto è di mezzo metro in media e di 14 al massimo, assorbito in sei chilometri **[M]**.
+- La pianura del Friuli si toglie come di là. Sul Carso e in Istria non ce n'è, e le quote si contano dal mare: Opicina 320 metri, Cocusso 644, Visignano 256 **[C]**.
+- La costa del gioco è disegnata a mano e quella vera non ci combacia al metro. Per questo i primi trecento metri di terra sono piatti, e la falesia di Duino non c'è **[S]**.
 
 ## 2. Che cosa cambiamo
 

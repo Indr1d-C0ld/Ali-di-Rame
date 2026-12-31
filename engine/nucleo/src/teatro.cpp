@@ -75,6 +75,8 @@ Teatro Teatro::carica(const std::string& percorso) {
     t.lat0 = o[0], t.lon0 = o[1];
     const V3 so = t.da_geo(b[0], b[1]), ne = t.da_geo(b[2], b[3]);
     t.sud = so.y, t.ovest = so.x, t.nord = ne.y, t.est = ne.x;
+    if (r["guerra"]) { const auto g = numeri(r["guerra"], 2); const V3 p = t.da_geo(g[0], g[1]); t.sud_guerra = p.y, t.est_guerra = p.x; }
+    else t.sud_guerra = t.sud, t.est_guerra = t.est;
     auto tabelle = [&](const char* k, auto&& fa) {
         if (auto* a = r[k].as_array())
             for (auto& e : *a)

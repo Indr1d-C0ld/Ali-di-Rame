@@ -1,0 +1,55 @@
+titolo = "Il sommergibile"
+occhiello = "A GALLA, SOTTO, E L'OMBRA"
+capitolo = "Bersagli"
+ordine = 59
+dati = [
+  ["Classe F, dislocamento", "262 t a galla, 319 sotto", "F"],
+  ["Lunghezza e larghezza", "45,6 e 4,22 m", "F"],
+  ["Velocità", "12,5 nodi a galla, 8 sotto", "F"],
+  ["Equipaggio", "26 uomini", "F"],
+  ["Armi", "un cannone da 76/30, due tubi lanciasiluri", "F"],
+  ["Collaudato a", "45 m", "F"],
+  ["Per immergersi", "un minuto e mezzo", "S"],
+  ["L'ombra a dieci metri", "un terzo di quella a galla", "S"],
+  ["La bomba scoppia a", "8 m di fondo", "S"],
+]
+viste = [
+  { tipo = "mare", che = "sommergibile", come = "emerso", testo = "Un battello della classe F a galla, con le vedette in torretta. Il disegno viene da due fotografie, dell'F.6 e dell'F.14." },
+  { tipo = "mare", che = "sommergibile", come = "scende", testo = "Si immerge. Quando la torretta sparisce resta un gorgo bianco, e lui è già più avanti." },
+  { tipo = "mare", che = "sommergibile", come = "sotto", testo = "L'ombra, a undici metri. Dall'alto si legge; di striscio l'acqua fa da specchio." },
+  { tipo = "mare", che = "sommergibile", come = "vinto", testo = "Costretto a galla. La gente sale in coperta, e la nafta allunga la sua scia." },
+  { tipo = "tempo", come = "15 set. 1916: il Foucault, davanti a Cattaro | 9 apr. 1918: l'L.90 cerca sommergibili da Parenzo | 7 lug. 1918: l'F.14 sfugge agli aerei a sud di Promontore", testo = "Sommergibili e idrovolanti in Adriatico." },
+]
+vedi = ["lohner_l", "idrovolanti", "traguardo", "bombardamento"]
+fonti = [
+  "Wikipedia, French submarine Foucault: en.wikipedia.org",
+  "Wikipedia, Italian F-class submarine: en.wikipedia.org/wiki/Italian_F-class_submarine",
+  "Marsetič, la perdita dell'F.14, «Quaderni» XV, 2003: hrcak.srce.hr/file/370205",
+  "G. Gergeta, la stazione idrovolanti di Parenzo nella Prima guerra mondiale, «Histria» 15, 2025",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Nel golfo di Trieste i sommergibili italiani aspettavano le navi sulla rotta fra Trieste e Pola. A cercarli andavano gli idrovolanti, lenti e con molta benzina.
+"""
+
+[[sezioni]]
+titolo = "Trovarlo"
+testo = """
+A galla si vede da lontano, per la scia. Le vedette però vedono anche voi, e a voi conviene arrivare dalla parte del sole. Sotto, se il mare è chiaro, resta un'ombra: bisogna stare quasi sopra, e non troppo bassi.
+"""
+
+[[sezioni]]
+titolo = "Colpirlo"
+testo = """
+Quando arrivate sul gorgo lui non c'è più. Le bombe vanno davanti, sulla sua rotta: l'osservatore dice quando. Una bomba contro i sommergibili scoppia sott'acqua, e vale per quanto scoppia vicino. A venti metri fa paura; entro una decina apre una cucitura e la nafta sale; a quattro l'acqua entra, e deve tornare su.
+"""
+
+[[sezioni]]
+titolo = "Il Foucault"
+testo = """
+Il 15 settembre 1916, davanti a Cattaro, due Lohner videro una sagoma sott'acqua. Prima controllarono che non fosse uno dei loro. Le bombe costrinsero il francese Foucault a galla; l'equipaggio lo abbandonò, e gli idrovolanti presero a bordo due ufficiali. Era la prima volta che un aereo affondava un sommergibile in mare. Non morì nessuno.
+"""

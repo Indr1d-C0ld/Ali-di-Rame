@@ -14,7 +14,7 @@ struct Pagelle;
 
 enum class Icona : std::uint8_t {
     aereo, croce, pallone, macchina, bomba, treno, ponte, campo, foglio, piccione, paracadute, spia, segnali, cannone, luna, neve, pioggia, sole, quota, peso, tempo, strada, elica_ferma, ruota, toppe, cerotto, seta, proiettile,
-    mirino, cuneo, capo, occhio, medaglia, spalline, comando, licenza, valigia, pace, elenco, asso, coppia, terno, tenda, secchio, pennello, spade, rosa, bandiera, fusto, catasta, vapore, razzo, vampa, moschetto, carta, lavagna, aquila
+    mirino, cuneo, capo, occhio, medaglia, spalline, comando, licenza, valigia, pace, elenco, asso, coppia, terno, tenda, secchio, pennello, spade, rosa, bandiera, fusto, catasta, vapore, razzo, vampa, moschetto, carta, lavagna, aquila, sommergibile
 };
 struct Obiettivo {
     const char* chiave;

@@ -46,8 +46,9 @@ Rullata rulla(double f, double aria, bool corsa);
 double regge(const Misure& m, double alto, V3 anca, const std::array<V3, 2>& cav);     // la quota delle anche: la gamba più tesa non si allunga, è il corpo che scende
 V3 piega(V3 a, V3& c, double l1, double l2, V3 verso);   // il gomito fra spalla e polso; c si accorcia se è troppo lontano
 
-enum class Divisa : std::uint8_t { fante_it, artigliere_it, autiere_it, marinaio_it, pilota_it, fante_au, artigliere_au, pilota_au, borghese };
+enum class Divisa : std::uint8_t { fante_it, artigliere_it, autiere_it, marinaio_it, pilota_it, fante_au, artigliere_au, pilota_au, borghese, marinaio_au };
 inline bool italiana(Divisa d) { return d <= Divisa::pilota_it; }
+inline bool marinaio(Divisa d) { return d == Divisa::marinaio_it || d == Divisa::marinaio_au; }
 
 struct Macchia {                   // sangue o terra sul panno: segmento, posto lungo e attorno, quanto si è allargata
     Membro membro = Membro::nessuno;

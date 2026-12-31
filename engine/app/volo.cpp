@@ -425,9 +425,9 @@ void Volo::cambia_posto() {
     if (!posto_ && sor_ && sor_->agente == Sortita::Agente::a_bordo) return cartello("dietro siede il passeggero: quel posto è suo");
     std::string vuoto;
     for (int p = posto_ + 1; p <= (grande ? 2 : 1); ++p) {
-        if (!PostoDietro::sua(v, p) || !v.uomo(p).presente) { vuoto = grande ? (p == 1 ? "a prua non c'è più nessuno" : "a poppa non c'è più nessuno") : v.scheda().a_prua() ? "davanti non c'è più nessuno" : "dietro non c'è più nessuno"; continue; }
+        if (!PostoDietro::sua(v, p) || !v.uomo(p).presente) { vuoto = grande ? (p == 1 ? "a prua non c'è più nessuno" : "a poppa non c'è più nessuno") : v.scheda().a_prua() ? "davanti non c'è più nessuno" : v.scheda().affiancati() ? "accanto non c'è più nessuno" : "dietro non c'è più nessuno"; continue; }
         siedi(p);
-        return cartello((!vuoto.empty() ? vuoto + ". " : std::string()) + (!grande && v.scheda().a_prua() ? (v.scheda().aggiunta ? "a prua, all'arma: topo o frecce per la mira, spazio per il fuoco. Mirando indietro la si porta sul secondo treppiede" : "a prua, all'arma: topo o frecce per la mira, spazio per il fuoco. All'indietro non ci arriva") : !grande ? "all'arma dell'osservatore: topo o frecce per la mira, spazio per il fuoco" : p == 1 ? "a prua, in piedi nell'anello: topo o frecce per la mira, spazio per il fuoco" : "a poppa, nella gabbia dietro l'elica: topo o frecce per la mira, spazio per il fuoco"));
+        return cartello((!vuoto.empty() ? vuoto + ". " : std::string()) + (!grande && v.scheda().a_prua() ? (v.scheda().aggiunta ? "a prua, all'arma: topo o frecce per la mira, spazio per il fuoco. Mirando indietro la si porta sul secondo treppiede" : "a prua, all'arma: topo o frecce per la mira, spazio per il fuoco. All'indietro non ci arriva") : !grande && v.scheda().affiancati() ? "accanto, alla mitragliatrice: topo o frecce per la mira, spazio per il fuoco. A sinistra c'è chi pilota" : !grande ? "all'arma dell'osservatore: topo o frecce per la mira, spazio per il fuoco" : p == 1 ? "a prua, in piedi nell'anello: topo o frecce per la mira, spazio per il fuoco" : "a poppa, nella gabbia dietro l'elica: topo o frecce per la mira, spazio per il fuoco"));
     }
     if (!posto_) return cartello(vuoto.empty() ? "qui si vola da soli" : vuoto);
     posto_ = 0, vista_ = 2, manetta_ = v.comandi.manetta, cartello(auto_ ? "ai comandi; vola ancora l'automatico: {automatico} per la barra" : "ai comandi");
@@ -486,7 +486,7 @@ void Volo::china() {
     const auto& u = mio().osservatore;
     if (!u.vivo || u.coscienza < 0.3) return;
     if (giu_) return giu_ = false, vista_ = 2, cartello("all'arma");
-    if (!(sor_ && sor_->fotografico()) && !alle_bombe()) return cartello(sor_ && sor_->ordine.compito >= Compito::agente && sor_->ordine.compito != Compito::bombardamento ? "niente più da lasciare, qui sotto" : mio().scheda().bombe.quante > 0 ? "bombe finite: non c'è altro da fare, qui sotto" : "qui sotto non c'è niente da fare");
+    if (!(sor_ && sor_->fotografico()) && !alle_bombe()) return cartello(sor_ && sor_->ordine.compito >= Compito::agente && sor_->ordine.compito < Compito::bombardamento ? "niente più da lasciare, qui sotto" : mio().scheda().bombe.quante > 0 ? "bombe finite: non c'è altro da fare, qui sotto" : "qui sotto non c'è niente da fare");
     giu_ = true, vista_ = 2, corregge_ = 0, scatto_ = su_giu_ = true;
     if (al_carico()) cade_qui_ = sor_->cadrebbe(*z_);
     cartello(al_carico() ? "al foro: spazio tira la leva, il filo dice dove cadrà" : alle_bombe() ? "al traguardo: spazio sgancia, frecce su e giù spostano il filo" : "alla macchina: spazio scatta, frecce per la deriva e il diaframma");

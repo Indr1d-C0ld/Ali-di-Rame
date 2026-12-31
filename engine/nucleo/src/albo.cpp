@@ -61,7 +61,9 @@ const char* Indole::nome(int i) {
 }
 const std::vector<std::string>& gradi_di(Bandiera p, bool marina) {
     static const std::vector<std::string> M{"marinaio", "marinaio scelto", "sottocapo", "secondo capo", "capo di terza classe", "capo di seconda classe", "aspirante", "guardiamarina", "sottotenente di vascello", "tenente di vascello", "capitano di corvetta", "capitano di fregata"};      // dagli ufficiali in su [F, dossier 63]; i sottufficiali messi a fianco di quelli dell'esercito [S]
+    static const std::vector<std::string> K{"Marsgast", "Quartiermeister", "Unterbootsmann", "Bootsmann", "Stabsbootsmann", "Seekadett", "Seefähnrich", "Fregattenleutnant", "Linienschiffsleutnant", "Korvettenkapitän"};      // dagli ufficiali in su [F, dossier 64]; i primi cinque sono in ordine, il pari grado è [S]
     if (marina && p == Bandiera::italiana) return M;
+    if (marina && p == Bandiera::austriaca) return K;
     static const std::vector<std::string> G[BANDIERE]{
         {"soldato", "caporale", "caporal maggiore", "sergente", "sergente maggiore", "maresciallo", "aspirante", "sottotenente", "tenente", "capitano", "maggiore", "tenente colonnello"},
         {"Sergeant", "2nd Lieutenant", "Lieutenant", "Captain", "Major"},

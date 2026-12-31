@@ -84,7 +84,7 @@ La ricerca nel motore non dà niente per: cavalli e muli, ambulanze, ospedali co
 | **AEG G.IV** (tedesco) | Kagohl IV: due esemplari catturati qui, 1110/16 e 1114/16; bombe su Venezia e Padova [L] [flyingmachines, AEG](https://flyingmachines.ru/Site2/Crafts/Craft187628.htm). Uno abbattuto a Istrana [W] | Bombardiere notturno veloce: caccia notturna e difesa di Padova. Più importante del Gotha nell'inverno 1917–18 [S] | Buona: viste di *Flight* 1917. Il 574/18 è in Canada [E] [Ingenium](https://ingeniumcanada.org/artifact/aeg-giv) (pagina non apribile) | grande |
 | **Albatros D.V e D.III tedeschi** | Jasta 1, 31 e 39, settembre 1917 – marzo 1918. La 39: 41 vittorie qui; campi di San Giacomo, Roveredo, San Fior [L][W] [Jasta 39](https://en.wikipedia.org/wiki/Jagdstaffel_39), [31](https://en.wikipedia.org/wiki/Jagdstaffel_31), [1](https://en.wikipedia.org/wiki/Jagdstaffel_1) | Poco diverso dal D.III (Oef.); vale soprattutto come presenza | Ottima in generale [S], non cercata qui | piccola–media |
 | **Macchi M.5** (idrocaccia): **c'è dalla 2.14** ([dossier 63](63_macchi_m5.md)) | 260ª e 261ª a Venezia; 260ª da novembre 1917, con attacchi a terra a Vittorio Veneto [L][W] [260ª](https://en.wikipedia.org/wiki/260a_Squadriglia). Costruiti: 240, 244 o 348 secondo l'autore [L] [flyingmachines, M.5](https://flyingmachines.ru/Site2/Crafts/Craft25714.htm) | Decollo e ammaraggio in laguna: il volo più diverso da tutti | Buona per dati e disegni; nessun originale documentato, una replica [W] | grande (serve l'acqua) |
-| **Brandenburg W.18** | 47 costruiti, accettati fra settembre 1917 e febbraio 1918; Trieste [L] [flyingmachines, W.18](https://flyingmachines.ru/Site2/Crafts/Craft30221.htm). Il 4 maggio 1918 uno fu catturato: A.78 o A.91, le fonti non concordano | L'avversario dell'M.5 | Buona | media, dopo l'M.5 |
+| **Brandenburg W.18**: **c'è dalla 2.15** ([dossier 64](64_brandenburg_w18.md)) | 47 costruiti, accettati fra settembre 1917 e febbraio 1918; Trieste [L] [flyingmachines, W.18](https://flyingmachines.ru/Site2/Crafts/Craft30221.htm). Il 4 maggio 1918 uno fu catturato: A.78 o A.91, le fonti non concordano | L'avversario dell'M.5 | Buona | media, dopo l'M.5 |
 | **Salmson 2A2** | SAL 22 a Nove, estate 1918 [L] [Méchin](https://flyingmachines.ru/Site2/Arts/Art64147.htm) | Biposto francese moderno | Buona in generale [S]; numeri in Italia non trovati | media |
 | **Sopwith 1A2, Dorand AR** | SOP 36, 206, 214, 221; AR 14, 22, 44, 254; Castello di Godego e Verona, novembre 1917 – febbraio 1918 [L] (stesso Méchin) | Lenti; interessano come presenza francese | Buona per il Sopwith [S] | media |
 | **SP.4** | 61ª e 62ª; circa 150 costruiti; lanci di agenti [E] [musei.difesa.it, p. 106](https://musei.difesa.it/allegati/The%20Secret%20War%20on%20the%20Italian%20front%20WWI%201915-1918/files/basic-html/page106.html) (gli aerei per informatori, [L]) | Gli informatori già ci sono: darebbe loro l'aereo proprio | Scarsa: disegni quotati non trovati | grande |
@@ -186,7 +186,7 @@ Totali in linea, **in conflitto**: per il Solstizio 5.000 pezzi austro-ungarici 
 | **Jasta tedesche dopo marzo 1918** | Tutte e tre ripartite [L][W]. Per i **DFW** una fonte dice «fino alla fine delle ostilità» [L]: conflitto aperto |
 | **SIA 7B dopo il 28 giugno 1918** | Vietato [P] |
 | **Idrocaccia Brandenburg CC nel 1918** | Sostituito dal W.18 entro fine 1917 [L] [flyingmachines, CC](https://flyingmachines.ru/Site2/Crafts/Craft25837.htm) |
-| **Lohner L come aereo di prima linea** | Dal 1917 sostituito dalle barche K e passato alla scuola [E] |
+| **Lohner L come aereo di prima linea** | Dal 1917 sostituito dalle barche K e passato alla scuola [E]. Dalla 2.15 c'è per la caccia ai sommergibili, che da Parenzo si faceva ancora nell'aprile 1918 ([dossier 65](65_lohner_l.md)) |
 | **Monitori *Faà di Bruno* e *Cappellini* sul Piave nel 1918** | Persi o arenati nella tempesta dopo Caporetto, durante il trasferimento ad Ancona [L] (Panorama) |
 | **Mortai Stokes italiani al Solstizio** | Distribuiti da metà agosto 1918 [E] |
 | **Autoblindo austro-ungariche sul Piave** | In riserva a Udine [L][W] |
@@ -218,7 +218,7 @@ Pesi [S]: importanza su questo fronte, differenza nel gioco, documenti, fatica.
 | 13 | **Lancia 1ZM, motociclette, ciclisti** | media | media | discreti | piccola | Animano ritirata e inseguimento |
 | 14 | **Hangar Bessonneau e varietà dei campi; 8 cm M.14 R.** | media | bassa | discreti | piccola | Poco lavoro, si vede a ogni decollo; l'M.14 R. alza il tetto della contraerea |
 | 15 | **AEG G.IV** | media | alta | buoni | grande | **Fatto nella 2.10** ([dossier 59](59_aeg_g4.md)). Prima del Gotha: più presente nell'inverno 1917–18 |
-| 16 | **Macchi M.5** (fatto nella 2.14) **e W.18** | media | **altissima** | buoni | grande | Un mestiere nuovo, ma chiede acqua, base e laguna |
+| 16 | **Macchi M.5** (fatto nella 2.14) **e W.18** (fatto nella 2.15) | media | **altissima** | buoni | grande | Un mestiere nuovo, ma chiede acqua, base e laguna |
 | 17 | **Gotha G.IV (LVG)** | media | alta | buoni | grande | **Fatto nella 2.12** ([dossier 61](61_gotha_g4.md)) |
 
 Rimandati: teleferiche (dopo il rilievo), Decauville (serve un tracciato), 30,5 cm (serve una batteria documentata), treno armato (servono documenti), SP.4.

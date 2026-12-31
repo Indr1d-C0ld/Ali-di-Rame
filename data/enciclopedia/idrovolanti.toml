@@ -15,11 +15,13 @@ viste = [
   { tipo = "tempo", come = "1 nov. 1917: nasce la 260ª | 24 feb. 1918: Parodi, colpito, ammara e torna | 4 mag.: cinque Macchi contro Banfield | 14 mag.: due idrovolanti davanti a Pola | 22 mag.: un Phönix a ovest di Rovigno | 21 ago.: scorta alla squadriglia navale su Pola | 3 nov.: Trieste", testo = "Un anno in Adriatico." },
   { tipo = "carta", che = "45.43 12.38", come = "60", testo = "Venezia, la laguna e la foce del Piave." },
 ]
-vedi = ["macchi_m5", "reparti", "fronte_vivo", "carriera", "assi_italiani", "assi_austroungarici"]
+vedi = ["macchi_m5", "brandenburg_w18", "lohner_l", "sommergibile", "reparti", "fronte_vivo", "carriera", "assi_italiani", "assi_austroungarici"]
 fonti = [
   "Wikipedia, 260ª Squadriglia: it.wikipedia.org/wiki/260ª_Squadriglia",
   "Wikipedia, 261ª Squadriglia: it.wikipedia.org/wiki/261ª_Squadriglia",
   "Wikipedia, Federico Martinengo, Orazio Pierozzi, Umberto Calvello: en.wikipedia.org",
+  "Wikipedia, Gottfried von Banfield: en.wikipedia.org/wiki/Gottfried_von_Banfield",
+  "G. Gergeta, la stazione idrovolanti di Parenzo nella Prima guerra mondiale, «Histria» 15, 2025",
   "Dossier del progetto, docs/ricerca",
 ]
 
@@ -48,7 +50,13 @@ In Marina gli stessi scalini hanno altri nomi: il sottotenente è un guardiamari
 """
 
 [[sezioni]]
+titolo = "L'altra riva"
+testo = """
+A Trieste, a Parenzo e a Pola c'erano le stazioni austro-ungariche. A Trieste comandava Banfield, nove vittorie riconosciute e undici no: chi cade in mare non lascia rottami. Volavano sui Brandenburg W.18, e sui vecchi Lohner contro i sommergibili.
+"""
+
+[[sezioni]]
 titolo = "Che cosa manca"
 testo = """
-Gli idrovolanti nemici e il mare aperto. Qui i Macchi lavorano sulla laguna, sulla foce e sul basso Piave.
+I bombardieri e i ricognitori della Marina, da una parte e dall'altra, e le navi.
 """

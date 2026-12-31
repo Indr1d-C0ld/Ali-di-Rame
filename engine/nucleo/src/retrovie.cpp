@@ -52,7 +52,7 @@ static void ospedali(const Teatro& te, std::vector<Retrovia>& r) {
             Casuale k(static_cast<std::uint64_t>(i + 512) * 7127 + static_cast<std::uint64_t>(j + 512) * 31 + 5);
             const V3 qui{(i + k.uniforme(0.2, 0.8)) * PASSO_O, (j + k.uniforme(0.2, 0.8)) * PASSO_O, 0};
             const double d0 = te.dal_fronte(qui.x, qui.y), dado = k.uniforme();
-            if (std::abs(d0) < 5000 || std::abs(d0) > 13000 || dado > 0.55 || qui.x < te.ovest || qui.x > te.est || qui.y < te.sud || qui.y > te.nord) continue;
+            if (std::abs(d0) < 5000 || std::abs(d0) > 13000 || dado > 0.55 || qui.x < te.ovest || qui.x > te.est_guerra || qui.y < te.sud_guerra || qui.y > te.nord) continue;
             if (std::any_of(r.begin() + static_cast<std::ptrdiff_t>(altre), r.end(), [&](const Retrovia& x) { return std::hypot(x.p.x - qui.x, x.p.y - qui.y) < 3000; })) continue;
             prova(qui, k, 0, "", 900, d0 > 0);
         }
@@ -65,8 +65,8 @@ struct Celle { int i0, i1, j0, j1; };
 Celle celle(const Teatro& te) {
     double x0 = 1e18, x1 = -1e18, y0 = 1e18, y1 = -1e18;
     for (const auto& n : te.fronte.n) x0 = std::min(x0, n.x), x1 = std::max(x1, n.x), y0 = std::min(y0, n.y), y1 = std::max(y1, n.y);
-    return {static_cast<int>(std::floor((std::max(te.ovest, x0 - LONTANO)) / CELLA)), static_cast<int>(std::floor((std::min(te.est, x1 + LONTANO)) / CELLA)),
-            static_cast<int>(std::floor((std::max(te.sud, y0 - LONTANO)) / CELLA)), static_cast<int>(std::floor((std::min(te.nord, y1 + LONTANO)) / CELLA))};
+    return {static_cast<int>(std::floor((std::max(te.ovest, x0 - LONTANO)) / CELLA)), static_cast<int>(std::floor((std::min(te.est_guerra, x1 + LONTANO)) / CELLA)),
+            static_cast<int>(std::floor((std::max(te.sud_guerra, y0 - LONTANO)) / CELLA)), static_cast<int>(std::floor((std::min(te.nord, y1 + LONTANO)) / CELLA))};
 }
 bool buono(const Teatro& te, V3 p, double largo) {
     const auto q = te.qui(p.x, p.y);

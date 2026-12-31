@@ -72,6 +72,7 @@ void Scena::passo() {
         if (b.p.z > q) { ++k; continue; }
         const V3 dove{b.p.x, b.p.y, q};
         const Caduta c = b;
+        if (c.che != Ordigno::incendiaria) for (auto& s : sommergibili) s.scoppio(dove, c.esplosivo * c.kg, c.che == Ordigno::mina ? 8.0 : 0.6, c.chi);      // quelle contro i sommergibili hanno la spoletta a tempo: scoppiano a otto metri [S]
         cadute.erase(cadute.begin() + static_cast<std::ptrdiff_t>(k));
         if (c.che != Ordigno::incendiaria) granata(dove, c.esplosivo * c.kg, (0.96 - c.esplosivo) * c.kg, c.v, c.che == Ordigno::mina), botti.back().chi = c.chi;           // una bomba a schegge è quasi tutta ghisa: la Cooper aveva il 17–19 % di esplosivo [R43]; una mina il doppio
         else {                                         // una carica piccola apre l'involucro; il resto brucia
@@ -153,6 +154,17 @@ void Scena::passo() {
             p.passo(DT, amb, m);
         }
         if (!palloni.empty()) addosso_ai_palloni(DT);
+        for (auto& s : sommergibili) {
+            double d = 1e9, h = 0, abbaglia = 0;
+            for (const auto& c : corpi)
+                if (!c.rottame && !c.fermo && !c.lontano && e_italiana(c.scheda().nazione) != s.nostro)
+                    if (const V3 r{c.pos.x - s.pos.x, c.pos.y - s.pos.y, 0}; norma(r) < d) {      // il sole basso dietro a chi arriva, e il mare tutto un luccichio
+                        d = std::max(1.0, norma(r)), h = c.pos.z;
+                        const double piana = std::max(0.05, std::hypot(meteo.sole.x, meteo.sole.y));
+                        abbaglia = meteo.sole.z > 0 ? meteo.diretta() * liscio(0.77, 0.97, (r.x * meteo.sole.x + r.y * meteo.sole.y) / (d * piana)) * liscio(0.88, 0.45, meteo.sole.z / norma(meteo.sole)) : 0.0;
+                    }
+            s.passo(DT, d, h, std::min(1.0, meteo.visibile_a(std::max(200.0, h)) / 9000) * (notte() ? 0.12 : 1.0), abbaglia);
+        }
         if (!nidi.empty()) serve_nidi(DT);
         if (std::any_of(mezzi.begin(), mezzi.end(), [](const Mezzo& m) { return !m.armi.empty(); })) serve_blindate(DT);
         if (!basi.empty() || !retrovie.empty()) cose(DT);
@@ -294,7 +306,7 @@ Comandi Automatico::comanda(const Velivolo& v) {
     double dp = std::remainder(prua - a.prua, 2 * PI);
     if (zoppo > 0.6 && !tieni_rollio && std::abs(dp) > 0.5 && dp * storto_ > 0) dp -= std::copysign(2 * PI, dp);
     const double cauto = 0.30 + 0.70 * liscio(0.35, 0.90, v.regge());
-    const bool largo = v.scheda().larga();                                      // un bombardiere rolla piano e scivola in fuori: virate larghe, e il piede insieme al volante
+    const bool largo = v.scheda().larga() || v.scheda().affiancati();                                      // un bombardiere rolla piano e scivola in fuori: virate larghe, e il piede insieme al volante
     const double tetto = largo ? misto(0.42, 0.20, std::abs(tira_uno)) : stretto && v.velocita > 1.35 * stacco(v) ? 0.78 : 0.6;      // fra le pareti si stringe
     const double roll = cauto * (tieni_rollio ? rollio : std::clamp(-dp * (largo ? 0.9 : 1.4), -tetto * std::clamp(1.1 - 1.8 * std::max(0.0, storto_), 0.25, 1.0), tetto * std::clamp(1.1 + 1.8 * std::min(0.0, storto_), 0.25, 1.0)));   // un'ala ferita non regge la virata dalla sua parte
     // velocità angolari: beccheggio a cabrare = −w.y; rollio a destra = +w.x; imbardata a destra = −w.z

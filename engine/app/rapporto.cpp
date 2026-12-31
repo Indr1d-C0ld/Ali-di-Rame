@@ -94,6 +94,7 @@ Fermo Fermo::di(const Scena& z, const Fumi& fumi, const Registro& r, V3 mira) {
     for (const auto& b : z.palloni) if (vicino(b.pos) < 2500) f_.palloni.push_back(b);
     for (const auto& b : z.ponti) if (vicino((b.a + b.b) * 0.5) < 700) f_.ponti.push_back(b);
     for (const auto& n : z.nidi) if (vicino(n.pos) < 500) f_.nidi.push_back(n);
+    for (const auto& s : z.sommergibili) if (vicino(s.pos) < 6000) f_.sommergibili.push_back(s);
     for (const auto& l : z.lanci) if (vicino(l.p) < 1500) f_.lanci.push_back(l);
     for (const auto& l : z.fogli) if (vicino(l.p) < 1500) f_.fogli.push_back(l);
     for (const auto& u : z.razzi) if (vicino(u.p) < 1500) f_.razzi.push_back(u);
@@ -574,10 +575,11 @@ const Tela& Rapporto::cartolina(int k) {
         const bool cielo = fe.meteo.cumuli;
         p.comincia(o, luce_di(fe.meteo));
         if (cielo) metti_tempo(p, fe.meteo);
-        p.chiazze = fe.buche, prepara_campi(p, fe.basi), prepara_teli(p, fe.teli), paesaggio(p, fe.t), firmamento(p, fe.meteo, fe.t), p.campagna(campagna_a(fe.t));
+        p.chiazze = fe.buche, prepara_campi(p, fe.basi), prepara_teli(p, fe.teli), prepara_sommergibili(p, fe.sommergibili, fe.t), paesaggio(p, fe.t), firmamento(p, fe.meteo, fe.t), p.campagna(campagna_a(fe.t));
         Arredi arredi;
         Parco parco;
         disegna_campi(p, fe.basi, fe.vento, fe.t, arredi), disegna_terra(p, fe.mezzi, fe.uomini, *fe.suolo, fe.t, parco), disegna_bersagli(p, fe.palloni, fe.ponti, fe.nidi, *fe.suolo, fe.t), disegna_lanci(p, fe.lanci, fe.fogli, *fe.suolo, fe.t), disegna_razzi(p, fe.razzi, fe.t);
+        for (const auto& s : fe.sommergibili) disegna_sommergibile(p, s, fe.t);
         for (int giro = 0; giro < 2; ++giro)
             for (const auto& v : fe.corpi) {
                 if (giro == 0) p.ombra_a_terra(v, modello(v), quota_vera(v.pos.x, v.pos.y));

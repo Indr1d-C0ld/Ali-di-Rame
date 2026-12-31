@@ -885,6 +885,8 @@ struct Fabbrica {
     void spinta();                 // modello_sp3.cpp
     void voisin();                 // modello_voisin.cpp
     void scafo();                  // modello_m5.cpp
+    void scafo_w18();              // modello_w18.cpp
+    void scafo_lohner();           // modello_lohner.cpp
     void tutto() {
         if (s.idro()) return scafo();
         if (s.doppia()) return s.grande() ? trimotore() : s.voisin() ? voisin() : spinta();

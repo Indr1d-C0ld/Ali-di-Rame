@@ -1,33 +1,15 @@
 // Il Macchi M.5: uno scafo di compensato col suo redan, il pilota davanti alle ali, l'Isotta in gondola fra i due piani e l'elica che spinge.
 // Misure dalle tavole di M. Digmayer, particolari dalle fotografie di Sant'Andrea: dossier 63
 
-#include "pezzi.hpp"
+#include "con_scafo.hpp"
 
 namespace kots {
 
 namespace {
-using pezzi::X, pezzi::Y, pezzi::Z;
-std::size_t S(int i) { return static_cast<std::size_t>(i); }
-std::string lato_di(int l) { return l > 0 ? " sinistro" : " destro"; }
+using namespace scafi;
 
-struct ConScafo : Pezzi {
-    Fabbrica& f;
-    const Velivolo& a;
-    const Scheda& s;
-    explicit ConScafo(Fabbrica& q) : Pezzi{q.m}, f(q), a(q.a), s(q.s) {}
-
-    double mezzo(double x) const { return 0.5 * (f.taglio(x).su + f.taglio(x).giu); }
-    int di(double x) const { return x > s.fusoliera.x_abitacolo ? a.id.fus : x > s.fusoliera.x_posteriore ? a.id.abitacolo : x > s.fusoliera.x_coda ? coda_dello_scafo : trave; }
-    int coda_dello_scafo = 0, trave = 0;
-    V3 spigolo(double x, int l) const {              // dove il fianco volta nella carena
-        const Sezione t = f.taglio(x);
-        return {x, l * t.w * 0.985, misto(t.giu, t.su, t.w > 0.3 ? 0.10 : 0.16)};
-    }
-    double fianco(double x, double z) const {        // mezza larghezza dello scafo a quella quota
-        const Sezione t = f.taglio(x);
-        const double h = 0.5 * (t.su - t.giu), k = std::min(0.999, std::abs(z - mezzo(x)) / h);
-        return t.w * std::pow(1 - std::pow(k, t.n), 1 / t.n);
-    }
+struct ConScafo : ScafoComune {
+    using ScafoComune::ScafoComune;
 
     void scafo() {
         const auto& q = s.fusoliera;
@@ -228,26 +210,6 @@ struct ConScafo : Pezzi {
         m.tubo(t, Mat::metallo, {xt, 0, s.z_deriva - 0.44}, {xt, 0, cima - 0.02}, 0.016, 0.012, 7);
     }
 
-    // due barchette sotto i montanti, col fondo che sale davanti: tengono su la punta dell'ala quando la barca si inclina
-    void galleggianti() {
-        const auto& g = s.scafo;
-        for (int l : {1, -1}) {
-            const int k = a.trova("galleggiante" + lato_di(l));
-            if (k < 0) continue;
-            const V3 c = a.parti[S(k)].cg;
-            auto pelle = [&](double x, double u) {   // x da 1 (prua) a -1
-                const double gira = 2 * PI * u, w = g.largo / 2 * std::pow(std::max(0.0, 1 - std::pow(std::abs(x), 3.2)), 0.55) + 0.012, su = g.alto / 2 * (1 - 0.10 * x * x), giu = -g.alto / 2 * (x > 0 ? 1 - 0.92 * std::pow(x, 2.1) : 1 - 0.55 * std::pow(-x, 2.4));
-                const double e = 0.38, cy = std::copysign(std::pow(std::abs(std::cos(gira)), e), std::cos(gira)), cz = std::copysign(std::pow(std::abs(std::sin(gira)), e), std::sin(gira));
-                return c + V3{x * g.lungo / 2, -w * cy, 0.5 * (su + giu) + 0.5 * (su - giu) * cz};
-            };
-            m.griglia(k, Mat::disco, 20, 12, [&](double u, double q) { return pelle(1 - 2 * q, u); });
-            for (double x : {0.45, -0.50}) for (int e : {1, -1}) {
-                const V3 su = punto_ala(s.inferiore, g.y + e * 0.04, l, x > 0 ? 0.14 : 0.66, false);
-                m.tubo(k, Mat::legno, c + V3{x * g.lungo / 2, e * 0.06, g.alto / 2 - 0.02}, {su.x, su.y + e * 0.07, su.z + 0.01}, 0.017, 0.015, 7);
-            }
-        }
-    }
-
     void montanti() {
         for (std::size_t i = 0; i < a.parti.size(); ++i) {
             const auto& p = a.parti[i];
@@ -265,26 +227,12 @@ struct ConScafo : Pezzi {
         }
     }
 
-    void uomini() {
-        for (std::size_t i = 0; i < a.parti.size(); ++i) {
-            const auto& p = a.parti[i];
-            if (p.tipo != Tipo::corpo) continue;
-            const Mat mt = p.membro == Membro::testa ? Mat::testa : p.membro == Membro::collo ? Mat::sciarpa : p.membro == Membro::mano || p.membro == Membro::piede ? Mat::cuoio : Mat::abito;
-            m.ellissoide(static_cast<int>(i), mt, p.cg, (p.membro == Membro::collo ? V3{0.085, 0.10, 0.06} : p.semi) * 1.12, p.membro == Membro::testa ? 16 : 10, p.membro == Membro::testa ? 11 : 7);
-        }
-        for (const auto& c : a.cavi)
-            if (c.tipo == Fune::olio || c.tipo == Fune::benzina || c.tipo == Fune::acqua)
-                for (std::size_t j = 0; j + 1 < c.punti.size(); ++j)
-                    if (norma(c.punti[j + 1] - c.punti[j]) > 0.02) {
-                        const std::size_t t0 = m.t.size();
-                        m.tubo(a.id.fus, Mat::metallo, c.punti[j], c.punti[j + 1], c.diametro * 0.7, c.diametro * 0.7, 6, false);
-                        for (std::size_t q = t0; q < m.t.size(); ++q) m.t[q].scheletro = true;
-                    }
-    }
 };
 }  // namespace
 
 void Fabbrica::scafo() {
+    if (s.fusoliera.stile == "scafo_w18") return scafo_w18();
+    if (s.fusoliera.stile == "scafo_lohner") return scafo_lohner();
     sez = s.fusoliera.sezioni;
     ala(s.superiore, true), ala(s.inferiore, false);
     ConScafo t(*this);

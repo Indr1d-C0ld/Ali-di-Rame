@@ -51,6 +51,7 @@ struct Teatro {
     std::string nome;
     double lat0 = 0, lon0 = 0;
     double sud = 0, ovest = 0, nord = 0, est = 0;   // bordi, in metri
+    double sud_guerra = 0, est_guerra = 0;          // fin dove si mettono retrovie e batterie: più in là, a oriente, la carta serve solo a chi vola sul mare
     std::vector<Linea> fiumi, strade, ferrovie;
     Linea fronte;
     std::vector<Area> acque, boschi;

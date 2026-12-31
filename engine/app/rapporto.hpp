@@ -32,6 +32,7 @@ struct Fermo {                     // la scena com'era in un momento: aerei, rot
     std::deque<Pallone> palloni;
     std::vector<Ponte> ponti;
     std::vector<Nido> nidi;
+    std::vector<Sommergibile> sommergibili;
     std::vector<Lancio> lanci;
     std::vector<Manifestini> fogli;
     std::vector<Razzo> razzi;

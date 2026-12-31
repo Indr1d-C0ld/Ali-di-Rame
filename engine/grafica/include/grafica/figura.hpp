@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "grafica/modello.hpp"
+#include "nucleo/sommergibile.hpp"
 #include "nucleo/avieri.hpp"
 #include "nucleo/mezzo.hpp"
 #include "nucleo/scena.hpp"
@@ -35,7 +36,9 @@ enum class Stoffa : std::uint8_t {
     // chi va su due ruote
     smalto, serbatoio, piume,
     // la stazione degli idrovolanti
-    lamiera
+    lamiera,
+    // il sommergibile
+    scafo, coperta_ferro
 };
 
 struct Soggetto {
@@ -45,6 +48,7 @@ struct Soggetto {
     const Pallone* pallone = nullptr;
     const Ponte* ponte = nullptr;
     const Nido* nido = nullptr;
+    const Sommergibile* sub = nullptr;
 };
 struct Figura {
     V3 origine;                    // mondo
@@ -112,5 +116,7 @@ void disegna_lanci(Pittore& p, const std::vector<Lancio>& lanci, const std::vect
 void prepara_teli(Pittore& p, const std::vector<Scena::Telo>& teli);         // i segnali di un informatore: prima di paesaggio()
 void disegna_ponte(Pittore& p, const Ponte& b, double tempo);
 void disegna_nido(Pittore& p, const Nido& n, double tempo);
+void prepara_sommergibili(Pittore& p, const std::vector<Sommergibile>& s, double tempo);      // l'ombra nell'acqua, la schiuma, la nafta: prima di paesaggio()
+void disegna_sommergibile(Pittore& p, const Sommergibile& s, double tempo);
 
 }  // namespace kots

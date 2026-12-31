@@ -17,6 +17,7 @@
 #include "nucleo/lanci.hpp"
 #include "nucleo/mezzo.hpp"
 #include "nucleo/raggi.hpp"
+#include "nucleo/sommergibile.hpp"
 #include "nucleo/sangue.hpp"
 #include "nucleo/guerra.hpp"
 #include "nucleo/retrovie.hpp"
@@ -150,6 +151,7 @@ public:
     std::vector<Strada> strade;
     std::deque<Pallone> palloni;
     std::vector<Ponte> ponti;
+    std::vector<Sommergibile> sommergibili;
     std::vector<Nido> nidi;
     std::vector<Sparo> spari;          // i colpi degli aerei, in ordine di tempo
     std::vector<Botto> botti;          // scoppi e vampe di bocca, in ordine di tempo: chi disegna li legge

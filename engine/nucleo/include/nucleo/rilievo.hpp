@@ -46,16 +46,16 @@ public:
     int quadri_y() const { return qy_; }
 
 private:
-    int nx_ = 0, ny_ = 0, qx_ = 0, qy_ = 0;
-    double x0_ = 0, y0_ = 0, passo_ = 100, ipasso_ = 0.01, iscala_ = 0.125;
+    int nx_ = 0, ny_ = 0, qx_ = 0, qy_ = 0, giu_ = 0;
+    double x0_ = 0, y0_ = 0, yr_ = 0, passo_ = 100, ipasso_ = 0.01, iscala_ = 0.125;
     std::vector<std::int16_t> z_, cime_;
     std::vector<std::int8_t> pende_;                     // due per nodo: −dz/dx e −dz/dy, compressi
     const std::int16_t* casella(double x, double y, double& u, double& v) const {
-        u = (x - x0_) * ipasso_, v = (y - y0_) * ipasso_;
-        if (!(u >= 0 && v >= 0 && u < nx_ - 1 && v < ny_ - 1)) return nullptr;
-        const int i = static_cast<int>(u), j = static_cast<int>(v);
+        u = (x - x0_) * ipasso_, v = (y - yr_) * ipasso_;      // dall'origine di sempre: così le quote di prima tornano uguali fino all'ultima cifra
+        if (!(u >= 0 && v >= -giu_ && u < nx_ - 1 && v < ny_ - 1 - giu_)) return nullptr;
+        const int i = static_cast<int>(u), j = static_cast<int>(v) - (v < static_cast<int>(v));
         u -= i, v -= j;
-        return &z_[static_cast<std::size_t>(j) * static_cast<std::size_t>(nx_) + static_cast<std::size_t>(i)];
+        return &z_[static_cast<std::size_t>(j + giu_) * static_cast<std::size_t>(nx_) + static_cast<std::size_t>(i)];
     }
     void conta();
 };

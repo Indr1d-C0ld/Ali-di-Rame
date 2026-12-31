@@ -63,6 +63,10 @@ double Cabina::bordo(double x) const {   // il profilo dell'apertura davanti al 
         const double fuori = std::max({0.0, 270 - x, x - 1310});
         return cima_ + 0.000045 * (x - 790) * (x - 790) + 0.0016 * fuori * fuori;
     }
+    if (fianco_a_fianco_) {            // una vasca sola, col pilota a sinistra: a destra l'orlo corre fino all'altro uomo [M]
+        const double fuori = std::max({0.0, 262 - x, x - 1190});
+        return cima_ + 0.00005 * (x - 740) * (x - 740) + 0.0016 * fuori * fuori;
+    }
     if (grande_) {                     // un'apertura sola per due: dritta davanti, scende lungo i fianchi
         const double fuori = std::max({0.0, 330 - x, x - 1100});
         return cima_ + 0.00010 * (x - 715) * (x - 715) + 0.0012 * fuori * fuori;
@@ -72,7 +76,7 @@ double Cabina::bordo(double x) const {   // il profilo dell'apertura davanti al 
 }
 
 Cabina::Cabina(const Scheda& s)
-    : austriaca_(!e_italiana(s.nazione)), avi_(s.fusoliera.stile == "aviatik"), ufag_(s.fusoliera.stile == "ufag"), spad_(s.fusoliera.stile == "spad"), spad13_(s.spad13()), phx_(s.fusoliera.stile == "phonix"), phd_(s.phonix_due()), phc_(s.fusoliera.stile == "phonix_c"), camel_(s.fusoliera.stile == "camel"), nieuport_(s.fusoliera.stile == "nieuport"), ni27_(s.nieuport27()), pomilio_(s.fusoliera.stile == "pomilio"), re8_(s.fusoliera.stile == "re8"), bristol_(s.fusoliera.stile == "bristol"), sva_(s.fusoliera.stile == "sva"), dfw_(s.fusoliera.stile == "dfw"), sia_(s.fusoliera.stile == "sia"), sp3_(s.fusoliera.stile == "sp3"), voi_(s.voisin()), idro_(s.idro()), aeg_(s.bimotore() && !s.gotha()), gotha_(s.gotha()), biposto_(s.biposto() || avi_), grande_(s.grande()), mx_(grande_ ? 300 : 560), md_(grande_ ? 1500 : 560), cw_(W + mx_ + md_), yp_(s.fusoliera.y_pilota), fianco_(grande_ ? 0.8 : fianco_di(s)), cima_(grande_ ? 382 : biposto_ ? (austriaca_ ? 362 : 376) : austriaca_ ? 350 : sva_ ? 372 : 384), curva_(biposto_ ? (austriaca_ ? 0.00058 : 0.00034) : austriaca_ ? 0.00075 : sva_ ? 0.00098 : 0.00042), armi_(s), corpo_(austriaca_, biposto_, s.bimotore() ? 0.0 : s.fusoliera.y_pilota, avi_, camel_, phd_, s.bimotore()), v0_(s.armi.empty() ? 740 : s.armi[0].v0), fondo_(S(cw_ * CH), 0), pieno_(S(cw_ * CH), 0), targhetta_(Carattere::carica(KOTS_DATI "/stile/caratteri/gost_b7.fnt")) { if (gotha_) corpo_.razze(3), dipingi_gotha(); else if (aeg_) dipingi_aeg(); else if (grande_) dipingi_trimotore(); else dipingi_fondo(); }
+    : austriaca_(!e_italiana(s.nazione)), avi_(s.fusoliera.stile == "aviatik"), ufag_(s.fusoliera.stile == "ufag"), spad_(s.fusoliera.stile == "spad"), spad13_(s.spad13()), phx_(s.fusoliera.stile == "phonix"), phd_(s.phonix_due()), phc_(s.fusoliera.stile == "phonix_c"), camel_(s.fusoliera.stile == "camel"), nieuport_(s.fusoliera.stile == "nieuport"), ni27_(s.nieuport27()), pomilio_(s.fusoliera.stile == "pomilio"), re8_(s.fusoliera.stile == "re8"), bristol_(s.fusoliera.stile == "bristol"), sva_(s.fusoliera.stile == "sva"), dfw_(s.fusoliera.stile == "dfw"), sia_(s.fusoliera.stile == "sia"), sp3_(s.fusoliera.stile == "sp3"), voi_(s.voisin()), idro_(s.idro()), fianco_a_fianco_(s.affiancati()), aeg_(s.bimotore() && !s.gotha()), gotha_(s.gotha()), biposto_(s.biposto() || avi_), grande_(s.grande()), mx_(grande_ ? 300 : 560), md_(grande_ ? 1500 : 560), cw_(W + mx_ + md_), yp_(s.fusoliera.y_pilota), fianco_(grande_ ? 0.8 : fianco_di(s)), cima_(grande_ ? 382 : biposto_ ? (austriaca_ ? 362 : 376) : austriaca_ ? 350 : sva_ ? 372 : 384), curva_(biposto_ ? (austriaca_ ? 0.00058 : 0.00034) : austriaca_ ? 0.00075 : sva_ ? 0.00098 : 0.00042), armi_(s), corpo_(austriaca_, biposto_, s.bimotore() || s.affiancati() ? 0.0 : s.fusoliera.y_pilota, avi_, camel_, phd_, s.bimotore()), v0_(s.armi.empty() ? 740 : s.armi[0].v0), fondo_(S(cw_ * CH), 0), pieno_(S(cw_ * CH), 0), targhetta_(Carattere::carica(KOTS_DATI "/stile/caratteri/gost_b7.fnt")) { if (gotha_) corpo_.razze(3), dipingi_gotha(); else if (aeg_) dipingi_aeg(); else if (grande_) dipingi_trimotore(); else dipingi_fondo(); }
 
 // L'interno si calcola per davvero: da ogni pixel parte un raggio dall'occhio del pilota e trova fianco, pavimento o paratia, in metri.
 // Quello che si vede poi e materia: tela che lascia passare la luce, compensato, correnti, crociere, chiodi.
@@ -93,7 +97,7 @@ void Cabina::dipingi_fondo() {
                 continue;
             }
             const double vy = -u / 520, vz = -(y - 208) / 520.0;
-            const double tw = largo / std::max(1e-6, std::abs(vy)), tf = basso / std::max(1e-6, -vz), t = std::min({tw, tf, avanti});
+            const double tw = (fianco_a_fianco_ ? (u < 0 ? 0.24 : 0.74) : largo) / std::max(1e-6, std::abs(vy)), tf = basso / std::max(1e-6, -vz), t = std::min({tw, tf, avanti});
             const V3 P{t, t * vy, t * vz};
             const double fondo = std::clamp((P.x - 0.30) / 0.75, 0.0, 1.0), giu = std::clamp(-P.z / basso, 0.0, 1.0);
             double l, luce = 0.92 - 0.42 * fondo - 0.34 * giu * giu;                       // la luce entra dall'alto e da dietro
@@ -216,6 +220,7 @@ void Cabina::dipingi_fondo() {
     else if (sia_) dipingi_sia();
     else if (sp3_) dipingi_sp3();
     else if (voi_) dipingi_voisin();
+    else if (fianco_a_fianco_) dipingi_lohner();
     else if (biposto_) {
         // una tavola larga, da fianco a fianco: quercia scura sull'italiano, betulla verniciata sull'austro-ungarico, che lascia vedere sotto il serbatoio [S]
         const int mezza = avi_ ? 300 : austriaca_ ? 338 : 424, fondo_y = avi_ ? 530 : austriaca_ ? 522 : 548;
@@ -243,6 +248,7 @@ void Cabina::dipingi_fondo() {
     }
     if (phd_) dipingi_phonix_due();
     else if (phx_) dipingi_phonix();
+    else if (idro_ && austriaca_ && !biposto_) dipingi_w18();
     else if (austriaca_ && !biposto_) {
         // il traverso tubolare che regge le armi, come nella fotografia d'epoca del D.III [F19]
         f = {{CX - 330.0, 446, 9, CX + 330.0, 446, 9, 0, METALLO, -0.14, 0.35}};
@@ -534,6 +540,7 @@ void Cabina::tavola(Pittore& p, const Velivolo& v, const Mani& mani, int dx, int
     else if (sva_) quadro_sva(p, v, f, luce, dx, dy);
     else if (camel_) quadro_camel(p, v, f, luce, dx, dy);
     else if (nieuport_) quadro_nieuport(p, v, f, luce, dx, dy);
+    else if (idro_ && austriaca_) biposto_ ? quadro_lohner(p, v, f, luce, dx, dy) : quadro_w18(p, v, f, luce, dx, dy);
     else if (!austriaca_) {
         static const char* const BENZ[]{"0", "", "40", "", "80"};
         static const char* const GIRI[]{"4", "6", "8", "10", "12", "14"};

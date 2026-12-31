@@ -53,6 +53,7 @@ def main():
     with open(__file__.rsplit("/", 2)[0] + "/data/teatro/piave.toml", "rb") as f: campi = tomllib.load(f)["campi"]
     for c in campi:
         la, lo = c["punto"]; d = np.hypot(np.arange(nx) * PASSO + x0 - (lo - LON0) * kx, (np.arange(ny) * PASSO + y0 - (la - LAT0) * GRADO)[:, None])
+        if d.min() > 100 or c.get("acqua"): continue                                 # le stazioni degli idrovolanti stanno sull'acqua; quelle oltre il bordo est sono di rilievo_est.py
         q = float(np.median(z[d < 400])); t = np.clip((d - 480) / 420, 0, 1); t = t * t * (3 - 2 * t)
         if q > 0 or z[d < 480].max() > 0: print(f"  campo di {c['nome']}: {q:.0f} m, dislivello tolto {np.ptp(z[d < 480]):.0f} m"); z = q + (z - q) * t
     with open(esce, "wb") as f:

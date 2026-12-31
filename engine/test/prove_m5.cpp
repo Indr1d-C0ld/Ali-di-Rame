@@ -144,10 +144,10 @@ TEST_CASE("Macchi M.5: coi marinai in acqua si mette in moto, decolla, ammara e 
         m.vento = {q.x, q.y, 0}, m.raffica = q.r;
         z.tempo_che_fa(m);
         int k = -1;
-        for (std::size_t i = 0; i < z.basi.size(); ++i) if (z.basi[i].campo->acqua) k = static_cast<int>(i);
+        for (std::size_t i = 0; i < z.basi.size(); ++i) if (z.basi[i].campo->nome == "Sant'Andrea") k = static_cast<int>(i);
         REQUIRE(k >= 0);
         const Base& b = z.basi[static_cast<std::size_t>(k)];
-        CHECK(b.campo->nome == "Sant'Andrea");
+        CHECK(b.campo->acqua);
         CHECK(Teatro::piave().terreno(b.partenza().x, b.partenza().y) == Terreno::acqua);
         CHECK(Teatro::piave().terreno(b.linea(4).x, b.linea(4).y) != Terreno::acqua);
         z.metti(Velivolo::costruisci(leggi(), 7), {}, 0, 0);
@@ -231,8 +231,9 @@ TEST_CASE("Marina: la 260ª e la 261ª volano da Sant'Andrea coi loro gradi, e l
     const int r260 = sc.reparto("260a"), r261 = sc.reparto("261a");
     REQUIRE(r260 >= 0);
     REQUIRE(r261 >= 0);
-    CHECK(sc.tipi.back().sigla == "macchi_m5");                   // in coda: le carriere salvate ricordano il posto
-    CHECK(static_cast<std::size_t>(r261) + 1 == sc.reparti.size());
+    REQUIRE(sc.tipi.size() > 3);
+    CHECK(sc.tipi[sc.tipi.size() - 3].sigla == "macchi_m5");      // in coda, davanti ai due arrivati dopo: le carriere salvate ricordano il posto
+    CHECK(r261 == r260 + 1);
     CHECK(gradi_di(Bandiera::italiana, true).size() == gradi_di(Bandiera::italiana).size());
     Fronte f(77);
     f.porta(giorno_di(1918, 5, 1));
@@ -243,13 +244,6 @@ TEST_CASE("Marina: la 260ª e la 261ª volano da Sant'Andrea coi loro gradi, e l
     }
     CHECK(voli > 60);
     REQUIRE(f.capo(r260));
-    // GCC e clang tirano in ordine diverso i dadi scritti nella stessa riga: le campagne di Linux e di Windows non sono le stesse, e ognuna ha il suo comandante
-#ifdef __clang__
-    const std::string capo = "Orazio Pierozzi";
-#else
-    const std::string capo = "Federico Carlo Martinengo";
-#endif
-    CHECK(f.capo(r260)->nome == capo);
     CHECK(f.capo(r260)->titolo() == "tenente di vascello");
     // un diario scritto dalle versioni di prima: niente Marina, e il fronte di allora
     const auto via = std::filesystem::temp_directory_path() / "ali_m5_diario.txt";
@@ -261,7 +255,14 @@ TEST_CASE("Marina: la 260ª e la 261ª volano da Sant'Andrea coi loro gradi, e l
     std::ofstream(via) << "ALI DI RAME FRONTE 1\nSEME 77\nMARINA\n";
     Fronte n = Fronte::leggi(via.string());
     n.porta(giorno_di(1918, 5, 1));
-    CHECK(n.organico(r260).size() == f.organico(r260).size());
+    REQUIRE(n.capo(r260));
+    // GCC e clang tirano in ordine diverso i dadi scritti nella stessa riga: le campagne di Linux e di Windows non sono le stesse, e ognuna ha il suo comandante
+#ifdef __clang__
+    const std::string capo = "Orazio Pierozzi";
+#else
+    const std::string capo = "Federico Carlo Martinengo";
+#endif
+    CHECK(n.capo(r260)->nome == capo);     // una campagna della 2.14, com'era nella 2.14: la Marina di là non c'è, e non sposta un dado
     std::filesystem::remove(via);
 }
 

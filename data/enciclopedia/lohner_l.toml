@@ -1,0 +1,56 @@
+titolo = "Lohner L"
+occhiello = "IL VECCHIO DELL'ADRIATICO"
+capitolo = "Aerei"
+ordine = 37
+scheda = "aerei/lohner_l"
+dati = [
+  ["Costruiti", "14 del tipo L, 93 del tipo T", "F"],
+  ["Autonomia", "da 4 a 6 ore", "F"],
+  ["Motore", "Austro-Daimler 160 CV", "F"],
+  ["Radio", "solo per trasmettere", "F"],
+  ["Piccioni", "cinque", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "lohner_l", come = "campo", testo = "L'L.127, come si vede a Vigna di Valle: mogano sopra, azzurro grigio sui fianchi, fondo nero." },
+  { tipo = "aereo", che = "lohner_l", come = "volo", testo = "In volo. Sedici metri d'ala, un poco a freccia, e cento chilometri all'ora." },
+  { tipo = "aereo", che = "lohner_l", come = "muso", testo = "La prua alta, quasi tagliata, con la grande croce." },
+  { tipo = "aereo", che = "lohner_l", come = "motore", testo = "Il Daimler sul suo cavalletto di tubi, col radiatore davanti." },
+  { tipo = "aereo", che = "lohner_l", come = "coda", testo = "La coda sta alta sull'acqua, su un traliccio." },
+  { tipo = "aereo", che = "lohner_l", come = "nudo", testo = "Senza pelle." },
+  { tipo = "danno", che = "lohner_l", come = "fori", testo = "I fori sotto il pelo dell'acqua contano più degli altri." },
+  { tipo = "cabina", che = "lohner_l", testo = "Il posto del pilota, a sinistra. L'elenco degli strumenti è nelle fonti; dove stavano è una stima." },
+  { tipo = "campo", che = "Parenzo", come = "linea", testo = "La stazione di Parenzo: uno scivolo, una caletta, un hangar di legno. La disposizione è una stima." },
+  { tipo = "grafico", che = "salita:lohner_l", testo = "I tempi di salita." },
+]
+vedi = ["sommergibile", "brandenburg_w18", "macchi_m5", "idrovolanti", "confronto_aerei"]
+fonti = [
+  "Their Flying Machines, Lohner L/T (Keimel; Obuchovič e Nikiforov; Hauke; Davilla; Gentilli): flyingmachines.ru",
+  "G. Gergeta, la stazione idrovolanti di Parenzo nella Prima guerra mondiale, «Histria» 15, 2025",
+  "Wikipedia, French submarine Foucault: en.wikipedia.org",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+Due uomini fianco a fianco in uno scafo di mogano: a sinistra chi pilota, a destra chi osserva, con la mitragliatrice davanti. Nel 1918 non era più di prima linea, e molti facevano scuola; ma qualcuno cercava ancora sommergibili.
+"""
+
+[[sezioni]]
+titolo = "Volarlo"
+testo = """
+È lento, largo e paziente. Va in volo a cento all'ora e si regge a settantacinque: fra le due cifre c'è poco. Le virate si prendono larghe, e senza tirare. Per salire a mille metri ci mette quasi venti minuti, quindi di solito non ci sale.
+"""
+
+[[sezioni]]
+titolo = "Il nonno del Macchi"
+testo = """
+Nel maggio del 1915 l'L.40 finì in mano agli italiani. Come ci finì le fonti lo raccontano in due modi: preso intero, o caduto col motore rotto. La Macchi lo copiò, e ne uscì l'L.1, il nonno dell'M.5.
+"""
+
+[[sezioni]]
+titolo = "Fano, 3 giugno 1918"
+testo = """
+Due marinai presero l'L.127 a Lussino e passarono dalla parte degli italiani, a Fano. Quell'aereo c'è ancora.
+"""

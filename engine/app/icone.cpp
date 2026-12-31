@@ -76,6 +76,8 @@ Forma forma_di(int a) {
         case 25: return {0.98, 0.145, 0.04, 0.17, 0.34, -0.56, 0.080, 0.20, 2, false};      // spingenti: ali larghissime, il muso corto
         case 26: return {0.98, 0.165, 0.00, 0.17, 0.44, -0.60, 0.090, 0.36, 1, true};      // le travi si chiudono a V, la navicella sporge
         case 27: return {0.92, 0.160, 0.05, 0.13, 0.66, -0.66, 0.110, 0.27, 1, false};      // uno scafo che finisce a punta, l'elica in mezzo
+        case 28: return {0.86, 0.160, 0.02, 0.17, 0.60, -0.64, 0.110, 0.25, 1, false};      // lo scafo a punta davanti e dietro, il piano di coda tondo
+        case 29: return {0.99, 0.150, 0.11, 0.16, 0.62, -0.66, 0.105, 0.24, 1, false};      // sedici metri d'ala, a freccia
         case 17: return {0.84, 0.155, 0.00, 0.14, 0.66, -0.62, 0.085, 0.27, 1, false};      // lungo e sottile
         default: return {0.80, 0.160, 0.00, 0.26, 0.50, -0.54, 0.110, 0.25, 1, false};
     }
@@ -105,6 +107,15 @@ void aereo(Pennello& b, int quale) {
         for (int s : {1, -1}) b.figura(asta(q, s * 0.50, -0.06, s * 0.50, 0.16, 0.040), LEGNO, 0.55);
         b.segno(cassa(q, 0, f.muso - 0.13, f.tozzo * 0.75, 0.030), ROSSO, 0.6), b.segno(cassa(q, 0, f.muso - 0.20, f.tozzo * 0.85, 0.025), BIANCO, 0.95);
         b.figura(cassa(q, 0, 0.02, 0.055, 0.15, 0.03), METALLO, 0.80), b.figura(cassa(q, 0, -0.17, 0.20, 0.022), LEGNO, 0.75);
+    } else if (quale == 28 || quale == 29) {         // le punte rosse e bianche, il motore fra le ali, i galleggianti
+        const double y0 = f.x - f.apre * f.a * 0.93 * 1.6;
+        for (int s : {1, -1}) {
+            b.figura(asta(q, s * f.a * 0.66, -0.07, s * f.a * 0.66, 0.13, 0.036), LEGNO, 0.50);
+            b.segno(cassa(q, s * f.a * 0.95, y0, 0.045, f.b), ROSSO, 0.60), b.segno(cassa(q, s * f.a * 0.87, y0 + 0.01, 0.035, f.b), BIANCO, 0.95);
+        }
+        if (quale == 29) b.segno(cassa(q, 0, f.muso - 0.06, f.tozzo * 0.95, 0.10), BIANCO, 0.92), b.segno(std::min(cassa(q, 0, f.muso - 0.06, 0.07, 0.020), cassa(q, 0, f.muso - 0.06, 0.020, 0.07)), NERO, 0.05);
+        else for (int s : {1, -1}) b.segno(asta(q, s * 0.075, 0.24, s * 0.075, 0.46, 0.018), NERO, 0.15);      // le due Schwarzlose
+        b.figura(cassa(q, 0, 0.02, 0.055, 0.14, 0.03), METALLO, 0.55), b.figura(cassa(q, 0, -0.16, 0.20, 0.022), LEGNO, 0.70);
     } else if (f.motori == 2) {                      // le navicelle dei motori, e niente elica sul muso
         for (int s : {1, -1}) b.figura(cassa(q, s * 0.26, 0.20, 0.055, 0.16, 0.03), METALLO, 0.70), b.figura(cassa(q, s * 0.26, quale == 25 ? 0.00 : 0.38, 0.16, 0.018), LEGNO, 0.6);
         b.segno(cerchio(q, 0, f.muso - 0.04, 0.050), NERO, 0.10);
@@ -381,6 +392,23 @@ void disegna(Pennello& b, const Obiettivo& o) {
             const Q q = o.metallo == 0 ? gira(la(p, 0.24, 0.02), -0.8) : la(p, 0, 0.39);
             b.segno(std::min({asta(q, -0.13, 0, 0.13, 0, 0.032), asta(q, 0.04, -0.15, 0.04, 0.15, 0.032), asta(q, -0.12, -0.06, -0.12, 0.06, 0.026)}), ROSSO, 0.8);
             b.figura(cassa(p, 0.30, -0.62, 0.40, 0.035), LEGNO, 0.7), b.segno(cassa(p, 0.24, -0.56, 0.10, 0.030), BIANCO, 0.95);
+            break;
+        }
+        case I::sommergibile: {               // sotto il pelo, di fianco, con la bomba che gli scende accanto
+            if (o.metallo == 2) {                  // costretto a galla: la prua che sbuca di sbieco, la schiuma, la nafta attorno
+                const Q r = gira(la(p, 0.02, 0.02), -0.32);
+                b.figura(std::max(ovale(r, 0, 0, 0.80, 0.17), -(p.y + 0.36)), GRIGIOVERDE, 0.58, 0.7), b.figura(cassa(r, 0.02, 0.22, 0.15, 0.13), GRIGIOVERDE, 0.48);
+                b.segno(asta(r, 0.06, 0.34, 0.06, 0.62, 0.024), METALLO, 0.75), b.segno(asta(r, 0.34, 0.15, 0.56, 0.24, 0.030), METALLO, 0.35);
+                b.segno(p.y + 0.20 + 0.03 * std::sin(p.x * 11), ACQUA, 0.40), b.segno(ovale(p, -0.30, -0.52, 0.52, 0.10), NERO, 0.22);
+                b.segno(std::max(std::abs(p.y + 0.20 + 0.03 * std::sin(p.x * 11)) - 0.045, std::abs(p.x + 0.10) - 0.62), BIANCO, 0.85);
+                for (Q c : {Q{-0.55, 0.02}, Q{-0.40, 0.12}, Q{0.36, -0.06}}) b.segno(std::hypot(p.x - c.x, p.y - c.y) - 0.04, BIANCO, 0.75);
+                break;
+            }
+            b.segno(p.y - 0.34, ACQUA, 0.42), b.segno(std::abs(p.y - 0.34 - 0.03 * std::sin(p.x * 13)) - 0.022, BIANCO, 0.8);
+            b.figura(std::max(ovale(p, -0.04, -0.22, 0.84, 0.17), p.y + 0.10), METALLO, 0.46, 0.6), b.figura(ovale(p, -0.04, -0.20, 0.80, 0.12), GRIGIOVERDE, 0.55, 0.5);
+            b.figura(cassa(p, 0.10, 0.02, 0.15, 0.15), GRIGIOVERDE, 0.48), b.segno(asta(p, 0.14, 0.14, 0.14, 0.50, 0.024), METALLO, 0.7), b.segno(asta(p, 0.14, 0.50, 0.24, 0.50, 0.024), METALLO, 0.7);
+            b.figura(asta(p, -0.52, 0.18, -0.52, 0.40, 0.085), METALLO, 0.35, 0.6), b.segno(asta(p, -0.62, 0.52, -0.42, 0.52, 0.022), METALLO, 0.3);
+            for (Q c : {Q{-0.36, 0.05}, Q{-0.24, 0.18}, Q{0.52, 0.06}, Q{0.60, 0.20}}) b.segno(std::hypot(p.x - c.x, p.y - c.y) - 0.035, BIANCO, 0.7);
             break;
         }
         case I::aquila:                       // l'aquila da pilota: ali aperte, corona sopra

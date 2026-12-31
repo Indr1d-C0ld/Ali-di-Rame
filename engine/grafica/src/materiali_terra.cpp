@@ -102,9 +102,15 @@ Tinta tinta_uomo(const Punto& q, const Uomo& o) {
         if (n < s_) t.r = CAMPO, t.alb = -0.22 + 0.12 * (trama(a * 21, b * 6, 209) - 0.5) - 0.10 * liscio(0, 0.15, s_ - n), t.lucido = 0;
     };
     if (o.divisa == Divisa::borghese && (q.s == Stoffa::giubba || q.s == Stoffa::manica || q.s == Stoffa::calzoni || q.s == Stoffa::fasce || q.s == Stoffa::gambali || q.s == Stoffa::berretto || q.s == Stoffa::visiera)) return da_borghese(t, q, o, tratto), t;
-    if (o.divisa == Divisa::marinaio_it && (q.s == Stoffa::giubba || q.s == Stoffa::manica || q.s == Stoffa::calzoni || q.s == Stoffa::fasce || q.s == Stoffa::berretto)) {
+    if (marinaio(o.divisa) && (q.s == Stoffa::giubba || q.s == Stoffa::manica || q.s == Stoffa::calzoni || q.s == Stoffa::fasce || q.s == Stoffa::berretto)) {
         // tenuta da fatica: tela bianca sporca, il solino turchino con le stellette, le maniche rimboccate; in testa il berretto bianco [F63: le fotografie; i particolari sono S]
+        // l'austro-ungarico ha la stessa tela e un berretto turchino piatto, col nastro nero e la scritta [S: le fonti lette parlano del nastro, non dei colori]
         const double av = std::abs(v);
+        if (!it && q.s == Stoffa::berretto) {
+            t.r = GRIGIOAZZURRO, t.alb = -0.36 + 0.05 * (trama(u * 22 + se, v * 6, 236) - 0.5);
+            if (u < 0.030) { t.r = NERO, t.alb = 0.02; if (av < 0.75 && std::abs(u - 0.015) < 0.007 && trama(v * 26, 1.0, 237) > 0.42) t.r = OCRA, t.alb = 0.10; }
+            return t;
+        }
         t.r = BIANCO, t.alb = -0.13 + 0.09 * (trama(u * 5 + se, v * 0.9, 231 + se) - 0.5) + 0.06 * (trama(u * 19 + se, v * 4.5, 233) - 0.5);
         pieghe(2.8, 0.5, 0.60);
         if (q.s == Stoffa::giubba) {
@@ -1056,6 +1062,34 @@ Tinta tinta_pallone(const Punto& q, const Pallone& b, double tempo) {
     }
     return t;
 }
+Tinta tinta_scafo(const Punto& q, const Sommergibile& b) {      // il grigio della Marina, scuro e opaco; sopra il galleggiamento resta bagnato, e la ruggine cola dagli ombrinali [S]
+    const V3 P = q.P;
+    const double g1 = trama(P.x * 0.45 + 3, P.y * 0.8 + P.z, 621), g2 = trama(P.x * 5 + P.y * 3, P.z * 5 - P.y * 2, 623);
+    Tinta t;
+    t.r = METALLO, t.alb = -0.20, t.lucido = 0.35;
+    switch (q.s) {
+        case Stoffa::scafo: {
+            const double bagna = liscio(0.55, 0.25, P.z);
+            t.r = b.nostro ? GRIGIOVERDE : GRIGIOAZZURRO, t.alb = -0.27 + 0.14 * (g1 - 0.5) + 0.07 * (g2 - 0.5) - 0.10 * bagna, t.lucido = 0.25 + 0.5 * bagna;
+            if (P.z < 0.10) t.r = CUOIO, t.alb = -0.16 + 0.10 * (g2 - 0.5);                                                     // sotto, il minio
+            else if (q.mpp < 0.06 && trama(P.x * 7, P.z * 0.4, 625) > 0.74 && P.z < 1.0) t.r = CUOIO, t.alb = -0.06;           // ruggine
+            if (q.mpp < 0.03 && std::abs(std::remainder(P.x, 1.9)) < 0.012) t.alb -= 0.10;                                    // le testate delle lamiere
+            break;
+        }
+        case Stoffa::coperta_ferro: t.r = b.nostro ? GRIGIOVERDE : GRIGIOAZZURRO, t.alb = -0.10 + 0.16 * (g2 - 0.5) + 0.08 * (g1 - 0.5), t.lucido = 0.3; if (q.mpp < 0.05 && std::abs(std::remainder(P.y, 0.22)) < 0.03) t.alb -= 0.16; break;
+        case Stoffa::bandiera: {
+            const double u = std::clamp((-22.35 - P.x) / 1.5, 0.0, 1.0);
+            t.passa = 0.45, t.alb = 0.06 * (g2 - 0.5);
+            if (b.nostro) t.r = u < 1 / 3.0 ? VERDE : u < 2 / 3.0 ? BIANCO : ROSSO;
+            else t.r = std::abs(P.z - 3.05) < 0.17 ? BIANCO : ROSSO;
+            break;
+        }
+        case Stoffa::ottone: t.r = OCRA, t.alb = -0.06, t.lucido = 0.8; break;
+        case Stoffa::buio: t.r = NERO, t.alb = -0.02, t.lucido = 0; break;
+        default: t.alb = -0.20 + 0.10 * (g2 - 0.5);
+    }
+    return t;
+}
 Tinta tinta_opera(const Punto& q, bool nostro) {   // legno, barche, sacchi, armi
     const V3 P = q.P;
     const double g1 = trama(P.x * 0.9 + 3, P.y * 0.8 + P.z, 611), g2 = trama(P.x * 4 + P.y * 3, P.z * 5 - P.y * 2, 613);
@@ -1087,6 +1121,7 @@ Tinta colora(const Figura& f, const Triangolo& t, V3 P, V3 Nm, double mpp, doubl
     const Soggetto& g = f.chi[S(t.chi)];
     const Punto q{P, f.can[S(t.v[0])].n, Nm, mpp, s, t.contorno};
     if (g.pallone) return tinta_pallone(q, *g.pallone, tempo);
+    if (g.sub) return tinta_scafo(q, *g.sub);
     if (g.ponte || g.nido) return tinta_opera(q, g.ponte ? g.ponte->nostro : g.nido->nostro);
     return g.cosa ? tinta_cosa(q, *g.cosa) : g.uomo ? tinta_uomo(q, *g.uomo) : tinta_mezzo(q, *g.mezzo, t.parte);
 }
@@ -1096,7 +1131,7 @@ bool puo_forare(const Figura& f, const Triangolo& t) {
     if (t.chi < 0) return false;
     const Soggetto& g = f.chi[S(t.chi)];
     if (g.pallone) return g.pallone->fuoco > 0 && (s == Stoffa::seta || s == Stoffa::seta_pinna);
-    if (g.ponte || g.nido) return false;
+    if (g.ponte || g.nido || g.sub) return false;
     if (g.cosa) return s == Stoffa::rete_mimetica || ((s == Stoffa::telo_hangar || s == Stoffa::telo_tenda || s == Stoffa::telo_corsia || s == Stoffa::tela_cerata) && (g.cosa->rotta > 0.02 || g.cosa->bruciato > 0.02));
     if (g.uomo) return s == Stoffa::casco_volo;
     const Componente& p = g.mezzo->pezzi[S(t.parte)];
@@ -1133,16 +1168,18 @@ void Pittore::figura(const Figura& f, double quota, double tempo) {
 void Pittore::aviatore(const Velivolo& v, V3 guarda, bool testa, int vuoto) {
     const double z = norma(v.pos - o_.pos);
     if (z / o_.f > 0.12) return;
+    const bool bagna = v.scheda().idro() && v.pos.z - v.mare.pelo < 6;      // seduto in uno scafo, ha le gambe più basse del pelo dell'acqua: lì sotto lo scafo non si disegna, e neanche loro
     auto uno = [&](const Uomo& u, bool con_testa) {
         Figura f({});                  // negli assi dell'aereo: la carta delle ombre è già quella giusta
         metti_uomo(f, u, con_testa ? dettaglio(1.0 * o_.f / z) : 0, con_testa);
         std::vector<bool> usati(f.pos.size(), true);
         Lavoro l;
         l.k = {v.q, v.pos, v.baricentro()}, l.raggio = v.raggio(), l.can = &f.can, l.pos = &f.pos, l.t = &f.t, l.usati = &usati, l.fine = true, l.rifai = false, l.ombre = v.pezzi_attivi() > 3, l.sbieco = 0.09;
-        stendi(l, [](const Triangolo&) { return true; }, [](const Triangolo&) { return true; }, [&](const Triangolo& t, V3 P, V3& N, V3, V3, double mpp, int, int, Tinta& c) {
+        stendi(l, [](const Triangolo&) { return true; }, [](const Triangolo&) { return true; }, [&](const Triangolo& t, V3 P, V3& N, V3 qui, V3, double mpp, int, int, Tinta& c) {      // P è nel disegno dell'arto, qui è negli assi dell'aereo
+            if (bagna) if (const V3 w = v.in_mondo(qui); w.z < v.mare.pelo + v.onda(w.x, w.y)) return false;
             c = colora(f, t, P, N, mpp);
             return !c.buco;
-        }, [&](const Triangolo& t) { return puo_forare(f, t); });
+        }, [&](const Triangolo& t) { return bagna || puo_forare(f, t); });
     };
     if (v.pilota.presente && v.id.torace >= 0 && v.parti[S(v.id.torace)].attiva) uno(kots::aviatore(v, guarda, v.tempo), testa);
     auto c_e = [&](int posto) { return posto != vuoto && v.uomo(posto).presente && v.id.toraci[S(posto)] >= 0 && v.parti[S(v.id.toraci[S(posto)])].attiva; };

@@ -1,6 +1,6 @@
 # Per cominciare
 
-**Ali di Rame** è un simulatore di volo sul fronte italiano, dal novembre 1917 al novembre 1918. Si volano ventotto aerei, da soli o in pattuglia, dentro una guerra che va avanti anche quando non ci siete.
+**Ali di Rame** è un simulatore di volo sul fronte italiano, dal novembre 1917 al novembre 1918. Si volano trenta aerei, da soli o in pattuglia, dentro una guerra che va avanti anche quando non ci siete.
 
 Ogni aereo è fatto di pezzi. Lo stesso pezzo pesa, porta, si colpisce, brucia e si stacca. Per questo un danno non toglie punti: cambia il modo in cui l'aereo vola.
 
@@ -73,7 +73,7 @@ L'ordine di volo è un modulo. Su e giù scelgono la riga, sinistra e destra la 
 | Voce | Che cosa decide |
 |---|---|
 | Aereo | con lui cambiano il campo, il reparto e i compiti possibili |
-| Compito | quattordici in tutto; vedi il capitolo 9 |
+| Compito | quindici in tutto; vedi il capitolo 9 |
 | Giorno, ora | che aerei ci sono al fronte, dove passa la linea, luce, luna, stelle |
 | Tempo | un tempo a scelta, o quello che fece davvero quel giorno |
 | Si incontrano | nessuno, novellini, piloti esperti, assi |
@@ -259,7 +259,7 @@ Senza una ruota, tenete su quell'ala finché c'è velocità. Senza carrello la p
 
 ![Il serbatoio scoppia in volo, e i rottami dopo l'urto](scoppio.png,schianto.png)
 
-# I ventotto aerei
+# I trenta aerei
 
 I numeri delle schede sono quelli da cui parte il gioco, e vengono dai suoi file di dati. Velocità e salita storiche hanno una fonte; molti limiti di rottura sono stime. I commenti in `data/aerei/` dicono quali.
 
@@ -396,6 +396,17 @@ Il caccia della Marina, dal 10 novembre 1917. Parte **dall'acqua**, a Sant'Andre
 **Ammaraggio**: vento in faccia, muso appena alto, discesa dolce; toccata l'acqua tenete l'assetto e aspettate che si sieda. Chi arriva duro apre lo scafo: l'acqua entra, e troppa lo affonda.
 Col motore fermo cercate **acqua**, non un prato: non ha ruote.
 
+@aereo brandenburg_w18
+L'idrocaccia austro-ungarico, a **Trieste** con Banfield. Uno scafo, due Schwarzlose ai lati del posto di pilotaggio, l'elica che spinge.
+**Contro il Macchi** cedete dieci chilometri all'ora: cercate la quota e il cerchio, non l'inseguimento. Nessuno dei due vede dietro di sé.
+Si parte e si ammara come col Macchi: tutto gas, il gradino, poi si tira. Non porta bombe.
+
+@aereo lohner_l
+Il vecchio idrovolante di **Parenzo**, per la caccia ai sommergibili. Chi pilota siede a sinistra, l'osservatore a destra con la mitragliatrice.
+Va in volo a **cento** e si regge a **settantacinque**: virate larghe, mai più di trenta gradi, e il muso basso prima di tutto il resto.
+**Decollo**: con la calma ci vogliono tre quarti di minuto e quasi ottocento metri. Lasciatelo correre sul gradino, e tirate **piano** dagli ottantacinque: uno strappo lo fa ricadere, e lo scafo si rompe.
+Porta due bombe da 50 chili contro i sommergibili, oppure bombe più piccole.
+
 @aereo gotha_g4
 Il bimotore delle Flik di Aviano, da aprile al 23 settembre 1918. Tre uomini; si vola con la 103/G, dalla Comina, **di notte**.
 Sale piano e vira largo. **Sganciate le bombe, la coda si fa pesante**: spingete il volante. Con un motore fermo la rotta si tiene, ma si scende: cercate un campo.
@@ -420,6 +431,9 @@ Porta sei mine da 50 chili, oppure bombe più piccole.
 | Piccioni per un informatore | lasciare le ceste | bassi: il filo segna dove cadranno |
 | Lancio di manifestini | spargerli su un paese | da più in alto si allargano di più |
 | Bombardamento delle retrovie | depositi, treni, accampamenti | lungo il bersaglio, a intervalli, in due o tre passate |
+| Caccia al sommergibile | trovarlo e costringerlo a galla | arrivate dalla parte del sole; sul gorgo lui non c'è più |
+
+**Il sommergibile.** Si cerca col Lohner, da Parenzo. A galla lo tradisce la scia, ma le vedette vi vedono da uno a quattro chilometri, meno se avete il sole alle spalle. Per immergersi gli serve un minuto e mezzo. Sotto resta un'ombra: si legge dall'alto, non di striscio. L'osservatore vi mette sulla sua rotta e dice quando sganciare. Avete due bombe, che scoppiano a otto metri di fondo: a venti metri dallo scafo fanno paura, entro una decina esce la nafta, a quattro deve tornare su.
 
 **Le autoblindo.** Certe colonne italiane hanno una Lancia in testa e una in coda. Le pallottole ordinarie non bucano i fianchi; il tetto, più sottile, cede solo da vicino e in picchiata ripida. Le perforanti entrano da più lontano, e una bomba leggera a un paio di metri di solito la ferma. Le sue mitragliatrici non si alzano oltre i 35 gradi: scendetele addosso dall'alto. Negli ultimi giorni di guerra, volando con gli italiani, le Lancia sono dalla vostra: risalgono la strada dietro alla colonna in ritirata.
 
@@ -536,7 +550,7 @@ I duelli non toccano la carriera né la guerra.
 
 # La guerra che va avanti da sola
 
-Sessantasei reparti hanno ordini propri ogni giorno, dal 10 novembre 1917 al 4 novembre 1918. Quello che fate resta.
+Ottantasei reparti hanno ordini propri ogni giorno, dal 10 novembre 1917 al 4 novembre 1918. Quello che fate resta.
 
 - **I comandi** scelgono ogni mattina che cosa conta: guardare, far tacere le batterie, tagliare le granate, liberare il cielo. Sanno solo quello che i loro hanno visto. Un deposito fotografato da voi può diventare il bersaglio di un altro.
 - **I cannoni** sono quelli veri: 75/27 e 149/35 dalla nostra parte, 8, 10 e 15 cm dall'altra. Una bomba vicina, anche se non colpisce, manda i serventi al ricovero e per un po' il pezzo tace. Sparano con le granate che hanno. Carri, autocarri e treni le portano, quasi sempre di notte. Un deposito bruciato lascia le sue batterie senza carri per tre notti. Un aereo che passa basso sopra una colonna spaventa i cavalli: i carri si fermano, e qualcuno finisce nel fosso.
@@ -694,7 +708,7 @@ Alcune cose che conviene sapere:
 
 - **Le altezze sono vere**, un punto ogni cento metri, ma contate dalla pianura vicina e non dal mare. Il vento non segue ancora le valli.
 - **I tedeschi** ci sono dal novembre 1917 al marzo 1918: si volano nelle sortite libere e nei duelli, non in carriera.
-- **Non ci sono tutti gli aerei.** Mancano per esempio gli SP.4 e gli idrovolanti austro-ungarici: il Macchi M.5, per ora, incontra solo aerei di terra.
+- **Non ci sono tutti gli aerei.** Mancano per esempio gli SP.4 e i ricognitori della Marina, da una parte e dall'altra; sul mare non ci sono ancora le navi.
 - **La carriera** usa gradi e medaglie documentati; quanto merito serva per averli è una stima. Lo stesso vale per i tempi dell'officina.
 - **Le tavole degli strumenti** di alcuni aerei austro-ungarici sono ricostruite per analogia, dove non abbiamo trovato fotografie.
 - **Missioni e piccoli episodi** delle due campagne sono inventati; date e fatti generali no.

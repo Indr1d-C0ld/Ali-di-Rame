@@ -19,7 +19,7 @@ void salta(Scena& z, Velivolo& v, int posto) {
     const auto& f = v.scheda().fusoliera;
     Lancio l;
     const int numero = v.origine ? v.origine : v.numero;
-    const double lato = (numero + posto) % 2 ? 1 : -1, x = posto ? f.x_osservatore : f.x_abitacolo - 0.52;
+    const double lato = v.scheda().affiancati() ? (posto ? -1 : 1) : (numero + posto) % 2 ? 1 : -1, x = posto ? f.x_osservatore : f.x_abitacolo - 0.52;
     l.che = Lancio::Che::uomo, l.p = v.in_mondo({x, 0.75 * lato, 0.75}), l.v = v.vel + v.q.ruota({-0.6, 2.2 * lato, 0.8});
     l.prua = assetto_di(v.q).prua, l.seme = static_cast<std::uint64_t>(numero) * 31 + static_cast<std::uint64_t>(posto) + 7, l.corpo = numero, l.posto = posto;
     const double brucia = std::max(v.id.abitacolo >= 0 ? v.parti[static_cast<std::size_t>(v.id.abitacolo)].fuoco : 0.0, v.id.fus >= 0 ? v.parti[static_cast<std::size_t>(v.id.fus)].fuoco : 0.0);

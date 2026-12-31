@@ -1,0 +1,219 @@
+# Hansa-Brandenburg W.18, l'idrocaccia della k.u.k. Kriegsmarine, com'era quello di serie col motore da 230 cavalli. Fonti e misure: docs/ricerca/64_brandenburg_w18.md
+# [F] fonte, [M] misurato sul disegno «Type A» di Owers, [C] calcolato, [S] stima nostra.
+# L'origine è 41 cm sopra la chiglia e 10 cm davanti al redan
+nome = "Brandenburg W.18"
+sigla = "W.18"
+nazione = "austria_ungheria"
+
+[storia]
+vmax_kmh = 180.0                          # [F]: Haddow, col 230 cavalli; col 200 sono 160-170
+salita = [[2000.0, 540.0], [3000.0, 900.0]]       # [F]: Schupita, 9 e 15 minuti
+tangenza = 5000.0                         # [F]: Schupita; Haddow e Keimel 4.000
+
+[masse]                                   # vuoto 812, carico 1.092 kg [F]; la divisione fra i pezzi è [S]
+motore = 330.0
+elica = 26.0
+cofano = 0.0                              # il motore sta all'aria [F]
+castello = 26.0
+fusoliera = 176.0                         # lo scafo, d'ossatura e compensato
+ala_superiore = 88.0
+ala_inferiore = 44.0
+montanti = 14.0
+cavi = 10.0
+cabane = 14.0
+impennaggi = 22.0
+carrello = 14.0                           # i due galleggianti d'ala
+pattino = 0.0
+serbatoi = 16.0
+comandi = 11.0
+pilota = 80.0
+arma = 13.0
+munizioni = 9.0
+equipaggiamento = 8.0
+benzina_l = 170.0                         # [S]: due ore e mezza [F]; il prototipo ne portava 180 [F]
+olio_l = 14.0
+acqua_l = 34.0
+
+[limiti]
+rottura_g = 6.5                           # [S]
+rottura_g_negativi = 3.3
+picchiata_rottura_kmh = 320.0             # [S]
+
+[profilo]                                 # dal disegno: sottile e assai curvo [M]
+pendenza = 5.5
+alfa0 = -4.2
+cl_max = 1.38
+cl_min = -0.80
+cd0 = 0.012
+cm0 = -0.075
+
+[ala_superiore]
+semiapertura = 5.35                       # [F]
+corda = 1.80                              # [F]
+semicentro = 0.62                         # fin dove arrivano i montanti di mezzo [M]
+montante_y = 3.63                         # [M]
+x_attacco = 0.67
+z = 2.70
+diedro = 0.0                              # [M]
+freccia = 0.0
+incidenza = 3.0                           # [F]: 3,5 sull'asse dello scafo, che in volo sta mezzo grado più basso [S]
+svaso = 1.30                              # il bordo d'uscita scavato davanti all'elica [M]
+fondo_svaso = 0.17
+longheroni = [0.12, 0.60]
+alettoni = true                           # solo di sopra [M]
+inizio_alettone = 3.25                    # lunghi due metri [F]
+corda_alettone = 0.29
+
+[ala_inferiore]
+semiapertura = 4.46                       # [F]
+corda = 1.56                              # [M]
+semicentro = 0.49
+montante_y = 3.48
+x_attacco = 0.65
+z = 0.50
+diedro = 3.5                              # [F]
+freccia = 7.0                             # [M]
+incidenza = 3.0
+longheroni = [0.13, 0.66]
+
+[coda]
+x_stabilizzatore = -5.69
+z_stabilizzatore = 0.92                   # infilato a mezza deriva [M]
+semiapertura = 1.32                       # [M]
+corda_stabilizzatore = 1.16
+corda_equilibratore = 0.52
+incidenza = 0.5                           # [S]: 2,5 sull'asse dello scafo [F], ma la scia delle ali scende e l'elica spinge dall'alto
+x_deriva = -5.69
+z_deriva = 0.40
+altezza = 1.20                            # [M]
+corda_deriva = 1.38
+corda_timone = 0.56
+
+[cabane]                                  # due per parte, dallo scafo all'ala alta, coi puntoni a X del motore [M]
+x_davanti = 0.60
+z_davanti = 0.40
+x_dietro = -0.62
+z_dietro = 0.40
+y = 0.44
+
+[fusoliera]
+stile = "scafo_w18"
+x_muso = 2.90
+x_abitacolo = 1.36                        # davanti alle ali, sotto il motore [M]
+z_pilota = -0.14
+x_posteriore = -0.10
+x_coda = -3.20
+x_fine = -5.70
+semilarghezza = 0.49
+semialtezza = 0.41
+resistenza_perforata = 0.90
+sezioni = [                               # lo scafo: x, mezza larghezza, dorso, chiglia, squadratura [M]
+  [2.90, 0.030, 0.270, 0.027, 2.5],
+  [2.72, 0.120, 0.300, -0.040, 3.0],
+  [2.32, 0.255, 0.345, -0.120, 4.0],
+  [1.72, 0.385, 0.385, -0.255, 5.0],
+  [1.20, 0.455, 0.405, -0.325, 6.0],
+  [0.70, 0.485, 0.405, -0.360, 6.0],
+  [0.30, 0.495, 0.405, -0.390, 6.0],
+  [-0.09, 0.495, 0.405, -0.410, 6.0],     # il redan [M]
+  [-0.10, 0.495, 0.405, -0.310, 6.0],
+  [-0.92, 0.470, 0.405, -0.262, 6.0],
+  [-1.80, 0.400, 0.405, -0.180, 5.5],
+  [-2.70, 0.320, 0.405, -0.075, 5.0],
+  [-4.10, 0.200, 0.405, 0.125, 4.5],
+  [-5.10, 0.115, 0.405, 0.295, 4.0],
+  [-5.70, 0.060, 0.405, 0.350, 3.5],
+]
+
+[scafo]
+x_redan = -0.10                           # [M]
+redan = 0.10                              # [M]
+z_linea = -0.10                           # [C]
+carena = 0.040                            # rad: di quanto la chiglia sale davanti al redan [M]
+y = 3.53                                  # i galleggianti sotto i montanti [M]
+x = -0.16
+z = 0.02
+lungo = 1.12
+largo = 0.58
+alto = 0.43
+regge = 6.0                               # [S]
+
+[motore]
+tipo = "in_linea"
+nome = "Hiero 230 CV"
+cilindri = 6
+cavalli = 230.0                           # [F]: per Owers l'A.78 aveva questo; Hauke dice 200
+giri = 1400.0                             # [S]
+inerzia = 7.0                             # [S]
+x = -0.28
+raggio = 0.34
+lungo = 0.53
+diametro_elica = 2.72                     # [F]
+rende = 0.52                              # [S], perché tornino velocità e salita
+stallo = 0.20                             # [S], perché tornino i tempi di salita
+consumo_kg_h = 50.0                       # [S], dalla durata
+olio_kg_h = 3.0
+
+[[gruppi]]
+nome = ""
+x = -0.28
+y = 0.0
+z = 1.75                                  # [M]
+spinge = true
+radiatore = [0.18, -0.77, 2.72, 0.38, 0.34, 0.06]      # nell'ala di sopra, a destra [M]
+olio = [0.45, 0.0, 1.50]
+
+[[serbatoi]]                              # dietro la schiena del pilota [S]
+nome = "serbatoio principale"
+x = -0.10
+y = 0.0
+z = 0.02
+sx = 0.26
+sy = 0.36
+sz = 0.27
+parte = 0.86
+pressione = true
+
+[[serbatoi]]                              # nell'ala di sopra, a sinistra [M]
+nome = "serbatoio a caduta"
+x = 0.18
+y = 0.93
+z = 2.72
+sx = 0.38
+sy = 0.16
+sz = 0.05
+parte = 0.14
+nell_ala = true
+
+[[armi]]                                  # fuori, ai lati del pilota, che ci arriva con le mani [M]
+nome = "Schwarzlose sinistra"
+colpi = 250                               # [S]
+cadenza = 450.0                           # libera: davanti non c'è l'elica
+v0 = 620.0
+massa_g = 15.8
+calibro_mm = 8.2
+frena_km = 1.3
+si_rovescia = 0.3
+gelo = [-7, -24]                          # sta all'aria, senza il tepore del motore [S]
+x = 1.24
+y = 0.345
+z = 0.55
+cartucce = ["ordinaria", "ordinaria", "perforante", "ordinaria", "tracciante", "ordinaria", "ordinaria", "incendiaria"]
+
+[[armi]]
+nome = "Schwarzlose destra"
+colpi = 250                               # [S]
+cadenza = 450.0                           # libera: davanti non c'è l'elica
+v0 = 620.0
+massa_g = 15.8
+calibro_mm = 8.2
+frena_km = 1.3
+si_rovescia = 0.3
+gelo = [-7, -24]                          # sta all'aria, senza il tepore del motore [S]
+x = 1.24
+y = -0.345
+z = 0.55
+cartucce = ["ordinaria", "ordinaria", "perforante", "ordinaria", "tracciante", "ordinaria", "ordinaria", "incendiaria"]
+
+[aspetto]
+livrea = "w18_a78"

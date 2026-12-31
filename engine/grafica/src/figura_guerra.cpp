@@ -218,6 +218,7 @@ void appeso(Pittore& p, const Vista& v, const Pallone& b, const Uomo& chi, doubl
 }  // namespace
 
 void prepara_bersagli(Pittore& p, const Scena& z) {
+    prepara_sommergibili(p, z.sommergibili, z.t);
     for (const auto& n : z.nidi) p.chiazze.push_back({Chiazza::Tipo::battuta, n.pos, n.pos, 2.1});
     for (const auto& b : z.palloni) p.chiazze.push_back({Chiazza::Tipo::battuta, b.ancora, b.ancora, 9.0});
 }
@@ -338,6 +339,127 @@ void disegna_nido(Pittore& p, const Nido& n, double tempo) {
     nido(c, n), p.figura(f, n.pos.z, tempo);
 }
 
+// --- il sommergibile, tipo Laurenti: dalle fotografie dell'F.6 e dell'F.14. Ponte basso e tondo, la torretta a un terzo dalla prua, il 76 dietro, due alberetti inclinati per la radio
+namespace {
+constexpr double TORRE_X = 6.6;
+double coperta_a(double x) { return 1.05 + 0.35 * std::pow(std::clamp(x / 22.8, 0.0, 1.0), 2) - 0.25 * std::pow(std::clamp(-x / 22.8, 0.0, 1.0), 2); }      // m sul galleggiamento
+void sommergibile(Cucitrice& c, const Sommergibile& s, bool fine) {
+    const double M = Sommergibile::LUNGO / 2, B = Sommergibile::LARGO / 2;
+    auto largo = [&](double u) { return B * std::pow(std::max(0.0, 1 - std::pow(std::abs(u), u > 0 ? 2.6 : 2.2)), 0.62) + 0.03; };
+    c.rete(Stoffa::scafo, fine ? 46 : 18, fine ? 12 : 7, [&](double a, double w) {      // la murata, dal ginocchio a dritta, su per il ponte, al ginocchio a sinistra
+        const double u = 2 * a - 1, x = u * M, g = PI * w, su = coperta_a(x), l = largo(u);
+        return V3{x, -l * std::cos(g) * (1 + 0.06 * std::sin(g)), -0.9 + (su + 0.9) * std::pow(std::max(0.0, std::sin(g)), 0.42)};
+    }, 1);
+    c.rete(Stoffa::coperta_ferro, fine ? 30 : 10, 2, [&](double a, double w) { const double x = -M * 0.86 + a * M * 1.74, l = std::min(0.95, 0.72 * largo(x / M)); return V3{x, l * (1 - 2 * w), coperta_a(x) + 0.03}; }, 2);
+    // la torretta: un fuso di bronzo col suo parapetto
+    auto torre = [&](double z0, double z1, double lx, double ly, int pezzo) {
+        c.rete(Stoffa::scafo, fine ? 22 : 10, 1, [&](double a, double w) { const double g = 2 * PI * a; return V3{TORRE_X + lx * std::cos(g), ly * std::copysign(std::pow(std::abs(std::sin(g)), 0.8), std::sin(g)), z0 + (z1 - z0) * w}; }, pezzo);
+        c.rete(Stoffa::buio, fine ? 22 : 10, 1, [&](double a, double w) { const double g = 2 * PI * a, r = 1 - w; return V3{TORRE_X + lx * 0.97 * r * std::cos(g), ly * 0.97 * r * std::sin(g), z1 - 0.95 * (pezzo == 4 ? 1.0 : 0.0) - 0.02}; }, pezzo + 10);
+    };
+    torre(0.9, 2.75, 2.05, 0.92, 3), torre(2.75, Sommergibile::TORRE, 1.62, 0.84, 4);
+    // i periscopi, l'albero della bandierina di combattimento
+    c.tubo(Stoffa::ferro, {TORRE_X + 0.35, 0, 2.7}, {TORRE_X + 0.35, 0, 5.4}, 0.13, 0.12, 8, 5), c.tubo(Stoffa::acciaio, {TORRE_X + 0.35, 0, 5.4}, {TORRE_X + 0.35, 0, Sommergibile::PERISCOPIO}, 0.075, 0.055, 7, 6);
+    c.tubo(Stoffa::ferro, {TORRE_X - 0.65, 0, 2.7}, {TORRE_X - 0.65, 0, 5.1}, 0.15, 0.13, 8, 7);
+    // il cannone da 76/30 antiaereo, sul suo piedistallo, a riposo verso poppa
+    const double zc = coperta_a(0);
+    c.tubo(Stoffa::ferro, {0.2, 0, zc}, {0.2, 0, zc + 1.05}, 0.36, 0.20, 10, 8), c.box(Stoffa::ferro, {0.25, 0, zc + 1.25}, {0.48, 0.20, 0.20}, 9);
+    c.tubo(Stoffa::acciaio, {0.7, 0, zc + 1.36}, {-1.75, 0, zc + 1.44}, 0.115, 0.06, 9, 10), c.tubo(Stoffa::ferro, {0.5, 0, zc + 1.12}, {-0.75, 0, zc + 1.18}, 0.075, 0.075, 7, 11);
+    // i boccaporti, la bitta, il timone di prua ripiegato
+    for (double x : {14.6, 3.1, -4.6, -11.0}) c.tubo(Stoffa::scafo, {x, 0, coperta_a(x)}, {x, 0, coperta_a(x) + 0.34}, 0.40, 0.38, fine ? 12 : 7, 12);
+    for (double k : {1.0, -1.0}) c.box(Stoffa::scafo, {18.2, k * 0.95, coperta_a(18.2) - 0.18}, {0.85, 0.42, 0.04}, 13);
+    // alberetti inclinati, candelieri, bandiera
+    c.tubo(Stoffa::ferro, {18.6, 0, 1.3}, {20.9, 0, 3.7}, 0.07, 0.05, 6, 14), c.tubo(Stoffa::ferro, {-15.6, 0, 0.9}, {-19.2, 0, 4.7}, 0.08, 0.05, 6, 14);
+    if (fine) for (double x = -14.5; x < 18; x += 2.05) if (std::abs(x - TORRE_X) > 2.4 && std::abs(x) > 1.6) for (double k : {1.0, -1.0}) { const double l = std::min(0.98, 0.74 * largo(x / M)); c.tubo(Stoffa::ferro, {x, k * l, coperta_a(x)}, {x, k * l, coperta_a(x) + 0.95}, 0.022, 0.018, 4, 15); }
+    c.tubo(Stoffa::ferro, {-22.3, 0, 0.7}, {-22.3, 0, 3.65}, 0.04, 0.03, 5, 16);
+    if (s.fa != Sommergibile::Fa::scende || s.da < 12)
+        c.rete(Stoffa::bandiera, 8, 4, [&](double u, double w) { return V3{-22.35 - 1.5 * u, 0.16 * u * std::sin(5.5 * u - 5 * s.tempo), 3.55 - 1.0 * w - 0.12 * u}; }, 17);
+}
+struct In_coperta { V3 p; double prua; };
+std::vector<In_coperta> gente(const Sommergibile& s) {      // chi sta fuori: le vedette in torretta finché non si immerge; tutti, quando non c'è più niente da fare
+    using Fa = Sommergibile::Fa;
+    std::vector<In_coperta> r;
+    if (s.fa == Fa::emerso || (s.fa == Fa::scende && s.da < 9 && s.giu < 1)) {
+        r = {{{TORRE_X + 1.0, 0.25, 3.05}, 0.3}, {{TORRE_X - 0.9, -0.3, 3.05}, 2.7}, {{TORRE_X + 0.1, 0.5, 3.05}, 1.4}};
+        if (s.fa == Fa::emerso) r.push_back({{-3.0, 0.4, coperta_a(-3)}, 2.0}), r.push_back({{-3.8, -0.3, coperta_a(-3.8)}, 1.1});
+        if (s.fa == Fa::scende) r.resize(s.da < 4 ? 3 : 1);
+    } else if (s.fa == Fa::vinto) {
+        const int n = std::min(14, 2 + static_cast<int>(s.da / 2.5));
+        for (int i = 0; i < n; ++i) { const double x = i < 3 ? TORRE_X + 1.0 - i * 0.9 : 15.0 - (i - 3) * 2.45, k = i % 2 ? 0.45 : -0.40; r.push_back({{x + 0.35 * std::sin(i * 4.1), std::abs(x - TORRE_X) < 2.2 ? 0.3 * k : k, i < 3 ? 3.05 : coperta_a(x)}, i * 1.9}); }
+        std::erase_if(r, [](const In_coperta& q) { return q.p.z < 2 && std::abs(q.p.x - TORRE_X) < 2.3; });
+    }
+    return r;
+}
+}  // namespace
+
+void prepara_sommergibili(Pittore& p, const std::vector<Sommergibile>& subs, double) {
+    using T = Chiazza::Tipo;
+    const V3 o = p.occhio().pos;
+    for (const auto& s : subs) {
+        const double d = std::hypot(o.x - s.pos.x, o.y - s.pos.y);
+        if (d > 9000) continue;
+        const V3 av{std::cos(s.prua), std::sin(s.prua), 0}, si{-av.y, av.x, 0};
+        const V3 poppa = s.pos - av * (Sommergibile::LUNGO / 2), prora = s.pos + av * (Sommergibile::LUNGO / 2);
+        // l'acqua fa da specchio a chi guarda di striscio: la sagoma si legge solo dall'alto
+        const double giu_ = liscio(0.10, 0.40, o.z / std::max(1.0, std::hypot(d, o.z)));
+        if (const double k = s.ombra() * giu_; k > 0.03) p.chiazze.push_back({T::sagoma, poppa, prora, Sommergibile::LARGO / 2 + 0.25 + 0.05 * s.giu, k});
+        if (s.giu < Sommergibile::TORRE && s.velocita > 0.6) {      // i baffi, e la scia: tanto più bianca quanto più corre e meno è sotto
+            const double v = std::min(1.0, s.velocita / 4.6), alto = 1 - s.giu / Sommergibile::TORRE;
+            if (s.giu < 1.3) for (double k : {1.0, -1.0}) p.chiazze.push_back({T::schiuma, prora + si * (k * 0.4), s.pos + av * 2.0 + si * (k * 3.4), 1.1, 0.72 * v});
+            else p.chiazze.push_back({T::schiuma, s.pos + av * (TORRE_X + 2), s.pos + av * (TORRE_X - 9), 1.5, 0.8 * v * alto + 0.1});
+            p.chiazze.push_back({T::schiuma, poppa + av * 2.0, poppa - av * 26, 1.9, 0.75 * v * alto}), p.chiazze.push_back({T::schiuma, poppa - av * 24, poppa - av * 75, 2.7, 0.45 * v * alto});
+        } else if (s.giu < Sommergibile::PERISCOPIO && s.velocita > 0.3) p.chiazze.push_back({T::schiuma, s.pos + av * TORRE_X, s.pos + av * (TORRE_X - 14), 0.55, 0.6});      // la piuma del periscopio
+        if (const double via = s.tempo - s.spazzato; via < 70) p.chiazze.push_back({T::schiuma, s.gorgo + av * 9, s.gorgo - av * 13, 4.5 + 0.05 * via, 0.85 * (1 - via / 70)});      // il gorgo dove si è chiuso il mare
+        if (s.fa == Sommergibile::Fa::affonda && s.giu > 2) p.chiazze.push_back({T::schiuma, s.pos + av * 8, s.pos - av * 8, 6, 0.8 * liscio(24, 4, s.giu)});            // l'aria che esce
+        for (std::size_t i = 0; i < s.scia.size(); ++i) {
+            const auto& q = s.scia[i];
+            const double via = s.tempo - q.t, r = std::min(34.0, q.r + 0.06 * via);
+            const bool lega = i + 1 < s.scia.size() && std::hypot(s.scia[i + 1].p.x - q.p.x, s.scia[i + 1].p.y - q.p.y) < 60;
+            p.chiazze.push_back({T::nafta, q.p, lega ? s.scia[i + 1].p : q.p, r, 1 - 0.7 * liscio(200, 1500, via)});
+        }
+    }
+}
+
+void disegna_sommergibile(Pittore& p, const Sommergibile& s, double tempo) {
+    if (s.giu > Sommergibile::PERISCOPIO + 0.5 || s.fa == Sommergibile::Fa::perduto) return;
+    const Vista v{p.tela(), p.occhio(), p.visibile};
+    const double px = v.pix(s.pos, Sommergibile::LUNGO / 2);
+    if (px < 1.0) return;
+    const Quat g = Quat::asse({0, 0, 1}, s.prua) * Quat::asse({0, 1, 0}, s.becca);
+    const V3 origine{s.pos.x, s.pos.y, s.pos.z - s.giu};
+    const double pelo = s.pos.z + 0.02;
+    {
+        Figura f(origine);
+        f.raggio = 24, f.pelo = pelo;
+        Soggetto q;
+        q.sub = &s, f.chi.push_back(q);
+        Cucitrice c{f, 0, [g](V3 a) { return g.ruota(a); }};
+        sommergibile(c, s, px > 45), p.figura(f, s.pos.z, tempo);
+    }
+    if (s.giu < 2.5 && px > 30) {      // le draglie e l'antenna
+        auto filo = [&](V3 a, V3 b) { a = origine + g.ruota(a), b = origine + g.ruota(b); if (std::min(a.z, b.z) > pelo) p.filo(a, b, true, rampa::NERO.in(2)); };
+        filo({20.9, 0, 3.7}, {TORRE_X + 0.4, 0, 5.3}), filo({TORRE_X - 0.65, 0, 5.1}, {-19.2, 0, 4.7});
+        for (double k : {1.0, -1.0}) { filo({-14.5, k * 0.9, 1.9}, {-1.8, k * 0.95, 2.0}), filo({9.2, k * 0.95, 2.05}, {17.5, k * 0.7, 2.2}); }
+    }
+    const double u_ = v.pix(s.pos, 0.9);
+    if (u_ < 1.2) return;
+    int n = 0;
+    for (const auto& q : gente(s)) {
+        Uomo u(s.nostro ? Divisa::marinaio_it : Divisa::marinaio_au, s.seme * 131 + static_cast<std::uint64_t>(++n));
+        u.elmetto = false, u.zaino = false, u.tempo = tempo;
+        const V3 piedi = origine + g.ruota(q.p);
+        const double pr = s.prua + q.prua + 0.2 * std::sin(tempo * 0.4 + n);
+        const V3 av{std::cos(pr), std::sin(pr), 0}, si{-av.y, av.x, 0};
+        Intento i;
+        i.bacino = piedi + V3{0, 0, u.mis.coscia + u.mis.gamba + u.mis.caviglia - 0.02}, i.prua = pr, i.inclina = 0.04, i.sguardo = unita(p.occhio().pos - piedi);
+        if (punto(i.sguardo, av) < 0.2) i.sguardo = av;
+        i.mano = {i.bacino + si * 0.27 + av * 0.10 + V3{0, 0, -0.06}, i.bacino - si * 0.27 + av * 0.08 + V3{0, 0, -0.06}}, i.piede = {piedi + si * 0.11, piedi - si * 0.11 + av * 0.06};
+        if (s.fa == Sommergibile::Fa::vinto && n % 3 == 0) i.mano = {i.bacino + si * 0.30 + V3{0, 0, 0.98}, i.bacino - si * 0.30 + V3{0, 0, 0.95}};      // si arrendono
+        u.posa = componi(i, u.mis);
+        Figura f(piedi);
+        f.raggio = 1.4, f.pelo = pelo, metti_uomo(f, u, dettaglio(2 * u_)), p.figura(f, piedi.z, tempo);
+    }
+}
+
 void disegna_bersagli(Pittore& p, const std::deque<Pallone>& palloni, const std::vector<Ponte>& ponti, const std::vector<Nido>& nidi, const Suolo& suolo, double tempo) {
     for (const auto& b : ponti) disegna_ponte(p, b, tempo);
     for (const auto& n : nidi) disegna_nido(p, n, tempo);
@@ -346,6 +468,7 @@ void disegna_bersagli(Pittore& p, const std::deque<Pallone>& palloni, const std:
 
 void disegna_bersagli(Pittore& p, const Scena& z) {
     disegna_bersagli(p, z.palloni, z.ponti, z.nidi, *z.amb.suolo, z.t), disegna_lanci(p, z.lanci, z.fogli, *z.amb.suolo, z.t), disegna_razzi(p, z.razzi, z.t), disegna_stelle(p, z);
+    for (const auto& s : z.sommergibili) disegna_sommergibile(p, s, z.t);
     const Vista v{p.tela(), p.occhio(), p.visibile};
     for (const auto& b : z.cadute) {   // le bombe in aria: ogiva, corpo, governali
         const double r = raggio_di_bomba(b.kg), px = v.pix(b.p, 4 * r);

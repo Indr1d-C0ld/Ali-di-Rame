@@ -478,7 +478,7 @@ std::vector<Scenario::Guasto> Scenario::guasti() const {
     const auto c = std::find_if(te.campi.begin(), te.campi.end(), [&](const auto& k) { return k.nome == campo; });
     if (c == te.campi.end()) dice(true, "il campo di chi gioca non è sulla carta");
     else if (c->nostro != noi) dice(true, "il campo di chi gioca è dall'altra parte del fronte");
-    else if (c->acqua != aereo_idro(aereo)) dice(da_terra, c->acqua ? "quella base è in laguna: ci stanno solo gli idrovolanti" : "un idrovolante sul prato non ci sta: la sua base è Sant'Andrea");
+    else if (c->acqua != aereo_idro(aereo)) dice(da_terra, c->acqua ? "quella base è sull'acqua: ci stanno solo gli idrovolanti" : noi ? "un idrovolante sul prato non ci sta: la sua base è Sant'Andrea" : "un idrovolante sul prato non ci sta: le sue basi sono Trieste e Parenzo");
     if (!da_terra && (fuori(p) || p.z - quota_vera(p.x, p.y) < 150)) dice(true, "chi gioca comincia fuori dalla carta, o troppo basso");
     if (carico != SENZA_BOMBE && (carico < 0 || carico >= static_cast<int>(carichi_di(aereo).size()))) dice(true, "quel carico di bombe non è del vostro aereo");
     if (razzi && !Scheda::carica(std::string(KOTS_DATI "/aerei/") + file_di(aereo) + ".toml").razzi.quanti) dice(false, "il vostro aereo non porta razzi: si parte senza");

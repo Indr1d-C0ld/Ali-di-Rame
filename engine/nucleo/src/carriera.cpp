@@ -79,13 +79,13 @@ std::optional<Gradino> gradino(Bandiera p, int g) {
 constexpr int ANTIQUA = -1;
 }  // namespace
 
-std::string nome_di(Incarico i, Bandiera p, Mestiere m) {
+std::string nome_di(Incarico i, Bandiera p, Mestiere m, bool marina) {
     const bool soli = m != Mestiere::caccia;
     switch (i) {
         case Incarico::gregario: return soli ? "pilota" : "gregario";
         case Incarico::capocoppia: return soli ? "pilota anziano" : "capocoppia";
         case Incarico::capopattuglia: return soli ? "capo sezione" : p == Bandiera::austriaca ? "capo di una Kette" : p == Bandiera::britannica ? "capo di un Flight" : "capopattuglia";
-        case Incarico::comandante: return p == Bandiera::austriaca ? "comandante della Flik" : p == Bandiera::britannica ? "comandante dello Squadron" : "comandante di squadriglia";
+        case Incarico::comandante: return p == Bandiera::austriaca ? marina ? "comandante della stazione" : "comandante della Flik" : p == Bandiera::britannica ? "comandante dello Squadron" : "comandante di squadriglia";
     }
     return "";
 }
@@ -197,7 +197,7 @@ std::unique_ptr<Carriera> Carriera::crea(const std::string& percorso, const Anag
         std::error_code e;
         std::filesystem::create_directories(std::filesystem::path(percorso).parent_path(), e);
         std::ofstream o(percorso, std::ios::binary | std::ios::trunc);
-        o << "ALI DI RAME FRONTE 1\nSEME " << a.seme << "\nMARINA\n";
+        o << "ALI DI RAME FRONTE 1\nSEME " << a.seme << "\nMARINA 2\n";
         if (!o.flush()) c->al_sicuro_ = false;
     }
     char r[200];
@@ -612,6 +612,7 @@ const std::vector<Carriera::Foglio>& Carriera::ordini() {
     const bool affonda = A == 16 && Clima::piave().alle(giorno_, ore.front()).molle(Terreno::prato) >= PRATO_MOLLE;      // l'R.E.8 ha la corsa più lunga di tutti: con le bombe, dal fango, finisce nella siepe [C]
     auto puo = [&](Compito c, double peso) { if (adatto(c, A) && !(affonda && servono_le_bombe(c))) dadi.push_back({c, peso}); };
     const Mestiere m = reparto().lavoro;
+    if (adatto(Compito::sommergibile, A)) puo(Compito::sommergibile, 5);
     if (m == Mestiere::caccia) {
         puo(Compito::caccia, 5), puo(Compito::scorta, 2.6), puo(Compito::pallone, 0.9 + 0.4 * lotta), puo(Compito::colonna, 0.4 + 1.3 * std::max(0.0, lotta - 0.8)), puo(Compito::campo, 0.4 + 0.3 * lotta), puo(Compito::volantini, 0.2);
     } else if (notturno || m == Mestiere::bombardamento) puo(Compito::bombardamento, 6), puo(Compito::campo, 1), puo(Compito::volantini, 0.6), puo(Compito::ponte, 0.6 + lotta);

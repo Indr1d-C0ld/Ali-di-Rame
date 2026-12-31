@@ -16,10 +16,13 @@ Scheda scheda_di(int aereo, int giorno) { return Scheda::carica(std::string(KOTS
 int caccia_di(bool nostro, const Ordine& o, int quale) {      // chi viene incontro: Hanriot di qua, due volte su sette uno SPAD della 77a, una un Camel del 28 [le quote sono S], e ogni tanto, al posto dello SPAD VII, il XIII della 91a; di là l'Albatros, e da gennaio, due volte su cinque, l'Aviatik delle Flik di S. Fior; dal 10 giugno una su cinque è il Phönix della 30/J [S]
     const auto dado = (o.seme * 7 + static_cast<std::uint64_t>(quale) * 3 + 1) % 5;
     const auto noi = (o.seme * 5 + static_cast<std::uint64_t>(quale) * 3 + 2) % 7;
+    if (nostro && aereo_idro(o.aereo)) return 27;        // sul golfo di Trieste ci arrivano i Macchi di Sant'Andrea [F, dossier 63]
+    if (!nostro && aereo_idro(o.aereo) && o.giorno >= arrivo_di(28) && dado < 3) return 28;      // e sulla laguna, tre volte su cinque, quelli che stanno a Trieste [S]
     if (!nostro && in_servizio(18, o.giorno) && o.zona != Zona::altopiano && (o.seme * 11 + static_cast<std::uint64_t>(quale) * 5 + 3) % 5 < 2) return 18;      // finché ci sono, due volte su cinque è una delle tre Jasta: lavoravano fra il Grappa e il Piave [S]
     return nostro ? (noi == 0 && o.giorno >= arrivo_di(12) && o.seme % 3 == 0 ? 12 : noi < 2 ? 8 : noi == 2 && o.giorno >= arrivo_di(10) ? 10 : 0) : o.giorno >= arrivo_di(6) && dado < 2 ? 6 : o.giorno >= arrivo_di(9) && dado == 2 ? (o.giorno >= arrivo_di(13) && o.seme % 2 == 0 ? 13 : 9) : 1;
 }
 int biposto_di(bool nostro, const Ordine& o) {               // il ricognitore da scortare, o da cacciare: dall'estate 1918, due volte su cinque, l'UFAG [settantasei al fronte il primo agosto, F; la quota è S]; dal 20 maggio, una su cinque, il Phönix C.I [sedici, F]
+    if (aereo_idro(o.aereo) && !aereo_nostro(o.aereo)) return nostro ? o.giorno >= arrivo_di(17) ? 17 : 27 : 29;      // sul golfo: la SVA di S. Pelagio viene a fotografare Trieste, prima ci andavano gli idrovolanti [S]; e si scorta uno dei battelli di casa
     if (!nostro && in_servizio(19, o.giorno) && (aereo_nostro(o.aereo) ? o.zona != Zona::altopiano && (o.seme * 7 + 2) % 5 < 2 : aereo_tedesco(o.aereo))) return 19;      // il DFW: sette Flieger-Abteilungen fino a marzo [F; la quota è S]; la caccia tedesca scorta i suoi
     if (nostro && o.giorno >= arrivo_di(16) && (o.seme * 3 + 1) % 5 == 4) return 16;      // l'R.E.8: due Squadron in inverno, uno fino all'autunno [F; la quota è S]
     if (nostro && o.giorno >= arrivo_di(15) && (o.seme * 3 + 1) % 5 < (o.giorno >= giorno_di(1918, 6, 24) ? 3u : 1u)) return 15;      // il Pomilio: un reparto solo in inverno, sette dall'estate [F; le quote sono S]
@@ -123,6 +126,13 @@ std::unique_ptr<Scena> Sortita::apri(const Orme* orme) {
     // --- chi sta a terra dalla parte del nemico
     const V3 m = ordine.meta, mb = ordine.meta_b, d = norma(mb - m) > 1 ? unita(mb - m) : V3{1, 0, 0}, l{-d.y, d.x, 0};
     auto contraerea = [&](V3 p, bool nostra_, int pezzi, std::uint64_t k) {
+        if (aereo_idro(ordine.aereo) && Teatro::piave().terreno(p.x, p.y) == Terreno::acqua) {      // sul golfo e sulla laguna i pezzi stanno a riva, dalla parte più vicina; se è troppo lontana, non ci sono
+            bool riva = false;
+            for (double r = 200; r <= 9000 && !riva; r += 200)
+                for (int i = 0; i < 24 && !riva; ++i)
+                    if (const V3 q = p + V3{std::cos(i * PI / 12), std::sin(i * PI / 12), 0} * r; Teatro::piave().terreno(q.x, q.y) != Terreno::acqua && Teatro::piave().terreno(q.x + 0.02 * (q.x - p.x), q.y + 0.02 * (q.y - p.y)) != Terreno::acqua) p = q, riva = true;
+            if (!riva) return;
+        }
         z.batterie.emplace_back(nostra_ == noi ? CK_75_27 : k % 3 == 2 ? M14_R : LFA_M5_8, z.giu(p), pezzi, seme + 80 + k);   // ognuno coi suoi pezzi
         batterie_.push_back(nostra_);
     };
@@ -207,6 +217,14 @@ std::unique_ptr<Scena> Sortita::apri(const Orme* orme) {
             nido(m - d * 22 + l * 16, std::atan2(l.y, l.x), 1), nido(mb + d * 24 - l * 15, std::atan2(-l.y, -l.x), 2);
             contraerea(m - d * 1400, false, 3, 0);
             break;
+        case Compito::sommergibile: {
+            Casuale k(seme * 31 + 9);
+            static constexpr const char* N[]{"F 14", "F 12", "F 7", "F 10", "F 18", "F 5"};
+            V3 dove = m + (mb - m) * k.uniforme(0.25, 0.85) + l * k.uniforme(-1300, 1300);
+            if (piano(dove, z.corpi[0].pos) < 4200) dove = m + mb - dove;      // non sotto il naso appena si comincia
+            z.sommergibili.push_back(Sommergibile::in_agguato(dove, k.uniforme(0, 2 * PI), !noi, N[k.prossimo() % std::size(N)], seme + 11));
+            break;
+        }
         case Compito::bombardamento:
             contraerea((m + mb) * 0.5 + l * 620, false, 3, 0), nido((m + mb) * 0.5 - l * 130, std::atan2(-l.y, -l.x), 1);
             break;
@@ -490,6 +508,7 @@ bool Sortita::amico_davanti(const Scena& z, const Velivolo& io) const {
 
 // ---------------------------------------------------------------- che cosa si sta facendo
 
+double Sortita::chiaro_sul_mare(const Scena& z) { return std::min(1.0, z.meteo.visibile_a(std::max(200.0, z.corpi[0].pos.z)) / 9000) * (z.notte() ? 0.2 : 1.0); }
 bool Sortita::ci_vede(const Scena& z) const {
     const auto& v = z.corpi[0];
     const Pilota& u = aereo_solitario(ordine.aereo) ? v.pilota : v.osservatore;      // chi vola da solo guarda da sé
@@ -765,6 +784,27 @@ void Sortita::conta(Scena& z) {
         fatto_ = b.vivo() ? std::min(0.6, b.fori / 60.0) : 1;
         if (!b.vivo() && !compiuto_) compi(b.fuoco > 0 || b.bruciato > 0 ? "Pallone in fiamme" : "Pallone a terra", b.da_razzo ? "un razzo ha acceso l'idrogeno" : b.dove == Pallone::Uomo_::cesta ? ordine.luogo : "l'osservatore si è buttato col paracadute", Azione::pallone);
     }
+    if (ordine.compito == Compito::sommergibile && !z.sommergibili.empty()) {
+        const auto& s = z.sommergibili[0];
+        if (!avvistato_ && annunciato_ && in_lavoro_ && io.comandabile() && s.si_vede(io.pos, chiaro_sul_mare(z)) > 0.35) {
+            const V3 d = s.pos - io.pos;
+            avvistato_ = true, sparito_ = z.t, osservatore((s.in_vista() ? "sommergibile a galla, a " : "un'ombra sott'acqua, a ") + std::string(rosa(d)) + "!");
+            fatti.push_back({Azione::incontro, 2, "Sommergibile in vista", ordine.luogo});
+        }
+        if (avvistato_ && !gorgo_detto_ && s.giu >= Sommergibile::TORRE) gorgo_detto_ = true, osservatore("si è immerso: davanti al gorgo, seguite la rotta!");
+        if (s.scoppi > sentiti_) {
+            sentiti_ = s.scoppi;
+            if (s.falla >= 0.30) osservatore("preso! viene su acqua mista a nafta!");
+            else if (s.perde > 0) osservatore("c'è nafta a galla: perde!");
+            else osservatore("vicino, ma tiene");
+        }
+        fatto_ = s.finito() ? 1 : std::min(0.8, s.falla * 2 + (s.perde > 0 ? 0.4 : 0.0));
+        if (!compiuto_ && s.chi == io.numero && (s.finito() || s.perde > 0)) {
+            const bool a_fondo = s.falla >= 0.30;
+            compi(a_fondo ? "Sommergibile colpito a fondo" : "Sommergibile danneggiato", a_fondo ? "l'" + s.nome + " non può più stare sotto" : "si allontana e lascia una scia di nafta", Azione::bomba);
+        }
+        if (!perduto_detto_ && s.fa == Sommergibile::Fa::vinto && s.da > 6) perduto_detto_ = true, osservatore("è a galla, la gente sale in coperta: hanno finito");
+    }
     // --- in aria
     int spia = -1;
     for (std::size_t i = 0; i < chi_.size(); ++i) {
@@ -933,14 +973,14 @@ void Sortita::passo(Scena& z, double dt) {
     if (z.t > conta_) conta_ = z.t + 0.5, conta(z), conta_pattuglia(z);
     if (fronte) attorno(z);
     notte(z), spie(z, dt);
-    if (compiuto_ && !a_casa && (ordine.compito <= Compito::ponte || (ordine.compito == Compito::bombardamento && v.bombe == 0 && z.cadute.empty())) && ordine.compito != Compito::caccia && ordine.compito != Compito::scorta && ordine.compito != Compito::fotografie) {   // fatto: chi vuole insistere insiste, ma la rotta ora porta a casa
+    if (compiuto_ && !a_casa && (ordine.compito <= Compito::ponte || ((ordine.compito == Compito::bombardamento || ordine.compito == Compito::sommergibile) && v.bombe == 0 && z.cadute.empty())) && ordine.compito != Compito::caccia && ordine.compito != Compito::scorta && ordine.compito != Compito::fotografie) {   // fatto: chi vuole insistere insiste, ma la rotta ora porta a casa
         if (fine_ < 0) fine_ = z.t;
         if (z.t - fine_ > 4) a_casa = true, dillo("missione compiuta: si torna a " + ordine.casa);
     }
-    if (!compiuto_ && !a_casa && in_lavoro_ && (ordine.compito <= Compito::ponte || ordine.compito == Compito::bombardamento) && ordine.compito != Compito::fotografie && ordine.compito != Compito::artiglieria && ordine.compito != Compito::scorta) {
+    if (!compiuto_ && !a_casa && in_lavoro_ && (ordine.compito <= Compito::ponte || ordine.compito == Compito::bombardamento || ordine.compito == Compito::sommergibile) && ordine.compito != Compito::fotografie && ordine.compito != Compito::artiglieria && ordine.compito != Compito::scorta) {
         int colpi = 0;
         for (const auto& a : v.armi) colpi += a.mobile || !a.serve() ? 0 : a.colpi;
-        const bool aiuta = ordine.compito == Compito::ponte || ordine.compito == Compito::bombardamento;       // le mitragliatrici non spezzano una passerella
+        const bool aiuta = ordine.compito == Compito::sommergibile || ordine.compito == Compito::ponte || ordine.compito == Compito::bombardamento;       // le mitragliatrici non spezzano una passerella
         if ((aiuta || colpi == 0) && v.bombe == 0 && z.cadute.empty()) {
             if (fine_ < 0) fine_ = z.t;
             if (z.t - fine_ > 8) a_casa = true, dillo(aiuta ? "bombe finite: si torna" : "munizioni finite: si torna");
@@ -983,6 +1023,9 @@ V3 Sortita::bersaglio_a_terra(const Scena& z) const {
         for (const auto& c : z.retrovie[S(retro_)].cose)
             if (c.rotta < 0.6 && c.bruciato < 0.5 && (c.tipo == Arredo::piazzola || c.tipo == Arredo::mucchio || c.tipo == Arredo::vagone || c.tipo == Arredo::conica || c.tipo == Arredo::tendina || c.tipo == Arredo::carro))
                 if (const double q = piano(c.pos, mezzo); q < meglio) meglio = q, m = c.pos;
+    } else if (ordine.compito == Compito::sommergibile && !z.sommergibili.empty()) {      // dove sarà quando la bomba ci arriva
+        const auto& s = z.sommergibili[0];
+        m = s.fra(std::sqrt(2 * std::max(20.0, v.pos.z) / G0) + (s.giu > 3 ? 1.5 : 0)), m.z = 0;
     } else if (ordine.compito == Compito::ponte && !z.ponti.empty()) m.z = z.ponti[0].a.z + z.ponti[0].piano;
     return m;
 }
@@ -997,6 +1040,8 @@ V3 Sortita::prossima(const Scena& z) const {
         const V3 d = unita(ordine.meta_b - ordine.meta);
         return punto(z.corpi[0].pos - ordine.meta, d) > -200 && piano(z.corpi[0].pos, ordine.meta_b) < norma(ordine.meta_b - ordine.meta) + 300 ? ordine.tappe[2].p : ordine.tappe[1].p;
     }
+    if (ordine.compito == Compito::sommergibile && avvistato_) return bersaglio_a_terra(z);
+    if (ordine.compito == Compito::sommergibile) return ordine.tappe[S(ordine.lavoro + static_cast<int>(z.t / 190) % 2)].p;
     if (ordine.compito == Compito::caccia) return ordine.tappe[S(static_cast<int>(z.t / 110) % 2)].p;
     if (ordine.compito == Compito::agente) return ordine.tappe[S(ordine.lavoro + scelto_)].p;
     return ordine.tappe[S(ordine.lavoro)].p;
@@ -1010,7 +1055,7 @@ V3 Sortita::mira(const Scena& z) const {
         if (giu || scopo_aperto() >= 0) return q;
     }
     if (li && ordine.compito == Compito::pallone && !z.palloni.empty()) return z.palloni[0].pos;
-    if (li && al_bersaglio(ordine.compito)) return bersaglio_a_terra(z);
+    if (li && al_bersaglio(ordine.compito) && (ordine.compito != Compito::sommergibile || avvistato_)) return bersaglio_a_terra(z);
     if (ordine.compito == Compito::scorta && li && amico_ >= 0) return p;
     if (a_casa || (li && ordine.compito == Compito::artiglieria)) return li ? V3{ordine.meta.x, ordine.meta.y, z.terra(ordine.meta.x, ordine.meta.y)} : p;
     return p.z = z.corpi[0].pos.z - 0.12 * piano(p, z.corpi[0].pos), p;      // un punto nell'aria: si guarda là, un poco in basso
@@ -1019,6 +1064,7 @@ std::string Sortita::prossima_nome() const {
     if (a_casa) return "casa: " + ordine.casa;
     if (ordine.scenario && tappa < ordine.lavoro) return ordine.tappe[S(tappa)].nome;
     if (ordine.compito == Compito::scorta && amico_ >= 0) return "il biposto";
+    if (ordine.compito == Compito::sommergibile && avvistato_) return "il sommergibile";
     if (ordine.compito == Compito::fotografie && !lastre.empty()) return ordine.tappe[2].nome;
     if (ordine.compito == Compito::agente && tappa >= ordine.lavoro) return ordine.tappe[S(ordine.lavoro + scelto_)].nome;
     return ordine.tappe[S(std::min(tappa, ordine.lavoro))].nome;
@@ -1083,6 +1129,14 @@ Esito Sortita::esito(const Scena& z) const {
         case Compito::artiglieria: riga(compiuto_ ? f("Batteria ridotta al silenzio dopo %.0f correzioni.", corretti_) : f("%.0f correzioni trasmesse, tiro non concluso.", corretti_)); break;
         case Compito::ponte: riga(campate_ ? f(campate_ == 1 ? "Una campata spezzata." : "%.0f campate spezzate.", campate_) : "La passerella è intatta."); break;
         case Compito::bombardamento: riga(retro_ >= 0 && retro_fuori_ > 0 ? "Fuori uso: " + danno_retro(z.retrovie[S(retro_)]) + "." : "Il bersaglio è intatto."); break;
+        case Compito::sommergibile: {
+            if (z.sommergibili.empty() || !avvistato_) { riga("Del sommergibile nessuna traccia."); break; }
+            const auto& s = z.sommergibili[0];
+            using Fa = Sommergibile::Fa;
+            riga(s.fa == Fa::perduto || s.fa == Fa::affonda ? (perduto_detto_ ? "L'" + s.nome + " è affondato. Una torpediniera ha raccolto i ventisei uomini." : "L'" + s.nome + " è andato a fondo con i suoi ventisei uomini.") : s.falla >= 0.30 ? "L'" + s.nome + " è a galla e non può più immergersi: ci va una torpediniera." : s.perde > 0 ? "Il sommergibile perde nafta: per qualche settimana starà in bacino." : "Il sommergibile si è immerso, e per oggi non ha lanciato su nessuno.");
+            if (s.scoppi && s.vicina < 60 && s.falla < 0.30) riga(f("La bomba migliore è scoppiata a %.0f metri dallo scafo.", s.vicina));
+            break;
+        }
         default: righe_spie(e.righe, z); break;
     }
     e.croce = croce_;
@@ -1128,6 +1182,7 @@ void Sortita::annota(Registro& r, const Scena& z) {
             case Azione::servizio: m = agente_uomo_ >= 0 ? z.uomini[S(agente_uomo_)].pos : !z.lanci.empty() ? z.lanci.back().p : ordine.meta; break;
             case Azione::bomba:
                 m = (ordine.meta + ordine.meta_b) * 0.5;
+                if (ordine.compito == Compito::sommergibile && !z.sommergibili.empty()) m = z.sommergibili[0].pos;
                 if (ordine.compito == Compito::ponte && !z.ponti.empty())
                     for (int i = 0; i < static_cast<int>(z.ponti[0].c.size()); ++i)
                         if (z.ponti[0].c[S(i)].via >= 0) m = z.ponti[0].centro(i);
@@ -1203,6 +1258,12 @@ Comandi Sortita::attacca(Scena& z, Velivolo& v) {
             return c;
         }
         case Compito::ponte: case Compito::bombardamento: return bombarda(v, z, bersaglio_a_terra(z), d);
+        case Compito::sommergibile: {                      // lungo la sua rotta, dal verso che costa meno strada
+            const double p = z.sommergibili[0].prua;
+            const V3 a{std::cos(p), std::sin(p), 0};
+            if (giro_ == 0) contro_ = punto(z.sommergibili[0].pos - v.pos, a) < 0;
+            return bombarda(v, z, bersaglio_a_terra(z), contro_ ? a * -1.0 : a);
+        }
         case Compito::colonna: case Compito::campo: {
             V3 b = bersaglio_a_terra(z);
             b.z = std::max(b.z, z.terra(b));
@@ -1355,6 +1416,16 @@ Comandi Sortita::guida(Scena& z) {
         if (giro_ == 0) return vai(ordine.meta - d * (std::abs(storto) > 900 || lungo < 0 ? 1500.0 : 2100.0) + l * (lungo > -300 ? (storto > 0 ? 1300.0 : -1300.0) : 0.0), ordine.tappe[1].p.z, 0.85 * vmax);
         pilota_.prua = std::atan2(d.y, d.x) - std::clamp(storto * 0.004, -0.6, 0.6) - deriva, pilota_.quota = ordine.tappe[1].p.z, pilota_.velocita = 0.80 * vmax;
         return pilota_.comanda(v);
+    }
+    if (ordine.compito == Compito::sommergibile) {
+        if (z.sommergibili.empty()) return vai(prossima(z), ordine.tappe[0].p.z, 0.85 * vmax);
+        const auto& s = z.sommergibili[0];
+        if (avvistato_ && (s.in_vista() || s.si_vede(v.pos, chiaro_sul_mare(z)) > 0.05 || s.tempo - s.spazzato < 75)) sparito_ = z.t;
+        if (!avvistato_ || z.t - sparito_ > 60) {      // non si sa dov'è: si batte la rotta, e dopo un quarto d'ora si torna
+            if (z.t - std::max(t0_, sparito_) > 900) a_casa = true, dillo("di lui più niente: si torna");
+            return vai(ordine.tappe[S(ordine.lavoro + static_cast<int>(z.t / 190) % 2)].p, ordine.tappe[0].p.z, 0.85 * vmax);
+        }
+        return attacca(z, v);
     }
     if (ordine.compito >= Compito::agente && ordine.compito != Compito::bombardamento) return spia_da_solo(z, vai);
     return attacca(z, v);

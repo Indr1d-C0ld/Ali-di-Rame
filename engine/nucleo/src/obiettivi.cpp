@@ -85,6 +85,8 @@ const std::vector<Obiettivo>& Obiettivi::tutti() {
         {"c_piccioni", "Posta viaggiatrice", "Consegnate le ceste coi piccioni.", 2, "ok11", 1, I::piccione, 0},
         {"c_fogli", "Volantini", "Un lancio di manifestini sul posto giusto.", 2, "ok12", 1, I::foglio, 0},
         {"c_bombe", "Carico consegnato", "Un bombardamento riuscito.", 2, "ok13", 1, I::bomba, 0},
+        {"c_sommergibile", "Davanti al gorgo", "Una caccia a un sommergibile portata a termine: le bombe vanno dove sarà, non dove è sparito.", 2, "ok14", 1, I::sommergibile, 1},
+        {"foucault", "Come il Foucault", "Un sommergibile costretto a galla o mandato a fondo. La prima volta, al mondo, furono due Lohner: 15 settembre 1916, davanti a Cattaro.", 2, "affondati", 1, I::sommergibile, 2},
         {"bombe_5000", "Cinque tonnellate", "Cinquemila chili di bombe sganciate.", 2, "bombe", 5000, I::treno, 2},
         {"tutti_i_lavori", "Tuttofare", "Portate a termine almeno una volta dieci lavori diversi.", 2, "lavori", 10, I::secchio, 2},
         {"fusto_1", "Vietato fumare", "Fate scoppiare un fusto di benzina nemico.", 2, "fusti", 1, I::fusto, 0},
@@ -131,6 +133,8 @@ const std::vector<Obiettivo>& Obiettivi::tutti() {
         {"a25", "Trentasette sulla carta", "Tornate a casa col Gotha G.IV. Il primo agosto 1918 ne figuravano trentasette, e pochissimi potevano volare.", 3, "casa25", 1, I::aereo, 1, 25},
         {"a26", "La lampada rossa", "Tornate a casa col Voisin. Da terra, di notte, del suo silenziatore rovente si vedeva una lampada rossa che vagava nel cielo.", 3, "casa26", 1, I::aereo, 1, 26},
         {"a27", "Il nido sull'acqua", "Tornate a casa col Macchi M.5, il caccia a scafo delle squadriglie di Venezia: si parte dalla laguna e ci si torna.", 3, "casa27", 1, I::aereo, 0, 27},
+        {"a28", "L'aquila di Trieste", "Tornate a casa col Brandenburg W.18, il caccia a scafo che Banfield volava a guardia del golfo.", 3, "casa28", 1, I::aereo, 0, 28},
+        {"a29", "Fianco a fianco", "Tornate a casa col Lohner, i due uomini seduti uno accanto all'altro. Due marinai, col loro, a casa non tornarono: atterrarono a Fano, dagli italiani.", 3, "casa29", 1, I::aereo, 1, 29},
         {"tutti_gli_aerei", "Collaudatore", "Tornate a casa con tutti gli aerei del gioco.", 3, "aerei", AEREI_IN_VOLO, I::tenda, 2},
         // --- la pellaccia
         {"senza_motore", "Aliante", "Posatevi interi dopo almeno trenta secondi a motore spento.", 4, "planate", 1, I::elica_ferma, 1},
@@ -283,6 +287,7 @@ void Obiettivi::segui(const Sortita& s, const Scena& z) {
         for (const auto& q : z.corpi) if (q.numero == c.colpito && e_italiana(q.scheda().nazione) != io) { ++presi; break; }
     }
     if (accesi > 0) volo_["da_razzo"] = accesi;
+    if (const auto giu = std::count_if(z.sommergibili.begin(), z.sommergibili.end(), [&](const Sommergibile& q) { return q.chi == v.numero && (q.finito() || q.fa == Sommergibile::Fa::risale); }); giu > 0) volo_["affondati"] = static_cast<double>(giu);
     if (presi > 0) volo_["moschetto"] = presi;
     if (s.pericolo(z)) volo_["nemici_"] = 1;
     volo_["avvisi"] = s.condotta().avvisi, volo_["segnali"] = s.condotta().visti;

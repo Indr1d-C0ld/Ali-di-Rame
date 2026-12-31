@@ -15,7 +15,7 @@
 namespace kots {
 
 enum class Incarico : std::uint8_t { gregario, capocoppia, capopattuglia, comandante };
-std::string nome_di(Incarico i, Bandiera p, Mestiere m);
+std::string nome_di(Incarico i, Bandiera p, Mestiere m, bool marina = false);
 
 struct Medaglia {
     Bandiera parte;
@@ -93,7 +93,7 @@ public:
     int giorno() const { return giorno_; }
     double ora() const { return ora_; }                                  // solare
     Incarico incarico() const { return static_cast<Incarico>(std::max(0, voi().incarico)); }
-    std::string incarico_scritto() const { return kots::nome_di(incarico(), a_.parte, reparto().lavoro); }
+    std::string incarico_scritto() const { return kots::nome_di(incarico(), a_.parte, reparto().lavoro, reparto().marina); }
     Fine fine() const { return fine_; }
     bool in_servizio() const { return fine_ == Fine::no && voi().stato == Stato::attivo; }
 

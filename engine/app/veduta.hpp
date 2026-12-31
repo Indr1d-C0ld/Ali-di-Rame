@@ -73,7 +73,7 @@ private:
     Ascolto ascolto_;
     Carattere grande_c_, medio_c_, piccolo_c_;
     void da_capo();
-    void titolo(), aereo(), mezzo(), uomo(), pallone(), ponte(), nido(), campo(), luogo(), scoppio(), danno(), retro(), lastra(), lancio(), faro();
+    void titolo(), aereo(), mezzo(), uomo(), pallone(), ponte(), nido(), mare(), campo(), luogo(), scoppio(), danno(), retro(), lastra(), lancio(), faro();
     void col_cielo(const Meteo& m);                               // la luce di quell'ora; di notte cambia anche la tavolozza
     void colora_pezzo(Tela& t) const;
     std::vector<int> elenco() const;                               // i pezzi che si possono scegliere, in ordine

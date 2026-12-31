@@ -228,7 +228,7 @@ void disegna_carta(Tela& t, const Inquadratura& q, const Teatro& te, const Carat
             return;
         }
     };
-    for (const auto& a : te.acque) if (!a.lago) nome(*ca.grande, (a.x0 + a.x1) / 2, a.laguna ? te.da_geo(45.40, 12.23).y : te.da_geo(45.43, 12.65).y, 0, a.nome, ACQUA.in(1), true);
+    for (const auto& a : te.acque) if (!a.lago) if (const V3 p = a.nome == "LAGUNA DI GRADO" ? te.da_geo(45.715, 13.29) : a.laguna ? te.da_geo(45.40, 12.23) : te.da_geo(45.43, 12.76); true) nome(a.nome == "LAGUNA DI GRADO" ? *ca.piccolo : *ca.grande, p.x, p.y, 0, a.nome, ACQUA.in(1), true);
     if (m < 90) for (const auto& a : te.acque) if (a.lago) nome(*ca.piccolo, (a.x0 + a.x1) / 2, (a.y0 + a.y1) / 2, 0, a.nome, ACQUA.in(1), true);
     if (m < 260)
         for (const auto& p : te.paesi)

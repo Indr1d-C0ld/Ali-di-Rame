@@ -1,12 +1,12 @@
 # Inventario per le prossime revisioni
 
-27 dicembre 2026. Scritto dopo la versione 1.0.0, aggiornato con la 2.14.0. Raccoglie i «che cosa manca» dei [dossier](ricerca/) e quello che non abbiamo potuto provare.
+27 dicembre 2026. Scritto dopo la versione 1.0.0, aggiornato con la 2.15.0. Raccoglie i «che cosa manca» dei [dossier](ricerca/) e quello che non abbiamo potuto provare.
 
 **Tipo**: *provare* (c'è già, va controllato dal vero), *studiare* (servono fonti o una scelta), *fare*, *migliorare*. **Peso** (alto, medio, basso) è quanto cambia per chi gioca. **Fatica** (piccola, media, grande) è un giudizio, senza tempi.
 
 ## 1. Da provare dal vero
 
-Il gioco si controlla da solo con 638 prove, ma senza finestra, senza altoparlanti e senza apparecchi.
+Il gioco si controlla da solo con 648 prove, ma senza finestra, senza altoparlanti e senza apparecchi.
 
 | Che cosa | Peso | Fatica | Che cosa guardare |
 |---|---|---|---|
@@ -59,7 +59,7 @@ Ordine di lavoro dal [dossier 29](ricerca/29_mezzi_mancanti.md), senza ciò che 
 |---|---|---|---|
 | Bristol della Z Flight, prima del 3 luglio 1918 | piccolo | bassa | volavano col 34 Squadron; manca la data d'arrivo ([dossier 58](ricerca/58_bristol_f2b.md)) |
 | Nieuport 27 anche ad altre squadriglie (74ª, 75ª, 81ª, 83ª) e ai francesi | medio | media | oggi ce l'ha solo la 79ª; date e insegne nel [dossier 57](ricerca/57_nieuport27.md) |
-| Idrovolanti austro-ungarici (Brandenburg W.18, Lohner) e mare aperto fino a Pola e Trieste | medio | grande | il Macchi M.5, la laguna e la 260ª e 261ª ci sono dalla 2.14 ([dossier 63](ricerca/63_macchi_m5.md)); manca chi sta dall'altra parte |
+| Ricognitori e bombardieri della Marina (FBA, Macchi L.3 e M.8, battelli K), la stazione di Pola, le navi | medio | grande | gli idrocaccia e il Lohner ci sono dalla 2.15 ([dossier 63](ricerca/63_macchi_m5.md), [64](ricerca/64_brandenburg_w18.md) e [65](ricerca/65_lohner_l.md)); chi scortavano, no |
 | Ca.5 | medio | grande | la notte dalle due parti; l'AEG G.IV c'è dalla 2.10 ([dossier 59](ricerca/59_aeg_g4.md)), il Gotha dalla 2.12 ([dossier 61](ricerca/61_gotha_g4.md)) |
 
 **Aerei che ci sono, da rifinire**: Caproni troppo lento sopra i 3.000 metri, con bombe da 260 mm e volo in formazione che mancano; tavole degli strumenti di Aviatik, Phönix e UFAG da confrontare con fotografie; Aviatik serie 238 e 338; altre livree per Phönix D.I, D.II e C.I, UFAG, SPAD VII; segno del 45 Squadron; radio e supporto per la macchina fotografica del C.I.
@@ -97,6 +97,7 @@ Ordine di lavoro dal [dossier 29](ricerca/29_mezzi_mancanti.md), senza ciò che 
 | Mod attive senza riavviare il gioco | migliorare | medio | media |
 | Una campagna in un file solo, da scambiare; una raccolta di missioni della comunità | fare | medio | piccola |
 | Editor: eventi più ricchi, dialoghi, condizioni combinate, colonne in marcia | migliorare | medio | media |
+| Editor: mettere un sommergibile in una missione; oggi c'è solo negli ordini e in carriera | fare | medio | media |
 | Replay in tre dimensioni con cinepresa libera, ed esportazione in video | fare | medio | media |
 | Compilazione e prove automatiche su GitHub a ogni modifica: **fatto per la 2.4.1** | fare | medio | piccola |
 | Pacchetti Flatpak o AppImage per gli altri Linux | studiare | medio | piccola |

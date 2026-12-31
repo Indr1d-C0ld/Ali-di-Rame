@@ -27,7 +27,7 @@ std::size_t S(int i) { return static_cast<std::size_t>(i); }
 template <class T> int N(const std::vector<T>& v) { return static_cast<int>(v.size()); }
 constexpr Rettangolo CARTA{12, 40, 604, 432}, SOTTO{12, 480, 604, 48}, PANNO{628, 12, 320, 516}, LISTA{12, 40, 452, 488}, SCHEDA{476, 12, 472, 516}, PICCOLA{492, 64, 440, 208};
 constexpr int X0 = PANNO.x + 12, X1 = PANNO.x + PANNO.w - 12, RIGHE_Y = 78, PASSO_R = 16, IN_VISTA = 17, SPIEGA_Y = 358, GUASTI_Y = 412, VOCI_IN_VISTA = 16, PASSO_V = 28;
-const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik D.I", "UFAG C.I", "SPAD VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5", "Albatros D.V", "DFW C.V", "SIA 7B", "SP.3", "Nieuport 27", "Bristol F.2b", "AEG G.IV", "Gotha G.IV", "Voisin", "Macchi M.5"};
+const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik D.I", "UFAG C.I", "SPAD VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5", "Albatros D.V", "DFW C.V", "SIA 7B", "SP.3", "Nieuport 27", "Bristol F.2b", "AEG G.IV", "Gotha G.IV", "Voisin", "Macchi M.5", "Brandenburg W.18", "Lohner L"};
 static_assert(std::size(AEREO) == AEREI_IN_VOLO);
 const char* const TEMPO[]{"sempre sereno", "gelo, foschia", "tramontana", "pioggia, nubi basse", "afa", "quello del giorno"};
 const char* const LINGUE[]{"Missione", "Voi", "Voli", "A terra", "Scopi", "Eventi"};
@@ -236,7 +236,9 @@ void TavoloMissioni::carta_dentro() {
     const Teatro& te = Teatro::piave();
     vista_.mpp = std::clamp(vista_.mpp, 6.0, std::min((te.est - te.ovest) / vista_.r.w, (te.nord - te.sud) / vista_.r.h));
     const double mx = vista_.mpp * vista_.r.w / 2, my = vista_.mpp * vista_.r.h / 2;
-    vista_.cx = std::clamp(vista_.cx, te.ovest + mx, te.est - mx), vista_.cy = std::clamp(vista_.cy, te.sud + my, te.nord - my);
+    // tutta allargata i due bordi coincidono, e l'arrotondamento può scambiarli: allora si sta nel mezzo
+    auto fra = [](double q, double da, double a) { return da < a ? std::clamp(q, da, a) : (da + a) / 2; };
+    vista_.cx = fra(vista_.cx, te.ovest + mx, te.est - mx), vista_.cy = fra(vista_.cy, te.sud + my, te.nord - my);
 }
 void TavoloMissioni::zoom(double q, double x, double y) {      // quello che sta sotto il topo ci resta
     const double X = vista_.X(x), Y = vista_.Y(y);

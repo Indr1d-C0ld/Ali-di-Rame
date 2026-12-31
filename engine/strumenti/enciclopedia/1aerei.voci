@@ -492,7 +492,7 @@ V: danno | macchi_m5 | fori | I fori sotto il pelo dell'acqua, all'ammaraggio, c
 V: cabina | macchi_m5 |  | L'abitacolo. Non ho trovato fotografie: il posto degli strumenti e dei comandi è una stima.
 V: campo | Sant'Andrea | linea | La base, sull'isola: scivoli di tavole, hangar di lamiera, carrelli di legno. La disposizione è una stima.
 V: grafico | salita:macchi_m5 |  | I tempi di salita.
-R: idrovolanti isotta_v4b hanriot_hd1 spad7 atterraggio_emergenza confronto_aerei
+R: idrovolanti brandenburg_w18 isotta_v4b hanriot_hd1 spad7 atterraggio_emergenza confronto_aerei
 F: macchi mar260 doss mod
 # 
 Il caccia della Marina: uno scafo di legno, le ali, un motore che spinge e un uomo solo. Da Venezia teneva il cielo della laguna e accompagnava ricognitori e bombardieri fino a Pola e a Trieste. Regge il confronto coi caccia di terra: 189 chilometri all'ora, mille metri in tre minuti e mezzo.
@@ -504,6 +504,60 @@ Si arriva col vento in faccia, muso appena alto, e si lascia sedere lo scafo da 
 Se il motore si ferma sulla laguna, si ammara dove capita. Sulla terra no: non ci sono ruote.
 # In combattimento
 Le armi stanno nello scafo, a portata di mano, e non hanno bisogno del sincronizzatore. Il motore sta dietro la testa e copre la vista in alto e all'indietro: da lì arriva chi non si vede.
+
+@@ brandenburg_w18 | Brandenburg W.18 | L'IDROCACCIA DI TRIESTE | Aerei | 36 | aerei/brandenburg_w18
+D: Costruiti | 47, matricole da A.50 ad A.96 | F
+D: Consegnati | dal settembre 1917 al febbraio 1918 | F
+D: Motore | Hiero da 200 o 230 CV, secondo la matricola | F
+D: Autonomia | 2 h 30 min | F
+V: aereo | brandenburg_w18 | campo | L'A.78 a Trieste, con la «V» bianca sul fianco. Lo scafo è di legno scuro, le ali di tela verniciata.
+V: aereo | brandenburg_w18 | volo | In volo. Le punte delle ali hanno le fasce rosse e bianche della Marina.
+V: aereo | brandenburg_w18 | muso | Il paravento lungo, a pannelli, e le due Schwarzlose fuori, ai lati del pilota.
+V: aereo | brandenburg_w18 | motore | Lo Hiero fra le ali. Il radiatore sta nell'ala di sopra, a destra; a sinistra il serbatoio a caduta.
+V: aereo | brandenburg_w18 | coda | Il timone è più alto della deriva, e lo stabilizzatore quasi rotondo.
+V: aereo | brandenburg_w18 | nudo | Senza pelle.
+V: danno | brandenburg_w18 | fori | Lo scafo bucato fa acqua appena si posa.
+V: cabina | brandenburg_w18 |  | L'abitacolo. Nessuna fotografia: il posto degli strumenti è una stima.
+V: campo | Trieste | linea | La stazione di Trieste. Dov'erano gli hangar e gli scivoli è una stima.
+V: grafico | salita:brandenburg_w18 |  | I tempi di salita.
+R: macchi_m5 lohner_l idrovolanti sommergibile confronto_aerei
+F: bw18 gerg banf doss mod
+# 
+La risposta austro-ungarica ai Macchi: anche lui uno scafo di legno, un uomo solo, un motore che spinge. È svelto a salire: 180 chilometri all'ora, duemila metri in nove minuti.
+# Contro il Macchi
+In velocità perde di poco. Ha più cavalli per ogni tonnellata, e in salita se la gioca. Le ali grandi lo aiutano a girare. Nessuno dei due vede bene dietro di sé: c'è il motore.
+# In acqua
+Si parte e si torna come col Macchi. Le mitragliatrici stanno fuori, a portata di mano, e uno scivolo raccoglie i bossoli perché non finiscano nell'elica.
+# Al fronte
+Volavano da Trieste, da Parenzo e da Pola, a guardia della costa. Il 4 maggio 1918 i Macchi di Venezia ne incontrarono una formazione davanti a Trieste, guidata da Banfield: tre furono abbattuti, e uno finì in mano italiana. Le fonti non sono d'accordo se fosse l'A.78 o l'A.91.
+Non portavano bombe. Quelle della fotografia dell'A.89 sono finte.
+
+@@ lohner_l | Lohner L | IL VECCHIO DELL'ADRIATICO | Aerei | 37 | aerei/lohner_l
+D: Costruiti | 14 del tipo L, 93 del tipo T | F
+D: Autonomia | da 4 a 6 ore | F
+D: Motore | Austro-Daimler 160 CV | F
+D: Radio | solo per trasmettere | F
+D: Piccioni | cinque | F
+V: aereo | lohner_l | campo | L'L.127, come si vede a Vigna di Valle: mogano sopra, azzurro grigio sui fianchi, fondo nero.
+V: aereo | lohner_l | volo | In volo. Sedici metri d'ala, un poco a freccia, e cento chilometri all'ora.
+V: aereo | lohner_l | muso | La prua alta, quasi tagliata, con la grande croce.
+V: aereo | lohner_l | motore | Il Daimler sul suo cavalletto di tubi, col radiatore davanti.
+V: aereo | lohner_l | coda | La coda sta alta sull'acqua, su un traliccio.
+V: aereo | lohner_l | nudo | Senza pelle.
+V: danno | lohner_l | fori | I fori sotto il pelo dell'acqua contano più degli altri.
+V: cabina | lohner_l |  | Il posto del pilota, a sinistra. L'elenco degli strumenti è nelle fonti; dove stavano è una stima.
+V: campo | Parenzo | linea | La stazione di Parenzo: uno scivolo, una caletta, un hangar di legno. La disposizione è una stima.
+V: grafico | salita:lohner_l |  | I tempi di salita.
+R: sommergibile brandenburg_w18 macchi_m5 idrovolanti confronto_aerei
+F: lohn gerg fouc doss mod
+# 
+Due uomini fianco a fianco in uno scafo di mogano: a sinistra chi pilota, a destra chi osserva, con la mitragliatrice davanti. Nel 1918 non era più di prima linea, e molti facevano scuola; ma qualcuno cercava ancora sommergibili.
+# Volarlo
+È lento, largo e paziente. Va in volo a cento all'ora e si regge a settantacinque: fra le due cifre c'è poco. Le virate si prendono larghe, e senza tirare. Per salire a mille metri ci mette quasi venti minuti, quindi di solito non ci sale.
+# Il nonno del Macchi
+Nel maggio del 1915 l'L.40 finì in mano agli italiani. Come ci finì le fonti lo raccontano in due modi: preso intero, o caduto col motore rotto. La Macchi lo copiò, e ne uscì l'L.1, il nonno dell'M.5.
+# Fano, 3 giugno 1918
+Due marinai presero l'L.127 a Lussino e passarono dalla parte degli italiani, a Fano. Quell'aereo c'è ancora.
 
 @@ gotha_g4 | Gotha G.IV | BOMBARDIERE AUSTRO-UNGARICO, DUE MOTORI | Aerei | 47 | aerei/gotha_g4
 D: Apertura e lunghezza | 23,70 e 12,44 m | F
@@ -575,10 +629,12 @@ D: CV per tonnellata, Phönix C.I | 185 | C
 D: CV per tonnellata, Caproni | 136 | C
 D: CV per tonnellata, Voisin | 107 | C
 D: CV per tonnellata, Macchi M.5 | 162 | C
+D: CV per tonnellata, Brandenburg W.18 | 211 | C
+D: CV per tonnellata, Lohner L | 107 | C
 V: grafico | velocita |  | Velocità massima, dai fogli dei dati.
 V: grafico | salita |  | Tempi di salita. Più la curva è ripida, più l'aereo sale.
 V: grafico | quote |  | Fin dove arrivano gli aerei, i palloni e i cannoni.
-R: nieuport11 nieuport27 pomilio_pe sia7b sp3 re8 bristol_f2b sva5 albatros_d5 dfw_c5 phonix_d2 hanriot_hd1 spad7 spad13 sopwith_camel albatros_d3_oef153 aviatik_d1 phonix_d1 saml_s2 brandenburg_c1 ufag_c1 phonix_c1 caproni_ca3 aeg_g4 gotha_g4 voisin_sit macchi_m5 duello
+R: nieuport11 nieuport27 pomilio_pe sia7b sp3 re8 bristol_f2b sva5 albatros_d5 dfw_c5 phonix_d2 hanriot_hd1 spad7 spad13 sopwith_camel albatros_d3_oef153 aviatik_d1 phonix_d1 saml_s2 brandenburg_c1 ufag_c1 phonix_c1 caproni_ca3 aeg_g4 gotha_g4 voisin_sit macchi_m5 brandenburg_w18 lohner_l duello
 F: hd1 spad sp13ai cam18 herris avi phx saml brc capr mod
 # 
 Nessuno è il migliore in tutto. Il mestiere sta nel portare l'altro a combattere dove si è più forti.

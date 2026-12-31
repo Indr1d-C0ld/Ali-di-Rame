@@ -25,9 +25,9 @@ Rilievo Rilievo::carica(const std::string& percorso) {
     int versione = 0;
     double scala = 0;
     Rilievo r;
-    if (!(s >> marca >> versione >> r.x0_ >> r.y0_ >> r.passo_ >> r.nx_ >> r.ny_ >> scala) || marca != "ALIRIL" || versione != 1 || r.nx_ < 2 || r.ny_ < 2 || r.nx_ > 8192 || r.ny_ > 8192 || r.passo_ <= 0 || scala <= 0)
+    if (!(s >> marca >> versione >> r.x0_ >> r.y0_ >> r.passo_ >> r.nx_ >> r.ny_ >> scala) || marca != "ALIRIL" || versione < 1 || versione > 2 || (versione == 2 && !(s >> r.giu_)) || r.giu_ < 0 || r.giu_ >= r.ny_ || r.nx_ < 2 || r.ny_ < 2 || r.nx_ > 8192 || r.ny_ > 8192 || r.passo_ <= 0 || scala <= 0)
         throw std::runtime_error(percorso + ": rilievo di un formato che non conosco");
-    r.ipasso_ = 1 / r.passo_, r.iscala_ = 1 / scala;
+    r.ipasso_ = 1 / r.passo_, r.iscala_ = 1 / scala, r.yr_ = r.y0_, r.y0_ -= r.giu_ * r.passo_;      // le righe aggiunte sotto l'origine: i nodi di prima restano dov'erano
     r.z_.resize(static_cast<std::size_t>(r.nx_) * static_cast<std::size_t>(r.ny_));
     if (!f.read(reinterpret_cast<char*>(r.z_.data()), static_cast<std::streamsize>(r.z_.size() * 2))) throw std::runtime_error(percorso + ": rilievo troncato");
     if constexpr (std::endian::native == std::endian::big)
@@ -137,7 +137,7 @@ void Rilievo::adatta(const Teatro& t) {
         double s = 0, w = 0;
         intorno(c.x, c.y, 500, [&](std::int16_t& z, double) { s += z, ++w; });
         if (w <= 0 || s <= 0) continue;
-        const double q = s / w < 3 / iscala_ ? 0 : s / w;
+        const double q = c.acqua || s / w < 3 / iscala_ ? 0 : s / w;      // le stazioni degli idrovolanti stanno a pelo d'acqua, anche sotto un colle
         intorno(c.x, c.y, 1500, [&](std::int16_t& z, double d) { z = static_cast<std::int16_t>(std::lround(misto(q, static_cast<double>(z), liscio(650, 1500, d)))); });
     }
     conta();

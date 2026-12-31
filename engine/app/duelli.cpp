@@ -18,7 +18,7 @@ namespace {
 std::size_t S(int i) { return static_cast<std::size_t>(i); }
 constexpr Rettangolo LIBRO{12, 12, 574, 516}, PAGINA{598, 12, 350, 516}, FOTO{612, 58, 322, 136}, SCHIZZO{28, 334, 544, 164};
 constexpr int X0 = 28, X1 = 572, PRIMA = 70, PASSO_RIGA = 23, PX0 = 612, PX1 = 934, PRIMO_ASSO = 84, PASSO_ASSO = 15, ASSI_IN_VISTA = 20, SCONTRI_IN_VISTA = 11, VOCI_Y = 404;
-const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik D.I", "UFAG C.I", "SPAD VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5", "Albatros D.V", "DFW C.V", "SIA 7B", "SP.3", "Nieuport 27", "Bristol F.2b", "AEG G.IV", "Gotha G.IV", "Voisin", "Macchi M.5"};
+const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik D.I", "UFAG C.I", "SPAD VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5", "Albatros D.V", "DFW C.V", "SIA 7B", "SP.3", "Nieuport 27", "Bristol F.2b", "AEG G.IV", "Gotha G.IV", "Voisin", "Macchi M.5", "Brandenburg W.18", "Lohner L"};
 static_assert(std::size(AEREO) == AEREI_IN_VOLO);
 const char* const VOCE[]{"il vostro aereo", "giorno", "comincia", "quota", "gregari per parte"};
 

@@ -19,7 +19,7 @@ viste = [
   { tipo = "campo", che = "Sant'Andrea", come = "linea", testo = "La base, sull'isola: scivoli di tavole, hangar di lamiera, carrelli di legno. La disposizione è una stima." },
   { tipo = "grafico", che = "salita:macchi_m5", testo = "I tempi di salita." },
 ]
-vedi = ["idrovolanti", "isotta_v4b", "hanriot_hd1", "spad7", "atterraggio_emergenza", "confronto_aerei"]
+vedi = ["idrovolanti", "brandenburg_w18", "isotta_v4b", "hanriot_hd1", "spad7", "atterraggio_emergenza", "confronto_aerei"]
 fonti = [
   "Their Flying Machines, Macchi M.5 (brani, fotografie, disegni di M. Digmayer): flyingmachines.ru/Site2/Crafts/Craft25714.htm",
   "Wikipedia, 260ª Squadriglia: it.wikipedia.org/wiki/260ª_Squadriglia",

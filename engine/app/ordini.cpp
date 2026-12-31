@@ -22,7 +22,7 @@ namespace {
 std::size_t S(int i) { return static_cast<std::size_t>(i); }
 constexpr Rettangolo FOGLIO_CARTA{12, 10, 566, 408}, CARTA{22, 20, 546, 388}, FOGLIO{592, 12, 356, 516}, FOTO{366, 392, 212, 136}, CARTELLINO{12, 426, 342, 106};
 constexpr int PRIMA = FOGLIO.y + 101, PASSO_VOCI = 15;       // le voci da riempire
-const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III (Oef.)", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik (Berg) D.I", "UFAG C.I", "SPAD S.VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD S.XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5", "Albatros D.V", "DFW C.V", "SIA 7B", "SP.3", "Nieuport 27", "Bristol F.2b", "AEG G.IV", "Gotha G.IV", "Voisin", "Macchi M.5"};
+const char* const AEREO[]{"Hanriot HD.1", "Albatros D.III (Oef.)", "SAML S.2", "Brandenburg C.I", "Caproni Ca.3", "Brandenburg notturno", "Aviatik (Berg) D.I", "UFAG C.I", "SPAD S.VII", "Phönix D.I", "Sopwith Camel", "Phönix C.I", "SPAD S.XIII", "Phönix D.II", "Nieuport 11", "Pomilio PE", "R.E.8", "SVA 5", "Albatros D.V", "DFW C.V", "SIA 7B", "SP.3", "Nieuport 27", "Bristol F.2b", "AEG G.IV", "Gotha G.IV", "Voisin", "Macchi M.5", "Brandenburg W.18", "Lohner L"};
 static_assert(std::size(AEREO) == AEREI_IN_VOLO);
 static_assert(std::size(AEREO) == static_cast<std::size_t>(AEREI_IN_VOLO));
 const char* const TEMPO[]{"sempre sereno", "gelo, foschia", "tramontana", "pioggia, nubi basse", "afa", "quello del giorno"};
@@ -54,7 +54,9 @@ const char* const NOTA[]{"Un posto. Il rotativo lo fa virare stretto a destra; p
                          "Tre uomini, due motori: il bombardiere della Bogohl. Con uno solo non resta su a pieno carico. Duro di quota: all'atterraggio tirate presto, e deciso.",
                          "Tre uomini, due motori che spingono e non girano mai alla stessa maniera: la rotta va tenuta a mano. Sganciate le bombe, la coda si fa pesante. Se un motore vi lascia, scendete.",
                          "Due posti, e quattro ruote. Vecchio e lento: vola di notte, per chi va di là. Il silenziatore lo fa tacere, ma si arroventa: mai a tutto gas.",
-                         "Un posto, su uno scafo. In acqua barra alla pancia finché non sale sul gradino, poi lasciatelo correre. Davanti non ha niente, dietro la testa ha il motore. Ammarate piano, e col muso su."};
+                         "Un posto, su uno scafo. In acqua barra alla pancia finché non sale sul gradino, poi lasciatelo correre. Davanti non ha niente, dietro la testa ha il motore. Ammarate piano, e col muso su.",
+                         "Un posto, su uno scafo, e duecentotrenta cavalli: sale meglio del Macchi. Le due armi sono fuori, a portata di mano: se s'inceppano si sbloccano. L'elica è dietro la testa.",
+                         "Due posti affiancati, sedici metri d'ala, cento all'ora. Non combatte: cerca. In acqua gli serve tutto il golfo per staccarsi, e in aria va tenuto per mano."};
 static_assert(std::size(NOTA) == std::size(AEREO));
 void testo(Tela& t, const Carattere& c, int x, int y, const std::string& s, std::uint8_t col, Allinea a = Allinea::sinistra) { c.disegna(t, x, y, s, col, a); }
 std::string piana(std::string s) {   // il carattere piccolo non ha l'accento circonflesso
@@ -234,7 +236,7 @@ std::vector<std::string> Ordini::foglio(const Carattere& con) const {
         for (auto& w : a_capo(con, "Caricato a vostro modo" + (che.empty() ? "." : ": " + che + "."), FOGLIO.w - 40)) r.push_back(w);
     }
     if (o_.compito == Compito::pallone && o_.allestimento.miscela == Allestimento::Nastro::regola) r.push_back("Nastro: incendiarie e traccianti.");
-    if (o_.compito == Compito::ponte || ((aereo_biposto(o_.aereo) || aereo_britannico(o_.aereo) || aereo_solitario(o_.aereo)) && (o_.compito == Compito::colonna || o_.compito == Compito::campo || o_.compito == Compito::bombardamento))) for (auto& q : a_capo(con, o_.carico < 0 ? "Senza bombe." : "Bombe: " + carichi_di(o_.aereo)[S(o_.carico)].nome + ".", FOGLIO.w - 40)) r.push_back(q);
+    if (o_.compito == Compito::ponte || o_.compito == Compito::sommergibile || ((aereo_biposto(o_.aereo) || aereo_britannico(o_.aereo) || aereo_solitario(o_.aereo)) && (o_.compito == Compito::colonna || o_.compito == Compito::campo || o_.compito == Compito::bombardamento))) for (auto& q : a_capo(con, o_.carico < 0 ? "Senza bombe." : "Bombe: " + carichi_di(o_.aereo)[S(o_.carico)].nome + ".", FOGLIO.w - 40)) r.push_back(q);
     if (o_.compito == Compito::fotografie) r.push_back("Carico: macchina fotografica, 12 lastre.");
     if (o_.compito == Compito::artiglieria) r.push_back("Carico: apparecchio radiotelegrafico.");
     if (o_.compito == Compito::agente) r.push_back("Al posto dell'osservatore, un passeggero.");

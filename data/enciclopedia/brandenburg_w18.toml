@@ -1,0 +1,57 @@
+titolo = "Brandenburg W.18"
+occhiello = "L'IDROCACCIA DI TRIESTE"
+capitolo = "Aerei"
+ordine = 36
+scheda = "aerei/brandenburg_w18"
+dati = [
+  ["Costruiti", "47, matricole da A.50 ad A.96", "F"],
+  ["Consegnati", "dal settembre 1917 al febbraio 1918", "F"],
+  ["Motore", "Hiero da 200 o 230 CV, secondo la matricola", "F"],
+  ["Autonomia", "2 h 30 min", "F"],
+]
+viste = [
+  { tipo = "aereo", che = "brandenburg_w18", come = "campo", testo = "L'A.78 a Trieste, con la «V» bianca sul fianco. Lo scafo è di legno scuro, le ali di tela verniciata." },
+  { tipo = "aereo", che = "brandenburg_w18", come = "volo", testo = "In volo. Le punte delle ali hanno le fasce rosse e bianche della Marina." },
+  { tipo = "aereo", che = "brandenburg_w18", come = "muso", testo = "Il paravento lungo, a pannelli, e le due Schwarzlose fuori, ai lati del pilota." },
+  { tipo = "aereo", che = "brandenburg_w18", come = "motore", testo = "Lo Hiero fra le ali. Il radiatore sta nell'ala di sopra, a destra; a sinistra il serbatoio a caduta." },
+  { tipo = "aereo", che = "brandenburg_w18", come = "coda", testo = "Il timone è più alto della deriva, e lo stabilizzatore quasi rotondo." },
+  { tipo = "aereo", che = "brandenburg_w18", come = "nudo", testo = "Senza pelle." },
+  { tipo = "danno", che = "brandenburg_w18", come = "fori", testo = "Lo scafo bucato fa acqua appena si posa." },
+  { tipo = "cabina", che = "brandenburg_w18", testo = "L'abitacolo. Nessuna fotografia: il posto degli strumenti è una stima." },
+  { tipo = "campo", che = "Trieste", come = "linea", testo = "La stazione di Trieste. Dov'erano gli hangar e gli scivoli è una stima." },
+  { tipo = "grafico", che = "salita:brandenburg_w18", testo = "I tempi di salita." },
+]
+vedi = ["macchi_m5", "lohner_l", "idrovolanti", "sommergibile", "confronto_aerei"]
+fonti = [
+  "Their Flying Machines, Hansa-Brandenburg W.18 (Owers; Green e Swanborough; Keimel; Herris): flyingmachines.ru",
+  "G. Gergeta, la stazione idrovolanti di Parenzo nella Prima guerra mondiale, «Histria» 15, 2025",
+  "Wikipedia, Gottfried von Banfield: en.wikipedia.org/wiki/Gottfried_von_Banfield",
+  "Dossier del progetto, docs/ricerca",
+  "Calcolo della simulazione",
+]
+
+[[sezioni]]
+titolo = ""
+testo = """
+La risposta austro-ungarica ai Macchi: anche lui uno scafo di legno, un uomo solo, un motore che spinge. È svelto a salire: 180 chilometri all'ora, duemila metri in nove minuti.
+"""
+
+[[sezioni]]
+titolo = "Contro il Macchi"
+testo = """
+In velocità perde di poco. Ha più cavalli per ogni tonnellata, e in salita se la gioca. Le ali grandi lo aiutano a girare. Nessuno dei due vede bene dietro di sé: c'è il motore.
+"""
+
+[[sezioni]]
+titolo = "In acqua"
+testo = """
+Si parte e si torna come col Macchi. Le mitragliatrici stanno fuori, a portata di mano, e uno scivolo raccoglie i bossoli perché non finiscano nell'elica.
+"""
+
+[[sezioni]]
+titolo = "Al fronte"
+testo = """
+Volavano da Trieste, da Parenzo e da Pola, a guardia della costa. Il 4 maggio 1918 i Macchi di Venezia ne incontrarono una formazione davanti a Trieste, guidata da Banfield: tre furono abbattuti, e uno finì in mano italiana. Le fonti non sono d'accordo se fosse l'A.78 o l'A.91.
+
+Non portavano bombe. Quelle della fotografia dell'A.89 sono finte.
+"""

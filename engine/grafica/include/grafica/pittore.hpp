@@ -75,10 +75,10 @@ struct Lavoro {                    // una figura da stendere: posizioni di proge
 struct Figura;
 
 struct Chiazza {                   // il terreno cambiato dalla scena: strade, terra battuta, crateri
-    enum class Tipo : std::uint8_t { strada, battuta, cratere, telo, bruciata, macerie, sangue } tipo = Tipo::battuta;
+    enum class Tipo : std::uint8_t { strada, battuta, cratere, telo, bruciata, macerie, sangue, sagoma, schiuma, nafta } tipo = Tipo::battuta;
     V3 a, b;                       // un segmento con attorno il raggio
     double r = 1;
-    double fresca = 1;             // col tempo l'erba torna
+    double fresca = 1;             // col tempo l'erba torna; sull'acqua: quanto la chiazza è forte
     Cratere forma{};               // cratere: la conca vera, la stessa in cui cade una ruota
 };
 

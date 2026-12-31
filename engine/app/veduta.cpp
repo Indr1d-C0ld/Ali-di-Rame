@@ -160,7 +160,7 @@ void stampa(Tela& t, const Negativo& q, const Tavolozza& pal, const std::string&
 }  // namespace
 
 const std::vector<std::string>& Veduta::tipi() {
-    static const std::vector<std::string> t{"aereo", "mezzo", "uomo", "pallone", "ponte", "nido", "campo", "luogo", "scoppio", "danno", "retro", "lastra", "lancio", "faro", "cabina", "carta", "foto", "cartuccia", "proietto", "grafico", "tempo"};
+    static const std::vector<std::string> t{"aereo", "mezzo", "uomo", "pallone", "ponte", "nido", "mare", "campo", "luogo", "scoppio", "danno", "retro", "lastra", "lancio", "faro", "cabina", "carta", "foto", "cartuccia", "proietto", "grafico", "tempo"};
     return t;
 }
 
@@ -176,6 +176,7 @@ Veduta::Veduta(const Figurina& fig, const std::vector<std::string>& cartelle)
     else if (q == "pallone") pallone();
     else if (q == "ponte") ponte();
     else if (q == "nido") nido();
+    else if (q == "mare") mare();
     else if (q == "campo") campo();
     else if (q == "luogo") luogo();
     else if (q == "scoppio") scoppio();
@@ -381,7 +382,7 @@ void Veduta::mezzo() {
 }
 
 void Veduta::uomo() {
-    static const std::map<std::string, Divisa> D{{"fante_it", Divisa::fante_it}, {"borghese", Divisa::borghese}, {"artigliere_it", Divisa::artigliere_it}, {"autiere_it", Divisa::autiere_it}, {"pilota_it", Divisa::pilota_it}, {"fante_au", Divisa::fante_au}, {"artigliere_au", Divisa::artigliere_au}, {"pilota_au", Divisa::pilota_au}};
+    static const std::map<std::string, Divisa> D{{"fante_it", Divisa::fante_it}, {"borghese", Divisa::borghese}, {"marinaio_au", Divisa::marinaio_au}, {"artigliere_it", Divisa::artigliere_it}, {"autiere_it", Divisa::autiere_it}, {"pilota_it", Divisa::pilota_it}, {"fante_au", Divisa::fante_au}, {"artigliere_au", Divisa::artigliere_au}, {"pilota_au", Divisa::pilota_au}};
     if (!D.contains(f_.che)) throw std::runtime_error("uomo: non conosco la divisa «" + f_.che + "»");
     const Divisa d = D.at(f_.che);
     if (f_.come == "marcia") {
@@ -467,6 +468,23 @@ void Veduta::ponte() {
     };
 }
 
+// Un sommergibile italiano al largo di Parenzo. come: emerso, scende, sotto (l'ombra, visto dall'alto), vinto (la gente in coperta, la nafta)
+void Veduta::mare() {
+    const bool sotto = f_.come == "sotto", vinto = f_.come == "vinto";
+    girevole_ = true, raggio_ = sotto ? 150 : 50, alza_ = sotto ? 1.0 : 0.16, az_ = sotto ? -1.1 : -1.38, ruota_ = 0.02, dura_ = f_.come == "scende" ? 48 : 120;
+    prepara_ = [=, this](Set& s) {
+        s.z.ambienta(Teatro::piave()), s.z.tempo_che_fa(Meteo::sereno());
+        Sommergibile q = Sommergibile::in_agguato(Teatro::piave().da_geo(45.290, 13.380), 0.4, true, "F 14", 7);
+        using Fa = Sommergibile::Fa;
+        if (sotto) q.fa = Fa::sotto, q.giu = 11.5, q.velocita = 1.8;
+        else if (f_.come == "scende") q.fa = Fa::scende, q.da = 8;
+        else if (vinto) {
+            q.fa = Fa::vinto, q.da = 40, q.velocita = 0, q.falla = 0.35, q.imbarca = 0.2, q.perde = 0.7, q.tempo = 200;
+            for (int i = 0; i < 9; ++i) q.scia.push_back({q.pos - V3{std::cos(0.4), std::sin(0.4), 0} * (20.0 * (8 - i)), 200.0 - (8 - i) * 11, 5});
+        }
+        s.z.sommergibili.push_back(q), s.gira(1.0), giro_ = 0.4, centro_ = q.pos + V3{0, 0, sotto ? 0.0 : 1.6};
+    };
+}
 void Veduta::nido() {
     const bool nostro = f_.che == "nostro";
     girevole_ = true, raggio_ = 4.9, alza_ = 0.34, az_ = -0.9, ruota_ = 0.08;
@@ -944,7 +962,8 @@ void Veduta::avanza(double dt) {
     az_ += ruota_ * dt;
     if (f_.tipo == "aereo" || f_.tipo == "danno") {
         if (!s_->z.corpi.empty()) centro_ = s_->z.corpi[0].in_mondo(mira_);
-    } else if (f_.tipo == "uomo" && f_.come == "marcia" && s_->z.uomini.size() > 4) centro_ = s_->z.uomini[4].pos + V3{0, 0, 0.95};
+    } else if (f_.tipo == "mare" && !s_->z.sommergibili.empty()) centro_ = s_->z.sommergibili[0].pos + V3{0, 0, f_.come == "sotto" ? 0.0 : 1.6};
+    else if (f_.tipo == "uomo" && f_.come == "marcia" && s_->z.uomini.size() > 4) centro_ = s_->z.uomini[4].pos + V3{0, 0, 0.95};
     if (suona_) {
         Orecchio o;
         V3 da, a;
